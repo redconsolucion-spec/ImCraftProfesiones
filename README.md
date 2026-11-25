@@ -19,17 +19,50 @@ La elección se guarda en el jugador y se conserva al morir.
 
 En el juego, presiona **K** para abrir "Mi personaje": tu modelo en 3D, tu profesión, tus rasgos y todas tus estadísticas en números (por ejemplo, Daño +25% o Velocidad -15%). La tecla se cambia en **Opciones → Controles → ImCraft: Profesiones**.
 
+## Libros de habilidad
+
+Hay 27 libros: 9 habilidades con 3 volúmenes cada una. Se leen con **clic derecho durante 3 segundos** y dan un bono **permanente** que se suma a tus estadísticas.
+
+- Cada jugador puede leer cada libro una sola vez, y para leer el Vol. II hay que haber leído el Vol. I.
+- El libro **no se gasta**: lo puedes pasar a otro jugador.
+- Los bonos de los libros se conservan aunque un operador reinicie tu profesión.
+
+| Habilidad | Bono por volumen |
+|---|---|
+| Combate | +5% daño cuerpo a cuerpo |
+| Atletismo | +3% velocidad de movimiento |
+| Primeros auxilios | +10% curación |
+| Minería | +10% velocidad minando con pico |
+| Tala | +10% velocidad talando con hacha |
+| Agricultura | +10% probabilidad de cosecha doble |
+| Pesca | +10% probabilidad de pesca doble |
+| Nutrición | -5% hambre |
+| Resistencia | +1 corazón |
+
+**Dónde se consiguen:**
+- **Cofres:**
+  - Casas de aldea y minas abandonadas: Vol. I.
+  - Mazmorras, templos, puestos de saqueadores, barcos hundidos e iglús: Vol. I y II.
+  - Bibliotecas de fortalezas, mansiones y ciudades antiguas: Vol. II y III.
+- **Bibliotecario:**
+  - Aprendiz: Vol. I por 10 esmeraldas.
+  - Oficial: Vol. II por 20 esmeraldas.
+  - Experto: Vol. III por 32 esmeraldas.
+- **Comerciante errante:** Vol. I y, a veces, Vol. II.
+
+Los libros **no se pueden fabricar**: solo se encuentran o se compran.
+
 ## Compilar el .jar
 
 Opción A, en GitHub (sin instalar nada):
 1. Sube esta carpeta a un repositorio de GitHub.
 2. Ve a la pestaña **Actions**, abre "Compilar mod" y luego **Run workflow** (también se ejecuta solo con cada push).
-3. Cuando termine, descarga el artefacto **imcraftprof-jar**. Adentro está `imcraftprof-1.1.0.jar`.
+3. Cuando termine, descarga el artefacto **imcraftprof-jar**. Adentro está `imcraftprof-1.3.0.jar`.
 
 Opción B, en tu PC:
 1. Instala **Java 17** (JDK), por ejemplo Temurin 17.
 2. En esta carpeta ejecuta `gradlew build` en Windows, o `./gradlew build` en Mac o Linux.
-3. El mod queda en `build/libs/imcraftprof-1.1.0.jar`.
+3. El mod queda en `build/libs/imcraftprof-1.3.0.jar`.
 
 La primera compilación tarda varios minutos porque descarga Minecraft y Forge.
 
@@ -44,6 +77,7 @@ Pon el `.jar` en la carpeta `mods` **del cliente y del servidor**. Tiene que est
 | `/profesion` | Todos | Muestra tu profesión y tus rasgos |
 | `/profesion elegir` | Todos | Abre de nuevo la pantalla si la cerraste sin elegir |
 | `/profesion reiniciar [jugadores]` | Operadores | Borra la elección y vuelve a abrir la pantalla |
+| `/profesion exportar` | Operadores | Guarda en `imcraftprof_ids.txt` (carpeta del juego) los mods instalados y todos los IDs de objetos y criaturas |
 
 ## Profesiones y rasgos
 

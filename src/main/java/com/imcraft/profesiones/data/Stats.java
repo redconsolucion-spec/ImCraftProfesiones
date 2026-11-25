@@ -95,6 +95,16 @@ public final class Stats {
         return (float) Math.max(0.0, 1.0 + pct);
     }
 
+    /** Profesión + rasgos + libros leídos. */
+    public static Stats of(String professionId, Collection<String> traitIds, Collection<String> bookIds) {
+        Stats s = of(professionId, traitIds);
+        for (String id : bookIds) {
+            Book b = Books.get(id);
+            if (b != null) s.add(b.mods);
+        }
+        return s;
+    }
+
     /** Calcula las estadísticas de una profesión + lista de rasgos. */
     public static Stats of(String professionId, Collection<String> traitIds) {
         Stats s = new Stats();

@@ -1,6 +1,8 @@
 package com.imcraft.profesiones.server;
 
 import com.imcraft.profesiones.ImcraftProfesiones;
+import com.imcraft.profesiones.data.Book;
+import com.imcraft.profesiones.data.Books;
 import com.imcraft.profesiones.data.ClientCache;
 import com.imcraft.profesiones.data.Profession;
 import com.imcraft.profesiones.data.Professions;
@@ -18,6 +20,8 @@ import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -67,8 +71,52 @@ public final class PlayerData {
         return out;
     }
 
+    public static List<String> books(Player p) {
+        if (p.level().isClientSide) return ClientCache.books;
+        List<String> out = new ArrayList<>();
+        ListTag list = tag(p).getList("books", Tag.TAG_STRING);
+        for (int i = 0; i < list.size(); i++) out.add(list.getString(i));
+        return out;
+    }
+
+    public static boolean hasBook(Player p, String bookId) {
+        return books(p).contains(bookId);
+    }
+
+    /** Devuelve null si el jugador puede leer el libro, o el motivo si no. */
+    public static String bookProblem(Player p, Book book) {
+        if (hasBook(p, book.id)) return "Ya leíste " + book.displayName() + ".";
+        String prev = book.previousId();
+        if (prev != null && !hasBook(p, prev)) {
+            return "Primero tienes que leer " + book.skill.name() + " Vol. " + Books.roman(book.volume - 1) + ".";
+        }
+        return null;
+    }
+
+    /** Llamado al terminar de leer un libro. */
+    public static void readBook(ServerPlayer p, Book book) {
+        String problem = bookProblem(p, book);
+        if (problem != null) {
+            p.displayClientMessage(Component.literal(problem).withStyle(ChatFormatting.YELLOW), true);
+            return;
+        }
+        CompoundTag t = tag(p);
+        ListTag list = t.getList("books", Tag.TAG_STRING);
+        list.add(StringTag.valueOf(book.id));
+        t.put("books", list);
+        p.getPersistentData().put(KEY, t);
+        CACHE.remove(p.getUUID());
+        applyAttributes(p);
+        sync(p);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6F, 1.4F);
+        p.sendSystemMessage(Component.literal("Aprendiste ").withStyle(ChatFormatting.GRAY)
+                .append(Component.literal(book.displayName()).withStyle(ChatFormatting.GOLD))
+                .append(Component.literal(": " + book.skill.bonusText()).withStyle(ChatFormatting.GREEN)));
+    }
+
     private static void write(Player p, boolean chosen, String profession, List<String> traits) {
-        CompoundTag t = new CompoundTag();
+        // Se conserva lo demás (por ejemplo, los libros leídos).
+        CompoundTag t = tag(p);
         t.putBoolean("chosen", chosen);
         t.putString("profession", profession);
         ListTag list = new ListTag();
@@ -94,14 +142,15 @@ public final class PlayerData {
         if (p.level().isClientSide) {
             return ClientCache.stats;
         }
-        return CACHE.computeIfAbsent(p.getUUID(),
-                id -> hasChosen(p) ? Stats.of(profession(p), traits(p)) : Stats.EMPTY);
+        return CACHE.computeIfAbsent(p.getUUID(), id -> hasChosen(p)
+                ? Stats.of(profession(p), traits(p), books(p))
+                : Stats.of("", List.of(), books(p)));
     }
 
     // ------------------------------------------------------------ acciones
 
     public static void sync(ServerPlayer p) {
-        Network.sendTo(p, new SyncPacket(hasChosen(p), profession(p), traits(p)));
+        Network.sendTo(p, new SyncPacket(hasChosen(p), profession(p), traits(p), books(p)));
     }
 
     public static void openScreen(ServerPlayer p) {
@@ -182,6 +231,11 @@ public final class PlayerData {
                 msg.append(Component.literal(t.name).withStyle(t.isPositive() ? ChatFormatting.AQUA : ChatFormatting.RED));
                 first = false;
             }
+        }
+        String read = Books.summary(books(p));
+        if (!read.isEmpty()) {
+            msg.append(Component.literal("\nLibros: ").withStyle(ChatFormatting.GRAY))
+                    .append(Component.literal(read).withStyle(ChatFormatting.YELLOW));
         }
         return msg;
     }

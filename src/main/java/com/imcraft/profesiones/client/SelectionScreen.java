@@ -1,5 +1,6 @@
 package com.imcraft.profesiones.client;
 
+import com.imcraft.profesiones.data.ClientCache;
 import com.imcraft.profesiones.data.Profession;
 import com.imcraft.profesiones.data.Professions;
 import com.imcraft.profesiones.data.Rules;
@@ -273,7 +274,7 @@ public class SelectionScreen extends Screen {
         // Línea separadora y estadísticas
         int sy = previewY + modelH + 3;
         g.fill(previewX + 4, sy, previewX + previewW - 4, sy + 1, 0xFF5A3A8A);
-        List<StatLines.Line> lines = StatLines.of(Stats.of(profession.id, chosen));
+        List<StatLines.Line> lines = StatLines.of(Stats.of(profession.id, chosen, ClientCache.books));
         float textScale = previewW < 120 ? 0.7F : 0.8F;
         int visible = previewH - modelH - 6;
         statsContentH = Math.round(lines.size() * 10 * textScale);

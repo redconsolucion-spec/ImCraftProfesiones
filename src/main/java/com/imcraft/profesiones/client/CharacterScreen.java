@@ -1,5 +1,6 @@
 package com.imcraft.profesiones.client;
 
+import com.imcraft.profesiones.data.Books;
 import com.imcraft.profesiones.data.ClientCache;
 import com.imcraft.profesiones.data.Profession;
 import com.imcraft.profesiones.data.Professions;
@@ -100,6 +101,16 @@ public class CharacterScreen extends Screen {
         for (FormattedCharSequence line : this.font.split(traits, w)) {
             g.drawString(this.font, line, x, y, 0xFFFFFFFF);
             y += 10;
+        }
+
+        String read = Books.summary(ClientCache.books);
+        if (!read.isEmpty()) {
+            MutableComponent books = Component.literal("Libros: ").withStyle(ChatFormatting.GRAY)
+                    .append(Component.literal(read).withStyle(ChatFormatting.YELLOW));
+            for (FormattedCharSequence line : this.font.split(books, w)) {
+                g.drawString(this.font, line, x, y, 0xFFFFFFFF);
+                y += 10;
+            }
         }
 
         y += 4;

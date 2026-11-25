@@ -13,19 +13,22 @@ public final class ClientCache {
     public static volatile boolean chosen = false;
     public static volatile String profession = "";
     public static volatile List<String> traits = new ArrayList<>();
+    public static volatile List<String> books = new ArrayList<>();
     public static volatile Stats stats = Stats.EMPTY;
     /** El servidor pidió abrir la pantalla de selección. */
     public static volatile boolean pendingOpen = false;
 
-    public static void set(boolean isChosen, String prof, List<String> traitIds) {
+    public static void set(boolean isChosen, String prof, List<String> traitIds, List<String> bookIds) {
         chosen = isChosen;
         profession = prof;
         traits = new ArrayList<>(traitIds);
-        stats = isChosen ? Stats.of(prof, traitIds) : Stats.EMPTY;
+        books = new ArrayList<>(bookIds);
+        stats = isChosen ? Stats.of(prof, traitIds, bookIds) : Stats.of("", List.of(), bookIds);
     }
 
     public static void reset() {
-        set(false, "", List.of());
+        set(false, "", List.of(), List.of());
+        stats = Stats.EMPTY;
         pendingOpen = false;
     }
 
