@@ -153,7 +153,7 @@ La primera vez que abres el juego se crea este archivo con los kits por defecto.
 
 - **`ajustes`:** como el sandbox de PZ:
   - `multiplicador_experiencia`: experiencia de habilidades (1.0 normal, 2.0 doble).
-  - `experiencia_por_nivel`: lo que pide cada nivel, del 1 al 10. Por defecto: 150, 300, 500, 750, 1050, 1400, 1800, 2250, 2750 y 3300 (14,250 en total).
+  - `experiencia_por_nivel`: lo que pide cada nivel, del 1 al 10. Por defecto: 200, 400, 650, 950, 1300, 1700, 2150, 2650, 3200 y 3800 (17,000 en total).
   - `multiplicador_experiencia_minecraft`: la barra verde de Minecraft.
   - `multiplicador_bonos_libros` y `multiplicador_bonos_rasgos`: fuerza de los bonos.
   - `libros_se_gastan`: si es true, el libro desaparece al leerlo.
@@ -184,12 +184,12 @@ Si actualizas el mod y quieres los kits nuevos por defecto, borra el archivo y s
 Opción A, en GitHub (sin instalar nada):
 1. Sube esta carpeta a un repositorio de GitHub.
 2. Ve a la pestaña **Actions**, abre "Compilar mod" y luego **Run workflow** (también se ejecuta solo con cada push).
-3. Cuando termine, descarga el artefacto **imcraftprof-jar**. Adentro está `imcraftprof-2.1.2.jar`.
+3. Cuando termine, descarga el artefacto **imcraftprof-jar**. Adentro está `imcraftprof-2.1.3.jar`.
 
 Opción B, en tu PC:
 1. Instala **Java 17** (JDK), por ejemplo Temurin 17.
 2. En esta carpeta ejecuta `gradlew build` en Windows, o `./gradlew build` en Mac o Linux.
-3. El mod queda en `build/libs/imcraftprof-2.1.2.jar`.
+3. El mod queda en `build/libs/imcraftprof-2.1.3.jar`.
 
 La primera compilación tarda varios minutos porque descarga Minecraft y Forge.
 

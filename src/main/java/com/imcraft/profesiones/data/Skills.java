@@ -18,7 +18,7 @@ public final class Skills {
     public static final int MAX_LEVEL = 10;
 
     /** Experiencia por defecto para pasar del nivel N al N+1. */
-    public static final int[] DEFAULT_XP_PER_LEVEL = {150, 300, 500, 750, 1050, 1400, 1800, 2250, 2750, 3300};
+    public static final int[] DEFAULT_XP_PER_LEVEL = {200, 400, 650, 950, 1300, 1700, 2150, 2650, 3200, 3800};
 
     /** Tabla en uso (se puede cambiar con "experiencia_por_nivel" en el config). */
     private static volatile int[] XP_PER_LEVEL = DEFAULT_XP_PER_LEVEL.clone();
