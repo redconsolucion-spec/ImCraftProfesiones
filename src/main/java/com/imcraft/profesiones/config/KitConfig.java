@@ -90,6 +90,9 @@ public final class KitConfig {
     public static final class Ajustes {
         /** Multiplica la experiencia de habilidades que ganan todos. */
         public double multiplicador_experiencia = 1.0;
+        /** Experiencia para subir cada nivel de habilidad (10 valores, del 1 al 10). */
+        public List<Integer> experiencia_por_nivel = new ArrayList<>(java.util.Arrays.stream(
+                com.imcraft.profesiones.data.Skills.DEFAULT_XP_PER_LEVEL).boxed().toList());
         /** Multiplica la experiencia normal de Minecraft (la barra verde). */
         public double multiplicador_experiencia_minecraft = 1.0;
         /** Multiplica los bonos pequeños de los libros. */
@@ -150,12 +153,14 @@ public final class KitConfig {
                     GSON.toJson(d, w);
                 }
                 data = d;
+                applySettings();
                 return null;
             }
             try (Reader r = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
                 Data d = GSON.fromJson(r, Data.class);
                 data = d != null ? d : defaults();
             }
+            applySettings();
             return null;
         } catch (Exception ex) {
             ImcraftProfesiones.LOGGER.error("[ImCraft] No se pudo leer {}", path, ex);
@@ -165,6 +170,10 @@ public final class KitConfig {
     }
 
     // ------------------------------------------------------------ consultas
+
+    private static void applySettings() {
+        com.imcraft.profesiones.data.Skills.setXpTable(settings().experiencia_por_nivel);
+    }
 
     public static Ajustes settings() {
         Ajustes a = get().ajustes;

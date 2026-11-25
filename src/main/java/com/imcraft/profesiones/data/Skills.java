@@ -17,8 +17,23 @@ public final class Skills {
 
     public static final int MAX_LEVEL = 10;
 
-    /** Experiencia para pasar del nivel N al N+1. */
-    private static final int[] XP_PER_LEVEL = {50, 100, 200, 350, 550, 800, 1100, 1450, 1850, 2300};
+    /** Experiencia por defecto para pasar del nivel N al N+1. */
+    public static final int[] DEFAULT_XP_PER_LEVEL = {150, 300, 500, 750, 1050, 1400, 1800, 2250, 2750, 3300};
+
+    /** Tabla en uso (se puede cambiar con "experiencia_por_nivel" en el config). */
+    private static volatile int[] XP_PER_LEVEL = DEFAULT_XP_PER_LEVEL.clone();
+
+    /** Cambia la tabla de experiencia; ignora listas que no tengan 10 valores positivos. */
+    public static void setXpTable(java.util.List<Integer> table) {
+        if (table == null || table.size() != MAX_LEVEL) return;
+        int[] t = new int[MAX_LEVEL];
+        for (int i = 0; i < MAX_LEVEL; i++) {
+            Integer v = table.get(i);
+            if (v == null || v <= 0) return;
+            t[i] = v;
+        }
+        XP_PER_LEVEL = t;
+    }
 
     public static final List<Skill> SKILLS = List.of(
             new Skill("combate", "Combate", "Pelear cuerpo a cuerpo", "+2% daño cuerpo a cuerpo",
