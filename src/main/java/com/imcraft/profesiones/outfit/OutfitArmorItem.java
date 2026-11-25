@@ -16,15 +16,24 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.items.ItemHandlerHelper;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import software.bernie.geckolib.animatable.GeoItem;
+import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.core.animation.AnimatableManager;
+import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 /**
  * Una pieza de ropa de un conjunto.
  * Clic derecho: ponérsela. Shift + clic derecho (2 s): rasgarla y obtener trapos.
  */
-public class OutfitArmorItem extends ArmorItem {
+public class OutfitArmorItem extends ArmorItem implements GeoItem {
 
     public static final int RIP_TICKS = 40;
     /** Trapos que da cada pieza nueva: cabeza, torso, piernas, pies. */
@@ -32,11 +41,42 @@ public class OutfitArmorItem extends ArmorItem {
 
     public final Outfit outfit;
     public final int piece;
+    private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
 
     public OutfitArmorItem(Outfit outfit, int piece, Properties properties) {
         super(new OutfitMaterial(outfit), OutfitMaterial.type(piece), properties);
         this.outfit = outfit;
         this.piece = piece;
+    }
+
+    // ------------------------------------------------------------ modelo 3D (GeckoLib)
+
+    @Override
+    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+        consumer.accept(new IClientItemExtensions() {
+            private com.imcraft.profesiones.client.outfit.OutfitArmorRenderer renderer;
+
+            @Override
+            public @NotNull HumanoidModel<?> getHumanoidArmorModel(LivingEntity entity, ItemStack stack,
+                                                                    EquipmentSlot slot, HumanoidModel<?> original) {
+                if (!com.imcraft.profesiones.client.outfit.OutfitModels.has3d(outfit.id)) return original;
+                if (renderer == null) {
+                    renderer = new com.imcraft.profesiones.client.outfit.OutfitArmorRenderer(outfit.id);
+                }
+                renderer.prepForRender(entity, stack, slot, original);
+                return renderer;
+            }
+        });
+    }
+
+    @Override
+    public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
+        // La ropa no tiene animaciones propias: sigue los movimientos del cuerpo.
+    }
+
+    @Override
+    public AnimatableInstanceCache getAnimatableInstanceCache() {
+        return cache;
     }
 
     // ------------------------------------------------------------ rasgar
