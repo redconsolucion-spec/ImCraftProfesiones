@@ -84,7 +84,19 @@ public final class KitConfig {
         public String ropa = "";
         /** IDs de piezas de otros mods (cabeza, torso, piernas, pies en cualquier orden). */
         public List<String> piezas = new ArrayList<>();
+        /** "civil" o "uniforme". Vacío: se deduce (la ropa civil del mod es civil; lo demás, uniforme). */
+        public String tipo = "";
+
+        public boolean isUniform() {
+            if ("uniforme".equalsIgnoreCase(tipo)) return true;
+            if ("civil".equalsIgnoreCase(tipo)) return false;
+            return ropa == null || ropa.isEmpty() || !CIVIL_OUTFITS.contains(ropa);
+        }
     }
+
+    /** Conjuntos del mod que cuentan como ropa de calle. */
+    public static final java.util.Set<String> CIVIL_OUTFITS = java.util.Set.of(
+            "civil", "casual", "oficinista", "deportivo", "motociclista", "invierno", "hawaiano");
 
     /** Ajustes generales (como el sandbox de PZ). */
     public static final class Ajustes {
@@ -117,6 +129,19 @@ public final class KitConfig {
         public boolean revistas_se_gastan = false;
         /** Al morir: se olvidan las revistas leídas. */
         public boolean morir_pierde_recetas = true;
+
+        /** Zombies: probabilidad de aparecer vestidos (0 a 1). */
+        public double zombies_vestidos = 0.7;
+        /** Zombies vestidos: probabilidad de llevar un uniforme completo (policía, bombero, militar...). */
+        public double zombies_uniforme = 0.08;
+        /** Zombies con ropa civil: probabilidad de llevar cada pieza. */
+        public double zombies_pieza_civil = 0.75;
+        /** Estado de la ropa de los zombies: mínimo y máximo (0 = destruida, 1 = nueva). */
+        public double zombies_estado_min = 0.15;
+        public double zombies_estado_max = 0.75;
+        /** Probabilidad de soltar cada pieza al morir: ropa civil y uniformes. */
+        public double zombies_suelta_civil = 0.10;
+        public double zombies_suelta_uniforme = 0.30;
     }
 
     public static final class Data {
@@ -351,10 +376,12 @@ public final class KitConfig {
 
         // Zombies: los civiles son los más comunes; militares, antimotines y hazmat son raros.
         for (Outfit o : Outfits.all()) d.ropa_zombies.add(zo(o.zombieWeight, o.id));
+        for (ZombieOutfit z : d.ropa_zombies) z.tipo = CIVIL_OUTFITS.contains(z.ropa) ? "civil" : "uniforme";
         d.ropa_zombies.add(zo(3, "", set("marbledsarsenal:desert_military_armor")));
         d.ropa_zombies.add(zo(2, "", set("marbledsarsenal:riot_armor")));
         d.ropa_zombies.add(zo(1, "", set("marbledsarsenal:swat_armor")));
         d.ropa_zombies.add(zo(1, "", set("marbledsarsenal:hazmat_armor")));
+        for (ZombieOutfit z : d.ropa_zombies) if (z.tipo.isEmpty()) z.tipo = "uniforme";
 
         // Recetas bloqueadas (como las revistas de PZ)
         d.recetas_bloqueadas.add(rule("Herramientas, armas y armadura de hierro", "herreria", "mineria", 3,

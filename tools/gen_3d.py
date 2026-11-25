@@ -742,18 +742,43 @@ def sheet(outfit_id, cubes, tex):
     out.convert("RGB").save(f"{PREV}/{outfit_id}.png")
 
 
+def grid(built):
+    """Hoja compacta: por conjunto, frente limpio, espalda y roto."""
+    base = base_player()
+    cols = 4
+    ids = list(built)
+    pw, ph = 3 * 230, 470
+    rows = (len(ids) + cols - 1) // cols
+    out = Image.new("RGBA", (cols * pw, rows * ph), (34, 36, 42, 255))
+    for i, oid in enumerate(ids):
+        cubes, tex = built[oid]
+        panel = Image.new("RGBA", (pw, ph), (46, 49, 56, 255) if (i + i // cols) % 2 == 0 else (40, 43, 50, 255))
+        for j, (yaw, suf) in enumerate(((30, ""), (215, ""), (30, "_roto"))):
+            im = render(base + [(c, tex[suf]) for c in cubes], yaw, size=(230, 420), scale=10, center_y=16)
+            panel.alpha_composite(im, (j * 230, 44))
+        label(panel, OUTFITS[oid][0], 24)
+        out.alpha_composite(panel, ((i % cols) * pw, (i // cols) * ph))
+    out.convert("RGB").save(f"{PREV}/todos.png")
+
+
 def main():
     for d in (GEO, TEX, ANIM, PREV):
         os.makedirs(d, exist_ok=True)
     with open(f"{ANIM}/outfit.animation.json", "w") as f:
         json.dump({"format_version": "1.8.0", "animations": {}}, f)
+    from outfits2 import OUTFITS2
+    OUTFITS.update(OUTFITS2)
     only = [a for a in sys.argv[1:] if not a.startswith("--")]
+    built = {}
     for oid in OUTFITS:
         if only and oid not in only:
             continue
         cubes, tex = build(oid)
+        built[oid] = (cubes, tex)
         if "--preview" in sys.argv:
             sheet(oid, cubes, tex)
+    if "--grid" in sys.argv:
+        grid(built)
 
 
 if __name__ == "__main__":
