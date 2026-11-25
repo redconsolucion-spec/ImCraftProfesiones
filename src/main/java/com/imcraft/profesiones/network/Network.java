@@ -1,0 +1,47 @@
+package com.imcraft.profesiones.network;
+
+import com.imcraft.profesiones.ImcraftProfesiones;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.network.NetworkDirection;
+import net.minecraftforge.network.NetworkRegistry;
+import net.minecraftforge.network.PacketDistributor;
+import net.minecraftforge.network.simple.SimpleChannel;
+
+public final class Network {
+
+    private static final String PROTOCOL = "1";
+
+    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
+            new ResourceLocation(ImcraftProfesiones.MODID, "main"),
+            () -> PROTOCOL, PROTOCOL::equals, PROTOCOL::equals);
+
+    public static void register() {
+        int id = 0;
+        CHANNEL.messageBuilder(SyncPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(SyncPacket::encode)
+                .decoder(SyncPacket::new)
+                .consumerMainThread(SyncPacket::handle)
+                .add();
+        CHANNEL.messageBuilder(OpenScreenPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(OpenScreenPacket::encode)
+                .decoder(OpenScreenPacket::new)
+                .consumerMainThread(OpenScreenPacket::handle)
+                .add();
+        CHANNEL.messageBuilder(ChoosePacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(ChoosePacket::encode)
+                .decoder(ChoosePacket::new)
+                .consumerMainThread(ChoosePacket::handle)
+                .add();
+    }
+
+    public static void sendTo(ServerPlayer player, Object msg) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), msg);
+    }
+
+    public static void sendToServer(Object msg) {
+        CHANNEL.sendToServer(msg);
+    }
+
+    private Network() {}
+}
