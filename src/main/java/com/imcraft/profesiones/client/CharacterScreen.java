@@ -182,10 +182,10 @@ public class CharacterScreen extends Screen {
             if (lvl < Skills.MAX_LEVEL) {
                 tip.add(Component.literal("Progreso: " + Math.round(Skills.progress(xp) * 100) + "%").withStyle(ChatFormatting.GRAY));
                 int vol = Skills.bookVolumeForLevel(lvl);
-                boolean read = ClientCache.books.contains(hoveredSkill.id() + "_" + vol);
+                boolean bookRead = ClientCache.books.contains(hoveredSkill.id() + "_" + vol);
                 tip.add(Component.literal("Libro Vol. " + com.imcraft.profesiones.data.Books.roman(vol) + ": "
-                        + (read ? "leído (x" + Skills.BOOK_MULTIPLIER[vol - 1] + ")" : "no leído"))
-                        .withStyle(read ? ChatFormatting.AQUA : ChatFormatting.DARK_GRAY));
+                        + (bookRead ? "leído (x" + Skills.BOOK_MULTIPLIER[vol - 1] + ")" : "no leído"))
+                        .withStyle(bookRead ? ChatFormatting.AQUA : ChatFormatting.DARK_GRAY));
             }
             g.renderComponentTooltip(this.font, tip, mouseX, mouseY);
         }
