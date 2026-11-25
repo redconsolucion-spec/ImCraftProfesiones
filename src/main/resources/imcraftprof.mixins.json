@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.imcraft.profesiones.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "imcraftprof.refmap.json",
+  "client": ["PlayerRendererMixin"],
+  "injectors": {"defaultRequire": 0}
+}

@@ -2,5 +2,19 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "imcraftprof:item/ropa_bombero_piernas"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "imcraftprof:estado": 0.5
+      },
+      "model": "imcraftprof:item/ropa_bombero_piernas_sucio"
+    },
+    {
+      "predicate": {
+        "imcraftprof:estado": 1.0
+      },
+      "model": "imcraftprof:item/ropa_bombero_piernas_roto"
+    }
+  ]
 }

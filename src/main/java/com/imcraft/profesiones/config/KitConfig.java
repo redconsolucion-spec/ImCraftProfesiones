@@ -142,6 +142,8 @@ public final class KitConfig {
         /** Probabilidad de soltar cada pieza al morir: ropa civil y uniformes. */
         public double zombies_suelta_civil = 0.10;
         public double zombies_suelta_uniforme = 0.30;
+        /** Dibuja las mangas de la ropa 3D en primera persona (apágalo si choca con algún mod de armas). */
+        public boolean mangas_primera_persona = true;
     }
 
     public static final class Data {

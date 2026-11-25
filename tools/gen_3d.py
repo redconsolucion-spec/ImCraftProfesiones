@@ -742,6 +742,91 @@ def sheet(outfit_id, cubes, tex):
     out.convert("RGB").save(f"{PREV}/{outfit_id}.png")
 
 
+PIECE_NAMES = ("cabeza", "torso", "piernas", "pies")
+PIECE_BONES = (("armorHead",), ("armorBody", "armorRightArm", "armorLeftArm"),
+               ("armorRightLeg", "armorLeftLeg"), ("armorRightBoot", "armorLeftBoot"))
+PIECE_VIEW = ((30, -22, 29), (25, -10, 18), (25, -8, 6), (40, -25, 2))
+ITEM_TEX = f"{ASSETS}/textures/item"
+ITEM_MODEL = f"{ASSETS}/models/item"
+
+
+def to_icon(img, box=15):
+    from PIL import ImageEnhance
+    bb = img.getbbox()
+    img = img.crop(bb)
+    w, h = img.size
+    f = box / max(w, h)
+    nw, nh = max(1, round(w * f)), max(1, round(h * f))
+    small = img.resize((nw, nh), Image.BOX)
+    rgb = ImageEnhance.Contrast(small.convert("RGB")).enhance(1.15)
+    rgb = ImageEnhance.Color(rgb).enhance(1.15)
+    a = small.getchannel("A").point(lambda v: 255 if v >= 100 else 0)
+    small = rgb.convert("RGBA")
+    small.putalpha(a)
+    icon = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    icon.alpha_composite(small, ((16 - nw) // 2, (16 - nh) // 2 + (1 if nh < 15 else 0)))
+    px = icon.load()
+    out = icon.copy()
+    po = out.load()
+    for y in range(16):
+        for x in range(16):
+            if px[x, y][3]:
+                continue
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < 16 and 0 <= ny < 16 and px[nx, ny][3]:
+                    c = px[nx, ny]
+                    po[x, y] = (int(c[0] * 0.3), int(c[1] * 0.3), int(c[2] * 0.3), 255)
+                    break
+    return out
+
+
+def icons(oid, cubes, tex):
+    for i, name in enumerate(PIECE_NAMES):
+        part = [c for c in cubes if c.bone in PIECE_BONES[i]]
+        yaw, pitch, cy = PIECE_VIEW[i]
+        item = f"ropa_{oid}_{name}"
+        for suffix, _ in VARIANTS:
+            im = render([(c, tex[suffix]) for c in part], yaw, pitch, scale=9, size=(300, 300), center_y=cy)
+            to_icon(im).save(f"{ITEM_TEX}/{item}{suffix}.png")
+        for suffix in ("_sucio", "_roto"):
+            with open(f"{ITEM_MODEL}/{item}{suffix}.json", "w") as f:
+                json.dump({"parent": "minecraft:item/generated",
+                           "textures": {"layer0": f"imcraftprof:item/{item}{suffix}"}}, f, indent=2)
+        with open(f"{ITEM_MODEL}/{item}.json", "w") as f:
+            json.dump({"parent": "minecraft:item/generated",
+                       "textures": {"layer0": f"imcraftprof:item/{item}"},
+                       "overrides": [
+                           {"predicate": {"imcraftprof:estado": 0.5}, "model": f"imcraftprof:item/{item}_sucio"},
+                           {"predicate": {"imcraftprof:estado": 1.0}, "model": f"imcraftprof:item/{item}_roto"},
+                       ]}, f, indent=2)
+
+
+def icon_sheet(built):
+    rows = []
+    for oid, (cubes, tex) in built.items():
+        row = Image.new("RGBA", (16 * 4 * 3 + 2 * 12, 16), (0, 0, 0, 0))
+        x = 0
+        for suffix, _ in VARIANTS:
+            for name in PIECE_NAMES:
+                row.alpha_composite(Image.open(f"{ITEM_TEX}/ropa_{oid}_{name}{suffix}.png"), (x, 0))
+                x += 16
+            x += 8
+        rows.append((OUTFITS[oid][0], row))
+    S = 4
+    W = 200 + rows[0][1].width * S
+    out = Image.new("RGBA", (W, 60 + len(rows) * (16 * S + 10)), (139, 139, 139, 255))
+    d = ImageDraw.Draw(out)
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 20)
+    for j, t in enumerate(("Limpia", "Sucia", "Rota")):
+        d.text((200 + j * (64 + 8) * S + 80, 18), t, font=font, fill=(30, 30, 30))
+    for i, (name, row) in enumerate(rows):
+        y = 60 + i * (16 * S + 10)
+        d.text((12, y + 20), name, font=font, fill=(30, 30, 30))
+        out.alpha_composite(row.resize((row.width * S, 16 * S), Image.NEAREST), (200, y))
+    out.convert("RGB").save(f"{PREV}/iconos.png")
+
+
 def grid(built):
     """Hoja compacta: por conjunto, frente limpio, espalda y roto."""
     base = base_player()
@@ -775,10 +860,14 @@ def main():
             continue
         cubes, tex = build(oid)
         built[oid] = (cubes, tex)
+        if "--icons" in sys.argv:
+            icons(oid, cubes, tex)
         if "--preview" in sys.argv:
             sheet(oid, cubes, tex)
     if "--grid" in sys.argv:
         grid(built)
+    if "--icons" in sys.argv:
+        icon_sheet(built)
 
 
 if __name__ == "__main__":

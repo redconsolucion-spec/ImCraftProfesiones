@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "imcraftprof:item/ropa_bombero_pies_sucio"
+  }
+}

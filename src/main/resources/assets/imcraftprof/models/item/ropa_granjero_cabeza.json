@@ -2,5 +2,19 @@
   "parent": "minecraft:item/generated",
   "textures": {
     "layer0": "imcraftprof:item/ropa_granjero_cabeza"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "imcraftprof:estado": 0.5
+      },
+      "model": "imcraftprof:item/ropa_granjero_cabeza_sucio"
+    },
+    {
+      "predicate": {
+        "imcraftprof:estado": 1.0
+      },
+      "model": "imcraftprof:item/ropa_granjero_cabeza_roto"
+    }
+  ]
 }
