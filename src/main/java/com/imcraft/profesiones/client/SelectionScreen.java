@@ -17,9 +17,15 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 
+import com.imcraft.profesiones.data.StatLines;
+import com.imcraft.profesiones.data.Stats;
+import net.minecraft.world.item.ItemStack;
+
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
 /**
@@ -45,6 +51,12 @@ public class SelectionScreen extends Screen {
     private int descY, descH;
     private boolean confirmed = false;
 
+    // Vista previa del personaje
+    private int previewX, previewY, previewW, previewH, modelH;
+    private double statsScroll = 0;
+    private int statsContentH = 0;
+    private final Map<String, List<ItemStack>> kitCache = new HashMap<>();
+
     public SelectionScreen() {
         super(Component.literal("Elige tu profesión"));
     }
@@ -54,16 +66,23 @@ public class SelectionScreen extends Screen {
     @Override
     protected void init() {
         int m = 8;
-        int colW = (this.width - m * 4) / 3;
         int top = 36;
         descH = 48;
         int buttonsY = this.height - m - 20;
         descY = buttonsY - 6 - descH;
         int listH = Math.max(40, descY - 16 - top);
 
-        profPanel = new Panel("Profesión", m, top, colW, listH, this::professionRows);
-        availPanel = new Panel("Rasgos disponibles", m * 2 + colW, top, colW, listH, this::availableRows);
-        chosenPanel = new Panel("Rasgos elegidos", m * 3 + colW * 2, top, colW, listH, this::chosenRows);
+        previewW = Math.max(90, Math.min(130, this.width / 5));
+        previewX = m;
+        previewY = top;
+        previewH = listH;
+        modelH = Math.max(40, Math.min(110, (int) (listH * 0.55F)));
+
+        int colW = (this.width - m * 5 - previewW) / 3;
+        int x0 = m * 2 + previewW;
+        profPanel = new Panel("Profesión", x0, top, colW, listH, this::professionRows);
+        availPanel = new Panel("Rasgos disponibles", x0 + colW + m, top, colW, listH, this::availableRows);
+        chosenPanel = new Panel("Rasgos elegidos", x0 + (colW + m) * 2, top, colW, listH, this::chosenRows);
 
         addRenderableWidget(Button.builder(Component.literal("Aleatorio"), b -> randomize())
                 .bounds(m, buttonsY, 80, 20).build());
@@ -206,6 +225,8 @@ public class SelectionScreen extends Screen {
             if (h != null) hovered = h;
         }
 
+        renderPreview(g, mouseX, mouseY);
+
         // Caja de descripción
         int m = 8;
         g.fill(m, descY, this.width - m, descY + descH, 0xC0000000);
@@ -232,6 +253,34 @@ public class SelectionScreen extends Screen {
         g.fill(x + w - 1, y, x + w, y + h, color);
     }
 
+    // ------------------------------------------------------------ vista previa
+
+    private List<ItemStack> kitOf(Profession p) {
+        return kitCache.computeIfAbsent(p.id, id -> p.createKit());
+    }
+
+    /** Personaje con el equipo de la profesión + estadísticas en vivo. */
+    private void renderPreview(GuiGraphics g, int mouseX, int mouseY) {
+        g.drawString(this.font, "Tu personaje", previewX + 2, previewY - 11, 0xFFFFD27F);
+        ClientDraw.panel(g, previewX, previewY, previewW, previewH);
+
+        List<ItemStack> kit = kitOf(profession);
+        ItemStack main = ClientDraw.pickMainHand(kit);
+        ItemStack off = ClientDraw.pickOffHand(kit, main);
+        int scale = Math.max(14, Math.min(48, (int) ((modelH - 8) / 2.1F)));
+        ClientDraw.player(g, previewX + previewW / 2, previewY + modelH, scale, mouseX, mouseY, main, off);
+
+        // Línea separadora y estadísticas
+        int sy = previewY + modelH + 3;
+        g.fill(previewX + 4, sy, previewX + previewW - 4, sy + 1, 0xFF5A3A8A);
+        List<StatLines.Line> lines = StatLines.of(Stats.of(profession.id, chosen));
+        float textScale = previewW < 120 ? 0.7F : 0.8F;
+        int visible = previewH - modelH - 6;
+        statsContentH = Math.round(lines.size() * 10 * textScale);
+        statsScroll = Math.max(0, Math.min(statsScroll, Math.max(0, statsContentH - visible)));
+        ClientDraw.statLines(g, this.font, lines, previewX + 4, sy + 3, previewW - 8, visible - 2, statsScroll, textScale);
+    }
+
     // ------------------------------------------------------------ entrada
 
     @Override
@@ -251,6 +300,11 @@ public class SelectionScreen extends Screen {
 
     @Override
     public boolean mouseScrolled(double mouseX, double mouseY, double delta) {
+        if (mouseX >= previewX && mouseX < previewX + previewW && mouseY >= previewY && mouseY < previewY + previewH) {
+            int visible = previewH - modelH - 6;
+            statsScroll = Math.max(0, Math.min(Math.max(0, statsContentH - visible), statsScroll - delta * 16));
+            return true;
+        }
         for (Panel p : new Panel[]{profPanel, availPanel, chosenPanel}) {
             if (p.inside(mouseX, mouseY)) {
                 p.scroll(-delta * ROW_H * 2);

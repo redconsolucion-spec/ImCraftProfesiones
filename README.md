@@ -11,19 +11,25 @@ Al entrar al mundo por primera vez se abre la pantalla **"Crea tu personaje"**:
 - Los rasgos opuestos son incompatibles (por ejemplo, Fuerte y Débil, o Atlético y Sedentario).
 - También tiene botones **Aleatorio** y **Limpiar**.
 
+- **Vista previa:** a la izquierda ves a tu personaje en 3D (con tu skin y tu armadura) sosteniendo el equipo de la profesión, y tus estadísticas, que se actualizan en vivo al cambiar de profesión o de rasgos.
+
 La elección se guarda en el jugador y se conserva al morir.
+
+## Mi personaje (tecla K)
+
+En el juego, presiona **K** para abrir "Mi personaje": tu modelo en 3D, tu profesión, tus rasgos y todas tus estadísticas en números (por ejemplo, Daño +25% o Velocidad -15%). La tecla se cambia en **Opciones → Controles → ImCraft: Profesiones**.
 
 ## Compilar el .jar
 
 Opción A, en GitHub (sin instalar nada):
 1. Sube esta carpeta a un repositorio de GitHub.
 2. Ve a la pestaña **Actions**, abre "Compilar mod" y luego **Run workflow** (también se ejecuta solo con cada push).
-3. Cuando termine, descarga el artefacto **imcraftprof-jar**. Adentro está `imcraftprof-1.0.0.jar`.
+3. Cuando termine, descarga el artefacto **imcraftprof-jar**. Adentro está `imcraftprof-1.1.0.jar`.
 
 Opción B, en tu PC:
 1. Instala **Java 17** (JDK), por ejemplo Temurin 17.
 2. En esta carpeta ejecuta `gradlew build` en Windows, o `./gradlew build` en Mac o Linux.
-3. El mod queda en `build/libs/imcraftprof-1.0.0.jar`.
+3. El mod queda en `build/libs/imcraftprof-1.1.0.jar`.
 
 La primera compilación tarda varios minutos porque descarga Minecraft y Forge.
 

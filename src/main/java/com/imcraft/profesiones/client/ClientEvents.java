@@ -14,8 +14,16 @@ public final class ClientEvents {
 
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || !ClientCache.pendingOpen) return;
+        if (event.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getInstance();
+
+        while (KeyBindings.OPEN_CHARACTER.consumeClick()) {
+            if (mc.player != null && mc.screen == null) {
+                mc.setScreen(new CharacterScreen());
+            }
+        }
+
+        if (!ClientCache.pendingOpen) return;
         // Espera a que el jugador esté en el mundo y no haya otra pantalla abierta.
         if (mc.player != null && mc.level != null && mc.screen == null) {
             ClientCache.pendingOpen = false;
