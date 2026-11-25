@@ -69,6 +69,10 @@ public final class EffectEvents {
 
         handleHunger(player, s);
 
+        if (s.has(Flag.FREEZE_IMMUNE) && player.getTicksFrozen() > 0) {
+            player.setTicksFrozen(0);
+        }
+
         if (player.tickCount % 20 != 0) return;
 
         if (s.has(Flag.NIGHT_VISION)
@@ -125,6 +129,10 @@ public final class EffectEvents {
         if (victim instanceof ServerPlayer player) {
             Stats s = PlayerData.stats(player);
             if (s.has(Flag.LIGHTNING_IMMUNE) && source.is(DamageTypes.LIGHTNING_BOLT)) {
+                event.setCanceled(true);
+                return;
+            }
+            if (s.has(Flag.FREEZE_IMMUNE) && source.is(DamageTypeTags.IS_FREEZING)) {
                 event.setCanceled(true);
                 return;
             }
@@ -198,8 +206,9 @@ public final class EffectEvents {
         Player player = event.getEntity();
         if (player.level().isClientSide || event.getAmount() <= 0) return;
         Stats s = PlayerData.stats(player);
-        if (s.xp == 0) return;
-        double value = event.getAmount() * Stats.mul(s.xp);
+        double mul = Stats.mul(s.xp) * com.imcraft.profesiones.config.KitConfig.settings().multiplicador_experiencia_minecraft;
+        if (mul == 1.0) return;
+        double value = event.getAmount() * mul;
         int whole = (int) Math.floor(value);
         if (player.getRandom().nextDouble() < value - whole) whole++;
         event.setAmount(whole);

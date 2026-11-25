@@ -14,33 +14,29 @@ import java.util.function.Consumer;
  */
 public final class Books {
 
-    public static final int VOLUMES = 3;
+    public static final int VOLUMES = 5;
 
     /**
-     * @param bonusText texto del bono de CADA volumen
-     * @param craftItem (sin uso: los libros no se fabrican)
+     * @param bonusText texto del bono pequeño de CADA volumen
+     * @param craftItem sin uso (los libros no se fabrican)
      */
     public record Skill(String id, String name, String bonusText, String craftItem, Consumer<Book> bonus) {}
 
+    /**
+     * Un libro por habilidad (ver Skills). Cada volumen multiplica la experiencia de su rango de niveles
+     * (Vol. I: 0-1 x3, II: 2-3 x5, III: 4-5 x8, IV: 6-7 x12, V: 8-9 x16) y además da este bono pequeño.
+     */
     public static final List<Skill> SKILLS = List.of(
-            new Skill("combate", "Combate", "+5% daño cuerpo a cuerpo", "minecraft:iron_sword",
-                    b -> b.damage(0.05)),
-            new Skill("atletismo", "Atletismo", "+3% velocidad de movimiento", "minecraft:sugar",
-                    b -> b.speed(0.03)),
-            new Skill("primeros_auxilios", "Primeros auxilios", "+10% curación", "minecraft:glistering_melon_slice",
-                    b -> b.healing(0.10)),
-            new Skill("mineria", "Minería", "+10% velocidad minando con pico", "minecraft:iron_pickaxe",
-                    b -> b.pick(0.10)),
-            new Skill("tala", "Tala", "+10% velocidad talando con hacha", "minecraft:iron_axe",
-                    b -> b.axe(0.10)),
-            new Skill("agricultura", "Agricultura", "+10% probabilidad de cosecha doble", "minecraft:wheat",
-                    b -> b.crops(0.10)),
-            new Skill("pesca", "Pesca", "+10% probabilidad de pesca doble", "minecraft:fishing_rod",
-                    b -> b.fish(0.10)),
-            new Skill("nutricion", "Nutrición", "-5% hambre", "minecraft:bread",
-                    b -> b.hunger(-0.05)),
-            new Skill("resistencia", "Resistencia", "+1 corazón", "minecraft:shield",
-                    b -> b.health(2))
+            new Skill("combate", "Combate", "+2% daño cuerpo a cuerpo", "", b -> b.damage(0.02)),
+            new Skill("punteria", "Puntería", "+3% daño con proyectiles", "", b -> b.projectile(0.03)),
+            new Skill("mineria", "Minería", "+4% velocidad con pico", "", b -> b.pick(0.04)),
+            new Skill("tala", "Tala", "+4% velocidad con hacha", "", b -> b.axe(0.04)),
+            new Skill("agricultura", "Agricultura", "+3% cosecha doble", "", b -> b.crops(0.03)),
+            new Skill("pesca", "Pesca", "+3% pesca doble", "", b -> b.fish(0.03)),
+            new Skill("cocina", "Cocina", "-2% hambre", "", b -> b.hunger(-0.02)),
+            new Skill("primeros_auxilios", "Primeros auxilios", "+4% curación", "", b -> b.healing(0.04)),
+            new Skill("atletismo", "Atletismo", "+1% velocidad", "", b -> b.speed(0.01)),
+            new Skill("costura", "Costura", "+5% reparación al parchar", "", b -> b.repair(0.05))
     );
 
     private static final Map<String, Book> ALL = new LinkedHashMap<>();

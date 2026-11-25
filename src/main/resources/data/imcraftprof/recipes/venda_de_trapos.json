@@ -1,0 +1,7 @@
+{
+  "conditions": [ { "type": "forge:mod_loaded", "modid": "firstaid" } ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [ { "item": "imcraftprof:trapo" }, { "item": "imcraftprof:trapo" } ],
+  "result": { "item": "firstaid:bandage", "count": 1 }
+}

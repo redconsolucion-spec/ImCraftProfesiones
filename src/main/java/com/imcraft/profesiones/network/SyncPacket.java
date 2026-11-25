@@ -5,7 +5,9 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraftforge.network.NetworkEvent;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Supplier;
 
 /** Servidor -> cliente: profesión, rasgos y libros leídos del jugador. */
@@ -15,12 +17,17 @@ public final class SyncPacket {
     private final String profession;
     private final List<String> traits;
     private final List<String> books;
+    private final Map<String, Double> skills;
+    private final List<String> magazines;
 
-    public SyncPacket(boolean chosen, String profession, List<String> traits, List<String> books) {
+    public SyncPacket(boolean chosen, String profession, List<String> traits, List<String> books,
+                      Map<String, Double> skills, List<String> magazines) {
+        this.magazines = magazines;
         this.chosen = chosen;
         this.profession = profession;
         this.traits = traits;
         this.books = books;
+        this.skills = skills;
     }
 
     public SyncPacket(FriendlyByteBuf buf) {
@@ -28,6 +35,10 @@ public final class SyncPacket {
         this.profession = buf.readUtf(64);
         this.traits = readList(buf);
         this.books = readList(buf);
+        int n = Math.min(buf.readVarInt(), 64);
+        this.skills = new HashMap<>();
+        for (int i = 0; i < n; i++) skills.put(buf.readUtf(64), buf.readDouble());
+        this.magazines = readList(buf);
     }
 
     private static List<String> readList(FriendlyByteBuf buf) {
@@ -47,9 +58,16 @@ public final class SyncPacket {
         buf.writeUtf(profession, 64);
         writeList(buf, traits);
         writeList(buf, books);
+        buf.writeVarInt(skills.size());
+        skills.forEach((k, v) -> {
+            buf.writeUtf(k, 64);
+            buf.writeDouble(v);
+        });
+        writeList(buf, magazines);
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {
-        ClientCache.set(chosen, profession, traits, books);
+        ClientCache.set(chosen, profession, traits, books, skills);
+        ClientCache.magazines = new java.util.ArrayList<>(magazines);
     }
 }

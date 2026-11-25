@@ -1,6 +1,7 @@
 package com.imcraft.profesiones.server;
 
 import com.imcraft.profesiones.ImcraftProfesiones;
+import com.imcraft.profesiones.config.KitConfig;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
@@ -24,6 +25,10 @@ public final class CommonEvents {
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         PlayerData.forget(player);
+        // Personajes de versiones anteriores: darles los niveles iniciales de su profesión.
+        if (PlayerData.hasChosen(player) && !PlayerData.root(player).contains("skills")) {
+            SkillData.setStarting(player, PlayerData.profession(player));
+        }
         PlayerData.applyAttributes(player);
         PlayerData.sync(player);
         if (!PlayerData.hasChosen(player)) {
@@ -35,11 +40,16 @@ public final class CommonEvents {
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         PlayerData.forget(event.getEntity());
         EffectEvents.forget(event.getEntity());
+        SkillData.forget(event.getEntity());
+        RecipeLock.forget(event.getEntity());
     }
 
     @SubscribeEvent
     public static void onClone(PlayerEvent.Clone event) {
         PlayerData.copy(event.getOriginal(), event.getEntity());
+        if (event.isWasDeath() && event.getEntity() instanceof ServerPlayer player) {
+            PlayerData.onDeath(player);
+        }
     }
 
     @SubscribeEvent
@@ -53,6 +63,11 @@ public final class CommonEvents {
         PlayerData.sync(player);
         if (!PlayerData.hasChosen(player)) {
             PlayerData.openScreen(player);
+            if (!event.isEndConquered()) {
+                player.sendSystemMessage(Component.literal(
+                        "Así es como moriste. Si escribiste tu diario, léelo (Shift + clic derecho) para recuperar tu progreso.")
+                        .withStyle(ChatFormatting.GRAY));
+            }
         }
     }
 
@@ -62,6 +77,17 @@ public final class CommonEvents {
                 .executes(ctx -> info(ctx.getSource()))
                 .then(Commands.literal("elegir")
                         .executes(ctx -> choose(ctx.getSource())))
+                .then(Commands.literal("recargar")
+                        .requires(src -> src.hasPermission(2))
+                        .executes(ctx -> {
+                            String error = KitConfig.reload();
+                            if (error != null) {
+                                ctx.getSource().sendFailure(Component.literal("Error en imcraftprof-kits.json: " + error));
+                                return 0;
+                            }
+                            ctx.getSource().sendSuccess(() -> Component.literal("Kits recargados."), true);
+                            return 1;
+                        }))
                 .then(Commands.literal("exportar")
                         .requires(src -> src.hasPermission(2))
                         .executes(ctx -> IdExporter.export(ctx.getSource())))

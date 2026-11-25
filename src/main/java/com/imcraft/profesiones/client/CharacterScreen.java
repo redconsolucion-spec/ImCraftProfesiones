@@ -2,7 +2,11 @@ package com.imcraft.profesiones.client;
 
 import com.imcraft.profesiones.data.Books;
 import com.imcraft.profesiones.data.ClientCache;
+import com.imcraft.profesiones.data.Outfit;
+import com.imcraft.profesiones.outfit.OutfitHelper;
+import com.imcraft.profesiones.server.PlayerData;
 import com.imcraft.profesiones.data.Profession;
+import com.imcraft.profesiones.data.Skills;
 import com.imcraft.profesiones.data.Professions;
 import com.imcraft.profesiones.data.StatLines;
 import com.imcraft.profesiones.data.Trait;
@@ -31,8 +35,8 @@ public class CharacterScreen extends Screen {
 
     @Override
     protected void init() {
-        panelW = Math.min(360, this.width - 20);
-        panelH = Math.min(230, this.height - 20);
+        panelW = Math.min(470, this.width - 20);
+        panelH = Math.min(250, this.height - 20);
         left = (this.width - panelW) / 2;
         top = (this.height - panelH) / 2;
 
@@ -53,6 +57,7 @@ public class CharacterScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        Skills.Skill hoveredSkill = null;
         this.renderBackground(g);
         ClientDraw.panel(g, left, top, panelW, panelH);
         g.drawCenteredString(this.font, Component.literal("Mi personaje").withStyle(ChatFormatting.BOLD),
@@ -113,15 +118,77 @@ public class CharacterScreen extends Screen {
             }
         }
 
+        if (!ClientCache.magazines.isEmpty()) {
+            List<String> names = new java.util.ArrayList<>();
+            for (String id : ClientCache.magazines) {
+                var m = com.imcraft.profesiones.data.Magazines.get(id);
+                if (m != null) names.add(m.name());
+            }
+            MutableComponent mags = Component.literal("Recetas: ").withStyle(ChatFormatting.GRAY)
+                    .append(Component.literal(String.join(", ", names)).withStyle(ChatFormatting.LIGHT_PURPLE));
+            for (FormattedCharSequence line : this.font.split(mags, w)) {
+                g.drawString(this.font, line, x, y, 0xFFFFFFFF);
+                y += 10;
+            }
+        }
+
+        Outfit set = OutfitHelper.fullSet(this.minecraft.player);
+        if (set != null && !set.bonusText.isEmpty()) {
+            MutableComponent outfitLine = Component.literal("Ropa: ").withStyle(ChatFormatting.GRAY)
+                    .append(Component.literal(set.name + " completo").withStyle(ChatFormatting.GREEN));
+            for (FormattedCharSequence line : this.font.split(outfitLine, w)) {
+                g.drawString(this.font, line, x, y, 0xFFFFFFFF);
+                y += 10;
+            }
+        }
+
         y += 4;
-        g.drawString(this.font, "Estadísticas", x, y, ClientDraw.GOLD);
-        y += 12;
-        statsY = y;
-        statsH = top + panelH - 32 - y;
-        List<StatLines.Line> lines = StatLines.of(ClientCache.stats);
+        int colW = (w - 8) / 2;
+        int statsX = x + colW + 8;
+
+        // Habilidades (izquierda)
+        g.drawString(this.font, "Habilidades", x, y, ClientDraw.GOLD);
+        int sy = y + 12;
+        int bottom = top + panelH - 32;
+        float skillScale = (bottom - sy) < Skills.SKILLS.size() * 11 ? 0.8F : 1.0F;
+        int rowH = Math.round(11 * skillScale);
+        for (Skills.Skill skill : Skills.SKILLS) {
+            double xp = ClientCache.skills.getOrDefault(skill.id(), 0.0);
+            int lvl = Skills.level(xp);
+            ClientDraw.skillRow(g, this.font, skill.name(), lvl, Skills.progress(xp), x, sy, colW, skillScale,
+                    mouseX, mouseY, rowH);
+            if (mouseX >= x && mouseX < x + colW && mouseY >= sy && mouseY < sy + rowH) {
+                hoveredSkill = skill;
+            }
+            sy += rowH;
+        }
+
+        // Estadísticas (derecha)
+        g.drawString(this.font, "Estadísticas", statsX, y, ClientDraw.GOLD);
+        statsY = y + 12;
+        statsH = bottom - statsY;
+        List<StatLines.Line> lines = StatLines.of(PlayerData.stats(this.minecraft.player));
         statsContentH = lines.size() * 10;
         scroll = Math.max(0, Math.min(scroll, Math.max(0, statsContentH - statsH)));
-        ClientDraw.statLines(g, this.font, lines, x, statsY, w, statsH, scroll, 1.0F);
+        ClientDraw.statLines(g, this.font, lines, statsX, statsY, colW, statsH, scroll, 1.0F);
+
+        if (hoveredSkill != null) {
+            double xp = ClientCache.skills.getOrDefault(hoveredSkill.id(), 0.0);
+            int lvl = Skills.level(xp);
+            List<Component> tip = new java.util.ArrayList<>();
+            tip.add(Component.literal(hoveredSkill.name() + " — nivel " + lvl).withStyle(ChatFormatting.GOLD));
+            tip.add(Component.literal("Sube: " + hoveredSkill.howToLevel()).withStyle(ChatFormatting.GRAY));
+            tip.add(Component.literal("Cada nivel: " + hoveredSkill.perLevelText()).withStyle(ChatFormatting.GREEN));
+            if (lvl < Skills.MAX_LEVEL) {
+                tip.add(Component.literal("Progreso: " + Math.round(Skills.progress(xp) * 100) + "%").withStyle(ChatFormatting.GRAY));
+                int vol = Skills.bookVolumeForLevel(lvl);
+                boolean read = ClientCache.books.contains(hoveredSkill.id() + "_" + vol);
+                tip.add(Component.literal("Libro Vol. " + com.imcraft.profesiones.data.Books.roman(vol) + ": "
+                        + (read ? "leído (x" + Skills.BOOK_MULTIPLIER[vol - 1] + ")" : "no leído"))
+                        .withStyle(read ? ChatFormatting.AQUA : ChatFormatting.DARK_GRAY));
+            }
+            g.renderComponentTooltip(this.font, tip, mouseX, mouseY);
+        }
 
         super.render(g, mouseX, mouseY, partialTick);
     }

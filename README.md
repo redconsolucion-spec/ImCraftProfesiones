@@ -19,50 +19,176 @@ La elección se guarda en el jugador y se conserva al morir.
 
 En el juego, presiona **K** para abrir "Mi personaje": tu modelo en 3D, tu profesión, tus rasgos y todas tus estadísticas en números (por ejemplo, Daño +25% o Velocidad -15%). La tecla se cambia en **Opciones → Controles → ImCraft: Profesiones**.
 
+## Habilidades (como en PZ)
+
+Hay 10 habilidades con niveles del 0 al 10 que **suben practicando**. Cada nivel da un bono pequeño. La **tecla K** muestra tus niveles, y al pasar el mouse sobre una habilidad ves cómo se sube y qué libro te conviene.
+
+| Habilidad | Cómo sube | Bono por nivel | Si no tienes el nivel |
+|---|---|---|---|
+| Combate | Pelear cuerpo a cuerpo | +2% daño | Armas de hierro (nivel 2), diamante (4) y netherita (6) pegan a la mitad |
+| Puntería | Dañar con arcos, ballestas y armas de fuego | +3% daño con proyectiles | Con nivel 0-2 tus disparos hacen menos daño (70%-90%) |
+| Minería | Picar piedra y minerales | +5% velocidad con pico | Picas muy lento y **no suelta nada**: cobre 1, hierro y cuarzo 2, oro, redstone y lapislázuli 3, diamante y esmeralda 5, escombros ancestrales 7 |
+| Tala | Talar troncos | +5% velocidad con hacha | — |
+| Agricultura | Cosechar cultivos maduros | +3% cosecha doble | Con nivel 0-3 a veces arruinas la cosecha |
+| Pesca | Pescar | +3% pesca doble | Con nivel 0-2 a veces se escapa el pez |
+| Cocina | Cocinar comida en hornos y ahumadores | +1 de comida cada 4 niveles | — |
+| Primeros auxilios | Curarte | +3% curación | — |
+| Atletismo | Correr | +1% velocidad | — |
+| Costura | Rasgar y parchar ropa | +6% reparación | Con poco nivel, cada parche repara menos |
+
+Cada profesión empieza con algunos niveles: por ejemplo, Policía con Puntería 3, Granjero con Agricultura 3 y Herrero con Minería 3. Los niveles se ven al elegir la profesión. Los rasgos Aprendiz rápido y Aprendiz lento cambian cuánta experiencia ganas.
+
 ## Libros de habilidad
 
-Hay 27 libros: 9 habilidades con 3 volúmenes cada una. Se leen con **clic derecho durante 3 segundos** y dan un bono **permanente** que se suma a tus estadísticas.
+Hay 50 libros: 10 habilidades con 5 volúmenes cada una. Se leen con **clic derecho durante 3 segundos**. Cada volumen hace dos cosas:
 
-- Cada jugador puede leer cada libro una sola vez, y para leer el Vol. II hay que haber leído el Vol. I.
-- El libro **no se gasta**: lo puedes pasar a otro jugador.
-- Los bonos de los libros se conservan aunque un operador reinicie tu profesión.
+1. **Multiplica la experiencia** de su habilidad en un rango de niveles, como en PZ: Vol. I x3 (niveles 0-1), Vol. II x5 (2-3), Vol. III x8 (4-5), Vol. IV x12 (6-7) y Vol. V x16 (8-9).
+2. Da un **bono pequeño permanente**: por ejemplo, Minería +4% de velocidad con pico por volumen.
 
-| Habilidad | Bono por volumen |
-|---|---|
-| Combate | +5% daño cuerpo a cuerpo |
-| Atletismo | +3% velocidad de movimiento |
-| Primeros auxilios | +10% curación |
-| Minería | +10% velocidad minando con pico |
-| Tala | +10% velocidad talando con hacha |
-| Agricultura | +10% probabilidad de cosecha doble |
-| Pesca | +10% probabilidad de pesca doble |
-| Nutrición | -5% hambre |
-| Resistencia | +1 corazón |
+Cada jugador lee cada libro una vez, en orden (para el Vol. II hay que haber leído el Vol. I). Por defecto **no se gastan**; eso se cambia en los ajustes.
 
 **Dónde se consiguen:**
 - **Cofres:**
-  - Casas de aldea y minas abandonadas: Vol. I.
-  - Mazmorras, templos, puestos de saqueadores, barcos hundidos e iglús: Vol. I y II.
-  - Bibliotecas de fortalezas, mansiones y ciudades antiguas: Vol. II y III.
-- **Bibliotecario:**
-  - Aprendiz: Vol. I por 10 esmeraldas.
-  - Oficial: Vol. II por 20 esmeraldas.
-  - Experto: Vol. III por 32 esmeraldas.
+  - Edificios de The Lost Cities, casas de aldea y minas: Vol. I-II.
+  - Metro de Lost Cities, mazmorras, templos, saqueadores, barcos e iglús: Vol. II-III.
+  - Fortalezas, mansiones y ciudades antiguas: Vol. III-V.
+- **Bibliotecario:** aprendiz Vol. I, oficial Vol. II, experto Vol. III y maestro Vol. IV.
 - **Comerciante errante:** Vol. I y, a veces, Vol. II.
 
-Los libros **no se pueden fabricar**: solo se encuentran o se compran.
+Los libros **no se pueden fabricar**.
+
+## Recetas bloqueadas y revistas
+
+Como en PZ, **no sabes fabricar todo desde el inicio**. Si pones los materiales de una receta que no conoces, el resultado no aparece en la mesa ni en el inventario y un mensaje te dice qué te falta. Cada grupo se aprende **leyendo su revista** (clic derecho, 2 s) **o subiendo una habilidad**.
+
+| Recetas | Revista | O con |
+|---|---|---|
+| Herramientas, armas y armadura de hierro (y acero de Marbled's) | Herrería básica | Minería 3 |
+| Diamante y netherita (y titanio de Marbled's) | Herrería avanzada | Minería 6 |
+| TNT, vagoneta con TNT, cargas de fuego, cristal del End | Manual de explosivos | — |
+| Repetidor, comparador, pistones, observador, tolva, dispensador... | Electrónica para todos | — |
+| Pastel, tarta de calabaza, galletas, comida dorada, estofado | Buena cocina | Cocina 4 |
+| Ballesta y flechas espectrales | Revista de caza | Puntería 3 |
+| Vagonetas, rieles especiales, motores, ruedas y talleres de Vehicle Restored | Mecánica automotriz | — |
+| Morfina, analgésicos, inyecciones y desfibrilador de First Aid | Manual de medicina | Primeros auxilios 4 |
+| Mesas de armas de TaCZ | Revista de armas | Puntería 5 |
+
+- **Profesiones que ya saben recetas:**
+  - Herrero: herrería básica y avanzada.
+  - Obrero: herrería básica.
+  - Reparador: herrería básica y mecánica.
+  - Mecánico: mecánica.
+  - Ingeniero: explosivos y electrónica.
+  - Electricista: electrónica.
+  - Chef y Volteador de hamburguesas: cocina.
+  - Doctor y Enfermero: medicina.
+  - Policía: armas.
+  - Veterano: armas y explosivos.
+  - Guardabosques: caza.
+- **Dónde salen las revistas:** cofres de edificios de Lost Cities y casas de aldea.
+- **No se gastan** al leerlas (configurable). El **diario** también las anota, y por defecto se olvidan al morir.
+- **Todo es configurable** en `recetas_bloqueadas` dentro de `config/imcraftprof-kits.json`. Cada grupo tiene:
+  - `nombre`.
+  - `objetos`: IDs del objeto resultante. Acepta `*`, como `vehicle_restored:*_engine`, y tags con `#`.
+  - `revista`, `habilidad` y `nivel`.
+  - `necesita_ambos`: si es true, pide la revista **y** el nivel.
+- Para apagar todo: `"recetas_bloqueadas_activas": false` en `ajustes`.
+- El bloqueo funciona en la mesa de crafteo y en el inventario (2x2). Las mesas propias de otros mods, como la armería de TaCZ, tienen su propio sistema; por eso lo que se bloquea es **fabricar esas mesas**.
+
+## Diario de supervivencia y muerte
+
+Como en PZ, **al morir empiezas de cero**: vuelves a elegir profesión y rasgos, y pierdes las habilidades y los libros leídos. Para no perderlo todo existe el **Diario de supervivencia**, que funciona como Skill Recovery Journal:
+
+- **Receta:** libro + saco de tinta + pluma + cuero.
+- **Clic derecho (3 s):** anota tus niveles, los libros leídos y las revistas. Hazlo de vez en cuando.
+- **Shift + clic derecho (3 s):** lee el diario y recupera lo anotado. Úsalo después de morir.
+- Solo su dueño lo puede usar. Guárdalo en tu base: si mueres con él encima, se cae con tus cosas.
+
+## Ropa
+
+Hay 16 conjuntos de 4 piezas (cabeza, torso, piernas y pies): 7 variantes civiles y 9 de profesión. Funcionan como armadura ligera, y con **las 4 piezas del mismo conjunto, sin rasgar,** se activa su bono.
+
+- Cada profesión empieza con su ropa puesta.
+- Los zombies aparecen vestidos y a veces sueltan la ropa al morir.
+- También hay ropa, trapos y agujas en los cofres de los edificios de The Lost Cities y de las casas de aldea.
+- Con el mod Contagion, más armadura significa menos probabilidad de infectarse.
+
+| Conjunto | Piezas | Defensa (cabeza/torso/piernas/pies) | Bono con las 4 piezas |
+|---|---|---|---|
+| Sudadera | Gorra, Sudadera, Jeans, Tenis | 1/2/1/1 | — |
+| Casual | Gorra de béisbol, Playera blanca, Jeans claros, Tenis blancos | 1/1/1/1 | — |
+| Oficinista | Sombrero de vestir, Camisa y corbata, Pantalón de vestir, Zapatos de vestir | 1/1/1/1 | — |
+| Deportivo | Banda deportiva, Chamarra deportiva, Pants deportivo, Tenis deportivos | 0/2/1/1 | — |
+| Motociclista | Casco de moto, Chamarra de cuero, Jeans de motociclista, Botas de motociclista | 2/4/2/2 | -10% daño recibido |
+| Invierno | Gorro de invierno, Abrigo de invierno, Pantalón térmico, Botas de nieve | 1/3/2/1 | No te congelas en la nieve polvo |
+| Hawaiano | Sombrero de playa, Camisa hawaiana, Shorts, Sandalias | 1/1/1/0 | — |
+| Bombero | Casco de bombero, Chaquetón de bombero, Pantalón de bombero, Botas de bombero | 2/4/3/2 | -60% daño por fuego y -20% por explosiones |
+| Policía | Gorra de policía, Camisa de policía, Pantalón de policía, Botas de policía | 1/3/2/1 | +10% daño con proyectiles y -5% daño recibido |
+| Leñador | Gorro de lana, Camisa a cuadros, Jeans de trabajo, Botas de trabajo | 1/3/2/1 | +15% velocidad talando con hacha |
+| Chef | Gorro de chef, Filipina, Pantalón de cocina, Zapatos de cocina | 1/2/1/1 | La comida te llena +1 extra |
+| Granjero | Sombrero de paja, Camisa de granjero, Overol, Botas de hule | 1/2/2/1 | +15% probabilidad de cosecha doble |
+| Obrero | Casco de obra, Chaleco reflejante, Pantalón de obra, Botas con casquillo | 2/3/2/2 | -10% daño recibido y -20% daño por caída |
+| Mecánico | Gorra de mecánico, Overol de mecánico (parte de arriba), Overol de mecánico (pantalón), Botas de mecánico | 1/3/2/1 | +10% velocidad para romper bloques |
+| Médico | Gorro quirúrgico, Bata médica, Pantalón quirúrgico, Zapatos clínicos | 1/2/1/1 | Te curas un 15% más rápido |
+| Guardia | Gorra de guardia, Camisa de guardia, Pantalón de guardia, Botas de guardia | 1/3/2/1 | -8% daño recibido |
+
+### Rasgar y reparar (como en PZ)
+
+- **Rasgar:** con la prenda en la mano, mantén **Shift + clic derecho** durante 2 segundos. Te da trapos: cabeza 1, torso 3, piernas 2 y pies 1, menos si la prenda está gastada.
+- **Ropa rasgada:** con menos de 25% de estado, la prenda **no cuenta para el bono del conjunto**. El estado sale en su descripción.
+- **Reparar:** con una **aguja** en la mano, mantén **clic derecho** 2 segundos. Gasta **1 trapo + 1 hilo** y repara 20% de la prenda (más con tu nivel de Costura y sus libros) que tengas en la otra mano; si no tienes ninguna, la prenda puesta más dañada.
+- **Recetas:**
+  - Lana → 2 trapos.
+  - 2 trapos → 1 venda de First Aid (solo si First Aid está instalado).
+  - Hueso + pedernal → aguja.
+  - 2 pepitas de hierro → aguja.
+
+La aguja también aparece en cofres. El hilo es el hilo normal de Minecraft.
+
+Las texturas están en `src/main/resources/assets/imcraftprof/textures/models/armor/` (cómo se ve puesta) y en `textures/item/` (íconos). Puedes reemplazarlas por otras con el mismo nombre.
+
+## Kits configurables (`config/imcraftprof-kits.json`)
+
+La primera vez que abres el juego se crea este archivo con los kits por defecto. Edítalo y usa `/profesion recargar`. Los objetos de mods que no estén instalados se saltan sin error.
+
+- **`ajustes`:** como el sandbox de PZ:
+  - `multiplicador_experiencia`: experiencia de habilidades (1.0 normal, 2.0 doble).
+  - `multiplicador_experiencia_minecraft`: la barra verde de Minecraft.
+  - `multiplicador_bonos_libros` y `multiplicador_bonos_rasgos`: fuerza de los bonos.
+  - `libros_se_gastan`: si es true, el libro desaparece al leerlo.
+  - `bloqueos_por_nivel`: false para quitar los bloqueos de minerales, armas, cosechas y pesca.
+  - `diario_porcentaje`: cuánto recupera el diario (1.0 = todo).
+  - `morir_pierde_habilidades`, `morir_elige_profesion`, `morir_pierde_libros` y `morir_pierde_recetas`: qué se pierde al morir.
+  - `recetas_bloqueadas_activas` y `revistas_se_gastan`: recetas y revistas.
+- **`recetas_bloqueadas`:** grupos de recetas que hay que aprender (ver arriba).
+- **`todos`:** objetos para todas las profesiones. Por defecto: una cantimplora con agua purificada de Tough As Nails y una venda de First Aid.
+- **`profesiones`:** para cada profesión:
+  - `ropa`: conjunto de este mod (`civil`, `casual`, `oficinista`, `deportivo`, `motociclista`, `invierno`, `hawaiano`, `bombero`, `policia`, `lenador`, `chef`, `granjero`, `obrero`, `mecanico`, `medico`, `guardia`) o `""` para ninguno.
+  - `equipar`: piezas de cualquier mod que se ponen encima y reemplazan esa parte.
+  - `objetos`: lo que va al inventario. Cada objeto lleva `item`, `cantidad` y `nbt` opcional (mismo formato que `/give`).
+  - `revistas`: recetas que la profesión ya conoce.
+- **`ropa_zombies`:** con qué ropa aparecen los zombies y con qué peso (más peso = más común). Usa `ropa` para conjuntos de este mod o `piezas` para IDs de otros mods.
+
+Ejemplo de un arma de TaCZ con el cargador lleno:
+
+```json
+{ "item": "tacz:modern_kinetic_gun", "cantidad": 1,
+  "nbt": "{GunId:\"tacz:glock_17\",GunCurrentAmmoCount:17,GunFireMode:\"SEMI\",HasBulletInBarrel:1b}" }
+```
+
+Si actualizas el mod y quieres los kits nuevos por defecto, borra el archivo y se vuelve a crear.
 
 ## Compilar el .jar
 
 Opción A, en GitHub (sin instalar nada):
 1. Sube esta carpeta a un repositorio de GitHub.
 2. Ve a la pestaña **Actions**, abre "Compilar mod" y luego **Run workflow** (también se ejecuta solo con cada push).
-3. Cuando termine, descarga el artefacto **imcraftprof-jar**. Adentro está `imcraftprof-1.3.0.jar`.
+3. Cuando termine, descarga el artefacto **imcraftprof-jar**. Adentro está `imcraftprof-2.1.0.jar`.
 
 Opción B, en tu PC:
 1. Instala **Java 17** (JDK), por ejemplo Temurin 17.
 2. En esta carpeta ejecuta `gradlew build` en Windows, o `./gradlew build` en Mac o Linux.
-3. El mod queda en `build/libs/imcraftprof-1.3.0.jar`.
+3. El mod queda en `build/libs/imcraftprof-2.1.0.jar`.
 
 La primera compilación tarda varios minutos porque descarga Minecraft y Forge.
 
@@ -74,9 +200,10 @@ Pon el `.jar` en la carpeta `mods` **del cliente y del servidor**. Tiene que est
 
 | Comando | Quién | Qué hace |
 |---|---|---|
-| `/profesion` | Todos | Muestra tu profesión y tus rasgos |
+| `/profesion` | Todos | Muestra tu profesión, tus rasgos y tus libros (los niveles están en la tecla K) |
 | `/profesion elegir` | Todos | Abre de nuevo la pantalla si la cerraste sin elegir |
 | `/profesion reiniciar [jugadores]` | Operadores | Borra la elección y vuelve a abrir la pantalla |
+| `/profesion recargar` | Operadores | Vuelve a leer `config/imcraftprof-kits.json` sin reiniciar |
 | `/profesion exportar` | Operadores | Guarda en `imcraftprof_ids.txt` (carpeta del juego) los mods instalados y todos los IDs de objetos y criaturas |
 
 ## Profesiones y rasgos

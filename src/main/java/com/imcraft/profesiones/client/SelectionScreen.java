@@ -1,6 +1,9 @@
 package com.imcraft.profesiones.client;
 
 import com.imcraft.profesiones.data.ClientCache;
+import com.imcraft.profesiones.data.Outfit;
+import com.imcraft.profesiones.config.KitConfig;
+import com.imcraft.profesiones.outfit.OutfitHelper;
 import com.imcraft.profesiones.data.Profession;
 import com.imcraft.profesiones.data.Professions;
 import com.imcraft.profesiones.data.Rules;
@@ -155,7 +158,28 @@ public class SelectionScreen extends Screen {
                 sb.append(t != null ? t.name : p.freeTraits.get(i));
             }
         }
-        if (!p.kitText().isEmpty()) sb.append("\nEquipo inicial: ").append(p.kitText());
+        var start = com.imcraft.profesiones.data.Skills.startingLevels(p.id);
+        if (!start.isEmpty()) {
+            sb.append("\nHabilidades: ");
+            boolean firstSkill = true;
+            for (var skill : com.imcraft.profesiones.data.Skills.SKILLS) {
+                Integer lvl = start.get(skill.id());
+                if (lvl == null) continue;
+                if (!firstSkill) sb.append(", ");
+                sb.append(skill.name()).append(" ").append(lvl);
+                firstSkill = false;
+            }
+        }
+        List<String> mags = new ArrayList<>();
+        for (String id : KitConfig.kit(p.id).revistas) {
+            var m = com.imcraft.profesiones.data.Magazines.get(id);
+            if (m != null) mags.add(m.name());
+        }
+        if (!mags.isEmpty()) sb.append("\nYa sabe: ").append(String.join(", ", mags));
+        String items = KitConfig.itemsText(p.id);
+        if (!items.isEmpty()) sb.append("\nEquipo inicial: ").append(items);
+        String clothes = KitConfig.outfitText(p.id);
+        if (!clothes.isEmpty()) sb.append("\nRopa: ").append(clothes);
         return sb.toString();
     }
 
@@ -256,8 +280,14 @@ public class SelectionScreen extends Screen {
 
     // ------------------------------------------------------------ vista previa
 
+    private final Map<String, ItemStack[]> outfitCache = new HashMap<>();
+
+    private ItemStack[] outfitStacks(Profession p) {
+        return outfitCache.computeIfAbsent(p.id, KitConfig::outfit);
+    }
+
     private List<ItemStack> kitOf(Profession p) {
-        return kitCache.computeIfAbsent(p.id, id -> p.createKit());
+        return kitCache.computeIfAbsent(p.id, KitConfig::items);
     }
 
     /** Personaje con el equipo de la profesión + estadísticas en vivo. */
@@ -269,12 +299,19 @@ public class SelectionScreen extends Screen {
         ItemStack main = ClientDraw.pickMainHand(kit);
         ItemStack off = ClientDraw.pickOffHand(kit, main);
         int scale = Math.max(14, Math.min(48, (int) ((modelH - 8) / 2.1F)));
-        ClientDraw.player(g, previewX + previewW / 2, previewY + modelH, scale, mouseX, mouseY, main, off);
+        ItemStack[] clothes = outfitStacks(profession);
+        ClientDraw.player(g, previewX + previewW / 2, previewY + modelH, scale, mouseX, mouseY, main, off, clothes);
 
         // Línea separadora y estadísticas
         int sy = previewY + modelH + 3;
         g.fill(previewX + 4, sy, previewX + previewW - 4, sy + 1, 0xFF5A3A8A);
-        List<StatLines.Line> lines = StatLines.of(Stats.of(profession.id, chosen, ClientCache.books));
+        java.util.Map<String, Double> startXp = new java.util.HashMap<>();
+        com.imcraft.profesiones.data.Skills.startingLevels(profession.id).forEach((k, v) ->
+                startXp.put(k, com.imcraft.profesiones.data.Skills.xpForLevel(v)));
+        Stats preview = Stats.of(profession.id, chosen, ClientCache.books, startXp, 1.0, 1.0);
+        Outfit outfit = OutfitHelper.fullSet(clothes);
+        if (outfit != null) preview.add(outfit.mods); // empieza con su ropa completa puesta
+        List<StatLines.Line> lines = StatLines.of(preview);
         float textScale = previewW < 120 ? 0.7F : 0.8F;
         int visible = previewH - modelH - 6;
         statsContentH = Math.round(lines.size() * 10 * textScale);

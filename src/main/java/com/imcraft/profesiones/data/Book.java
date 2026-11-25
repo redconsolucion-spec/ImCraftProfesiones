@@ -18,6 +18,17 @@ public final class Book extends Modifiable<Book> {
         return skill.name() + " Vol. " + Books.roman(volume);
     }
 
+    /** Multiplicador de experiencia que da este volumen. */
+    public int xpMultiplier() {
+        return Skills.BOOK_MULTIPLIER[volume - 1];
+    }
+
+    /** Niveles en los que actúa: "0-1", "2-3"... */
+    public String levelRange() {
+        int from = (volume - 1) * 2;
+        return from + "-" + (from + 1);
+    }
+
     /** Id del volumen anterior, o null si es el Vol. I. */
     public String previousId() {
         return volume > 1 ? skill.id() + "_" + (volume - 1) : null;

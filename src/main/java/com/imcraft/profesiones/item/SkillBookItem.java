@@ -66,13 +66,19 @@ public class SkillBookItem extends Item {
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         if (!level.isClientSide && entity instanceof ServerPlayer player) {
-            PlayerData.readBook(player, book);
+            if (PlayerData.readBook(player, book)
+                    && com.imcraft.profesiones.config.KitConfig.settings().libros_se_gastan
+                    && !player.getAbilities().instabuild) {
+                stack.shrink(1);
+            }
         }
         return stack;
     }
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
+        tooltip.add(Component.literal("Experiencia de " + book.skill.name() + " x" + book.xpMultiplier()
+                + " en niveles " + book.levelRange()).withStyle(ChatFormatting.AQUA));
         tooltip.add(Component.literal(book.skill.bonusText() + " (permanente)").withStyle(ChatFormatting.GREEN));
         if (book.volume > 1) {
             tooltip.add(Component.literal("Requiere " + book.skill.name() + " Vol. " + Books.roman(book.volume - 1))

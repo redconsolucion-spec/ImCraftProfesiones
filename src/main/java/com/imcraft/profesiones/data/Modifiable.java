@@ -28,5 +28,6 @@ public abstract class Modifiable<T extends Modifiable<T>> {
     public T crops(double v) { mods.cropChance += v; return (T) this; }
     public T fish(double v) { mods.fishChance += v; return (T) this; }
     public T food(int v) { mods.extraFood += v; return (T) this; }
+    public T repair(double v) { mods.repair += v; return (T) this; }
     public T flag(Stats.Flag f) { mods.flags.add(f); return (T) this; }
 }

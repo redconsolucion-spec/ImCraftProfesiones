@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "tools",
+  "ingredients": [ { "item": "minecraft:bone" }, { "item": "minecraft:flint" } ],
+  "result": { "item": "imcraftprof:aguja", "count": 1 }
+}

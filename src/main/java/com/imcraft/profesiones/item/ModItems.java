@@ -3,6 +3,11 @@ package com.imcraft.profesiones.item;
 import com.imcraft.profesiones.ImcraftProfesiones;
 import com.imcraft.profesiones.data.Book;
 import com.imcraft.profesiones.data.Books;
+import com.imcraft.profesiones.data.Magazines;
+import com.imcraft.profesiones.data.Outfit;
+import com.imcraft.profesiones.data.Outfits;
+import com.imcraft.profesiones.outfit.NeedleItem;
+import com.imcraft.profesiones.outfit.OutfitArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraftforge.registries.DeferredRegister;
@@ -12,25 +17,57 @@ import net.minecraftforge.registries.RegistryObject;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Registro de objetos: un libro por habilidad y volumen ("libro_combate_1", ...). */
+/** Registro de objetos: libros de habilidad y ropa. */
 public final class ModItems {
 
     public static final DeferredRegister<Item> ITEMS =
             DeferredRegister.create(ForgeRegistries.ITEMS, ImcraftProfesiones.MODID);
 
+    /** Trapo: se obtiene rasgando ropa; sirve para parchar y para vendas. */
+    public static final RegistryObject<Item> TRAPO = ITEMS.register("trapo", () -> new Item(new Item.Properties()));
+    /** Aguja: repara ropa con trapo + hilo. */
+    public static final RegistryObject<Item> AGUJA = ITEMS.register("aguja",
+            () -> new NeedleItem(new Item.Properties().durability(64)));
+
+    /** Diario de supervivencia: guarda tu progreso para recuperarlo al morir. */
+    public static final RegistryObject<Item> DIARIO = ITEMS.register("diario",
+            () -> new JournalItem(new Item.Properties().stacksTo(1)));
+
+    /** Revistas: clave = id de la revista ("herreria"); el objeto es "revista_herreria". */
+    public static final Map<String, RegistryObject<Item>> MAGAZINES = new LinkedHashMap<>();
+
     /** Clave: id del libro ("combate_1"). */
     public static final Map<String, RegistryObject<Item>> BOOKS = new LinkedHashMap<>();
 
+    /** Clave: id del objeto de ropa ("ropa_bombero_torso"). */
+    public static final Map<String, RegistryObject<Item>> OUTFIT_PIECES = new LinkedHashMap<>();
+
     static {
         for (Book b : Books.all()) {
-            Rarity rarity = b.volume == 1 ? Rarity.COMMON : b.volume == 2 ? Rarity.UNCOMMON : Rarity.RARE;
+            Rarity rarity = b.volume <= 2 ? Rarity.COMMON : b.volume == 3 ? Rarity.UNCOMMON : b.volume == 4 ? Rarity.RARE : Rarity.EPIC;
             BOOKS.put(b.id, ITEMS.register("libro_" + b.id,
                     () -> new SkillBookItem(b, new Item.Properties().stacksTo(1).rarity(rarity))));
+        }
+        for (Magazines.Magazine m : Magazines.ALL) {
+            MAGAZINES.put(m.id(), ITEMS.register("revista_" + m.id(),
+                    () -> new MagazineItem(m, new Item.Properties().stacksTo(16))));
+        }
+        for (Outfit o : Outfits.all()) {
+            for (int i = 0; i < 4; i++) {
+                final int piece = i;
+                String id = o.itemId(piece);
+                OUTFIT_PIECES.put(id, ITEMS.register(id,
+                        () -> new OutfitArmorItem(o, piece, new Item.Properties())));
+            }
         }
     }
 
     public static Item book(String bookId) {
         return BOOKS.get(bookId).get();
+    }
+
+    public static Item outfitPiece(Outfit outfit, int piece) {
+        return OUTFIT_PIECES.get(outfit.itemId(piece)).get();
     }
 
     private ModItems() {}

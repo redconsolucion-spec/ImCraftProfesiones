@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:book" },
+    { "item": "minecraft:ink_sac" },
+    { "item": "minecraft:feather" },
+    { "item": "minecraft:leather" }
+  ],
+  "result": { "item": "imcraftprof:diario", "count": 1 }
+}

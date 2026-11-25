@@ -30,8 +30,19 @@ public class ImcraftProfesiones {
 
     private void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(ModItems.DIARIO);
+            event.accept(ModItems.TRAPO);
+            event.accept(ModItems.AGUJA);
+            for (var magazine : ModItems.MAGAZINES.values()) {
+                event.accept(magazine);
+            }
             for (var book : ModItems.BOOKS.values()) {
                 event.accept(book);
+            }
+        }
+        if (event.getTabKey() == CreativeModeTabs.COMBAT) {
+            for (var piece : ModItems.OUTFIT_PIECES.values()) {
+                event.accept(piece);
             }
         }
     }

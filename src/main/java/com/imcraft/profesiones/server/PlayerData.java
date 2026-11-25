@@ -4,6 +4,10 @@ import com.imcraft.profesiones.ImcraftProfesiones;
 import com.imcraft.profesiones.data.Book;
 import com.imcraft.profesiones.data.Books;
 import com.imcraft.profesiones.data.ClientCache;
+import com.imcraft.profesiones.data.Magazines;
+import com.imcraft.profesiones.data.Outfit;
+import com.imcraft.profesiones.config.KitConfig;
+import com.imcraft.profesiones.outfit.OutfitHelper;
 import com.imcraft.profesiones.data.Profession;
 import com.imcraft.profesiones.data.Professions;
 import com.imcraft.profesiones.data.Rules;
@@ -22,6 +26,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -56,6 +61,20 @@ public final class PlayerData {
         return p.getPersistentData().getCompound(KEY);
     }
 
+    /** Datos del mod guardados en el jugador (para SkillData). */
+    static CompoundTag root(Player p) {
+        return tag(p);
+    }
+
+    static void saveRoot(Player p, CompoundTag t) {
+        p.getPersistentData().put(KEY, t);
+        CACHE.remove(p.getUUID());
+    }
+
+    public static void invalidate(Player p) {
+        CACHE.remove(p.getUUID());
+    }
+
     public static boolean hasChosen(Player p) {
         return tag(p).getBoolean("chosen");
     }
@@ -79,6 +98,36 @@ public final class PlayerData {
         return out;
     }
 
+    /** Revistas leídas (recetas aprendidas). */
+    public static List<String> magazines(Player p) {
+        if (p.level().isClientSide) return ClientCache.magazines;
+        List<String> out = new ArrayList<>();
+        ListTag list = tag(p).getList("revistas", Tag.TAG_STRING);
+        for (int i = 0; i < list.size(); i++) out.add(list.getString(i));
+        return out;
+    }
+
+    public static boolean hasMagazine(Player p, String id) {
+        return magazines(p).contains(id);
+    }
+
+    /** Aprende revistas; devuelve cuántas eran nuevas. */
+    public static int learnMagazines(ServerPlayer p, List<String> ids) {
+        CompoundTag t = tag(p);
+        ListTag list = t.getList("revistas", Tag.TAG_STRING);
+        int added = 0;
+        for (String id : ids) {
+            StringTag tagId = StringTag.valueOf(id);
+            if (Magazines.get(id) != null && !list.contains(tagId)) {
+                list.add(tagId);
+                added++;
+            }
+        }
+        t.put("revistas", list);
+        p.getPersistentData().put(KEY, t);
+        return added;
+    }
+
     public static boolean hasBook(Player p, String bookId) {
         return books(p).contains(bookId);
     }
@@ -93,12 +142,52 @@ public final class PlayerData {
         return null;
     }
 
-    /** Llamado al terminar de leer un libro. */
-    public static void readBook(ServerPlayer p, Book book) {
+    /** Marca libros como leídos (desde el diario). Devuelve cuántos eran nuevos. */
+    public static int learnBooks(ServerPlayer p, ListTag ids) {
+        CompoundTag t = tag(p);
+        ListTag list = t.getList("books", Tag.TAG_STRING);
+        int added = 0;
+        for (int i = 0; i < ids.size(); i++) {
+            StringTag id = StringTag.valueOf(ids.getString(i));
+            if (Books.get(id.getAsString()) != null && !list.contains(id)) {
+                list.add(id);
+                added++;
+            }
+        }
+        t.put("books", list);
+        p.getPersistentData().put(KEY, t);
+        CACHE.remove(p.getUUID());
+        return added;
+    }
+
+    /**
+     * Reglas al morir (config "ajustes"): perder habilidades, libros y/o volver a elegir profesión.
+     * Se llama con el jugador nuevo, después de copiar los datos.
+     */
+    public static void onDeath(ServerPlayer p) {
+        KitConfig.Ajustes set = KitConfig.settings();
+        CompoundTag t = tag(p);
+        if (set.morir_pierde_libros) t.remove("books");
+        if (set.morir_pierde_recetas) t.remove("revistas");
+        if (set.morir_elige_profesion) {
+            t.putBoolean("chosen", false);
+            t.putString("profession", "");
+            t.remove("traits");
+            t.remove("skills");
+        }
+        p.getPersistentData().put(KEY, t);
+        CACHE.remove(p.getUUID());
+        if (set.morir_pierde_habilidades && !set.morir_elige_profesion) {
+            SkillData.setStarting(p, profession(p));
+        }
+    }
+
+    /** Llamado al terminar de leer un libro. Devuelve true si se aprendió. */
+    public static boolean readBook(ServerPlayer p, Book book) {
         String problem = bookProblem(p, book);
         if (problem != null) {
             p.displayClientMessage(Component.literal(problem).withStyle(ChatFormatting.YELLOW), true);
-            return;
+            return false;
         }
         CompoundTag t = tag(p);
         ListTag list = t.getList("books", Tag.TAG_STRING);
@@ -111,7 +200,9 @@ public final class PlayerData {
         p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6F, 1.4F);
         p.sendSystemMessage(Component.literal("Aprendiste ").withStyle(ChatFormatting.GRAY)
                 .append(Component.literal(book.displayName()).withStyle(ChatFormatting.GOLD))
-                .append(Component.literal(": " + book.skill.bonusText()).withStyle(ChatFormatting.GREEN)));
+                .append(Component.literal(": experiencia x" + book.xpMultiplier() + " en niveles " + book.levelRange()
+                        + " y " + book.skill.bonusText()).withStyle(ChatFormatting.GREEN)));
+        return true;
     }
 
     private static void write(Player p, boolean chosen, String profession, List<String> traits) {
@@ -139,18 +230,41 @@ public final class PlayerData {
 
     /** Estadísticas del jugador. En el cliente usa la copia sincronizada. */
     public static Stats stats(Player p) {
-        if (p.level().isClientSide) {
-            return ClientCache.stats;
+        Stats base = p.level().isClientSide
+                ? ClientCache.stats
+                : CACHE.computeIfAbsent(p.getUUID(), id -> {
+                    KitConfig.Ajustes set = KitConfig.settings();
+                    boolean chosen = hasChosen(p);
+                    return Stats.of(chosen ? profession(p) : "", chosen ? traits(p) : List.of(), books(p),
+                            SkillData.xpMap(p), set.multiplicador_bonos_rasgos, set.multiplicador_bonos_libros);
+                });
+        // Bono de la ropa: solo con el conjunto completo puesto.
+        Outfit set = OutfitHelper.fullSet(p);
+        if (set == null) return base;
+        Stats total = new Stats();
+        total.add(base);
+        total.add(set.mods);
+        return total;
+    }
+
+    /** Pone la ropa de la profesión en los espacios de armadura vacíos; el resto va al inventario. */
+    private static void dress(ServerPlayer p, ItemStack[] outfit) {
+        for (int i = 0; i < 4; i++) {
+            ItemStack piece = outfit[i];
+            if (piece.isEmpty()) continue;
+            EquipmentSlot slot = OutfitHelper.SLOTS[i];
+            if (p.getItemBySlot(slot).isEmpty()) {
+                p.setItemSlot(slot, piece);
+            } else {
+                ItemHandlerHelper.giveItemToPlayer(p, piece);
+            }
         }
-        return CACHE.computeIfAbsent(p.getUUID(), id -> hasChosen(p)
-                ? Stats.of(profession(p), traits(p), books(p))
-                : Stats.of("", List.of(), books(p)));
     }
 
     // ------------------------------------------------------------ acciones
 
     public static void sync(ServerPlayer p) {
-        Network.sendTo(p, new SyncPacket(hasChosen(p), profession(p), traits(p), books(p)));
+        Network.sendTo(p, new SyncPacket(hasChosen(p), profession(p), traits(p), books(p), SkillData.xpMap(p), magazines(p)));
     }
 
     public static void openScreen(ServerPlayer p) {
@@ -167,12 +281,18 @@ public final class PlayerData {
             return;
         }
         write(p, true, professionId, traitIds);
+        SkillData.setStarting(p, professionId);
+        learnMagazines(p, KitConfig.kit(professionId).revistas);
         applyAttributes(p);
         p.setHealth(p.getMaxHealth());
         sync(p);
 
         Profession prof = Professions.get(professionId);
-        for (ItemStack stack : prof.createKit()) {
+        dress(p, KitConfig.outfit(professionId));
+        for (ItemStack stack : KitConfig.items(professionId)) {
+            ItemHandlerHelper.giveItemToPlayer(p, stack);
+        }
+        for (ItemStack stack : KitConfig.commonItems()) {
             ItemHandlerHelper.giveItemToPlayer(p, stack);
         }
         p.sendSystemMessage(Component.literal("Ahora eres ").withStyle(ChatFormatting.GRAY)

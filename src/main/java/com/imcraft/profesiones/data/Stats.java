@@ -27,7 +27,9 @@ public final class Stats {
         /** Dormir provoca Lentitud y Fatiga minera. */
         INSOMNIA,
         /** Inmune a los rayos. */
-        LIGHTNING_IMMUNE
+        LIGHTNING_IMMUNE,
+        /** No se congela en nieve polvo. */
+        FREEZE_IMMUNE
     }
 
     // Atributos
@@ -55,34 +57,41 @@ public final class Stats {
     public double cropChance;     // probabilidad de cosecha doble
     public double fishChance;     // probabilidad de pesca doble
     public int extraFood;         // hambre extra al comer
+    public double repair;         // reparación extra de ropa (costura)
 
     public final EnumSet<Flag> flags = EnumSet.noneOf(Flag.class);
 
     public static final Stats EMPTY = new Stats();
 
     public void add(Stats o) {
-        attackDamage += o.attackDamage;
-        moveSpeed += o.moveSpeed;
-        maxHealth += o.maxHealth;
-        attackSpeed += o.attackSpeed;
-        luck += o.luck;
-        knockback += o.knockback;
-        damageTaken += o.damageTaken;
-        healing += o.healing;
-        fallDamage += o.fallDamage;
-        hunger += o.hunger;
-        xp += o.xp;
-        mining += o.mining;
-        pickSpeed += o.pickSpeed;
-        axeSpeed += o.axeSpeed;
-        fireDamage += o.fireDamage;
-        projectileDamage += o.projectileDamage;
-        explosionDamage += o.explosionDamage;
-        visibility += o.visibility;
-        damageVsMobs += o.damageVsMobs;
-        cropChance += o.cropChance;
-        fishChance += o.fishChance;
-        extraFood += o.extraFood;
+        addScaled(o, 1.0);
+    }
+
+    /** Suma otras estadísticas multiplicadas por f (las banderas se suman igual). */
+    public void addScaled(Stats o, double f) {
+        attackDamage += o.attackDamage * f;
+        moveSpeed += o.moveSpeed * f;
+        maxHealth += o.maxHealth * f;
+        attackSpeed += o.attackSpeed * f;
+        luck += o.luck * f;
+        knockback += o.knockback * f;
+        damageTaken += o.damageTaken * f;
+        healing += o.healing * f;
+        fallDamage += o.fallDamage * f;
+        hunger += o.hunger * f;
+        xp += o.xp * f;
+        mining += o.mining * f;
+        pickSpeed += o.pickSpeed * f;
+        axeSpeed += o.axeSpeed * f;
+        fireDamage += o.fireDamage * f;
+        projectileDamage += o.projectileDamage * f;
+        explosionDamage += o.explosionDamage * f;
+        visibility += o.visibility * f;
+        damageVsMobs += o.damageVsMobs * f;
+        cropChance += o.cropChance * f;
+        fishChance += o.fishChance * f;
+        repair += o.repair * f;
+        extraFood += (int) Math.round(o.extraFood * f);
         flags.addAll(o.flags);
     }
 
@@ -97,11 +106,22 @@ public final class Stats {
 
     /** Profesión + rasgos + libros leídos. */
     public static Stats of(String professionId, Collection<String> traitIds, Collection<String> bookIds) {
-        Stats s = of(professionId, traitIds);
+        return of(professionId, traitIds, bookIds, java.util.Map.of(), 1.0, 1.0);
+    }
+
+    /**
+     * Todo junto: profesión, rasgos (x traitMul), libros leídos (x bookMul) y niveles de habilidad.
+     * @param skillXp experiencia por habilidad
+     */
+    public static Stats of(String professionId, Collection<String> traitIds, Collection<String> bookIds,
+                           java.util.Map<String, Double> skillXp, double traitMul, double bookMul) {
+        Stats s = new Stats();
+        s.addScaled(of(professionId, traitIds), traitMul);
         for (String id : bookIds) {
             Book b = Books.get(id);
-            if (b != null) s.add(b.mods);
+            if (b != null) s.addScaled(b.mods, bookMul);
         }
+        s.add(Skills.statsFor(skillXp));
         return s;
     }
 

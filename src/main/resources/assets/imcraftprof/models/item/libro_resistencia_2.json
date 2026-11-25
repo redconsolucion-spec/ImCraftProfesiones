@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "imcraftprof:item/libro_resistencia",
-    "layer1": "imcraftprof:item/vol_2"
-  }
-}

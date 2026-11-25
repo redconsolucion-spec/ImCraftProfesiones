@@ -1,0 +1,147 @@
+package com.imcraft.profesiones.server;
+
+import com.imcraft.profesiones.ImcraftProfesiones;
+import com.imcraft.profesiones.config.KitConfig;
+import com.imcraft.profesiones.data.Magazines;
+import com.imcraft.profesiones.data.Skills;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.CraftingMenu;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.inventory.ResultContainer;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.LogicalSide;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.ForgeRegistries;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Pattern;
+
+/**
+ * Recetas bloqueadas al estilo PZ: en la mesa de crafteo y en el inventario, si no conoces la receta
+ * el resultado no aparece. Se aprende leyendo la revista o subiendo la habilidad.
+ */
+@Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID)
+public final class RecipeLock {
+
+    /** Último aviso por jugador (para no llenar la pantalla de mensajes). */
+    private static final Map<UUID, Long> LAST_HINT = new ConcurrentHashMap<>();
+
+    // ------------------------------------------------------------ coincidencias
+
+    /** ¿Este patrón ("mod:item", "mod:*_engine" o "#tag") coincide con el objeto? */
+    public static boolean matches(String pattern, ItemStack stack) {
+        if (pattern == null || pattern.isBlank()) return false;
+        if (pattern.startsWith("#")) {
+            ResourceLocation tag = ResourceLocation.tryParse(pattern.substring(1));
+            return tag != null && stack.is(TagKey.create(Registries.ITEM, tag));
+        }
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(stack.getItem());
+        if (id == null) return false;
+        String full = id.toString();
+        if (!pattern.contains("*")) return full.equals(pattern);
+        String regex = Pattern.quote(pattern).replace("*", "\\E.*\\Q");
+        return full.matches(regex);
+    }
+
+    /** La regla que impide a este jugador fabricar este objeto, o null si lo puede fabricar. */
+    @Nullable
+    public static KitConfig.RecipeRule blocking(Player player, ItemStack result) {
+        if (!KitConfig.settings().recetas_bloqueadas_activas || player.getAbilities().instabuild) return null;
+        List<KitConfig.RecipeRule> rules = KitConfig.get().recetas_bloqueadas;
+        if (rules == null) return null;
+        for (KitConfig.RecipeRule rule : rules) {
+            boolean applies = false;
+            for (String pattern : rule.objetos) {
+                if (matches(pattern, result)) {
+                    applies = true;
+                    break;
+                }
+            }
+            if (applies && !knows(player, rule)) return rule;
+        }
+        return null;
+    }
+
+    public static boolean knows(Player player, KitConfig.RecipeRule rule) {
+        boolean hasMagazine = rule.revista != null && !rule.revista.isBlank() && PlayerData.hasMagazine(player, rule.revista);
+        boolean hasSkill = rule.habilidad != null && !rule.habilidad.isBlank()
+                && SkillData.level(player, rule.habilidad) >= rule.nivel;
+        boolean needsMagazine = rule.revista != null && !rule.revista.isBlank();
+        boolean needsSkill = rule.habilidad != null && !rule.habilidad.isBlank();
+        if (!needsMagazine && !needsSkill) return true;
+        if (rule.necesita_ambos) return (!needsMagazine || hasMagazine) && (!needsSkill || hasSkill);
+        return hasMagazine || hasSkill;
+    }
+
+    /** "la revista «Herrería básica» o Minería 3". */
+    public static String requirementText(KitConfig.RecipeRule rule) {
+        List<String> parts = new ArrayList<>();
+        if (rule.revista != null && !rule.revista.isBlank()) {
+            Magazines.Magazine m = Magazines.get(rule.revista);
+            parts.add("la revista «" + (m != null ? m.name() : rule.revista) + "»");
+        }
+        if (rule.habilidad != null && !rule.habilidad.isBlank()) {
+            Skills.Skill s = Skills.get(rule.habilidad);
+            parts.add((s != null ? s.name() : rule.habilidad) + " " + rule.nivel);
+        }
+        return String.join(rule.necesita_ambos ? " y " : " o ", parts);
+    }
+
+    /** Reglas que desbloquea una revista (para su descripción). */
+    public static List<KitConfig.RecipeRule> rulesFor(String magazineId) {
+        List<KitConfig.RecipeRule> out = new ArrayList<>();
+        List<KitConfig.RecipeRule> rules = KitConfig.get().recetas_bloqueadas;
+        if (rules == null) return out;
+        for (KitConfig.RecipeRule r : rules) if (magazineId.equals(r.revista)) out.add(r);
+        return out;
+    }
+
+    // ------------------------------------------------------------ bloqueo en la mesa
+
+    @SubscribeEvent
+    public static void onTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || event.side != LogicalSide.SERVER) return;
+        if (!(event.player instanceof ServerPlayer player)) return;
+        AbstractContainerMenu menu = player.containerMenu;
+        if (!(menu instanceof CraftingMenu) && !(menu instanceof InventoryMenu)) return;
+        if (menu.slots.isEmpty()) return;
+        Slot resultSlot = menu.getSlot(0);
+        if (!(resultSlot.container instanceof ResultContainer result)) return;
+        ItemStack stack = result.getItem(0);
+        if (stack.isEmpty()) return;
+
+        KitConfig.RecipeRule rule = blocking(player, stack);
+        if (rule == null) return;
+        result.setItem(0, ItemStack.EMPTY);
+        menu.broadcastChanges();
+
+        long now = player.level().getGameTime();
+        Long last = LAST_HINT.get(player.getUUID());
+        if (last == null || now - last > 40) {
+            LAST_HINT.put(player.getUUID(), now);
+            player.displayClientMessage(Component.literal("No sabes fabricar esto (" + rule.nombre + "). Necesitas "
+                    + requirementText(rule) + ".").withStyle(ChatFormatting.YELLOW), true);
+        }
+    }
+
+    public static void forget(Player p) {
+        LAST_HINT.remove(p.getUUID());
+    }
+
+    private RecipeLock() {}
+}

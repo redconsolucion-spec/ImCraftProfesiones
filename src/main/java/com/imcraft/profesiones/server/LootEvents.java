@@ -3,6 +3,8 @@ package com.imcraft.profesiones.server;
 import com.imcraft.profesiones.ImcraftProfesiones;
 import com.imcraft.profesiones.data.Book;
 import com.imcraft.profesiones.data.Books;
+import com.imcraft.profesiones.data.Outfit;
+import com.imcraft.profesiones.data.Outfits;
 import com.imcraft.profesiones.item.ModItems;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
@@ -32,28 +34,40 @@ public final class LootEvents {
 
     /** Nivel de botín: 1 = Vol. I, 2 = Vol. I-II, 3 = Vol. II-III. */
     private static final Map<String, Integer> CHEST_TIERS = Map.ofEntries(
-            Map.entry("chests/village/village_plains_house", 1),
-            Map.entry("chests/village/village_desert_house", 1),
-            Map.entry("chests/village/village_savanna_house", 1),
-            Map.entry("chests/village/village_snowy_house", 1),
-            Map.entry("chests/village/village_taiga_house", 1),
-            Map.entry("chests/abandoned_mineshaft", 1),
-            Map.entry("chests/simple_dungeon", 2),
-            Map.entry("chests/desert_pyramid", 2),
-            Map.entry("chests/jungle_temple", 2),
-            Map.entry("chests/pillager_outpost", 2),
-            Map.entry("chests/shipwreck_supply", 2),
-            Map.entry("chests/igloo_chest", 2),
-            Map.entry("chests/stronghold_library", 3),
-            Map.entry("chests/woodland_mansion", 3),
-            Map.entry("chests/ancient_city", 3)
+            Map.entry("minecraft:chests/village/village_plains_house", 1),
+            Map.entry("minecraft:chests/village/village_desert_house", 1),
+            Map.entry("minecraft:chests/village/village_savanna_house", 1),
+            Map.entry("minecraft:chests/village/village_snowy_house", 1),
+            Map.entry("minecraft:chests/village/village_taiga_house", 1),
+            Map.entry("minecraft:chests/abandoned_mineshaft", 1),
+            Map.entry("minecraft:chests/simple_dungeon", 2),
+            Map.entry("minecraft:chests/desert_pyramid", 2),
+            Map.entry("minecraft:chests/jungle_temple", 2),
+            Map.entry("minecraft:chests/pillager_outpost", 2),
+            Map.entry("minecraft:chests/shipwreck_supply", 2),
+            Map.entry("minecraft:chests/igloo_chest", 2),
+            Map.entry("minecraft:chests/stronghold_library", 3),
+            Map.entry("minecraft:chests/woodland_mansion", 3),
+            Map.entry("minecraft:chests/ancient_city", 3),
+            // The Lost Cities: cofres de los edificios y de los túneles del metro
+            Map.entry("lostcities:chests/lostcitychest", 1),
+            Map.entry("lostcities:chests/raildungeonchest", 2)
+    );
+
+    /** Cofres donde además sale ropa, trapos y agujas (casas y edificios). */
+    private static final java.util.Set<String> CLOTHES_CHESTS = java.util.Set.of(
+            "minecraft:chests/village/village_plains_house",
+            "minecraft:chests/village/village_desert_house",
+            "minecraft:chests/village/village_savanna_house",
+            "minecraft:chests/village/village_snowy_house",
+            "minecraft:chests/village/village_taiga_house",
+            "lostcities:chests/lostcitychest"
     );
 
     @SubscribeEvent
     public static void onLootTableLoad(LootTableLoadEvent event) {
-        ResourceLocation name = event.getName();
-        if (!"minecraft".equals(name.getNamespace())) return;
-        Integer tier = CHEST_TIERS.get(name.getPath());
+        String name = event.getName().toString();
+        Integer tier = CHEST_TIERS.get(name);
         if (tier == null) return;
 
         LootPool.Builder pool = LootPool.lootPool()
@@ -63,23 +77,49 @@ public final class LootEvents {
         // Pesos: cuántos "tickets" tiene cada libro vs. no salir nada.
         int emptyWeight;
         switch (tier) {
-            case 1 -> {          // ~30 % de probabilidad de libro
-                addBooks(pool, 1, 1);
-                emptyWeight = 21;
-            }
-            case 2 -> {          // ~40 %
+            case 1 -> {          // ~30 % de probabilidad de libro: Vol. I-II
                 addBooks(pool, 1, 2);
                 addBooks(pool, 2, 1);
-                emptyWeight = 40;
+                emptyWeight = 70;
             }
-            default -> {         // ~60 %
+            case 2 -> {          // ~40 %: Vol. II-III
                 addBooks(pool, 2, 2);
                 addBooks(pool, 3, 1);
-                emptyWeight = 18;
+                emptyWeight = 45;
+            }
+            default -> {         // ~60 %: Vol. III-V
+                addBooks(pool, 3, 3);
+                addBooks(pool, 4, 2);
+                addBooks(pool, 5, 1);
+                emptyWeight = 40;
             }
         }
         pool.add(EmptyLootItem.emptyItem().setWeight(emptyWeight));
         event.getTable().addPool(pool.build());
+
+        // Ropa en casas y edificios (~45 % de probabilidad de una pieza)
+        if (CLOTHES_CHESTS.contains(name)) {
+            LootPool.Builder clothes = LootPool.lootPool()
+                    .name(ImcraftProfesiones.MODID + "_ropa")
+                    .setRolls(ConstantValue.exactly(1));
+            int clothesWeight = 0;
+            for (Outfit o : Outfits.all()) {
+                int w = "civil".equals(o.id) ? 3 : 1;
+                for (int i = 0; i < 4; i++) {
+                    clothes.add(LootItem.lootTableItem(ModItems.outfitPiece(o, i)).setWeight(w));
+                    clothesWeight += w;
+                }
+            }
+            for (var magazine : ModItems.MAGAZINES.values()) {
+                clothes.add(LootItem.lootTableItem(magazine.get()).setWeight(1));
+                clothesWeight += 1;
+            }
+            clothes.add(LootItem.lootTableItem(ModItems.TRAPO.get()).setWeight(6));
+            clothes.add(LootItem.lootTableItem(ModItems.AGUJA.get()).setWeight(3));
+            clothesWeight += 9;
+            clothes.add(EmptyLootItem.emptyItem().setWeight(clothesWeight * 6 / 5));
+            event.getTable().addPool(clothes.build());
+        }
     }
 
     private static void addBooks(LootPool.Builder pool, int volume, int weight) {
@@ -94,8 +134,9 @@ public final class LootEvents {
     public static void onVillagerTrades(VillagerTradesEvent event) {
         if (event.getType() != VillagerProfession.LIBRARIAN) return;
         add(event.getTrades().get(2), new BookOffer(1, 10, 6));   // Aprendiz: Vol. I
-        add(event.getTrades().get(3), new BookOffer(2, 20, 12));  // Oficial: Vol. II
-        add(event.getTrades().get(4), new BookOffer(3, 32, 20));  // Experto: Vol. III
+        add(event.getTrades().get(3), new BookOffer(2, 18, 12));  // Oficial: Vol. II
+        add(event.getTrades().get(4), new BookOffer(3, 26, 20));  // Experto: Vol. III
+        add(event.getTrades().get(5), new BookOffer(4, 36, 30));  // Maestro: Vol. IV
     }
 
     @SubscribeEvent

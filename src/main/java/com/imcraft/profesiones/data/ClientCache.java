@@ -14,20 +14,27 @@ public final class ClientCache {
     public static volatile String profession = "";
     public static volatile List<String> traits = new ArrayList<>();
     public static volatile List<String> books = new ArrayList<>();
+    public static volatile java.util.Map<String, Double> skills = new java.util.HashMap<>();
+    public static volatile List<String> magazines = new ArrayList<>();
     public static volatile Stats stats = Stats.EMPTY;
     /** El servidor pidió abrir la pantalla de selección. */
     public static volatile boolean pendingOpen = false;
 
-    public static void set(boolean isChosen, String prof, List<String> traitIds, List<String> bookIds) {
+    public static void set(boolean isChosen, String prof, List<String> traitIds, List<String> bookIds,
+                           java.util.Map<String, Double> skillXp) {
         chosen = isChosen;
         profession = prof;
         traits = new ArrayList<>(traitIds);
         books = new ArrayList<>(bookIds);
-        stats = isChosen ? Stats.of(prof, traitIds, bookIds) : Stats.of("", List.of(), bookIds);
+        skills = new java.util.HashMap<>(skillXp);
+        com.imcraft.profesiones.config.KitConfig.Ajustes set = com.imcraft.profesiones.config.KitConfig.settings();
+        stats = Stats.of(isChosen ? prof : "", isChosen ? traitIds : List.of(), bookIds, skillXp,
+                set.multiplicador_bonos_rasgos, set.multiplicador_bonos_libros);
     }
 
     public static void reset() {
-        set(false, "", List.of(), List.of());
+        set(false, "", List.of(), List.of(), java.util.Map.of());
+        magazines = new ArrayList<>();
         stats = Stats.EMPTY;
         pendingOpen = false;
     }

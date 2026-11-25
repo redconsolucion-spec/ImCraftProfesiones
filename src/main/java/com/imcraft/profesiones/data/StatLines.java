@@ -32,6 +32,7 @@ public final class StatLines {
         pct(out, "Daño a criaturas", s.damageVsMobs, true);
         pct(out, "Cosecha doble", s.cropChance, true);
         pct(out, "Pesca doble", s.fishChance, true);
+        pct(out, "Reparación de ropa", s.repair, true);
         if (s.extraFood != 0) out.add(new Line("Comida extra", "+" + s.extraFood, s.extraFood > 0));
         // Menos es mejor
         pct(out, "Daño recibido", s.damageTaken, false);
@@ -46,6 +47,7 @@ public final class StatLines {
         flag(out, s, Flag.BRAVE, "Inmune a ceguera", true);
         flag(out, s, Flag.ADRENALINE, "Adrenalina con poca vida", true);
         flag(out, s, Flag.LIGHTNING_IMMUNE, "Inmune a rayos", true);
+        flag(out, s, Flag.FREEZE_IMMUNE, "No te congelas", true);
         flag(out, s, Flag.WEAK_STOMACH, "Náusea al intoxicarte", false);
         flag(out, s, Flag.COWARD, "Debilidad al ser herido", false);
         flag(out, s, Flag.ASTHMA, "Asma al correr", false);

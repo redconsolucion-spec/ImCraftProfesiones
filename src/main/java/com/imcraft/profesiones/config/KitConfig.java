@@ -1,0 +1,398 @@
+package com.imcraft.profesiones.config;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import com.imcraft.profesiones.ImcraftProfesiones;
+import com.imcraft.profesiones.data.Outfit;
+import com.imcraft.profesiones.data.Outfits;
+import com.imcraft.profesiones.data.Professions;
+import com.imcraft.profesiones.outfit.OutfitHelper;
+import net.minecraft.nbt.TagParser;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraftforge.fml.loading.FMLPaths;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.io.Reader;
+import java.io.Writer;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Kits configurables: config/imcraftprof-kits.json.
+ * Si el archivo no existe se crea con los valores por defecto. Los objetos de mods que
+ * no estén instalados simplemente se saltan.
+ */
+public final class KitConfig {
+
+    // ------------------------------------------------------------ estructura del JSON
+
+    /** Un objeto: id, cantidad y NBT opcional (formato de /give). */
+    public static final class Entry {
+        public String item;
+        public int cantidad = 1;
+        public String nbt;
+
+        public Entry() {}
+
+        Entry(String item, int cantidad, String nbt) {
+            this.item = item;
+            this.cantidad = cantidad;
+            this.nbt = nbt;
+        }
+    }
+
+    /** Lo que recibe una profesión. */
+    public static final class Kit {
+        /** Conjunto de ropa de este mod ("civil", "bombero"...) o "" para ninguno. */
+        public String ropa = "";
+        /** Piezas de ropa/armadura de cualquier mod que se ponen encima (reemplazan esa parte). */
+        public List<Entry> equipar = new ArrayList<>();
+        /** Objetos que se dan al inventario. */
+        public List<Entry> objetos = new ArrayList<>();
+        /** Revistas que la profesión ya conoce (recetas aprendidas desde el inicio). */
+        public List<String> revistas = new ArrayList<>();
+    }
+
+    /**
+     * Un grupo de recetas bloqueadas. Se desbloquea leyendo la revista O teniendo el nivel de habilidad
+     * (o ambas cosas si "necesita_ambos" es true).
+     */
+    public static final class RecipeRule {
+        public String nombre = "";
+        /** IDs del objeto resultante. Acepta * (ej. "vehicle_restored:*_engine") y tags con # (ej. "#forge:tools"). */
+        public List<String> objetos = new ArrayList<>();
+        public String revista = "";
+        public String habilidad = "";
+        public int nivel = 0;
+        public boolean necesita_ambos = false;
+    }
+
+    /** Ropa con la que pueden aparecer los zombies. */
+    public static final class ZombieOutfit {
+        public int peso = 1;
+        /** Conjunto de este mod, o vacío si se usan "piezas". */
+        public String ropa = "";
+        /** IDs de piezas de otros mods (cabeza, torso, piernas, pies en cualquier orden). */
+        public List<String> piezas = new ArrayList<>();
+    }
+
+    /** Ajustes generales (como el sandbox de PZ). */
+    public static final class Ajustes {
+        /** Multiplica la experiencia de habilidades que ganan todos. */
+        public double multiplicador_experiencia = 1.0;
+        /** Multiplica la experiencia normal de Minecraft (la barra verde). */
+        public double multiplicador_experiencia_minecraft = 1.0;
+        /** Multiplica los bonos pequeños de los libros. */
+        public double multiplicador_bonos_libros = 1.0;
+        /** Multiplica los bonos de profesiones y rasgos. */
+        public double multiplicador_bonos_rasgos = 1.0;
+        /** Si es true, el libro desaparece al leerlo. */
+        public boolean libros_se_gastan = false;
+        /** Activa los bloqueos por nivel (minerales, armas, cosechas, pesca). */
+        public boolean bloqueos_por_nivel = true;
+        /** Parte de la experiencia anotada que recupera el diario (1.0 = toda). */
+        public double diario_porcentaje = 1.0;
+        /** Al morir: se pierden las habilidades. */
+        public boolean morir_pierde_habilidades = true;
+        /** Al morir: se vuelve a elegir profesión y rasgos (como un personaje nuevo de PZ). */
+        public boolean morir_elige_profesion = true;
+        /** Al morir: se olvidan los libros leídos. */
+        public boolean morir_pierde_libros = true;
+        /** Activa las recetas bloqueadas ("recetas_bloqueadas"). */
+        public boolean recetas_bloqueadas_activas = true;
+        /** Si es true, la revista desaparece al leerla. */
+        public boolean revistas_se_gastan = false;
+        /** Al morir: se olvidan las revistas leídas. */
+        public boolean morir_pierde_recetas = true;
+    }
+
+    public static final class Data {
+        public String _ayuda = "Edita este archivo y usa /profesion recargar. 'nbt' usa el formato de /give. "
+                + "Los objetos de mods no instalados se saltan.";
+        public Ajustes ajustes = new Ajustes();
+        public List<Entry> todos = new ArrayList<>();
+        public Map<String, Kit> profesiones = new LinkedHashMap<>();
+        public List<ZombieOutfit> ropa_zombies = new ArrayList<>();
+        public List<RecipeRule> recetas_bloqueadas = new ArrayList<>();
+    }
+
+    // ------------------------------------------------------------ carga
+
+    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
+    private static volatile Data data;
+
+    public static Path file() {
+        return FMLPaths.CONFIGDIR.get().resolve("imcraftprof-kits.json");
+    }
+
+    public static Data get() {
+        if (data == null) reload();
+        return data;
+    }
+
+    /** Lee el archivo (o lo crea). Devuelve un mensaje de error o null si todo bien. */
+    public static synchronized String reload() {
+        Path path = file();
+        try {
+            if (!Files.exists(path)) {
+                Data d = defaults();
+                try (Writer w = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
+                    GSON.toJson(d, w);
+                }
+                data = d;
+                return null;
+            }
+            try (Reader r = Files.newBufferedReader(path, StandardCharsets.UTF_8)) {
+                Data d = GSON.fromJson(r, Data.class);
+                data = d != null ? d : defaults();
+            }
+            return null;
+        } catch (Exception ex) {
+            ImcraftProfesiones.LOGGER.error("[ImCraft] No se pudo leer {}", path, ex);
+            if (data == null) data = defaults();
+            return ex.getMessage();
+        }
+    }
+
+    // ------------------------------------------------------------ consultas
+
+    public static Ajustes settings() {
+        Ajustes a = get().ajustes;
+        return a != null ? a : new Ajustes();
+    }
+
+    public static Kit kit(String professionId) {
+        Kit k = get().profesiones.get(professionId);
+        return k != null ? k : new Kit();
+    }
+
+    /** Convierte una entrada en ItemStack, o EMPTY si el objeto no existe. */
+    public static ItemStack toStack(Entry e) {
+        if (e == null || e.item == null) return ItemStack.EMPTY;
+        ResourceLocation id = ResourceLocation.tryParse(e.item);
+        if (id == null) return ItemStack.EMPTY;
+        Item item = ForgeRegistries.ITEMS.getValue(id);
+        if (item == null || item == Items.AIR) return ItemStack.EMPTY;
+        ItemStack stack = new ItemStack(item, Math.max(1, e.cantidad));
+        if (e.nbt != null && !e.nbt.isBlank()) {
+            try {
+                stack.setTag(TagParser.parseTag(e.nbt));
+            } catch (Exception ex) {
+                ImcraftProfesiones.LOGGER.warn("[ImCraft] NBT inválido para {}: {}", e.item, e.nbt);
+            }
+        }
+        return stack;
+    }
+
+    public static List<ItemStack> stacks(List<Entry> entries) {
+        List<ItemStack> out = new ArrayList<>();
+        if (entries == null) return out;
+        for (Entry e : entries) {
+            ItemStack s = toStack(e);
+            if (!s.isEmpty()) out.add(s);
+        }
+        return out;
+    }
+
+    /** Objetos al inventario de una profesión (sin contar la ropa). */
+    public static List<ItemStack> items(String professionId) {
+        return stacks(kit(professionId).objetos);
+    }
+
+    /** Objetos que reciben todas las profesiones. */
+    public static List<ItemStack> commonItems() {
+        return stacks(get().todos);
+    }
+
+    /**
+     * Ropa completa de la profesión: 4 espacios (cabeza, torso, piernas, pies).
+     * Primero el conjunto de este mod y encima las piezas de "equipar".
+     */
+    public static ItemStack[] outfit(String professionId) {
+        ItemStack[] slots = {ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY};
+        Kit k = kit(professionId);
+        Outfit own = Outfits.get(k.ropa);
+        if (own != null) {
+            for (int i = 0; i < 4; i++) slots[i] = OutfitHelper.piece(own, i);
+        }
+        for (ItemStack s : stacks(k.equipar)) {
+            int i = slotIndex(LivingEntity.getEquipmentSlotForItem(s));
+            if (i >= 0) slots[i] = s;
+        }
+        return slots;
+    }
+
+    public static int slotIndex(EquipmentSlot slot) {
+        for (int i = 0; i < 4; i++) if (OutfitHelper.SLOTS[i] == slot) return i;
+        return -1;
+    }
+
+    /** Nombre corto de la ropa para la descripción. */
+    public static String outfitText(String professionId) {
+        Kit k = kit(professionId);
+        Outfit own = Outfits.get(k.ropa);
+        List<ItemStack> extra = stacks(k.equipar);
+        if (own != null && extra.isEmpty()) {
+            return own.name + (own.bonusText.isEmpty() ? "" : " (" + own.bonusText + ")");
+        }
+        List<String> names = new ArrayList<>();
+        for (ItemStack s : outfit(professionId)) if (!s.isEmpty()) names.add(s.getHoverName().getString());
+        return String.join(", ", names);
+    }
+
+    public static String itemsText(String professionId) {
+        List<String> names = new ArrayList<>();
+        for (ItemStack s : items(professionId)) {
+            names.add((s.getCount() > 1 ? s.getCount() + " " : "") + s.getHoverName().getString());
+        }
+        return String.join(", ", names);
+    }
+
+    // ------------------------------------------------------------ valores por defecto
+
+    private static Entry e(String item, int count) {
+        return new Entry(item, count, null);
+    }
+
+    private static Entry gun(String gunId, int ammo, String mode) {
+        return new Entry("tacz:modern_kinetic_gun", 1,
+                "{GunId:\"" + gunId + "\",GunCurrentAmmoCount:" + ammo + ",GunFireMode:\"" + mode + "\",HasBulletInBarrel:1b}");
+    }
+
+    private static Kit make(String ropa, Entry... objetos) {
+        Kit k = new Kit();
+        k.ropa = ropa;
+        k.objetos.addAll(List.of(objetos));
+        return k;
+    }
+
+    private static ZombieOutfit zo(int peso, String ropa, String... piezas) {
+        ZombieOutfit z = new ZombieOutfit();
+        z.peso = peso;
+        z.ropa = ropa;
+        z.piezas.addAll(List.of(piezas));
+        return z;
+    }
+
+    private static String[] set(String prefix) {
+        return new String[]{prefix + "_helmet", prefix + "_chestplate", prefix + "_leggings", prefix + "_boots"};
+    }
+
+    public static Data defaults() {
+        Data d = new Data();
+        // Todos empiezan con agua y una venda, como en PZ.
+        d.todos.add(e("toughasnails:leather_purified_water_canteen", 1));
+        d.todos.add(e("firstaid:bandage", 1));
+
+        Map<String, Kit> p = d.profesiones;
+        p.put("desempleado", make("casual", e("minecraft:bread", 2)));
+        p.put("bombero", make("bombero", e("minecraft:stone_axe", 1), e("minecraft:water_bucket", 1)));
+        p.put("policia", make("policia", gun("tacz:glock_17", 17, "SEMI"), e("firstaid:bandage", 1)));
+        p.put("guardabosques", make("lenador", e("minecraft:stone_axe", 1), e("minecraft:compass", 1), e("minecraft:bread", 4)));
+        p.put("obrero", make("obrero", e("minecraft:stone_pickaxe", 1), e("minecraft:torch", 16)));
+        p.put("guardia", make("guardia", e("minecraft:shield", 1), e("minecraft:torch", 16)));
+        p.put("carpintero", make("obrero", e("minecraft:oak_planks", 32), e("minecraft:crafting_table", 1)));
+        p.put("ladron", make("deportivo", e("minecraft:apple", 4)));
+        p.put("chef", make("chef", e("minecraft:smoker", 1), e("minecraft:beef", 4)));
+        p.put("reparador", make("mecanico", e("vehicle_restored:hammer", 1), e("minecraft:iron_ingot", 6)));
+        p.put("granjero", make("granjero", e("minecraft:stone_hoe", 1), e("minecraft:wheat_seeds", 16), e("minecraft:bone_meal", 8)));
+        p.put("pescador", make("lenador", e("minecraft:fishing_rod", 1), e("minecraft:cooked_cod", 2)));
+        p.put("doctor", make("medico", e("firstaid:bandage", 4), e("firstaid:painkillers", 2), e("firstaid:morphine", 1)));
+        p.put("enfermero", make("medico", e("firstaid:bandage", 3), e("firstaid:plaster", 3),
+                new Entry("minecraft:potion", 1, "{Potion:\"minecraft:healing\"}")));
+        Kit veterano = make("civil", gun("tacz:m1911", 7, "SEMI"), e("minecraft:iron_sword", 1));
+        for (String id : set("marbledsarsenal:desert_military_armor")) veterano.equipar.add(e(id, 1));
+        p.put("veterano", veterano);
+        p.put("lenador", make("lenador", e("minecraft:iron_axe", 1)));
+        p.put("instructor", make("deportivo", e("minecraft:apple", 4), e("toughasnails:purified_water_bottle", 2)));
+        p.put("hamburguesas", make("chef", e("minecraft:cooked_beef", 4)));
+        p.put("electricista", make("obrero", e("minecraft:redstone", 32), e("minecraft:repeater", 4)));
+        p.put("ingeniero", make("obrero", e("minecraft:piston", 4), e("minecraft:redstone", 16), e("minecraft:tnt", 2)));
+        p.put("herrero", make("mecanico", e("minecraft:iron_ingot", 8), e("minecraft:anvil", 1)));
+        p.put("mecanico", make("mecanico", e("vehicle_restored:wrench", 1), e("vehicle_restored:jerry_can", 1)));
+        // Revistas que cada profesión ya conoce
+        know(p, "herrero", "herreria", "herreria_avanzada");
+        know(p, "reparador", "herreria", "mecanica");
+        know(p, "mecanico", "mecanica");
+        know(p, "ingeniero", "explosivos", "electronica");
+        know(p, "electricista", "electronica");
+        know(p, "chef", "cocina");
+        know(p, "hamburguesas", "cocina");
+        know(p, "doctor", "medicina");
+        know(p, "enfermero", "medicina");
+        know(p, "policia", "armas");
+        know(p, "veterano", "armas", "explosivos");
+        know(p, "guardabosques", "caza");
+        know(p, "obrero", "herreria");
+
+        // Cualquier profesión que falte en el archivo usa la ropa por defecto y nada más.
+        for (var prof : Professions.all()) {
+            p.computeIfAbsent(prof.id, id -> make(Outfits.forProfession(id).id));
+        }
+
+        // Zombies: los civiles son los más comunes; militares, antimotines y hazmat son raros.
+        for (Outfit o : Outfits.all()) d.ropa_zombies.add(zo(o.zombieWeight, o.id));
+        d.ropa_zombies.add(zo(3, "", set("marbledsarsenal:desert_military_armor")));
+        d.ropa_zombies.add(zo(2, "", set("marbledsarsenal:riot_armor")));
+        d.ropa_zombies.add(zo(1, "", set("marbledsarsenal:swat_armor")));
+        d.ropa_zombies.add(zo(1, "", set("marbledsarsenal:hazmat_armor")));
+
+        // Recetas bloqueadas (como las revistas de PZ)
+        d.recetas_bloqueadas.add(rule("Herramientas, armas y armadura de hierro", "herreria", "mineria", 3,
+                "minecraft:iron_pickaxe", "minecraft:iron_axe", "minecraft:iron_shovel", "minecraft:iron_hoe",
+                "minecraft:iron_sword", "minecraft:iron_helmet", "minecraft:iron_chestplate",
+                "minecraft:iron_leggings", "minecraft:iron_boots", "mcore:steel_*"));
+        d.recetas_bloqueadas.add(rule("Herramientas, armas y armadura de diamante y netherita", "herreria_avanzada", "mineria", 6,
+                "minecraft:diamond_pickaxe", "minecraft:diamond_axe", "minecraft:diamond_shovel", "minecraft:diamond_hoe",
+                "minecraft:diamond_sword", "minecraft:diamond_helmet", "minecraft:diamond_chestplate",
+                "minecraft:diamond_leggings", "minecraft:diamond_boots", "mcore:titanium_*"));
+        d.recetas_bloqueadas.add(rule("Explosivos", "explosivos", "", 0,
+                "minecraft:tnt", "minecraft:tnt_minecart", "minecraft:fire_charge", "minecraft:end_crystal"));
+        d.recetas_bloqueadas.add(rule("Mecanismos de redstone", "electronica", "", 0,
+                "minecraft:repeater", "minecraft:comparator", "minecraft:piston", "minecraft:sticky_piston",
+                "minecraft:observer", "minecraft:daylight_detector", "minecraft:redstone_lamp",
+                "minecraft:dispenser", "minecraft:dropper", "minecraft:hopper"));
+        d.recetas_bloqueadas.add(rule("Comida elaborada", "cocina", "cocina", 4,
+                "minecraft:cake", "minecraft:pumpkin_pie", "minecraft:cookie", "minecraft:golden_carrot",
+                "minecraft:golden_apple", "minecraft:rabbit_stew"));
+        d.recetas_bloqueadas.add(rule("Ballestas y flechas especiales", "caza", "punteria", 3,
+                "minecraft:crossbow", "minecraft:spectral_arrow"));
+        d.recetas_bloqueadas.add(rule("Vagonetas, rieles y piezas de vehículos", "mecanica", "", 0,
+                "minecraft:minecart", "minecraft:powered_rail", "minecraft:detector_rail", "minecraft:activator_rail",
+                "vehicle_restored:*_engine", "vehicle_restored:*_wheel", "vehicle_restored:workstation",
+                "vehicle_restored:advanced_workshop", "vehicle_restored:vehicle_crate", "vehicle_restored:jerry_can"));
+        d.recetas_bloqueadas.add(rule("Medicinas de First Aid", "medicina", "primeros_auxilios", 4,
+                "firstaid:morphine", "firstaid:morphine_injector", "firstaid:painkillers",
+                "firstaid:adrenaline_injector", "firstaid:defibrillator"));
+        d.recetas_bloqueadas.add(rule("Mesas de armas de TaCZ", "armas", "punteria", 5,
+                "tacz:gun_smith_table", "tacz:workbench_a", "tacz:workbench_b", "tacz:workbench_c"));
+        return d;
+    }
+
+    private static void know(Map<String, Kit> p, String profession, String... magazines) {
+        Kit k = p.get(profession);
+        if (k != null) k.revistas.addAll(List.of(magazines));
+    }
+
+    private static RecipeRule rule(String name, String magazine, String skill, int level, String... items) {
+        RecipeRule r = new RecipeRule();
+        r.nombre = name;
+        r.revista = magazine;
+        r.habilidad = skill;
+        r.nivel = level;
+        r.objetos.addAll(List.of(items));
+        return r;
+    }
+
+    private KitConfig() {}
+}

@@ -44,22 +44,42 @@ public final class ClientDraw {
      */
     public static void player(GuiGraphics g, int cx, int feet, int scale, int mouseX, int mouseY,
                               ItemStack mainHand, ItemStack offHand) {
+        player(g, cx, feet, scale, mouseX, mouseY, mainHand, offHand, null);
+    }
+
+    /**
+     * Dibuja al jugador local mirando al ratón. Los objetos y la ropa que se pasen se
+     * ponen solo durante el dibujo (no cambia tu inventario real).
+     *
+     * @param armor 4 piezas (cabeza, torso, piernas, pies) o null para dejar la armadura real
+     */
+    public static void player(GuiGraphics g, int cx, int feet, int scale, int mouseX, int mouseY,
+                              ItemStack mainHand, ItemStack offHand, ItemStack[] armor) {
         LocalPlayer p = Minecraft.getInstance().player;
         if (p == null) return;
-        ItemStack oldMain = p.getItemBySlot(EquipmentSlot.MAINHAND);
-        ItemStack oldOff = p.getItemBySlot(EquipmentSlot.OFFHAND);
-        boolean swap = mainHand != null || offHand != null;
+        EquipmentSlot[] slots = {EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND,
+                EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET};
+        ItemStack[] wanted = new ItemStack[6];
+        if (mainHand != null || offHand != null) {
+            wanted[0] = mainHand != null ? mainHand : ItemStack.EMPTY;
+            wanted[1] = offHand != null ? offHand : ItemStack.EMPTY;
+        }
+        if (armor != null) {
+            for (int i = 0; i < 4; i++) wanted[2 + i] = armor[i] != null ? armor[i] : ItemStack.EMPTY;
+        }
+        ItemStack[] old = new ItemStack[6];
         try {
-            if (swap) {
-                p.setItemSlot(EquipmentSlot.MAINHAND, mainHand != null ? mainHand : ItemStack.EMPTY);
-                p.setItemSlot(EquipmentSlot.OFFHAND, offHand != null ? offHand : ItemStack.EMPTY);
+            for (int i = 0; i < 6; i++) {
+                if (wanted[i] != null) {
+                    old[i] = p.getItemBySlot(slots[i]);
+                    p.setItemSlot(slots[i], wanted[i]);
+                }
             }
             InventoryScreen.renderEntityInInventoryFollowsMouse(g, cx, feet, scale,
                     (float) (cx - mouseX), (float) (feet - scale * 1.65F - mouseY), p);
         } finally {
-            if (swap) {
-                p.setItemSlot(EquipmentSlot.MAINHAND, oldMain);
-                p.setItemSlot(EquipmentSlot.OFFHAND, oldOff);
+            for (int i = 0; i < 6; i++) {
+                if (old[i] != null) p.setItemSlot(slots[i], old[i]);
             }
         }
     }
@@ -87,6 +107,34 @@ public final class ClientDraw {
             if (s != main) return s;
         }
         return ItemStack.EMPTY;
+    }
+
+    /** Una fila de habilidad: nombre, "Nv X" y una barra de 10 segmentos con el avance. */
+    public static void skillRow(GuiGraphics g, Font font, String name, int level, double progress,
+                                int x, int y, int w, float scale, int mouseX, int mouseY, int rowH) {
+        if (mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + rowH) {
+            g.fill(x - 1, y - 1, x + w, y + rowH - 1, 0x30FFFFFF);
+        }
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(scale, scale, 1F);
+        g.drawString(font, name, 0, 0, level > 0 ? 0xFFDDDDDD : 0xFF999999);
+        g.pose().popPose();
+        int barW = 50;
+        int bx = x + w - barW;
+        int by = y + Math.round(2 * scale);
+        int seg = barW / 10;
+        for (int i = 0; i < 10; i++) {
+            int sx = bx + i * seg;
+            int color = i < level ? 0xFF55CC55 : 0xFF333333;
+            g.fill(sx, by, sx + seg - 1, by + 5, color);
+            if (i == level && level < 10) {
+                int fillW = (int) Math.round((seg - 1) * progress);
+                if (fillW > 0) g.fill(sx, by, sx + fillW, by + 5, 0xFF2E7D32);
+            }
+        }
+        String lv = String.valueOf(level);
+        g.drawString(font, lv, bx - font.width(lv) - 3, y, GOLD);
     }
 
     /**
