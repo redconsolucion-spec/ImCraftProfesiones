@@ -16,6 +16,10 @@ public final class ClientCache {
     public static volatile List<String> books = new ArrayList<>();
     public static volatile java.util.Map<String, Double> skills = new java.util.HashMap<>();
     public static volatile List<String> magazines = new ArrayList<>();
+    /** Aviso de receta bloqueada (se dibuja dentro de la mesa de crafteo). */
+    public static volatile String lockName = "";
+    public static volatile String lockRequirement = "";
+    public static volatile long lockUntil = 0;
     public static volatile Stats stats = Stats.EMPTY;
     /** El servidor pidió abrir la pantalla de selección. */
     public static volatile boolean pendingOpen = false;

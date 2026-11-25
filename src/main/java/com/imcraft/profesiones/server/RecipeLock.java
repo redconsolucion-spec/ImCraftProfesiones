@@ -4,6 +4,8 @@ import com.imcraft.profesiones.ImcraftProfesiones;
 import com.imcraft.profesiones.config.KitConfig;
 import com.imcraft.profesiones.data.Magazines;
 import com.imcraft.profesiones.data.Skills;
+import com.imcraft.profesiones.network.LockHintPacket;
+import com.imcraft.profesiones.network.Network;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -130,12 +132,12 @@ public final class RecipeLock {
         result.setItem(0, ItemStack.EMPTY);
         menu.broadcastChanges();
 
+        // El aviso se dibuja dentro de la ventana de la mesa (ver ClientEvents); se repite cada medio segundo.
         long now = player.level().getGameTime();
         Long last = LAST_HINT.get(player.getUUID());
-        if (last == null || now - last > 40) {
+        if (last == null || now - last >= 10) {
             LAST_HINT.put(player.getUUID(), now);
-            player.displayClientMessage(Component.literal("No sabes fabricar esto (" + rule.nombre + "). Necesitas "
-                    + requirementText(rule) + ".").withStyle(ChatFormatting.YELLOW), true);
+            Network.sendTo(player, new LockHintPacket(rule.nombre, requirementText(rule)));
         }
     }
 
