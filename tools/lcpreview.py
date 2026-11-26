@@ -131,7 +131,9 @@ def iso_img(g, W, D, ymin, ymax, s=None):
 
 def sheet(bd, g):
     s = bd.s
-    W, D = s.W, s.D
+    if g.W != s.FW:
+        g = lcgen.frame(s, g)
+    W, D = s.FW, s.FD
     ys = [p[1] for p in g.b]
     iso = iso_img(g, W, D, min(ys), max(ys))
     plans = []

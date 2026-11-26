@@ -17,47 +17,6 @@ B = planos.Building
 
 # ====================================================================== planos propios (comisaría, hospital chico)
 
-def plan_policia():
-    b = B("policia", "Estación de policía", 1, 1, "Poco común", "Cuarzo liso con franjas azules",
-          "Recepción, celdas, oficinas; sótano con armería y evidencias.", "")
-    f = b.floor("Sótano: armería y evidencias")
-    f.room(1, 1, 6, 14, "Archivo", "bodega").room(7, 1, 14, 7, "Armería", "especial").room(7, 8, 14, 14, "Evidencias", "bodega")
-    f.door(6, 10, "E").door(10, 7, "S").door(6, 4, "E")
-    f.stair(1, 1, 2, 2)
-    f.row("A", 14, 1, 14, 6).row("R", 8, 1, 12, 1).f("X", (13, 1)).f("C", (8, 6))
-    f.row("B", 13, 9, 13, 13).row("B", 8, 13, 11, 13).row("E", 8, 9, 10, 9)
-    f.row("L", 1, 6, 1, 13).row("E", 4, 13, 5, 13).f("D", (4, 8)).f("s", (4, 9))
-    f = b.floor("Planta baja: recepción y celdas")
-    f.room(1, 1, 14, 6, "Recepción", "publico").room(1, 7, 4, 10, "Celda 1", "dormir").room(1, 11, 4, 14, "Celda 2", "dormir")
-    f.room(5, 7, 9, 14, "Pasillo", "pasillo").room(10, 7, 14, 14, "Oficina", "oficina")
-    f.door(7, 0, "N").door(8, 0, "N").door(7, 6, "S").door(9, 11, "E")
-    f.fd("M", "n", (5, 4), (6, 4), (8, 4), (9, 4), (10, 4)).fd("K", "n", (7, 4))
-    f.fd("s", "n", (6, 5), (9, 5))
-    f.fd("S", "w", (14, 2), (14, 3), (14, 4)).f("P", (14, 1), (4, 1), (11, 1))
-    f.row("i", 4, 7, 4, 10).row("i", 4, 11, 4, 14).gap((4, 8), (4, 12))
-    f.f("b", (1, 9), (2, 9)).f("w", (1, 7)).f("b", (1, 13), (2, 13)).f("w", (1, 11))
-    f.stair(12, 8, 13, 13)
-    f.fd("D", "e", (10, 8)).fd("s", "w", (11, 8)).fd("D", "e", (10, 10)).fd("s", "w", (11, 10))
-    f.row("d", 14, 8, 14, 9).f("C", (14, 14)).f("E", (10, 14))
-    f = b.floor("Primer piso: oficinas y comedor")
-    f.room(1, 1, 6, 6, "Capitán", "oficina").room(7, 1, 14, 7, "Oficinas", "oficina")
-    f.room(1, 7, 11, 14, "Comedor", "servicio").room(12, 8, 14, 14, "", "pasillo")
-    f.room(1, 1, 6, 6, "Capitán", "oficina")
-    f.door(6, 4, "E").door(11, 10, "E").door(12, 7, "N")
-    f.stair(12, 8, 13, 13)
-    f.fd("D", "s", (3, 3)).fd("s", "n", (3, 4)).f("L", (1, 1), (1, 2)).f("C", (5, 1)).f("P", (1, 5))
-    for x in (8, 11):
-        f.fd("D", "s", (x, 2), (x + 1, 2)).fd("s", "n", (x, 3))
-        f.fd("D", "s", (x, 5), (x + 1, 5)).fd("s", "n", (x, 6))
-    f.row("d", 14, 1, 14, 3)
-    f.row("m", 4, 10, 6, 10).f("s", (4, 9), (6, 9), (4, 11), (6, 11))
-    f.row("k", 1, 8, 1, 8).f("f", (1, 9)).f("T", (10, 13)).row("S", 7, 13, 9, 13).f("w", (1, 14))
-    f = b.floor("Azotea")
-    f.room(1, 1, 14, 14, "Azotea", "exterior")
-    f.f("G", (3, 3)).f("B", (12, 12), (12, 11))
-    return b
-
-
 def plan_carcel():
     b = B("carcel", "Cárcel", 2, 2, "Muy rara", "Hormigón gris, rejas y patio", "Bloque de celdas en dos pisos.", "")
     f = b.floor("Planta baja (el segundo piso de celdas es igual)")
@@ -82,41 +41,153 @@ def plan_carcel():
     return b
 
 
+# ====================================================================== edificios de 1 chunk (14 × 13 + banqueta)
+# Coordenadas dentro del edificio: x 0..13, z 0..12. Muros en x=0/13 y z=0/12; el frente (entrada) es z=0.
+
+def plan_libreria():
+    b = B("libreria", "Librería", 1, 1, "Común", "Ladrillo rojo con marquesina verde y vitrina",
+          "Tienda de libros en planta baja; bodega y oficina arriba.", "")
+    f = b.floor("Planta baja: tienda")
+    f.room(1, 1, 12, 7, "Tienda", "publico").room(1, 8, 6, 11, "Rincón de lectura", "publico").room(7, 8, 12, 11, "Libros raros", "especial")
+    f.door(6, 0, "N").door(7, 0, "N").door(3, 7, "S").door(9, 7, "S")
+    f.stair(11, 2, 12, 6)
+    f.row("L", 1, 2, 1, 6).row("L", 4, 2, 4, 5).row("L", 7, 2, 7, 5)
+    f.fd("M", "n", (9, 1)).fd("K", "n", (10, 1))
+    f.fd("S", "e", (1, 9), (1, 10)).f("m", (3, 10)).f("P", (5, 11))
+    f.fd("E", "w", (12, 8), (12, 9), (12, 10), (12, 11)).f("C", (8, 11)).f("L", (8, 8), (9, 8))
+    f = b.floor("Piso 1: bodega y oficina")
+    f.room(1, 1, 8, 11, "Bodega", "bodega").room(9, 1, 12, 11, "Oficina", "oficina")
+    f.door(8, 9, "E")
+    f.stair(11, 2, 12, 6)
+    f.row("B", 1, 1, 6, 1).row("E", 1, 3, 1, 10).row("B", 4, 4, 4, 8).f("C", (7, 11))
+    f.fd("D", "w", (11, 9)).fd("s", "e", (10, 9)).f("L", (12, 11), (11, 11)).f("P", (9, 11))
+    return b
+
+
+def plan_videoclub():
+    b = B("videoclub", "Videoclub", 1, 1, "Común", "Fachada negra con letrero de neón",
+          "Estantes de películas, sala de proyección y bodega.", "")
+    f = b.floor("Planta baja")
+    f.room(1, 1, 12, 8, "Tienda", "publico").room(1, 9, 6, 11, "Proyección", "especial").room(7, 9, 12, 11, "Bodega", "bodega")
+    f.door(6, 0, "N").door(7, 0, "N").door(3, 8, "S").door(9, 8, "S")
+    f.f("N", (2, 0), (3, 0), (10, 0), (11, 0))
+    f.fd("c", "e", *[(1, z) for z in range(2, 8)]).row("c", 4, 3, 4, 6).row("c", 7, 3, 7, 6)
+    f.fd("M", "n", (10, 6), (11, 6)).fd("K", "n", (9, 6)).fd("s", "n", (10, 7))
+    f.fd("u", "w", (12, 2), (12, 3))
+    f.fd("S", "n", (2, 11), (3, 11), (4, 11)).fd("T", "s", (3, 9))
+    f.row("B", 8, 11, 11, 11).f("C", (12, 9))
+    return b
+
+
+def plan_ferreteria():
+    b = B("ferreteria", "Ferretería", 1, 1, "Común", "Piedra con franja amarilla",
+          "Pasillos de herramientas, bodega y patio de madera.", "")
+    f = b.floor("Planta baja")
+    f.room(1, 1, 12, 7, "Tienda", "publico").room(1, 8, 7, 11, "Bodega", "bodega").room(8, 8, 12, 11, "Patio de madera", "exterior")
+    f.door(6, 0, "N").door(7, 0, "N").door(4, 7, "S").door(10, 7, "S")
+    f.fd("E", "e", *[(1, z) for z in range(2, 7)]).row("E", 4, 2, 4, 5).row("E", 7, 2, 7, 5).row("E", 10, 2, 10, 5)
+    f.fd("M", "w", (12, 4), (12, 6)).fd("K", "w", (12, 5))
+    f.row("B", 1, 11, 5, 11).f("C", (7, 9)).fd("X", "s", (1, 8))
+    f.f("B", (12, 11), (11, 11)).f("X", (8, 11))
+    return b
+
+
+def plan_armas():
+    b = B("armas", "Tienda de armas", 1, 1, "Rara", "Gris oscuro con rejas",
+          "Mostrador, vitrinas, bóveda y taller.", "")
+    f = b.floor("Planta baja")
+    f.room(1, 1, 12, 6, "Tienda", "publico").room(1, 7, 6, 11, "Bóveda", "especial").room(7, 7, 12, 11, "Taller", "servicio")
+    f.door(6, 0, "N").door(7, 0, "N").door(3, 6, "S").door(9, 6, "S")
+    f.fd("R", "e", (1, 2), (1, 3), (1, 4), (1, 5)).fd("R", "w", (12, 2), (12, 3), (12, 4), (12, 5))
+    f.fd("M", "n", (5, 4), (7, 4), (8, 4)).fd("K", "n", (6, 4))
+    f.fd("A", "e", (1, 8), (1, 9), (1, 10), (1, 11)).row("B", 3, 11, 5, 11)
+    f.fd("X", "w", (12, 8)).fd("D", "n", (9, 11)).fd("s", "s", (9, 10)).f("C", (8, 8))
+    return b
+
+
+def plan_bar():
+    b = B("bar", "Bar / restaurante", 1, 1, "Común", "Madera oscura con franja roja",
+          "Barra, mesas, cocina, baños y bodega.", "")
+    f = b.floor("Planta baja")
+    f.room(1, 1, 12, 7, "Salón", "publico").room(1, 8, 6, 11, "Cocina", "servicio")
+    f.room(7, 8, 9, 11, "Baños", "servicio").room(10, 8, 12, 11, "Bodega", "bodega")
+    f.door(6, 0, "N").door(7, 0, "N").door(3, 7, "S").door(8, 7, "S").door(11, 7, "S")
+    f.fd("M", "w", (12, 2), (12, 3), (12, 5)).fd("K", "w", (12, 4)).fd("s", "e", (11, 2), (11, 3), (11, 4), (11, 5))
+    for (x, z) in ((3, 3), (3, 6), (7, 3), (7, 6)):
+        f.f("m", (x, z)).fd("s", "e", (x - 1, z)).fd("s", "w", (x + 1, z))
+    f.f("k", (1, 9), (1, 10)).f("f", (1, 11)).f("m", (4, 10)).f("E", (6, 11))
+    f.f("w", (7, 11), (9, 11)).f("l", (8, 9))
+    f.row("B", 10, 11, 12, 11).f("E", (12, 9))
+    return b
+
+
+def plan_policia():
+    b = B("policia", "Estación de policía", 1, 1, "Poco común", "Cuarzo liso con franjas azules",
+          "Recepción, celdas y oficina; arriba capitán, oficinas y comedor; sótano con armería.", "")
+    f = b.floor("Sótano: armería y evidencias")
+    f.room(1, 1, 5, 11, "Archivo", "bodega").room(6, 1, 12, 5, "Armería", "especial").room(6, 6, 12, 11, "Evidencias", "bodega")
+    f.door(5, 3, "E").door(9, 5, "S")
+    f.stair(1, 1, 2, 2)
+    f.fd("A", "w", (12, 1), (12, 2), (12, 3), (12, 4)).fd("R", "s", (7, 1), (8, 1), (9, 1), (10, 1)).fd("X", "s", (11, 1))
+    f.fd("B", "w", (12, 7), (12, 8), (12, 9), (12, 10)).row("B", 7, 11, 10, 11).fd("E", "s", (7, 7), (8, 7))
+    f.fd("L", "e", *[(1, z) for z in range(5, 11)]).fd("D", "n", (3, 9)).fd("s", "s", (3, 8))
+    f = b.floor("Planta baja: recepción y celdas")
+    f.room(1, 1, 12, 5, "Recepción", "publico").room(1, 6, 3, 8, "Celda 1", "dormir").room(1, 9, 3, 11, "Celda 2", "dormir")
+    f.room(4, 6, 7, 11, "Pasillo", "pasillo").room(8, 6, 12, 11, "Oficina", "oficina")
+    f.door(6, 0, "N").door(7, 0, "N").door(5, 5, "S").door(7, 8, "E")
+    f.fd("M", "n", (4, 3), (5, 3), (7, 3), (8, 3)).fd("K", "n", (6, 3)).fd("s", "n", (5, 4), (7, 4))
+    f.fd("S", "w", (12, 1), (12, 2)).f("P", (10, 1), (3, 1))
+    f.f("i", (3, 6), (3, 8), (3, 9), (3, 11)).gap((3, 7), (3, 10))
+    f.f("b", (1, 7), (2, 7)).f("w", (1, 6)).f("b", (1, 10), (2, 10)).f("w", (1, 9))
+    f.stair(11, 6, 12, 11)
+    f.fd("D", "e", (8, 7), (8, 9)).fd("s", "w", (9, 7), (9, 9)).fd("d", "n", (8, 11), (9, 11)).f("C", (10, 11))
+    f = b.floor("Primer piso: oficinas y comedor")
+    f.room(1, 1, 5, 5, "Capitán", "oficina").room(6, 1, 12, 5, "Oficinas", "oficina")
+    f.room(1, 6, 9, 11, "Comedor", "servicio").room(10, 6, 12, 11, "", "pasillo")
+    f.door(5, 3, "E").door(10, 5, "S")
+    f.stair(11, 6, 12, 11)
+    f.fd("D", "s", (3, 2)).fd("s", "n", (3, 3)).f("L", (1, 1), (1, 2)).f("C", (4, 1)).f("P", (1, 4))
+    f.fd("D", "s", (7, 2), (8, 2)).fd("s", "n", (7, 3)).fd("D", "s", (10, 2), (11, 2)).fd("s", "n", (10, 3))
+    f.fd("d", "w", (12, 4)).fd("d", "n", (7, 5), (8, 5))
+    f.row("m", 3, 8, 5, 8).fd("s", "s", (3, 7), (5, 7)).fd("s", "n", (3, 9), (5, 9))
+    f.f("k", (1, 11), (2, 11)).f("f", (3, 11)).fd("T", "w", (9, 7)).fd("S", "e", (7, 11), (8, 11))
+    f = b.floor("Azotea")
+    f.room(1, 1, 12, 11, "Azotea", "exterior")
+    f.f("G", (2, 2)).f("B", (9, 10), (9, 9))
+    return b
+
+
 def plan_hospital_chico():
     b = B("hospital_chico", "Hospital chico", 1, 1, "Poco común", "Hormigón blanco, franja verde agua y cruz roja",
           "Urgencias y farmacia, habitaciones, quirófano.", "")
     f = b.floor("Planta baja: urgencias y farmacia")
-    f.room(1, 1, 14, 7, "Urgencias y espera", "publico").room(1, 8, 7, 14, "Farmacia", "especial")
-    f.room(8, 8, 14, 14, "Consultorio", "clinico")
-    f.door(6, 0, "N").door(7, 0, "N").door(8, 0, "N").door(9, 0, "N").door(4, 7, "S").door(10, 7, "S")
-    f.fd("M", "n", (4, 4), (5, 4), (6, 4), (8, 4), (9, 4)).fd("K", "n", (7, 4)).fd("s", "n", (5, 5), (8, 5))
-    f.fd("S", "e", (1, 2), (1, 3), (1, 4), (1, 5)).f("P", (1, 1), (14, 6))
-    f.stair(13, 1, 14, 6)
-    f.row("E", 1, 10, 1, 13).row("E", 4, 10, 4, 13).row("E", 3, 14, 6, 14).f("C", (6, 9))
-    f.f("b", (13, 10), (14, 10)).f("b", (13, 13), (14, 13)).f("l", (8, 14)).fd("D", "w", (10, 9)).f("s", (9, 9))
+    f.room(1, 1, 12, 6, "Urgencias y espera", "publico").room(1, 7, 6, 11, "Farmacia", "especial")
+    f.room(7, 7, 12, 11, "Consultorio", "clinico")
+    f.door(5, 0, "N").door(6, 0, "N").door(7, 0, "N").door(8, 0, "N").door(3, 6, "S").door(9, 6, "S")
+    f.stair(11, 1, 12, 6)
+    f.fd("M", "n", (4, 3), (5, 3), (7, 3), (8, 3)).fd("K", "n", (6, 3)).fd("s", "n", (5, 4), (7, 4))
+    f.fd("S", "e", (1, 2), (1, 3), (1, 4), (1, 5)).f("P", (1, 1))
+    f.fd("E", "e", (1, 8), (1, 9), (1, 10)).fd("E", "n", (2, 11), (3, 11), (4, 11), (5, 11)).f("C", (5, 8))
+    f.f("b", (11, 9), (12, 9)).f("b", (11, 11), (12, 11)).f("l", (7, 11)).fd("D", "e", (8, 8)).fd("s", "w", (9, 8))
     f = b.floor("Piso 1: habitaciones")
-    for i, z in enumerate((1, 6)):
-        f.room(1, z, 6, z + 4, f"Cuarto {i + 1}", "dormir")
-    f.room(1, 11, 6, 14, "Baños", "servicio").room(7, 1, 12, 14, "", "pasillo").room(13, 7, 14, 14, "Enfermería", "clinico")
-    f.room(13, 1, 14, 6, "", "pasillo")
-    f.door(6, 3, "E").door(6, 8, "E").door(6, 12, "E").door(13, 9, "W")
-    f.stair(13, 1, 14, 6)
-    for z in (2, 7):
-        f.f("b", (1, z), (2, z)).f("b", (1, z + 2), (2, z + 2)).f("B", (5, z))
-    f.f("w", (1, 12), (1, 14)).f("l", (4, 14), (5, 14))
-    f.row("M", 8, 6, 11, 6).f("s", (9, 7), (10, 7)).row("d", 8, 14, 11, 14).f("P", (12, 1))
-    f.row("E", 14, 8, 14, 13).f("C", (14, 14))
+    f.room(1, 1, 5, 4, "Cuarto 1", "dormir").room(1, 5, 5, 8, "Cuarto 2", "dormir").room(1, 9, 5, 11, "Baños", "servicio")
+    f.room(6, 1, 12, 7, "", "pasillo").room(11, 8, 12, 11, "", "pasillo").room(6, 8, 10, 11, "Enfermería", "clinico")
+    f.door(5, 2, "E").door(5, 6, "E").door(5, 10, "E").door(8, 7, "S")
+    f.stair(11, 1, 12, 6)
+    f.f("b", (1, 2), (2, 2)).f("B", (4, 1)).f("b", (1, 6), (2, 6)).f("B", (4, 5))
+    f.f("w", (1, 11), (2, 11)).f("l", (4, 11))
+    f.fd("M", "e", (7, 2), (7, 3), (7, 4)).fd("s", "w", (8, 3)).fd("d", "w", (12, 9), (12, 10))
+    f.fd("E", "w", (10, 8), (10, 9), (10, 10)).f("C", (6, 11)).f("b", (7, 10), (8, 10))
     f = b.floor("Piso 2: quirófano")
-    f.room(1, 1, 8, 9, "Quirófano", "especial").room(1, 10, 8, 14, "Esterilización", "clinico")
-    f.room(9, 1, 14, 14, "", "pasillo")
-    f.door(8, 5, "E").door(8, 12, "E").door(4, 9, "S")
-    f.stair(13, 1, 14, 6)
-    f.row("m", 4, 4, 4, 6).row("E", 1, 1, 6, 1).f("l", (8, 1)).f("G", (1, 8))
-    f.row("B", 1, 13, 5, 13).row("E", 1, 10, 1, 12).row("d", 10, 14, 13, 14).f("C", (14, 9))
-    f.fd("D", "w", (12, 10)).fd("s", "e", (11, 10))
+    f.room(1, 1, 7, 7, "Quirófano", "especial").room(1, 8, 7, 11, "Esterilización", "clinico").room(8, 1, 12, 11, "", "pasillo")
+    f.door(7, 4, "E").door(7, 9, "E").door(4, 7, "S")
+    f.stair(11, 1, 12, 6)
+    f.row("m", 3, 3, 3, 5).fd("E", "s", (1, 1), (2, 1), (3, 1), (4, 1)).f("l", (6, 1)).f("G", (1, 6))
+    f.fd("B", "n", (1, 11), (2, 11), (3, 11), (4, 11)).fd("E", "e", (1, 8), (1, 9))
+    f.fd("d", "n", (9, 11), (10, 11)).f("C", (12, 11)).fd("D", "e", (9, 8)).fd("s", "w", (10, 8))
     f = b.floor("Azotea")
-    f.room(1, 1, 14, 14, "Azotea", "exterior")
-    f.f("G", (2, 2), (3, 2)).f("B", (12, 13))
+    f.room(1, 1, 12, 11, "Azotea", "exterior")
+    f.f("G", (2, 2), (3, 2)).f("B", (9, 10))
     return b
 
 
@@ -139,9 +210,6 @@ def tweak(b):
         for fl in b.floors:
             fl.stairs = [(28, 2, 29, 7)]
             fl.furn = [it for it in fl.furn if not (it[0] in (28, 29) and 2 <= it[1] <= 7)]
-    if k == "libreria":
-        for fl in b.floors:
-            fl.stairs = [(12, 10, 13, 14)]
     if k == "hospital_grande":
         f3 = b.floors[2]
         f3.rooms = [(1, 1, 14, 14, "Quirófano 1", "especial"), (17, 1, 30, 12, "Quirófano 2", "especial"),
@@ -158,8 +226,9 @@ def tweak(b):
 
 def specs():
     P = {b.key: tweak(b) for b in planos.edificios()}
-    P["policia"] = plan_policia()
-    P["hospital_chico"] = plan_hospital_chico()
+    for fn in (plan_policia, plan_hospital_chico, plan_libreria, plan_videoclub, plan_ferreteria, plan_armas, plan_bar):
+        bb = fn()
+        P[bb.key] = bb
     P["carcel"] = plan_carcel()
     out = []
 

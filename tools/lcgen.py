@@ -164,7 +164,10 @@ class Spec:
         self.factor, self.cellar, self.roof = factor, cellar, roof
         self.courtyards, self.covered, self.post = set(courtyards), set(covered), post
         self.key = plan.key
-        self.W, self.D = plan.cw * 16, plan.ch * 16
+        self.margin = getattr(plan, "margin", (2, 1, 1))   # banqueta: frente (norte), lados, atrás
+        f, sd, bk = self.margin
+        self.FW, self.FD = plan.cw * 16, plan.ch * 16      # tamaño total (chunks)
+        self.W, self.D = self.FW - 2 * sd, self.FD - f - bk  # tamaño del edificio
 
 
 class Level:
@@ -1102,6 +1105,7 @@ class Writer:
         return pal
 
     def part(self, cx, cz, y0, h):
+        assert self.g.W == self.s.FW
         sl = []
         for y in range(y0, y0 + h):
             layer = []
@@ -1174,9 +1178,32 @@ class Writer:
             json.dump(part, f, indent=1, ensure_ascii=False)
 
 
+def frame(spec, g):
+    """Coloca el edificio dentro de sus chunks con banqueta alrededor."""
+    f, sd, bk = spec.margin
+    G = Grid(spec.FW, spec.FD)
+    for (x, y, z), state in g.b.items():
+        G.set(x + sd, y, z + f, state, g.loot.get((x, y, z)))
+    side = st(spec.style.get("sidewalk", "smooth_stone"))
+    curb = st(spec.style.get("curb", "stone_bricks"))
+    for z in range(spec.FD):
+        for x in range(spec.FW):
+            inside = sd <= x < spec.FW - sd and f <= z < spec.FD - bk
+            if inside:
+                continue
+            edge = x in (0, spec.FW - 1) or z in (0, spec.FD - 1)
+            G.set(x, 0, z, curb if edge and z == 0 else side)
+    # postes de luz en las esquinas del frente
+    for x in (0, spec.FW - 1):
+        for y in (1, 2, 3):
+            G.set(x, y, 0, st("dark_oak_fence", north="false", east="false", south="false", west="false"))
+        G.set(x, 4, 0, st("lantern", hanging="false"))
+    return G
+
+
 def generate(spec):
     b = Builder(spec)
-    g = b.build()
+    g = frame(spec, b.build())
     w = Writer(spec, g, b)
     names = w.write()
     return b, g, names
