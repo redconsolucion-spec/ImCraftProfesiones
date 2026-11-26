@@ -1,14 +1,25 @@
-name: Inspeccionar mods
+name: Probar terreno
 on: workflow_dispatch
 jobs:
-  inspect:
+  probar:
     runs-on: ubuntu-latest
     steps:
-      - name: Vanilla worldgen
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - name: Servidor vanilla
         run: |
           V=$(curl -s https://piston-meta.mojang.com/mc/game/version_manifest_v2.json | jq -r '.versions[] | select(.id=="1.20.1") | .url')
-          C=$(curl -s "$V" | jq -r '.downloads.client.url')
-          curl -sL -o client.jar "$C"; mkdir mc && (cd mc && unzip -q ../client.jar 'data/minecraft/worldgen/*' 'data/minecraft/dimension_type/*')
-          cd mc/data/minecraft/worldgen
-          ls density_function/overworld
-          for f in density_function/overworld/offset.json density_function/overworld/factor.json density_function/overworld/jaggedness.json density_function/overworld/depth.json density_function/overworld/sloped_cheese.json noise_settings/overworld.json; do echo "=== $f"; jq -c . $f; done
+          S=$(curl -s "$V" | jq -r '.downloads.server.url')
+          curl -sL -o server.jar "$S"
+          pip install nbtlib >/dev/null
+          for mode in vanilla suave; do
+            mkdir -p $mode && cd $mode
+            echo "eula=true" > eula.txt
+            printf "level-seed=imcraft123\nspawn-protection=0\nonline-mode=false\n" > server.properties
+            if [ $mode = suave ]; then mkdir -p world/datapacks && cp -r ../tools/terreno/pack world/datapacks/imcraft_terreno; fi
+            (echo "stop") | timeout 600 java -Xmx3G -jar ../server.jar nogui > log.txt 2>&1 || true
+            grep -i "error\|exception\|failed\|Done" log.txt | head -20
+            cd ..
+          done
+          python3 tools/terreno/alturas.py vanilla/world suave/world
