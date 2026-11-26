@@ -1,0 +1,14 @@
+{
+ "dimx": 2,
+ "dimz": 2,
+ "buildings": [
+  [
+   "imcraftprof:hospital_grande00",
+   "imcraftprof:hospital_grande01"
+  ],
+  [
+   "imcraftprof:hospital_grande10",
+   "imcraftprof:hospital_grande11"
+  ]
+ ]
+}

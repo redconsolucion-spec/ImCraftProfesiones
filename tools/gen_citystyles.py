@@ -2,10 +2,36 @@
 import json
 D = "/home/claude/imcraftprofesiones/src/main/resources/ciudades/data"
 OURS = [
-    {"factor": 0.06, "value": "imcraftprof:policia"},
-    {"factor": 0.05, "value": "imcraftprof:hospital_chico"},
+    {
+        "factor": 0.06,
+        "value": "imcraftprof:policia"
+    },
+    {
+        "factor": 0.05,
+        "value": "imcraftprof:hospital_chico"
+    },
+    {
+        "factor": 0.05,
+        "value": "imcraftprof:libreria"
+    },
+    {
+        "factor": 0.05,
+        "value": "imcraftprof:videoclub"
+    },
+    {
+        "factor": 0.05,
+        "value": "imcraftprof:ferreteria"
+    },
+    {
+        "factor": 0.015,
+        "value": "imcraftprof:armas"
+    },
+    {
+        "factor": 0.08,
+        "value": "imcraftprof:bar"
+    },
 ]
-OURS_MULTI = []
+OURS_MULTI = [{"factor": 0.04, "value": "imcraftprof:hospital_grande"}, {"factor": 0.05, "value": "imcraftprof:bomberos"}, {"factor": 0.06, "value": "imcraftprof:gasolinera"}, {"factor": 0.05, "value": "imcraftprof:supermercado"}, {"factor": 0.04, "value": "imcraftprof:escuela"}, {"factor": 0.05, "value": "imcraftprof:iglesia"}, {"factor": 0.05, "value": "imcraftprof:motel"}, {"factor": 0.015, "value": "imcraftprof:carcel"}, {"factor": 0.02, "value": "imcraftprof:reten"}, {"factor": 0.04, "value": "imcraftprof:granja"}]
 
 def add(style):
     style["selectors"]["buildings"] = [b for b in style["selectors"]["buildings"] if "imcraftprof" not in b["value"]] + OURS

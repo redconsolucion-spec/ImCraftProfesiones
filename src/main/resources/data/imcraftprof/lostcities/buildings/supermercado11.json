@@ -1,0 +1,175 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:smooth_sandstone"
+   },
+   {
+    "char": "A",
+    "block": "minecraft:birch_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "B",
+    "block": "minecraft:birch_door[facing=south,half=lower,hinge=right]"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:birch_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:birch_door[facing=south,half=upper,hinge=right]"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:birch_door[facing=west,half=lower,hinge=left]"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:birch_door[facing=west,half=upper,hinge=left]"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:cut_sandstone"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:dark_oak_fence[north=false,south=false,west=true,east=true]"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:dark_oak_fence[north=true,south=true,west=false,east=false]"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:glass"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:gray_concrete"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:light_blue_concrete"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:orange_concrete"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:red_terracotta"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:sandstone_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:sea_lantern"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:yellow_concrete"
+   },
+   {
+    "char": "U",
+    "block": "refurbished_furniture:computer[facing=north,powered=false]"
+   },
+   {
+    "char": "V",
+    "block": "refurbished_furniture:orange_kitchen_cabinetry[facing=north,shape=default]"
+   },
+   {
+    "char": "W",
+    "block": "refurbished_furniture:orange_kitchen_drawer[facing=north,open=false]"
+   },
+   {
+    "char": "X",
+    "block": "refurbished_furniture:workbench[facing=north,powered=false]"
+   },
+   {
+    "char": "Y",
+    "block": "refurbished_furniture:birch_crate[open=false]",
+    "loot": "imcraftprof:lc_casa_bodega"
+   },
+   {
+    "char": "Z",
+    "block": "refurbished_furniture:birch_storage_cabinet[facing=east,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "a",
+    "block": "refurbished_furniture:birch_storage_cabinet[facing=east,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "b",
+    "block": "refurbished_furniture:birch_storage_cabinet[facing=west,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "c",
+    "block": "refurbished_furniture:birch_storage_cabinet[facing=west,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "d",
+    "block": "refurbished_furniture:light_freezer[facing=south,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "e",
+    "block": "refurbished_furniture:light_freezer[facing=west,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "f",
+    "block": "refurbished_furniture:light_fridge[facing=south,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "g",
+    "block": "refurbished_furniture:light_fridge[facing=west,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:supermercado11_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:supermercado11_azotea",
+   "top": true
+  }
+ ]
+}

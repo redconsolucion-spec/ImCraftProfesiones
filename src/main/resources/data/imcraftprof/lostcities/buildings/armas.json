@@ -1,0 +1,137 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:gray_concrete"
+   },
+   {
+    "char": "A",
+    "block": "minecraft:black_concrete"
+   },
+   {
+    "char": "B",
+    "block": "minecraft:blackstone_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:dark_oak_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:dark_oak_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:iron_bars[north=false,east=true,south=false,west=true]"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:iron_bars[north=false,south=false,west=false,east=true]"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:iron_bars[north=false,south=false,west=true,east=true]"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:iron_bars[north=true,south=true,west=false,east=false]"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:iron_bars[north=true,south=true,west=false,east=true]"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:light_gray_concrete"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:sea_lantern"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "N",
+    "block": "refurbished_furniture:computer[facing=north,powered=false]"
+   },
+   {
+    "char": "O",
+    "block": "refurbished_furniture:dark_oak_table[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "P",
+    "block": "refurbished_furniture:gray_kitchen_cabinetry[facing=north,shape=default]"
+   },
+   {
+    "char": "Q",
+    "block": "refurbished_furniture:gray_kitchen_drawer[facing=north,open=false]"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:chest[facing=east,type=single]",
+    "loot": "imcraftprof:lc_casa_armeria"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:chest[facing=west,type=single]",
+    "loot": "imcraftprof:lc_casa_armeria"
+   },
+   {
+    "char": "T",
+    "block": "refurbished_furniture:dark_oak_crate[open=false]",
+    "loot": "imcraftprof:lc_edificio_policia_armeria"
+   },
+   {
+    "char": "U",
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=east,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_edificio_policia_armeria"
+   },
+   {
+    "char": "V",
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=east,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_edificio_policia_armeria"
+   },
+   {
+    "char": "W",
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=west,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_edificio_policia_armeria"
+   },
+   {
+    "char": "X",
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=west,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_edificio_policia_armeria"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:armas_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:armas_azotea",
+   "top": true
+  }
+ ]
+}

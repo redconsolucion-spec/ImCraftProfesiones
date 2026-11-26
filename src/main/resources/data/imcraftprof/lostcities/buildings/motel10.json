@@ -1,0 +1,182 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 2,
+ "maxfloors": 2,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:smooth_sandstone"
+   },
+   {
+    "char": "A",
+    "block": "minecraft:cut_sandstone"
+   },
+   {
+    "char": "B",
+    "block": "minecraft:glass"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:light_blue_bed[facing=west,part=foot]"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:light_blue_bed[facing=west,part=head]"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:light_blue_concrete"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:oak_fence[north=false,south=false,west=true,east=true]"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:oak_fence[north=true,south=true,west=false,east=false]"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:oak_planks"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:sandstone_stairs[facing=north,half=bottom]"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:sea_lantern"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:warped_door[facing=east,half=lower,hinge=left]"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:warped_door[facing=east,half=upper,hinge=left]"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:warped_door[facing=north,half=lower,hinge=left]"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:warped_door[facing=north,half=upper,hinge=left]"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:warped_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:warped_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "U",
+    "block": "refurbished_furniture:black_kitchen_cabinetry[facing=west,shape=default]"
+   },
+   {
+    "char": "V",
+    "block": "refurbished_furniture:computer[facing=north,powered=false]"
+   },
+   {
+    "char": "W",
+    "block": "refurbished_furniture:computer[facing=west,powered=false]"
+   },
+   {
+    "char": "X",
+    "block": "refurbished_furniture:light_blue_kitchen_cabinetry[facing=north,shape=default]"
+   },
+   {
+    "char": "Y",
+    "block": "refurbished_furniture:light_blue_kitchen_drawer[facing=east,open=false]"
+   },
+   {
+    "char": "Z",
+    "block": "refurbished_furniture:light_blue_kitchen_drawer[facing=north,open=false]"
+   },
+   {
+    "char": "a",
+    "block": "refurbished_furniture:oak_desk[facing=north,left=false,right=false]"
+   },
+   {
+    "char": "b",
+    "block": "refurbished_furniture:television[facing=east,powered=false]"
+   },
+   {
+    "char": "c",
+    "block": "refurbished_furniture:television[facing=north,powered=false]"
+   },
+   {
+    "char": "d",
+    "block": "refurbished_furniture:white_basin[facing=south]"
+   },
+   {
+    "char": "e",
+    "block": "refurbished_furniture:white_toilet[facing=south]"
+   },
+   {
+    "char": "f",
+    "block": "minecraft:chest[facing=west,type=single]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "g",
+    "block": "refurbished_furniture:oak_crate[open=false]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   },
+   {
+    "char": "h",
+    "block": "refurbished_furniture:oak_drawer[facing=east,left=false,right=false,open=false]",
+    "loot": "imcraftprof:lc_casa_sala"
+   },
+   {
+    "char": "i",
+    "block": "refurbished_furniture:oak_drawer[facing=north,left=false,right=false,open=false]",
+    "loot": "imcraftprof:lc_casa_sala"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:motel10_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:motel10_piso1",
+   "floor": 1
+  },
+  {
+   "part": "imcraftprof:motel10_azotea",
+   "top": true
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 2,
+ "maxfloors": 2,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:bricks"
+   },
+   {
+    "char": "A",
+    "block": "minecraft:birch_planks"
+   },
+   {
+    "char": "B",
+    "block": "minecraft:bookshelf"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:brick_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:dark_oak_planks"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:glass"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:green_concrete"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:oak_planks"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:potted_azalea_bush"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:sea_lantern"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:spruce_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:spruce_door[facing=south,half=lower,hinge=right]"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:spruce_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:spruce_door[facing=south,half=upper,hinge=right]"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:spruce_door[facing=west,half=lower,hinge=left]"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:spruce_door[facing=west,half=upper,hinge=left]"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:spruce_planks"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "U",
+    "block": "refurbished_furniture:computer[facing=north,powered=false]"
+   },
+   {
+    "char": "V",
+    "block": "refurbished_furniture:green_kitchen_cabinetry[facing=north,shape=default]"
+   },
+   {
+    "char": "W",
+    "block": "refurbished_furniture:green_kitchen_drawer[facing=north,open=false]"
+   },
+   {
+    "char": "X",
+    "block": "refurbished_furniture:green_sofa[facing=north,shape=left]"
+   },
+   {
+    "char": "Y",
+    "block": "refurbished_furniture:green_sofa[facing=north,shape=right]"
+   },
+   {
+    "char": "Z",
+    "block": "refurbished_furniture:spruce_chair[facing=south,tucked=false]"
+   },
+   {
+    "char": "a",
+    "block": "refurbished_furniture:spruce_desk[facing=north,left=false,right=false]"
+   },
+   {
+    "char": "b",
+    "block": "refurbished_furniture:spruce_table[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "c",
+    "block": "minecraft:chest[facing=south,type=single]",
+    "loot": "imcraftprof:lc_casa_biblioteca"
+   },
+   {
+    "char": "d",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=north,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_biblioteca"
+   },
+   {
+    "char": "e",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=north,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_biblioteca"
+   },
+   {
+    "char": "f",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=south,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_biblioteca"
+   },
+   {
+    "char": "g",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=south,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_biblioteca"
+   },
+   {
+    "char": "h",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_biblioteca"
+   },
+   {
+    "char": "i",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_biblioteca"
+   },
+   {
+    "char": "j",
+    "block": "refurbished_furniture:spruce_crate[open=false]",
+    "loot": "imcraftprof:lc_casa_bodega"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:libreria_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:libreria_piso1",
+   "floor": 1
+  },
+  {
+   "part": "imcraftprof:libreria_azotea",
+   "top": true
+  }
+ ]
+}

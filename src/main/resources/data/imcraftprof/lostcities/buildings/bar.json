@@ -1,0 +1,163 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:dark_oak_planks"
+   },
+   {
+    "char": "A",
+    "block": "minecraft:dark_oak_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "B",
+    "block": "minecraft:dark_oak_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:dark_oak_log"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:dark_oak_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:glass"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:red_concrete"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:sea_lantern"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:spruce_planks"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "L",
+    "block": "refurbished_furniture:black_kitchen_cabinetry[facing=south,shape=default]"
+   },
+   {
+    "char": "M",
+    "block": "refurbished_furniture:computer[facing=south,powered=false]"
+   },
+   {
+    "char": "N",
+    "block": "refurbished_furniture:dark_oak_chair[facing=south,tucked=false]"
+   },
+   {
+    "char": "O",
+    "block": "refurbished_furniture:dark_oak_chair[facing=west,tucked=false]"
+   },
+   {
+    "char": "P",
+    "block": "refurbished_furniture:dark_oak_drawer[facing=south,left=false,right=false,open=false]"
+   },
+   {
+    "char": "Q",
+    "block": "refurbished_furniture:dark_oak_table[north=false,east=false,south=false,west=true]"
+   },
+   {
+    "char": "R",
+    "block": "refurbished_furniture:dark_oak_table[north=false,east=true,south=false,west=false]"
+   },
+   {
+    "char": "S",
+    "block": "refurbished_furniture:light_stove[facing=north,open=false]"
+   },
+   {
+    "char": "T",
+    "block": "refurbished_furniture:light_stove[facing=west,open=false]"
+   },
+   {
+    "char": "U",
+    "block": "refurbished_furniture:red_kitchen_drawer[facing=south,open=false]"
+   },
+   {
+    "char": "V",
+    "block": "refurbished_furniture:red_kitchen_drawer[facing=west,open=false]"
+   },
+   {
+    "char": "W",
+    "block": "refurbished_furniture:television[facing=south,powered=false]"
+   },
+   {
+    "char": "X",
+    "block": "refurbished_furniture:white_toilet[facing=south]"
+   },
+   {
+    "char": "Y",
+    "block": "refurbished_furniture:workbench[facing=east,powered=false]"
+   },
+   {
+    "char": "Z",
+    "block": "refurbished_furniture:workbench[facing=north,powered=false]"
+   },
+   {
+    "char": "a",
+    "block": "refurbished_furniture:dark_oak_crate[open=false]",
+    "loot": "imcraftprof:lc_casa_bodega"
+   },
+   {
+    "char": "b",
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=east,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "c",
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=east,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "d",
+    "block": "refurbished_furniture:light_freezer[facing=south,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "e",
+    "block": "refurbished_furniture:light_fridge[facing=south,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:bar_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:bar_azotea",
+   "top": true
+  }
+ ]
+}

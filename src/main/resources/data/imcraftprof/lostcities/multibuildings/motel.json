@@ -1,0 +1,12 @@
+{
+ "dimx": 2,
+ "dimz": 1,
+ "buildings": [
+  [
+   "imcraftprof:motel00"
+  ],
+  [
+   "imcraftprof:motel10"
+  ]
+ ]
+}
