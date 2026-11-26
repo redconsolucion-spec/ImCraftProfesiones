@@ -10,6 +10,6 @@ jobs:
           echo "URL=$URL"
           curl -sL -o lcmt.jar "$URL"
           mkdir x && cd x && unzip -q ../lcmt.jar
-          echo "=== META ==="; cat META-INF/mods.toml
+          echo "=== META ==="; cat META-INF/mods.toml || true; find . -maxdepth 2
           echo "=== FILES ==="; find data -type f | grep -v '/parts/' | sort
           for f in $(find data -path '*worldstyles*' -name '*.json' | sort) $(find data -path '*citystyles*' -name '*.json' | sort) $(find data -path '*multibuildings*' -name '*.json' | sort | head -0); do echo "=== $f ==="; cat "$f"; echo; done
