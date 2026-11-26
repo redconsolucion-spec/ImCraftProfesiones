@@ -42,7 +42,17 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 @Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID)
 public final class InteriorDecorator {
 
-    private static final Queue<Long> QUEUE = new ConcurrentLinkedQueue<>();
+    private static final Queue<long[]> QUEUE = new ConcurrentLinkedQueue<>();
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("imcraftprof/interiores");
+
+    /** Resultado de amueblar: edificios, pisos y muebles colocados. */
+    public record Result(int buildings, int floors, int furniture) {
+        Result plus(Result o) {
+            return new Result(buildings + o.buildings, floors + o.floors, furniture + o.furniture);
+        }
+    }
+
+    public static final Result NONE = new Result(0, 0, 0);
     private static final int MAX_QUEUE = 4000;
     private static final Direction[] HORIZONTAL = {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST};
 
@@ -51,7 +61,7 @@ public final class InteriorDecorator {
         if (!event.isNewChunk() || !(event.getChunk() instanceof LevelChunk)) return;
         if (!(event.getLevel() instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD) return;
         if (!KitConfig.settings().interiores_activos || !LostCitiesCompat.present()) return;
-        if (QUEUE.size() < MAX_QUEUE) QUEUE.add(event.getChunk().getPos().toLong());
+        if (QUEUE.size() < MAX_QUEUE) QUEUE.add(new long[]{event.getChunk().getPos().toLong(), 0});
     }
 
     @SubscribeEvent
@@ -59,23 +69,40 @@ public final class InteriorDecorator {
         if (event.phase != TickEvent.Phase.END || QUEUE.isEmpty()) return;
         ServerLevel level = event.getServer().overworld();
         for (int i = 0; i < 2 && !QUEUE.isEmpty(); i++) {
-            ChunkPos cp = new ChunkPos(QUEUE.poll());
-            if (!level.hasChunk(cp.x, cp.z)) continue;
-            try {
-                decorate(level, cp);
-            } catch (RuntimeException ignored) {
-                // Nunca romper el servidor por un mueble.
+            long[] entry = QUEUE.poll();
+            ChunkPos cp = new ChunkPos(entry[0]);
+            if (!level.hasChunk(cp.x, cp.z)) {
+                // Puede que aún se esté terminando de cargar: reintentar unas cuantas veces.
+                if (entry[1] < 40) QUEUE.add(new long[]{entry[0], entry[1] + 1});
+                continue;
             }
+            decorateOnce(level, cp);
         }
     }
 
-    private static void decorate(ServerLevel level, ChunkPos cp) {
+    /** Amuebla el chunk si no se ha hecho antes en este mundo. */
+    public static Result decorateOnce(ServerLevel level, ChunkPos cp) {
+        InteriorData data = InteriorData.get(level);
+        if (data.done.contains(cp.toLong())) return NONE;
+        try {
+            Result r = decorate(level, cp);
+            data.done.add(cp.toLong());
+            data.setDirty();
+            return r;
+        } catch (RuntimeException e) {
+            LOG.warn("No se pudo amueblar el chunk {}", cp, e);
+            return NONE;
+        }
+    }
+
+    private static Result decorate(ServerLevel level, ChunkPos cp) {
         LostCitiesCompat.Chunk info = LostCitiesCompat.chunk(level, cp.x, cp.z);
-        if (info == null || !info.building()) return;
+        if (info == null || !info.building()) return NONE;
         RandomSource random = RandomSource.create(level.getSeed() ^ (cp.toLong() * 0x9E3779B97F4A7C15L));
         int minY = Math.max(level.getMinBuildHeight() + 1, level.getSeaLevel() - 8);
         int maxY = Math.min(level.getMaxBuildHeight() - 3, minY + 6 * (info.floors() + info.cellars()) + 40);
         int lastFloor = Integer.MIN_VALUE;
+        int floors = 0, furniture = 0;
         for (int y = minY; y < maxY; y++) {
             if (y - lastFloor < 3) continue;
             List<BlockPos> cells = new ArrayList<>();
@@ -89,13 +116,15 @@ public final class InteriorDecorator {
             }
             if (cells.size() < 20) continue;
             lastFloor = y;
-            decorateFloor(level, cells, random);
+            floors++;
+            furniture += decorateFloor(level, cells, random);
         }
+        return new Result(1, floors, furniture);
     }
 
-    private static void decorateFloor(ServerLevel level, List<BlockPos> cells, RandomSource random) {
+    private static int decorateFloor(ServerLevel level, List<BlockPos> cells, RandomSource random) {
         KitConfig.Cuarto room = pickRoom(random);
-        if (room == null || room.muebles.isEmpty()) return;
+        if (room == null || room.muebles.isEmpty()) return 0;
         Set<BlockPos> free = new HashSet<>(cells);
 
         // Lugares pegados a una pared, sin puerta al lado.
@@ -115,7 +144,7 @@ public final class InteriorDecorator {
                 walls.add(wall);
             }
         }
-        if (spots.isEmpty()) return;
+        if (spots.isEmpty()) return 0;
 
         KitConfig.Ajustes s = KitConfig.settings();
         int min = Math.max(0, s.interiores_muebles_min);
@@ -129,6 +158,19 @@ public final class InteriorDecorator {
             if (m == null) continue;
             if (place(level, pos, walls.get(i), m, free, random)) placed.add(pos);
         }
+        return placed.size();
+    }
+
+    /** Amuebla los chunks ya cargados alrededor de un punto (para mundos que ya existían). */
+    public static Result around(ServerLevel level, BlockPos center, int radiusChunks) {
+        Result total = NONE;
+        int cx = center.getX() >> 4, cz = center.getZ() >> 4;
+        for (int x = cx - radiusChunks; x <= cx + radiusChunks; x++) {
+            for (int z = cz - radiusChunks; z <= cz + radiusChunks; z++) {
+                if (level.hasChunk(x, z)) total = total.plus(decorateOnce(level, new ChunkPos(x, z)));
+            }
+        }
+        return total;
     }
 
     private static boolean tooClose(BlockPos pos, List<BlockPos> placed) {

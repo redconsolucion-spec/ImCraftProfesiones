@@ -106,6 +106,12 @@ public final class CommonEvents {
                                 .executes(ctx -> com.imcraft.profesiones.world.SpawnCommands.list(ctx.getSource())))
                         .then(Commands.literal("buscar")
                                 .executes(ctx -> com.imcraft.profesiones.world.SpawnCommands.research(ctx.getSource()))))
+                .then(Commands.literal("interiores")
+                        .requires(src -> src.hasPermission(2))
+                        .executes(ctx -> com.imcraft.profesiones.world.SpawnCommands.furnish(ctx.getSource(), 4))
+                        .then(Commands.argument("radio", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 16))
+                                .executes(ctx -> com.imcraft.profesiones.world.SpawnCommands.furnish(ctx.getSource(),
+                                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "radio")))))
                 .then(Commands.literal("exportar")
                         .requires(src -> src.hasPermission(2))
                         .executes(ctx -> IdExporter.export(ctx.getSource())))
