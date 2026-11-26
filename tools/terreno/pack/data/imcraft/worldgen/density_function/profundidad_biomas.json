@@ -1,0 +1,14 @@
+{
+ "type": "minecraft:range_choice",
+ "input": {
+  "type": "minecraft:y_clamped_gradient",
+  "from_value": -64,
+  "from_y": -64,
+  "to_value": 320,
+  "to_y": 320
+ },
+ "min_inclusive": -64.0,
+ "max_exclusive": 0.0,
+ "when_in_range": "imcraft:profundidad_vanilla",
+ "when_out_of_range": "minecraft:overworld/depth"
+}
