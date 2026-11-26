@@ -165,8 +165,13 @@ public final class KitConfig {
         /** Amuebla los edificios nuevos de Lost Cities (muebles y contenedores con botín). */
         public boolean interiores_activos = true;
         /** Muebles por piso: mínimo y máximo. */
-        public int interiores_muebles_min = 3;
-        public int interiores_muebles_max = 7;
+        public int interiores_muebles_min = 0;
+        public int interiores_muebles_max = 2;
+        /** Cuántos tipos de cuarto por piso (cocina + sala, recámara + baño...). */
+        public int interiores_cuartos_por_piso = 2;
+        /** Juegos de muebles por cuarto: mínimo y máximo. */
+        public int interiores_juegos_min = 1;
+        public int interiores_juegos_max = 2;
     }
 
     /** Un mueble que se puede colocar en un cuarto (bloque de cualquier mod). */
@@ -177,9 +182,20 @@ public final class KitConfig {
         public String botin = "";
     }
 
-    /** Tipo de cuarto: qué tan seguido sale y qué muebles lleva. */
+    /**
+     * Juego de muebles que se pone en fila contra una pared (cocina integral, cama con burós...).
+     * Cada pieza: "bloque" o "bloque|botin". Sin "mod:" se asume refurbished_furniture.
+     * Comodines (se elige uno por juego, así combinan): {madera} {color} {cocina} {electro} {blanco} {cama}
+     */
+    public static final class Conjunto {
+        public int peso = 1;
+        public List<String> piezas = new ArrayList<>();
+    }
+
+    /** Tipo de cuarto: qué tan seguido sale, juegos de muebles y muebles sueltos. */
     public static final class Cuarto {
         public int peso = 1;
+        public List<Conjunto> conjuntos = new ArrayList<>();
         public List<Mueble> muebles = new ArrayList<>();
     }
 
@@ -385,6 +401,13 @@ public final class KitConfig {
         for (String v : variants) out.add(m(RF + v + "_" + suffix, peso, botin));
     }
 
+    private static Conjunto set(int peso, String... piezas) {
+        Conjunto c = new Conjunto();
+        c.peso = peso;
+        c.piezas.addAll(List.of(piezas));
+        return c;
+    }
+
     private static Cuarto room(int peso, List<Mueble> muebles) {
         Cuarto c = new Cuarto();
         c.peso = peso;
@@ -462,6 +485,39 @@ public final class KitConfig {
         bodega.add(m("minecraft:barrel", 2, "bodega"));
         bodega.add(m("minecraft:smithing_table", 1, ""));
         r.put("bodega", room(1, bodega));
+
+        // Juegos de muebles en fila (lo principal; los "muebles" de arriba son sueltos y pocos).
+        r.get("cocina").conjuntos.addAll(List.of(
+                set(3, "{cocina}_kitchen_drawer|cocina", "{cocina}_kitchen_sink", "{electro}_stove",
+                        "{cocina}_kitchen_cabinetry", "{cocina}_kitchen_storage_cabinet|cocina"),
+                set(2, "{cocina}_kitchen_storage_cabinet|cocina", "{electro}_stove", "{cocina}_kitchen_drawer|cocina"),
+                set(2, "{color}_cooler|cocina", "{cocina}_kitchen_cabinetry", "{electro}_microwave", "{electro}_toaster"),
+                set(1, "minecraft:barrel|cocina", "minecraft:smoker", "minecraft:cauldron", "minecraft:barrel|cocina")));
+        r.get("recamara").conjuntos.addAll(List.of(
+                set(3, "{madera}_drawer|recamara", "minecraft:{cama}_bed", "{madera}_drawer|recamara"),
+                set(1, "{madera}_storage_cabinet|recamara", "{madera}_desk", "{color}_lamp"),
+                set(1, "minecraft:chest|recamara", "minecraft:{cama}_bed", "minecraft:bookshelf")));
+        r.get("bano").conjuntos.addAll(List.of(
+                set(3, "{blanco}_toilet", "{blanco}_basin", "{madera}_storage_cabinet|bano"),
+                set(1, "minecraft:cauldron", "minecraft:barrel|bano")));
+        r.get("sala").conjuntos.addAll(List.of(
+                set(2, "{color}_lamp", "{color}_sofa", "{color}_sofa", "{color}_lamp"),
+                set(2, "minecraft:bookshelf", "television", "minecraft:bookshelf"),
+                set(1, "{madera}_crate|sala", "{madera}_table", "minecraft:flower_pot"),
+                set(1, "minecraft:bookshelf", "minecraft:jukebox", "minecraft:bookshelf")));
+        r.get("oficina").conjuntos.addAll(List.of(
+                set(2, "{madera}_drawer|oficina", "{madera}_desk", "computer", "{madera}_desk", "{madera}_drawer|oficina"),
+                set(2, "minecraft:bookshelf", "{madera}_storage_cabinet|oficina", "minecraft:bookshelf"),
+                set(1, "minecraft:bookshelf", "minecraft:barrel|oficina", "minecraft:cartography_table")));
+        r.get("bodega").conjuntos.addAll(List.of(
+                set(2, "{madera}_crate|bodega", "{madera}_crate|bodega", "workbench"),
+                set(1, "minecraft:chest|bodega", "minecraft:barrel|bodega", "minecraft:smithing_table"),
+                set(1, "light_electricity_generator", "{madera}_crate|bodega")));
+        // Pocos muebles sueltos: solo los que se ven bien solos.
+        for (Cuarto c : r.values()) c.muebles.removeIf(x -> x.bloque.endsWith("_kitchen_sink")
+                || x.bloque.endsWith("_toilet") || x.bloque.endsWith("_basin") || x.bloque.endsWith("_bed")
+                || x.bloque.endsWith("_stove") || x.bloque.endsWith("_microwave") || x.bloque.endsWith("_toaster")
+                || x.bloque.endsWith("computer") || x.bloque.endsWith("_desk"));
         return r;
     }
 

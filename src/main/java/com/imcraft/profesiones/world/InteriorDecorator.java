@@ -128,14 +128,24 @@ public final class InteriorDecorator {
         return new Result(1, floors, furniture);
     }
 
-    private static int decorateFloor(ServerLevel level, List<BlockPos> cells, RandomSource random) {
-        KitConfig.Cuarto room = pickRoom(random);
-        if (room == null || room.muebles.isEmpty()) return 0;
-        Set<BlockPos> free = new HashSet<>(cells);
+    /** Un lugar contra la pared: dónde va el mueble y hacia dónde está la pared. */
+    private record Spot(BlockPos pos, Direction wall) {}
 
-        // Lugares pegados a una pared, sin puerta al lado.
-        List<BlockPos> spots = new ArrayList<>();
-        List<Direction> walls = new ArrayList<>();
+    private static final String[][] WILDCARDS = {
+            {"{madera}", "oak", "spruce", "birch", "dark_oak"},
+            {"{color}", "white", "light_gray", "gray", "brown", "blue", "red", "green", "black"},
+            {"{cocina}", "white", "light_gray", "gray", "oak", "spruce", "birch", "dark_oak"},
+            {"{electro}", "light", "dark"},
+            {"{blanco}", "white", "light_gray"},
+            {"{cama}", "white", "light_blue", "blue", "gray", "red", "green"},
+    };
+
+    private static int decorateFloor(ServerLevel level, List<BlockPos> cells, RandomSource random) {
+        Set<BlockPos> free = new HashSet<>(cells);
+        Set<BlockPos> blocked = new HashSet<>();
+
+        // Lugares pegados a una pared, sin puerta al lado y con espacio enfrente (no en pasillos de 1).
+        List<Spot> spots = new ArrayList<>();
         for (BlockPos pos : cells) {
             Direction wall = null;
             boolean door = false;
@@ -145,26 +155,160 @@ public final class InteriorDecorator {
                 if (ns.getBlock() instanceof DoorBlock) door = true;
                 if (!free.contains(n) && !ns.getCollisionShape(level, n).isEmpty() && wall == null) wall = d;
             }
-            if (wall != null && !door) {
-                spots.add(pos);
-                walls.add(wall);
-            }
+            if (wall == null || door) continue;
+            Direction front = wall.getOpposite();
+            if (free.contains(pos.relative(front)) && free.contains(pos.relative(front, 2))) spots.add(new Spot(pos, wall));
         }
         if (spots.isEmpty()) return 0;
+        List<List<Spot>> runs = runs(spots);
 
         KitConfig.Ajustes s = KitConfig.settings();
-        int min = Math.max(0, s.interiores_muebles_min);
-        int count = min + random.nextInt(Math.max(1, s.interiores_muebles_max - min + 1));
-        List<BlockPos> placed = new ArrayList<>();
-        for (int attempt = 0; attempt < spots.size() * 2 && placed.size() < count; attempt++) {
-            int i = random.nextInt(spots.size());
-            BlockPos pos = spots.get(i);
-            if (!level.getBlockState(pos).isAir() || tooClose(pos, placed)) continue;
-            KitConfig.Mueble m = pickFurniture(room, random);
-            if (m == null) continue;
-            if (place(level, pos, walls.get(i), m, free, random)) placed.add(pos);
+        int placed = 0;
+        List<KitConfig.Cuarto> rooms = pickRooms(random, Math.max(1, s.interiores_cuartos_por_piso));
+        for (KitConfig.Cuarto room : rooms) {
+            int minSets = Math.max(0, s.interiores_juegos_min);
+            int sets = minSets + random.nextInt(Math.max(1, s.interiores_juegos_max - minSets + 1));
+            for (int i = 0; i < sets; i++) placed += placeSet(level, room, runs, free, blocked, random);
+            // Unos pocos sueltos.
+            int minLoose = Math.max(0, s.interiores_muebles_min);
+            int loose = minLoose + random.nextInt(Math.max(1, s.interiores_muebles_max - minLoose + 1));
+            for (int i = 0; i < loose && !room.muebles.isEmpty(); i++) {
+                Spot spot = spots.get(random.nextInt(spots.size()));
+                if (!available(level, spot.pos(), free, blocked)) continue;
+                KitConfig.Mueble m = pickFurniture(room, random);
+                if (m != null && place(level, spot.pos(), spot.wall(), m.bloque, m.botin, free, random)) {
+                    reserve(spot, blocked);
+                    placed++;
+                }
+            }
         }
-        return placed.size();
+        return placed;
+    }
+
+    /** Agrupa los lugares en filas continuas a lo largo de la misma pared. */
+    private static List<List<Spot>> runs(List<Spot> spots) {
+        java.util.Map<String, List<Spot>> lines = new java.util.HashMap<>();
+        for (Spot sp : spots) {
+            boolean alongX = sp.wall().getAxis() == Direction.Axis.Z;
+            int fixed = alongX ? sp.pos().getZ() : sp.pos().getX();
+            lines.computeIfAbsent(sp.wall() + ":" + fixed, k -> new ArrayList<>()).add(sp);
+        }
+        List<List<Spot>> out = new ArrayList<>();
+        for (List<Spot> line : lines.values()) {
+            boolean alongX = line.get(0).wall().getAxis() == Direction.Axis.Z;
+            line.sort(java.util.Comparator.comparingInt(sp -> alongX ? sp.pos().getX() : sp.pos().getZ()));
+            List<Spot> cur = new ArrayList<>();
+            int last = Integer.MIN_VALUE / 2;
+            for (Spot sp : line) {
+                int c = alongX ? sp.pos().getX() : sp.pos().getZ();
+                if (c != last + 1 && !cur.isEmpty()) {
+                    out.add(cur);
+                    cur = new ArrayList<>();
+                }
+                cur.add(sp);
+                last = c;
+            }
+            if (!cur.isEmpty()) out.add(cur);
+        }
+        return out;
+    }
+
+    private static int placeSet(ServerLevel level, KitConfig.Cuarto room, List<List<Spot>> runs,
+                                Set<BlockPos> free, Set<BlockPos> blocked, RandomSource random) {
+        if (room.conjuntos == null || room.conjuntos.isEmpty()) return 0;
+        for (int attempt = 0; attempt < 6; attempt++) {
+            KitConfig.Conjunto set = pickSet(room, random);
+            if (set == null || set.piezas.isEmpty()) return 0;
+            List<String[]> pieces = resolve(set, random);
+            if (pieces == null) continue;           // falta algún bloque (mod no instalado): otro juego
+            int n = pieces.size();
+            List<List<Spot>> fits = new ArrayList<>();
+            for (List<Spot> run : runs) if (run.size() >= n) fits.add(run);
+            if (fits.isEmpty()) continue;
+            List<Spot> run = fits.get(random.nextInt(fits.size()));
+            int start = random.nextInt(run.size() - n + 1);
+            boolean ok = true;
+            for (int i = 0; i < n && ok; i++) ok = available(level, run.get(start + i).pos(), free, blocked);
+            if (!ok) continue;
+            int count = 0;
+            for (int i = 0; i < n; i++) {
+                Spot sp = run.get(start + i);
+                if (place(level, sp.pos(), sp.wall(), pieces.get(i)[0], pieces.get(i)[1], free, random)) count++;
+                reserve(sp, blocked);
+            }
+            // Un hueco a cada lado del juego para que no se peguen los juegos entre sí.
+            if (start > 0) blocked.add(run.get(start - 1).pos());
+            if (start + n < run.size()) blocked.add(run.get(start + n).pos());
+            return count;
+        }
+        return 0;
+    }
+
+    /** Cambia comodines y valida que existan todos los bloques. Cada pieza: {bloque, botín}. */
+    private static List<String[]> resolve(KitConfig.Conjunto set, RandomSource random) {
+        String[] choice = new String[WILDCARDS.length];
+        for (int i = 0; i < WILDCARDS.length; i++) choice[i] = WILDCARDS[i][1 + random.nextInt(WILDCARDS[i].length - 1)];
+        List<String[]> out = new ArrayList<>();
+        for (String raw : set.piezas) {
+            String piece = raw;
+            for (int i = 0; i < WILDCARDS.length; i++) piece = piece.replace(WILDCARDS[i][0], choice[i]);
+            String loot = "";
+            int bar = piece.indexOf('|');
+            if (bar >= 0) {
+                loot = piece.substring(bar + 1).trim();
+                piece = piece.substring(0, bar).trim();
+                if (!loot.isEmpty() && !loot.contains(":")) loot = ImcraftProfesiones.MODID + ":casa/" + loot;
+            }
+            if (!piece.contains(":")) piece = "refurbished_furniture:" + piece;
+            Block b = ForgeRegistries.BLOCKS.getValue(ResourceLocation.tryParse(piece));
+            if (b == null || b == Blocks.AIR) return null;
+            out.add(new String[]{piece, loot});
+        }
+        return out;
+    }
+
+    private static boolean available(ServerLevel level, BlockPos pos, Set<BlockPos> free, Set<BlockPos> blocked) {
+        return free.contains(pos) && !blocked.contains(pos) && level.getBlockState(pos).isAir();
+    }
+
+    /** El mueble y el espacio de enfrente quedan reservados (para poder pasar y abrirlo). */
+    private static void reserve(Spot sp, Set<BlockPos> blocked) {
+        blocked.add(sp.pos());
+        blocked.add(sp.pos().relative(sp.wall().getOpposite()));
+    }
+
+    private static List<KitConfig.Cuarto> pickRooms(RandomSource random, int count) {
+        Map<String, KitConfig.Cuarto> all = KitConfig.get().cuartos;
+        if (all == null || all.isEmpty()) all = KitConfig.defaultRooms();
+        List<KitConfig.Cuarto> pool = new ArrayList<>(all.values());
+        List<KitConfig.Cuarto> out = new ArrayList<>();
+        for (int i = 0; i < count && !pool.isEmpty(); i++) {
+            int total = 0;
+            for (KitConfig.Cuarto c : pool) total += Math.max(0, c.peso);
+            if (total <= 0) break;
+            int roll = random.nextInt(total);
+            for (KitConfig.Cuarto c : pool) {
+                roll -= Math.max(0, c.peso);
+                if (roll < 0) {
+                    out.add(c);
+                    pool.remove(c);
+                    break;
+                }
+            }
+        }
+        return out;
+    }
+
+    private static KitConfig.Conjunto pickSet(KitConfig.Cuarto room, RandomSource random) {
+        int total = 0;
+        for (KitConfig.Conjunto c : room.conjuntos) total += Math.max(0, c.peso);
+        if (total <= 0) return null;
+        int roll = random.nextInt(total);
+        for (KitConfig.Conjunto c : room.conjuntos) {
+            roll -= Math.max(0, c.peso);
+            if (roll < 0) return c;
+        }
+        return null;
     }
 
     /** Amuebla los chunks ya cargados alrededor de un punto (para mundos que ya existían). */
@@ -183,16 +327,9 @@ public final class InteriorDecorator {
         return total;
     }
 
-    private static boolean tooClose(BlockPos pos, List<BlockPos> placed) {
-        for (BlockPos p : placed) {
-            if (Math.abs(p.getX() - pos.getX()) < 2 && Math.abs(p.getZ() - pos.getZ()) < 2) return true;
-        }
-        return false;
-    }
-
-    private static boolean place(ServerLevel level, BlockPos pos, Direction wall, KitConfig.Mueble m,
+    private static boolean place(ServerLevel level, BlockPos pos, Direction wall, String blockId, String lootId,
                                  Set<BlockPos> free, RandomSource random) {
-        Block block = ForgeRegistries.BLOCKS.getValue(ResourceLocation.tryParse(m.bloque));
+        Block block = ForgeRegistries.BLOCKS.getValue(ResourceLocation.tryParse(blockId));
         if (block == null || block == Blocks.AIR) return false;
         BlockState state = block.defaultBlockState();
         Direction facing = wall.getOpposite();
@@ -214,9 +351,9 @@ public final class InteriorDecorator {
         }
         level.setBlock(pos, state, Block.UPDATE_CLIENTS);
         free.remove(pos);
-        if (m.botin != null && !m.botin.isEmpty()) {
+        if (lootId != null && !lootId.isEmpty()) {
             BlockEntity be = level.getBlockEntity(pos);
-            ResourceLocation table = ResourceLocation.tryParse(m.botin);
+            ResourceLocation table = ResourceLocation.tryParse(lootId);
             if (table != null) fillContainer(level, pos, be, table, random);
         }
         return true;
@@ -273,20 +410,6 @@ public final class InteriorDecorator {
                             net.minecraft.world.phys.Vec3.atCenterOf(pos))
                     .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST), random.nextLong());
         }
-    }
-
-    private static KitConfig.Cuarto pickRoom(RandomSource random) {
-        Map<String, KitConfig.Cuarto> rooms = KitConfig.get().cuartos;
-        if (rooms == null || rooms.isEmpty()) rooms = KitConfig.defaultRooms();
-        int total = 0;
-        for (KitConfig.Cuarto c : rooms.values()) total += Math.max(0, c.peso);
-        if (total <= 0) return null;
-        int roll = random.nextInt(total);
-        for (KitConfig.Cuarto c : rooms.values()) {
-            roll -= Math.max(0, c.peso);
-            if (roll < 0) return c;
-        }
-        return null;
     }
 
     private static KitConfig.Mueble pickFurniture(KitConfig.Cuarto room, RandomSource random) {
