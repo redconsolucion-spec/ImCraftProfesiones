@@ -346,7 +346,7 @@ def build():
         "minfloors": 2, "maxfloors": 2,
         "mincellars": 1, "maxcellars": 1,
         "preferslonely": 0.5,
-        "palette": palette_json(),
+        "palette": {"palette": palette_json()},
         "parts": [
             {"part": "imcraftprof:policia_sotano", "cellar": True},
             {"part": "imcraftprof:policia_planta_baja", "ground": True},

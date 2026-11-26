@@ -9,184 +9,186 @@
  "mincellars": 0,
  "maxcellars": 0,
  "preferslonely": 0.5,
- "palette": [
-  {
-   "char": "#",
-   "block": "minecraft:white_concrete"
-  },
-  {
-   "char": "Q",
-   "block": "minecraft:white_concrete"
-  },
-  {
-   "char": "q",
-   "block": "minecraft:quartz_pillar"
-  },
-  {
-   "char": "B",
-   "block": "minecraft:cyan_concrete"
-  },
-  {
-   "char": "b",
-   "block": "minecraft:light_gray_concrete"
-  },
-  {
-   "char": "G",
-   "block": "minecraft:light_blue_stained_glass"
-  },
-  {
-   "char": "F",
-   "block": "minecraft:polished_diorite"
-  },
-  {
-   "char": "f",
-   "block": "minecraft:white_concrete"
-  },
-  {
-   "char": "k",
-   "block": "minecraft:cyan_terracotta"
-  },
-  {
-   "char": "c",
-   "block": "minecraft:light_gray_concrete"
-  },
-  {
-   "char": "S",
-   "block": "minecraft:sea_lantern"
-  },
-  {
-   "char": "T",
-   "block": "minecraft:smooth_quartz_slab[type=top]"
-  },
-  {
-   "char": "O",
-   "block": "minecraft:smooth_quartz_slab[type=top]"
-  },
-  {
-   "char": "t",
-   "block": "minecraft:birch_slab[type=top]"
-  },
-  {
-   "char": "1",
-   "block": "minecraft:birch_door[facing=south,half=lower,hinge=left]"
-  },
-  {
-   "char": "2",
-   "block": "minecraft:birch_door[facing=south,half=upper,hinge=left]"
-  },
-  {
-   "char": "3",
-   "block": "minecraft:birch_door[facing=south,half=lower,hinge=right]"
-  },
-  {
-   "char": "4",
-   "block": "minecraft:birch_door[facing=south,half=upper,hinge=right]"
-  },
-  {
-   "char": "7",
-   "block": "minecraft:birch_door[facing=west,half=lower,hinge=left]"
-  },
-  {
-   "char": "8",
-   "block": "minecraft:birch_door[facing=west,half=upper,hinge=left]"
-  },
-  {
-   "char": "n",
-   "block": "minecraft:quartz_stairs[facing=north,half=bottom]"
-  },
-  {
-   "char": "h",
-   "block": "minecraft:birch_stairs[facing=south,half=bottom]"
-  },
-  {
-   "char": "H",
-   "block": "minecraft:birch_stairs[facing=north,half=bottom]"
-  },
-  {
-   "char": "J",
-   "block": "minecraft:birch_stairs[facing=west,half=bottom]"
-  },
-  {
-   "char": "j",
-   "block": "minecraft:birch_stairs[facing=east,half=bottom]"
-  },
-  {
-   "char": "y",
-   "block": "minecraft:white_bed[facing=west,part=head]"
-  },
-  {
-   "char": "Y",
-   "block": "minecraft:white_bed[facing=west,part=foot]"
-  },
-  {
-   "char": "e",
-   "block": "minecraft:white_bed[facing=east,part=head]"
-  },
-  {
-   "char": "E",
-   "block": "minecraft:white_bed[facing=east,part=foot]"
-  },
-  {
-   "char": "u",
-   "block": "minecraft:cauldron"
-  },
-  {
-   "char": "C",
-   "block": "minecraft:chest[facing=south]",
-   "loot": "imcraftprof:hospital_cofre"
-  },
-  {
-   "char": "K",
-   "block": "minecraft:barrel[facing=up]",
-   "loot": "imcraftprof:hospital_farmacia"
-  },
-  {
-   "char": "M",
-   "block": "minecraft:barrel[facing=up]",
-   "loot": "imcraftprof:hospital_quirofano"
-  },
-  {
-   "char": "Z",
-   "block": "minecraft:barrel[facing=up]",
-   "loot": "imcraftprof:hospital_locker"
-  },
-  {
-   "char": "d",
-   "block": "minecraft:brewing_stand"
-  },
-  {
-   "char": "P",
-   "block": "minecraft:potted_fern"
-  },
-  {
-   "char": "o",
-   "block": "minecraft:birch_fence"
-  },
-  {
-   "char": "L",
-   "block": "minecraft:bookshelf"
-  },
-  {
-   "char": "r",
-   "block": "minecraft:red_concrete"
-  },
-  {
-   "char": "m",
-   "block": "minecraft:iron_block"
-  },
-  {
-   "char": "w",
-   "block": "minecraft:light_gray_concrete"
-  },
-  {
-   "char": "l",
-   "block": "minecraft:lightning_rod[facing=up]"
-  },
-  {
-   "char": " ",
-   "block": "minecraft:air"
-  }
- ],
+ "palette": {
+  "palette": [
+   {
+    "char": "#",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "q",
+    "block": "minecraft:quartz_pillar"
+   },
+   {
+    "char": "B",
+    "block": "minecraft:cyan_concrete"
+   },
+   {
+    "char": "b",
+    "block": "minecraft:light_gray_concrete"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:light_blue_stained_glass"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:polished_diorite"
+   },
+   {
+    "char": "f",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "k",
+    "block": "minecraft:cyan_terracotta"
+   },
+   {
+    "char": "c",
+    "block": "minecraft:light_gray_concrete"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:sea_lantern"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:smooth_quartz_slab[type=top]"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:smooth_quartz_slab[type=top]"
+   },
+   {
+    "char": "t",
+    "block": "minecraft:birch_slab[type=top]"
+   },
+   {
+    "char": "1",
+    "block": "minecraft:birch_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "2",
+    "block": "minecraft:birch_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "3",
+    "block": "minecraft:birch_door[facing=south,half=lower,hinge=right]"
+   },
+   {
+    "char": "4",
+    "block": "minecraft:birch_door[facing=south,half=upper,hinge=right]"
+   },
+   {
+    "char": "7",
+    "block": "minecraft:birch_door[facing=west,half=lower,hinge=left]"
+   },
+   {
+    "char": "8",
+    "block": "minecraft:birch_door[facing=west,half=upper,hinge=left]"
+   },
+   {
+    "char": "n",
+    "block": "minecraft:quartz_stairs[facing=north,half=bottom]"
+   },
+   {
+    "char": "h",
+    "block": "minecraft:birch_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:birch_stairs[facing=north,half=bottom]"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:birch_stairs[facing=west,half=bottom]"
+   },
+   {
+    "char": "j",
+    "block": "minecraft:birch_stairs[facing=east,half=bottom]"
+   },
+   {
+    "char": "y",
+    "block": "minecraft:white_bed[facing=west,part=head]"
+   },
+   {
+    "char": "Y",
+    "block": "minecraft:white_bed[facing=west,part=foot]"
+   },
+   {
+    "char": "e",
+    "block": "minecraft:white_bed[facing=east,part=head]"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:white_bed[facing=east,part=foot]"
+   },
+   {
+    "char": "u",
+    "block": "minecraft:cauldron"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:chest[facing=south]",
+    "loot": "imcraftprof:hospital_cofre"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:barrel[facing=up]",
+    "loot": "imcraftprof:hospital_farmacia"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:barrel[facing=up]",
+    "loot": "imcraftprof:hospital_quirofano"
+   },
+   {
+    "char": "Z",
+    "block": "minecraft:barrel[facing=up]",
+    "loot": "imcraftprof:hospital_locker"
+   },
+   {
+    "char": "d",
+    "block": "minecraft:brewing_stand"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:potted_fern"
+   },
+   {
+    "char": "o",
+    "block": "minecraft:birch_fence"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:bookshelf"
+   },
+   {
+    "char": "r",
+    "block": "minecraft:red_concrete"
+   },
+   {
+    "char": "m",
+    "block": "minecraft:iron_block"
+   },
+   {
+    "char": "w",
+    "block": "minecraft:light_gray_concrete"
+   },
+   {
+    "char": "l",
+    "block": "minecraft:lightning_rod[facing=up]"
+   },
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   }
+  ]
+ },
  "parts": [
   {
    "part": "imcraftprof:hospital_chico_planta_baja",

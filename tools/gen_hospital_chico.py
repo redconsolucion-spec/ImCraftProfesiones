@@ -270,7 +270,7 @@ def build():
         "allowDoors": False, "allowFillers": False, "overrideFloors": True,
         "minfloors": 3, "maxfloors": 3, "mincellars": 0, "maxcellars": 0,
         "preferslonely": 0.5,
-        "palette": gp.palette_json(),
+        "palette": {"palette": gp.palette_json()},
         "parts": [
             {"part": "imcraftprof:hospital_chico_planta_baja", "ground": True},
             {"part": "imcraftprof:hospital_chico_piso1", "floor": 1, "top": False},
