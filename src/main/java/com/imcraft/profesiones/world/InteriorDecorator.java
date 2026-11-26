@@ -82,11 +82,16 @@ public final class InteriorDecorator {
 
     /** Amuebla el chunk si no se ha hecho antes en este mundo. */
     public static Result decorateOnce(ServerLevel level, ChunkPos cp) {
+        return decorateOnce(level, cp, false);
+    }
+
+    public static Result decorateOnce(ServerLevel level, ChunkPos cp, boolean force) {
         InteriorData data = InteriorData.get(level);
-        if (data.done.contains(cp.toLong())) return NONE;
+        if (!force && data.done.contains(cp.toLong())) return NONE;
         try {
             Result r = decorate(level, cp);
-            data.done.add(cp.toLong());
+            // Si no se encontró ningún piso, no se marca: se reintenta la próxima vez.
+            if (r.floors() > 0 || r.buildings() == 0) data.done.add(cp.toLong());
             data.setDirty();
             return r;
         } catch (RuntimeException e) {
@@ -100,7 +105,7 @@ public final class InteriorDecorator {
         if (info == null || !info.building()) return NONE;
         RandomSource random = RandomSource.create(level.getSeed() ^ (cp.toLong() * 0x9E3779B97F4A7C15L));
         int minY = Math.max(level.getMinBuildHeight() + 1, level.getSeaLevel() - 8);
-        int maxY = Math.min(level.getMaxBuildHeight() - 3, minY + 6 * (info.floors() + info.cellars()) + 40);
+        int maxY = topOf(level, cp);
         int lastFloor = Integer.MIN_VALUE;
         int floors = 0, furniture = 0;
         for (int y = minY; y < maxY; y++) {
@@ -163,11 +168,15 @@ public final class InteriorDecorator {
 
     /** Amuebla los chunks ya cargados alrededor de un punto (para mundos que ya existían). */
     public static Result around(ServerLevel level, BlockPos center, int radiusChunks) {
+        return around(level, center, radiusChunks, false);
+    }
+
+    public static Result around(ServerLevel level, BlockPos center, int radiusChunks, boolean force) {
         Result total = NONE;
         int cx = center.getX() >> 4, cz = center.getZ() >> 4;
         for (int x = cx - radiusChunks; x <= cx + radiusChunks; x++) {
             for (int z = cz - radiusChunks; z <= cz + radiusChunks; z++) {
-                if (level.hasChunk(x, z)) total = total.plus(decorateOnce(level, new ChunkPos(x, z)));
+                if (level.hasChunk(x, z)) total = total.plus(decorateOnce(level, new ChunkPos(x, z), force));
             }
         }
         return total;
@@ -210,6 +219,46 @@ public final class InteriorDecorator {
             if (table != null) fillContainer(level, pos, be, table, random);
         }
         return true;
+    }
+
+    /** Altura del bloque más alto del chunk (techo del edificio). */
+    private static int topOf(ServerLevel level, ChunkPos cp) {
+        int top = level.getSeaLevel();
+        for (int x = 0; x < 16; x += 3) {
+            for (int z = 0; z < 16; z += 3) {
+                top = Math.max(top, level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE,
+                        cp.getMinBlockX() + x, cp.getMinBlockZ() + z));
+            }
+        }
+        return Math.min(level.getMaxBuildHeight() - 3, top + 1);
+    }
+
+    /** Diagnóstico: alturas donde hay piso libre bajo techo en este chunk (y, celdas). */
+    public static String scan(ServerLevel level, ChunkPos cp) {
+        int minY = Math.max(level.getMinBuildHeight() + 1, level.getSeaLevel() - 8);
+        int maxY = topOf(level, cp);
+        StringBuilder sb = new StringBuilder("Busqué de y=" + minY + " a y=" + maxY + ". Pisos:");
+        int shown = 0;
+        for (int y = minY; y < maxY && shown < 12; y++) {
+            int cells = 0, air = 0, roofed = 0;
+            for (int x = 1; x <= 14; x++) {
+                for (int z = 1; z <= 14; z++) {
+                    BlockPos pos = new BlockPos(cp.getMinBlockX() + x, y, cp.getMinBlockZ() + z);
+                    if (!level.getBlockState(pos).isAir()) continue;
+                    air++;
+                    if (!SpawnManager.standable(level, pos)) continue;
+                    if (level.canSeeSky(pos)) continue;
+                    roofed++;
+                    cells++;
+                }
+            }
+            if (cells >= 8) {
+                sb.append(" y").append(y).append("=").append(cells);
+                shown++;
+            }
+        }
+        if (shown == 0) sb.append(" ninguno");
+        return sb.toString();
     }
 
     /** Botín para cofres, barriles y contenedores de otros mods (muebles de Refurbished, etc.). */

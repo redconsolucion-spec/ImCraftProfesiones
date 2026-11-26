@@ -90,6 +90,10 @@ public final class SpawnCommands {
 
     /** /profesion interiores [radio]: amuebla los edificios ya generados alrededor y muestra qué detecta. */
     public static int furnish(CommandSourceStack src, int radius) {
+        return furnish(src, radius, false);
+    }
+
+    public static int furnish(CommandSourceStack src, int radius, boolean force) {
         ServerPlayer p;
         try {
             p = src.getPlayerOrException();
@@ -107,7 +111,9 @@ public final class SpawnCommands {
                 : "Chunk actual: " + (here.city() ? "ciudad" : "fuera de ciudad") + ", pisos " + here.floors()
                 + ", sótanos " + here.cellars();
         src.sendSuccess(() -> Component.literal(hereText).withStyle(ChatFormatting.GRAY), false);
-        InteriorDecorator.Result r = InteriorDecorator.around(level, p.blockPosition(), Math.max(0, Math.min(radius, 16)));
+        String scan = InteriorDecorator.scan(level, new net.minecraft.world.level.ChunkPos(p.blockPosition()));
+        src.sendSuccess(() -> Component.literal(scan).withStyle(ChatFormatting.GRAY), false);
+        InteriorDecorator.Result r = InteriorDecorator.around(level, p.blockPosition(), Math.max(0, Math.min(radius, 16)), force);
         src.sendSuccess(() -> Component.literal("Amueblado: " + r.buildings() + " edificios, " + r.floors()
                 + " pisos, " + r.furniture() + " muebles.").withStyle(ChatFormatting.GREEN), true);
         return r.furniture();
