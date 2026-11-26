@@ -30,7 +30,7 @@ jobs:
             echo "$1 -> $U"; curl -sL -o "mods/$1.jar" "$U"
           }
           mr geckolib "4.8"
-          mr lostcities "7.5.9"
+          mr the-lost-cities "7.5.9"
           mr framework "0.8"
           curl -sL -o mods/refurbished.jar "https://www.cursemaven.com/curse/maven/refurbished-furniture-897116/6272885/refurbished-furniture-897116-6272885.jar"
           L=$(curl -s "https://api.modrinth.com/v2/project/lost-cities-modern-tweaks/version" | jq -r '[.[] | select(.version_number=="1.1.2")][0].files[0].url')
