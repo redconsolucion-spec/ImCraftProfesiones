@@ -207,11 +207,22 @@ public final class InteriorDecorator {
         if (m.botin != null && !m.botin.isEmpty()) {
             BlockEntity be = level.getBlockEntity(pos);
             ResourceLocation table = ResourceLocation.tryParse(m.botin);
-            if (be instanceof RandomizableContainerBlockEntity container && table != null) {
-                container.setLootTable(table, random.nextLong());
-            }
+            if (table != null) fillContainer(level, pos, be, table, random);
         }
         return true;
+    }
+
+    /** Botín para cofres, barriles y contenedores de otros mods (muebles de Refurbished, etc.). */
+    private static void fillContainer(ServerLevel level, BlockPos pos, BlockEntity be, ResourceLocation table, RandomSource random) {
+        if (be instanceof RandomizableContainerBlockEntity container) {
+            container.setLootTable(table, random.nextLong());
+        } else if (be instanceof net.minecraft.world.Container container) {
+            net.minecraft.world.level.storage.loot.LootTable loot = level.getServer().getLootData().getLootTable(table);
+            loot.fill(container, new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                    .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN,
+                            net.minecraft.world.phys.Vec3.atCenterOf(pos))
+                    .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST), random.nextLong());
+        }
     }
 
     private static KitConfig.Cuarto pickRoom(RandomSource random) {

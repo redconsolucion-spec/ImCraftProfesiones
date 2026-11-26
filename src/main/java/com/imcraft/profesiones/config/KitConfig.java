@@ -378,27 +378,90 @@ public final class KitConfig {
         return c;
     }
 
-    /** Muebles por defecto (solo bloques de Minecraft; agrega los de tus mods de muebles). */
+    private static final String RF = "refurbished_furniture:";
+
+    /** Variantes de madera/color de un mueble de Refurbished Furniture. */
+    private static void rf(List<Mueble> out, String suffix, int peso, String botin, String... variants) {
+        for (String v : variants) out.add(m(RF + v + "_" + suffix, peso, botin));
+    }
+
+    private static Cuarto room(int peso, List<Mueble> muebles) {
+        Cuarto c = new Cuarto();
+        c.peso = peso;
+        c.muebles.addAll(muebles);
+        return c;
+    }
+
+    /**
+     * Muebles por defecto. Usa MrCrayfish's Furniture: Refurbished si está instalado
+     * (los bloques que no existan simplemente se saltan) y bloques de Minecraft como respaldo.
+     */
     public static Map<String, Cuarto> defaultRooms() {
+        String[] woods = {"oak", "spruce", "birch", "dark_oak"};
+        String[] colors = {"white", "light_gray", "gray", "brown", "blue", "red", "green"};
         Map<String, Cuarto> r = new LinkedHashMap<>();
-        r.put("cocina", room(3,
-                m("minecraft:smoker", 2, ""), m("minecraft:barrel", 3, "cocina"),
-                m("minecraft:cauldron", 1, ""), m("minecraft:chest", 1, "cocina")));
-        r.put("recamara", room(3,
-                m("minecraft:white_bed", 2, ""), m("minecraft:blue_bed", 1, ""),
-                m("minecraft:chest", 2, "recamara"), m("minecraft:barrel", 1, "recamara"),
-                m("minecraft:bookshelf", 1, "")));
-        r.put("bano", room(2,
-                m("minecraft:cauldron", 2, ""), m("minecraft:barrel", 3, "bano")));
-        r.put("sala", room(2,
-                m("minecraft:bookshelf", 2, ""), m("minecraft:chest", 1, "sala"),
-                m("minecraft:barrel", 1, "sala"), m("minecraft:flower_pot", 1, ""), m("minecraft:jukebox", 1, "")));
-        r.put("oficina", room(1,
-                m("minecraft:bookshelf", 2, ""), m("minecraft:barrel", 2, "oficina"),
-                m("minecraft:cartography_table", 1, ""), m("minecraft:chest", 1, "oficina")));
-        r.put("bodega", room(1,
-                m("minecraft:chest", 3, "bodega"), m("minecraft:barrel", 2, "bodega"),
-                m("minecraft:composter", 1, ""), m("minecraft:smithing_table", 1, "")));
+
+        List<Mueble> cocina = new ArrayList<>();
+        rf(cocina, "kitchen_drawer", 2, "cocina", "white", "light_gray", "oak", "spruce");
+        rf(cocina, "kitchen_storage_cabinet", 2, "cocina", "white", "light_gray", "oak", "spruce");
+        rf(cocina, "kitchen_cabinetry", 1, "", "white", "light_gray", "oak", "spruce");
+        rf(cocina, "kitchen_sink", 2, "", "white", "light_gray", "oak");
+        rf(cocina, "stove", 3, "", "light", "dark");
+        rf(cocina, "cooler", 2, "cocina", "white", "blue", "red");
+        rf(cocina, "microwave", 1, "", "light", "dark");
+        rf(cocina, "toaster", 1, "", "light", "dark");
+        cocina.add(m("minecraft:smoker", 1, ""));
+        cocina.add(m("minecraft:barrel", 1, "cocina"));
+        r.put("cocina", room(3, cocina));
+
+        List<Mueble> recamara = new ArrayList<>();
+        recamara.add(m("minecraft:white_bed", 3, ""));
+        recamara.add(m("minecraft:blue_bed", 2, ""));
+        recamara.add(m("minecraft:red_bed", 1, ""));
+        rf(recamara, "drawer", 2, "recamara", woods);
+        rf(recamara, "storage_cabinet", 1, "recamara", woods);
+        rf(recamara, "lamp", 1, "", "white", "light_gray", "brown");
+        rf(recamara, "desk", 1, "", woods);
+        recamara.add(m("minecraft:chest", 1, "recamara"));
+        r.put("recamara", room(3, recamara));
+
+        List<Mueble> bano = new ArrayList<>();
+        rf(bano, "toilet", 3, "", "white", "light_gray");
+        rf(bano, "basin", 3, "", "white", "light_gray");
+        rf(bano, "storage_cabinet", 3, "bano", "white", "oak", "birch");
+        bano.add(m("minecraft:cauldron", 1, ""));
+        bano.add(m("minecraft:barrel", 1, "bano"));
+        r.put("bano", room(2, bano));
+
+        List<Mueble> sala = new ArrayList<>();
+        rf(sala, "sofa", 2, "", colors);
+        sala.add(m(RF + "television", 4, ""));
+        rf(sala, "table", 1, "", woods);
+        rf(sala, "lamp", 1, "", colors);
+        rf(sala, "crate", 1, "sala", woods);
+        sala.add(m("minecraft:bookshelf", 3, ""));
+        sala.add(m("minecraft:flower_pot", 1, ""));
+        r.put("sala", room(2, sala));
+
+        List<Mueble> oficina = new ArrayList<>();
+        oficina.add(m(RF + "computer", 4, ""));
+        rf(oficina, "desk", 2, "", woods);
+        rf(oficina, "chair", 1, "", woods);
+        rf(oficina, "drawer", 2, "oficina", woods);
+        rf(oficina, "storage_cabinet", 2, "oficina", "white", "oak", "dark_oak");
+        oficina.add(m("minecraft:bookshelf", 3, ""));
+        oficina.add(m("minecraft:barrel", 1, "oficina"));
+        r.put("oficina", room(1, oficina));
+
+        List<Mueble> bodega = new ArrayList<>();
+        rf(bodega, "crate", 3, "bodega", woods);
+        bodega.add(m(RF + "workbench", 2, ""));
+        bodega.add(m(RF + "recycle_bin", 1, ""));
+        bodega.add(m(RF + "light_electricity_generator", 1, ""));
+        bodega.add(m("minecraft:chest", 3, "bodega"));
+        bodega.add(m("minecraft:barrel", 2, "bodega"));
+        bodega.add(m("minecraft:smithing_table", 1, ""));
+        r.put("bodega", room(1, bodega));
         return r;
     }
 
