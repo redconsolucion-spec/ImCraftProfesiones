@@ -88,6 +88,24 @@ public final class CommonEvents {
                             ctx.getSource().sendSuccess(() -> Component.literal("Kits recargados."), true);
                             return 1;
                         }))
+                .then(Commands.literal("spawn")
+                        .requires(src -> src.hasPermission(2))
+                        .then(Commands.literal("agregar")
+                                .then(Commands.argument("zona", com.mojang.brigadier.arguments.StringArgumentType.string())
+                                        .executes(ctx -> com.imcraft.profesiones.world.SpawnCommands.add(ctx.getSource(),
+                                                com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "zona"), null))
+                                        .then(Commands.argument("descripcion", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
+                                                .executes(ctx -> com.imcraft.profesiones.world.SpawnCommands.add(ctx.getSource(),
+                                                        com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "zona"),
+                                                        com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "descripcion"))))))
+                        .then(Commands.literal("quitar")
+                                .then(Commands.argument("zona", com.mojang.brigadier.arguments.StringArgumentType.string())
+                                        .executes(ctx -> com.imcraft.profesiones.world.SpawnCommands.remove(ctx.getSource(),
+                                                com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "zona")))))
+                        .then(Commands.literal("lista")
+                                .executes(ctx -> com.imcraft.profesiones.world.SpawnCommands.list(ctx.getSource())))
+                        .then(Commands.literal("buscar")
+                                .executes(ctx -> com.imcraft.profesiones.world.SpawnCommands.research(ctx.getSource()))))
                 .then(Commands.literal("exportar")
                         .requires(src -> src.hasPermission(2))
                         .executes(ctx -> IdExporter.export(ctx.getSource())))

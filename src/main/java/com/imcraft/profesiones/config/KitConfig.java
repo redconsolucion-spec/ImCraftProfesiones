@@ -144,6 +144,43 @@ public final class KitConfig {
         public double zombies_suelta_uniforme = 0.30;
         /** Dibuja las mangas de la ropa 3D en primera persona (apágalo si choca con algún mod de armas). */
         public boolean mangas_primera_persona = true;
+
+        /** Al crear personaje se elige dónde empezar (ciudades de Lost Cities o zonas marcadas a mano). */
+        public boolean spawn_elegir_zona = true;
+        /** Cuántas ciudades de inicio se ofrecen con Lost Cities. */
+        public int ciudades_inicio = 3;
+        /** Nombres para las ciudades de inicio (se reparten al azar). */
+        public List<String> nombres_ciudades = new ArrayList<>(List.of(
+                "San Andrés", "Villa Hidalgo", "El Mirador", "Santa Rosa", "Valle Verde",
+                "Las Palmas", "Puerto Viejo", "San Isidro", "Real del Monte", "Ojo de Agua"));
+        /** Distancia mínima entre ciudades de inicio (bloques). */
+        public int distancia_entre_ciudades = 1000;
+        /** Hasta qué distancia del spawn del mundo se buscan ciudades (bloques). */
+        public int radio_busqueda_ciudades = 4000;
+        /** Radio dentro de la ciudad donde se reparten las casas de inicio (bloques). */
+        public int radio_casas_ciudad = 96;
+        /** Permite elegir "cerca de un amigo". */
+        public boolean spawn_cerca_amigo = true;
+
+        /** Amuebla los edificios nuevos de Lost Cities (muebles y contenedores con botín). */
+        public boolean interiores_activos = true;
+        /** Muebles por piso: mínimo y máximo. */
+        public int interiores_muebles_min = 3;
+        public int interiores_muebles_max = 7;
+    }
+
+    /** Un mueble que se puede colocar en un cuarto (bloque de cualquier mod). */
+    public static final class Mueble {
+        public String bloque = "minecraft:barrel";
+        public int peso = 1;
+        /** Tabla de botín si es un contenedor (cofre, barril o de otro mod). Vacío = sin botín. */
+        public String botin = "";
+    }
+
+    /** Tipo de cuarto: qué tan seguido sale y qué muebles lleva. */
+    public static final class Cuarto {
+        public int peso = 1;
+        public List<Mueble> muebles = new ArrayList<>();
     }
 
     public static final class Data {
@@ -154,6 +191,8 @@ public final class KitConfig {
         public Map<String, Kit> profesiones = new LinkedHashMap<>();
         public List<ZombieOutfit> ropa_zombies = new ArrayList<>();
         public List<RecipeRule> recetas_bloqueadas = new ArrayList<>();
+        /** Muebles de los edificios de Lost Cities por tipo de cuarto. */
+        public Map<String, Cuarto> cuartos = new LinkedHashMap<>();
     }
 
     // ------------------------------------------------------------ carga
@@ -324,8 +363,48 @@ public final class KitConfig {
         return new String[]{prefix + "_helmet", prefix + "_chestplate", prefix + "_leggings", prefix + "_boots"};
     }
 
+    private static Mueble m(String bloque, int peso, String botin) {
+        Mueble x = new Mueble();
+        x.bloque = bloque;
+        x.peso = peso;
+        x.botin = botin.isEmpty() ? "" : ImcraftProfesiones.MODID + ":casa/" + botin;
+        return x;
+    }
+
+    private static Cuarto room(int peso, Mueble... muebles) {
+        Cuarto c = new Cuarto();
+        c.peso = peso;
+        c.muebles.addAll(List.of(muebles));
+        return c;
+    }
+
+    /** Muebles por defecto (solo bloques de Minecraft; agrega los de tus mods de muebles). */
+    public static Map<String, Cuarto> defaultRooms() {
+        Map<String, Cuarto> r = new LinkedHashMap<>();
+        r.put("cocina", room(3,
+                m("minecraft:smoker", 2, ""), m("minecraft:barrel", 3, "cocina"),
+                m("minecraft:cauldron", 1, ""), m("minecraft:chest", 1, "cocina")));
+        r.put("recamara", room(3,
+                m("minecraft:white_bed", 2, ""), m("minecraft:blue_bed", 1, ""),
+                m("minecraft:chest", 2, "recamara"), m("minecraft:barrel", 1, "recamara"),
+                m("minecraft:bookshelf", 1, "")));
+        r.put("bano", room(2,
+                m("minecraft:cauldron", 2, ""), m("minecraft:barrel", 3, "bano")));
+        r.put("sala", room(2,
+                m("minecraft:bookshelf", 2, ""), m("minecraft:chest", 1, "sala"),
+                m("minecraft:barrel", 1, "sala"), m("minecraft:flower_pot", 1, ""), m("minecraft:jukebox", 1, "")));
+        r.put("oficina", room(1,
+                m("minecraft:bookshelf", 2, ""), m("minecraft:barrel", 2, "oficina"),
+                m("minecraft:cartography_table", 1, ""), m("minecraft:chest", 1, "oficina")));
+        r.put("bodega", room(1,
+                m("minecraft:chest", 3, "bodega"), m("minecraft:barrel", 2, "bodega"),
+                m("minecraft:composter", 1, ""), m("minecraft:smithing_table", 1, "")));
+        return r;
+    }
+
     public static Data defaults() {
         Data d = new Data();
+        d.cuartos = defaultRooms();
         // Todos empiezan con agua y una venda, como en PZ.
         d.todos.add(e("toughasnails:leather_purified_water_canteen", 1));
         d.todos.add(e("firstaid:bandage", 1));

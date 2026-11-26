@@ -23,6 +23,8 @@ public final class ClientCache {
     public static volatile Stats stats = Stats.EMPTY;
     /** El servidor pidió abrir la pantalla de selección. */
     public static volatile boolean pendingOpen = false;
+    /** Zonas de inicio que mandó el servidor junto con la orden de abrir la pantalla. */
+    public static volatile List<com.imcraft.profesiones.network.OpenScreenPacket.SpawnOption> spawnOptions = new ArrayList<>();
 
     public static void set(boolean isChosen, String prof, List<String> traitIds, List<String> bookIds,
                            java.util.Map<String, Double> skillXp) {

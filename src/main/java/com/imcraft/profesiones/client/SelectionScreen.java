@@ -212,9 +212,18 @@ public class SelectionScreen extends Screen {
 
     private void confirm() {
         if (Rules.validate(profession.id, chosen) != null) return;
+        if (!com.imcraft.profesiones.data.ClientCache.spawnOptions.isEmpty()) {
+            this.minecraft.setScreen(new SpawnScreen(this, profession.id, new ArrayList<>(chosen)));
+            return;
+        }
         confirmed = true;
-        Network.sendToServer(new ChoosePacket(profession.id, new ArrayList<>(chosen)));
+        Network.sendToServer(new ChoosePacket(profession.id, new ArrayList<>(chosen), ""));
         this.minecraft.setScreen(null);
+    }
+
+    /** La pantalla de zonas confirmó por nosotros. */
+    void markConfirmed() {
+        confirmed = true;
     }
 
     @Override

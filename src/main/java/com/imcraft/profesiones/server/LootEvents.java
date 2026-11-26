@@ -51,7 +51,12 @@ public final class LootEvents {
             Map.entry("minecraft:chests/ancient_city", 3),
             // The Lost Cities: cofres de los edificios y de los túneles del metro
             Map.entry("lostcities:chests/lostcitychest", 1),
-            Map.entry("lostcities:chests/raildungeonchest", 2)
+            Map.entry("lostcities:chests/raildungeonchest", 2),
+            // Muebles de las casas (InteriorDecorator)
+            Map.entry("imcraftprof:casa/recamara", 1),
+            Map.entry("imcraftprof:casa/sala", 1),
+            Map.entry("imcraftprof:casa/oficina", 2),
+            Map.entry("imcraftprof:casa/cocina", 1)
     );
 
     /** Cofres donde además sale ropa, trapos y agujas (casas y edificios). */
@@ -61,7 +66,10 @@ public final class LootEvents {
             "minecraft:chests/village/village_savanna_house",
             "minecraft:chests/village/village_snowy_house",
             "minecraft:chests/village/village_taiga_house",
-            "lostcities:chests/lostcitychest"
+            "lostcities:chests/lostcitychest",
+            "imcraftprof:casa/recamara",
+            "imcraftprof:casa/bodega",
+            "imcraftprof:casa/bano"
     );
 
     @SubscribeEvent

@@ -268,11 +268,23 @@ public final class PlayerData {
     }
 
     public static void openScreen(ServerPlayer p) {
-        Network.sendTo(p, new OpenScreenPacket());
+        java.util.List<OpenScreenPacket.SpawnOption> options = new java.util.ArrayList<>();
+        try {
+            for (com.imcraft.profesiones.world.SpawnManager.Option o : com.imcraft.profesiones.world.SpawnManager.options(p)) {
+                options.add(new OpenScreenPacket.SpawnOption(o.id(), o.title(), o.description(), o.players()));
+            }
+        } catch (RuntimeException ignored) {
+            // Sin zonas: se empieza donde está.
+        }
+        Network.sendTo(p, new OpenScreenPacket(options));
     }
 
     /** Llamado cuando el jugador confirma en la pantalla. */
     public static void choose(ServerPlayer p, String professionId, List<String> traitIds) {
+        choose(p, professionId, traitIds, "");
+    }
+
+    public static void choose(ServerPlayer p, String professionId, List<String> traitIds, String spawn) {
         if (hasChosen(p)) return;
         String error = Rules.validate(professionId, traitIds);
         if (error != null) {
@@ -281,6 +293,7 @@ public final class PlayerData {
             return;
         }
         write(p, true, professionId, traitIds);
+        if (spawn != null && !spawn.isEmpty()) com.imcraft.profesiones.world.SpawnManager.send(p, spawn);
         SkillData.setStarting(p, professionId);
         learnMagazines(p, KitConfig.kit(professionId).revistas);
         applyAttributes(p);

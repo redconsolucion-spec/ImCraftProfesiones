@@ -24,6 +24,8 @@ public class ImcraftProfesiones {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         ModItems.ITEMS.register(modBus);
         modBus.addListener(this::addToCreativeTabs);
+        modBus.addListener((net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent e) ->
+                com.imcraft.profesiones.world.LostCitiesCompat.requestApi());
         Network.register();
         LOGGER.info("ImCraft Profesiones cargado");
     }
