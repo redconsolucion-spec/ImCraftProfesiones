@@ -1,0 +1,84 @@
+{
+ "xsize": 16,
+ "zsize": 16,
+ "slices": [
+  [
+   "QQQQQQQQQQQQQQQQ",
+   "QQQQQQQQQQQQQQQQ",
+   "QQQQQQQQQQQQQQQQ",
+   "QQQQQQQQQQQQQQQQ",
+   "QQQQQQQrrQQQQQQQ",
+   "QQQQQQQrrQQQQQQQ",
+   "QQQQQQQrrQQQQQQQ",
+   "QQQQrrrrrrrrQQQQ",
+   "QQQQrrrrrrrrQQQQ",
+   "QQQQQQQrrQQQQQQQ",
+   "QQQQQQQrrQQQQQQQ",
+   "QQQQQQQrrQQQQQQQ",
+   "QQQQQQQQQQQQQQQQ",
+   "QQQQQQQQQQQQQQQQ",
+   "QQQQQQQQQQQQQQQQ",
+   "QQQQQQQQQQQQQQQQ"
+  ],
+  [
+   "qBBBBBBBBBBBBBBq",
+   "B              B",
+   "B mm           B",
+   "B mm           B",
+   "B              B",
+   "B              B",
+   "B              B",
+   "B              B",
+   "B              B",
+   "B              B",
+   "B              B",
+   "B           ww B",
+   "B           ww B",
+   "B l         ww B",
+   "B              B",
+   "qBBBBBBBBBBBBBBq"
+  ],
+  [
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "            ww  ",
+   "            ww  ",
+   "  l         ww  ",
+   "                ",
+   "                "
+  ],
+  [
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "            ww  ",
+   "            ww  ",
+   "            ww  ",
+   "                ",
+   "                "
+  ]
+ ],
+ "meta": [
+  {
+   "key": "dontconnect",
+   "boolean": true
+  }
+ ]
+}

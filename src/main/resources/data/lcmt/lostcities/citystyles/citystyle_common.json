@@ -116,6 +116,10 @@
    {
     "factor": 0.06,
     "value": "imcraftprof:policia"
+   },
+   {
+    "factor": 0.05,
+    "value": "imcraftprof:hospital_chico"
    }
   ],
   "multibuildings": [

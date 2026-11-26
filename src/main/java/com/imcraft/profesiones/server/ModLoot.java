@@ -128,6 +128,22 @@ d("marbledsarsenal:combat_helmet", 1), d("marbledsarsenal:black_plate_carrier_li
                 d(P + "ropa_policia_cabeza", 3), d(P + "ropa_policia_torso", 3), d(P + "ropa_policia_piernas", 3),
                 d(P + "ropa_policia_pies", 3), d(TAN + "purified_water_bottle", 2), d(TAN + "empty_leather_canteen", 1),
                 d(FA + "plaster", 2), d(P + "libro_combate_1", 1), d(P + "libro_punteria_1", 1));
+        // Hospitales
+        add("edificio/hospital", 4,
+                d(FA + "bandage", 4, 1, 2), d(FA + "plaster", 4, 1, 3), d(FA + "painkillers", 2),
+                d(P + "revista_medicina", 1), d(P + "libro_primeros_auxilios_1", 1), d(TAN + "purified_water_bottle", 2));
+        add("edificio/hospital_farmacia", 2,
+                d(FA + "bandage", 5, 1, 4), d(FA + "plaster", 5, 2, 5), d(FA + "painkillers", 5, 1, 3), d(FA + "morphine", 3),
+                d(FA + "morphine_injector", 2), d(FA + "adrenaline_injector", 1), d(P + "revista_medicina", 2),
+                d(P + "libro_primeros_auxilios_2", 1), d(TAN + "purified_water_bottle", 3, 1, 2));
+        add("edificio/hospital_quirofano", 2,
+                d(FA + "defibrillator", 3), d(FA + "morphine_injector", 3), d(FA + "adrenaline_injector", 3),
+                d(FA + "morphine", 2), d(FA + "bandage", 3, 2, 4), d(P + "libro_primeros_auxilios_3", 2),
+                d(P + "libro_primeros_auxilios_4", 1), d(P + "revista_medicina", 1), d(RF + "knife", 1));
+        add("edificio/hospital_locker", 3,
+                d(P + "ropa_medico_cabeza", 3), d(P + "ropa_medico_torso", 3), d(P + "ropa_medico_piernas", 3),
+                d(P + "ropa_medico_pies", 3), d(FA + "plaster", 2), d(TAN + "purified_water_bottle", 2),
+                d(TAN + "apple_juice", 1));
         add("laboratorio", 4,
                 d(FA + "painkillers", 2), d(FA + "morphine", 1), d(P + "revista_medicina", 1), d(P + "revista_explosivos", 1));
     }
