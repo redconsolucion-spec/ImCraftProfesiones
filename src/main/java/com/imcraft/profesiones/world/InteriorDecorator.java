@@ -105,8 +105,9 @@ public final class InteriorDecorator {
         if (info == null || !info.building()) return NONE;
         RandomSource random = RandomSource.create(level.getSeed() ^ (cp.toLong() * 0x9E3779B97F4A7C15L));
         int minY = Math.max(level.getMinBuildHeight() + 1, level.getSeaLevel() - 8);
-        int maxY = topOf(level, cp);
-        int lastFloor = Integer.MIN_VALUE;
+        int maxY = Math.max(topOf(level, cp),
+                Math.min(level.getMaxBuildHeight() - 3, level.getSeaLevel() + 12 + 6 * (info.floors() + 1)));
+        int lastFloor = -100000;
         int floors = 0, furniture = 0;
         for (int y = minY; y < maxY; y++) {
             if (y - lastFloor < 3) continue;
