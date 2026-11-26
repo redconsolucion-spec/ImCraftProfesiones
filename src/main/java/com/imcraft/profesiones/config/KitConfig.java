@@ -186,6 +186,7 @@ public final class KitConfig {
      * Juego de muebles que se pone en fila contra una pared (cocina integral, cama con burós...).
      * Cada pieza: "bloque" o "bloque|botin". Sin "mod:" se asume refurbished_furniture.
      * Comodines (se elige uno por juego, así combinan): {madera} {color} {cocina} {electro} {blanco} {cama}
+     * Con "^" al inicio la pieza va encima de la anterior (ej. "^{electro}_microwave").
      */
     public static final class Conjunto {
         public int peso = 1;
@@ -489,9 +490,11 @@ public final class KitConfig {
         // Juegos de muebles en fila (lo principal; los "muebles" de arriba son sueltos y pocos).
         r.get("cocina").conjuntos.addAll(List.of(
                 set(3, "{cocina}_kitchen_drawer|cocina", "{cocina}_kitchen_sink", "{electro}_stove",
-                        "{cocina}_kitchen_cabinetry", "{cocina}_kitchen_storage_cabinet|cocina"),
-                set(2, "{cocina}_kitchen_storage_cabinet|cocina", "{electro}_stove", "{cocina}_kitchen_drawer|cocina"),
-                set(2, "{color}_cooler|cocina", "{cocina}_kitchen_cabinetry", "{electro}_microwave", "{electro}_toaster"),
+                        "{cocina}_kitchen_cabinetry", "^{electro}_microwave", "{cocina}_kitchen_storage_cabinet|cocina"),
+                set(2, "{cocina}_kitchen_storage_cabinet|cocina", "{electro}_stove", "{cocina}_kitchen_drawer|cocina",
+                        "^{electro}_toaster"),
+                set(2, "{color}_cooler|cocina", "{cocina}_kitchen_cabinetry", "^{electro}_microwave",
+                        "{cocina}_kitchen_cabinetry", "^{electro}_toaster"),
                 set(1, "minecraft:barrel|cocina", "minecraft:smoker", "minecraft:cauldron", "minecraft:barrel|cocina")));
         r.get("recamara").conjuntos.addAll(List.of(
                 set(3, "{madera}_drawer|recamara", "minecraft:{cama}_bed", "{madera}_drawer|recamara"),
@@ -502,11 +505,11 @@ public final class KitConfig {
                 set(1, "minecraft:cauldron", "minecraft:barrel|bano")));
         r.get("sala").conjuntos.addAll(List.of(
                 set(2, "{color}_lamp", "{color}_sofa", "{color}_sofa", "{color}_lamp"),
-                set(2, "minecraft:bookshelf", "television", "minecraft:bookshelf"),
-                set(1, "{madera}_crate|sala", "{madera}_table", "minecraft:flower_pot"),
+                set(2, "minecraft:bookshelf", "{madera}_crate|sala", "^television", "minecraft:bookshelf"),
+                set(1, "{madera}_table", "minecraft:flower_pot"),
                 set(1, "minecraft:bookshelf", "minecraft:jukebox", "minecraft:bookshelf")));
         r.get("oficina").conjuntos.addAll(List.of(
-                set(2, "{madera}_drawer|oficina", "{madera}_desk", "computer", "{madera}_desk", "{madera}_drawer|oficina"),
+                set(2, "{madera}_drawer|oficina", "{madera}_desk", "^computer", "{madera}_desk", "{madera}_drawer|oficina"),
                 set(2, "minecraft:bookshelf", "{madera}_storage_cabinet|oficina", "minecraft:bookshelf"),
                 set(1, "minecraft:bookshelf", "minecraft:barrel|oficina", "minecraft:cartography_table")));
         r.get("bodega").conjuntos.addAll(List.of(

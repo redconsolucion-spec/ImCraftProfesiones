@@ -221,7 +221,9 @@ public final class InteriorDecorator {
             if (set == null || set.piezas.isEmpty()) return 0;
             List<String[]> pieces = resolve(set, random);
             if (pieces == null) continue;           // falta algún bloque (mod no instalado): otro juego
-            int n = pieces.size();
+            int n = 0;
+            for (String[] pc : pieces) if (!"1".equals(pc[2])) n++;
+            if (n == 0) continue;
             List<List<Spot>> fits = new ArrayList<>();
             for (List<Spot> run : runs) if (run.size() >= n) fits.add(run);
             if (fits.isEmpty()) continue;
@@ -231,10 +233,19 @@ public final class InteriorDecorator {
             for (int i = 0; i < n && ok; i++) ok = available(level, run.get(start + i).pos(), free, blocked);
             if (!ok) continue;
             int count = 0;
-            for (int i = 0; i < n; i++) {
-                Spot sp = run.get(start + i);
-                if (place(level, sp.pos(), sp.wall(), pieces.get(i)[0], pieces.get(i)[1], free, random)) count++;
+            int i = 0;
+            Spot last = null;
+            for (String[] pc : pieces) {
+                if ("1".equals(pc[2])) {
+                    // Va encima de la pieza anterior (microondas sobre la barra, compu sobre el escritorio).
+                    if (last != null && level.getBlockState(last.pos().above()).isAir()
+                            && place(level, last.pos().above(), last.wall(), pc[0], pc[1], free, random)) count++;
+                    continue;
+                }
+                Spot sp = run.get(start + i++);
+                if (place(level, sp.pos(), sp.wall(), pc[0], pc[1], free, random)) count++;
                 reserve(sp, blocked);
+                last = sp;
             }
             // Un hueco a cada lado del juego para que no se peguen los juegos entre sí.
             if (start > 0) blocked.add(run.get(start - 1).pos());
@@ -250,7 +261,12 @@ public final class InteriorDecorator {
         for (int i = 0; i < WILDCARDS.length; i++) choice[i] = WILDCARDS[i][1 + random.nextInt(WILDCARDS[i].length - 1)];
         List<String[]> out = new ArrayList<>();
         for (String raw : set.piezas) {
-            String piece = raw;
+            String piece = raw.trim();
+            String top = "0";
+            if (piece.startsWith("^")) {
+                top = "1";
+                piece = piece.substring(1).trim();
+            }
             for (int i = 0; i < WILDCARDS.length; i++) piece = piece.replace(WILDCARDS[i][0], choice[i]);
             String loot = "";
             int bar = piece.indexOf('|');
@@ -262,7 +278,7 @@ public final class InteriorDecorator {
             if (!piece.contains(":")) piece = "refurbished_furniture:" + piece;
             Block b = ForgeRegistries.BLOCKS.getValue(ResourceLocation.tryParse(piece));
             if (b == null || b == Blocks.AIR) return null;
-            out.add(new String[]{piece, loot});
+            out.add(new String[]{piece, loot, top});
         }
         return out;
     }
@@ -344,11 +360,7 @@ public final class InteriorDecorator {
             free.remove(foot);
             return true;
         }
-        if (state.hasProperty(BlockStateProperties.HORIZONTAL_FACING)) {
-            state = state.setValue(BlockStateProperties.HORIZONTAL_FACING, facing);
-        } else if (state.hasProperty(BlockStateProperties.FACING)) {
-            state = state.setValue(BlockStateProperties.FACING, facing);
-        }
+        state = orient(level, pos, block, state, wall);
         level.setBlock(pos, state, Block.UPDATE_CLIENTS);
         free.remove(pos);
         if (lootId != null && !lootId.isEmpty()) {
@@ -357,6 +369,27 @@ public final class InteriorDecorator {
             if (table != null) fillContainer(level, pos, be, table, random);
         }
         return true;
+    }
+
+    /**
+     * Orienta el mueble como si un jugador lo pusiera parado en el cuarto mirando hacia la pared.
+     * Así cada mod usa su propia regla (el frente queda hacia el cuarto).
+     */
+    private static BlockState orient(ServerLevel level, BlockPos pos, Block block, BlockState fallback, Direction wall) {
+        try {
+            BlockState placed = block.getStateForPlacement(new net.minecraft.world.item.context.DirectionalPlaceContext(
+                    level, pos, wall, new net.minecraft.world.item.ItemStack(block.asItem()), Direction.UP));
+            if (placed != null) return placed;
+        } catch (RuntimeException ignored) {
+        }
+        Direction facing = wall.getOpposite();
+        for (net.minecraft.world.level.block.state.properties.Property<?> prop : fallback.getProperties()) {
+            if (prop instanceof net.minecraft.world.level.block.state.properties.DirectionProperty dp
+                    && dp.getPossibleValues().contains(facing)) {
+                return fallback.setValue(dp, facing);
+            }
+        }
+        return fallback;
     }
 
     /** Altura del bloque más alto del chunk (techo del edificio). */
