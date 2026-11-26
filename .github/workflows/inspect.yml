@@ -1,0 +1,15 @@
+name: Inspeccionar Modern Tweaks
+on: workflow_dispatch
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar y listar
+        run: |
+          URL=$(curl -s "https://api.modrinth.com/v2/project/lost-cities-modern-tweaks/version" | jq -r '[.[] | select(.version_number=="1.1.2")][0].files[0].url')
+          echo "URL=$URL"
+          curl -sL -o lcmt.jar "$URL"
+          mkdir x && cd x && unzip -q ../lcmt.jar
+          echo "=== META ==="; cat META-INF/mods.toml
+          echo "=== FILES ==="; find data -type f | grep -v '/parts/' | sort
+          for f in $(find data -path '*worldstyles*' -name '*.json' | sort) $(find data -path '*citystyles*' -name '*.json' | sort) $(find data -path '*multibuildings*' -name '*.json' | sort | head -0); do echo "=== $f ==="; cat "$f"; echo; done
