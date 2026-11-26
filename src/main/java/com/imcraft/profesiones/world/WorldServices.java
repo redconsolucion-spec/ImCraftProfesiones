@@ -50,12 +50,14 @@ public final class WorldServices {
         boolean power = !set.corte_servicios || day < data.powerDay;
         boolean water = !set.corte_servicios || day < data.waterDay;
         if (lastPower == null || lastPower != power) {
-            setRefurbished(power, "electricity", "cheats", "everythingIsPowered");
+            boolean ok = setRefurbished(power, "electricity", "cheats", "everythingIsPowered");
+            LOG.info("Luz {} (día {}){}", power ? "con servicio" : "cortada", day, ok ? "" : " — no se pudo cambiar Refurbished");
             if (lastPower != null && !power) announce(server, "Se fue la luz. Los aparatos ya no funcionan sin un generador.");
             lastPower = power;
         }
         if (lastWater == null || lastWater != water) {
-            setRefurbished(water, "kitchenSink", "dispenseWater");
+            boolean ok = setRefurbished(water, "kitchenSink", "dispenseWater");
+            LOG.info("Agua {} (día {}){}", water ? "con servicio" : "cortada", day, ok ? "" : " — no se pudo cambiar Refurbished");
             setRefurbished(water, "basin", "dispenseWater");
             setRefurbished(water, "bath", "dispenseWater");
             setRefurbished(water, "toilet", "dispenseWater");
@@ -101,7 +103,7 @@ public final class WorldServices {
     }
 
     /** Cambia una opción del servidor de Refurbished (Config.SERVER.a.b.c) sin depender del mod al compilar. */
-    private static void setRefurbished(boolean value, String... path) {
+    private static boolean setRefurbished(boolean value, String... path) {
         try {
             Class<?> cfg = Class.forName("com.mrcrayfish.furniture.refurbished.Config");
             Object o = cfg.getField("SERVER").get(null);
@@ -118,11 +120,13 @@ public final class WorldServices {
                     }
                 }
             }
-            if (set == null) return;
+            if (set == null) return false;
             set.setAccessible(true);
             set.invoke(o, value);
+            return true;
         } catch (Throwable t) {
-            LOG.debug("No se pudo cambiar {} de Refurbished: {}", String.join(".", path), t.toString());
+            LOG.warn("No se pudo cambiar {} de Refurbished: {}", String.join(".", path), t.toString());
+            return false;
         }
     }
 

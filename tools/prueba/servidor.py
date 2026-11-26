@@ -58,6 +58,8 @@ if not ok:
     print("El servidor no arrancó")
     sys.exit(1)
 print("Servidor listo")
+cmd("profesion servicios")
+time.sleep(5)
 
 found = {}
 for name in EDIFICIOS:
@@ -85,6 +87,10 @@ for name, (bx, bz, typ) in found.items():
     cmd(f"forceload add {x0} {z0} {x1} {z1}")
     time.sleep(25)
 time.sleep(30)
+cmd("time add 600000")
+time.sleep(10)
+cmd("profesion servicios")
+time.sleep(5)
 cmd("save-all flush")
 wait_for(r"Saved the game", 300)
 cmd("stop")
