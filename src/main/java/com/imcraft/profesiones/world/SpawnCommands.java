@@ -134,7 +134,8 @@ public final class SpawnCommands {
                         src.sendFailure(Component.literal("Este mundo no tiene Lost Cities activado."));
                         return 0;
                     }
-                    if (c.type() != null && c.type().toLowerCase(java.util.Locale.ROOT).contains(needle)) {
+                    if (c.type() != null && c.type().startsWith("imcraftprof:")
+                            && c.type().toLowerCase(java.util.Locale.ROOT).contains(needle)) {
                         int bx = ((cx + dx) << 4) + 8, bz = ((cz + dz) << 4) + 8;
                         String name = c.type();
                         src.sendSuccess(() -> Component.literal(name + " en " + bx + ", " + bz + " (a "

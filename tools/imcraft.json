@@ -1,0 +1,9 @@
+{
+  "public": true,
+  "lostcity": {
+    "description": "ImCraft: ciudades con más espacio entre edificios, parques al nivel de la calle",
+    "buildingChance": 0.2,
+    "parkChance": 0.35,
+    "parkElevation": false
+  }
+}
