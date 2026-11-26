@@ -197,18 +197,18 @@
    },
    {
     "char": "s",
-    "block": "minecraft:chest[facing=south,type=single]",
-    "loot": "imcraftprof:lc_casa_cochera"
-   },
-   {
-    "char": "t",
     "block": "refurbished_furniture:light_freezer[facing=north,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "u",
+    "char": "t",
     "block": "refurbished_furniture:light_fridge[facing=north,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "u",
+    "block": "minecraft:chest[facing=south,type=single]",
+    "loot": "imcraftprof:lc_edificio_granja"
    }
   ]
  },

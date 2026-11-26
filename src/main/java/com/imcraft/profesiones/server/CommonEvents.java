@@ -65,7 +65,7 @@ public final class CommonEvents {
             PlayerData.openScreen(player);
             if (!event.isEndConquered()) {
                 player.sendSystemMessage(Component.literal(
-                        "Así es como moriste. Si escribiste tu diario, léelo (Shift + clic derecho) para recuperar tu progreso.")
+                        "Si escribiste tu diario, léelo (Shift + clic derecho) para recuperar tu progreso.")
                         .withStyle(ChatFormatting.GRAY));
             }
         }
@@ -111,6 +111,9 @@ public final class CommonEvents {
                         .then(Commands.argument("edificio", com.mojang.brigadier.arguments.StringArgumentType.word())
                                 .executes(ctx -> com.imcraft.profesiones.world.SpawnCommands.locate(ctx.getSource(),
                                         com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "edificio")))))
+                .then(Commands.literal("servicios")
+                        .requires(src -> src.hasPermission(2))
+                        .executes(ctx -> com.imcraft.profesiones.world.WorldServices.report(ctx.getSource())))
                 .then(Commands.literal("interiores")
                         .requires(src -> src.hasPermission(2))
                         .executes(ctx -> com.imcraft.profesiones.world.SpawnCommands.furnish(ctx.getSource(), 4))

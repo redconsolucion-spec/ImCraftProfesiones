@@ -147,22 +147,22 @@
    {
     "char": "f",
     "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=east,hinge=left,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
+    "loot": "imcraftprof:lc_edificio_bar"
    },
    {
     "char": "g",
     "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=east,hinge=right,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
+    "loot": "imcraftprof:lc_edificio_bar"
    },
    {
     "char": "h",
     "block": "refurbished_furniture:light_freezer[facing=south,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
+    "loot": "imcraftprof:lc_edificio_supermercado_refri"
    },
    {
     "char": "i",
     "block": "refurbished_furniture:light_fridge[facing=south,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
+    "loot": "imcraftprof:lc_edificio_supermercado_refri"
    }
   ]
  },

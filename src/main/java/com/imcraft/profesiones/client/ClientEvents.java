@@ -36,12 +36,48 @@ public final class ClientEvents {
             }
         }
 
+        if (ClientCache.death != null && mc.player != null && mc.player.isAlive()
+                && !(mc.screen instanceof net.minecraft.client.gui.screens.DeathScreen)) {
+            ClientCache.death = null;
+        }
         if (!ClientCache.pendingOpen) return;
         // Espera a que el jugador esté en el mundo y no haya otra pantalla abierta.
         if (mc.player != null && mc.level != null && mc.screen == null) {
             ClientCache.pendingOpen = false;
             mc.setScreen(new SelectionScreen());
         }
+    }
+
+    /** "Así es como moriste": días sobrevividos, zombies eliminados y causa, sobre la pantalla de muerte. */
+    @SubscribeEvent
+    public static void onDeathScreen(ScreenEvent.Render.Post event) {
+        var info = ClientCache.death;
+        if (info == null || !(event.getScreen() instanceof net.minecraft.client.gui.screens.DeathScreen screen)) return;
+        GuiGraphics g = event.getGuiGraphics();
+        Font font = Minecraft.getInstance().font;
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.literal("Así es como moriste").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
+        lines.add(Component.literal(info.cause).withStyle(ChatFormatting.GRAY));
+        String days = info.days == 1 ? "1 día" : info.days + " días";
+        String hours = info.hours == 1 ? "1 hora" : info.hours + " horas";
+        lines.add(Component.literal("Sobreviviste " + days + " y " + hours).withStyle(ChatFormatting.WHITE));
+        lines.add(Component.literal("Zombies eliminados: " + info.zombies).withStyle(ChatFormatting.WHITE));
+        if (!info.profession.isEmpty())
+            lines.add(Component.literal("Eras " + info.profession).withStyle(ChatFormatting.GOLD));
+        int boxW = 0;
+        for (Component c : lines) boxW = Math.max(boxW, font.width(c));
+        boxW += 20;
+        int boxH = lines.size() * 12 + 10;
+        int x = screen.width / 2 - boxW / 2;
+        int y = screen.height - boxH - 12;
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 400);
+        g.fill(x, y, x + boxW, y + boxH, 0xC0100808);
+        g.fill(x, y, x + boxW, y + 1, 0xFF7A1A1A);
+        for (int i = 0; i < lines.size(); i++) {
+            g.drawCenteredString(font, lines.get(i), screen.width / 2, y + 6 + i * 12, 0xFFFFFFFF);
+        }
+        g.pose().popPose();
     }
 
     /** Aviso de receta bloqueada dibujado dentro de la mesa de crafteo / inventario. */

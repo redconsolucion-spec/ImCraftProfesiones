@@ -191,6 +191,18 @@ public final class BuildingOrienter {
                     BlockEntity be = level.getBlockEntity(p);
                     if (be != null) tags.put(i, be.saveWithFullMetadata());
                 }
+        // Minecraft todavía no registró algunos puntos de interés (camas, campanas) de estos chunks recién
+        // generados; registrarlos antes evita los avisos "POI data mismatch" al reemplazarlos.
+        var poi = level.getPoiManager();
+        for (int y = 0; y < h; y++)
+            for (int z = 0; z < d; z++)
+                for (int x = 0; x < w; x++) {
+                    int i = (y * d + z) * w + x;
+                    BlockPos at = new BlockPos(x0 + x, yMin + y, z0 + z);
+                    net.minecraft.world.entity.ai.village.poi.PoiTypes.forState(states[i]).ifPresent(type -> {
+                        if (poi.getType(at).isEmpty()) poi.add(at, type);
+                    });
+                }
         // quitar los contenedores primero para que nada suelte su contenido
         for (int i : tags.keySet()) {
             int x = i % w, z = (i / w) % d, y = i / (w * d);

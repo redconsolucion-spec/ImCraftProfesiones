@@ -195,18 +195,18 @@
    },
    {
     "char": "r",
-    "block": "refurbished_furniture:red_kitchen_storage_cabinet[facing=west,hinge=left,open=false]",
-    "loot": "imcraftprof:lc_casa_cochera"
-   },
-   {
-    "char": "s",
     "block": "refurbished_furniture:light_freezer[facing=north,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "t",
+    "char": "s",
     "block": "refurbished_furniture:light_fridge[facing=north,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "t",
+    "block": "refurbished_furniture:red_kitchen_storage_cabinet[facing=west,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_edificio_bomberos"
    }
   ]
  },

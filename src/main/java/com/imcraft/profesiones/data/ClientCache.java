@@ -20,6 +20,7 @@ public final class ClientCache {
     public static volatile String lockName = "";
     public static volatile String lockRequirement = "";
     public static volatile long lockUntil = 0;
+    public static volatile com.imcraft.profesiones.network.DeathInfoPacket death = null;
     public static volatile Stats stats = Stats.EMPTY;
     /** El servidor pidió abrir la pantalla de selección. */
     public static volatile boolean pendingOpen = false;

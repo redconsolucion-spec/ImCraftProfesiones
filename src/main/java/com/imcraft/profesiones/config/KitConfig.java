@@ -174,6 +174,45 @@ public final class KitConfig {
         /** Juegos de muebles por cuarto: mínimo y máximo. */
         public int interiores_juegos_min = 1;
         public int interiores_juegos_max = 2;
+
+        /** Empezar en el edificio de tu profesión (policía en la comisaría, doctor en el hospital...). */
+        public boolean spawn_en_trabajo = true;
+        /** Edificios de trabajo por profesión (los primeros tienen prioridad si hay varios cerca). */
+        public Map<String, List<String>> trabajos = defaultJobs();
+
+        /** Reloj en pantalla: "Día 3 · 14:20". */
+        public boolean mostrar_dia = true;
+
+        /** Se va el agua y la luz a los pocos días, como en PZ (necesita Refurbished Furniture). */
+        public boolean corte_servicios = true;
+        /** Día (del mundo) en que se va el agua: se elige al azar entre estos dos. */
+        public int corte_agua_dia_min = 7;
+        public int corte_agua_dia_max = 14;
+        /** Día en que se va la luz: se elige al azar entre estos dos. */
+        public int corte_luz_dia_min = 10;
+        public int corte_luz_dia_max = 20;
+    }
+
+    private static Map<String, List<String>> defaultJobs() {
+        Map<String, List<String>> m = new LinkedHashMap<>();
+        m.put("policia", List.of("policia"));
+        m.put("bombero", List.of("bomberos"));
+        m.put("doctor", List.of("hospital_chico", "hospital_grande"));
+        m.put("enfermero", List.of("hospital_grande", "hospital_chico"));
+        m.put("guardia", List.of("carcel", "supermercado"));
+        m.put("chef", List.of("bar"));
+        m.put("hamburguesas", List.of("bar", "gasolinera"));
+        m.put("granjero", List.of("granja"));
+        m.put("mecanico", List.of("gasolinera"));
+        m.put("reparador", List.of("ferreteria", "gasolinera"));
+        m.put("carpintero", List.of("ferreteria"));
+        m.put("obrero", List.of("ferreteria"));
+        m.put("electricista", List.of("ferreteria"));
+        m.put("herrero", List.of("ferreteria"));
+        m.put("veterano", List.of("reten", "armas"));
+        m.put("instructor", List.of("escuela"));
+        m.put("ladron", List.of("supermercado", "videoclub", "armas"));
+        return m;
     }
 
     /** Un mueble que se puede colocar en un cuarto (bloque de cualquier mod). */

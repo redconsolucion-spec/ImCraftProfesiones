@@ -341,12 +341,12 @@ def specs():
                                door="spruce_door", wood="spruce", kcolor="green", sofa="green", step="brick_stairs", stair="spruce_stairs",
                                floors={"publico": "spruce_planks", "bodega": "oak_planks", "especial": "dark_oak_planks",
                                        "oficina": "spruce_planks", "pasillo": "spruce_planks"}),
-        [0, 1], {"E": "casa/biblioteca", "C": "casa/biblioteca", "B": "casa/bodega"}, 0.05)
+        [0, 1], {"E": "edificio/libreria", "C": "casa/biblioteca", "B": "casa/bodega"}, 0.05)
     add("videoclub", make_style(wall="black_concrete", corner="gray_concrete", stripe="purple_concrete", glass="gray_stained_glass",
                                 inner="light_gray_concrete", door="dark_oak_door", wood="dark_oak", kcolor="black", sofa="red",
                                 step="blackstone_stairs", floors={"publico": "gray_concrete", "especial": "red_concrete",
                                                                    "bodega": "polished_andesite", "servicio": "white_concrete"}),
-        [0], {"c": "casa/sala", "B": "casa/bodega", "C": "casa/sala", "T": "casa/sala"}, 0.05)
+        [0], {"c": "edificio/videoclub", "B": "casa/bodega", "C": "edificio/videoclub", "T": "casa/sala"}, 0.05)
     add("hospital_grande", make_style(wall="white_concrete", corner="light_gray_concrete", stripe="cyan_concrete",
                                       glass="light_blue_stained_glass", inner="smooth_quartz", door="birch_door", wood="birch",
                                       kcolor="white", sofa="cyan", step="quartz_stairs", stair="quartz_stairs",
@@ -360,65 +360,65 @@ def specs():
                                step="brick_stairs", stair="spruce_stairs",
                                floors={"bodega": "gray_concrete", "dormir": "spruce_planks", "publico": "white_concrete",
                                        "especial": "light_gray_concrete"}),
-        [0, 1], {"C": "casa/oficina", "A": "casa/cochera", "d": "casa/lavanderia", "B": "casa/bodega", "f": "casa/cocina",
-                 "e": "casa/cochera", "T": "casa/sala"}, 0.05)
+        [0, 1], {"C": "edificio/bomberos", "A": "casa/cochera", "d": "edificio/bomberos", "B": "casa/bodega", "f": "casa/cocina",
+                 "e": "edificio/bomberos", "T": "casa/sala"}, 0.05)
     add("gasolinera", make_style(wall="white_concrete", corner="red_concrete", stripe="red_concrete", glass="glass",
                                  inner="white_concrete", door="birch_door", wood="birch", kcolor="red",
                                  floors={"publico": "white_concrete", "bodega": "gray_concrete", "exterior": "gray_concrete"}),
-        [0], {"E": "casa/cocina", "f": "casa/cocina", "B": "casa/cochera", "C": "casa/cochera"}, 0.06,
+        [0], {"E": "edificio/gasolinera", "f": "edificio/supermercado_refri", "B": "casa/cochera", "C": "edificio/gasolinera"}, 0.06,
         covered=("Bombas (techado)",))
     add("supermercado", make_style(wall="smooth_sandstone", corner="cut_sandstone", stripe="orange_concrete", glass="glass",
                                    inner="white_concrete", door="birch_door", wood="birch", kcolor="orange", step="sandstone_stairs",
                                    floors={"publico": "white_concrete", "clinico": "light_blue_concrete", "especial": "red_terracotta",
                                            "bodega": "gray_concrete", "exterior": "gray_concrete"}),
-        [0], {"E": "casa/cocina", "f": "casa/cocina", "B": "casa/bodega", "C": "casa/cocina"}, 0.05)
+        [0], {"E": "edificio/supermercado", "f": "edificio/supermercado_refri", "B": "casa/bodega", "C": "edificio/supermercado"}, 0.05)
     add("ferreteria", make_style(wall="stone_bricks", corner="chiseled_stone_bricks", stripe="yellow_concrete", glass="glass",
                                  inner="spruce_planks", door="spruce_door", wood="spruce", kcolor="gray",
                                  floors={"publico": "polished_andesite", "bodega": "spruce_planks", "exterior": "gravel"}),
-        [0], {"E": "casa/cochera", "B": "casa/bodega", "C": "casa/cochera"}, 0.05, courtyards=("Patio de madera",))
+        [0], {"E": "edificio/ferreteria", "B": "casa/bodega", "C": "edificio/ferreteria"}, 0.05, courtyards=("Patio de madera",))
     add("armas", make_style(wall="gray_concrete", corner="black_concrete", stripe="black_concrete", glass="iron_bars",
                             inner="light_gray_concrete", door="dark_oak_door", wood="dark_oak", kcolor="gray", storefront=False,
                             step="blackstone_stairs",
                             floors={"publico": "polished_andesite", "especial": "gray_concrete", "servicio": "smooth_stone"}),
-        [0], {"R": "edificio/policia_armeria", "A": "casa/armeria", "B": "edificio/policia_armeria", "C": "casa/armeria"}, 0.015)
+        [0], {"R": "edificio/armas", "A": "edificio/policia_armeria", "B": "edificio/armas", "C": "casa/armeria"}, 0.015)
     add("escuela", make_style(wall="orange_terracotta", corner="white_concrete", stripe="white_concrete", glass="glass",
                               inner="smooth_sandstone", door="oak_door", wood="oak", kcolor="white", storefront=False,
                               floors={"publico": "oak_planks", "servicio": "smooth_stone", "oficina": "oak_planks",
                                       "pasillo": "polished_andesite", "especial": "white_concrete"}),
-        [0, 1], {"C": "casa/biblioteca", "d": "casa/sala", "E": "casa/biblioteca", "f": "casa/cocina"}, 0.04)
+        [0, 1], {"C": "edificio/escuela", "d": "edificio/escuela", "E": "edificio/escuela", "f": "casa/cocina"}, 0.04)
     add("iglesia", make_style(wall="polished_diorite", corner="stone_bricks", stripe="chiseled_stone_bricks",
                               glass="yellow_stained_glass", inner="polished_diorite", door="dark_oak_door", wood="dark_oak",
                               storefront=False, step="stone_brick_stairs",
                               floors={"publico": "polished_andesite", "especial": "smooth_quartz", "oficina": "dark_oak_planks"}),
-        [0], {"C": "casa/comedor", "B": "casa/bodega"}, 0.05, post=post_iglesia)
+        [0], {"C": "edificio/iglesia", "B": "casa/bodega"}, 0.05, post=post_iglesia)
     add("bar", make_style(wall="dark_oak_planks", corner="dark_oak_log", stripe="red_concrete", glass="glass", inner="spruce_planks",
                           door="dark_oak_door", wood="dark_oak", kcolor="red", sofa="red", step="dark_oak_stairs",
                           floors={"publico": "dark_oak_planks", "servicio": "white_concrete", "bodega": "spruce_planks"}),
-        [0], {"E": "casa/cocina", "f": "casa/cocina", "B": "casa/bodega"}, 0.08)
+        [0], {"E": "edificio/bar", "f": "edificio/supermercado_refri", "B": "casa/bodega"}, 0.08)
     add("motel", make_style(wall="smooth_sandstone", corner="cut_sandstone", stripe="light_blue_concrete", glass="glass",
                             inner="white_concrete", door="warped_door", wood="oak", kcolor="light_blue", sofa="blue",
                             bed="light_blue", fence="oak_fence", step="sandstone_stairs",
                             floors={"dormir": "oak_planks", "publico": "white_concrete", "exterior": "smooth_stone"}),
-        [0, 0], {"B": "casa/recamara", "C": "casa/oficina", "T": "casa/sala"}, 0.05)
+        [0, 0], {"B": "edificio/motel", "C": "casa/oficina", "T": "casa/sala"}, 0.05)
     add("carcel", make_style(wall="gray_concrete", corner="stone_bricks", stripe="black_concrete", glass="iron_bars",
                              inner="light_gray_concrete", door="spruce_door", wood="spruce", kcolor="gray", storefront=False,
                              fence="iron_bars",
                              floors={"dormir": "smooth_stone", "pasillo": "polished_andesite", "oficina": "polished_andesite",
                                      "publico": "light_gray_concrete", "especial": "gray_concrete", "clinico": "white_concrete"}),
-        [0, 0], {"A": "edificio/policia_armeria", "R": "edificio/policia_armeria", "d": "edificio/policia_locker",
-                 "E": "edificio/hospital", "C": "casa/oficina"}, 0.015, courtyards=("Patio",))
+        [0, 0], {"A": "edificio/policia_armeria", "R": "edificio/policia_armeria", "d": "edificio/carcel",
+                 "E": "edificio/hospital", "C": "edificio/carcel"}, 0.015, courtyards=("Patio",))
     add("reten", make_style(wall="green_terracotta", corner="spruce_log", stripe="green_concrete", glass="glass",
                             inner="green_terracotta", door="spruce_door", wood="spruce", kcolor="green", storefront=False,
                             fence="spruce_fence", floors={"dormir": "green_concrete", "oficina": "spruce_planks",
                                                            "especial": "gray_concrete", "exterior": "gray_concrete"}),
-        [0], {"A": "edificio/policia_armeria", "B": "casa/bodega", "E": "edificio/hospital", "C": "edificio/policia"}, 0.02,
+        [0], {"A": "edificio/reten", "B": "edificio/reten", "E": "edificio/hospital", "C": "edificio/reten"}, 0.02,
         courtyards=("Camino con barrera",))
     add("granja", make_style(wall="birch_planks", corner="stripped_birch_log", stripe="red_terracotta", glass="glass",
                              inner="birch_planks", door="birch_door", wood="birch", kcolor="white", roof="red_terracotta",
                              fence="oak_fence", storefront=False, step="birch_stairs",
                              floors={"publico": "oak_planks", "servicio": "white_concrete", "dormir": "oak_planks",
                                      "bodega": "spruce_planks"}),
-        [0], {"B": "casa/bodega", "f": "casa/cocina", "C": "casa/cochera", "T": "casa/sala"}, 0.04,
+        [0], {"B": "edificio/granja", "f": "casa/cocina", "C": "edificio/granja", "T": "casa/sala"}, 0.04,
         courtyards=("Establo y huerto",))
     return out
 

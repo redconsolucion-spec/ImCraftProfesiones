@@ -163,7 +163,17 @@ public final class SpawnManager {
                 if (houses != null && !houses.isEmpty()) target = houses.get(random.nextInt(houses.size()));
             } else if (option.startsWith(CITY)) {
                 int i = Integer.parseInt(option.substring(CITY.length()));
-                if (i >= 0 && i < data.cities.size()) target = houseInCity(level, data.cities.get(i), random);
+                if (i >= 0 && i < data.cities.size()) {
+                    SpawnData.City city = data.cities.get(i);
+                    if (KitConfig.settings().spawn_en_trabajo) {
+                        List<String> jobs = KitConfig.settings().trabajos.get(
+                                com.imcraft.profesiones.server.PlayerData.profession(p));
+                        if (jobs != null && !jobs.isEmpty()) target = workplace(level, city, jobs, random);
+                        if (target != null)
+                            p.sendSystemMessage(Component.literal("Empiezas en tu lugar de trabajo.").withStyle(ChatFormatting.GRAY));
+                    }
+                    if (target == null) target = houseInCity(level, city, random);
+                }
             } else if (option.startsWith(FRIEND)) {
                 ServerPlayer friend = p.server.getPlayerList().getPlayer(UUID.fromString(option.substring(FRIEND.length())));
                 if (friend != null && friend.level() == level) {
@@ -196,6 +206,61 @@ public final class SpawnManager {
             if (inside != null) return inside;
         }
         return surface(level, city.x, city.z);
+    }
+
+    /** El edificio de trabajo más cercano al centro de la ciudad (por orden de preferencia). */
+    private static BlockPos workplace(ServerLevel level, SpawnData.City city, List<String> jobs, RandomSource random) {
+        int ccx = city.x >> 4, ccz = city.z >> 4;
+        int radius = Math.max(8, KitConfig.settings().radio_casas_ciudad / 16 + 8);
+        for (String job : jobs) {
+            int bestD = Integer.MAX_VALUE, bx = 0, bz = 0, cellars = 0;
+            for (int dx = -radius; dx <= radius; dx++) {
+                for (int dz = -radius; dz <= radius; dz++) {
+                    LostCitiesCompat.Chunk c = LostCitiesCompat.chunk(level, ccx + dx, ccz + dz);
+                    if (c == null || c.type() == null || !c.type().startsWith("imcraftprof:")) continue;
+                    String name = c.type().substring("imcraftprof:".length());
+                    boolean match = name.equals(job) || (name.length() == job.length() + 2 && name.startsWith(job)
+                            && Character.isDigit(name.charAt(name.length() - 1)));
+                    if (!match) continue;
+                    int dist = dx * dx + dz * dz;
+                    if (dist < bestD) {
+                        bestD = dist;
+                        bx = ccx + dx;
+                        bz = ccz + dz;
+                        cellars = c.cellars();
+                    }
+                }
+            }
+            if (bestD != Integer.MAX_VALUE) {
+                BlockPos inside = insideFloor(level, bx, bz, random, cellars > 0 ? 1 : 0);
+                if (inside != null) return inside;
+            }
+        }
+        return null;
+    }
+
+    /** Un lugar con techo en el piso número "skip" (0 = el más bajo) del edificio de este chunk. */
+    public static BlockPos insideFloor(ServerLevel level, int chunkX, int chunkZ, RandomSource random, int skip) {
+        level.getChunk(chunkX, chunkZ);
+        int minY = Math.max(level.getMinBuildHeight() + 1, level.getSeaLevel() - 12);
+        int maxY = Math.min(level.getMaxBuildHeight() - 3, minY + 140);
+        int bx = chunkX << 4, bz = chunkZ << 4;
+        int found = 0;
+        for (int y = minY; y < maxY; y++) {
+            List<BlockPos> floor = new ArrayList<>();
+            for (int x = 1; x <= 14; x++) {
+                for (int z = 1; z <= 14; z++) {
+                    BlockPos pos = new BlockPos(bx + x, y, bz + z);
+                    if (standable(level, pos) && !level.canSeeSky(pos)) floor.add(pos);
+                }
+            }
+            if (floor.size() >= 6) {
+                if (found == skip) return floor.get(random.nextInt(floor.size()));
+                found++;
+                y += 3;
+            }
+        }
+        return null;
     }
 
     private static BlockPos near(ServerLevel level, BlockPos center, RandomSource random) {

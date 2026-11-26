@@ -53,6 +53,19 @@ public final class LootEvents {
             Map.entry("lostcities:chests/lostcitychest", 1),
             Map.entry("lostcities:chests/raildungeonchest", 2),
             // Muebles de las casas (InteriorDecorator)
+            Map.entry("imcraftprof:edificio/libreria", 3),
+            Map.entry("imcraftprof:edificio/escuela", 2),
+            Map.entry("imcraftprof:edificio/reten", 2),
+            Map.entry("imcraftprof:edificio/motel", 1),
+            Map.entry("imcraftprof:edificio/iglesia", 1),
+            Map.entry("imcraftprof:edificio/carcel", 1),
+            Map.entry("imcraftprof:edificio/bomberos", 1),
+            Map.entry("imcraftprof:edificio/supermercado", 1),
+            Map.entry("imcraftprof:edificio/gasolinera", 1),
+            Map.entry("imcraftprof:edificio/bar", 1),
+            Map.entry("imcraftprof:edificio/ferreteria", 1),
+            Map.entry("imcraftprof:edificio/videoclub", 1),
+            Map.entry("imcraftprof:edificio/granja", 1),
             Map.entry("imcraftprof:casa/recamara", 1),
             Map.entry("imcraftprof:casa/sala", 1),
             Map.entry("imcraftprof:casa/oficina", 2),
@@ -78,7 +91,8 @@ public final class LootEvents {
             "imcraftprof:casa/bano",
             "imcraftprof:casa/lavanderia",
             "imcraftprof:casa/cochera",
-            "imcraftprof:casa/consultorio"
+            "imcraftprof:casa/consultorio",
+            "imcraftprof:edificio/motel"
     );
 
     @SubscribeEvent

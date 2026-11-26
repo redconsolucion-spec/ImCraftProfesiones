@@ -133,37 +133,37 @@
    },
    {
     "char": "c",
-    "block": "minecraft:chest[facing=east,type=single]",
-    "loot": "imcraftprof:lc_casa_armeria"
-   },
-   {
-    "char": "d",
     "block": "minecraft:chest[facing=south,type=single]",
     "loot": "imcraftprof:lc_casa_armeria"
    },
    {
-    "char": "e",
+    "char": "d",
     "block": "refurbished_furniture:dark_oak_crate[open=false]",
-    "loot": "imcraftprof:lc_edificio_policia_armeria"
+    "loot": "imcraftprof:lc_edificio_armas"
+   },
+   {
+    "char": "e",
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=east,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_edificio_armas"
    },
    {
     "char": "f",
-    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=east,hinge=left,open=false]",
-    "loot": "imcraftprof:lc_edificio_policia_armeria"
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=east,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_edificio_armas"
    },
    {
     "char": "g",
-    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=east,hinge=right,open=false]",
-    "loot": "imcraftprof:lc_edificio_policia_armeria"
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=west,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_edificio_armas"
    },
    {
     "char": "h",
-    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=west,hinge=left,open=false]",
-    "loot": "imcraftprof:lc_edificio_policia_armeria"
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=west,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_edificio_armas"
    },
    {
     "char": "i",
-    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=west,hinge=right,open=false]",
+    "block": "minecraft:chest[facing=east,type=single]",
     "loot": "imcraftprof:lc_edificio_policia_armeria"
    }
   ]

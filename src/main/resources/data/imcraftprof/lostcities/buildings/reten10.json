@@ -161,28 +161,23 @@
    },
    {
     "char": "j",
-    "block": "refurbished_furniture:spruce_crate[open=false]",
-    "loot": "imcraftprof:lc_casa_bodega"
-   },
-   {
-    "char": "k",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=east,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital"
    },
    {
-    "char": "l",
+    "char": "k",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=east,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital"
    },
    {
-    "char": "m",
+    "char": "l",
     "block": "minecraft:chest[facing=south,type=single]",
-    "loot": "imcraftprof:lc_edificio_policia"
+    "loot": "imcraftprof:lc_edificio_reten"
    },
    {
-    "char": "n",
-    "block": "minecraft:chest[facing=south,type=single]",
-    "loot": "imcraftprof:lc_edificio_policia_armeria"
+    "char": "m",
+    "block": "refurbished_furniture:spruce_crate[open=false]",
+    "loot": "imcraftprof:lc_edificio_reten"
    }
   ]
  },

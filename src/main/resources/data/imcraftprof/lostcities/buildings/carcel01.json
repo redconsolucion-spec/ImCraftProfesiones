@@ -229,33 +229,33 @@
    },
    {
     "char": "0",
+    "block": "refurbished_furniture:light_gray_kitchen_storage_cabinet[facing=south,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_edificio_carcel"
+   },
+   {
+    "char": "1",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=east,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital"
    },
    {
-    "char": "1",
+    "char": "2",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=east,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital"
    },
    {
-    "char": "2",
+    "char": "3",
     "block": "minecraft:chest[facing=west,type=single]",
     "loot": "imcraftprof:lc_edificio_policia_armeria"
    },
    {
-    "char": "3",
+    "char": "4",
     "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=north,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_policia_armeria"
    },
    {
-    "char": "4",
+    "char": "5",
     "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=north,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_policia_armeria"
-   },
-   {
-    "char": "5",
-    "block": "refurbished_furniture:light_gray_kitchen_storage_cabinet[facing=south,hinge=left,open=false]",
-    "loot": "imcraftprof:lc_edificio_policia_locker"
    }
   ]
  },

@@ -154,23 +154,23 @@
    },
    {
     "char": "h",
-    "block": "minecraft:chest[facing=south,type=single]",
-    "loot": "imcraftprof:lc_casa_sala"
-   },
-   {
-    "char": "i",
     "block": "refurbished_furniture:dark_oak_drawer[facing=north,left=false,right=false,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
    },
    {
+    "char": "i",
+    "block": "minecraft:chest[facing=south,type=single]",
+    "loot": "imcraftprof:lc_edificio_videoclub"
+   },
+   {
     "char": "j",
     "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=west,hinge=left,open=false]",
-    "loot": "imcraftprof:lc_casa_sala"
+    "loot": "imcraftprof:lc_edificio_videoclub"
    },
    {
     "char": "k",
     "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=west,hinge=right,open=false]",
-    "loot": "imcraftprof:lc_casa_sala"
+    "loot": "imcraftprof:lc_edificio_videoclub"
    }
   ]
  },

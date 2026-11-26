@@ -135,12 +135,12 @@
    {
     "char": "c",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=left,open=false]",
-    "loot": "imcraftprof:lc_casa_cochera"
+    "loot": "imcraftprof:lc_edificio_ferreteria"
    },
    {
     "char": "d",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=right,open=false]",
-    "loot": "imcraftprof:lc_casa_cochera"
+    "loot": "imcraftprof:lc_edificio_ferreteria"
    }
   ]
  },

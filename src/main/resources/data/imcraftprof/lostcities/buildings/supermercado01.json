@@ -171,42 +171,42 @@
    {
     "char": "l",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=east,hinge=left,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
+    "loot": "imcraftprof:lc_edificio_supermercado"
    },
    {
     "char": "m",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=east,hinge=right,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
+    "loot": "imcraftprof:lc_edificio_supermercado"
    },
    {
     "char": "n",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=west,hinge=left,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
+    "loot": "imcraftprof:lc_edificio_supermercado"
    },
    {
     "char": "o",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=west,hinge=right,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
+    "loot": "imcraftprof:lc_edificio_supermercado"
    },
    {
     "char": "p",
     "block": "refurbished_furniture:light_freezer[facing=south,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
+    "loot": "imcraftprof:lc_edificio_supermercado_refri"
    },
    {
     "char": "q",
     "block": "refurbished_furniture:light_freezer[facing=west,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
+    "loot": "imcraftprof:lc_edificio_supermercado_refri"
    },
    {
     "char": "r",
     "block": "refurbished_furniture:light_fridge[facing=south,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
+    "loot": "imcraftprof:lc_edificio_supermercado_refri"
    },
    {
     "char": "s",
     "block": "refurbished_furniture:light_fridge[facing=west,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
+    "loot": "imcraftprof:lc_edificio_supermercado_refri"
    }
   ]
  },

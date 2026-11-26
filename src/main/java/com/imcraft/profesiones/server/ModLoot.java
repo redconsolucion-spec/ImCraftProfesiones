@@ -144,6 +144,63 @@ d("marbledsarsenal:combat_helmet", 1), d("marbledsarsenal:black_plate_carrier_li
                 d(P + "ropa_medico_cabeza", 3), d(P + "ropa_medico_torso", 3), d(P + "ropa_medico_piernas", 3),
                 d(P + "ropa_medico_pies", 3), d(FA + "plaster", 2), d(TAN + "purified_water_bottle", 2),
                 d(TAN + "apple_juice", 1));
+        // Edificios nuevos (las tablas base están en loot_tables/edificio/)
+        add("edificio/ferreteria", 4,
+                d(VR + "wrench", 3), d(VR + "hammer", 2), d("mcore:steel_scrap", 3, 1, 3), d("mcore:steel_nugget", 3, 1, 4),
+                d("marbledsarsenal:rubber", 2, 1, 3), d(RF + "wrench", 2), d(P + "revista_herreria", 1), d(P + "revista_mecanica", 1),
+                d(P + "revista_electronica", 1), d(P + "libro_tala_1", 1), d(P + "libro_mineria_1", 1));
+        add("edificio/supermercado", 3,
+                d(RF + "cheese", 3), d(RF + "toast", 3), d(RF + "bread_slice", 3, 1, 3), d(RF + "sweet_berry_jam", 2),
+                d(RF + "wheat_flour", 2), d(RF + "sea_salt", 2), d(TAN + "purified_water_bottle", 4, 1, 2),
+                d(TAN + "apple_juice", 2), d(TAN + "melon_juice", 1), d(TAN + "sweet_berry_juice", 1), d(P + "revista_cocina", 1));
+        add("edificio/supermercado_refri", 3,
+                d(TAN + "apple_juice", 3), d(TAN + "melon_juice", 2), d(TAN + "sweet_berry_juice", 2), d(TAN + "ice_cream", 2),
+                d(RF + "cheese", 2), d(TAN + "purified_water_bottle", 3, 1, 2));
+        add("edificio/gasolinera", 3,
+                d(VR + "jerry_can", 6), d(VR + "spray_can", 1), d(VR + "key", 1), d(VR + "wrench", 1), d(VR + "traffic_cone", 1),
+                d(TAN + "purified_water_bottle", 3, 1, 2), d(TAN + "apple_juice", 2), d(P + "revista_mecanica", 1));
+        add("edificio/escuela", 4,
+                d(P + "revista_cocina", 1), d(P + "revista_medicina", 1), d(P + "revista_electronica", 1),
+                d(P + "revista_caza", 1), d(P + "libro_atletismo_1", 2), d(P + "libro_agricultura_1", 1),
+                d(P + "libro_costura_1", 1), d(TAN + "purified_water_bottle", 1));
+        add("edificio/iglesia", 6,
+                d(TAN + "purified_water_bottle", 3, 1, 2), d(FA + "bandage", 2), d(FA + "plaster", 1));
+        add("edificio/bar", 3,
+                d(RF + "vegetable_pizza_slice", 3), d(RF + "meatlovers_pizza_slice", 3), d(RF + "cheese_sandwich", 2),
+                d(TAN + "apple_juice", 2), d(TAN + "melon_juice", 1), d(TAN + "purified_water_bottle", 3, 1, 2),
+                d(P + "revista_cocina", 1), d(P + "libro_cocina_1", 1));
+        add("edificio/motel", 6,
+                d(TAN + "empty_leather_canteen", 2), d(RF + "television_remote", 2), d(FA + "plaster", 1),
+                d(TAN + "wool_chestplate", 1), gun("tacz:m1911", 1, 0));
+        add("edificio/bomberos", 3,
+                d(P + "ropa_bombero_cabeza", 2), d(P + "ropa_bombero_torso", 2), d(P + "ropa_bombero_piernas", 2),
+                d(P + "ropa_bombero_pies", 2), d(FA + "bandage", 3, 1, 2), d(FA + "plaster", 2, 1, 3),
+                d(TAN + "purified_water_bottle", 2), d(P + "libro_primeros_auxilios_1", 1));
+        add("edificio/granja", 4,
+                d(P + "ropa_granjero_cabeza", 1), d(P + "ropa_granjero_torso", 1), d(P + "ropa_granjero_piernas", 1),
+                d(P + "ropa_granjero_pies", 1), d(TAN + "apple_juice", 1), d(P + "revista_caza", 1),
+                d(P + "libro_agricultura_1", 2));
+        add("edificio/videoclub", 5,
+                d(RF + "television_remote", 3), d(RF + "package", 2));
+        add("edificio/libreria", 3,
+                d(P + "revista_cocina", 2), d(P + "revista_medicina", 2), d(P + "revista_mecanica", 2),
+                d(P + "revista_electronica", 2), d(P + "revista_caza", 2), d(P + "revista_herreria", 2),
+                d(P + "revista_armas", 1), d(P + "revista_explosivos", 1), d(P + "revista_herreria_avanzada", 1));
+        add("edificio/carcel", 4,
+                d(P + "ropa_guardia_cabeza", 2), d(P + "ropa_guardia_torso", 2), d(P + "ropa_guardia_piernas", 2),
+                d(P + "ropa_guardia_pies", 2), d(FA + "bandage", 2), d(P + "libro_combate_1", 1));
+        add("edificio/reten", 2,
+                gun("tacz:glock_17", 2, 0), gun("tacz:m1911", 2, 0), ammo("tacz:9mm", 4, 8, 34), ammo("tacz:45acp", 3, 7, 28),
+                d("marbledsarsenal:desert_military_armor_helmet", 2), d("marbledsarsenal:desert_military_armor_chestplate", 2),
+                d("marbledsarsenal:desert_military_armor_leggings", 2), d("marbledsarsenal:desert_military_armor_boots", 2),
+                d("marbledsarsenal:combat_helmet", 2), d("marbledsarsenal:olive_combat_helmet", 1),
+                d("marbledsarsenal:black_plate_carrier_light", 1), d("marbledsarsenal:armor_plate", 2),
+                d(FA + "bandage", 3, 1, 3), d(FA + "morphine", 1), d(TAN + "purified_water_bottle", 3, 1, 2),
+                d(P + "revista_armas", 1), d(P + "revista_explosivos", 1), d(P + "libro_punteria_2", 1));
+        add("edificio/armas", 2,
+                gun("tacz:glock_17", 4, 0), gun("tacz:m1911", 4, 0), ammo("tacz:9mm", 6, 8, 34), ammo("tacz:45acp", 6, 7, 28),
+                d("marbledsarsenal:combat_helmet", 1), d("marbledsarsenal:black_plate_carrier_light", 1),
+                d(P + "revista_armas", 2), d(P + "revista_caza", 1), d(P + "libro_punteria_1", 2), d(P + "libro_punteria_2", 1));
         add("laboratorio", 4,
                 d(FA + "painkillers", 2), d(FA + "morphine", 1), d(P + "revista_medicina", 1), d(P + "revista_explosivos", 1));
     }

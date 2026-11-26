@@ -129,33 +129,33 @@
    },
    {
     "char": "b",
-    "block": "minecraft:chest[facing=south,type=single]",
-    "loot": "imcraftprof:lc_casa_cochera"
-   },
-   {
-    "char": "c",
     "block": "refurbished_furniture:birch_crate[open=false]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
+    "char": "c",
+    "block": "minecraft:chest[facing=south,type=single]",
+    "loot": "imcraftprof:lc_edificio_gasolinera"
+   },
+   {
     "char": "d",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=west,hinge=left,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
+    "loot": "imcraftprof:lc_edificio_gasolinera"
    },
    {
     "char": "e",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=west,hinge=right,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
+    "loot": "imcraftprof:lc_edificio_gasolinera"
    },
    {
     "char": "f",
     "block": "refurbished_furniture:light_freezer[facing=east,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
+    "loot": "imcraftprof:lc_edificio_supermercado_refri"
    },
    {
     "char": "g",
     "block": "refurbished_furniture:light_fridge[facing=east,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
+    "loot": "imcraftprof:lc_edificio_supermercado_refri"
    }
   ]
  },
