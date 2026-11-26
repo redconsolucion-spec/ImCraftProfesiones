@@ -21,107 +21,139 @@
    },
    {
     "char": "A",
-    "block": "minecraft:birch_door[facing=south,half=lower,hinge=left]"
+    "block": "minecraft:azalea"
    },
    {
     "char": "B",
-    "block": "minecraft:birch_door[facing=south,half=upper,hinge=left]"
+    "block": "minecraft:birch_door[facing=south,half=lower,hinge=left]"
    },
    {
     "char": "C",
-    "block": "minecraft:birch_door[facing=west,half=lower,hinge=left]"
+    "block": "minecraft:birch_door[facing=south,half=upper,hinge=left]"
    },
    {
     "char": "D",
-    "block": "minecraft:birch_door[facing=west,half=lower,hinge=right]"
+    "block": "minecraft:birch_door[facing=west,half=lower,hinge=left]"
    },
    {
     "char": "E",
-    "block": "minecraft:birch_door[facing=west,half=upper,hinge=left]"
+    "block": "minecraft:birch_door[facing=west,half=lower,hinge=right]"
    },
    {
     "char": "F",
-    "block": "minecraft:birch_door[facing=west,half=upper,hinge=right]"
+    "block": "minecraft:birch_door[facing=west,half=upper,hinge=left]"
    },
    {
     "char": "G",
-    "block": "minecraft:glass"
+    "block": "minecraft:birch_door[facing=west,half=upper,hinge=right]"
    },
    {
     "char": "H",
-    "block": "minecraft:gray_concrete"
+    "block": "minecraft:coarse_dirt"
    },
    {
     "char": "I",
-    "block": "minecraft:polished_andesite"
+    "block": "minecraft:composter"
    },
    {
     "char": "J",
-    "block": "minecraft:red_concrete"
+    "block": "minecraft:cracked_stone_bricks"
    },
    {
     "char": "K",
-    "block": "minecraft:sea_lantern"
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
    },
    {
     "char": "L",
-    "block": "minecraft:smooth_stone"
+    "block": "minecraft:flowering_azalea"
    },
    {
     "char": "M",
-    "block": "minecraft:yellow_concrete"
+    "block": "minecraft:glass"
    },
    {
     "char": "N",
-    "block": "refurbished_furniture:computer[facing=south,powered=false]"
+    "block": "minecraft:grass"
    },
    {
     "char": "O",
-    "block": "refurbished_furniture:light_electricity_generator[facing=north,powered=false]"
+    "block": "minecraft:grass_block[snowy=false]"
    },
    {
     "char": "P",
-    "block": "refurbished_furniture:red_kitchen_cabinetry[facing=south,shape=default]"
+    "block": "minecraft:gray_concrete"
    },
    {
     "char": "Q",
-    "block": "refurbished_furniture:red_kitchen_drawer[facing=south,open=false]"
+    "block": "minecraft:lantern[hanging=false]"
    },
    {
     "char": "R",
-    "block": "refurbished_furniture:white_basin[facing=north]"
+    "block": "minecraft:polished_andesite"
    },
    {
     "char": "S",
-    "block": "refurbished_furniture:white_toilet[facing=south]"
+    "block": "minecraft:red_concrete"
    },
    {
     "char": "T",
+    "block": "minecraft:sea_lantern"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "W",
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "X",
+    "block": "refurbished_furniture:light_electricity_generator[facing=north,powered=false]"
+   },
+   {
+    "char": "Y",
+    "block": "refurbished_furniture:red_kitchen_drawer[facing=south,open=false]"
+   },
+   {
+    "char": "Z",
+    "block": "refurbished_furniture:white_basin[facing=north]"
+   },
+   {
+    "char": "a",
+    "block": "refurbished_furniture:white_toilet[facing=south]"
+   },
+   {
+    "char": "b",
     "block": "minecraft:chest[facing=south,type=single]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "U",
+    "char": "c",
     "block": "refurbished_furniture:birch_crate[open=false]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "V",
+    "char": "d",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=west,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "W",
+    "char": "e",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=west,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "X",
+    "char": "f",
     "block": "refurbished_furniture:light_freezer[facing=east,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "Y",
+    "char": "g",
     "block": "refurbished_furniture:light_fridge[facing=east,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    }

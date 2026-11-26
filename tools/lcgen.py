@@ -1193,11 +1193,58 @@ def frame(spec, g):
                 continue
             edge = x in (0, spec.FW - 1) or z in (0, spec.FD - 1)
             G.set(x, 0, z, curb if edge and z == 0 else side)
-    # postes de luz en las esquinas del frente
-    for x in (0, spec.FW - 1):
+    def rnd(x, z, k=0):
+        h = (x * 73856093) ^ (z * 19349663) ^ (k * 83492791) ^ (sum(map(ord, spec.key)) * 2654435761 & 0xFFFF)
+        return (h & 0xFFFF) / 0xFFFF
+
+    # columnas de las entradas (escalón en el muro del frente): ahí no va nada
+    doors = {x for x in range(spec.FW) if (G.get(x, 1, f) or "").split("[")[0].endswith(("_stairs", "_slab"))}
+    blocked = {x + dx for x in doors for dx in (-1, 0, 1)}
+    fence = st("dark_oak_fence", north="false", east="false", south="false", west="false")
+
+    def lamp(x, z):
         for y in (1, 2, 3):
-            G.set(x, y, 0, st("dark_oak_fence", north="false", east="false", south="false", west="false"))
-        G.set(x, 4, 0, st("lantern", hanging="false"))
+            G.set(x, y, z, fence)
+        G.set(x, 4, z, st("lantern", hanging="false"))
+
+    # postes de luz en las esquinas del frente y cada ~12 bloques
+    for x in sorted({0, spec.FW - 1} | set(range(12, spec.FW - 6, 12))):
+        if x not in blocked:
+            lamp(x, 0)
+    # jardineras, bancas y botes a lo largo del frente (fila de afuera)
+    deco = ["planter", "bench", "planter", "bin"]
+    k = 0
+    for x in range(3, spec.FW - 3, 5):
+        if x in blocked or G.get(x, 1, 0):
+            continue
+        kind = deco[k % len(deco)]
+        k += 1
+        if kind == "planter":
+            G.set(x, 0, 0, st("grass_block", snowy="false"))
+            G.set(x, 1, 0, st("flowering_azalea" if rnd(x, 0) < 0.5 else "azalea"))
+        elif kind == "bench":
+            for bx in (x, x + 1):
+                if bx not in blocked and not G.get(bx, 1, 0):
+                    G.set(bx, 1, 0, st("spruce_stairs", facing="south", half="bottom"))
+        else:
+            G.set(x, 1, 0, st("composter"))
+    # hidrante
+    if any(t in spec.key for t in ("policia", "bomberos", "hospital", "escuela", "supermercado")):
+        hx = spec.FW - 3
+        if hx not in blocked and not G.get(hx, 1, 0):
+            G.set(hx, 1, 0, st("red_nether_brick_wall"))
+    # abandono: banqueta con grietas y pasto
+    for z in range(spec.FD):
+        for x in range(spec.FW):
+            if (sd <= x < spec.FW - sd and f <= z < spec.FD - bk) or G.get(x, 1, z):
+                continue
+            r = rnd(x, z, 7)
+            if r < 0.06:
+                G.set(x, 0, z, st("coarse_dirt"))
+                if r < 0.04:
+                    G.set(x, 1, z, st("grass"))
+            elif r < 0.12:
+                G.set(x, 0, z, st("cracked_stone_bricks"))
     return G
 
 

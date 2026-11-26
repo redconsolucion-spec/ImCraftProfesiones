@@ -21,142 +21,190 @@
    },
    {
     "char": "A",
-    "block": "minecraft:birch_door[facing=south,half=lower,hinge=left]"
+    "block": "minecraft:azalea"
    },
    {
     "char": "B",
-    "block": "minecraft:birch_door[facing=south,half=lower,hinge=right]"
+    "block": "minecraft:birch_door[facing=south,half=lower,hinge=left]"
    },
    {
     "char": "C",
-    "block": "minecraft:birch_door[facing=south,half=upper,hinge=left]"
+    "block": "minecraft:birch_door[facing=south,half=lower,hinge=right]"
    },
    {
     "char": "D",
-    "block": "minecraft:birch_door[facing=south,half=upper,hinge=right]"
+    "block": "minecraft:birch_door[facing=south,half=upper,hinge=left]"
    },
    {
     "char": "E",
-    "block": "minecraft:birch_door[facing=west,half=lower,hinge=left]"
+    "block": "minecraft:birch_door[facing=south,half=upper,hinge=right]"
    },
    {
     "char": "F",
-    "block": "minecraft:birch_door[facing=west,half=upper,hinge=left]"
+    "block": "minecraft:birch_door[facing=west,half=lower,hinge=left]"
    },
    {
     "char": "G",
-    "block": "minecraft:cut_sandstone"
+    "block": "minecraft:birch_door[facing=west,half=upper,hinge=left]"
    },
    {
     "char": "H",
-    "block": "minecraft:dark_oak_fence[north=false,south=false,west=true,east=true]"
+    "block": "minecraft:coarse_dirt"
    },
    {
     "char": "I",
-    "block": "minecraft:dark_oak_fence[north=true,south=true,west=false,east=false]"
+    "block": "minecraft:composter"
    },
    {
     "char": "J",
-    "block": "minecraft:glass"
+    "block": "minecraft:cracked_stone_bricks"
    },
    {
     "char": "K",
-    "block": "minecraft:gray_concrete"
+    "block": "minecraft:cut_sandstone"
    },
    {
     "char": "L",
-    "block": "minecraft:light_blue_concrete"
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
    },
    {
     "char": "M",
-    "block": "minecraft:orange_concrete"
+    "block": "minecraft:dark_oak_fence[north=false,south=false,west=true,east=true]"
    },
    {
     "char": "N",
-    "block": "minecraft:polished_andesite"
+    "block": "minecraft:dark_oak_fence[north=true,south=true,west=false,east=false]"
    },
    {
     "char": "O",
-    "block": "minecraft:red_terracotta"
+    "block": "minecraft:flowering_azalea"
    },
    {
     "char": "P",
-    "block": "minecraft:sandstone_stairs[facing=south,half=bottom]"
+    "block": "minecraft:glass"
    },
    {
     "char": "Q",
-    "block": "minecraft:sea_lantern"
+    "block": "minecraft:grass"
    },
    {
     "char": "R",
-    "block": "minecraft:smooth_stone"
+    "block": "minecraft:grass_block[snowy=false]"
    },
    {
     "char": "S",
-    "block": "minecraft:white_concrete"
+    "block": "minecraft:gray_concrete"
    },
    {
     "char": "T",
-    "block": "minecraft:yellow_concrete"
+    "block": "minecraft:lantern[hanging=false]"
    },
    {
     "char": "U",
-    "block": "refurbished_furniture:computer[facing=north,powered=false]"
+    "block": "minecraft:light_blue_concrete"
    },
    {
     "char": "V",
-    "block": "refurbished_furniture:orange_kitchen_cabinetry[facing=north,shape=default]"
+    "block": "minecraft:orange_concrete"
    },
    {
     "char": "W",
-    "block": "refurbished_furniture:orange_kitchen_drawer[facing=north,open=false]"
+    "block": "minecraft:polished_andesite"
    },
    {
     "char": "X",
-    "block": "refurbished_furniture:workbench[facing=north,powered=false]"
+    "block": "minecraft:red_nether_brick_wall"
    },
    {
     "char": "Y",
+    "block": "minecraft:red_terracotta"
+   },
+   {
+    "char": "Z",
+    "block": "minecraft:sandstone_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "a",
+    "block": "minecraft:sea_lantern"
+   },
+   {
+    "char": "b",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "c",
+    "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "d",
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "e",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "f",
+    "block": "minecraft:yellow_concrete"
+   },
+   {
+    "char": "g",
+    "block": "refurbished_furniture:computer[facing=north,powered=false]"
+   },
+   {
+    "char": "h",
+    "block": "refurbished_furniture:orange_kitchen_cabinetry[facing=north,shape=default]"
+   },
+   {
+    "char": "i",
+    "block": "refurbished_furniture:orange_kitchen_drawer[facing=north,open=false]"
+   },
+   {
+    "char": "j",
+    "block": "refurbished_furniture:workbench[facing=north,powered=false]"
+   },
+   {
+    "char": "k",
     "block": "refurbished_furniture:birch_crate[open=false]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
-    "char": "Z",
+    "char": "l",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=east,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "a",
+    "char": "m",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=east,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "b",
+    "char": "n",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=west,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "c",
+    "char": "o",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=west,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "d",
+    "char": "p",
     "block": "refurbished_furniture:light_freezer[facing=south,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "e",
+    "char": "q",
     "block": "refurbished_furniture:light_freezer[facing=west,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "f",
+    "char": "r",
     "block": "refurbished_furniture:light_fridge[facing=south,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "g",
+    "char": "s",
     "block": "refurbished_furniture:light_fridge[facing=west,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    }

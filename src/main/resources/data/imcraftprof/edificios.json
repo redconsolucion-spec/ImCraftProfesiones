@@ -1,0 +1,70 @@
+{
+ "policia": [
+  1,
+  1
+ ],
+ "hospital_chico": [
+  1,
+  1
+ ],
+ "libreria": [
+  1,
+  1
+ ],
+ "videoclub": [
+  1,
+  1
+ ],
+ "hospital_grande": [
+  2,
+  2
+ ],
+ "bomberos": [
+  2,
+  1
+ ],
+ "gasolinera": [
+  2,
+  1
+ ],
+ "supermercado": [
+  2,
+  2
+ ],
+ "ferreteria": [
+  1,
+  1
+ ],
+ "armas": [
+  1,
+  1
+ ],
+ "escuela": [
+  2,
+  2
+ ],
+ "iglesia": [
+  1,
+  2
+ ],
+ "bar": [
+  1,
+  1
+ ],
+ "motel": [
+  2,
+  1
+ ],
+ "carcel": [
+  2,
+  2
+ ],
+ "reten": [
+  2,
+  1
+ ],
+ "granja": [
+  2,
+  1
+ ]
+}

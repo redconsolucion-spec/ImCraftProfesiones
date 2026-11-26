@@ -164,6 +164,8 @@ public final class KitConfig {
 
         /** Amuebla los edificios nuevos de Lost Cities (muebles y contenedores con botín). */
         public boolean interiores_activos = true;
+        /** Girar nuestros edificios para que la entrada mire a la calle. */
+        public boolean orientar_edificios = true;
         /** Muebles por piso: mínimo y máximo. */
         public int interiores_muebles_min = 0;
         public int interiores_muebles_max = 2;

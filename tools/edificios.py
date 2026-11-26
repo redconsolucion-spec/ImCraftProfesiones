@@ -222,6 +222,87 @@ def tweak(b):
     return b
 
 
+# ====================================================================== ajuste de los grandes al tamaño con banqueta
+
+def shrink(b, W, D):
+    """Quita columnas/filas interiores (donde menos estorba) para que el plano quepa en W×D."""
+    oldW, oldD = b.cw * 16, b.ch * 16
+    rx, rz = oldW - W, oldD - D
+
+    def pick(axis, n, size):
+        cost = {c: 0.0 for c in range(2, size - 2)}
+        for fl in b.floors:
+            for (x0, z0, x1, z1, name, kind) in fl.rooms:
+                a0, a1 = (x0, x1) if axis == 0 else (z0, z1)
+                for c in range(a0, a1 + 1):
+                    if c in cost and a1 - a0 + 1 <= 5:
+                        cost[c] += 60
+                    if c in cost and c in (a0, a1):
+                        cost[c] += 8
+            for it in fl.furn:
+                c = it[axis]
+                if c in cost:
+                    cost[c] += 3
+            for (x, z, sd) in fl.doors:
+                c = (x, z)[axis]
+                for cc in (c - 1, c, c + 1):
+                    if cc in cost:
+                        cost[cc] += 25
+            for (x0, z0, x1, z1) in fl.stairs:
+                a0, a1 = (x0, x1) if axis == 0 else (z0, z1)
+                for c in range(a0 - 1, a1 + 2):
+                    if c in cost:
+                        cost[c] += 500
+        chosen = []
+        for c in sorted(cost, key=lambda c: (cost[c], abs(c - size / 2))):
+            if all(abs(c - o) > 2 for o in chosen):
+                chosen.append(c)
+            if len(chosen) == n:
+                break
+        return sorted(chosen)
+
+    RX, RZ = pick(0, rx, oldW), pick(1, rz, oldD)
+
+    def f(v, R):
+        return v - sum(1 for r in R if r < v)
+
+    def fe(v, R):  # fin de rango
+        return f(v + 1, R) - 1
+
+    for fl in b.floors:
+        fl.rooms = [(f(x0, RX), f(z0, RZ), fe(x1, RX), fe(z1, RZ), n, k) for (x0, z0, x1, z1, n, k) in fl.rooms]
+        fl.doors = [(f(x, RX), f(z, RZ), sd) for (x, z, sd) in fl.doors]
+        fl.stairs = [(f(x0, RX), f(z0, RZ), fe(x1, RX), fe(z1, RZ)) for (x0, z0, x1, z1) in fl.stairs]
+        seen, furn = set(), []
+        for it in fl.furn:
+            if it[0] in RX or it[1] in RZ:
+                continue
+            nx, nz = f(it[0], RX), f(it[1], RZ)
+            if (nx, nz) in seen:
+                continue
+            seen.add((nx, nz))
+            furn.append((nx, nz) + tuple(it[2:]))
+        fl.furn = furn
+        fl.gaps = [(f(x, RX), f(z, RZ)) for (x, z) in getattr(fl, "gaps", []) if x not in RX and z not in RZ]
+    b.removed = (RX, RZ)
+    return b
+
+
+def flip_z(b, D):
+    """Voltea el plano de frente a atrás (para que la entrada quede al frente, donde va la banqueta ancha)."""
+    sw = {"N": "S", "S": "N", "n": "s", "s": "n"}
+    for fl in b.floors:
+        fl.rooms = [(x0, D - 1 - z1, x1, D - 1 - z0, n, k) for (x0, z0, x1, z1, n, k) in fl.rooms]
+        fl.doors = [(x, D - 1 - z, sw.get(sd, sd)) for (x, z, sd) in fl.doors]
+        fl.stairs = [(x0, D - 1 - z1, x1, D - 1 - z0) for (x0, z0, x1, z1) in fl.stairs]
+        fl.furn = [(it[0], D - 1 - it[1], it[2]) + ((sw.get(it[3], it[3]),) if len(it) > 3 else ()) for it in fl.furn]
+        fl.gaps = [(x, D - 1 - z) for (x, z) in getattr(fl, "gaps", [])]
+    return b
+
+
+FLIP = {"escuela", "motel"}
+
+
 # ====================================================================== estilos y especificaciones
 
 def specs():
@@ -230,6 +311,11 @@ def specs():
         bb = fn()
         P[bb.key] = bb
     P["carcel"] = plan_carcel()
+    for bb in P.values():
+        if bb.cw * bb.ch > 1:
+            shrink(bb, bb.cw * 16 - 2, bb.ch * 16 - 3)
+        if bb.key in FLIP:
+            flip_z(bb, bb.ch * 16 - 3)
     out = []
 
     def add(key, style, stories, loot, factor, **kw):
@@ -351,7 +437,7 @@ def post_policia(bd):
 def post_hospital(bd):
     """Cruz roja en la fachada norte, sobre la entrada."""
     g = bd.g
-    cx = bd.s.W // 2 if bd.s.plan.cw == 1 else 21
+    cx = bd.s.W // 2
     y0 = lcgen.FH + 1
     for dy in range(4):
         g.set(cx - 1, y0 + dy, 0, st("red_concrete"))
@@ -402,3 +488,6 @@ if __name__ == "__main__":
             print("   ", n)
     if not only:
         citystyles(all_specs)
+        sizes = {s.key: [s.plan.cw, s.plan.ch] for s in all_specs}
+        out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "resources", "data", "imcraftprof", "edificios.json")
+        json.dump(sizes, open(out, "w"), indent=1)

@@ -25,105 +25,120 @@
    },
    {
     "char": "B",
-    "block": "minecraft:bell[attachment=floor,facing=north]"
-   },
-   {
-    "char": "C",
     "block": "minecraft:bookshelf"
    },
    {
-    "char": "D",
+    "char": "C",
     "block": "minecraft:chiseled_stone_bricks"
    },
    {
+    "char": "D",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
     "char": "E",
-    "block": "minecraft:dark_oak_door[facing=south,half=lower,hinge=left]"
+    "block": "minecraft:cracked_stone_bricks"
    },
    {
     "char": "F",
-    "block": "minecraft:dark_oak_door[facing=south,half=lower,hinge=right]"
+    "block": "minecraft:dark_oak_door[facing=south,half=lower,hinge=left]"
    },
    {
     "char": "G",
-    "block": "minecraft:dark_oak_door[facing=south,half=upper,hinge=left]"
+    "block": "minecraft:dark_oak_door[facing=south,half=lower,hinge=right]"
    },
    {
     "char": "H",
-    "block": "minecraft:dark_oak_door[facing=south,half=upper,hinge=right]"
+    "block": "minecraft:dark_oak_door[facing=south,half=upper,hinge=left]"
    },
    {
     "char": "I",
-    "block": "minecraft:dark_oak_planks"
+    "block": "minecraft:dark_oak_door[facing=south,half=upper,hinge=right]"
    },
    {
     "char": "J",
-    "block": "minecraft:dark_oak_stairs[facing=east,half=bottom]"
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
    },
    {
     "char": "K",
-    "block": "minecraft:dark_oak_stairs[facing=north,half=bottom]"
+    "block": "minecraft:dark_oak_planks"
    },
    {
     "char": "L",
-    "block": "minecraft:polished_andesite"
+    "block": "minecraft:dark_oak_stairs[facing=east,half=bottom]"
    },
    {
     "char": "M",
-    "block": "minecraft:sea_lantern"
+    "block": "minecraft:dark_oak_stairs[facing=north,half=bottom]"
    },
    {
     "char": "N",
-    "block": "minecraft:smooth_quartz"
+    "block": "minecraft:flowering_azalea"
    },
    {
     "char": "O",
-    "block": "minecraft:smooth_sandstone"
+    "block": "minecraft:grass"
    },
    {
     "char": "P",
-    "block": "minecraft:smooth_sandstone_slab[type=bottom]"
+    "block": "minecraft:grass_block[snowy=false]"
    },
    {
     "char": "Q",
-    "block": "minecraft:smooth_stone"
+    "block": "minecraft:lantern[hanging=false]"
    },
    {
     "char": "R",
-    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
+    "block": "minecraft:polished_andesite"
    },
    {
     "char": "S",
-    "block": "minecraft:stone_bricks"
+    "block": "minecraft:sea_lantern"
    },
    {
     "char": "T",
-    "block": "minecraft:white_bed[facing=north,part=foot]"
+    "block": "minecraft:smooth_quartz"
    },
    {
     "char": "U",
-    "block": "minecraft:white_bed[facing=north,part=head]"
+    "block": "minecraft:smooth_sandstone"
    },
    {
     "char": "V",
-    "block": "minecraft:white_candle[candles=3,lit=false]"
+    "block": "minecraft:smooth_sandstone_slab[type=bottom]"
    },
    {
     "char": "W",
-    "block": "minecraft:yellow_stained_glass"
+    "block": "minecraft:smooth_stone"
    },
    {
     "char": "X",
-    "block": "refurbished_furniture:dark_oak_desk[facing=north,left=false,right=false]"
+    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
    },
    {
     "char": "Y",
-    "block": "refurbished_furniture:dark_oak_crate[open=false]",
-    "loot": "imcraftprof:lc_casa_bodega"
+    "block": "minecraft:stone_bricks"
    },
    {
     "char": "Z",
-    "block": "minecraft:chest[facing=south,type=single]",
-    "loot": "imcraftprof:lc_casa_comedor"
+    "block": "minecraft:white_candle[candles=3,lit=false]"
+   },
+   {
+    "char": "a",
+    "block": "minecraft:yellow_stained_glass"
+   },
+   {
+    "char": "b",
+    "block": "refurbished_furniture:computer[facing=north,powered=false]"
+   },
+   {
+    "char": "c",
+    "block": "refurbished_furniture:dark_oak_desk[facing=north,left=false,right=false]"
+   },
+   {
+    "char": "d",
+    "block": "refurbished_furniture:dark_oak_crate[open=false]",
+    "loot": "imcraftprof:lc_casa_bodega"
    }
   ]
  },
