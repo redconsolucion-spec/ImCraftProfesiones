@@ -7,7 +7,9 @@ jobs:
       - name: Descargar y resumir
         run: |
           set -x
-          curl -s "https://api.modrinth.com/v2/project/refurbished-furniture/version?loaders=%5B%22forge%22%5D&game_versions=%5B%221.20.1%22%5D" > rf.json
+          SLUG=$(curl -s "https://api.modrinth.com/v2/search?query=refurbished%20furniture&limit=5" | jq -r '.hits[] | "\(.slug) \(.author)"' | tee /dev/stderr | awk '$2=="MrCrayfish"{print $1; exit}')
+          echo "SLUG=$SLUG"
+          curl -s "https://api.modrinth.com/v2/project/$SLUG/version?loaders=%5B%22forge%22%5D&game_versions=%5B%221.20.1%22%5D" > rf.json
           jq -r '.[] | .version_number' rf.json | head -20
           URL=$(jq -r '[.[] | select(.version_number|test("1.0.20"))][0].files[0].url' rf.json)
           [ "$URL" = "null" ] && URL=$(jq -r '.[0].files[0].url' rf.json)
