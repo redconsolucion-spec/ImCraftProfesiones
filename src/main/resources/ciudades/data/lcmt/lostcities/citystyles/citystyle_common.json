@@ -61,6 +61,48 @@
     "lcmt:street/street_all_flowers",
     "lcmt:street/street_all_no_lamp",
     "lcmt:street/street_all_no_lamp_bushes"
+   ],
+   "stair": [
+    "lcmt:street/street_stair"
+   ]
+  },
+  "largeparts": {
+   "full": [
+    "lcmt:street/street_large_full"
+   ],
+   "straight": [
+    "lcmt:street/street_large_straight",
+    "lcmt:street/street_large_straight_lamp_1",
+    "lcmt:street/street_large_straight_bushes_1"
+   ],
+   "end": [
+    "lcmt:street/street_large_end",
+    "lcmt:street/street_large_end_bushes_1",
+    "lcmt:street/street_large_end_bushes_2"
+   ],
+   "bend": [
+    "lcmt:street/street_large_bend",
+    "lcmt:street/street_large_bend_bushes_1",
+    "lcmt:street/street_large_bend_lamp_1"
+   ],
+   "t": [
+    "lcmt:street/street_large_t",
+    "lcmt:street/street_large_t_flowers_1",
+    "lcmt:street/street_large_t_lamp_1"
+   ],
+   "none": [
+    "lcmt:street/street_large_none"
+   ],
+   "all": [
+    "lcmt:street/street_large_all",
+    "lcmt:street/street_large_all_lamp_1",
+    "lcmt:street/street_large_all_flowers_1"
+   ],
+   "connector": [
+    "lcmt:street/street_large_connector"
+   ],
+   "stair": [
+    "lcmt:street/street_large_stair"
    ]
   }
  },
@@ -184,6 +226,16 @@
    {
     "factor": 1.0,
     "value": "lcmt:bridge/bridge_covered"
+   }
+  ],
+  "largebridges": [
+   {
+    "factor": 1.0,
+    "value": "lcmt:bridge/bridge_large_open"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:bridge/bridge_large_open_bushes_1"
    }
   ],
   "fronts": [

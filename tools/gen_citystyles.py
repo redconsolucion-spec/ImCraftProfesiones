@@ -1,6 +1,6 @@
 """Copia los estilos de ciudad de Lost Cities y de Modern Tweaks agregando nuestros edificios."""
 import json
-D = "/home/claude/imcraftprofesiones/src/main/resources/data"
+D = "/home/claude/imcraftprofesiones/src/main/resources/ciudades/data"
 OURS = [
     {"factor": 0.06, "value": "imcraftprof:policia"},
     {"factor": 0.05, "value": "imcraftprof:hospital_chico"},
@@ -14,7 +14,6 @@ def add(style):
 
 lc = json.load(open("/home/claude/ref/lc/src/main/resources/data/lostcities/lostcities/citystyles/citystyle_common.json"))
 json.dump(add(lc), open(f"{D}/lostcities/lostcities/citystyles/citystyle_common.json", "w"), indent=1)
-s = open("/home/claude/ref/lcmt_common.json").read()
-lm = json.loads(s[s.index("{"):])
+lm = json.load(open("/home/claude/ref/lcmt112/data/lcmt/lostcities/citystyles/citystyle_common.json"))  # Modern Tweaks 1.1.2
 json.dump(add(lm), open(f"{D}/lcmt/lostcities/citystyles/citystyle_common.json", "w"), indent=1)
 print("ok")
