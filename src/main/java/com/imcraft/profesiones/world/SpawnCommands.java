@@ -119,5 +119,35 @@ public final class SpawnCommands {
         return r.furniture();
     }
 
+    /** /profesion buscar <edificio>: el edificio más cercano de ese tipo (policia, hospital...). */
+    public static int locate(CommandSourceStack src, String what) {
+        ServerLevel level = src.getServer().overworld();
+        net.minecraft.world.phys.Vec3 at = src.getPosition();
+        int cx = (int) Math.floor(at.x) >> 4, cz = (int) Math.floor(at.z) >> 4;
+        String needle = what.toLowerCase(java.util.Locale.ROOT);
+        for (int r = 0; r <= 160; r++) {
+            for (int dx = -r; dx <= r; dx++) {
+                for (int dz = -r; dz <= r; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+                    LostCitiesCompat.Chunk c = LostCitiesCompat.chunk(level, cx + dx, cz + dz);
+                    if (c == null) {
+                        src.sendFailure(Component.literal("Este mundo no tiene Lost Cities activado."));
+                        return 0;
+                    }
+                    if (c.type() != null && c.type().toLowerCase(java.util.Locale.ROOT).contains(needle)) {
+                        int bx = ((cx + dx) << 4) + 8, bz = ((cz + dz) << 4) + 8;
+                        String name = c.type();
+                        src.sendSuccess(() -> Component.literal(name + " en " + bx + ", " + bz + " (a "
+                                + (int) Math.sqrt((bx - at.x) * (bx - at.x) + (bz - at.z) * (bz - at.z)) + " bloques)")
+                                .withStyle(ChatFormatting.GREEN), false);
+                        return 1;
+                    }
+                }
+            }
+        }
+        src.sendFailure(Component.literal("No encontré '" + what + "' en 2500 bloques a la redonda."));
+        return 0;
+    }
+
     private SpawnCommands() {}
 }

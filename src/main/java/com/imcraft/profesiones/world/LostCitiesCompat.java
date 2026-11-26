@@ -18,9 +18,14 @@ public final class LostCitiesCompat {
     private static final Logger LOG = LoggerFactory.getLogger("imcraftprof/lostcities");
 
     /** Lo que nos interesa de un chunk. */
-    public record Chunk(boolean city, int floors, int cellars) {
+    public record Chunk(boolean city, int floors, int cellars, String type) {
         public boolean building() {
             return city && floors > 0;
+        }
+
+        /** Edificio nuestro (estación de policía, hospitales...): ya viene amueblado. */
+        public boolean ours() {
+            return type != null && type.contains("imcraftprof");
         }
     }
 
@@ -90,7 +95,8 @@ public final class LostCitiesCompat {
             boolean city = asBool(call(ci, "isCity"));
             int floors = asInt(call(ci, "getNumFloors"), city ? 1 : 0);
             int cellars = asInt(call(ci, "getNumCellars"), 0);
-            return new Chunk(city, floors, cellars);
+            Object type = call(ci, "getBuildingType");
+            return new Chunk(city, floors, cellars, type == null ? "" : type.toString());
         } catch (Throwable t) {
             fail(t);
             return null;

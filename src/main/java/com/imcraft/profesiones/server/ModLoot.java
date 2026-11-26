@@ -58,8 +58,9 @@ public final class ModLoot {
     private static final Map<String, Integer> EMPTY = new HashMap<>();
 
     private static void add(String table, int empty, Drop... drops) {
-        EXTRA.put(ImcraftProfesiones.MODID + ":casa/" + table, List.of(drops));
-        EMPTY.put(ImcraftProfesiones.MODID + ":casa/" + table, empty);
+        String id = table.contains("/") ? ImcraftProfesiones.MODID + ":" + table : ImcraftProfesiones.MODID + ":casa/" + table;
+        EXTRA.put(id, List.of(drops));
+        EMPTY.put(id, empty);
     }
 
     static {
@@ -108,6 +109,25 @@ public final class ModLoot {
 d("marbledsarsenal:combat_helmet", 1), d("marbledsarsenal:black_plate_carrier_light", 1),
                 d("marbledsarsenal:gas_mask_filter", 1), d("marbledsarsenal:armor_plate", 1), d(FA + "bandage", 2),
                 d(P + "revista_armas", 2), d(P + "revista_explosivos", 1), d(P + "revista_caza", 1));
+        // Estación de policía
+        add("edificio/policia", 3,
+                d(P + "ropa_policia_cabeza", 2), d(P + "ropa_policia_torso", 2), d(P + "ropa_policia_piernas", 2),
+                d(P + "ropa_policia_pies", 2), d(FA + "bandage", 3, 1, 2), d(FA + "plaster", 2, 1, 3),
+                d(P + "revista_armas", 1), d(P + "revista_medicina", 1), d(RF + "television_remote", 1),
+                gun("tacz:glock_17", 1, 0), ammo("tacz:9mm", 2, 4, 17));
+        add("edificio/policia_armeria", 2,
+                gun("tacz:glock_17", 4, 0), gun("tacz:m1911", 3, 0), ammo("tacz:9mm", 6, 8, 34), ammo("tacz:45acp", 5, 7, 28),
+                d("marbledsarsenal:riot_armor_helmet", 2), d("marbledsarsenal:riot_armor_chestplate", 2),
+                d("marbledsarsenal:riot_armor_leggings", 2), d("marbledsarsenal:riot_armor_boots", 2),
+                d("marbledsarsenal:swat_armor_helmet", 1), d("marbledsarsenal:swat_armor_chestplate", 1),
+                d("marbledsarsenal:black_plate_carrier_light", 2), d("marbledsarsenal:combat_helmet", 2),
+                d("marbledsarsenal:black_gp5_gas_mask", 1), d("marbledsarsenal:gas_mask_filter", 2),
+                d(P + "revista_armas", 2), d(P + "revista_explosivos", 1), d(P + "libro_punteria_2", 1),
+                d(P + "libro_punteria_3", 1), d(FA + "bandage", 2));
+        add("edificio/policia_locker", 4,
+                d(P + "ropa_policia_cabeza", 3), d(P + "ropa_policia_torso", 3), d(P + "ropa_policia_piernas", 3),
+                d(P + "ropa_policia_pies", 3), d(TAN + "purified_water_bottle", 2), d(TAN + "empty_leather_canteen", 1),
+                d(FA + "plaster", 2), d(P + "libro_combate_1", 1), d(P + "libro_punteria_1", 1));
         add("laboratorio", 4,
                 d(FA + "painkillers", 2), d(FA + "morphine", 1), d(P + "revista_medicina", 1), d(P + "revista_explosivos", 1));
     }

@@ -1,0 +1,218 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 2,
+ "maxfloors": 2,
+ "mincellars": 1,
+ "maxcellars": 1,
+ "preferslonely": 0.5,
+ "palette": [
+  {
+   "char": "#",
+   "block": "minecraft:smooth_quartz"
+  },
+  {
+   "char": "Q",
+   "block": "minecraft:smooth_quartz"
+  },
+  {
+   "char": "q",
+   "block": "minecraft:quartz_pillar"
+  },
+  {
+   "char": "B",
+   "block": "minecraft:blue_concrete"
+  },
+  {
+   "char": "b",
+   "block": "minecraft:light_blue_concrete"
+  },
+  {
+   "char": "G",
+   "block": "minecraft:light_gray_stained_glass"
+  },
+  {
+   "char": "F",
+   "block": "minecraft:polished_andesite"
+  },
+  {
+   "char": "f",
+   "block": "minecraft:white_concrete"
+  },
+  {
+   "char": "k",
+   "block": "minecraft:blue_terracotta"
+  },
+  {
+   "char": "c",
+   "block": "minecraft:gray_concrete"
+  },
+  {
+   "char": "S",
+   "block": "minecraft:sea_lantern"
+  },
+  {
+   "char": "T",
+   "block": "minecraft:smooth_quartz_slab[type=top]"
+  },
+  {
+   "char": "t",
+   "block": "minecraft:dark_oak_slab[type=top]"
+  },
+  {
+   "char": "I",
+   "block": "minecraft:iron_bars[north=true,south=true]"
+  },
+  {
+   "char": "i",
+   "block": "minecraft:iron_bars[east=true,west=true]"
+  },
+  {
+   "char": "1",
+   "block": "minecraft:dark_oak_door[facing=south,half=lower,hinge=left]"
+  },
+  {
+   "char": "2",
+   "block": "minecraft:dark_oak_door[facing=south,half=upper,hinge=left]"
+  },
+  {
+   "char": "3",
+   "block": "minecraft:dark_oak_door[facing=south,half=lower,hinge=right]"
+  },
+  {
+   "char": "4",
+   "block": "minecraft:dark_oak_door[facing=south,half=upper,hinge=right]"
+  },
+  {
+   "char": "5",
+   "block": "minecraft:iron_door[facing=east,half=lower,hinge=left]"
+  },
+  {
+   "char": "6",
+   "block": "minecraft:iron_door[facing=east,half=upper,hinge=left]"
+  },
+  {
+   "char": "7",
+   "block": "minecraft:dark_oak_door[facing=west,half=lower,hinge=left]"
+  },
+  {
+   "char": "8",
+   "block": "minecraft:dark_oak_door[facing=west,half=upper,hinge=left]"
+  },
+  {
+   "char": "n",
+   "block": "minecraft:quartz_stairs[facing=north,half=bottom]"
+  },
+  {
+   "char": "h",
+   "block": "minecraft:dark_oak_stairs[facing=south,half=bottom]"
+  },
+  {
+   "char": "H",
+   "block": "minecraft:dark_oak_stairs[facing=north,half=bottom]"
+  },
+  {
+   "char": "j",
+   "block": "minecraft:dark_oak_stairs[facing=east,half=bottom]"
+  },
+  {
+   "char": "y",
+   "block": "minecraft:white_bed[facing=west,part=head]"
+  },
+  {
+   "char": "Y",
+   "block": "minecraft:white_bed[facing=west,part=foot]"
+  },
+  {
+   "char": "u",
+   "block": "minecraft:cauldron"
+  },
+  {
+   "char": "C",
+   "block": "minecraft:chest[facing=south]",
+   "loot": "imcraftprof:policia_cofre"
+  },
+  {
+   "char": "A",
+   "block": "minecraft:chest[facing=north]",
+   "loot": "imcraftprof:policia_armeria"
+  },
+  {
+   "char": "K",
+   "block": "minecraft:barrel[facing=up]",
+   "loot": "imcraftprof:policia_locker"
+  },
+  {
+   "char": "R",
+   "block": "minecraft:barrel[facing=up]",
+   "loot": "imcraftprof:policia_armeria"
+  },
+  {
+   "char": "a",
+   "block": "minecraft:anvil[facing=north]"
+  },
+  {
+   "char": "X",
+   "block": "minecraft:crafting_table"
+  },
+  {
+   "char": "s",
+   "block": "minecraft:smoker[facing=south]"
+  },
+  {
+   "char": "P",
+   "block": "minecraft:potted_fern"
+  },
+  {
+   "char": "o",
+   "block": "minecraft:oak_fence"
+  },
+  {
+   "char": "L",
+   "block": "minecraft:bookshelf"
+  },
+  {
+   "char": "l",
+   "block": "minecraft:lantern[hanging=false]"
+  },
+  {
+   "char": "r",
+   "block": "minecraft:lightning_rod[facing=up]"
+  },
+  {
+   "char": "m",
+   "block": "minecraft:iron_block"
+  },
+  {
+   "char": "v",
+   "block": "minecraft:stone_button[face=wall,facing=east]"
+  },
+  {
+   "char": " ",
+   "block": "minecraft:air"
+  }
+ ],
+ "parts": [
+  {
+   "part": "imcraftprof:policia_sotano",
+   "cellar": true
+  },
+  {
+   "part": "imcraftprof:policia_planta_baja",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:policia_primer_piso",
+   "top": false,
+   "ground": false,
+   "cellar": false
+  },
+  {
+   "part": "imcraftprof:policia_azotea",
+   "top": true
+  }
+ ]
+}

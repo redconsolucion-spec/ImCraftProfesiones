@@ -102,7 +102,7 @@ public final class InteriorDecorator {
 
     private static Result decorate(ServerLevel level, ChunkPos cp) {
         LostCitiesCompat.Chunk info = LostCitiesCompat.chunk(level, cp.x, cp.z);
-        if (info == null || !info.building()) return NONE;
+        if (info == null || !info.building() || info.ours()) return NONE;
         RandomSource random = RandomSource.create(level.getSeed() ^ (cp.toLong() * 0x9E3779B97F4A7C15L));
         int minY = Math.max(level.getMinBuildHeight() + 1, level.getSeaLevel() - 8);
         int maxY = Math.max(topOf(level, cp),
