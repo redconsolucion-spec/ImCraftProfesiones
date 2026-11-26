@@ -7,14 +7,8 @@ jobs:
       - name: Descargar y resumir
         run: |
           set -x
-          SLUG=$(curl -s "https://api.modrinth.com/v2/search?query=refurbished%20furniture&limit=5" | jq -r '.hits[] | "\(.slug) \(.author)"' | tee /dev/stderr | awk '$2=="MrCrayfish"{print $1; exit}')
-          echo "SLUG=$SLUG"
-          curl -s "https://api.modrinth.com/v2/project/$SLUG/version?loaders=%5B%22forge%22%5D&game_versions=%5B%221.20.1%22%5D" > rf.json
-          jq -r '.[] | .version_number' rf.json | head -20
-          URL=$(jq -r '[.[] | select(.version_number|test("1.0.20"))][0].files[0].url' rf.json)
-          [ "$URL" = "null" ] && URL=$(jq -r '.[0].files[0].url' rf.json)
-          echo "RFURL=$URL"
-          curl -sL -o rf.jar "$URL"
+          curl -sL -o rf.jar "https://www.cursemaven.com/curse/maven/refurbished-furniture-897116/6272885/refurbished-furniture-897116-6272885.jar"
+          ls -la rf.jar
           mkdir rf && (cd rf && unzip -q ../rf.jar)
           URL2=$(curl -s "https://api.modrinth.com/v2/project/lost-cities-modern-tweaks/version" | jq -r '[.[] | select(.version_number=="1.1.2")][0].files[0].url')
           curl -sL -o lcmt.zip "$URL2"; mkdir lcmt && (cd lcmt && unzip -q ../lcmt.zip)
