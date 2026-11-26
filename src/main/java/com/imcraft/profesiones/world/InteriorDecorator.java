@@ -219,8 +219,11 @@ public final class InteriorDecorator {
         for (int attempt = 0; attempt < 6; attempt++) {
             KitConfig.Conjunto set = pickSet(room, random);
             if (set == null || set.piezas.isEmpty()) return 0;
-            List<String[]> pieces = resolve(set, random);
+            String[] choice = wildcards(random);
+            List<String[]> pieces = resolve(set.piezas, choice, true);
             if (pieces == null) continue;           // falta algún bloque (mod no instalado): otro juego
+            pieces.removeIf(java.util.Objects::isNull);
+            List<String[]> center = resolve(set.centro, choice, false);
             int n = 0;
             for (String[] pc : pieces) if (!"1".equals(pc[2])) n++;
             if (n == 0) continue;
@@ -232,6 +235,10 @@ public final class InteriorDecorator {
             boolean ok = true;
             for (int i = 0; i < n && ok; i++) ok = available(level, run.get(start + i).pos(), free, blocked);
             if (!ok) continue;
+            // La fila del centro necesita su pasillo libre y lugar enfrente.
+            int centerSlots = 0;
+            for (String[] pc : center) if (pc == null || !"1".equals(pc[2])) centerSlots++;
+            if (centerSlots > n) continue;
             int count = 0;
             int i = 0;
             Spot last = null;
@@ -247,6 +254,7 @@ public final class InteriorDecorator {
                 reserve(sp, blocked);
                 last = sp;
             }
+            count += placeCenter(level, run, start, center, free, blocked, random);
             // Un hueco a cada lado del juego para que no se peguen los juegos entre sí.
             if (start > 0) blocked.add(run.get(start - 1).pos());
             if (start + n < run.size()) blocked.add(run.get(start + n).pos());
@@ -255,13 +263,27 @@ public final class InteriorDecorator {
         return 0;
     }
 
-    /** Cambia comodines y valida que existan todos los bloques. Cada pieza: {bloque, botín}. */
-    private static List<String[]> resolve(KitConfig.Conjunto set, RandomSource random) {
+    /** Elige un valor por comodín (todo el juego usa la misma madera/color). */
+    private static String[] wildcards(RandomSource random) {
         String[] choice = new String[WILDCARDS.length];
         for (int i = 0; i < WILDCARDS.length; i++) choice[i] = WILDCARDS[i][1 + random.nextInt(WILDCARDS[i].length - 1)];
+        return choice;
+    }
+
+    /**
+     * Cambia comodines y valida bloques. Cada pieza: {bloque, botín, encima("1"/"0")}; null = lugar vacío.
+     * Si falta un bloque de la fila principal ("strict") se descarta el juego; las piezas de encima
+     * o del centro que falten simplemente no se ponen.
+     */
+    private static List<String[]> resolve(List<String> raws, String[] choice, boolean strict) {
         List<String[]> out = new ArrayList<>();
-        for (String raw : set.piezas) {
-            String piece = raw.trim();
+        if (raws == null) return out;
+        for (String raw : raws) {
+            String piece = raw == null ? "-" : raw.trim();
+            if (piece.isEmpty() || piece.equals("-")) {
+                out.add(null);
+                continue;
+            }
             String top = "0";
             if (piece.startsWith("^")) {
                 top = "1";
@@ -277,10 +299,46 @@ public final class InteriorDecorator {
             }
             if (!piece.contains(":")) piece = "refurbished_furniture:" + piece;
             Block b = ForgeRegistries.BLOCKS.getValue(ResourceLocation.tryParse(piece));
-            if (b == null || b == Blocks.AIR) return null;
+            if (b == null || b == Blocks.AIR) {
+                if (strict && "0".equals(top)) return null;
+                if ("0".equals(top)) out.add(null);   // lugar vacío en el centro
+                continue;                              // pieza de encima que no existe: se omite
+            }
             out.add(new String[]{piece, loot, top});
         }
         return out;
+    }
+
+    /** Fila del centro: dos bloques enfrente de la pared, mirando hacia la pared (sala con tele, comedor). */
+    private static int placeCenter(ServerLevel level, List<Spot> run, int start, List<String[]> center,
+                                   Set<BlockPos> free, Set<BlockPos> blocked, RandomSource random) {
+        int count = 0, slot = 0;
+        BlockPos last = null;
+        Direction lastWall = null;
+        for (String[] pc : center) {
+            if (pc != null && "1".equals(pc[2])) {
+                if (last != null && level.getBlockState(last.above()).isAir()
+                        && place(level, last.above(), lastWall, pc[0], pc[1], free, random)) count++;
+                continue;
+            }
+            if (start + slot >= run.size()) break;
+            Spot sp = run.get(start + slot++);
+            last = null;
+            if (pc == null) continue;
+            Direction front = sp.wall().getOpposite();
+            BlockPos aisle = sp.pos().relative(front);
+            BlockPos pos = sp.pos().relative(front, 2);
+            if (!free.contains(aisle) || !available(level, pos, free, blocked)) continue;
+            // Mira hacia la pared (como si el jugador lo pusiera desde el otro lado).
+            if (place(level, pos, front, pc[0], pc[1], free, random)) {
+                count++;
+                blocked.add(pos);
+                blocked.add(aisle);
+                last = pos;
+                lastWall = front;
+            }
+        }
+        return count;
     }
 
     private static boolean available(ServerLevel level, BlockPos pos, Set<BlockPos> free, Set<BlockPos> blocked) {

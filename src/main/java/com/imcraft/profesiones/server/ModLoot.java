@@ -1,0 +1,147 @@
+package com.imcraft.profesiones.server;
+
+import com.imcraft.profesiones.ImcraftProfesiones;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.TagParser;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.storage.loot.LootPool;
+import net.minecraft.world.level.storage.loot.entries.EmptyLootItem;
+import net.minecraft.world.level.storage.loot.entries.LootItem;
+import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
+import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
+import net.minecraft.world.level.storage.loot.functions.SetNbtFunction;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraftforge.event.LootTableLoadEvent;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Agrega objetos de otros mods (First Aid, Tough As Nails, Refurbished Furniture, TaCZ, Vehicle Restored,
+ * Marbled's Arsenal...) al botín de los muebles de las casas. Solo se agregan los que existen,
+ * así no falla nada si falta un mod.
+ */
+public final class ModLoot {
+
+    private record Drop(String id, int weight, int min, int max, String nbt) {}
+
+    private static Drop d(String id, int weight) {
+        return new Drop(id, weight, 1, 1, null);
+    }
+
+    private static Drop d(String id, int weight, int min, int max) {
+        return new Drop(id, weight, min, max, null);
+    }
+
+    private static Drop gun(String gunId, int weight, int ammo) {
+        return new Drop("tacz:modern_kinetic_gun", weight, 1, 1,
+                "{GunId:\"" + gunId + "\",GunCurrentAmmoCount:" + ammo + ",GunFireMode:\"SEMI\",HasBulletInBarrel:1b}");
+    }
+
+    private static Drop ammo(String ammoId, int weight, int min, int max) {
+        return new Drop("tacz:ammo", weight, min, max, "{AmmoId:\"" + ammoId + "\"}");
+    }
+
+    private static final String RF = "refurbished_furniture:";
+    private static final String TAN = "toughasnails:";
+    private static final String FA = "firstaid:";
+    private static final String VR = "vehicle_restored:";
+    private static final String P = ImcraftProfesiones.MODID + ":";
+
+    /** Botín extra por tabla: (objetos, peso de "nada"). */
+    private static final Map<String, List<Drop>> EXTRA = new HashMap<>();
+    private static final Map<String, Integer> EMPTY = new HashMap<>();
+
+    private static void add(String table, int empty, Drop... drops) {
+        EXTRA.put(ImcraftProfesiones.MODID + ":casa/" + table, List.of(drops));
+        EMPTY.put(ImcraftProfesiones.MODID + ":casa/" + table, empty);
+    }
+
+    static {
+        add("cocina", 10,
+                d(RF + "cheese", 3), d(RF + "toast", 3), d(RF + "bread_slice", 4, 1, 3), d(RF + "sweet_berry_jam", 2),
+                d(RF + "glow_berry_jam", 1), d(RF + "vegetable_pizza_slice", 2), d(RF + "meatlovers_pizza_slice", 2),
+                d(RF + "wheat_flour", 2), d(RF + "sea_salt", 2), d(RF + "knife", 1), d(RF + "frying_pan", 1),
+                d(RF + "spatula", 1), d(RF + "plate", 2), d(TAN + "purified_water_bottle", 3, 1, 2),
+                d(TAN + "apple_juice", 2), d(TAN + "melon_juice", 1), d(TAN + "sweet_berry_juice", 1),
+                d(TAN + "ice_cream", 1), d(P + "revista_cocina", 1), d(P + "libro_cocina_1", 1));
+        add("comedor", 8,
+                d(RF + "plate", 4, 1, 3), d(RF + "cheese_sandwich", 2), d(RF + "toast", 2),
+                d(TAN + "purified_water_bottle", 2), d(TAN + "apple_juice", 2));
+        add("bano", 8,
+                d(FA + "bandage", 4, 1, 2), d(FA + "plaster", 4, 1, 3), d(FA + "painkillers", 2),
+                d(TAN + "purified_water_bottle", 1));
+        add("consultorio", 4,
+                d(FA + "bandage", 5, 1, 3), d(FA + "plaster", 5, 1, 4), d(FA + "painkillers", 3), d(FA + "morphine", 2),
+                d(FA + "morphine_injector", 1), d(FA + "adrenaline_injector", 1), d(FA + "defibrillator", 1),
+                d(P + "revista_medicina", 2), d(P + "libro_primeros_auxilios_1", 2), d(P + "libro_primeros_auxilios_2", 1));
+        add("recamara", 12,
+                d(TAN + "empty_leather_canteen", 2), d(TAN + "wool_chestplate", 1), d(TAN + "wool_leggings", 1),
+                d(FA + "plaster", 2), d(RF + "television_remote", 1), gun("tacz:m1911", 1, 0));
+        add("sala", 12,
+                d(RF + "television_remote", 2), d(RF + "package", 2), d(TAN + "purified_water_bottle", 1));
+        add("oficina", 10,
+                d(RF + "package", 3), d(P + "revista_electronica", 1), d(RF + "television_remote", 1),
+                d(TAN + "thermometer", 1));
+        add("bodega", 8,
+                d(VR + "wrench", 2), d(VR + "jerry_can", 2), d("mcore:steel_nugget", 3, 1, 4), d("mcore:steel_scrap", 2, 1, 2),
+                d("marbledsarsenal:rubber", 2, 1, 3), d(TAN + "empty_leather_canteen", 2), d(RF + "wrench", 1),
+                d(P + "revista_herreria", 1));
+        add("cochera", 6,
+                d(VR + "jerry_can", 4), d(VR + "wrench", 3), d(VR + "hammer", 2), d(VR + "spray_can", 2),
+                d(VR + "standard_wheel", 2), d(VR + "key", 1), d(VR + "circuit_board", 1), d(VR + "iron_small_engine", 1),
+                d(VR + "traffic_cone", 1), d("mcore:steel_ingot", 1), d("mcore:steel_scrap", 3, 1, 3),
+                d("marbledsarsenal:rubber", 3, 1, 4), d(P + "revista_mecanica", 2), d(P + "revista_herreria", 1));
+        add("lavanderia", 8,
+                d(TAN + "purified_water_bottle", 3, 1, 2), d(TAN + "wool_helmet", 1), d(TAN + "wool_boots", 1),
+                d(TAN + "empty_leather_canteen", 2));
+        add("biblioteca", 6,
+                d(P + "revista_cocina", 1), d(P + "revista_medicina", 1), d(P + "revista_mecanica", 1),
+                d(P + "revista_electronica", 1), d(P + "revista_caza", 1), d(P + "revista_herreria", 1));
+        add("armeria", 3,
+                gun("tacz:glock_17", 3, 0), gun("tacz:m1911", 3, 0), ammo("tacz:9mm", 4, 4, 17), ammo("tacz:45acp", 4, 4, 14),
+d("marbledsarsenal:combat_helmet", 1), d("marbledsarsenal:black_plate_carrier_light", 1),
+                d("marbledsarsenal:gas_mask_filter", 1), d("marbledsarsenal:armor_plate", 1), d(FA + "bandage", 2),
+                d(P + "revista_armas", 2), d(P + "revista_explosivos", 1), d(P + "revista_caza", 1));
+        add("laboratorio", 4,
+                d(FA + "painkillers", 2), d(FA + "morphine", 1), d(P + "revista_medicina", 1), d(P + "revista_explosivos", 1));
+    }
+
+    public static void inject(LootTableLoadEvent event) {
+        String name = event.getName().toString();
+        List<Drop> drops = EXTRA.get(name);
+        if (drops == null) return;
+        LootPool.Builder pool = LootPool.lootPool().name(ImcraftProfesiones.MODID + "_mods")
+                .setRolls(UniformGenerator.between(1, 2));
+        int added = 0;
+        for (Drop drop : drops) {
+            if (drop.weight() <= 0) continue;
+            Item item = ForgeRegistries.ITEMS.getValue(ResourceLocation.tryParse(drop.id()));
+            if (item == null || item == Items.AIR) continue;
+            LootPoolSingletonContainer.Builder<?> entry = LootItem.lootTableItem(item).setWeight(drop.weight());
+            if (drop.max() > 1) {
+                entry.apply(SetItemCountFunction.setCount(UniformGenerator.between(drop.min(), drop.max())));
+            }
+            if (drop.nbt() != null) {
+                try {
+                    CompoundTag tag = TagParser.parseTag(drop.nbt());
+                    entry.apply(SetNbtFunction.setTag(tag));
+                } catch (Exception ignored) {
+                    continue;
+                }
+            }
+            pool.add(entry);
+            added++;
+        }
+        if (added == 0) return;
+        pool.add(EmptyLootItem.emptyItem().setWeight(EMPTY.getOrDefault(name, 8)));
+        event.getTable().addPool(pool.build());
+    }
+
+    private ModLoot() {}
+}

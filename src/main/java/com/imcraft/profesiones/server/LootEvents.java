@@ -56,7 +56,13 @@ public final class LootEvents {
             Map.entry("imcraftprof:casa/recamara", 1),
             Map.entry("imcraftprof:casa/sala", 1),
             Map.entry("imcraftprof:casa/oficina", 2),
-            Map.entry("imcraftprof:casa/cocina", 1)
+            Map.entry("imcraftprof:casa/cocina", 1),
+            Map.entry("imcraftprof:casa/biblioteca", 3),
+            Map.entry("imcraftprof:casa/consultorio", 2),
+            Map.entry("imcraftprof:casa/laboratorio", 3),
+            Map.entry("imcraftprof:casa/armeria", 2),
+            Map.entry("imcraftprof:casa/cochera", 1),
+            Map.entry("imcraftprof:casa/comedor", 1)
     );
 
     /** Cofres donde además sale ropa, trapos y agujas (casas y edificios). */
@@ -69,12 +75,16 @@ public final class LootEvents {
             "lostcities:chests/lostcitychest",
             "imcraftprof:casa/recamara",
             "imcraftprof:casa/bodega",
-            "imcraftprof:casa/bano"
+            "imcraftprof:casa/bano",
+            "imcraftprof:casa/lavanderia",
+            "imcraftprof:casa/cochera",
+            "imcraftprof:casa/consultorio"
     );
 
     @SubscribeEvent
     public static void onLootTableLoad(LootTableLoadEvent event) {
         String name = event.getName().toString();
+        ModLoot.inject(event);
         Integer tier = CHEST_TIERS.get(name);
         if (tier == null) return;
 

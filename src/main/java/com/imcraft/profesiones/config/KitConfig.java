@@ -191,6 +191,11 @@ public final class KitConfig {
     public static final class Conjunto {
         public int peso = 1;
         public List<String> piezas = new ArrayList<>();
+        /**
+         * Fila opcional al centro del cuarto, dejando un pasillo de 1 bloque frente a "piezas".
+         * Cada lugar va alineado con una pieza de la pared; "-" deja el lugar vacío.
+         */
+        public List<String> centro = new ArrayList<>();
     }
 
     /** Tipo de cuarto: qué tan seguido sale, juegos de muebles y muebles sueltos. */
@@ -416,111 +421,110 @@ public final class KitConfig {
         return c;
     }
 
+    private static Conjunto set(int peso, String[] pared, String... centro) {
+        Conjunto c = set(peso, pared);
+        c.centro.addAll(List.of(centro));
+        return c;
+    }
+
+    private static String[] w(String... piezas) {
+        return piezas;
+    }
+
+    private static Cuarto room(int peso, Conjunto... sets) {
+        Cuarto c = new Cuarto();
+        c.peso = peso;
+        c.conjuntos.addAll(List.of(sets));
+        return c;
+    }
+
     /**
-     * Muebles por defecto. Usa MrCrayfish's Furniture: Refurbished si está instalado
-     * (los bloques que no existan simplemente se saltan) y bloques de Minecraft como respaldo.
+     * Cuartos y juegos de muebles por defecto. Usa MrCrayfish's Furniture: Refurbished, TaCZ,
+     * Vehicle Restored y Tough As Nails si están instalados; un juego con un bloque que no existe
+     * simplemente se salta, y siempre hay juegos de respaldo con bloques de Minecraft.
+     * Peso = qué tan seguido sale (cocina 30 ... laboratorio 1).
      */
     public static Map<String, Cuarto> defaultRooms() {
-        String[] woods = {"oak", "spruce", "birch", "dark_oak"};
-        String[] colors = {"white", "light_gray", "gray", "brown", "blue", "red", "green"};
         Map<String, Cuarto> r = new LinkedHashMap<>();
-
-        List<Mueble> cocina = new ArrayList<>();
-        rf(cocina, "kitchen_drawer", 2, "cocina", "white", "light_gray", "oak", "spruce");
-        rf(cocina, "kitchen_storage_cabinet", 2, "cocina", "white", "light_gray", "oak", "spruce");
-        rf(cocina, "kitchen_cabinetry", 1, "", "white", "light_gray", "oak", "spruce");
-        rf(cocina, "kitchen_sink", 2, "", "white", "light_gray", "oak");
-        rf(cocina, "stove", 3, "", "light", "dark");
-        rf(cocina, "cooler", 2, "cocina", "white", "blue", "red");
-        rf(cocina, "microwave", 1, "", "light", "dark");
-        rf(cocina, "toaster", 1, "", "light", "dark");
-        cocina.add(m("minecraft:smoker", 1, ""));
-        cocina.add(m("minecraft:barrel", 1, "cocina"));
-        r.put("cocina", room(3, cocina));
-
-        List<Mueble> recamara = new ArrayList<>();
-        recamara.add(m("minecraft:white_bed", 3, ""));
-        recamara.add(m("minecraft:blue_bed", 2, ""));
-        recamara.add(m("minecraft:red_bed", 1, ""));
-        rf(recamara, "drawer", 2, "recamara", woods);
-        rf(recamara, "storage_cabinet", 1, "recamara", woods);
-        rf(recamara, "lamp", 1, "", "white", "light_gray", "brown");
-        rf(recamara, "desk", 1, "", woods);
-        recamara.add(m("minecraft:chest", 1, "recamara"));
-        r.put("recamara", room(3, recamara));
-
-        List<Mueble> bano = new ArrayList<>();
-        rf(bano, "toilet", 3, "", "white", "light_gray");
-        rf(bano, "basin", 3, "", "white", "light_gray");
-        rf(bano, "storage_cabinet", 3, "bano", "white", "oak", "birch");
-        bano.add(m("minecraft:cauldron", 1, ""));
-        bano.add(m("minecraft:barrel", 1, "bano"));
-        r.put("bano", room(2, bano));
-
-        List<Mueble> sala = new ArrayList<>();
-        rf(sala, "sofa", 2, "", colors);
-        sala.add(m(RF + "television", 4, ""));
-        rf(sala, "table", 1, "", woods);
-        rf(sala, "lamp", 1, "", colors);
-        rf(sala, "crate", 1, "sala", woods);
-        sala.add(m("minecraft:bookshelf", 3, ""));
-        sala.add(m("minecraft:flower_pot", 1, ""));
-        r.put("sala", room(2, sala));
-
-        List<Mueble> oficina = new ArrayList<>();
-        oficina.add(m(RF + "computer", 4, ""));
-        rf(oficina, "desk", 2, "", woods);
-        rf(oficina, "chair", 1, "", woods);
-        rf(oficina, "drawer", 2, "oficina", woods);
-        rf(oficina, "storage_cabinet", 2, "oficina", "white", "oak", "dark_oak");
-        oficina.add(m("minecraft:bookshelf", 3, ""));
-        oficina.add(m("minecraft:barrel", 1, "oficina"));
-        r.put("oficina", room(1, oficina));
-
-        List<Mueble> bodega = new ArrayList<>();
-        rf(bodega, "crate", 3, "bodega", woods);
-        bodega.add(m(RF + "workbench", 2, ""));
-        bodega.add(m(RF + "recycle_bin", 1, ""));
-        bodega.add(m(RF + "light_electricity_generator", 1, ""));
-        bodega.add(m("minecraft:chest", 3, "bodega"));
-        bodega.add(m("minecraft:barrel", 2, "bodega"));
-        bodega.add(m("minecraft:smithing_table", 1, ""));
-        r.put("bodega", room(1, bodega));
-
-        // Juegos de muebles en fila (lo principal; los "muebles" de arriba son sueltos y pocos).
-        r.get("cocina").conjuntos.addAll(List.of(
-                set(3, "{cocina}_kitchen_drawer|cocina", "{cocina}_kitchen_sink", "{electro}_stove",
-                        "{cocina}_kitchen_cabinetry", "^{electro}_microwave", "{cocina}_kitchen_storage_cabinet|cocina"),
-                set(2, "{cocina}_kitchen_storage_cabinet|cocina", "{electro}_stove", "{cocina}_kitchen_drawer|cocina",
-                        "^{electro}_toaster"),
-                set(2, "{color}_cooler|cocina", "{cocina}_kitchen_cabinetry", "^{electro}_microwave",
-                        "{cocina}_kitchen_cabinetry", "^{electro}_toaster"),
-                set(1, "minecraft:barrel|cocina", "minecraft:smoker", "minecraft:cauldron", "minecraft:barrel|cocina")));
-        r.get("recamara").conjuntos.addAll(List.of(
-                set(3, "{madera}_drawer|recamara", "minecraft:{cama}_bed", "{madera}_drawer|recamara"),
-                set(1, "{madera}_storage_cabinet|recamara", "{madera}_desk", "{color}_lamp"),
-                set(1, "minecraft:chest|recamara", "minecraft:{cama}_bed", "minecraft:bookshelf")));
-        r.get("bano").conjuntos.addAll(List.of(
-                set(3, "{blanco}_toilet", "{blanco}_basin", "{madera}_storage_cabinet|bano"),
-                set(1, "minecraft:cauldron", "minecraft:barrel|bano")));
-        r.get("sala").conjuntos.addAll(List.of(
-                set(2, "{color}_lamp", "{color}_sofa", "{color}_sofa", "{color}_lamp"),
-                set(2, "minecraft:bookshelf", "{madera}_crate|sala", "^television", "minecraft:bookshelf"),
-                set(1, "{madera}_table", "minecraft:flower_pot"),
-                set(1, "minecraft:bookshelf", "minecraft:jukebox", "minecraft:bookshelf")));
-        r.get("oficina").conjuntos.addAll(List.of(
-                set(2, "{madera}_drawer|oficina", "{madera}_desk", "^computer", "{madera}_desk", "{madera}_drawer|oficina"),
-                set(2, "minecraft:bookshelf", "{madera}_storage_cabinet|oficina", "minecraft:bookshelf"),
-                set(1, "minecraft:bookshelf", "minecraft:barrel|oficina", "minecraft:cartography_table")));
-        r.get("bodega").conjuntos.addAll(List.of(
-                set(2, "{madera}_crate|bodega", "{madera}_crate|bodega", "workbench"),
-                set(1, "minecraft:chest|bodega", "minecraft:barrel|bodega", "minecraft:smithing_table"),
-                set(1, "light_electricity_generator", "{madera}_crate|bodega")));
-        // Pocos muebles sueltos: solo los que se ven bien solos.
-        for (Cuarto c : r.values()) c.muebles.removeIf(x -> x.bloque.endsWith("_kitchen_sink")
-                || x.bloque.endsWith("_toilet") || x.bloque.endsWith("_basin") || x.bloque.endsWith("_bed")
-                || x.bloque.endsWith("_stove") || x.bloque.endsWith("_microwave") || x.bloque.endsWith("_toaster")
-                || x.bloque.endsWith("computer") || x.bloque.endsWith("_desk"));
+        r.put("cocina", room(30,
+                set(4, w("{color}_cooler|cocina", "{cocina}_kitchen_storage_cabinet|cocina", "{cocina}_kitchen_drawer|cocina",
+                        "{cocina}_kitchen_sink", "{electro}_stove", "{cocina}_kitchen_cabinetry", "^{electro}_microwave",
+                        "{cocina}_kitchen_cabinetry", "^{electro}_toaster")),
+                set(3, w("{cocina}_kitchen_storage_cabinet|cocina", "{electro}_stove", "{cocina}_kitchen_sink",
+                        "{cocina}_kitchen_drawer|cocina", "{cocina}_kitchen_cabinetry", "^{electro}_microwave"),
+                        "-", "{madera}_chair", "{madera}_table", "^plate", "{madera}_chair"),
+                set(2, w("{cocina}_kitchen_storage_cabinet|cocina", "{electro}_stove", "{cocina}_kitchen_drawer|cocina",
+                        "^{electro}_toaster")),
+                set(1, w("{color}_cooler|cocina", "{cocina}_kitchen_cabinetry", "^{electro}_microwave",
+                        "{cocina}_kitchen_cabinetry", "^{electro}_toaster", "toughasnails:water_purifier")),
+                set(1, w("minecraft:barrel|cocina", "minecraft:smoker", "minecraft:cauldron", "minecraft:barrel|cocina"))));
+        r.put("recamara", room(30,
+                set(3, w("{madera}_storage_cabinet|recamara", "{madera}_drawer|recamara", "minecraft:{cama}_bed",
+                        "minecraft:{cama}_bed", "{madera}_drawer|recamara", "{color}_lamp")),
+                set(2, w("{madera}_drawer|recamara", "minecraft:{cama}_bed", "{madera}_storage_cabinet|recamara",
+                        "{madera}_desk", "minecraft:{cama}_bed", "{madera}_drawer|recamara", "minecraft:chest|recamara")),
+                set(2, w("minecraft:{cama}_bed", "{madera}_drawer|recamara", "{color}_lamp")),
+                set(1, w("{madera}_storage_cabinet|recamara", "{madera}_desk", "^{electro}_toaster", "{color}_lamp")),
+                set(1, w("minecraft:chest|recamara", "minecraft:{cama}_bed", "minecraft:bookshelf"))));
+        r.put("bano", room(20,
+                set(3, w("{madera}_storage_cabinet|bano", "{blanco}_basin", "{blanco}_toilet", "{blanco}_basin",
+                        "{madera}_storage_cabinet|bano")),
+                set(3, w("{blanco}_toilet", "{blanco}_basin", "{madera}_storage_cabinet|bano")),
+                set(1, w("minecraft:cauldron", "minecraft:barrel|bano"))));
+        r.put("sala", room(20,
+                set(3, w("{color}_lamp", "{color}_sofa", "{color}_sofa", "{color}_sofa", "{color}_lamp", "minecraft:bookshelf"),
+                        "-", "-", "{madera}_table", "^television"),
+                set(2, w("minecraft:bookshelf", "{madera}_crate|sala", "^television", "minecraft:bookshelf")),
+                set(2, w("minecraft:bookshelf", "minecraft:bookshelf", "{color}_lamp", "{color}_sofa",
+                        "minecraft:bookshelf", "minecraft:bookshelf")),
+                set(1, w("minecraft:bookshelf", "minecraft:jukebox", "minecraft:bookshelf"))));
+        r.put("comedor", room(10,
+                set(3, w("minecraft:bookshelf", "{madera}_storage_cabinet|comedor", "minecraft:flower_pot",
+                        "{madera}_storage_cabinet|comedor", "minecraft:bookshelf"),
+                        "{madera}_chair", "{madera}_table", "^plate", "{madera}_table", "^plate", "{madera}_table", "{madera}_chair")));
+        r.put("oficina", room(10,
+                set(3, w("{madera}_drawer|oficina", "{madera}_desk", "^computer", "{madera}_desk", "^computer",
+                        "{madera}_drawer|oficina", "minecraft:bookshelf", "minecraft:bookshelf"),
+                        "-", "{madera}_chair", "{madera}_chair"),
+                set(2, w("minecraft:flower_pot", "{madera}_desk", "^computer", "{madera}_desk",
+                        "{madera}_storage_cabinet|oficina", "minecraft:flower_pot"),
+                        "{madera}_chair", "{madera}_chair", "-", "{madera}_chair", "{madera}_chair"),
+                set(2, w("minecraft:bookshelf", "{madera}_storage_cabinet|oficina", "minecraft:bookshelf")),
+                set(1, w("minecraft:bookshelf", "minecraft:barrel|oficina", "minecraft:cartography_table"))));
+        r.put("bodega", room(10,
+                set(3, w("{madera}_crate|bodega", "{madera}_crate|bodega", "workbench", "{madera}_crate|bodega",
+                        "minecraft:barrel|bodega", "minecraft:barrel|bodega")),
+                set(1, w("light_electricity_generator", "{madera}_crate|bodega", "recycle_bin")),
+                set(1, w("minecraft:chest|bodega", "minecraft:barrel|bodega", "minecraft:smithing_table"))));
+        r.put("cochera", room(6,
+                set(3, w("workbench", "{madera}_crate|cochera", "light_electricity_generator", "minecraft:barrel|cochera",
+                        "{madera}_crate|cochera", "minecraft:anvil")),
+                set(2, w("vehicle_restored:workstation", "vehicle_restored:fuel_drum", "{madera}_crate|cochera",
+                        "minecraft:barrel|cochera")),
+                set(1, w("minecraft:chest|cochera", "minecraft:anvil", "minecraft:barrel|cochera", "minecraft:grindstone"))));
+        r.put("lavanderia", room(5,
+                set(2, w("{blanco}_basin", "{madera}_storage_cabinet|lavanderia", "{blanco}_basin", "recycle_bin")),
+                set(1, w("minecraft:cauldron", "minecraft:barrel|lavanderia", "toughasnails:water_purifier"))));
+        r.put("biblioteca", room(6,
+                set(3, w("minecraft:bookshelf", "minecraft:bookshelf", "minecraft:bookshelf", "minecraft:bookshelf",
+                        "minecraft:bookshelf", "minecraft:bookshelf", "minecraft:bookshelf"),
+                        "-", "{madera}_chair", "{madera}_table", "minecraft:lectern", "{madera}_table", "{madera}_chair"),
+                set(2, w("minecraft:bookshelf", "minecraft:bookshelf", "{color}_lamp", "{color}_sofa",
+                        "minecraft:bookshelf", "minecraft:bookshelf", "minecraft:chest|biblioteca"))));
+        r.put("consultorio", room(4,
+                set(3, w("{madera}_storage_cabinet|consultorio", "minecraft:white_bed", "{blanco}_basin",
+                        "{madera}_desk", "^computer", "{madera}_drawer|consultorio"),
+                        "-", "-", "-", "{madera}_chair"),
+                set(1, w("minecraft:white_bed", "minecraft:barrel|consultorio", "minecraft:white_bed"))));
+        r.put("armeria", room(2,
+                set(2, w("tacz:gun_smith_table", "minecraft:chest|armeria", "minecraft:barrel|armeria",
+                        "{madera}_crate|armeria")),
+                set(1, w("minecraft:chest|armeria", "minecraft:barrel|armeria", "minecraft:smithing_table"))));
+        r.put("laboratorio", room(1,
+                set(3, w("minecraft:bookshelf", "minecraft:brewing_stand", "minecraft:cauldron", "minecraft:brewing_stand",
+                        "minecraft:chest|laboratorio", "minecraft:bookshelf"),
+                        "-", "{madera}_table", "^minecraft:decorated_pot", "{madera}_table", "minecraft:lectern"),
+                set(1, w("minecraft:brewing_stand", "minecraft:cauldron", "minecraft:chest|laboratorio", "minecraft:bookshelf"))));
         return r;
     }
 
