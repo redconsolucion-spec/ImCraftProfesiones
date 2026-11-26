@@ -1,0 +1,51 @@
+name: Inspeccionar mods
+on: workflow_dispatch
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar y resumir
+        run: |
+          set -x
+          curl -s "https://api.modrinth.com/v2/project/refurbished-furniture/version?loaders=%5B%22forge%22%5D&game_versions=%5B%221.20.1%22%5D" > rf.json
+          jq -r '.[] | .version_number' rf.json | head -20
+          URL=$(jq -r '[.[] | select(.version_number|test("1.0.20"))][0].files[0].url' rf.json)
+          [ "$URL" = "null" ] && URL=$(jq -r '.[0].files[0].url' rf.json)
+          echo "RFURL=$URL"
+          curl -sL -o rf.jar "$URL"
+          mkdir rf && (cd rf && unzip -q ../rf.jar)
+          URL2=$(curl -s "https://api.modrinth.com/v2/project/lost-cities-modern-tweaks/version" | jq -r '[.[] | select(.version_number=="1.1.2")][0].files[0].url')
+          curl -sL -o lcmt.zip "$URL2"; mkdir lcmt && (cd lcmt && unzip -q ../lcmt.zip)
+          python3 - <<'PY'
+          import json,glob,os
+          print("=== RF BLOCKSTATES ===")
+          for f in sorted(glob.glob('rf/assets/refurbished_furniture/blockstates/*.json')):
+              d=json.load(open(f)); n=os.path.basename(f)[:-5]
+              props={}
+              if 'variants' in d:
+                  for k in d['variants']:
+                      for kv in k.split(','):
+                          if '=' in kv:
+                              a,b=kv.split('='); props.setdefault(a,set()).add(b)
+              if 'multipart' in d:
+                  for m in d['multipart']:
+                      w=m.get('when',{})
+                      for c in (w.get('OR',[w]) if isinstance(w,dict) else []):
+                          for a,b in c.items():
+                              for v in str(b).split('|'): props.setdefault(a,set()).add(v)
+              print(n, json.dumps({k:sorted(v) for k,v in props.items()}))
+          print("=== RF LANG ===")
+          lang=json.load(open('rf/assets/refurbished_furniture/lang/en_us.json'))
+          for k,v in lang.items():
+              if k.startswith('block.refurbished_furniture.') and k.count('.')==2: print(k.split('.')[-1],'|',v)
+          print("=== LCMT PARTS ===")
+          for name in ['street/street_straight_base','street/street_full_base','building1_1','building1/building1_1']:
+              pass
+          ps=sorted(glob.glob('lcmt/data/lcmt/lostcities/parts/**/*.json',recursive=True))
+          print(len(ps)); print('\n'.join(p.split('parts/')[1] for p in ps[:400]))
+          b=json.load(open('lcmt/data/lcmt/lostcities/buildings/building1.json')); print(json.dumps(b)[:1500])
+          PY
+      - name: Partes
+        run: |
+          cd lcmt/data/lcmt/lostcities/parts
+          for f in $(find . -name 'street_straight_base.json') $(find . -name '*building1*' | sort | head -2); do echo "=== $f"; python3 -c "import json,sys;d=json.load(open('$f'));print(d['xsize'],d['zsize'],len(d['slices']));[print(y,repr(d['slices'][y][0]),repr(d['slices'][y][7])) for y in range(len(d['slices']))]"; done
