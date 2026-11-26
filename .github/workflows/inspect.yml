@@ -44,4 +44,4 @@ jobs:
       - name: Partes
         run: |
           cd lcmt/data/lcmt/lostcities/parts
-          for f in $(find . -name 'street_straight_base.json') $(find . -name '*building1*' | sort | head -2); do echo "=== $f"; python3 -c "import json,sys;d=json.load(open('$f'));print(d['xsize'],d['zsize'],len(d['slices']));[print(y,repr(d['slices'][y][0]),repr(d['slices'][y][7])) for y in range(len(d['slices']))]"; done
+          for f in $(find . -name 'street_straight_base.json') building1/building1_1.json building2/building2_1.json townhall/town00_1.json; do echo "=== $f"; python3 -c "import json,sys;d=json.load(open('$f'));print(d['xsize'],d['zsize'],len(d['slices']));[print(y,repr(d['slices'][y][0]),repr(d['slices'][y][7])) for y in range(len(d['slices']))]" || true; done
