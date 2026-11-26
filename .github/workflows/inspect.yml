@@ -1,0 +1,14 @@
+name: Inspeccionar mods
+on: workflow_dispatch
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Vanilla worldgen
+        run: |
+          V=$(curl -s https://piston-meta.mojang.com/mc/game/version_manifest_v2.json | jq -r '.versions[] | select(.id=="1.20.1") | .url')
+          C=$(curl -s "$V" | jq -r '.downloads.client.url')
+          curl -sL -o client.jar "$C"; mkdir mc && (cd mc && unzip -q ../client.jar 'data/minecraft/worldgen/*' 'data/minecraft/dimension_type/*')
+          cd mc/data/minecraft/worldgen
+          ls density_function/overworld
+          for f in density_function/overworld/offset.json density_function/overworld/factor.json density_function/overworld/jaggedness.json density_function/overworld/depth.json density_function/overworld/sloped_cheese.json noise_settings/overworld.json; do echo "=== $f"; jq -c . $f; done
