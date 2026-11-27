@@ -149,106 +149,102 @@
    },
    {
     "char": "g",
-    "block": "minecraft:white_bed[facing=north,part=foot]"
-   },
-   {
-    "char": "h",
-    "block": "minecraft:white_bed[facing=north,part=head]"
-   },
-   {
-    "char": "i",
     "block": "minecraft:white_bed[facing=south,part=foot]"
    },
    {
-    "char": "j",
+    "char": "h",
     "block": "minecraft:white_bed[facing=south,part=head]"
    },
    {
-    "char": "k",
+    "char": "i",
     "block": "minecraft:white_bed[facing=west,part=foot]"
    },
    {
-    "char": "l",
+    "char": "j",
     "block": "minecraft:white_bed[facing=west,part=head]"
    },
    {
-    "char": "m",
+    "char": "k",
     "block": "minecraft:white_concrete"
    },
    {
-    "char": "n",
+    "char": "l",
     "block": "refurbished_furniture:computer[facing=north,powered=false]"
    },
    {
-    "char": "o",
+    "char": "m",
     "block": "refurbished_furniture:gray_kitchen_drawer[facing=south,open=false]"
    },
    {
-    "char": "p",
+    "char": "n",
     "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
    },
    {
-    "char": "q",
+    "char": "o",
     "block": "refurbished_furniture:light_freezer[facing=south,open=false]"
    },
    {
-    "char": "r",
+    "char": "p",
     "block": "refurbished_furniture:light_fridge[facing=south,open=false]"
    },
    {
-    "char": "s",
+    "char": "q",
     "block": "refurbished_furniture:light_stove[facing=south,open=false]"
    },
    {
-    "char": "t",
+    "char": "r",
+    "block": "refurbished_furniture:spruce_chair[facing=north,tucked=false]"
+   },
+   {
+    "char": "s",
     "block": "refurbished_furniture:spruce_chair[facing=south,tucked=false]"
    },
    {
-    "char": "u",
+    "char": "t",
     "block": "refurbished_furniture:spruce_desk[facing=north,left=false,right=true]"
    },
    {
-    "char": "v",
+    "char": "u",
     "block": "refurbished_furniture:spruce_desk[facing=north,left=true,right=false]"
    },
    {
-    "char": "w",
+    "char": "v",
     "block": "refurbished_furniture:spruce_table[north=false,east=false,south=false,west=true]"
    },
    {
-    "char": "x",
+    "char": "w",
     "block": "refurbished_furniture:spruce_table[north=false,east=true,south=false,west=false]"
    },
    {
-    "char": "y",
+    "char": "x",
     "block": "refurbished_furniture:spruce_table[north=false,east=true,south=false,west=true]"
    },
    {
-    "char": "z",
+    "char": "y",
     "block": "refurbished_furniture:white_toilet[facing=north]"
    },
    {
-    "char": "0",
+    "char": "z",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=east,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital"
    },
    {
-    "char": "1",
+    "char": "0",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=east,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital"
    },
    {
-    "char": "2",
+    "char": "1",
     "block": "minecraft:barrel[facing=north,open=false]",
     "loot": "imcraftprof:lc_poner_assortedstorage_locker_edificio_carcel"
    },
    {
-    "char": "3",
+    "char": "2",
     "block": "minecraft:barrel[facing=west,open=false]",
     "loot": "imcraftprof:lc_poner_steelhold_reinforced_safe_edificio_policia_armeria"
    },
    {
-    "char": "4",
+    "char": "3",
     "block": "minecraft:barrel[facing=south,open=false]",
     "loot": "imcraftprof:lc_poner_tacz_gun_display_case_edificio_policia_armeria"
    }

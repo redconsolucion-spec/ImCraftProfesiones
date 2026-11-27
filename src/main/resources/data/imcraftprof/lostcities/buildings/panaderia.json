@@ -105,19 +105,19 @@
    },
    {
     "char": "V",
-    "block": "refurbished_furniture:computer[facing=south,powered=false]"
-   },
-   {
-    "char": "W",
     "block": "refurbished_furniture:light_stove[facing=south,open=false]"
    },
    {
+    "char": "W",
+    "block": "refurbished_furniture:orange_kitchen_drawer[facing=south,open=false]"
+   },
+   {
     "char": "X",
-    "block": "refurbished_furniture:orange_kitchen_cabinetry[facing=south,shape=default]"
+    "block": "refurbished_furniture:spruce_chair[facing=north,tucked=false]"
    },
    {
     "char": "Y",
-    "block": "refurbished_furniture:orange_kitchen_drawer[facing=south,open=false]"
+    "block": "refurbished_furniture:spruce_chair[facing=south,tucked=false]"
    },
    {
     "char": "Z",

@@ -161,21 +161,16 @@
    },
    {
     "char": "j",
-    "block": "refurbished_furniture:orange_kitchen_drawer[facing=south,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
-   },
-   {
-    "char": "k",
     "block": "refurbished_furniture:acacia_storage_cabinet[facing=west,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_bar"
    },
    {
-    "char": "l",
+    "char": "k",
     "block": "refurbished_furniture:acacia_storage_cabinet[facing=west,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_bar"
    },
    {
-    "char": "m",
+    "char": "l",
     "block": "minecraft:barrel[facing=north,open=false]",
     "loot": "imcraftprof:lc_poner_pfm_white_fridge_edificio_supermercado_refri"
    }

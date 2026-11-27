@@ -454,6 +454,7 @@ class Builder:
         for (x, z) in getattr(lv.fl, "gaps", []):
             for y in range(lv.b, lv.b + 2):
                 g.set(x, y, z, None)
+            self.mark_door(lv, x, z, None)
         # agrupar puertas contiguas en la misma línea de muro
         used = set()
         groups = []
@@ -497,6 +498,7 @@ class Builder:
                 for (x, z, _) in grp:
                     for y in range(lv.b, lv.b + 2):
                         g.set(x, y, z, None)
+                    self.mark_door(lv, x, z, inward)
                 continue
             pairs = [grp[i:i + 2] for i in range(0, len(grp), 2)]
             for pr in pairs:
@@ -529,6 +531,7 @@ class Builder:
         else:
             hinges = [(cells[0], "left")]
         for ((x, z), hinge) in hinges:
+            self.mark_door(lv, x, z, facing)
             g.set(x, lv.b, z, st_(door, facing=facing, half="lower", hinge=hinge))
             g.set(x, lv.b + 1, z, st_(door, facing=facing, half="upper", hinge=hinge))
             for y in range(lv.b + 2, lv.top + 1):
@@ -538,9 +541,16 @@ class Builder:
     def step_block(self):
         return self.st.get("step", "stone_brick_stairs")
 
+    def mark_door(self, lv, x, z, facing):
+        """Recuerda dónde hay una puerta o un paso para no ponerle muebles enfrente."""
+        if not hasattr(self, "door_marks"):
+            self.door_marks = {}
+        self.door_marks.setdefault(lv.idx, []).append((x, z, facing))
+
     def garage(self, lv, grp, facing):
         g = self.g
         for (x, z, _) in grp:
+            self.mark_door(lv, x, z, facing)
             for y in range(lv.b, lv.b + 3):
                 g.set(x, y, z, None)
             if lv.idx == 0 and self.perimeter(x, z):
@@ -743,6 +753,8 @@ class Furnisher:
             x, z, code = item[0], item[1], item[2]
             front = item[3] if len(item) > 3 else None
             self.codes[(x, z)] = (code, front)
+        if not roof:
+            Sanitizer(self).run()
 
     def loot(self, code, x=None, z=None):
         """Botín según el código del mueble; "E@dormir" permite cambiarlo según el tipo de cuarto."""
@@ -1112,6 +1124,213 @@ class Furnisher:
     def f_e(self, x, y, z, front):  # equipo / extintores
         f = self.facing(x, z, "e", front)
         self.put(x, y, z, rf("red_kitchen_storage_cabinet", facing=f, hinge="left", open="false"), self.loot("e", x, z))
+
+
+# ---------------------------------------------------------------------------------------------- acomodo
+
+FRONT_RULE = set("ELMKCATkfwlRXedcGOoSDTu")      # muebles que necesitan su frente libre
+OBSTACLE = FRONT_RULE | set("Bbxhjt")
+FLOOR_MARKS = set("VaHNiy")                      # marcas en el piso o en el muro: no estorban
+LETTER = {"north": "n", "south": "s", "west": "w", "east": "e"}
+
+
+class Sanitizer:
+    """Reglas de acomodo sobre los códigos de mueble de un piso, antes de colocarlos:
+    - nada frente a puertas (2 casillas de cada lado) ni en las esquinas junto a ellas;
+    - mostradores: si detrás hay 1-2 casillas libres hasta la pared, se pegan a la pared; con 3 o más, fila doble
+      espalda con espalda;
+    - cada mueble deja libre la casilla de su frente (pasillo);
+    - comedores silla-mesa-silla: sillas a los lados de la mesa solo si detrás de la silla queda espacio.
+    """
+
+    def __init__(self, F):
+        self.F, self.lv, self.B = F, F.lv, F.B
+        self.codes = F.codes
+
+    def free(self, c):
+        return (0 <= c[0] < self.B.s.W and 0 <= c[1] < self.B.s.D and c not in self.lv.walls
+                and c not in self.lv.stair_cells and c not in self.B.ladders)
+
+    def same_room(self, a, b):
+        return self.lv.room.get(a) is not None and self.lv.room.get(a) == self.lv.room.get(b)
+
+    def front(self, c):
+        code, fr = self.codes[c]
+        if fr:
+            return SHORT[fr]
+        return OPP[self.F.back_dir(c[0], c[1], code)]
+
+    def run(self):
+        self.doors()
+        self.counters()
+        self.fronts()
+        self.dining()
+
+    # ------------------------------------------------------------- puertas
+    def doors(self):
+        marks = getattr(self.B, "door_marks", {}).get(self.lv.idx, [])
+        bad = set()
+        for (x, z, facing) in marks:
+            axes = [facing] if facing else ["north", "east"]
+            for d in axes:
+                dx, dz = DIRS[d]
+                px, pz = dz, dx
+                for k in (1, 2):
+                    bad.add((x + dx * k, z + dz * k))
+                    bad.add((x - dx * k, z - dz * k))
+                for sg in (1, -1):
+                    bad.add((x + dx * sg + px, z + dz * sg + pz))
+                    bad.add((x + dx * sg - px, z + dz * sg - pz))
+            bad.add((x, z))
+        self.door_bad = bad
+        for c in list(self.codes):
+            if c in bad and self.codes[c][0] not in FLOOR_MARKS:
+                del self.codes[c]
+
+    # ------------------------------------------------------------- mostradores
+    def counters(self):
+        cells = [c for c, (code, _) in self.codes.items() if code in ("M", "K")]
+        if not cells:
+            return
+        fronts = {c: self.front(c) for c in cells}
+        seen = set()
+        for c in sorted(cells):
+            if c in seen:
+                continue
+            f = fronts[c]
+            ax = (1, 0) if f in ("north", "south") else (0, 1)
+            run = [c]
+            seen.add(c)
+            for sg in (1, -1):
+                k = 1
+                while True:
+                    n = (c[0] + ax[0] * k * sg, c[1] + ax[1] * k * sg)
+                    if n in fronts and fronts[n] == f and n not in seen:
+                        run.append(n)
+                        seen.add(n)
+                        k += 1
+                    else:
+                        break
+            back = OPP[f]
+            bx, bz = DIRS[back]
+            depths = []
+            for (x, z) in run:
+                k, wall = 0, False
+                while True:
+                    n = (x + bx * (k + 1), z + bz * (k + 1))
+                    if not self.free(n) or not self.same_room(n, (x, z)):
+                        wall = not self.free(n)
+                        break
+                    if n in self.codes:
+                        break
+                    k += 1
+                depths.append((k, wall))
+            if not all(w for _, w in depths):
+                continue
+            dmin = min(k for k, _ in depths)
+            if dmin == 0:
+                continue
+            if dmin <= 2:
+                moved = {}
+                for (x, z) in run:
+                    moved[(x + bx * dmin, z + bz * dmin)] = (self.codes.pop((x, z))[0], LETTER[f])
+                self.codes.update(moved)
+            else:
+                for (x, z) in run:
+                    n = (x + bx, z + bz)
+                    if n not in self.codes and n not in self.door_bad:
+                        self.codes[n] = ("M", LETTER[back])
+
+    # ------------------------------------------------------------- frente libre
+    def fronts(self):
+        changed = True
+        while changed:
+            changed = False
+            for c in sorted(self.codes):
+                if c not in self.codes or self.codes[c][0] not in FRONT_RULE:
+                    continue
+                f = self.front(c)
+                n = (c[0] + DIRS[f][0], c[1] + DIRS[f][1])
+                if not self.free(n) or n not in self.codes:
+                    continue
+                oc = self.codes[n][0]
+                if oc not in OBSTACLE or (self.codes[c][0] in "DS" and oc in "sm"):
+                    continue
+                if self.codes[c][0] in "MK" and oc in "MK":
+                    continue          # fila doble de mostradores
+                mine_wall = not self.free((c[0] - DIRS[f][0], c[1] - DIRS[f][1]))
+                other_back = OPP[self.front(n)] if oc in FRONT_RULE else None
+                other_wall = other_back is not None and not self.free((n[0] + DIRS[other_back][0], n[1] + DIRS[other_back][1]))
+                victim = n if (mine_wall and not other_wall) else c
+                del self.codes[victim]
+                changed = True
+
+    # ------------------------------------------------------------- comedores
+    def dining(self):
+        """Silla-mesa-silla: cada fila de mesas lleva sillas en sus dos lados largos y detrás de cada silla queda
+        espacio (pared sí, otro mueble o mesa no). Si una fila no cabe así, se quita."""
+        tables = {c for c, (code, _) in self.codes.items() if code == "m"}
+        if not tables:
+            return
+        for c in list(self.codes):
+            if self.codes[c][0] == "s" and any((c[0] + dx, c[1] + dz) in tables for dx, dz in DIRS.values()):
+                del self.codes[c]
+        for t in tables:
+            del self.codes[t]
+        runs, seen = [], set()
+        for t in sorted(tables):
+            if t in seen:
+                continue
+            run, st_ = [t], [t]
+            seen.add(t)
+            while st_:
+                p = st_.pop()
+                for dx, dz in DIRS.values():
+                    n = (p[0] + dx, p[1] + dz)
+                    if n in tables and n not in seen:
+                        seen.add(n)
+                        run.append(n)
+                        st_.append(n)
+            runs.append(sorted(run))
+        runs.sort(key=lambda r: (r[0][1], r[0][0]))
+        kept = set()
+
+        def ok_chair(c, d, run):
+            dx, dz = DIRS[d]
+            behind = (c[0] + dx, c[1] + dz)
+            if c in self.codes or c in kept or not self.free(c) or c in self.door_bad or not self.same_room(c, run[0]):
+                return False
+            if behind in self.codes or behind in kept:
+                return False
+            return True
+
+        for run in runs:
+            xs = {p[0] for p in run}
+            zs = {p[1] for p in run}
+            if len(xs) > 1 and len(zs) == 1:
+                axes = [("north", "south")]
+            elif len(zs) > 1 and len(xs) == 1:
+                axes = [("west", "east")]
+            else:
+                axes = [("north", "south"), ("west", "east")]
+            done = False
+            for sa, sb in axes:
+                ca = [((p[0] + DIRS[sa][0], p[1] + DIRS[sa][1]), sa) for p in run]
+                cb = [((p[0] + DIRS[sb][0], p[1] + DIRS[sb][1]), sb) for p in run]
+                va = [c for c, d in ca if ok_chair(c, d, run)]
+                vb = [c for c, d in cb if ok_chair(c, d, run) and c not in va]
+                need = max(1, len(run) // 2)
+                if len(va) >= need and len(vb) >= need:
+                    for c in run:
+                        self.codes[c] = ("m", None)
+                        kept.add(c)
+                    for c in va + vb:
+                        self.codes[c] = ("s", None)
+                        kept.add(c)
+                    done = True
+                    break
+            if not done:
+                continue      # no cabe silla-mesa-silla: esa fila de mesas no se pone
 
 
 # ---------------------------------------------------------------------------------------------- conexiones

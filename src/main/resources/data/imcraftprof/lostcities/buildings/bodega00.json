@@ -113,46 +113,38 @@
    },
    {
     "char": "X",
-    "block": "refurbished_furniture:computer[facing=north,powered=false]"
-   },
-   {
-    "char": "Y",
     "block": "refurbished_furniture:spruce_chair[facing=south,tucked=false]"
    },
    {
+    "char": "Y",
+    "block": "refurbished_furniture:spruce_desk[facing=north,left=false,right=false]"
+   },
+   {
     "char": "Z",
-    "block": "refurbished_furniture:spruce_desk[facing=north,left=false,right=true]"
-   },
-   {
-    "char": "a",
-    "block": "refurbished_furniture:spruce_desk[facing=north,left=true,right=false]"
-   },
-   {
-    "char": "b",
     "block": "refurbished_furniture:workbench[facing=west,powered=false]"
    },
    {
-    "char": "c",
+    "char": "a",
     "block": "refurbished_furniture:spruce_crate[open=false]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
-    "char": "d",
+    "char": "b",
     "block": "minecraft:chest[facing=south,type=single]",
     "loot": "imcraftprof:lc_casa_oficina"
    },
    {
-    "char": "e",
+    "char": "c",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_ferreteria"
    },
    {
-    "char": "f",
+    "char": "d",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_ferreteria"
    },
    {
-    "char": "g",
+    "char": "e",
     "block": "minecraft:barrel[facing=west,open=false]",
     "loot": "imcraftprof:lc_poner_assortedstorage_locker_casa_lavanderia"
    }

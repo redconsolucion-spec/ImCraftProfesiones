@@ -93,106 +93,90 @@
    },
    {
     "char": "S",
-    "block": "minecraft:light_blue_bed[facing=west,part=foot]"
-   },
-   {
-    "char": "T",
-    "block": "minecraft:light_blue_bed[facing=west,part=head]"
-   },
-   {
-    "char": "U",
     "block": "minecraft:polished_andesite"
    },
    {
-    "char": "V",
+    "char": "T",
     "block": "minecraft:sea_lantern"
    },
    {
-    "char": "W",
+    "char": "U",
     "block": "minecraft:smooth_stone"
    },
    {
-    "char": "X",
+    "char": "V",
     "block": "minecraft:stone_brick_stairs[facing=north,half=bottom]"
    },
    {
-    "char": "Y",
+    "char": "W",
     "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
    },
    {
-    "char": "Z",
+    "char": "X",
     "block": "minecraft:stone_bricks"
    },
    {
-    "char": "a",
+    "char": "Y",
     "block": "minecraft:white_concrete"
    },
    {
-    "char": "b",
+    "char": "Z",
     "block": "pfm:basic_sink[facing=south]"
    },
    {
-    "char": "c",
+    "char": "a",
     "block": "pfm:gray_freezer[facing=west]"
    },
    {
-    "char": "d",
+    "char": "b",
     "block": "pfm:gray_stove[facing=east,open=false]"
    },
    {
-    "char": "e",
+    "char": "c",
     "block": "pfm:iron_stove[facing=west,open=false]"
    },
    {
-    "char": "f",
-    "block": "pfm:light_blue_simple_sofa[facing=east,shape=straight]"
-   },
-   {
-    "char": "g",
+    "char": "d",
     "block": "pfm:light_blue_simple_sofa[facing=west,shape=straight]"
    },
    {
-    "char": "h",
+    "char": "e",
     "block": "pfm:white_freezer[facing=east]"
    },
    {
-    "char": "i",
-    "block": "refurbished_furniture:birch_table[north=false,east=false,south=false,west=false]"
-   },
-   {
-    "char": "j",
+    "char": "f",
     "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
    },
    {
-    "char": "k",
+    "char": "g",
     "block": "refurbished_furniture:light_electricity_generator[facing=north,powered=false]"
    },
    {
-    "char": "l",
+    "char": "h",
     "block": "refurbished_furniture:television[facing=south,powered=false]"
    },
    {
-    "char": "m",
+    "char": "i",
     "block": "refurbished_furniture:birch_crate[open=false]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
-    "char": "n",
+    "char": "j",
     "block": "minecraft:chest[facing=north,type=single]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "o",
+    "char": "k",
     "block": "refurbished_furniture:birch_drawer[facing=south,left=false,right=false,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
    },
    {
-    "char": "p",
+    "char": "l",
     "block": "minecraft:barrel[facing=west,open=false]",
     "loot": "imcraftprof:lc_poner_pfm_gray_fridge_casa_cocina"
    },
    {
-    "char": "q",
+    "char": "m",
     "block": "minecraft:barrel[facing=east,open=false]",
     "loot": "imcraftprof:lc_poner_pfm_white_fridge_casa_cocina"
    }

@@ -509,230 +509,175 @@
    },
    {
     "char": "á",
-    "block": "minecraft:white_bed[facing=south,part=foot]"
-   },
-   {
-    "char": "â",
-    "block": "minecraft:white_bed[facing=south,part=head]"
-   },
-   {
-    "char": "ã",
-    "block": "minecraft:white_bed[facing=west,part=foot]"
-   },
-   {
-    "char": "ä",
-    "block": "minecraft:white_bed[facing=west,part=head]"
-   },
-   {
-    "char": "å",
     "block": "minecraft:white_carpet"
    },
    {
-    "char": "æ",
+    "char": "â",
     "block": "minecraft:white_concrete"
    },
    {
-    "char": "ç",
+    "char": "ã",
     "block": "minecraft:white_stained_glass"
    },
    {
-    "char": "è",
+    "char": "ä",
     "block": "minecraft:white_stained_glass_pane[east=false,waterlogged=false,south=false,north=true,west=true]"
    },
    {
-    "char": "é",
+    "char": "å",
     "block": "minecraft:white_stained_glass_pane[east=false,waterlogged=false,south=true,north=false,west=true]"
    },
    {
-    "char": "ê",
+    "char": "æ",
     "block": "minecraft:white_stained_glass_pane[east=false,waterlogged=false,south=true,north=true,west=false]"
    },
    {
-    "char": "ë",
+    "char": "ç",
     "block": "minecraft:white_stained_glass_pane[east=true,waterlogged=false,south=false,north=false,west=true]"
    },
    {
-    "char": "ì",
+    "char": "è",
     "block": "minecraft:white_stained_glass_pane[east=true,waterlogged=false,south=false,north=true,west=false]"
    },
    {
-    "char": "í",
+    "char": "é",
     "block": "minecraft:white_stained_glass_pane[east=true,waterlogged=false,south=true,north=false,west=false]"
    },
    {
-    "char": "î",
+    "char": "ê",
     "block": "minecraft:white_stained_glass_pane[east=true,waterlogged=false,south=true,north=false,west=true]"
    },
    {
-    "char": "ï",
+    "char": "ë",
     "block": "minecraft:white_stained_glass_pane[east=true,waterlogged=false,south=true,north=true,west=false]"
    },
    {
-    "char": "ð",
+    "char": "ì",
     "block": "minecraft:yellow_stained_glass_pane[east=false,waterlogged=true,south=false,north=true,west=true]"
    },
    {
-    "char": "ñ",
+    "char": "í",
     "block": "minecraft:yellow_stained_glass_pane[east=false,waterlogged=true,south=true,north=false,west=true]"
    },
    {
-    "char": "ò",
+    "char": "î",
     "block": "minecraft:yellow_stained_glass_pane[east=true,waterlogged=true,south=false,north=true,west=false]"
    },
    {
-    "char": "ó",
+    "char": "ï",
     "block": "minecraft:yellow_stained_glass_pane[east=true,waterlogged=true,south=true,north=false,west=false]"
    },
    {
-    "char": "ô",
+    "char": "ð",
     "block": "refurbished_furniture:gray_sofa[facing=east,shape=default]"
    },
    {
-    "char": "õ",
+    "char": "ñ",
     "block": "refurbished_furniture:gray_sofa[facing=south,shape=default]"
    },
    {
-    "char": "ö",
+    "char": "ò",
     "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
    },
    {
-    "char": "÷",
+    "char": "ó",
     "block": "refurbished_furniture:light_stove[facing=south,open=false]"
    },
    {
-    "char": "ø",
+    "char": "ô",
     "block": "refurbished_furniture:oak_chair[facing=east,tucked=false]"
    },
    {
-    "char": "ù",
+    "char": "õ",
     "block": "refurbished_furniture:oak_chair[facing=north,tucked=false]"
    },
    {
-    "char": "ú",
+    "char": "ö",
     "block": "refurbished_furniture:oak_chair[facing=south,tucked=false]"
    },
    {
-    "char": "û",
+    "char": "÷",
     "block": "refurbished_furniture:oak_chair[facing=west,tucked=false]"
    },
    {
-    "char": "ü",
+    "char": "ø",
     "block": "refurbished_furniture:oak_table[north=false,east=false,south=false,west=false]"
    },
    {
-    "char": "ý",
+    "char": "ù",
     "block": "refurbished_furniture:television[facing=east,powered=false]"
    },
    {
-    "char": "þ",
+    "char": "ú",
     "block": "refurbished_furniture:television[facing=north,powered=false]"
    },
    {
-    "char": "ÿ",
-    "block": "refurbished_furniture:television[facing=west,powered=false]"
-   },
-   {
-    "char": "Ā",
-    "block": "refurbished_furniture:white_basin[facing=east]"
-   },
-   {
-    "char": "ā",
-    "block": "refurbished_furniture:white_basin[facing=north]"
-   },
-   {
-    "char": "Ă",
-    "block": "refurbished_furniture:white_basin[facing=south]"
-   },
-   {
-    "char": "ă",
-    "block": "refurbished_furniture:white_toilet[facing=east]"
-   },
-   {
-    "char": "Ą",
+    "char": "û",
     "block": "refurbished_furniture:white_toilet[facing=north]"
    },
    {
-    "char": "ą",
-    "block": "refurbished_furniture:white_toilet[facing=south]"
-   },
-   {
-    "char": "Ć",
+    "char": "ü",
     "block": "refurbished_furniture:light_freezer[facing=south,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "ć",
+    "char": "ý",
     "block": "refurbished_furniture:light_fridge[facing=south,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "Ĉ",
+    "char": "þ",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=north,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "ĉ",
+    "char": "ÿ",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=north,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "Ċ",
-    "block": "refurbished_furniture:white_kitchen_drawer[facing=south,open=false]",
+    "char": "Ā",
+    "block": "refurbished_furniture:white_kitchen_drawer[facing=east,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "ċ",
-    "block": "minecraft:chest[facing=east,type=single]",
-    "loot": "imcraftprof:lc_casa_recamara"
+    "char": "ā",
+    "block": "refurbished_furniture:white_kitchen_drawer[facing=north,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "Č",
+    "char": "Ă",
     "block": "minecraft:chest[facing=north,type=single]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "č",
-    "block": "refurbished_furniture:oak_storage_cabinet[facing=east,hinge=left,open=false]",
+    "char": "ă",
+    "block": "refurbished_furniture:oak_storage_cabinet[facing=north,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "Ď",
-    "block": "refurbished_furniture:oak_storage_cabinet[facing=east,hinge=right,open=false]",
+    "char": "Ą",
+    "block": "refurbished_furniture:oak_storage_cabinet[facing=north,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "ď",
+    "char": "ą",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=south,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "Đ",
+    "char": "Ć",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=south,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "đ",
-    "block": "refurbished_furniture:oak_storage_cabinet[facing=west,hinge=left,open=false]",
-    "loot": "imcraftprof:lc_casa_recamara"
-   },
-   {
-    "char": "Ē",
-    "block": "refurbished_furniture:oak_storage_cabinet[facing=west,hinge=right,open=false]",
-    "loot": "imcraftprof:lc_casa_recamara"
-   },
-   {
-    "char": "ē",
+    "char": "ć",
     "block": "refurbished_furniture:oak_drawer[facing=east,left=false,right=false,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
    },
    {
-    "char": "Ĕ",
+    "char": "Ĉ",
     "block": "refurbished_furniture:oak_drawer[facing=north,left=false,right=false,open=false]",
-    "loot": "imcraftprof:lc_casa_sala"
-   },
-   {
-    "char": "ĕ",
-    "block": "refurbished_furniture:oak_drawer[facing=west,left=false,right=false,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
    }
   ]

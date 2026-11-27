@@ -157,69 +157,61 @@
    },
    {
     "char": "i",
-    "block": "refurbished_furniture:oak_chair[facing=west,tucked=false]"
+    "block": "refurbished_furniture:oak_chair[facing=south,tucked=false]"
    },
    {
     "char": "j",
-    "block": "refurbished_furniture:oak_desk[facing=east,left=false,right=false]"
+    "block": "refurbished_furniture:oak_chair[facing=west,tucked=false]"
    },
    {
     "char": "k",
-    "block": "refurbished_furniture:oak_desk[facing=north,left=false,right=false]"
+    "block": "refurbished_furniture:oak_desk[facing=east,left=false,right=false]"
    },
    {
     "char": "l",
-    "block": "refurbished_furniture:oak_desk[facing=south,left=false,right=false]"
+    "block": "refurbished_furniture:oak_desk[facing=north,left=false,right=false]"
    },
    {
     "char": "m",
-    "block": "refurbished_furniture:oak_desk[facing=west,left=false,right=false]"
+    "block": "refurbished_furniture:oak_desk[facing=south,left=false,right=false]"
    },
    {
     "char": "n",
-    "block": "refurbished_furniture:oak_table[north=false,east=false,south=false,west=true]"
+    "block": "refurbished_furniture:oak_desk[facing=west,left=false,right=false]"
    },
    {
     "char": "o",
-    "block": "refurbished_furniture:oak_table[north=false,east=false,south=true,west=true]"
+    "block": "refurbished_furniture:oak_table[north=false,east=false,south=false,west=false]"
    },
    {
     "char": "p",
-    "block": "refurbished_furniture:oak_table[north=false,east=true,south=false,west=false]"
+    "block": "refurbished_furniture:oak_table[north=false,east=false,south=false,west=true]"
    },
    {
     "char": "q",
-    "block": "refurbished_furniture:oak_table[north=false,east=true,south=false,west=true]"
+    "block": "refurbished_furniture:oak_table[north=false,east=true,south=false,west=false]"
    },
    {
     "char": "r",
-    "block": "refurbished_furniture:oak_table[north=false,east=true,south=true,west=false]"
+    "block": "refurbished_furniture:oak_table[north=false,east=true,south=false,west=true]"
    },
    {
     "char": "s",
-    "block": "refurbished_furniture:oak_table[north=true,east=false,south=false,west=true]"
-   },
-   {
-    "char": "t",
-    "block": "refurbished_furniture:oak_table[north=true,east=true,south=false,west=false]"
-   },
-   {
-    "char": "u",
     "block": "minecraft:chest[facing=south,type=single]",
     "loot": "imcraftprof:lc_edificio_escuela"
    },
    {
-    "char": "v",
+    "char": "t",
     "block": "minecraft:chest[facing=west,type=single]",
     "loot": "imcraftprof:lc_edificio_escuela"
    },
    {
-    "char": "w",
+    "char": "u",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=east,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_escuela"
    },
    {
-    "char": "x",
+    "char": "v",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=east,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_escuela"
    }

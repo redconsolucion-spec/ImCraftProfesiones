@@ -137,53 +137,35 @@
    },
    {
     "char": "d",
-    "block": "pfm:iron_freezer[facing=west]"
-   },
-   {
-    "char": "e",
     "block": "pfm:white_stove[facing=west,open=false]"
    },
    {
-    "char": "f",
-    "block": "refurbished_furniture:dark_oak_table[north=false,east=false,south=false,west=false]"
-   },
-   {
-    "char": "g",
+    "char": "e",
     "block": "refurbished_furniture:television[facing=north,powered=false]"
    },
    {
-    "char": "h",
+    "char": "f",
     "block": "refurbished_furniture:workbench[facing=west,powered=false]"
    },
    {
-    "char": "i",
+    "char": "g",
     "block": "imcraftprof:caja_herramientas[facing=east]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "j",
+    "char": "h",
     "block": "imcraftprof:gabinete_herramientas[facing=east]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "k",
+    "char": "i",
     "block": "refurbished_furniture:dark_oak_crate[open=false]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "l",
-    "block": "refurbished_furniture:gray_kitchen_drawer[facing=west,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
-   },
-   {
-    "char": "m",
+    "char": "j",
     "block": "refurbished_furniture:dark_oak_drawer[facing=north,left=false,right=false,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
-   },
-   {
-    "char": "n",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_pfm_iron_fridge_casa_cocina"
    }
   ]
  },

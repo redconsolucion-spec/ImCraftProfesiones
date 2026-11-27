@@ -117,47 +117,43 @@
    },
    {
     "char": "Y",
-    "block": "nfm:sink_light[facing=north]"
-   },
-   {
-    "char": "Z",
     "block": "nfm:toilet_light[facing=south]"
    },
    {
-    "char": "a",
+    "char": "Z",
     "block": "refurbished_furniture:light_electricity_generator[facing=north,powered=false]"
    },
    {
-    "char": "b",
+    "char": "a",
     "block": "refurbished_furniture:red_kitchen_drawer[facing=south,open=false]"
    },
    {
-    "char": "c",
+    "char": "b",
     "block": "refurbished_furniture:birch_crate[open=false]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "d",
+    "char": "c",
     "block": "minecraft:chest[facing=south,type=single]",
     "loot": "imcraftprof:lc_edificio_gasolinera"
    },
    {
-    "char": "e",
+    "char": "d",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=west,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_gasolinera"
    },
    {
-    "char": "f",
+    "char": "e",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=west,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_gasolinera"
    },
    {
-    "char": "g",
+    "char": "f",
     "block": "minecraft:barrel[facing=east,open=false]",
     "loot": "imcraftprof:lc_poner_cfm_fridge_light_edificio_supermercado_refri"
    },
    {
-    "char": "h",
+    "char": "g",
     "block": "minecraft:barrel[facing=north,open=false]",
     "loot": "imcraftprof:lc_poner_vehicle_restored_gas_pump_-"
    }

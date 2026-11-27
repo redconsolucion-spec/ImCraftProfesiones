@@ -152,6 +152,25 @@ class HouseBuilder:
         self.rnd = sum(map(ord, spec.key))
 
     # ------------------------------------------------------------------ lo que usa Furnisher
+    def mark_door(self, lv, x, z, facing):
+        if not hasattr(self, "door_marks"):
+            self.door_marks = {}
+        self.door_marks.setdefault(lv.idx, []).append((x, z, facing))
+
+    def door_bad(self, lv):
+        """Casillas que deben quedar libres junto a las puertas (2 de cada lado y las esquinas)."""
+        bad = set()
+        for (x, z, facing) in getattr(self, "door_marks", {}).get(lv.idx, []):
+            for d in ([facing] if facing else ["north", "east"]):
+                dx, dz = DIRS[d]
+                px, pz = dz, dx
+                for k in (1, 2):
+                    bad.update({(x + dx * k, z + dz * k), (x - dx * k, z - dz * k)})
+                for sg in (1, -1):
+                    bad.update({(x + dx * sg + px, z + dz * sg + pz), (x + dx * sg - px, z + dz * sg - pz)})
+            bad.add((x, z))
+        return bad
+
     def room_name(self, lv, r):
         return lv.names[r] if r is not None else ""
 
@@ -278,6 +297,20 @@ class HouseBuilder:
                 if not ok:
                     continue
                 side = (dz, dx)
+                # carril libre a un lado de toda la escalera (abajo), para no tapar el paso
+                lane = None
+                for sg in (1, -1):
+                    cs = [(c[0] + side[0] * sg, c[1] + side[1] * sg) for c in run]
+                    if all(lv.cells.get(c) == r and c not in lv.walls and c not in lv.reserved for c in cs):
+                        lane = sg
+                        break
+                if lane is None:
+                    continue
+                # arriba, la llegada tiene por dónde salir
+                exits = [(land[0] + ddx, land[1] + ddz) for ddx, ddz in DIRS.values()]
+                exits = [e for e in exits if e not in run and up.cells.get(e) is not None and e not in up.walls]
+                if not exits:
+                    continue
                 hug = sum(1 for c in run if (c[0] + side[0], c[1] + side[1]) in lv.walls
                           or (c[0] - side[0], c[1] - side[1]) in lv.walls)
                 score = hug * 3 + (4 if lv.types[r] == "pub" else 0) + (3 if "escalera" in lv.names[r].lower() else 0)
@@ -452,7 +485,9 @@ class HouseBuilder:
             g.set(ix, lv.b, iz, st(door, facing=inward, half="lower", hinge="left"))
             g.set(ix, lv.b + 1, iz, st(door, facing=inward, half="upper", hinge="left"))
             lv.reserved.add((ix, iz))
+            self.mark_door(lv, ix, iz, inward)
             return
+        self.mark_door(lv, x, z, d)
         g.set(x, lv.b, z, st(door, facing=d, half="lower", hinge="left"))
         g.set(x, lv.b + 1, z, st(door, facing=d, half="upper", hinge="left"))
 
@@ -512,11 +547,19 @@ class HouseBuilder:
         """Códigos de mueble (los de planos.FURN) por cuarto, según su tipo y nombre."""
         items = []
         by_room = {}
+        bad = self.door_bad(lv)
         for (x, z), r in lv.cells.items():
             by_room.setdefault(r, []).append((x, z))
+
+        def blocked(c):
+            return c in lv.walls or self.outside(lv, c[0], c[1])
+
+        def corridor(c):
+            return (blocked((c[0] + 1, c[1])) and blocked((c[0] - 1, c[1]))) or \
+                (blocked((c[0], c[1] + 1)) and blocked((c[0], c[1] - 1)))
         for r, cells in sorted(by_room.items()):
             t, name = lv.types[r], lv.names[r].lower()
-            free = [c for c in cells if c not in lv.walls and c not in lv.reserved]
+            free = [c for c in cells if c not in lv.walls and c not in lv.reserved and c not in bad and not corridor(c)]
             if not free:
                 continue
             wallside = [c for c in free if any((c[0] + dx, c[1] + dz) in lv.walls or self.outside(lv, c[0] + dx, c[1] + dz)
@@ -524,13 +567,20 @@ class HouseBuilder:
             center = [c for c in free if c not in wallside]
             used = set()
 
-            def take(pool, n=1):
+            def take(pool, n=1, aisle=True):
                 out = []
                 for c in pool:
                     if c in used:
                         continue
                     if any((c[0] + dx, c[1] + dz) in lv.doors for dx, dz in DIRS.values()):
                         continue
+                    if aisle:
+                        # el frente (hacia adentro del cuarto) queda libre como pasillo
+                        ins = [(c[0] - dx, c[1] - dz) for dx, dz in DIRS.values() if blocked((c[0] + dx, c[1] + dz))]
+                        ins = [i for i in ins if not blocked(i)]
+                        if not ins or any(i in used for i in ins):
+                            continue
+                        used.update(ins)
                     out.append(c)
                     used.add(c)
                     if len(out) == n:
@@ -550,24 +600,26 @@ class HouseBuilder:
                         if (c[0] - dx, c[1] - dz) in lv.walls:
                             m = (c[0] + dx, c[1] + dz)
                             if m in free and m not in used and m not in lv.reserved:
-                                used.update({c, m})
+                                used.update({c, m, (m[0] + dx, m[1] + dz)})
                                 items.append((c[0], c[1], "b"))
                                 items.append((m[0], m[1], "b"))
                                 return
 
             def dining():
-                for c in center + wallside:
+                """Silla-mesa-silla: mesa con sillas a dos lados y espacio detrás de cada silla."""
+                fs = set(free)
+                for c in center:
                     if c in used:
                         continue
-                    ns = [(c[0] + dx, c[1] + dz) for dx, dz in DIRS.values()]
-                    seats = [n for n in ns if n in free and n not in used]
-                    if len(seats) >= 2:
-                        used.add(c)
-                        items.append((c[0], c[1], "m"))
-                        for n in seats[:4]:
-                            used.add(n)
-                            items.append((n[0], n[1], "s"))
-                        return
+                    for (dx, dz) in ((1, 0), (0, 1)):
+                        a, b = (c[0] - dx, c[1] - dz), (c[0] + dx, c[1] + dz)
+                        a2, b2 = (c[0] - 2 * dx, c[1] - 2 * dz), (c[0] + 2 * dx, c[1] + 2 * dz)
+                        if all(p in fs and p not in used for p in (a, b, a2, b2)):
+                            used.update({c, a, b, a2, b2})
+                            items.append((c[0], c[1], "m"))
+                            items.append((a[0], a[1], "s"))
+                            items.append((b[0], b[1], "s"))
+                            return
 
             if t == "dorm":
                 bed()
@@ -662,11 +714,19 @@ class HouseBuilder:
         self.furnish_items(lv, items)
 
     def furnish_items(self, lv, items):
-        F = Furnisher(self, lv)
+        F = Furnisher(self, lv)          # aplica lcgen.Sanitizer sobre los códigos
         y = lv.b
+        fronts = {(x, z): fr for (x, z), (c, fr) in F.codes.items()}
+        items = sorted((x, z, c) for (x, z), (c, _) in F.codes.items())
         beds = [(x, z) for (x, z, c) in items if c == "b"]
-        for i in range(0, len(beds) - 1, 2):
-            F.bed(beds[i], beds[i + 1], y)
+        done = set()
+        for a in beds:
+            if a in done:
+                continue
+            mate = next((b for b in beds if b not in done and b != a and abs(a[0] - b[0]) + abs(a[1] - b[1]) == 1), None)
+            if mate:
+                done.update({a, mate})
+                F.bed(a, mate, y)
         names = {"A": "AA", "B": "BB", "C": "CC", "D": "DD", "E": "EE", "G": "GG", "H": "HH", "K": "KK", "L": "LL",
                  "M": "MM", "N": "NN", "P": "PP", "Q": "QQ", "R": "RR", "S": "SS", "T": "TT", "V": "VV", "X": "XX"}
         flores = ["azalea", "flowering_azalea", "rose_bush", "lilac", "peony", "poppy", "dandelion", "oxeye_daisy"]
@@ -690,7 +750,8 @@ class HouseBuilder:
                 continue
             fn = getattr(F, "f_" + names.get(code, code), None)
             if fn is not None and self.g.get(x, y, z) is None:
-                fn(x, y, z, None)
+                fr = fronts.get((x, z))
+                fn(x, y, z, lcgen.SHORT.get(fr) if fr else None)
 
     def lights(self, lv):
         g = self.g

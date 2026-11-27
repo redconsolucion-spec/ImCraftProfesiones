@@ -36,6 +36,7 @@
 - **Usar `gh api` (REST)**: GraphQL da 403.
 - **Generador de edificios** (Python, `tools/`):
   - `lcgen.py`: motor. Hace plano → rejilla 3D → partes de Lost Cities. También se encarga de muebles Refurbished, banqueta (`frame`), validación de blockstates y botín por mueble (y por tipo de cuarto: `"E@dormir"`).
+  - `lcgen.Sanitizer`: reglas de acomodo que se aplican a todos los edificios (también a `casas.py` y `amueblar.py`): nada en 2 casillas frente a puertas ni en sus esquinas; frente de cada mueble libre; comedores silla-mesa-silla con espacio detrás (si no cabe, la fila de mesas se quita); mostradores pegados a la pared si detrás hay 1-2 casillas, o fila doble espalda con espalda si hay 3 o más. En `casas.py` las escaleras dejan un carril libre a un lado y llegada con salida.
   - `planos.py`: el DSL de planos (`room`, `door`, `f`, `fd`, `row`, `stair`, `gap`).
   - `edificios.py`: los 17 edificios de servicio (policía, hospitales, escuela, iglesia, etc.). `main` escribe `edificios.json` (tamaños) y actualiza los citystyles.
   - `residencial.py`: paquete 2, con 15 edificios (casas, departamentos, vecindad, tiendita, farmacia, panadería, fonda, papelería, lavandería, taller, bodega, banco, oficinas).

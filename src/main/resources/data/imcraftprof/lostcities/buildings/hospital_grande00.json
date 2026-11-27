@@ -197,135 +197,137 @@
    },
    {
     "char": "s",
-    "block": "pfm:iron_freezer[facing=south]"
-   },
-   {
-    "char": "t",
     "block": "pfm:iron_stove[facing=south,open=false]"
    },
    {
-    "char": "u",
+    "char": "t",
     "block": "pfm:white_freezer[facing=south]"
    },
    {
+    "char": "u",
+    "block": "refurbished_furniture:birch_chair[facing=east,tucked=false]"
+   },
+   {
     "char": "v",
-    "block": "refurbished_furniture:birch_chair[facing=south,tucked=false]"
+    "block": "refurbished_furniture:birch_chair[facing=north,tucked=false]"
    },
    {
     "char": "w",
-    "block": "refurbished_furniture:birch_desk[facing=north,left=false,right=false]"
+    "block": "refurbished_furniture:birch_chair[facing=south,tucked=false]"
    },
    {
     "char": "x",
-    "block": "refurbished_furniture:birch_desk[facing=north,left=false,right=true]"
+    "block": "refurbished_furniture:birch_chair[facing=west,tucked=false]"
    },
    {
     "char": "y",
-    "block": "refurbished_furniture:birch_desk[facing=north,left=true,right=false]"
+    "block": "refurbished_furniture:birch_desk[facing=north,left=false,right=false]"
    },
    {
     "char": "z",
-    "block": "refurbished_furniture:birch_table[north=false,east=false,south=false,west=true]"
+    "block": "refurbished_furniture:birch_desk[facing=north,left=false,right=true]"
    },
    {
     "char": "0",
-    "block": "refurbished_furniture:birch_table[north=false,east=false,south=true,west=false]"
+    "block": "refurbished_furniture:birch_desk[facing=north,left=true,right=false]"
    },
    {
     "char": "1",
-    "block": "refurbished_furniture:birch_table[north=false,east=true,south=false,west=false]"
+    "block": "refurbished_furniture:birch_table[north=false,east=false,south=false,west=true]"
    },
    {
     "char": "2",
-    "block": "refurbished_furniture:birch_table[north=false,east=true,south=false,west=true]"
+    "block": "refurbished_furniture:birch_table[north=false,east=false,south=true,west=false]"
    },
    {
     "char": "3",
-    "block": "refurbished_furniture:birch_table[north=true,east=false,south=false,west=false]"
+    "block": "refurbished_furniture:birch_table[north=false,east=true,south=false,west=false]"
    },
    {
     "char": "4",
-    "block": "refurbished_furniture:computer[facing=north,powered=false]"
+    "block": "refurbished_furniture:birch_table[north=false,east=true,south=false,west=true]"
    },
    {
     "char": "5",
-    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+    "block": "refurbished_furniture:birch_table[north=true,east=false,south=false,west=false]"
    },
    {
     "char": "6",
-    "block": "refurbished_furniture:light_electricity_generator[facing=north,powered=false]"
+    "block": "refurbished_furniture:computer[facing=north,powered=false]"
    },
    {
     "char": "7",
-    "block": "refurbished_furniture:white_kitchen_drawer[facing=north,open=false]"
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
    },
    {
     "char": "8",
-    "block": "minecraft:chest[facing=north,type=single]",
-    "loot": "imcraftprof:lc_edificio_hospital"
+    "block": "refurbished_furniture:light_electricity_generator[facing=north,powered=false]"
    },
    {
     "char": "9",
+    "block": "refurbished_furniture:white_kitchen_drawer[facing=north,open=false]"
+   },
+   {
+    "char": "!",
+    "block": "refurbished_furniture:white_kitchen_drawer[facing=south,open=false]"
+   },
+   {
+    "char": "$",
     "block": "minecraft:chest[facing=south,type=single]",
     "loot": "imcraftprof:lc_edificio_hospital"
    },
    {
-    "char": "!",
+    "char": "%",
     "block": "refurbished_furniture:birch_crate[open=false]",
     "loot": "imcraftprof:lc_edificio_hospital"
    },
    {
-    "char": "$",
+    "char": "&",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=east,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital_farmacia"
    },
    {
-    "char": "%",
+    "char": "(",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=east,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital_farmacia"
    },
    {
-    "char": "&",
+    "char": ")",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=north,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital_farmacia"
    },
    {
-    "char": "(",
+    "char": "*",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=north,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital_farmacia"
    },
    {
-    "char": ")",
+    "char": "+",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=west,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital_farmacia"
    },
    {
-    "char": "*",
+    "char": ",",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=west,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital_farmacia"
    },
    {
-    "char": "+",
+    "char": "-",
     "block": "minecraft:barrel[facing=east,open=false]",
     "loot": "imcraftprof:lc_poner_assortedstorage_locker_edificio_hospital_locker"
    },
    {
-    "char": ",",
+    "char": ".",
     "block": "minecraft:barrel[facing=south,open=false]",
     "loot": "imcraftprof:lc_poner_assortedstorage_locker_edificio_hospital_locker"
    },
    {
-    "char": "-",
+    "char": "/",
     "block": "minecraft:barrel[facing=west,open=false]",
     "loot": "imcraftprof:lc_poner_pfm_gray_fridge_casa_cocina"
    },
    {
-    "char": ".",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_pfm_iron_fridge_casa_cocina"
-   },
-   {
-    "char": "/",
+    "char": ":",
     "block": "minecraft:barrel[facing=south,open=false]",
     "loot": "imcraftprof:lc_poner_pfm_white_fridge_casa_cocina"
    }

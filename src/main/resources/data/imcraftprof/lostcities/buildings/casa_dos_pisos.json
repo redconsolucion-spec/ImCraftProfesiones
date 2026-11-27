@@ -173,94 +173,82 @@
    },
    {
     "char": "m",
-    "block": "refurbished_furniture:spruce_chair[facing=north,tucked=false]"
-   },
-   {
-    "char": "n",
     "block": "refurbished_furniture:spruce_chair[facing=west,tucked=false]"
    },
    {
-    "char": "o",
+    "char": "n",
     "block": "refurbished_furniture:spruce_desk[facing=east,left=false,right=false]"
    },
    {
-    "char": "p",
-    "block": "refurbished_furniture:spruce_table[north=false,east=false,south=false,west=true]"
-   },
-   {
-    "char": "q",
-    "block": "refurbished_furniture:spruce_table[north=false,east=true,south=false,west=false]"
-   },
-   {
-    "char": "r",
+    "char": "o",
     "block": "refurbished_furniture:white_basin[facing=south]"
    },
    {
-    "char": "s",
+    "char": "p",
     "block": "refurbished_furniture:white_toilet[facing=south]"
    },
    {
-    "char": "t",
+    "char": "q",
     "block": "refurbished_furniture:spruce_crate[open=false]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
-    "char": "u",
+    "char": "r",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
-    "char": "v",
+    "char": "s",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
-    "char": "w",
+    "char": "t",
     "block": "refurbished_furniture:light_freezer[facing=east,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "x",
+    "char": "u",
     "block": "refurbished_furniture:light_fridge[facing=east,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "y",
+    "char": "v",
     "block": "refurbished_furniture:white_kitchen_drawer[facing=east,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "z",
+    "char": "w",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=north,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_lavanderia"
    },
    {
-    "char": "0",
+    "char": "x",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=north,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_lavanderia"
    },
    {
-    "char": "1",
+    "char": "y",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=south,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_lavanderia"
    },
    {
-    "char": "2",
+    "char": "z",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=south,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_lavanderia"
    },
    {
-    "char": "3",
+    "char": "0",
     "block": "minecraft:chest[facing=south,type=single]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "4",
+    "char": "1",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=north,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "5",
+    "char": "2",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=north,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    }

@@ -113,62 +113,41 @@
    },
    {
     "char": "X",
-    "block": "refurbished_furniture:black_kitchen_cabinetry[facing=south,shape=default]"
-   },
-   {
-    "char": "Y",
     "block": "refurbished_furniture:black_kitchen_drawer[facing=south,open=false]"
    },
    {
-    "char": "Z",
+    "char": "Y",
     "block": "refurbished_furniture:computer[facing=east,powered=false]"
    },
    {
-    "char": "a",
-    "block": "refurbished_furniture:computer[facing=south,powered=false]"
-   },
-   {
-    "char": "b",
-    "block": "refurbished_furniture:dark_oak_chair[facing=south,tucked=false]"
-   },
-   {
-    "char": "c",
+    "char": "Z",
     "block": "refurbished_furniture:red_sofa[facing=south,shape=left]"
    },
    {
-    "char": "d",
+    "char": "a",
     "block": "refurbished_furniture:red_sofa[facing=south,shape=middle]"
    },
    {
-    "char": "e",
+    "char": "b",
     "block": "refurbished_furniture:red_sofa[facing=south,shape=right]"
    },
    {
-    "char": "f",
-    "block": "refurbished_furniture:television[facing=north,powered=false]"
-   },
-   {
-    "char": "g",
+    "char": "c",
     "block": "refurbished_furniture:dark_oak_crate[open=false]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
-    "char": "h",
-    "block": "refurbished_furniture:dark_oak_drawer[facing=north,left=false,right=false,open=false]",
-    "loot": "imcraftprof:lc_casa_sala"
-   },
-   {
-    "char": "i",
+    "char": "d",
     "block": "minecraft:chest[facing=south,type=single]",
     "loot": "imcraftprof:lc_edificio_videoclub"
    },
    {
-    "char": "j",
+    "char": "e",
     "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=west,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_videoclub"
    },
    {
-    "char": "k",
+    "char": "f",
     "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=west,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_videoclub"
    }

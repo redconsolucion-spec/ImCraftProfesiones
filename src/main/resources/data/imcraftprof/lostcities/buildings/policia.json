@@ -165,151 +165,131 @@
    },
    {
     "char": "k",
-    "block": "minecraft:white_bed[facing=west,part=foot]"
-   },
-   {
-    "char": "l",
-    "block": "minecraft:white_bed[facing=west,part=head]"
-   },
-   {
-    "char": "m",
     "block": "minecraft:white_concrete"
    },
    {
-    "char": "n",
+    "char": "l",
     "block": "nfm:liquid_crystal_display_television[facing=east,mounted=false]"
    },
    {
-    "char": "o",
+    "char": "m",
     "block": "nfm:oven_light[facing=south]"
    },
    {
-    "char": "p",
+    "char": "n",
     "block": "nfm:toilet_light[facing=north]"
    },
    {
-    "char": "q",
-    "block": "refurbished_furniture:blue_kitchen_cabinetry[facing=south,shape=default]"
-   },
-   {
-    "char": "r",
+    "char": "o",
     "block": "refurbished_furniture:blue_kitchen_drawer[facing=south,open=false]"
    },
    {
-    "char": "s",
+    "char": "p",
     "block": "refurbished_furniture:computer[facing=north,powered=false]"
    },
    {
-    "char": "t",
-    "block": "refurbished_furniture:computer[facing=south,powered=false]"
-   },
-   {
-    "char": "u",
+    "char": "q",
     "block": "refurbished_furniture:dark_oak_chair[facing=east,tucked=false]"
    },
    {
-    "char": "v",
+    "char": "r",
     "block": "refurbished_furniture:dark_oak_chair[facing=north,tucked=false]"
    },
    {
-    "char": "w",
+    "char": "s",
     "block": "refurbished_furniture:dark_oak_chair[facing=south,tucked=false]"
    },
    {
-    "char": "x",
+    "char": "t",
     "block": "refurbished_furniture:dark_oak_desk[facing=north,left=false,right=false]"
    },
    {
-    "char": "y",
+    "char": "u",
     "block": "refurbished_furniture:dark_oak_desk[facing=north,left=false,right=true]"
    },
    {
-    "char": "z",
+    "char": "v",
     "block": "refurbished_furniture:dark_oak_desk[facing=north,left=true,right=false]"
    },
    {
-    "char": "0",
+    "char": "w",
     "block": "refurbished_furniture:dark_oak_desk[facing=south,left=false,right=false]"
    },
    {
-    "char": "1",
-    "block": "refurbished_furniture:dark_oak_desk[facing=west,left=false,right=false]"
-   },
-   {
-    "char": "2",
+    "char": "x",
     "block": "refurbished_furniture:dark_oak_drawer[facing=east,left=false,right=false,open=false]"
    },
    {
-    "char": "3",
+    "char": "y",
     "block": "refurbished_furniture:dark_oak_table[north=false,east=false,south=false,west=true]"
    },
    {
-    "char": "4",
+    "char": "z",
     "block": "refurbished_furniture:dark_oak_table[north=false,east=true,south=false,west=false]"
    },
    {
-    "char": "5",
+    "char": "0",
     "block": "refurbished_furniture:dark_oak_table[north=false,east=true,south=false,west=true]"
    },
    {
-    "char": "6",
+    "char": "1",
     "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
    },
    {
-    "char": "7",
+    "char": "2",
     "block": "refurbished_furniture:light_electricity_generator[facing=north,powered=false]"
    },
    {
-    "char": "8",
+    "char": "3",
     "block": "refurbished_furniture:workbench[facing=north,powered=false]"
    },
    {
-    "char": "9",
+    "char": "4",
     "block": "minecraft:chest[facing=north,type=single]",
     "loot": "imcraftprof:lc_edificio_policia"
    },
    {
-    "char": "!",
+    "char": "5",
     "block": "minecraft:chest[facing=south,type=single]",
     "loot": "imcraftprof:lc_edificio_policia"
    },
    {
-    "char": "$",
+    "char": "6",
     "block": "refurbished_furniture:dark_oak_crate[open=false]",
     "loot": "imcraftprof:lc_edificio_policia"
    },
    {
-    "char": "%",
+    "char": "7",
     "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=north,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_policia"
    },
    {
-    "char": "&",
+    "char": "8",
     "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=north,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_policia"
    },
    {
-    "char": "(",
+    "char": "9",
     "block": "minecraft:barrel[facing=north,open=false]",
     "loot": "imcraftprof:lc_poner_assortedstorage_locker_edificio_policia_locker"
    },
    {
-    "char": ")",
+    "char": "!",
     "block": "minecraft:barrel[facing=west,open=false]",
     "loot": "imcraftprof:lc_poner_assortedstorage_locker_edificio_policia_locker"
    },
    {
-    "char": "*",
+    "char": "$",
     "block": "minecraft:barrel[facing=south,open=false]",
     "loot": "imcraftprof:lc_poner_cfm_fridge_light_casa_cocina"
    },
    {
-    "char": "+",
+    "char": "%",
     "block": "minecraft:barrel[facing=west,open=false]",
     "loot": "imcraftprof:lc_poner_steelhold_reinforced_safe_edificio_policia_armeria"
    },
    {
-    "char": ",",
+    "char": "&",
     "block": "minecraft:barrel[facing=south,open=false]",
     "loot": "imcraftprof:lc_poner_tacz_gun_display_case_edificio_policia_armeria"
    }

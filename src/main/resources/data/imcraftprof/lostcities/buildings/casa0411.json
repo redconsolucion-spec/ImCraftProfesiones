@@ -77,7 +77,7 @@
    },
    {
     "char": "O",
-    "block": "minecraft:potted_oak_sapling"
+    "block": "minecraft:potted_fern"
    },
    {
     "char": "P",
@@ -149,19 +149,19 @@
    },
    {
     "char": "g",
-    "block": "pfm:gray_stove[facing=east,open=false]"
+    "block": "pfm:brown_simple_sofa[facing=south,shape=straight]"
    },
    {
     "char": "h",
-    "block": "pfm:white_freezer[facing=east]"
+    "block": "pfm:iron_freezer[facing=east]"
    },
    {
     "char": "i",
-    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+    "block": "pfm:white_stove[facing=east,open=false]"
    },
    {
     "char": "j",
-    "block": "refurbished_furniture:spruce_chair[facing=east,tucked=false]"
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
    },
    {
     "char": "k",
@@ -173,11 +173,11 @@
    },
    {
     "char": "m",
-    "block": "refurbished_furniture:spruce_chair[facing=west,tucked=false]"
+    "block": "refurbished_furniture:spruce_table[north=false,east=false,south=false,west=false]"
    },
    {
     "char": "n",
-    "block": "refurbished_furniture:spruce_table[north=false,east=false,south=false,west=false]"
+    "block": "refurbished_furniture:television[facing=north,powered=false]"
    },
    {
     "char": "o",
@@ -230,23 +230,28 @@
    },
    {
     "char": "y",
-    "block": "refurbished_furniture:spruce_drawer[facing=west,left=false,right=false,open=false]",
+    "block": "refurbished_furniture:spruce_drawer[facing=north,left=false,right=false,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
    },
    {
     "char": "z",
-    "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=left,open=false]",
+    "block": "refurbished_furniture:spruce_drawer[facing=west,left=false,right=false,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
    },
    {
     "char": "0",
-    "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=right,open=false]",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=south,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
    },
    {
     "char": "1",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=south,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_sala"
+   },
+   {
+    "char": "2",
     "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_pfm_white_fridge_casa_cocina"
+    "loot": "imcraftprof:lc_poner_pfm_iron_fridge_casa_cocina"
    }
   ]
  },

@@ -117,56 +117,44 @@
    },
    {
     "char": "Y",
-    "block": "refurbished_furniture:computer[facing=north,powered=false]"
-   },
-   {
-    "char": "Z",
     "block": "refurbished_furniture:light_electricity_generator[facing=north,powered=false]"
    },
    {
-    "char": "a",
-    "block": "refurbished_furniture:spruce_chair[facing=south,tucked=false]"
-   },
-   {
-    "char": "b",
-    "block": "refurbished_furniture:spruce_desk[facing=north,left=false,right=false]"
-   },
-   {
-    "char": "c",
+    "char": "Z",
     "block": "refurbished_furniture:workbench[facing=west,powered=false]"
    },
    {
-    "char": "d",
+    "char": "a",
     "block": "minecraft:chest[facing=west,type=single]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "e",
+    "char": "b",
     "block": "refurbished_furniture:spruce_crate[open=false]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "f",
+    "char": "c",
     "block": "minecraft:chest[facing=south,type=single]",
     "loot": "imcraftprof:lc_casa_oficina"
    },
    {
-    "char": "g",
+    "char": "d",
     "block": "imcraftprof:caja_herramientas[facing=east]",
     "loot": "imcraftprof:lc_edificio_ferreteria"
    },
    {
-    "char": "h",
+    "char": "e",
     "block": "imcraftprof:caja_herramientas[facing=north]",
     "loot": "imcraftprof:lc_edificio_ferreteria"
    },
    {
-    "char": "i",
+    "char": "f",
     "block": "imcraftprof:gabinete_herramientas[facing=east]",
     "loot": "imcraftprof:lc_edificio_ferreteria"
    },
    {
-    "char": "j",
+    "char": "g",
     "block": "imcraftprof:gabinete_herramientas[facing=north]",
     "loot": "imcraftprof:lc_edificio_ferreteria"
    }

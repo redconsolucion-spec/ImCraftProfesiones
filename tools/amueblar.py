@@ -47,7 +47,7 @@ def furnish(g, key, style, W, D):
     for y in range(ys[0] + 1, ys[-1] - 1):
         allst = {(x, z) for x in range(W) for z in range(D)
                  if is_air(g, x, y, z) and is_air(g, x, y + 1, z) and is_floor(g, x, y - 1, z)}
-        stand = {c for c in allst if roofed(g, c[0], y, c[1])}
+        stand = {c for c in allst if roofed(g, c[0], y, c[1], up=6)}
         if len(stand) < 30:
             continue
         # no repetir el mismo piso un bloque más arriba (alfombras, escalones)
@@ -89,7 +89,10 @@ def furnish(g, key, style, W, D):
                         seen.add(n)
                         reg.add(n)
                         st_.append(n)
-            if len(reg) >= 4:
+            # cuarto de verdad: casi todo su borde da a muros, no a jardín o terraza descubierta
+            open_edge = sum(1 for p in reg for dx, dz in DIRS.values() if (p[0] + dx, p[1] + dz) in allst - stand)
+            border = sum(1 for p in reg for dx, dz in DIRS.values() if (p[0] + dx, p[1] + dz) not in reg)
+            if len(reg) >= 4 and open_edge <= max(2, border * 0.15):
                 rooms.append(reg)
         rooms.sort(key=len, reverse=True)
         names, types = [], {}
@@ -112,6 +115,7 @@ def furnish(g, key, style, W, D):
             names[0] = ("Sala-cocina", "pub")
         for (c, d) in doors:
             x, z = c
+            hb.mark_door(_Mark(idx), x, z, d)
             hb.g.set(x, y, z, st("spruce_door", facing=d, half="lower", hinge="left"))
             hb.g.set(x, y + 1, z, st("spruce_door", facing=d, half="upper", hinge="left"))
         cells = {}
@@ -137,6 +141,11 @@ def furnish(g, key, style, W, D):
         notes.append(f"nivel y={y}: {len(rooms)} cuartos ({', '.join(n for n, _ in names)}), {len(doors)} puertas, "
                      f"{len(items)} muebles")
     return notes
+
+
+class _Mark:
+    def __init__(self, idx):
+        self.idx = idx
 
 
 class _Fl:

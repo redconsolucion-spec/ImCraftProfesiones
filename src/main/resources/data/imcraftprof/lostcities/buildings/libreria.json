@@ -145,15 +145,15 @@
    },
    {
     "char": "f",
-    "block": "refurbished_furniture:green_kitchen_drawer[facing=south,open=false]"
+    "block": "refurbished_furniture:green_kitchen_drawer[facing=north,open=false]"
    },
    {
     "char": "g",
-    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+    "block": "refurbished_furniture:green_kitchen_drawer[facing=south,open=false]"
    },
    {
     "char": "h",
-    "block": "refurbished_furniture:spruce_chair[facing=west,tucked=false]"
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
    },
    {
     "char": "i",
@@ -161,35 +161,31 @@
    },
    {
     "char": "j",
-    "block": "refurbished_furniture:spruce_table[north=false,east=false,south=false,west=false]"
-   },
-   {
-    "char": "k",
     "block": "minecraft:chest[facing=north,type=single]",
     "loot": "imcraftprof:lc_casa_biblioteca"
    },
    {
-    "char": "l",
+    "char": "k",
     "block": "refurbished_furniture:spruce_crate[open=false]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
-    "char": "m",
+    "char": "l",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=east,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_libreria"
    },
    {
-    "char": "n",
+    "char": "m",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=east,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_libreria"
    },
    {
-    "char": "o",
+    "char": "n",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_libreria"
    },
    {
-    "char": "p",
+    "char": "o",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_libreria"
    }

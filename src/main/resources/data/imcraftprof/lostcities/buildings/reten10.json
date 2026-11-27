@@ -145,44 +145,43 @@
    },
    {
     "char": "f",
-    "block": "refurbished_furniture:spruce_chair[facing=south,tucked=false]"
+    "block": "refurbished_furniture:spruce_chair[facing=north,tucked=false]"
    },
    {
     "char": "g",
-    "block": "refurbished_furniture:spruce_table[north=false,east=false,south=false,west=true]"
+    "block": "refurbished_furniture:spruce_chair[facing=south,tucked=false]"
    },
    {
     "char": "h",
-    "block": "refurbished_furniture:spruce_table[north=false,east=true,south=false,west=false]"
+    "block": "refurbished_furniture:spruce_table[north=false,east=false,south=false,west=true]"
    },
    {
     "char": "i",
-    "block": "refurbished_furniture:spruce_table[north=false,east=true,south=false,west=true]"
+    "block": "refurbished_furniture:spruce_table[north=false,east=true,south=false,west=false]"
    },
    {
     "char": "j",
+    "block": "refurbished_furniture:spruce_table[north=false,east=true,south=false,west=true]"
+   },
+   {
+    "char": "k",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=east,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital"
    },
    {
-    "char": "k",
+    "char": "l",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=east,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital"
    },
    {
-    "char": "l",
+    "char": "m",
     "block": "minecraft:chest[facing=south,type=single]",
     "loot": "imcraftprof:lc_edificio_reten"
    },
    {
-    "char": "m",
+    "char": "n",
     "block": "refurbished_furniture:spruce_crate[open=false]",
     "loot": "imcraftprof:lc_edificio_reten"
-   },
-   {
-    "char": "n",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_steelhold_reinforced_safe_edificio_reten"
    }
   ]
  },

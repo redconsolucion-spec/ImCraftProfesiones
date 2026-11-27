@@ -121,71 +121,62 @@
    },
    {
     "char": "Z",
-    "block": "minecraft:potatoes[age=7]"
-   },
-   {
-    "char": "a",
     "block": "minecraft:sandstone_stairs[facing=south,half=bottom]"
    },
    {
-    "char": "b",
+    "char": "a",
     "block": "minecraft:sea_lantern"
    },
    {
-    "char": "c",
+    "char": "b",
     "block": "minecraft:smooth_stone"
    },
    {
-    "char": "d",
+    "char": "c",
     "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
    },
    {
-    "char": "e",
+    "char": "d",
     "block": "minecraft:stone_bricks"
    },
    {
-    "char": "f",
+    "char": "e",
     "block": "minecraft:terracotta"
    },
    {
-    "char": "g",
+    "char": "f",
     "block": "minecraft:wheat[age=7]"
    },
    {
-    "char": "h",
+    "char": "g",
     "block": "minecraft:white_concrete"
    },
    {
-    "char": "i",
+    "char": "h",
     "block": "minecraft:white_terracotta"
    },
    {
-    "char": "j",
+    "char": "i",
     "block": "nfm:oven_light[facing=north]"
    },
    {
-    "char": "k",
+    "char": "j",
     "block": "nfm:oven_light[facing=south]"
    },
    {
-    "char": "l",
+    "char": "k",
     "block": "nfm:sink_light[facing=east]"
    },
    {
-    "char": "m",
+    "char": "l",
     "block": "nfm:sink_light[facing=south]"
    },
    {
-    "char": "n",
+    "char": "m",
     "block": "nfm:toilet_light[facing=south]"
    },
    {
-    "char": "o",
-    "block": "minecraft:chest[facing=north,type=single]",
-    "loot": "imcraftprof:lc_casa_recamara"
-   },
-   {
-    "char": "p",
+    "char": "n",
     "block": "minecraft:chest[facing=west,type=single]",
     "loot": "imcraftprof:lc_casa_recamara"
    }

@@ -105,49 +105,58 @@
    },
    {
     "char": "V",
-    "block": "refurbished_furniture:birch_table[north=false,east=false,south=false,west=true]"
+    "block": "refurbished_furniture:birch_chair[facing=south,tucked=false]"
    },
    {
     "char": "W",
-    "block": "refurbished_furniture:birch_table[north=false,east=true,south=false,west=false]"
+    "block": "refurbished_furniture:birch_table[north=false,east=false,south=false,west=true]"
    },
    {
     "char": "X",
-    "block": "refurbished_furniture:birch_table[north=false,east=true,south=false,west=true]"
+    "block": "refurbished_furniture:birch_table[north=false,east=true,south=false,west=false]"
    },
    {
     "char": "Y",
-    "block": "refurbished_furniture:computer[facing=south,powered=false]"
+    "block": "refurbished_furniture:birch_table[north=false,east=true,south=false,west=true]"
    },
    {
     "char": "Z",
-    "block": "refurbished_furniture:light_blue_kitchen_cabinetry[facing=south,shape=default]"
+    "block": "refurbished_furniture:computer[facing=south,powered=false]"
    },
    {
     "char": "a",
-    "block": "refurbished_furniture:white_basin[facing=east]"
+    "block": "refurbished_furniture:light_blue_kitchen_cabinetry[facing=south,shape=default]"
    },
    {
     "char": "b",
-    "block": "refurbished_furniture:white_basin[facing=west]"
+    "block": "refurbished_furniture:white_basin[facing=east]"
    },
    {
     "char": "c",
+    "block": "refurbished_furniture:white_basin[facing=west]"
+   },
+   {
+    "char": "d",
     "block": "refurbished_furniture:birch_crate[open=false]",
     "loot": "imcraftprof:lc_casa_lavanderia"
    },
    {
-    "char": "d",
+    "char": "e",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=south,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_lavanderia"
    },
    {
-    "char": "e",
+    "char": "f",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=south,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_lavanderia"
    },
    {
-    "char": "f",
+    "char": "g",
+    "block": "refurbished_furniture:light_blue_kitchen_drawer[facing=north,open=false]",
+    "loot": "imcraftprof:lc_casa_lavanderia"
+   },
+   {
+    "char": "h",
     "block": "refurbished_furniture:light_blue_kitchen_drawer[facing=south,open=false]",
     "loot": "imcraftprof:lc_casa_lavanderia"
    }
