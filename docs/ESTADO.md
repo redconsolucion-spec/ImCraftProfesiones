@@ -1,6 +1,6 @@
 # ImCraft: estado del proyecto (para continuar en un chat nuevo)
 
-Última actualización: 27-nov-2026. Versión del mod: **2.13.0** (más commits posteriores sin subir versión).
+Última actualización: 27-nov-2026 (tarde). Versión del mod: **2.13.0** (más commits posteriores sin subir versión).
 
 > **Para Claude en el chat nuevo:** lee este archivo completo antes de hacer nada. Aquí están las reglas de trabajo del usuario, lo hecho y lo pendiente.
 
@@ -21,6 +21,9 @@
 - Plataforma: **Forge 1.20.1 (47.4.28)**. Se evaluó migrar a NeoForge 1.21.1 o Fabric: **no conviene**. Vehicle Restored solo existe en 1.20.1, y TaCZ y Lost Cities tienen ports no oficiales en otras versiones. Si algún día se migra, que sea a NeoForge 1.21.1 y con el proyecto terminado.
 - Filosofía: inspirado en Project Zomboid pero "más que PZ" ("me gusta fluir"). Realista: usar todos los ítems de Minecraft (diamante y netherita incluidos) con sentido.
 - Edificios: se amueblan **al generarse** (no amueblado automático después).
+- **Solo edificios ImCraft** en las ciudades, amueblados desde el plano. Se quitará el amueblado automático (`InteriorDecorator`) y la opción "solo ImCraft" pasa a ser lo normal.
+- **Todo atado a los cortes** de luz y agua (ver §5). La salida es el generador de Refurbished.
+- Bloques propios: solo el **gabinete rodante de herramientas** (armero y vitrinas ya los trae TaCZ). Pendiente decidir si también una caja de herramientas propia (la `tool_box` de Let's Do no guarda cosas).
 - Mundo: terreno plano arriba con lomitas, ríos, árboles y mar, pero conservando la profundidad (cuevas, deep dark y ciudades antiguas). Datapack en `tools/terreno/pack`.
 
 ## 3. Dónde está cada cosa
@@ -38,7 +41,7 @@
   - `residencial.py`: paquete 2, con 15 edificios (casas, departamentos, vecindad, tiendita, farmacia, panadería, fonda, papelería, lavandería, taller, bodega, banco, oficinas).
   - `importar.py`: convierte un `.nbt` de bloque de estructura en edificio de Lost Cities. Uso: `python3 importar.py ref/X.nbt clave "Nombre" [norte|sur|este|oeste] [factor]`. Registra el edificio en `importados.json`. Cambia los bloques de Copycats por bloques vanilla y la nieve por bloque de nieve o alfombra.
   - `gen_citystyles.py` escribe el citystyle. `lcpreview.py` hace las vistas previas (iso y planta por nivel). `botin.py` genera las tablas de botín.
-  - `casas20/`: datos y renderizador de los 20 planos de casas no rectangulares (ver §5).
+  - `casas20/`: datos y renderizador de los 20 planos de casas no rectangulares (ver §6).
 - **Java clave** (`src/main/java/com/imcraft/profesiones/`):
   - `world/BuildingOrienter.java`: gira los edificios hacia la calle. Tiene `settled()` y `key()`.
   - `world/VehicleSpawner.java`: vehículos abandonados (ver §4).
@@ -68,7 +71,30 @@
   - aparecer en el lugar de trabajo;
   - 17 edificios de servicio.
 
-## 5. En curso: 20 casas no rectangulares
+## 5. En curso: mods nuevos, cortes y botín (revisado 27-nov)
+
+**Mods agregados** (ya en `imcraftprof_ids.txt`): Paladin's Furniture 1.5.0 (`pfm`), [Let's Do] Furniture 1.0.4 (`furniture`), CFM Legacy + Nosiphus 2026.11.25 (`cfm`, `nfm`), Assorted Storage 10.0.3 + Assorted Lib, Steelhold 1.2.3, Locks 1.8.2, Engineer's Decor 1.3.31. Se revisaron con `inspect.yml` (baja jars de Modrinth/CurseMaven y analiza clases y blockstates; el artifact no se puede bajar aquí, se leen los logs con `gh run view --log`).
+
+**Cortes (sin mixins):** cancelar `PlayerInteractEvent.RightClickBlock` en una lista configurable de bloques cuando hay corte y no hay generador de Refurbished encendido cerca.
+- Luz: bomba `vehicle_restored:gas_pump`; estufas, hornos, microondas, tostadores (pfm, nfm); licuadora, lavaplatos, lavadora, TV, compu, impresora, estéreo (nfm); apagadores y regadera (`pfm:light_switch`, `basic_shower_handle`); lámparas con `lit` (Let's Do `lamp_*`, `pfm:simple_light`).
+- Agua: lavabos, fregaderos, llaves, tinas, regaderas, escusados (pfm, nfm, cfm).
+- Refris y congeladores: se siguen abriendo (como PZ).
+- Refurbished ya estaba atado (`WorldServices`, por reflexión a su Config).
+- No se pueden apagar: luces de Engineer's Decor (sin `lit`). En nuestros edificios usar luces de Refurbished.
+- Horno eléctrico y congelador de Engineer's piden FE; nada lo genera: no funcionan.
+
+**Bomba de gasolina:** 2 de alto (`top=false` es el tanque `GasPumpTankTileEntity` con FluidTank de fuelium; `top=true` lleva la manguera). Llenarla poco al generar (NBT probable `FluidName`/`Amount`, confirmar en juego).
+
+**Botín:**
+- Aceptan LootTable (RandomizableContainer): Let's Do `*_cabinet`, `coffer`; `pfm:*_fridge`; Refurbished; CFM/Nosiphus (`BasicLootBlockEntity`, casi seguro).
+- No aceptan: Assorted Storage (`locker`, `glass_cabinet`, `wood_cabinet`, safes), Steelhold (safes), TaCZ (`gun_display_case`, pegboards), pfm freezer/horno/microondas. Plan: `lcgen` exporta posiciones + tabla y `BuildingOrienter` los llena al orientar el edificio.
+- Locks Reforged solo mete ganzúas/candados en `minecraft:chests/` por defecto: agregar nuestras tablas en su config.
+
+**Detalles:** `furniture:tool_box` no es contenedor (abre mesa de herrería). Cajas de Steelhold son FallingBlock (necesitan piso) y salen sin dueño (ver en juego si abren sin llave). `vehicle_restored:military_crate` trae un vehículo adentro: para bases militares. Assorted `locker` tiene `half` (se apila).
+
+**Mundo plano de catálogo:** exportar cada edificio a `.nbt` desde Python y un comando `/imcraft catalogo` que los pone en rejilla, uno de cada uno, con letrero. Sustituye al servidor de prueba.
+
+## 6. Pendiente: 20 casas no rectangulares
 
 - Ya están los planos en el lienzo (enlace en §3); las fuentes en `tools/casas20/datos.py`.
 - **El usuario los está revisando.** Falta su visto bueno o sus cambios.
@@ -80,15 +106,18 @@
 - Después: construir las 20, revisar con vistas previas y entregar.
 - **Sugerencias de casas descargables** (Planet Minecraft, Abfielder, Minecraft-Schematics): ya se le pasaron al usuario. Él las bajaría y las mandaría. Para eso hay que agregar a `importar.py` los formatos `.litematic` y `.schem` (ahora solo lee `.nbt`), y el `.schematic` viejo (pre-1.13) con tabla de IDs heredados. Ojo con las licencias si el modpack se publica.
 
-## 6. Pendientes (en orden aproximado)
+## 7. Pendientes (en orden aproximado)
 
-1. Las 20 casas no rectangulares (§5).
-2. Amueblar la casa moderna (puertas, muebles Refurbished, botín por cuarto).
-3. Opción "solo edificios ImCraft" en Lost Cities.
-4. Detalles de muebles que vio el usuario: esperando sus capturas.
-5. Cascos que traspasan el cabello: esperando capturas.
-6. Posible mod extra de muebles con taquillas (OP Decor o Paladin's): decisión del usuario.
-7. Opcional (ofrecido): cambiar las sea lanterns del techo por luces de Refurbished, para que se apaguen con el corte de luz.
+1. Catálogo de muebles nuevos en `lcgen.py` (blockstates y `facing` de §5) y bloqueo por cortes.
+2. Bomba de gasolina en la gasolinera + relleno de contenedores sin LootTable.
+3. Gabinete rodante de herramientas (bloque propio).
+4. Solo edificios ImCraft y quitar `InteriorDecorator`.
+5. Comando `/imcraft catalogo` (mundo plano con todos los edificios una vez).
+6. Las 20 casas no rectangulares (§6).
+7. Amueblar la casa moderna (puertas, muebles, botín por cuarto).
+8. Detalles de muebles que vio el usuario: esperando sus capturas.
+9. Cascos que traspasan el cabello: esperando capturas.
+10. Cambiar las sea lanterns del techo por luces de Refurbished (ahora entra con el punto 1).
 
 **Paquetes anotados, sin empezar:**
 - **3, Mapa cerrado:** ciudades (el mod limita el mundo según el número de ciudades; más ciudades, mundo más grande), borde, cerco de cuarentena, **bases militares**, pregeneración. La pregeneración y la subida a GC quedan para cuando haya VM.
@@ -107,7 +136,7 @@
 - **7, Ambiente.**
 - **Gráficos y clima:** solo instalar mods. La PC de juego tiene una RTX 3050 de 8 GB; la otra es de oficina, para pruebas.
 
-## 7. Datos técnicos útiles
+## 8. Datos técnicos útiles
 
 - **Lost Cities 1.20-7.5.9:**
   - La paleta va envuelta: `{"palette":[...]}`.
