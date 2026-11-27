@@ -1,0 +1,34 @@
+{
+ "variants": {
+  "facing=north,open=false": {
+   "model": "imcraftprof:block/caja_militar_particula"
+  },
+  "facing=east,open=false": {
+   "model": "imcraftprof:block/caja_militar_particula",
+   "y": 90
+  },
+  "facing=south,open=false": {
+   "model": "imcraftprof:block/caja_militar_particula",
+   "y": 180
+  },
+  "facing=west,open=false": {
+   "model": "imcraftprof:block/caja_militar_particula",
+   "y": 270
+  },
+  "facing=north,open=true": {
+   "model": "imcraftprof:block/caja_militar_particula"
+  },
+  "facing=east,open=true": {
+   "model": "imcraftprof:block/caja_militar_particula",
+   "y": 90
+  },
+  "facing=south,open=true": {
+   "model": "imcraftprof:block/caja_militar_particula",
+   "y": 180
+  },
+  "facing=west,open=true": {
+   "model": "imcraftprof:block/caja_militar_particula",
+   "y": 270
+  }
+ }
+}

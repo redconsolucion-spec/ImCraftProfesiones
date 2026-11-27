@@ -21,27 +21,27 @@
    },
    {
     "char": "A",
-    "block": "minecraft:azalea"
+    "block": "imcraftprof:anaquel_metalico[half=upper,facing=east,carga=lleno]"
    },
    {
     "char": "B",
-    "block": "minecraft:blue_bed[facing=east,part=foot]"
+    "block": "minecraft:azalea"
    },
    {
     "char": "C",
-    "block": "minecraft:blue_bed[facing=east,part=head]"
+    "block": "minecraft:blue_bed[facing=east,part=foot]"
    },
    {
     "char": "D",
-    "block": "minecraft:blue_bed[facing=west,part=foot]"
+    "block": "minecraft:blue_bed[facing=east,part=head]"
    },
    {
     "char": "E",
-    "block": "minecraft:blue_bed[facing=west,part=head]"
+    "block": "minecraft:blue_bed[facing=west,part=foot]"
    },
    {
     "char": "F",
-    "block": "minecraft:bookshelf"
+    "block": "minecraft:blue_bed[facing=west,part=head]"
    },
    {
     "char": "G",
@@ -189,66 +189,76 @@
    },
    {
     "char": "q",
-    "block": "refurbished_furniture:spruce_crate[open=false]",
+    "block": "imcraftprof:anaquel_metalico[half=lower,facing=east,carga=lleno]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
     "char": "r",
-    "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=left,open=false]",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=1,carga=lleno]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
     "char": "s",
-    "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=right,open=false]",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=2,carga=lleno]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
     "char": "t",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=3,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_bodega"
+   },
+   {
+    "char": "u",
     "block": "refurbished_furniture:light_freezer[facing=east,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "u",
+    "char": "v",
     "block": "refurbished_furniture:light_fridge[facing=east,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "v",
+    "char": "w",
     "block": "refurbished_furniture:white_kitchen_drawer[facing=east,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "w",
-    "block": "refurbished_furniture:spruce_storage_cabinet[facing=north,hinge=left,open=false]",
-    "loot": "imcraftprof:lc_casa_lavanderia"
-   },
-   {
     "char": "x",
-    "block": "refurbished_furniture:spruce_storage_cabinet[facing=north,hinge=right,open=false]",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=north,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_lavanderia"
    },
    {
     "char": "y",
-    "block": "refurbished_furniture:spruce_storage_cabinet[facing=south,hinge=left,open=false]",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=north,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_lavanderia"
    },
    {
     "char": "z",
-    "block": "refurbished_furniture:spruce_storage_cabinet[facing=south,hinge=right,open=false]",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=south,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_lavanderia"
    },
    {
     "char": "0",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=south,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_lavanderia"
+   },
+   {
+    "char": "1",
+    "block": "imcraftprof:estanteria_libros[facing=north,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_libros"
+   },
+   {
+    "char": "2",
     "block": "minecraft:chest[facing=south,type=single]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "1",
+    "char": "3",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=north,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "2",
+    "char": "4",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=north,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    }

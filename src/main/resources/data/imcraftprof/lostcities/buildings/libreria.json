@@ -25,15 +25,15 @@
    },
    {
     "char": "B",
-    "block": "minecraft:azalea"
+    "block": "imcraftprof:anaquel_metalico[half=upper,facing=east,carga=lleno]"
    },
    {
     "char": "C",
-    "block": "minecraft:birch_planks"
+    "block": "minecraft:azalea"
    },
    {
     "char": "D",
-    "block": "minecraft:bookshelf"
+    "block": "minecraft:birch_planks"
    },
    {
     "char": "E",
@@ -166,27 +166,47 @@
    },
    {
     "char": "k",
-    "block": "refurbished_furniture:spruce_crate[open=false]",
+    "block": "imcraftprof:cajas_carton[facing=east,cantidad=2,carga=lleno]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
     "char": "l",
+    "block": "imcraftprof:cajas_carton[facing=south,cantidad=1,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_bodega"
+   },
+   {
+    "char": "m",
+    "block": "imcraftprof:cajas_carton[facing=south,cantidad=2,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_bodega"
+   },
+   {
+    "char": "n",
+    "block": "imcraftprof:cajas_carton[facing=south,cantidad=3,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_bodega"
+   },
+   {
+    "char": "o",
+    "block": "imcraftprof:estanteria_libros[facing=east,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_libros"
+   },
+   {
+    "char": "p",
+    "block": "imcraftprof:estanteria_libros[facing=north,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_libros"
+   },
+   {
+    "char": "q",
+    "block": "imcraftprof:anaquel_metalico[half=lower,facing=east,carga=lleno]",
+    "loot": "imcraftprof:lc_edificio_libreria"
+   },
+   {
+    "char": "r",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=east,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_libreria"
    },
    {
-    "char": "m",
+    "char": "s",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=east,hinge=right,open=false]",
-    "loot": "imcraftprof:lc_edificio_libreria"
-   },
-   {
-    "char": "n",
-    "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=left,open=false]",
-    "loot": "imcraftprof:lc_edificio_libreria"
-   },
-   {
-    "char": "o",
-    "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_libreria"
    }
   ]

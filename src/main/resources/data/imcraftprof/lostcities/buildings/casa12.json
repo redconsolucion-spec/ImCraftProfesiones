@@ -53,174 +53,175 @@
    },
    {
     "char": "I",
-    "block": "minecraft:bookshelf"
-   },
-   {
-    "char": "J",
     "block": "minecraft:coarse_dirt"
    },
    {
-    "char": "K",
+    "char": "J",
     "block": "minecraft:cracked_stone_bricks"
    },
    {
-    "char": "L",
+    "char": "K",
     "block": "minecraft:glass"
    },
    {
-    "char": "M",
+    "char": "L",
     "block": "minecraft:grass"
    },
    {
-    "char": "N",
+    "char": "M",
     "block": "minecraft:grass_block[snowy=false]"
    },
    {
-    "char": "O",
+    "char": "N",
     "block": "minecraft:gravel"
    },
    {
-    "char": "P",
+    "char": "O",
     "block": "minecraft:light_blue_bed[facing=north,part=foot]"
    },
    {
-    "char": "Q",
+    "char": "P",
     "block": "minecraft:light_blue_bed[facing=north,part=head]"
    },
    {
-    "char": "R",
+    "char": "Q",
     "block": "minecraft:light_blue_bed[facing=west,part=foot]"
    },
    {
-    "char": "S",
+    "char": "R",
     "block": "minecraft:light_blue_bed[facing=west,part=head]"
    },
    {
-    "char": "T",
+    "char": "S",
     "block": "minecraft:lilac[half=lower]"
    },
    {
-    "char": "U",
+    "char": "T",
     "block": "minecraft:lilac[half=upper]"
    },
    {
-    "char": "V",
+    "char": "U",
     "block": "minecraft:peony[half=lower]"
    },
    {
-    "char": "W",
+    "char": "V",
     "block": "minecraft:peony[half=upper]"
    },
    {
-    "char": "X",
+    "char": "W",
     "block": "minecraft:polished_andesite"
    },
    {
-    "char": "Y",
+    "char": "X",
     "block": "minecraft:poppy"
    },
    {
-    "char": "Z",
+    "char": "Y",
     "block": "minecraft:potted_fern"
    },
    {
-    "char": "a",
+    "char": "Z",
     "block": "minecraft:rose_bush[half=lower]"
    },
    {
-    "char": "b",
+    "char": "a",
     "block": "minecraft:rose_bush[half=upper]"
    },
    {
-    "char": "c",
+    "char": "b",
     "block": "minecraft:smooth_stone"
    },
    {
-    "char": "d",
+    "char": "c",
     "block": "minecraft:stone_brick_stairs[facing=east,half=bottom]"
    },
    {
-    "char": "e",
+    "char": "d",
     "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
    },
    {
-    "char": "f",
+    "char": "e",
     "block": "minecraft:stone_bricks"
    },
    {
-    "char": "g",
+    "char": "f",
     "block": "minecraft:white_concrete"
    },
    {
-    "char": "h",
+    "char": "g",
     "block": "minecraft:yellow_concrete"
    },
    {
-    "char": "i",
+    "char": "h",
     "block": "refurbished_furniture:birch_desk[facing=south,left=false,right=false]"
    },
    {
-    "char": "j",
+    "char": "i",
     "block": "refurbished_furniture:blue_sofa[facing=north,shape=default]"
    },
    {
-    "char": "k",
+    "char": "j",
     "block": "refurbished_furniture:blue_sofa[facing=west,shape=default]"
    },
    {
-    "char": "l",
+    "char": "k",
     "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
    },
    {
-    "char": "m",
+    "char": "l",
     "block": "refurbished_furniture:light_stove[facing=west,open=false]"
    },
    {
-    "char": "n",
+    "char": "m",
     "block": "refurbished_furniture:television[facing=north,powered=false]"
    },
    {
-    "char": "o",
+    "char": "n",
     "block": "refurbished_furniture:white_basin[facing=south]"
    },
    {
-    "char": "p",
+    "char": "o",
     "block": "refurbished_furniture:white_toilet[facing=north]"
    },
    {
-    "char": "q",
+    "char": "p",
     "block": "imcraftprof:gabinete_herramientas[facing=south]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "r",
+    "char": "q",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=east,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "s",
+    "char": "r",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=east,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "t",
+    "char": "s",
     "block": "refurbished_furniture:light_blue_kitchen_drawer[facing=north,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "u",
+    "char": "t",
     "block": "refurbished_furniture:light_blue_kitchen_drawer[facing=west,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "v",
+    "char": "u",
     "block": "refurbished_furniture:light_freezer[facing=west,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "w",
+    "char": "v",
     "block": "refurbished_furniture:light_fridge[facing=west,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "w",
+    "block": "imcraftprof:estanteria_libros[facing=south,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_libros"
    },
    {
     "char": "x",

@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "NIN",
+  "IGI"
+ ],
+ "key": {
+  "N": {
+   "item": "minecraft:iron_nugget"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "G": {
+   "item": "minecraft:green_dye"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:caja_municion",
+  "count": 1
+ }
+}

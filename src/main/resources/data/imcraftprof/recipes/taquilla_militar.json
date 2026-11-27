@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "II",
+  "IG",
+  "II"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "G": {
+   "item": "minecraft:green_dye"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:taquilla_militar",
+  "count": 1
+ }
+}

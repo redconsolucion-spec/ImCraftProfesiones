@@ -133,21 +133,31 @@
    },
    {
     "char": "c",
-    "block": "refurbished_furniture:dark_oak_crate[open=false]",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=1,carga=lleno]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
     "char": "d",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=2,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_bodega"
+   },
+   {
+    "char": "e",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=3,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_bodega"
+   },
+   {
+    "char": "f",
     "block": "minecraft:chest[facing=south,type=single]",
     "loot": "imcraftprof:lc_edificio_videoclub"
    },
    {
-    "char": "e",
+    "char": "g",
     "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=west,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_videoclub"
    },
    {
-    "char": "f",
+    "char": "h",
     "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=west,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_videoclub"
    }

@@ -175,12 +175,12 @@
    },
    {
     "char": "m",
-    "block": "minecraft:chest[facing=south,type=single]",
+    "block": "imcraftprof:caja_militar[facing=south,open=false]",
     "loot": "imcraftprof:lc_edificio_reten"
    },
    {
     "char": "n",
-    "block": "refurbished_furniture:spruce_crate[open=false]",
+    "block": "minecraft:chest[facing=south,type=single]",
     "loot": "imcraftprof:lc_edificio_reten"
    }
   ]

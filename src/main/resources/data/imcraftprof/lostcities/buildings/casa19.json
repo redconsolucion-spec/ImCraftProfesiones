@@ -145,7 +145,7 @@
    },
    {
     "char": "f",
-    "block": "refurbished_furniture:birch_crate[open=false]",
+    "block": "imcraftprof:cajas_carton[facing=south,cantidad=3,carga=lleno]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {

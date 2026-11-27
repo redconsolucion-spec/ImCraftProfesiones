@@ -585,98 +585,90 @@
    },
    {
     "char": "ô",
-    "block": "refurbished_furniture:oak_chair[facing=east,tucked=false]"
-   },
-   {
-    "char": "õ",
     "block": "refurbished_furniture:oak_chair[facing=north,tucked=false]"
    },
    {
-    "char": "ö",
+    "char": "õ",
     "block": "refurbished_furniture:oak_chair[facing=south,tucked=false]"
    },
    {
-    "char": "÷",
-    "block": "refurbished_furniture:oak_chair[facing=west,tucked=false]"
-   },
-   {
-    "char": "ø",
+    "char": "ö",
     "block": "refurbished_furniture:oak_table[north=false,east=false,south=false,west=false]"
    },
    {
-    "char": "ù",
+    "char": "÷",
     "block": "refurbished_furniture:television[facing=east,powered=false]"
    },
    {
-    "char": "ú",
+    "char": "ø",
     "block": "refurbished_furniture:television[facing=north,powered=false]"
    },
    {
-    "char": "û",
+    "char": "ù",
     "block": "refurbished_furniture:white_toilet[facing=north]"
    },
    {
-    "char": "ü",
+    "char": "ú",
     "block": "refurbished_furniture:light_freezer[facing=south,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "ý",
+    "char": "û",
     "block": "refurbished_furniture:light_fridge[facing=south,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "þ",
+    "char": "ü",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=north,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "ÿ",
+    "char": "ý",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=north,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "Ā",
+    "char": "þ",
     "block": "refurbished_furniture:white_kitchen_drawer[facing=east,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "ā",
+    "char": "ÿ",
     "block": "refurbished_furniture:white_kitchen_drawer[facing=north,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "Ă",
+    "char": "Ā",
     "block": "minecraft:chest[facing=north,type=single]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "ă",
+    "char": "ā",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=north,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "Ą",
+    "char": "Ă",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=north,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "ą",
+    "char": "ă",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=south,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "Ć",
+    "char": "Ą",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=south,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "ć",
+    "char": "ą",
     "block": "refurbished_furniture:oak_drawer[facing=east,left=false,right=false,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
    },
    {
-    "char": "Ĉ",
+    "char": "Ć",
     "block": "refurbished_furniture:oak_drawer[facing=north,left=false,right=false,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
    }

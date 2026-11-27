@@ -1,0 +1,94 @@
+{
+ "variants": {
+  "carga=vacio,facing=north,half=lower": {
+   "model": "imcraftprof:block/anaquel_metalico_vacio_abajo"
+  },
+  "carga=vacio,facing=east,half=lower": {
+   "model": "imcraftprof:block/anaquel_metalico_vacio_abajo",
+   "y": 90
+  },
+  "carga=vacio,facing=south,half=lower": {
+   "model": "imcraftprof:block/anaquel_metalico_vacio_abajo",
+   "y": 180
+  },
+  "carga=vacio,facing=west,half=lower": {
+   "model": "imcraftprof:block/anaquel_metalico_vacio_abajo",
+   "y": 270
+  },
+  "carga=vacio,facing=north,half=upper": {
+   "model": "imcraftprof:block/anaquel_metalico_vacio_arriba"
+  },
+  "carga=vacio,facing=east,half=upper": {
+   "model": "imcraftprof:block/anaquel_metalico_vacio_arriba",
+   "y": 90
+  },
+  "carga=vacio,facing=south,half=upper": {
+   "model": "imcraftprof:block/anaquel_metalico_vacio_arriba",
+   "y": 180
+  },
+  "carga=vacio,facing=west,half=upper": {
+   "model": "imcraftprof:block/anaquel_metalico_vacio_arriba",
+   "y": 270
+  },
+  "carga=algo,facing=north,half=lower": {
+   "model": "imcraftprof:block/anaquel_metalico_algo_abajo"
+  },
+  "carga=algo,facing=east,half=lower": {
+   "model": "imcraftprof:block/anaquel_metalico_algo_abajo",
+   "y": 90
+  },
+  "carga=algo,facing=south,half=lower": {
+   "model": "imcraftprof:block/anaquel_metalico_algo_abajo",
+   "y": 180
+  },
+  "carga=algo,facing=west,half=lower": {
+   "model": "imcraftprof:block/anaquel_metalico_algo_abajo",
+   "y": 270
+  },
+  "carga=algo,facing=north,half=upper": {
+   "model": "imcraftprof:block/anaquel_metalico_algo_arriba"
+  },
+  "carga=algo,facing=east,half=upper": {
+   "model": "imcraftprof:block/anaquel_metalico_algo_arriba",
+   "y": 90
+  },
+  "carga=algo,facing=south,half=upper": {
+   "model": "imcraftprof:block/anaquel_metalico_algo_arriba",
+   "y": 180
+  },
+  "carga=algo,facing=west,half=upper": {
+   "model": "imcraftprof:block/anaquel_metalico_algo_arriba",
+   "y": 270
+  },
+  "carga=lleno,facing=north,half=lower": {
+   "model": "imcraftprof:block/anaquel_metalico_lleno_abajo"
+  },
+  "carga=lleno,facing=east,half=lower": {
+   "model": "imcraftprof:block/anaquel_metalico_lleno_abajo",
+   "y": 90
+  },
+  "carga=lleno,facing=south,half=lower": {
+   "model": "imcraftprof:block/anaquel_metalico_lleno_abajo",
+   "y": 180
+  },
+  "carga=lleno,facing=west,half=lower": {
+   "model": "imcraftprof:block/anaquel_metalico_lleno_abajo",
+   "y": 270
+  },
+  "carga=lleno,facing=north,half=upper": {
+   "model": "imcraftprof:block/anaquel_metalico_lleno_arriba"
+  },
+  "carga=lleno,facing=east,half=upper": {
+   "model": "imcraftprof:block/anaquel_metalico_lleno_arriba",
+   "y": 90
+  },
+  "carga=lleno,facing=south,half=upper": {
+   "model": "imcraftprof:block/anaquel_metalico_lleno_arriba",
+   "y": 180
+  },
+  "carga=lleno,facing=west,half=upper": {
+   "model": "imcraftprof:block/anaquel_metalico_lleno_arriba",
+   "y": 270
+  }
+ }
+}

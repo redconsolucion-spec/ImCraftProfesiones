@@ -71,6 +71,7 @@ public final class LootEvents {
             Map.entry("imcraftprof:casa/oficina", 2),
             Map.entry("imcraftprof:casa/cocina", 1),
             Map.entry("imcraftprof:casa/biblioteca", 3),
+            Map.entry("imcraftprof:casa/libros", 2),
             Map.entry("imcraftprof:casa/consultorio", 2),
             Map.entry("imcraftprof:casa/laboratorio", 3),
             Map.entry("imcraftprof:casa/armeria", 2),

@@ -125,36 +125,61 @@
    },
    {
     "char": "a",
-    "block": "minecraft:chest[facing=west,type=single]",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=1,carga=lleno]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
     "char": "b",
-    "block": "refurbished_furniture:spruce_crate[open=false]",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=2,carga=lleno]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
     "char": "c",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=3,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_cochera"
+   },
+   {
+    "char": "d",
+    "block": "imcraftprof:cajas_carton[facing=south,cantidad=1,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_cochera"
+   },
+   {
+    "char": "e",
+    "block": "imcraftprof:cajas_carton[facing=south,cantidad=2,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_cochera"
+   },
+   {
+    "char": "f",
+    "block": "imcraftprof:cajas_carton[facing=south,cantidad=3,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_cochera"
+   },
+   {
+    "char": "g",
+    "block": "minecraft:chest[facing=west,type=single]",
+    "loot": "imcraftprof:lc_casa_cochera"
+   },
+   {
+    "char": "h",
     "block": "minecraft:chest[facing=south,type=single]",
     "loot": "imcraftprof:lc_casa_oficina"
    },
    {
-    "char": "d",
+    "char": "i",
     "block": "imcraftprof:caja_herramientas[facing=east]",
     "loot": "imcraftprof:lc_edificio_ferreteria"
    },
    {
-    "char": "e",
+    "char": "j",
     "block": "imcraftprof:caja_herramientas[facing=north]",
     "loot": "imcraftprof:lc_edificio_ferreteria"
    },
    {
-    "char": "f",
+    "char": "k",
     "block": "imcraftprof:gabinete_herramientas[facing=east]",
     "loot": "imcraftprof:lc_edificio_ferreteria"
    },
    {
-    "char": "g",
+    "char": "l",
     "block": "imcraftprof:gabinete_herramientas[facing=north]",
     "loot": "imcraftprof:lc_edificio_ferreteria"
    }

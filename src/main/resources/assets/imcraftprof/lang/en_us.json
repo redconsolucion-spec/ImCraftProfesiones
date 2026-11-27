@@ -130,5 +130,19 @@
   "block.imcraftprof.gabinete_herramientas": "Tool Cabinet",
   "block.imcraftprof.caja_herramientas": "Toolbox",
   "container.imcraftprof.gabinete_herramientas": "Tool Cabinet",
-  "container.imcraftprof.caja_herramientas": "Toolbox"
+  "container.imcraftprof.caja_herramientas": "Toolbox",
+  "block.imcraftprof.taquilla_militar": "Military Locker",
+  "container.imcraftprof.taquilla_militar": "Military Locker",
+  "block.imcraftprof.taquilla_personal": "Locker",
+  "container.imcraftprof.taquilla_personal": "Locker",
+  "block.imcraftprof.caja_militar": "Military Crate",
+  "container.imcraftprof.caja_militar": "Military Crate",
+  "block.imcraftprof.caja_municion": "Ammo Box",
+  "container.imcraftprof.caja_municion": "Ammo Box",
+  "block.imcraftprof.anaquel_metalico": "Metal Shelf",
+  "container.imcraftprof.anaquel_metalico": "Metal Shelf",
+  "block.imcraftprof.cajas_carton": "Cardboard Boxes",
+  "container.imcraftprof.cajas_carton": "Cardboard Boxes",
+  "block.imcraftprof.estanteria_libros": "Bookcase",
+  "container.imcraftprof.estanteria_libros": "Bookcase"
 }

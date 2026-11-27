@@ -50,6 +50,15 @@ for _ns in ("pfm", "cfm", "nfm", "furniture", "assortedstorage", "steelhold", "t
 # Bloques de ImCraft
 KNOWN["imcraftprof:gabinete_herramientas"] = {"facing": ["east", "north", "south", "west"]}
 KNOWN["imcraftprof:caja_herramientas"] = {"facing": ["east", "north", "south", "west"]}
+_F4 = ["east", "north", "south", "west"]
+_CARGA = ["vacio", "algo", "lleno"]
+for _n in ("taquilla_militar", "taquilla_personal"):
+    KNOWN[f"imcraftprof:{_n}"] = {"facing": _F4, "half": ["lower", "upper"], "open": ["false", "true"]}
+for _n in ("caja_militar", "caja_municion"):
+    KNOWN[f"imcraftprof:{_n}"] = {"facing": _F4, "open": ["false", "true"]}
+KNOWN["imcraftprof:anaquel_metalico"] = {"facing": _F4, "half": ["lower", "upper"], "carga": _CARGA}
+KNOWN["imcraftprof:cajas_carton"] = {"facing": _F4, "cantidad": ["1", "2", "3"], "carga": _CARGA}
+KNOWN["imcraftprof:estanteria_libros"] = {"facing": _F4, "carga": _CARGA}
 
 # Mods cuyo "facing" es la espalda del mueble (MrCrayfish y Nosiphus). En los demás es el frente.
 BACK_FACING = {"refurbished_furniture", "cfm", "nfm", "vehicle_restored"}
@@ -58,7 +67,7 @@ BUILTIN_PROPS = {
     "chest": {"facing": ["north", "south", "east", "west"], "type": ["single", "left", "right"]},
     "bed": {"facing": ["north", "south", "east", "west"], "part": ["head", "foot"], "occupied": ["true", "false"]},
 }
-CONTAINERS = re.compile(r"(chest|barrel|_crate|_drawer|storage_cabinet|_fridge|_freezer|mail_box|_cooler|_herramientas|_cabinet|coffer)$")
+CONTAINERS = re.compile(r"(chest|barrel|_crate|_drawer|storage_cabinet|_fridge|_freezer|mail_box|_cooler|_herramientas|_cabinet|coffer|taquilla_militar|taquilla_personal|caja_militar|caja_municion|anaquel_metalico|cajas_carton|estanteria_libros)$")
 
 
 def parse(state):
@@ -785,6 +794,23 @@ class Furnisher:
         t = table or (self.table(code, x, z) if code else None)
         self.put(x, y, z, st("barrel", facing=fval, open="false"), cond_id(f"poner/{block.replace(':', '/')}/{t or '-'}"))
 
+    def military(self, x, z):
+        name = self.B.room_name(self.lv, self.lv.room.get((x, z))).lower()
+        return self.B.s.key in ("reten", "carcel") or "armer" in name or "militar" in name
+
+    def store(self, x, z):
+        r = self.lv.room.get((x, z))
+        return self.B.s.key in ("supermercado", "ferreteria", "bodega", "tiendita", "farmacia", "papeleria", "gasolinera") \
+            or self.lv.kinds.get(r) == "bodega"
+
+    def tall(self, x, y, z, name, loot=None, **props):
+        """Mueble propio de 2 de alto (taquillas, anaquel)."""
+        if y + 1 > self.lv.top:
+            return False
+        self.put(x, y, z, st(name, half="lower", **props), loot)
+        self.put(x, y + 1, z, st(name, half="upper", **props))
+        return True
+
     def workshop(self, x, z):
         name = self.B.room_name(self.lv, self.lv.room.get((x, z))).lower()
         return self.B.s.key == "taller" or bool(re.search(r"taller|cochera|garaje|mec[aá]n|herramient|mantenim|refacc", name))
@@ -876,9 +902,12 @@ class Furnisher:
         self.put(foot[0], y, foot[1], st(f"{color}_bed", facing=d, part="foot"))
 
     # ------------------------------------------------------------- códigos
-    def f_LL(self, x, y, z, front):  # librero
-        for k in range(min(3, self.lv.top - y)):
-            self.put(x, y + k, z, st("bookshelf"))
+    def f_LL(self, x, y, z, front):  # librero: estanterías donde sí se guardan libros (2 de alto)
+        fr = front or OPP[self.back_dir(x, z, "L")]
+        t = self.loot("L", x, z) or cond_id("casa/libros")
+        self.put(x, y, z, st("imcraftprof:estanteria_libros", facing=fr, carga="lleno"), t)
+        if y + 1 <= self.lv.top:
+            self.put(x, y + 1, z, st("imcraftprof:estanteria_libros", facing=fr, carga="lleno"), cond_id("casa/libros"))
 
     def f_EE(self, x, y, z, front):  # estante con botín (en talleres: gabinete rodante y caja de herramientas)
         f = self.facing(x, z, "E", front)
@@ -886,6 +915,9 @@ class Furnisher:
             self.put(x, y, z, st("imcraftprof:gabinete_herramientas", facing=OPP[f]), self.loot("E", x, z))
             if (x + z) % 2 == 0 and y + 1 < self.lv.top:
                 self.put(x, y + 1, z, st("imcraftprof:caja_herramientas", facing=OPP[f]), self.loot("E", x, z))
+            return
+        if self.store(x, z) and self.tall(x, y, z, "imcraftprof:anaquel_metalico", self.loot("E", x, z),
+                                          facing=OPP[f], carga="lleno"):
             return
         w = self.st["wood"]
         self.put(x, y, z, rf(f"{w}_storage_cabinet", facing=f, hinge="left", open="false"), self.loot("E", x, z))
@@ -951,11 +983,28 @@ class Furnisher:
         f = front or OPP[self.back_dir(x, z, "C")]
         self.put(x, y, z, st("chest", facing=f, type="single"), self.loot("C", x, z))
 
-    def f_AA(self, x, y, z, front):  # cofre de armería: caja fuerte de Steelhold
+    def f_AA(self, x, y, z, front):  # cofre de armería: caja fuerte (policía) o caja militar con munición (retén, cárcel)
         fr = front or OPP[self.back_dir(x, z, "A")]
+        if self.B.s.key in ("reten", "carcel", "armas"):
+            self.put(x, y, z, st("imcraftprof:caja_militar", facing=fr, open="false"), self.loot("A", x, z))
+            self.put(x, y + 1, z, st("imcraftprof:caja_municion", facing=fr, open="false"), self.loot("A", x, z))
+            return
         self.poner(x, y, z, "steelhold:reinforced_safe", fr, "A")
 
-    def f_BB(self, x, y, z, front):  # caja con botín
+    def f_BB(self, x, y, z, front):  # caja con botín: militar, de cartón o de madera según el lugar
+        fr = front or OPP[self.back_dir(x, z, "B")]
+        if self.military(x, z):
+            self.put(x, y, z, st("imcraftprof:caja_militar", facing=fr, open="false"), self.loot("B", x, z))
+            if (x * 3 + z) % 3 == 0:
+                self.put(x, y + 1, z, st("imcraftprof:caja_municion", facing=fr, open="false"),
+                         self.loot("A", x, z) or self.loot("B", x, z))
+            return
+        r = self.lv.room.get((x, z))
+        name = self.B.room_name(self.lv, r).lower()
+        if self.store(x, z) or self.lv.kinds.get(r) in ("bodega", "servicio") or "lavader" in name:
+            n = 1 + (x * 7 + z * 3) % 3
+            self.put(x, y, z, st("imcraftprof:cajas_carton", facing=fr, cantidad=n, carga="lleno"), self.loot("B", x, z))
+            return
         self.put(x, y, z, rf(f"{self.st['wood']}_crate", open="false"), self.loot("B", x, z))
 
     def f_TT(self, x, y, z, front):  # tele sobre cajonera
@@ -1095,9 +1144,10 @@ class Furnisher:
         self.put(x, y, z, st("green_wool"))
         self.put(x, y + 1, z, st("green_carpet"))
 
-    def f_d(self, x, y, z, front):  # casillero de Assorted Storage (alto; FurniturePlacer pone la mitad de arriba si la tiene)
+    def f_d(self, x, y, z, front):  # taquilla (militar en armerías, retén y cárcel; de personal en los demás)
         fr = OPP[self.facing(x, z, "d", front)]
-        self.poner(x, y, z, "assortedstorage:locker", fr, "d")
+        name = "imcraftprof:taquilla_militar" if self.military(x, z) else "imcraftprof:taquilla_personal"
+        self.tall(x, y, z, name, self.loot("d", x, z), facing=fr, open="false")
 
     def f_j(self, x, y, z, front):  # altar / escenario
         self.put(x, y, z, st("smooth_quartz"))

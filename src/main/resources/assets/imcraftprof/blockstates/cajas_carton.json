@@ -1,0 +1,139 @@
+{
+ "variants": {
+  "cantidad=1,carga=vacio,facing=north": {
+   "model": "imcraftprof:block/cajas_carton_1_vacio"
+  },
+  "cantidad=1,carga=vacio,facing=east": {
+   "model": "imcraftprof:block/cajas_carton_1_vacio",
+   "y": 90
+  },
+  "cantidad=1,carga=vacio,facing=south": {
+   "model": "imcraftprof:block/cajas_carton_1_vacio",
+   "y": 180
+  },
+  "cantidad=1,carga=vacio,facing=west": {
+   "model": "imcraftprof:block/cajas_carton_1_vacio",
+   "y": 270
+  },
+  "cantidad=1,carga=algo,facing=north": {
+   "model": "imcraftprof:block/cajas_carton_1_lleno"
+  },
+  "cantidad=1,carga=algo,facing=east": {
+   "model": "imcraftprof:block/cajas_carton_1_lleno",
+   "y": 90
+  },
+  "cantidad=1,carga=algo,facing=south": {
+   "model": "imcraftprof:block/cajas_carton_1_lleno",
+   "y": 180
+  },
+  "cantidad=1,carga=algo,facing=west": {
+   "model": "imcraftprof:block/cajas_carton_1_lleno",
+   "y": 270
+  },
+  "cantidad=1,carga=lleno,facing=north": {
+   "model": "imcraftprof:block/cajas_carton_1_lleno"
+  },
+  "cantidad=1,carga=lleno,facing=east": {
+   "model": "imcraftprof:block/cajas_carton_1_lleno",
+   "y": 90
+  },
+  "cantidad=1,carga=lleno,facing=south": {
+   "model": "imcraftprof:block/cajas_carton_1_lleno",
+   "y": 180
+  },
+  "cantidad=1,carga=lleno,facing=west": {
+   "model": "imcraftprof:block/cajas_carton_1_lleno",
+   "y": 270
+  },
+  "cantidad=2,carga=vacio,facing=north": {
+   "model": "imcraftprof:block/cajas_carton_2_vacio"
+  },
+  "cantidad=2,carga=vacio,facing=east": {
+   "model": "imcraftprof:block/cajas_carton_2_vacio",
+   "y": 90
+  },
+  "cantidad=2,carga=vacio,facing=south": {
+   "model": "imcraftprof:block/cajas_carton_2_vacio",
+   "y": 180
+  },
+  "cantidad=2,carga=vacio,facing=west": {
+   "model": "imcraftprof:block/cajas_carton_2_vacio",
+   "y": 270
+  },
+  "cantidad=2,carga=algo,facing=north": {
+   "model": "imcraftprof:block/cajas_carton_2_lleno"
+  },
+  "cantidad=2,carga=algo,facing=east": {
+   "model": "imcraftprof:block/cajas_carton_2_lleno",
+   "y": 90
+  },
+  "cantidad=2,carga=algo,facing=south": {
+   "model": "imcraftprof:block/cajas_carton_2_lleno",
+   "y": 180
+  },
+  "cantidad=2,carga=algo,facing=west": {
+   "model": "imcraftprof:block/cajas_carton_2_lleno",
+   "y": 270
+  },
+  "cantidad=2,carga=lleno,facing=north": {
+   "model": "imcraftprof:block/cajas_carton_2_lleno"
+  },
+  "cantidad=2,carga=lleno,facing=east": {
+   "model": "imcraftprof:block/cajas_carton_2_lleno",
+   "y": 90
+  },
+  "cantidad=2,carga=lleno,facing=south": {
+   "model": "imcraftprof:block/cajas_carton_2_lleno",
+   "y": 180
+  },
+  "cantidad=2,carga=lleno,facing=west": {
+   "model": "imcraftprof:block/cajas_carton_2_lleno",
+   "y": 270
+  },
+  "cantidad=3,carga=vacio,facing=north": {
+   "model": "imcraftprof:block/cajas_carton_3_vacio"
+  },
+  "cantidad=3,carga=vacio,facing=east": {
+   "model": "imcraftprof:block/cajas_carton_3_vacio",
+   "y": 90
+  },
+  "cantidad=3,carga=vacio,facing=south": {
+   "model": "imcraftprof:block/cajas_carton_3_vacio",
+   "y": 180
+  },
+  "cantidad=3,carga=vacio,facing=west": {
+   "model": "imcraftprof:block/cajas_carton_3_vacio",
+   "y": 270
+  },
+  "cantidad=3,carga=algo,facing=north": {
+   "model": "imcraftprof:block/cajas_carton_3_lleno"
+  },
+  "cantidad=3,carga=algo,facing=east": {
+   "model": "imcraftprof:block/cajas_carton_3_lleno",
+   "y": 90
+  },
+  "cantidad=3,carga=algo,facing=south": {
+   "model": "imcraftprof:block/cajas_carton_3_lleno",
+   "y": 180
+  },
+  "cantidad=3,carga=algo,facing=west": {
+   "model": "imcraftprof:block/cajas_carton_3_lleno",
+   "y": 270
+  },
+  "cantidad=3,carga=lleno,facing=north": {
+   "model": "imcraftprof:block/cajas_carton_3_lleno"
+  },
+  "cantidad=3,carga=lleno,facing=east": {
+   "model": "imcraftprof:block/cajas_carton_3_lleno",
+   "y": 90
+  },
+  "cantidad=3,carga=lleno,facing=south": {
+   "model": "imcraftprof:block/cajas_carton_3_lleno",
+   "y": 180
+  },
+  "cantidad=3,carga=lleno,facing=west": {
+   "model": "imcraftprof:block/cajas_carton_3_lleno",
+   "y": 270
+  }
+ }
+}

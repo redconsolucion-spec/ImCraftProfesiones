@@ -1,0 +1,49 @@
+{
+ "variants": {
+  "carga=vacio,facing=north": {
+   "model": "imcraftprof:block/estanteria_libros_vacio"
+  },
+  "carga=vacio,facing=east": {
+   "model": "imcraftprof:block/estanteria_libros_vacio",
+   "y": 90
+  },
+  "carga=vacio,facing=south": {
+   "model": "imcraftprof:block/estanteria_libros_vacio",
+   "y": 180
+  },
+  "carga=vacio,facing=west": {
+   "model": "imcraftprof:block/estanteria_libros_vacio",
+   "y": 270
+  },
+  "carga=algo,facing=north": {
+   "model": "imcraftprof:block/estanteria_libros_algo"
+  },
+  "carga=algo,facing=east": {
+   "model": "imcraftprof:block/estanteria_libros_algo",
+   "y": 90
+  },
+  "carga=algo,facing=south": {
+   "model": "imcraftprof:block/estanteria_libros_algo",
+   "y": 180
+  },
+  "carga=algo,facing=west": {
+   "model": "imcraftprof:block/estanteria_libros_algo",
+   "y": 270
+  },
+  "carga=lleno,facing=north": {
+   "model": "imcraftprof:block/estanteria_libros_lleno"
+  },
+  "carga=lleno,facing=east": {
+   "model": "imcraftprof:block/estanteria_libros_lleno",
+   "y": 90
+  },
+  "carga=lleno,facing=south": {
+   "model": "imcraftprof:block/estanteria_libros_lleno",
+   "y": 180
+  },
+  "carga=lleno,facing=west": {
+   "model": "imcraftprof:block/estanteria_libros_lleno",
+   "y": 270
+  }
+ }
+}

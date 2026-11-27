@@ -21,178 +21,191 @@
    },
    {
     "char": "A",
-    "block": "minecraft:azalea"
+    "block": "imcraftprof:anaquel_metalico[half=upper,facing=north,carga=lleno]"
    },
    {
     "char": "B",
-    "block": "minecraft:birch_door[facing=south,half=lower,hinge=left]"
+    "block": "imcraftprof:taquilla_personal[half=upper,facing=west,open=false]"
    },
    {
     "char": "C",
-    "block": "minecraft:birch_door[facing=south,half=lower,hinge=right]"
+    "block": "minecraft:azalea"
    },
    {
     "char": "D",
-    "block": "minecraft:birch_door[facing=south,half=upper,hinge=left]"
+    "block": "minecraft:birch_door[facing=south,half=lower,hinge=left]"
    },
    {
     "char": "E",
-    "block": "minecraft:birch_door[facing=south,half=upper,hinge=right]"
+    "block": "minecraft:birch_door[facing=south,half=lower,hinge=right]"
    },
    {
     "char": "F",
-    "block": "minecraft:coarse_dirt"
+    "block": "minecraft:birch_door[facing=south,half=upper,hinge=left]"
    },
    {
     "char": "G",
-    "block": "minecraft:cracked_stone_bricks"
+    "block": "minecraft:birch_door[facing=south,half=upper,hinge=right]"
    },
    {
     "char": "H",
-    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+    "block": "minecraft:coarse_dirt"
    },
    {
     "char": "I",
-    "block": "minecraft:glass"
+    "block": "minecraft:cracked_stone_bricks"
    },
    {
     "char": "J",
-    "block": "minecraft:grass"
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
    },
    {
     "char": "K",
-    "block": "minecraft:grass_block[snowy=false]"
+    "block": "minecraft:glass"
    },
    {
     "char": "L",
-    "block": "minecraft:gray_concrete"
+    "block": "minecraft:grass"
    },
    {
     "char": "M",
-    "block": "minecraft:lantern[hanging=false]"
+    "block": "minecraft:grass_block[snowy=false]"
    },
    {
     "char": "N",
-    "block": "minecraft:light_gray_concrete"
+    "block": "minecraft:gray_concrete"
    },
    {
     "char": "O",
-    "block": "minecraft:polished_andesite"
+    "block": "minecraft:lantern[hanging=false]"
    },
    {
     "char": "P",
-    "block": "minecraft:potted_azalea_bush"
+    "block": "minecraft:light_gray_concrete"
    },
    {
     "char": "Q",
-    "block": "minecraft:potted_bamboo"
+    "block": "minecraft:polished_andesite"
    },
    {
     "char": "R",
-    "block": "minecraft:potted_fern"
+    "block": "minecraft:potted_azalea_bush"
    },
    {
     "char": "S",
-    "block": "minecraft:sea_lantern"
+    "block": "minecraft:potted_bamboo"
    },
    {
     "char": "T",
-    "block": "minecraft:smooth_stone"
+    "block": "minecraft:potted_fern"
    },
    {
     "char": "U",
-    "block": "minecraft:stone_brick_stairs[facing=north,half=bottom]"
+    "block": "minecraft:sea_lantern"
    },
    {
     "char": "V",
-    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
+    "block": "minecraft:smooth_stone"
    },
    {
     "char": "W",
-    "block": "minecraft:stone_bricks"
+    "block": "minecraft:stone_brick_stairs[facing=north,half=bottom]"
    },
    {
     "char": "X",
-    "block": "minecraft:white_concrete"
+    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
    },
    {
     "char": "Y",
-    "block": "pfm:basic_sink[facing=north]"
+    "block": "minecraft:stone_bricks"
    },
    {
     "char": "Z",
-    "block": "pfm:basic_toilet[facing=north,toilet=clean]"
+    "block": "minecraft:white_concrete"
    },
    {
     "char": "a",
-    "block": "pfm:gray_simple_sofa[facing=east,shape=straight]"
+    "block": "pfm:basic_sink[facing=north]"
    },
    {
     "char": "b",
-    "block": "refurbished_furniture:birch_chair[facing=south,tucked=false]"
+    "block": "pfm:basic_toilet[facing=north,toilet=clean]"
    },
    {
     "char": "c",
-    "block": "refurbished_furniture:birch_desk[facing=north,left=false,right=true]"
+    "block": "pfm:gray_simple_sofa[facing=east,shape=straight]"
    },
    {
     "char": "d",
-    "block": "refurbished_furniture:birch_desk[facing=north,left=true,right=false]"
+    "block": "refurbished_furniture:birch_chair[facing=south,tucked=false]"
    },
    {
     "char": "e",
-    "block": "refurbished_furniture:computer[facing=north,powered=false]"
+    "block": "refurbished_furniture:birch_desk[facing=north,left=false,right=true]"
    },
    {
     "char": "f",
-    "block": "refurbished_furniture:computer[facing=south,powered=false]"
+    "block": "refurbished_furniture:birch_desk[facing=north,left=true,right=false]"
    },
    {
     "char": "g",
-    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+    "block": "refurbished_furniture:computer[facing=north,powered=false]"
    },
    {
     "char": "h",
-    "block": "refurbished_furniture:white_kitchen_cabinetry[facing=south,shape=default]"
+    "block": "refurbished_furniture:computer[facing=south,powered=false]"
    },
    {
     "char": "i",
-    "block": "refurbished_furniture:white_kitchen_drawer[facing=south,open=false]"
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
    },
    {
     "char": "j",
-    "block": "refurbished_furniture:birch_crate[open=false]",
-    "loot": "imcraftprof:lc_casa_bodega"
+    "block": "refurbished_furniture:white_kitchen_cabinetry[facing=south,shape=default]"
    },
    {
     "char": "k",
-    "block": "minecraft:chest[facing=north,type=single]",
-    "loot": "imcraftprof:lc_casa_oficina"
+    "block": "refurbished_furniture:white_kitchen_drawer[facing=south,open=false]"
    },
    {
     "char": "l",
-    "block": "refurbished_furniture:birch_storage_cabinet[facing=east,hinge=left,open=false]",
-    "loot": "imcraftprof:lc_casa_oficina"
+    "block": "imcraftprof:cajas_carton[facing=east,cantidad=2,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_bodega"
    },
    {
     "char": "m",
-    "block": "refurbished_furniture:birch_storage_cabinet[facing=east,hinge=right,open=false]",
-    "loot": "imcraftprof:lc_casa_oficina"
+    "block": "imcraftprof:cajas_carton[facing=south,cantidad=1,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_bodega"
    },
    {
     "char": "n",
-    "block": "refurbished_furniture:birch_storage_cabinet[facing=south,hinge=left,open=false]",
-    "loot": "imcraftprof:lc_casa_oficina"
+    "block": "imcraftprof:cajas_carton[facing=south,cantidad=3,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_bodega"
    },
    {
     "char": "o",
-    "block": "refurbished_furniture:birch_storage_cabinet[facing=south,hinge=right,open=false]",
+    "block": "imcraftprof:anaquel_metalico[half=lower,facing=north,carga=lleno]",
     "loot": "imcraftprof:lc_casa_oficina"
    },
    {
     "char": "p",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_assortedstorage_locker_casa_oficina"
+    "block": "imcraftprof:taquilla_personal[half=lower,facing=west,open=false]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "q",
+    "block": "minecraft:chest[facing=north,type=single]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "r",
+    "block": "refurbished_furniture:birch_storage_cabinet[facing=east,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "s",
+    "block": "refurbished_furniture:birch_storage_cabinet[facing=east,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_oficina"
    }
   ]
  },

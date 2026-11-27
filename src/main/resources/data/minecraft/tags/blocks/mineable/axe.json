@@ -1,0 +1,8 @@
+{
+ "replace": false,
+ "values": [
+  "imcraftprof:caja_militar",
+  "imcraftprof:estanteria_libros",
+  "imcraftprof:cajas_carton"
+ ]
+}

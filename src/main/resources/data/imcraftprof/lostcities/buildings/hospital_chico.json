@@ -25,260 +25,268 @@
    },
    {
     "char": "B",
-    "block": "minecraft:azalea"
+    "block": "imcraftprof:taquilla_personal[half=upper,facing=north,open=false]"
    },
    {
     "char": "C",
-    "block": "minecraft:birch_door[facing=east,half=lower,hinge=left]"
+    "block": "imcraftprof:taquilla_personal[half=upper,facing=west,open=false]"
    },
    {
     "char": "D",
-    "block": "minecraft:birch_door[facing=east,half=upper,hinge=left]"
+    "block": "minecraft:azalea"
    },
    {
     "char": "E",
-    "block": "minecraft:birch_door[facing=south,half=lower,hinge=left]"
+    "block": "minecraft:birch_door[facing=east,half=lower,hinge=left]"
    },
    {
     "char": "F",
-    "block": "minecraft:birch_door[facing=south,half=lower,hinge=right]"
+    "block": "minecraft:birch_door[facing=east,half=upper,hinge=left]"
    },
    {
     "char": "G",
-    "block": "minecraft:birch_door[facing=south,half=upper,hinge=left]"
+    "block": "minecraft:birch_door[facing=south,half=lower,hinge=left]"
    },
    {
     "char": "H",
-    "block": "minecraft:birch_door[facing=south,half=upper,hinge=right]"
+    "block": "minecraft:birch_door[facing=south,half=lower,hinge=right]"
    },
    {
     "char": "I",
-    "block": "minecraft:coarse_dirt"
+    "block": "minecraft:birch_door[facing=south,half=upper,hinge=left]"
    },
    {
     "char": "J",
-    "block": "minecraft:cracked_stone_bricks"
+    "block": "minecraft:birch_door[facing=south,half=upper,hinge=right]"
    },
    {
     "char": "K",
-    "block": "minecraft:cyan_concrete"
+    "block": "minecraft:coarse_dirt"
    },
    {
     "char": "L",
-    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+    "block": "minecraft:cracked_stone_bricks"
    },
    {
     "char": "M",
-    "block": "minecraft:grass"
+    "block": "minecraft:cyan_concrete"
    },
    {
     "char": "N",
-    "block": "minecraft:grass_block[snowy=false]"
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
    },
    {
     "char": "O",
-    "block": "minecraft:ladder[facing=south]"
+    "block": "minecraft:grass"
    },
    {
     "char": "P",
-    "block": "minecraft:lantern[hanging=false]"
+    "block": "minecraft:grass_block[snowy=false]"
    },
    {
     "char": "Q",
-    "block": "minecraft:light_blue_stained_glass"
+    "block": "minecraft:ladder[facing=south]"
    },
    {
     "char": "R",
-    "block": "minecraft:light_gray_concrete"
+    "block": "minecraft:lantern[hanging=false]"
    },
    {
     "char": "S",
-    "block": "minecraft:polished_andesite"
+    "block": "minecraft:light_blue_stained_glass"
    },
    {
     "char": "T",
-    "block": "minecraft:potted_fern"
+    "block": "minecraft:light_gray_concrete"
    },
    {
     "char": "U",
-    "block": "minecraft:quartz_pillar"
+    "block": "minecraft:polished_andesite"
    },
    {
     "char": "V",
-    "block": "minecraft:quartz_stairs[facing=north,half=bottom]"
+    "block": "minecraft:potted_fern"
    },
    {
     "char": "W",
-    "block": "minecraft:quartz_stairs[facing=south,half=bottom]"
+    "block": "minecraft:quartz_pillar"
    },
    {
     "char": "X",
-    "block": "minecraft:red_concrete"
+    "block": "minecraft:quartz_stairs[facing=north,half=bottom]"
    },
    {
     "char": "Y",
-    "block": "minecraft:red_nether_brick_wall"
+    "block": "minecraft:quartz_stairs[facing=south,half=bottom]"
    },
    {
     "char": "Z",
-    "block": "minecraft:sea_lantern"
+    "block": "minecraft:red_concrete"
    },
    {
     "char": "a",
-    "block": "minecraft:smooth_quartz"
+    "block": "minecraft:red_nether_brick_wall"
    },
    {
     "char": "b",
-    "block": "minecraft:smooth_stone"
+    "block": "minecraft:sea_lantern"
    },
    {
     "char": "c",
-    "block": "minecraft:stone_bricks"
+    "block": "minecraft:smooth_quartz"
    },
    {
     "char": "d",
-    "block": "minecraft:white_bed[facing=east,part=foot]"
+    "block": "minecraft:smooth_stone"
    },
    {
     "char": "e",
-    "block": "minecraft:white_bed[facing=east,part=head]"
+    "block": "minecraft:stone_bricks"
    },
    {
     "char": "f",
-    "block": "minecraft:white_bed[facing=west,part=foot]"
+    "block": "minecraft:white_bed[facing=east,part=foot]"
    },
    {
     "char": "g",
-    "block": "minecraft:white_bed[facing=west,part=head]"
+    "block": "minecraft:white_bed[facing=east,part=head]"
    },
    {
     "char": "h",
-    "block": "nfm:sink_light[facing=north]"
+    "block": "minecraft:white_bed[facing=west,part=foot]"
    },
    {
     "char": "i",
-    "block": "nfm:sink_light[facing=south]"
+    "block": "minecraft:white_bed[facing=west,part=head]"
    },
    {
     "char": "j",
-    "block": "nfm:toilet_light[facing=south]"
+    "block": "nfm:sink_light[facing=north]"
    },
    {
     "char": "k",
-    "block": "refurbished_furniture:birch_chair[facing=east,tucked=false]"
+    "block": "nfm:sink_light[facing=south]"
    },
    {
     "char": "l",
-    "block": "refurbished_furniture:birch_chair[facing=south,tucked=false]"
+    "block": "nfm:toilet_light[facing=south]"
    },
    {
     "char": "m",
-    "block": "refurbished_furniture:birch_chair[facing=west,tucked=false]"
+    "block": "refurbished_furniture:birch_chair[facing=east,tucked=false]"
    },
    {
     "char": "n",
-    "block": "refurbished_furniture:birch_desk[facing=west,left=false,right=false]"
+    "block": "refurbished_furniture:birch_chair[facing=south,tucked=false]"
    },
    {
     "char": "o",
-    "block": "refurbished_furniture:birch_table[north=false,east=false,south=true,west=false]"
+    "block": "refurbished_furniture:birch_chair[facing=west,tucked=false]"
    },
    {
     "char": "p",
-    "block": "refurbished_furniture:birch_table[north=true,east=false,south=false,west=false]"
+    "block": "refurbished_furniture:birch_desk[facing=west,left=false,right=false]"
    },
    {
     "char": "q",
-    "block": "refurbished_furniture:birch_table[north=true,east=false,south=true,west=false]"
+    "block": "refurbished_furniture:birch_table[north=false,east=false,south=true,west=false]"
    },
    {
     "char": "r",
-    "block": "refurbished_furniture:computer[facing=west,powered=false]"
+    "block": "refurbished_furniture:birch_table[north=true,east=false,south=false,west=false]"
    },
    {
     "char": "s",
-    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+    "block": "refurbished_furniture:birch_table[north=true,east=false,south=true,west=false]"
    },
    {
     "char": "t",
-    "block": "refurbished_furniture:light_electricity_generator[facing=north,powered=false]"
+    "block": "refurbished_furniture:computer[facing=west,powered=false]"
    },
    {
     "char": "u",
-    "block": "refurbished_furniture:light_electricity_generator[facing=south,powered=false]"
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
    },
    {
     "char": "v",
-    "block": "refurbished_furniture:white_kitchen_drawer[facing=south,open=false]"
+    "block": "refurbished_furniture:light_electricity_generator[facing=north,powered=false]"
    },
    {
     "char": "w",
-    "block": "refurbished_furniture:white_kitchen_drawer[facing=west,open=false]"
+    "block": "refurbished_furniture:light_electricity_generator[facing=south,powered=false]"
    },
    {
     "char": "x",
+    "block": "refurbished_furniture:white_kitchen_drawer[facing=south,open=false]"
+   },
+   {
+    "char": "y",
+    "block": "refurbished_furniture:white_kitchen_drawer[facing=west,open=false]"
+   },
+   {
+    "char": "z",
     "block": "minecraft:chest[facing=north,type=single]",
     "loot": "imcraftprof:lc_edificio_hospital"
    },
    {
-    "char": "y",
+    "char": "0",
     "block": "minecraft:chest[facing=west,type=single]",
     "loot": "imcraftprof:lc_edificio_hospital"
    },
    {
-    "char": "z",
+    "char": "1",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=east,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital_farmacia"
    },
    {
-    "char": "0",
+    "char": "2",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=east,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital_farmacia"
    },
    {
-    "char": "1",
+    "char": "3",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=north,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital_farmacia"
    },
    {
-    "char": "2",
+    "char": "4",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=north,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital_farmacia"
    },
    {
-    "char": "3",
+    "char": "5",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=south,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital_farmacia"
    },
    {
-    "char": "4",
+    "char": "6",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=south,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital_farmacia"
    },
    {
-    "char": "5",
+    "char": "7",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=west,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital_farmacia"
    },
    {
-    "char": "6",
+    "char": "8",
     "block": "refurbished_furniture:birch_storage_cabinet[facing=west,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital_farmacia"
    },
    {
-    "char": "7",
+    "char": "9",
+    "block": "imcraftprof:taquilla_personal[half=lower,facing=north,open=false]",
+    "loot": "imcraftprof:lc_edificio_hospital_locker"
+   },
+   {
+    "char": "!",
+    "block": "imcraftprof:taquilla_personal[half=lower,facing=west,open=false]",
+    "loot": "imcraftprof:lc_edificio_hospital_locker"
+   },
+   {
+    "char": "$",
     "block": "refurbished_furniture:birch_crate[open=false]",
     "loot": "imcraftprof:lc_edificio_hospital_quirofano"
-   },
-   {
-    "char": "8",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_assortedstorage_locker_edificio_hospital_locker"
-   },
-   {
-    "char": "9",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_assortedstorage_locker_edificio_hospital_locker"
    }
   ]
  },

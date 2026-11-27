@@ -2,6 +2,10 @@
  "replace": false,
  "values": [
   "imcraftprof:gabinete_herramientas",
-  "imcraftprof:caja_herramientas"
+  "imcraftprof:caja_herramientas",
+  "imcraftprof:taquilla_militar",
+  "imcraftprof:taquilla_personal",
+  "imcraftprof:caja_municion",
+  "imcraftprof:anaquel_metalico"
  ]
 }

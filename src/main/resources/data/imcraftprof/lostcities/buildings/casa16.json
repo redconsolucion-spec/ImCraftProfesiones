@@ -161,7 +161,7 @@
    },
    {
     "char": "j",
-    "block": "refurbished_furniture:dark_oak_crate[open=false]",
+    "block": "imcraftprof:cajas_carton[facing=south,cantidad=2,carga=lleno]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {

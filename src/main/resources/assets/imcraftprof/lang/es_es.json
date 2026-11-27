@@ -130,5 +130,19 @@
   "block.imcraftprof.gabinete_herramientas": "Carro de herramientas",
   "block.imcraftprof.caja_herramientas": "Caja de herramientas",
   "container.imcraftprof.gabinete_herramientas": "Carro de herramientas",
-  "container.imcraftprof.caja_herramientas": "Caja de herramientas"
+  "container.imcraftprof.caja_herramientas": "Caja de herramientas",
+  "block.imcraftprof.taquilla_militar": "Taquilla militar",
+  "container.imcraftprof.taquilla_militar": "Taquilla militar",
+  "block.imcraftprof.taquilla_personal": "Taquilla",
+  "container.imcraftprof.taquilla_personal": "Taquilla",
+  "block.imcraftprof.caja_militar": "Caja militar",
+  "container.imcraftprof.caja_militar": "Caja militar",
+  "block.imcraftprof.caja_municion": "Caja de munición",
+  "container.imcraftprof.caja_municion": "Caja de munición",
+  "block.imcraftprof.anaquel_metalico": "Estantería metálica",
+  "container.imcraftprof.anaquel_metalico": "Estantería metálica",
+  "block.imcraftprof.cajas_carton": "Cajas de cartón",
+  "container.imcraftprof.cajas_carton": "Cajas de cartón",
+  "block.imcraftprof.estanteria_libros": "Librería",
+  "container.imcraftprof.estanteria_libros": "Librería"
 }

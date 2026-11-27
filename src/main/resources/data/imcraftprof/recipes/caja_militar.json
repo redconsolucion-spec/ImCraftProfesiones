@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "PNP",
+  "PGP",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "#minecraft:planks"
+  },
+  "N": {
+   "item": "minecraft:iron_nugget"
+  },
+  "G": {
+   "item": "minecraft:green_dye"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:caja_militar",
+  "count": 1
+ }
+}

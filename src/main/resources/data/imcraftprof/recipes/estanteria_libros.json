@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "PPP",
+  "S S",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "#minecraft:planks"
+  },
+  "S": {
+   "item": "#minecraft:wooden_slabs"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:estanteria_libros",
+  "count": 1
+ }
+}

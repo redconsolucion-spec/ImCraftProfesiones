@@ -25,6 +25,7 @@ public class ImcraftProfesiones {
         com.imcraft.profesiones.block.ModBlocks.init();
         com.imcraft.profesiones.block.ModBlocks.BLOCKS.register(modBus);
         com.imcraft.profesiones.block.ModBlocks.BLOCK_ENTITIES.register(modBus);
+        com.imcraft.profesiones.block.ModBlocks.MENUS.register(modBus);
         ModItems.ITEMS.register(modBus);
         modBus.addListener(this::addToCreativeTabs);
         modBus.addListener((net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent e) ->
@@ -49,6 +50,7 @@ public class ImcraftProfesiones {
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(com.imcraft.profesiones.block.ModBlocks.GABINETE_ITEM);
             event.accept(com.imcraft.profesiones.block.ModBlocks.CAJA_ITEM);
+            for (var it : com.imcraft.profesiones.block.ModBlocks.MUEBLE_ITEMS) event.accept(it);
         }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             for (var piece : ModItems.OUTFIT_PIECES.values()) {

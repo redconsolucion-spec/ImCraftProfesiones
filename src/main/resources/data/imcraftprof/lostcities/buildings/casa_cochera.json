@@ -154,12 +154,12 @@
    },
    {
     "char": "h",
-    "block": "imcraftprof:gabinete_herramientas[facing=east]",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=2,carga=lleno]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
     "char": "i",
-    "block": "refurbished_furniture:dark_oak_crate[open=false]",
+    "block": "imcraftprof:gabinete_herramientas[facing=east]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {

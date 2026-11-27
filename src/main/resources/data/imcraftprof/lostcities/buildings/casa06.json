@@ -21,11 +21,11 @@
    },
    {
     "char": "A",
-    "block": "minecraft:azalea"
+    "block": "imcraftprof:anaquel_metalico[half=upper,facing=west,carga=lleno]"
    },
    {
     "char": "B",
-    "block": "minecraft:bookshelf"
+    "block": "minecraft:azalea"
    },
    {
     "char": "C",
@@ -205,38 +205,38 @@
    },
    {
     "char": "u",
-    "block": "refurbished_furniture:oak_storage_cabinet[facing=east,hinge=left,open=false]",
+    "block": "imcraftprof:anaquel_metalico[half=lower,facing=west,carga=lleno]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
     "char": "v",
-    "block": "refurbished_furniture:oak_storage_cabinet[facing=east,hinge=right,open=false]",
-    "loot": "imcraftprof:lc_casa_bodega"
-   },
-   {
-    "char": "w",
     "block": "refurbished_furniture:light_freezer[facing=west,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "x",
+    "char": "w",
     "block": "refurbished_furniture:light_fridge[facing=west,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "y",
+    "char": "x",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=south,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "z",
+    "char": "y",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=south,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "0",
+    "char": "z",
     "block": "refurbished_furniture:orange_kitchen_drawer[facing=north,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "0",
+    "block": "imcraftprof:estanteria_libros[facing=south,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_libros"
    },
    {
     "char": "1",
