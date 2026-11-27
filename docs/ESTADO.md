@@ -126,6 +126,14 @@
 
 - **2.14.1–2.14.2 (falta probar):** 2.14.2 quita hojas flotantes sin tronco a 6 pasos (también en parques); 2.14.3–2.14.4 quita hongos gigantes en toda la ciudad (2.14.4: borra todo bloque de hongo del chunk; antes quedaban anillos del sombrero). Ojo: en la foto del usuario la ciudad es casi toda parques con estanque (Lost Cities pone pocos edificios): falta perfil propio con más probabilidad de edificio.
    autos ya no salen en azoteas (solo a nivel de la calle vecina; marcas amarillas solo cerca de ese nivel, así la H del helipuerto no cuenta). `TreeCleaner` quita árboles naturales en calles y lotes de ciudad (salta parques = >25% pasto; solo tronco natural sobre tierra con hojas no persistentes); opción `limpiar_arboles_ciudad`.
+- **2.17.0 (falta probar):**
+  - Ciudades separadas: `LostCitiesProfiles` también pone CITY_CHANCE (`ciudad_prob_centro` 0.0008; LC usa -1 = ruido, que junta todo en manchas), CITY_MINRADIUS/MAXRADIUS (`ciudad_radio_min/max` 80/176). `mapa_ciudades` = 10.
+  - `WorldMap.halfFromCities`: cada ciudad es una mancha de chunks conectados (relleno con huecos de 1 chunk); se guardan en `Data.cities`. Ciudades de inicio salen de ahí (`SpawnManager.fromMap`) y se quitan las que quedan fuera del cerco.
+  - `/imcraft mapa` (OP, `MapCommand`) y aviso al entrar para OPs.
+  - Cerco con bloques reforzados indestructibles (`*_reforzado/a`, `tablon_reforzado`, `pilote_reforzado`; sin objeto ni receta). Bases rompibles.
+  - `FencePlanner`: con la altura del generador (`getBaseHeight`) y el bioma: río/agua angosta = puente sobre pilotes + puesto; lago = rodear (por fuera si >50% queda dentro); mar = por la orilla de tierra; si no hay camino, puente. El borde abarca el desvío (`Data.reach`).
+  - Súper: refrigerados abiertos al piso de venta y refris pegados al muro.
+  - Pendiente: zombies militares especiales (sargento, médico, placa militar, alarma) — solo idea.
 - **2.16.0, parte 1 del mapa (falta probar):**
   - Bloques nuevos (`tools/barricadas.py`, imágenes con `tools/barricadas_preview.py`): costales (+ losa), concertina (frena y lastima), erizo checo, caballete militar, malla ciclónica, malla con púas, portón de malla; lámina galvanizada/oxidada/roja/verde/azul con escalera (techo) y losa.
   - Techos inclinados en `lcgen.sloped_roof` (estilo `techo`: dos_aguas / una_caida / cuatro_aguas; `techo_escalera`, `techo_losa`, `techo_lleno`, `techo_pendiente`).
