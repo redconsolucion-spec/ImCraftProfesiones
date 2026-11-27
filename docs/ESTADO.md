@@ -124,7 +124,7 @@
 
 ## 7. Pendientes (en orden aproximado)
 
-- **2.14.1–2.14.2 (falta probar):** 2.14.2 quita hojas flotantes sin tronco a 6 pasos (también en parques); 2.14.3 quita hongos gigantes en toda la ciudad. Ojo: en la foto del usuario la ciudad es casi toda parques con estanque (Lost Cities pone pocos edificios): falta perfil propio con más probabilidad de edificio.
+- **2.14.1–2.14.2 (falta probar):** 2.14.2 quita hojas flotantes sin tronco a 6 pasos (también en parques); 2.14.3–2.14.4 quita hongos gigantes en toda la ciudad (2.14.4: borra todo bloque de hongo del chunk; antes quedaban anillos del sombrero). Ojo: en la foto del usuario la ciudad es casi toda parques con estanque (Lost Cities pone pocos edificios): falta perfil propio con más probabilidad de edificio.
    autos ya no salen en azoteas (solo a nivel de la calle vecina; marcas amarillas solo cerca de ese nivel, así la H del helipuerto no cuenta). `TreeCleaner` quita árboles naturales en calles y lotes de ciudad (salta parques = >25% pasto; solo tronco natural sobre tierra con hojas no persistentes); opción `limpiar_arboles_ciudad`.
 - **Lavabos:** solo 9 de 43 variantes de casa tienen lavabo; 7 casas sin baño (casa01, 02, 10, 11, 13, 14, 20). Plan aprobado en charla pero sin hacer: priorizar lavabo, permitir lavabo+taza juntos en baños chicos, garantizar un baño por casa, revisar con script.
 - **Edificios nuevos (plan, sin codear):** rascacielos/torres de oficinas/hoteles (10–50 pisos), medianos (mercado, clínica, central de autobuses, departamentos) y rurales con techo de dos aguas / una caída. Idea preferida: híbrido (Lost Cities deja lote marcado y nosotros colocamos plantilla) para librar el límite de pisos; primero una prueba con una torre de 30 pisos.

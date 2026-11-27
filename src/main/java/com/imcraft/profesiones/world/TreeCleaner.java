@@ -166,7 +166,10 @@ public final class TreeCleaner {
         return s.is(Blocks.MUSHROOM_STEM) || s.is(Blocks.RED_MUSHROOM_BLOCK) || s.is(Blocks.BROWN_MUSHROOM_BLOCK);
     }
 
-    /** Hongos gigantes (tallo sobre tierra, pasto o micelio): se borra el tallo y el sombrero unido. */
+    /**
+     * Hongos gigantes: ningún diseño usa sus bloques, así que se borran todos los del chunk (tallo y sombrero),
+     * también los pedazos de un hongo cuyo tallo estaba en el chunk de al lado.
+     */
     private static int removeMushrooms(ServerLevel level, ChunkPos cp) {
         int count = 0;
         int y0 = Math.max(level.getMinBuildHeight() + 1, level.getSeaLevel() - 16);
@@ -175,31 +178,16 @@ public final class TreeCleaner {
             for (int z = cp.getMinBlockZ(); z <= cp.getMaxBlockZ(); z++) {
                 int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
                 for (int y = y0; y < top; y++) {
-                    if (!level.getBlockState(p.set(x, y, z)).is(Blocks.MUSHROOM_STEM)) continue;
-                    BlockState below = level.getBlockState(p.set(x, y - 1, z));
-                    if (!below.is(BlockTags.DIRT) && !below.is(Blocks.MYCELIUM)) break;
-                    BlockPos base = new BlockPos(x, y, z);
-                    Set<BlockPos> parts = new HashSet<>();
-                    ArrayDeque<BlockPos> open = new ArrayDeque<>();
-                    parts.add(base);
-                    open.add(base);
-                    while (!open.isEmpty() && parts.size() < 300) {
-                        BlockPos c = open.poll();
-                        for (int dx = -1; dx <= 1; dx++)
-                            for (int dy = 0; dy <= 1; dy++)
-                                for (int dz = -1; dz <= 1; dz++) {
-                                    BlockPos n = c.offset(dx, dy, dz);
-                                    if (parts.contains(n) || !loaded(level, n) || !mushroomPart(level.getBlockState(n))) continue;
-                                    parts.add(n);
-                                    open.add(n);
-                                }
+                    BlockState s = level.getBlockState(p.set(x, y, z));
+                    if (!mushroomPart(s)) continue;
+                    if (s.is(Blocks.MUSHROOM_STEM)) {
+                        BlockState below = level.getBlockState(p.set(x, y - 1, z));
+                        if (below.is(Blocks.DIRT) || below.is(Blocks.MYCELIUM)) {
+                            level.setBlock(p, Blocks.GRASS_BLOCK.defaultBlockState(), FLAGS);
+                            count++;
+                        }
                     }
-                    if (parts.size() >= 300) break;
-                    for (BlockPos q : parts) level.setBlock(q, Blocks.AIR.defaultBlockState(), FLAGS);
-                    if (below.is(Blocks.DIRT) || below.is(Blocks.MYCELIUM))
-                        level.setBlock(base.below(), Blocks.GRASS_BLOCK.defaultBlockState(), FLAGS);
-                    count++;
-                    break;
+                    level.setBlock(p.set(x, y, z), Blocks.AIR.defaultBlockState(), FLAGS);
                 }
             }
         return count;
