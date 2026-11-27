@@ -165,6 +165,9 @@ public final class KitConfig {
         /** Girar nuestros edificios para que la entrada mire a la calle. */
         public boolean orientar_edificios = true;
 
+        /** Quitar los árboles naturales que crecen en calles y lotes de la ciudad (no toca parques ni árboles de diseño). */
+        public boolean limpiar_arboles_ciudad = true;
+
         /** Empezar en el edificio de tu profesión (policía en la comisaría, doctor en el hospital...). */
         public boolean spawn_en_trabajo = true;
         /** Edificios de trabajo por profesión (los primeros tienen prioridad si hay varios cerca). */

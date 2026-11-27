@@ -124,6 +124,10 @@
 
 ## 7. Pendientes (en orden aproximado)
 
+- **2.14.1 (falta probar):** autos ya no salen en azoteas (solo a nivel de la calle vecina; marcas amarillas solo cerca de ese nivel, así la H del helipuerto no cuenta). `TreeCleaner` quita árboles naturales en calles y lotes de ciudad (salta parques = >25% pasto; solo tronco natural sobre tierra con hojas no persistentes); opción `limpiar_arboles_ciudad`.
+- **Lavabos:** solo 9 de 43 variantes de casa tienen lavabo; 7 casas sin baño (casa01, 02, 10, 11, 13, 14, 20). Plan aprobado en charla pero sin hacer: priorizar lavabo, permitir lavabo+taza juntos en baños chicos, garantizar un baño por casa, revisar con script.
+- **Edificios nuevos (plan, sin codear):** rascacielos/torres de oficinas/hoteles (10–50 pisos), medianos (mercado, clínica, central de autobuses, departamentos) y rurales con techo de dos aguas / una caída. Idea preferida: híbrido (Lost Cities deja lote marcado y nosotros colocamos plantilla) para librar el límite de pisos; primero una prueba con una torre de 30 pisos.
+
 0. Probar en el juego los muebles 3D: sentido en que abren puertas y tapas, que el anaquel/cartón/librero cambien de modelo, que el librero rechace lo que no es libro. Los casilleros de Assorted Storage ya no se usan (los reemplazan las taquillas).
 
 1. **Prueba en el juego de 2.14.0** con `/imcraft catalogo` en un mundo plano (lista en §5) y corregir lo que salga.

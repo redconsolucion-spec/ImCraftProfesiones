@@ -127,12 +127,15 @@ public final class VehicleSpawner {
             Rule rule = key == null ? null : BUILDINGS.get(key);
             if (rule == null || r.nextDouble() >= rule.chance()) return true;
             // En edificios de varios chunks la regla se reparte: cada chunk tira por su cuenta, con menos.
+            // Nivel de la calle: sin él no se sabe qué es azotea, así que se reintenta (y si nunca aparece, no hay auto).
+            Integer street = streetLevel(level, cp);
+            if (street == null) return false;
             int n = rule.min() + (rule.max() > rule.min() ? r.nextInt(rule.max() - rule.min() + 1) : 0);
-            List<BlockPos> marks = parkingMarks(level, cp);
+            List<BlockPos> marks = parkingMarks(level, cp, street);
             for (int i = 0; i < n; i++) {
                 BlockPos at = null;
                 while (!marks.isEmpty() && at == null) at = fits(level, marks.remove(r.nextInt(marks.size())).above());
-                if (at == null) at = ground(level, cp, r);
+                if (at == null) at = ground(level, cp, r, street + 1);
                 if (at != null) spawn(level, at, pick(rule.pool(), r), r, rule.noEngine() && r.nextFloat() < 0.6f);
             }
             return true;
@@ -142,14 +145,14 @@ public final class VehicleSpawner {
             if (r.nextDouble() < cfg.vehiculos_probabilidad_calle) {
                 int n = r.nextFloat() < 0.2f ? 2 : 1;
                 for (int i = 0; i < n; i++) {
-                    BlockPos at = ground(level, cp, r);
+                    BlockPos at = ground(level, cp, r, Integer.MAX_VALUE);
                     if (at != null) spawn(level, at, pick(STREET, r), r, r.nextFloat() < 0.15f);
                 }
             }
             return true;
         }
         if (r.nextDouble() < cfg.vehiculos_probabilidad_campo) {
-            BlockPos at = ground(level, cp, r);
+            BlockPos at = ground(level, cp, r, Integer.MAX_VALUE);
             if (at != null) spawn(level, at, pick(COUNTRY, r), r, r.nextFloat() < 0.3f);
         }
         return true;
@@ -157,15 +160,37 @@ public final class VehicleSpawner {
 
     // ------------------------------------------------------------------ lugar
 
-    /** Marcas amarillas de estacionamiento (cocheras, talleres) dentro del chunk. */
-    private static List<BlockPos> parkingMarks(ServerLevel level, ChunkPos cp) {
+    /**
+     * Altura de la calle junto a un edificio: el piso más bajo de los chunks de ciudad sin edificio (calles, plazas)
+     * de alrededor. Null si todavía no hay ninguno cargado.
+     */
+    private static Integer streetLevel(ServerLevel level, ChunkPos cp) {
+        Integer best = null;
+        for (int ring = 1; ring <= 3 && best == null; ring++)
+            for (int dx = -ring; dx <= ring; dx++)
+                for (int dz = -ring; dz <= ring; dz++) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != ring) continue;
+                    int cx = cp.x + dx, cz = cp.z + dz;
+                    if (!level.hasChunk(cx, cz)) continue;
+                    LostCitiesCompat.Chunk c = LostCitiesCompat.chunk(level, cx, cz);
+                    if (c == null || !c.city() || c.building()) continue;
+                    for (int i = 0; i < 9; i++) {
+                        int x = (cx << 4) + 2 + (i % 3) * 6, z = (cz << 4) + 2 + (i / 3) * 6;
+                        int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
+                        if (best == null || y < best) best = y;
+                    }
+                }
+        return best;
+    }
+
+    /** Marcas amarillas de estacionamiento (cocheras, talleres) a nivel de calle: nunca las de la azotea (helipuerto). */
+    private static List<BlockPos> parkingMarks(ServerLevel level, ChunkPos cp, int street) {
         List<BlockPos> out = new ArrayList<>();
-        int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, cp.getMiddleBlockX(), cp.getMiddleBlockZ());
-        int y0 = Math.max(level.getMinBuildHeight(), level.getSeaLevel() - 8);
+        int y0 = Math.max(level.getMinBuildHeight(), street - 4), y1 = street + 1;
         BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
         for (int x = cp.getMinBlockX() + 1; x < cp.getMaxBlockX(); x++)
             for (int z = cp.getMinBlockZ() + 1; z < cp.getMaxBlockZ(); z++)
-                for (int y = y0; y <= Math.min(top, y0 + 40); y++) {
+                for (int y = y0; y <= y1; y++) {
                     if (level.getBlockState(p.set(x, y, z)).is(Blocks.YELLOW_CONCRETE) && level.getBlockState(p.set(x, y + 1, z)).isAir()) {
                         out.add(new BlockPos(x, y, z));
                         break;
@@ -174,8 +199,8 @@ public final class VehicleSpawner {
         return out;
     }
 
-    /** Un lugar a nivel de piso (calle, banqueta, patio): nunca en una azotea. */
-    private static BlockPos ground(ServerLevel level, ChunkPos cp, RandomSource r) {
+    /** Un lugar a nivel de piso (calle, banqueta, patio), nunca más alto que maxY: así no cae en una azotea. */
+    private static BlockPos ground(ServerLevel level, ChunkPos cp, RandomSource r, int maxY) {
         int low = Integer.MAX_VALUE;
         for (int i = 0; i < 16; i++) {
             int x = cp.getMinBlockX() + 2 + (i % 4) * 4, z = cp.getMinBlockZ() + 2 + (i / 4) * 4;
@@ -184,7 +209,7 @@ public final class VehicleSpawner {
         for (int tries = 0; tries < 24; tries++) {
             int x = cp.getMinBlockX() + 2 + r.nextInt(12), z = cp.getMinBlockZ() + 2 + r.nextInt(12);
             int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z);
-            if (y > low + 1) continue;
+            if (y > low + 1 || y > maxY) continue;
             BlockPos at = fits(level, new BlockPos(x, y, z));
             if (at != null) return at;
         }
