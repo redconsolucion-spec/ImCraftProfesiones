@@ -191,6 +191,13 @@ public final class KitConfig {
         /** Día en que se va la luz: se elige al azar entre estos dos. */
         public int corte_luz_dia_min = 10;
         public int corte_luz_dia_max = 20;
+
+        /** Vehículos abandonados (Vehicle Restored) en calles, gasolineras, cocheras, granjas y retenes. */
+        public boolean vehiculos_abandonados = true;
+        /** Probabilidad de que un tramo de calle tenga un vehículo (0 a 1). */
+        public double vehiculos_probabilidad_calle = 0.18;
+        /** Probabilidad de un vehículo perdido en el campo, por chunk. */
+        public double vehiculos_probabilidad_campo = 0.004;
     }
 
     private static Map<String, List<String>> defaultJobs() {

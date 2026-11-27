@@ -1,0 +1,204 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:pink_terracotta"
+   },
+   {
+    "char": "A",
+    "block": "minecraft:azalea"
+   },
+   {
+    "char": "B",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:composter"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:farmland[moisture=7]"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:flowering_azalea"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:glass"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:gravel"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:jungle_door[facing=north,half=lower,hinge=left]"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:jungle_door[facing=north,half=upper,hinge=left]"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:jungle_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:jungle_door[facing=south,half=lower,hinge=right]"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:jungle_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:jungle_door[facing=south,half=upper,hinge=right]"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:jungle_fence[north=true,south=true,west=false,east=false]"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:jungle_fence[north=true,south=true,west=false,east=true]"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:jungle_fence[north=true,south=true,west=true,east=false]"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:light_blue_terracotta"
+   },
+   {
+    "char": "W",
+    "block": "minecraft:pink_bed[facing=west,part=foot]"
+   },
+   {
+    "char": "X",
+    "block": "minecraft:pink_bed[facing=west,part=head]"
+   },
+   {
+    "char": "Y",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "Z",
+    "block": "minecraft:potatoes[age=7]"
+   },
+   {
+    "char": "a",
+    "block": "minecraft:sandstone_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "b",
+    "block": "minecraft:sea_lantern"
+   },
+   {
+    "char": "c",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "d",
+    "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "e",
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "f",
+    "block": "minecraft:terracotta"
+   },
+   {
+    "char": "g",
+    "block": "minecraft:wheat[age=7]"
+   },
+   {
+    "char": "h",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "i",
+    "block": "minecraft:white_terracotta"
+   },
+   {
+    "char": "j",
+    "block": "refurbished_furniture:light_stove[facing=north,open=false]"
+   },
+   {
+    "char": "k",
+    "block": "refurbished_furniture:light_stove[facing=south,open=false]"
+   },
+   {
+    "char": "l",
+    "block": "refurbished_furniture:white_basin[facing=east]"
+   },
+   {
+    "char": "m",
+    "block": "refurbished_furniture:white_basin[facing=south]"
+   },
+   {
+    "char": "n",
+    "block": "refurbished_furniture:white_toilet[facing=south]"
+   },
+   {
+    "char": "o",
+    "block": "minecraft:chest[facing=north,type=single]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   },
+   {
+    "char": "p",
+    "block": "minecraft:chest[facing=west,type=single]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:vecindad00_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:vecindad00_azotea",
+   "top": true
+  }
+ ]
+}

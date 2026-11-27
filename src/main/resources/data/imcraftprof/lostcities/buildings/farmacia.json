@@ -1,0 +1,177 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "A",
+    "block": "minecraft:birch_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "B",
+    "block": "minecraft:birch_door[facing=south,half=lower,hinge=right]"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:birch_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:birch_door[facing=south,half=upper,hinge=right]"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:flowering_azalea"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:glass"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:green_concrete"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:light_gray_concrete"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:potted_azalea_bush"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:quartz_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:sea_lantern"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:white_bed[facing=east,part=foot]"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:white_bed[facing=east,part=head]"
+   },
+   {
+    "char": "W",
+    "block": "refurbished_furniture:birch_chair[facing=east,tucked=false]"
+   },
+   {
+    "char": "X",
+    "block": "refurbished_furniture:birch_desk[facing=west,left=false,right=false]"
+   },
+   {
+    "char": "Y",
+    "block": "refurbished_furniture:computer[facing=south,powered=false]"
+   },
+   {
+    "char": "Z",
+    "block": "refurbished_furniture:white_basin[facing=south]"
+   },
+   {
+    "char": "a",
+    "block": "refurbished_furniture:white_kitchen_cabinetry[facing=south,shape=default]"
+   },
+   {
+    "char": "b",
+    "block": "refurbished_furniture:birch_storage_cabinet[facing=north,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_edificio_hospital_farmacia"
+   },
+   {
+    "char": "c",
+    "block": "refurbished_furniture:birch_storage_cabinet[facing=north,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_edificio_hospital_farmacia"
+   },
+   {
+    "char": "d",
+    "block": "refurbished_furniture:birch_storage_cabinet[facing=south,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_edificio_hospital_farmacia"
+   },
+   {
+    "char": "e",
+    "block": "refurbished_furniture:birch_storage_cabinet[facing=south,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_edificio_hospital_farmacia"
+   },
+   {
+    "char": "f",
+    "block": "refurbished_furniture:birch_storage_cabinet[facing=west,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_edificio_hospital_farmacia"
+   },
+   {
+    "char": "g",
+    "block": "refurbished_furniture:birch_storage_cabinet[facing=west,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_edificio_hospital_farmacia"
+   },
+   {
+    "char": "h",
+    "block": "refurbished_furniture:white_kitchen_drawer[facing=south,open=false]",
+    "loot": "imcraftprof:lc_edificio_hospital_farmacia"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:farmacia_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:farmacia_azotea",
+   "top": true
+  }
+ ]
+}

@@ -413,6 +413,8 @@ def specs():
                                                            "especial": "gray_concrete", "exterior": "gray_concrete"}),
         [0], {"A": "edificio/reten", "B": "edificio/reten", "E": "edificio/hospital", "C": "edificio/reten"}, 0.02,
         courtyards=("Camino con barrera",))
+    import residencial
+    out.extend(residencial.specs(make_style, Spec))
     add("granja", make_style(wall="birch_planks", corner="stripped_birch_log", stripe="red_terracotta", glass="glass",
                              inner="birch_planks", door="birch_door", wood="birch", kcolor="white", roof="red_terracotta",
                              fence="oak_fence", storefront=False, step="birch_stairs",

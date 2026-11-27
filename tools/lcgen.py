@@ -728,8 +728,14 @@ class Furnisher:
             front = item[3] if len(item) > 3 else None
             self.codes[(x, z)] = (code, front)
 
-    def loot(self, code):
-        t = self.B.s.loot.get(code)
+    def loot(self, code, x=None, z=None):
+        """Botín según el código del mueble; "E@dormir" permite cambiarlo según el tipo de cuarto."""
+        t = None
+        if x is not None:
+            r = self.lv.room.get((x, z))
+            kind = self.lv.kinds.get(r) if r is not None else None
+            t = self.B.s.loot.get(f"{code}@{kind}")
+        t = t or self.B.s.loot.get(code)
         return cond_id(t) if t else None
 
     def solid(self, x, z):
@@ -826,17 +832,17 @@ class Furnisher:
     def f_EE(self, x, y, z, front):  # estante con botín
         f = self.facing(x, z, "E", front)
         w = self.st["wood"]
-        self.put(x, y, z, rf(f"{w}_storage_cabinet", facing=f, hinge="left", open="false"), self.loot("E"))
-        self.put(x, y + 1, z, rf(f"{w}_storage_cabinet", facing=f, hinge="right", open="false"), self.loot("E"))
+        self.put(x, y, z, rf(f"{w}_storage_cabinet", facing=f, hinge="left", open="false"), self.loot("E", x, z))
+        self.put(x, y + 1, z, rf(f"{w}_storage_cabinet", facing=f, hinge="right", open="false"), self.loot("E", x, z))
 
     def f_c(self, x, y, z, front):  # cintas VHS
         f = self.facing(x, z, "c", front)
-        self.put(x, y, z, rf("dark_oak_storage_cabinet", facing=f, hinge="left", open="false"), self.loot("c"))
-        self.put(x, y + 1, z, rf("dark_oak_storage_cabinet", facing=f, hinge="right", open="false"), self.loot("c"))
+        self.put(x, y, z, rf("dark_oak_storage_cabinet", facing=f, hinge="left", open="false"), self.loot("c", x, z))
+        self.put(x, y + 1, z, rf("dark_oak_storage_cabinet", facing=f, hinge="right", open="false"), self.loot("c", x, z))
 
     def f_MM(self, x, y, z, front):  # mostrador
         f = self.facing(x, z, "M", front)
-        self.put(x, y, z, rf(f"{self.st['kcolor']}_kitchen_drawer", facing=f, open="false"), self.loot("M"))
+        self.put(x, y, z, rf(f"{self.st['kcolor']}_kitchen_drawer", facing=f, open="false"), self.loot("M", x, z))
 
     def f_KK(self, x, y, z, front):  # caja registradora
         f = self.facing(x, z, "M", front)
@@ -881,18 +887,18 @@ class Furnisher:
 
     def f_CC(self, x, y, z, front):  # cofre vanilla: facing = frente
         f = front or OPP[self.back_dir(x, z, "C")]
-        self.put(x, y, z, st("chest", facing=f, type="single"), self.loot("C"))
+        self.put(x, y, z, st("chest", facing=f, type="single"), self.loot("C", x, z))
 
     def f_AA(self, x, y, z, front):
         f = front or OPP[self.back_dir(x, z, "A")]
-        self.put(x, y, z, st("chest", facing=f, type="single"), self.loot("A"))
+        self.put(x, y, z, st("chest", facing=f, type="single"), self.loot("A", x, z))
 
     def f_BB(self, x, y, z, front):  # caja con botín
-        self.put(x, y, z, rf(f"{self.st['wood']}_crate", open="false"), self.loot("B"))
+        self.put(x, y, z, rf(f"{self.st['wood']}_crate", open="false"), self.loot("B", x, z))
 
     def f_TT(self, x, y, z, front):  # tele sobre cajonera
         f = self.facing(x, z, "T", front)
-        self.put(x, y, z, rf(f"{self.st['wood']}_drawer", facing=f, left="false", right="false", open="false"), self.loot("T"))
+        self.put(x, y, z, rf(f"{self.st['wood']}_drawer", facing=f, left="false", right="false", open="false"), self.loot("T", x, z))
         self.put(x, y + 1, z, rf("television", facing=f, powered="false"))
 
     def f_k(self, x, y, z, front):  # estufa
@@ -901,9 +907,9 @@ class Furnisher:
 
     def f_f(self, x, y, z, front):  # refri con congelador
         f = self.facing(x, z, "f", front)
-        self.put(x, y, z, rf("light_fridge", facing=f, open="false"), self.loot("f"))
+        self.put(x, y, z, rf("light_fridge", facing=f, open="false"), self.loot("f", x, z))
         if y + 1 < self.lv.top:
-            self.put(x, y + 1, z, rf("light_freezer", facing=f, open="false"), self.loot("f"))
+            self.put(x, y + 1, z, rf("light_freezer", facing=f, open="false"), self.loot("f", x, z))
 
     def f_w(self, x, y, z, front):  # excusado
         f = self.facing(x, z, "w", front)
@@ -915,8 +921,8 @@ class Furnisher:
 
     def f_RR(self, x, y, z, front):  # vitrina de armas
         f = self.facing(x, z, "R", front)
-        self.put(x, y, z, rf("dark_oak_storage_cabinet", facing=f, hinge="left", open="false"), self.loot("R"))
-        self.put(x, y + 1, z, rf("dark_oak_storage_cabinet", facing=f, hinge="right", open="false"), self.loot("R"))
+        self.put(x, y, z, rf("dark_oak_storage_cabinet", facing=f, hinge="left", open="false"), self.loot("R", x, z))
+        self.put(x, y + 1, z, rf("dark_oak_storage_cabinet", facing=f, hinge="right", open="false"), self.loot("R", x, z))
 
     def outdoor(self, x, z):
         return self.lv.kinds.get(self.lv.room.get((x, z))) == "exterior"
@@ -986,7 +992,7 @@ class Furnisher:
 
     def f_d(self, x, y, z, front):  # lockers
         f = self.facing(x, z, "d", front)
-        self.put(x, y, z, rf("light_gray_kitchen_storage_cabinet", facing=f, hinge="left", open="false"), self.loot("d"))
+        self.put(x, y, z, rf("light_gray_kitchen_storage_cabinet", facing=f, hinge="left", open="false"), self.loot("d", x, z))
         self.put(x, y + 1, z, rf("light_gray_kitchen_storage_cabinet", facing=f, hinge="left", open="false"))
 
     def f_j(self, x, y, z, front):  # altar / escenario
@@ -1013,7 +1019,7 @@ class Furnisher:
 
     def f_e(self, x, y, z, front):  # equipo / extintores
         f = self.facing(x, z, "e", front)
-        self.put(x, y, z, rf("red_kitchen_storage_cabinet", facing=f, hinge="left", open="false"), self.loot("e"))
+        self.put(x, y, z, rf("red_kitchen_storage_cabinet", facing=f, hinge="left", open="false"), self.loot("e", x, z))
 
 
 # ---------------------------------------------------------------------------------------------- conexiones

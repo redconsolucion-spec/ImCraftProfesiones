@@ -12,7 +12,11 @@ import time
 
 EDIFICIOS = ["policia", "hospital_chico", "libreria", "videoclub", "ferreteria", "armas", "bar",
              "hospital_grande00", "bomberos00", "gasolinera00", "supermercado00", "escuela00", "iglesia00",
-             "motel00", "carcel00", "reten00", "granja00"]
+             "motel00", "carcel00", "reten00", "granja00",
+             "casa_chica", "casa_dos_pisos", "casa_cochera", "departamentos", "vecindad00", "tiendita", "farmacia",
+             "panaderia", "fonda", "papeleria", "lavanderia", "taller00", "bodega00", "banco", "oficinas"]
+VEHICULOS = ["smart_car", "sports_car", "mini_bus", "moped", "dirt_bike", "mini_bike", "off_roader", "golf_cart",
+             "quad_bike", "atv", "shopping_cart", "tractor", "dune_buggy"]
 ORIGENES = [(0, 0), (5000, 0), (0, 5000), (-5000, 0), (0, -5000), (5000, 5000), (-5000, -5000)]
 
 srv = subprocess.Popen(["bash", "run.sh", "nogui"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
@@ -87,6 +91,13 @@ for name, (bx, bz, typ) in found.items():
     cmd(f"forceload add {x0} {z0} {x1} {z1}")
     time.sleep(25)
 time.sleep(30)
+for v in VEHICULOS:
+    cmd(f"execute if entity @e[type=vehicle_restored:{v}]")
+    time.sleep(1)
+time.sleep(3)
+with lock:
+    veh = [l for l in lines if "Test passed" in l or "Test failed" in l or "Vehículos abandonados" in l]
+print("Vehículos:", *veh, sep="\n  ")
 cmd("time add 600000")
 time.sleep(10)
 cmd("profesion servicios")

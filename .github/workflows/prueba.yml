@@ -34,6 +34,7 @@ jobs:
           curl -sfL -u "x:${{ secrets.GITHUB_TOKEN }}" -o mods/framework.jar "https://maven.pkg.github.com/MrCrayfish/Maven/com/mrcrayfish/framework-forge/1.20.1-0.7.15/framework-forge-1.20.1-0.7.15.jar" || echo "framework: no se pudo bajar"
           unzip -l mods/framework.jar | tail -1 || true
           curl -sL -o mods/refurbished.jar "https://www.cursemaven.com/curse/maven/refurbished-furniture-897116/6272885/refurbished-furniture-897116-6272885.jar"
+          curl -sL -o mods/vehicle_restored.jar "https://www.cursemaven.com/curse/maven/vehicle-restored-1791462/9637150/vehicle-restored-1791462-9637150.jar"
           L=$(curl -s "https://api.modrinth.com/v2/project/lost-cities-modern-tweaks/version" | jq -r '[.[] | select(.version_number=="1.1.2")][0].files[0].url')
           curl -sL -o world/datapacks/lcmt.zip "$L"
           cp -r ../tools/terreno/pack world/datapacks/imcraft_terreno

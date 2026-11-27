@@ -111,6 +111,22 @@ public final class BuildingOrienter {
         }
     }
 
+    /** ¿Ya se giró (o no hace falta girar) el edificio de este chunk? */
+    public static boolean settled(ServerLevel level, int cx, int cz) {
+        if (!KitConfig.settings().orientar_edificios) return true;
+        LostCitiesCompat.Chunk info = LostCitiesCompat.chunk(level, cx, cz);
+        if (info == null || !info.ours()) return true;
+        Member m = member(info.type());
+        if (m == null) return true;
+        return Data.get(level).done.contains(ChunkPos.asLong(cx - m.mx(), cz - m.mz()));
+    }
+
+    /** "imcraftprof:taller10" -> "taller"; null si no es nuestro. */
+    public static String key(String type) {
+        Member m = member(type);
+        return m == null ? null : m.key();
+    }
+
     /** @return false si hay que reintentar más tarde (faltan chunks por cargar). */
     private static boolean process(ServerLevel level, ChunkPos cp) {
         if (!level.hasChunk(cp.x, cp.z)) return false;

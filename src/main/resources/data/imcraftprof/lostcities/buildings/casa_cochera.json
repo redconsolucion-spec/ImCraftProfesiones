@@ -1,0 +1,205 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:bricks"
+   },
+   {
+    "char": "A",
+    "block": "minecraft:brick_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "B",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:dark_oak_door[facing=east,half=lower,hinge=left]"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:dark_oak_door[facing=east,half=upper,hinge=left]"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:dark_oak_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:dark_oak_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:dark_oak_planks"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:flowering_azalea"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:glass"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:gray_bed[facing=west,part=foot]"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:gray_bed[facing=west,part=head]"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:gray_concrete"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:potted_azalea_bush"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:sea_lantern"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:smooth_stone_slab[type=top]"
+   },
+   {
+    "char": "W",
+    "block": "minecraft:spruce_planks"
+   },
+   {
+    "char": "X",
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "Y",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "Z",
+    "block": "minecraft:yellow_concrete"
+   },
+   {
+    "char": "a",
+    "block": "refurbished_furniture:dark_oak_table[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "b",
+    "block": "refurbished_furniture:gray_sofa[facing=east,shape=left]"
+   },
+   {
+    "char": "c",
+    "block": "refurbished_furniture:gray_sofa[facing=east,shape=right]"
+   },
+   {
+    "char": "d",
+    "block": "refurbished_furniture:light_stove[facing=east,open=false]"
+   },
+   {
+    "char": "e",
+    "block": "refurbished_furniture:television[facing=north,powered=false]"
+   },
+   {
+    "char": "f",
+    "block": "refurbished_furniture:white_basin[facing=south]"
+   },
+   {
+    "char": "g",
+    "block": "refurbished_furniture:white_toilet[facing=south]"
+   },
+   {
+    "char": "h",
+    "block": "refurbished_furniture:workbench[facing=west,powered=false]"
+   },
+   {
+    "char": "i",
+    "block": "refurbished_furniture:dark_oak_crate[open=false]",
+    "loot": "imcraftprof:lc_casa_cochera"
+   },
+   {
+    "char": "j",
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=west,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_cochera"
+   },
+   {
+    "char": "k",
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=west,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_cochera"
+   },
+   {
+    "char": "l",
+    "block": "refurbished_furniture:gray_kitchen_drawer[facing=west,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "m",
+    "block": "refurbished_furniture:light_freezer[facing=east,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "n",
+    "block": "refurbished_furniture:light_fridge[facing=east,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "o",
+    "block": "refurbished_furniture:dark_oak_drawer[facing=north,left=false,right=false,open=false]",
+    "loot": "imcraftprof:lc_casa_sala"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:casa_cochera_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:casa_cochera_azotea",
+   "top": true
+  }
+ ]
+}

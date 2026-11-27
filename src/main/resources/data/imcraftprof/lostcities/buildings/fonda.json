@@ -1,0 +1,187 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:lime_terracotta"
+   },
+   {
+    "char": "A",
+    "block": "minecraft:acacia_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "B",
+    "block": "minecraft:acacia_door[facing=south,half=lower,hinge=right]"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:acacia_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:acacia_door[facing=south,half=upper,hinge=right]"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:azalea"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:glass"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:magenta_terracotta"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:orange_terracotta"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:sea_lantern"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:terracotta"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:white_terracotta"
+   },
+   {
+    "char": "W",
+    "block": "refurbished_furniture:acacia_chair[facing=north,tucked=false]"
+   },
+   {
+    "char": "X",
+    "block": "refurbished_furniture:acacia_chair[facing=south,tucked=false]"
+   },
+   {
+    "char": "Y",
+    "block": "refurbished_furniture:acacia_table[north=false,east=false,south=false,west=true]"
+   },
+   {
+    "char": "Z",
+    "block": "refurbished_furniture:acacia_table[north=false,east=true,south=false,west=false]"
+   },
+   {
+    "char": "a",
+    "block": "refurbished_furniture:acacia_table[north=false,east=true,south=false,west=true]"
+   },
+   {
+    "char": "b",
+    "block": "refurbished_furniture:computer[facing=south,powered=false]"
+   },
+   {
+    "char": "c",
+    "block": "refurbished_furniture:light_stove[facing=south,open=false]"
+   },
+   {
+    "char": "d",
+    "block": "refurbished_furniture:orange_kitchen_cabinetry[facing=south,shape=default]"
+   },
+   {
+    "char": "e",
+    "block": "refurbished_furniture:white_basin[facing=south]"
+   },
+   {
+    "char": "f",
+    "block": "refurbished_furniture:white_toilet[facing=south]"
+   },
+   {
+    "char": "g",
+    "block": "refurbished_furniture:orange_kitchen_drawer[facing=south,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "h",
+    "block": "refurbished_furniture:acacia_storage_cabinet[facing=west,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_edificio_bar"
+   },
+   {
+    "char": "i",
+    "block": "refurbished_furniture:acacia_storage_cabinet[facing=west,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_edificio_bar"
+   },
+   {
+    "char": "j",
+    "block": "refurbished_furniture:light_freezer[facing=south,open=false]",
+    "loot": "imcraftprof:lc_edificio_supermercado_refri"
+   },
+   {
+    "char": "k",
+    "block": "refurbished_furniture:light_fridge[facing=south,open=false]",
+    "loot": "imcraftprof:lc_edificio_supermercado_refri"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:fonda_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:fonda_azotea",
+   "top": true
+  }
+ ]
+}
