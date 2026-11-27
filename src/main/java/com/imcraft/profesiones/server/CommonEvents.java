@@ -76,7 +76,12 @@ public final class CommonEvents {
         event.getDispatcher().register(Commands.literal("imcraft")
                 .requires(src -> src.hasPermission(2))
                 .then(Commands.literal("catalogo")
-                        .executes(ctx -> com.imcraft.profesiones.world.CatalogCommand.run(ctx.getSource()))));
+                        .executes(ctx -> com.imcraft.profesiones.world.CatalogCommand.run(ctx.getSource())))
+                .then(Commands.literal("limpiar")
+                        .executes(ctx -> limpiar(ctx.getSource(), 6))
+                        .then(Commands.argument("radio", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 16))
+                                .executes(ctx -> limpiar(ctx.getSource(),
+                                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "radio"))))));
         event.getDispatcher().register(Commands.literal("profesion")
                 .executes(ctx -> info(ctx.getSource()))
                 .then(Commands.literal("elegir")
@@ -155,4 +160,10 @@ public final class CommonEvents {
     }
 
     private CommonEvents() {}
+
+    private static int limpiar(net.minecraft.commands.CommandSourceStack src, int radio) {
+        int n = com.imcraft.profesiones.world.TreeCleaner.cleanAround(src.getLevel(), net.minecraft.core.BlockPos.containing(src.getPosition()), radio);
+        src.sendSuccess(() -> net.minecraft.network.chat.Component.literal("Árboles y restos limpiados en " + n + " chunks de ciudad."), true);
+        return n;
+    }
 }

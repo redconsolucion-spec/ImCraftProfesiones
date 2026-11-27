@@ -43,6 +43,9 @@ public final class TreeCleaner {
     private static final int MAX_QUEUE = 4000;
     private static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS;
     private static final int MAX_LOGS = 400, MAX_LEAVES = 4000;
+    /** Segunda vuelta: cuando los chunks vecinos ya quitaron sus árboles, quedan lianas y hojas de ese lado. */
+    private static final Queue<long[]> REPASO = new ConcurrentLinkedQueue<>();
+    private static final int REPASO_TICKS = 300;
 
     @SubscribeEvent
     public static void onChunkLoad(ChunkEvent.Load event) {
@@ -54,17 +57,57 @@ public final class TreeCleaner {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || QUEUE.isEmpty()) return;
+        if (event.phase != TickEvent.Phase.END) return;
         ServerLevel level = event.getServer().overworld();
         int budget = QUEUE.size();
         for (int i = 0; i < 4 && budget-- > 0 && !QUEUE.isEmpty(); i++) {
             long[] e = QUEUE.poll();
             try {
-                if (!process(level, new ChunkPos(e[0])) && e[1] < 400) QUEUE.add(new long[]{e[0], e[1] + 1});
+                ChunkPos cp = new ChunkPos(e[0]);
+                if (process(level, cp)) {
+                    if (REPASO.size() < MAX_QUEUE) REPASO.add(new long[]{e[0], level.getGameTime() + REPASO_TICKS});
+                } else if (e[1] < 400) QUEUE.add(new long[]{e[0], e[1] + 1});
             } catch (RuntimeException ex) {
                 LOG.warn("No se pudieron limpiar los árboles en {}", new ChunkPos(e[0]), ex);
             }
         }
+        for (int i = 0; i < 4 && !REPASO.isEmpty(); i++) {
+            long[] e = REPASO.peek();
+            if (e[1] > level.getGameTime()) break;
+            REPASO.poll();
+            try {
+                touchUp(level, new ChunkPos(e[0]));
+            } catch (RuntimeException ex) {
+                LOG.warn("No se pudo repasar {}", new ChunkPos(e[0]), ex);
+            }
+        }
+    }
+
+    /** Hojas sueltas y restos (lianas, cacao...) de un chunk de ciudad ya generado. */
+    private static int touchUp(ServerLevel level, ChunkPos cp) {
+        if (!level.hasChunk(cp.x, cp.z)) return 0;
+        LostCitiesCompat.Chunk info = LostCitiesCompat.chunk(level, cp.x, cp.z);
+        if (info == null || !info.city()) return 0;
+        return removeMushrooms(level, cp) + sweepFloating(level, cp) + leftovers(level, cp);
+    }
+
+    /** /imcraft limpiar: limpia árboles y restos en los chunks de ciudad cargados alrededor (para mundos ya creados). */
+    public static int cleanAround(ServerLevel level, BlockPos center, int radius) {
+        int n = 0;
+        ChunkPos c = new ChunkPos(center);
+        for (int dx = -radius; dx <= radius; dx++)
+            for (int dz = -radius; dz <= radius; dz++) {
+                ChunkPos cp = new ChunkPos(c.x + dx, c.z + dz);
+                if (!level.hasChunk(cp.x, cp.z)) continue;
+                LostCitiesCompat.Chunk info = LostCitiesCompat.chunk(level, cp.x, cp.z);
+                if (info == null || !info.city()) continue;
+                process(level, cp);
+                n++;
+            }
+        // segunda vuelta para lo que quedó colgando entre chunks
+        for (int dx = -radius; dx <= radius; dx++)
+            for (int dz = -radius; dz <= radius; dz++) touchUp(level, new ChunkPos(c.x + dx, c.z + dz));
+        return n;
     }
 
     /** @return false para reintentar (chunk sin cargar o edificio aún sin girar). */
