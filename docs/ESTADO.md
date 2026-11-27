@@ -138,6 +138,8 @@
 5. Cascos que traspasan el cabello: esperando capturas.
 
 **Paquetes anotados, sin empezar:**
+- **Casas especiales (después de terminar mundo/mapa):** prepper (sótano enorme), científico loco (laboratorio, mutantes), francotirador, veterano, chef, médico, mecánico, narco; casas barricadas (caída / sellada / a medias) con bloque de barricada propio; cadáveres (bloque 3D con botín + zombies acostados que se levantan). El dueño aparece zombificado con su equipo. Zombies de interiores: preferible que aparezcan al entrar por primera vez. Primero: prepper, científico, veterano y barricada.
+- **Historia (después):** notas escritas (libros) y mapas de tesoro que marcan una casa especial cercana (estilo mapa de explorador); se encuentran en casas normales.
 - **3, Mapa cerrado:** ciudades (el mod limita el mundo según el número de ciudades; más ciudades, mundo más grande), borde, cerco de cuarentena, **bases militares**, pregeneración. La pregeneración y la subida a GC quedan para cuando haya VM.
 - **4, Peso + mochilas + costura:**
   - El peso hace lento y puede dañar si te pasas.
