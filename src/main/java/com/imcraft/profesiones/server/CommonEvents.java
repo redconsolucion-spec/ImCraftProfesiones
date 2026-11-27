@@ -77,6 +77,8 @@ public final class CommonEvents {
                 .requires(src -> src.hasPermission(2))
                 .then(Commands.literal("catalogo")
                         .executes(ctx -> com.imcraft.profesiones.world.CatalogCommand.run(ctx.getSource())))
+                .then(Commands.literal("mapa")
+                        .executes(ctx -> com.imcraft.profesiones.world.MapCommand.run(ctx.getSource())))
                 .then(Commands.literal("limpiar")
                         .executes(ctx -> limpiar(ctx.getSource(), 6))
                         .then(Commands.argument("radio", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 16))

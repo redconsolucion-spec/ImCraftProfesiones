@@ -89,6 +89,15 @@ public final class SpawnManager {
     /** Busca las ciudades de inicio una sola vez por mundo (se guardan en el mundo). */
     public static void ensureCities(ServerLevel level) {
         SpawnData data = SpawnData.get(level);
+        WorldMap.Data map = WorldMap.data(level);
+        if (map.computed && map.half > 0) {
+            // nunca ofrecer una ciudad que quedó fuera del cerco
+            if (data.cities.removeIf(c -> !WorldMap.inside(map, c.x, c.z, 48))) data.setDirty();
+            if (!data.citiesSearched && !map.cities.isEmpty()) {
+                fromMap(level, data, map);
+                return;
+            }
+        }
         if (data.citiesSearched || !LostCitiesCompat.active(level)) return;
         KitConfig.Ajustes s = KitConfig.settings();
         int wanted = Math.max(1, s.ciudades_inicio);
@@ -132,6 +141,47 @@ public final class SpawnManager {
         }
         data.citiesSearched = true;
         data.setDirty();
+    }
+
+    /** Ciudades de inicio tomadas de las del mapa cerrado (ya medidas completas y dentro del cerco). */
+    private static void fromMap(ServerLevel level, SpawnData data, WorldMap.Data map) {
+        KitConfig.Ajustes s = KitConfig.settings();
+        int wanted = Math.max(1, s.ciudades_inicio);
+        int minDist = Math.max(64, s.distancia_entre_ciudades);
+        BlockPos spawn = level.getSharedSpawnPos();
+        List<WorldMap.City> pool = new ArrayList<>(map.cities);
+        pool.sort((a, b) -> Long.compare(dist2(a, spawn), dist2(b, spawn)));
+        List<String> names = new ArrayList<>(s.nombres_ciudades == null ? List.of() : s.nombres_ciudades);
+        Collections.shuffle(names, new Random(level.getSeed()));
+        for (int pass = 0; pass < 2 && data.cities.size() < wanted; pass++) {
+            for (WorldMap.City c : pool) {
+                if (data.cities.size() >= wanted) break;
+                int bx = c.centerX(), bz = c.centerZ();
+                if (!WorldMap.inside(map, bx, bz, 48)) continue;
+                boolean far = true;
+                for (SpawnData.City o : data.cities) {
+                    long dx = o.x - bx, dz = o.z - bz;
+                    // segunda vuelta: si no alcanzan, se aceptan más cerca entre sí
+                    long md = pass == 0 ? minDist : minDist / 3;
+                    if (dx * dx + dz * dz < md * md) {
+                        far = false;
+                        break;
+                    }
+                }
+                if (!far) continue;
+                String size = c.chunks() >= 120 ? SIZE_TEXT[0] : c.chunks() >= 45 ? SIZE_TEXT[1] : SIZE_TEXT[2];
+                int index = data.cities.size();
+                String name = index < names.size() ? names.get(index) : "Ciudad " + (index + 1);
+                data.cities.add(new SpawnData.City(name, bx, bz, size));
+            }
+        }
+        data.citiesSearched = true;
+        data.setDirty();
+    }
+
+    private static long dist2(WorldMap.City c, BlockPos p) {
+        long dx = c.centerX() - p.getX(), dz = c.centerZ() - p.getZ();
+        return dx * dx + dz * dz;
     }
 
     /** Cuántos chunks de ciudad hay alrededor (rejilla de (2r+1)^2 muestras separadas 'step' chunks). */

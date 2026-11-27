@@ -167,5 +167,13 @@
  "block.imcraftprof.lamina_verde_losa": "Lámina verde (losa)",
  "block.imcraftprof.lamina_azul": "Lámina azul",
  "block.imcraftprof.lamina_azul_escalera": "Techo de lámina azul",
- "block.imcraftprof.lamina_azul_losa": "Lámina azul (losa)"
+ "block.imcraftprof.lamina_azul_losa": "Lámina azul (losa)",
+ "block.imcraftprof.costales_reforzados": "Costales del cerco",
+ "block.imcraftprof.concertina_reforzada": "Alambre del cerco",
+ "block.imcraftprof.erizo_checo_reforzado": "Erizo checo del cerco",
+ "block.imcraftprof.caballete_militar_reforzado": "Caballete del cerco",
+ "block.imcraftprof.malla_ciclonica_reforzada": "Malla del cerco",
+ "block.imcraftprof.malla_puas_reforzada": "Malla con púas del cerco",
+ "block.imcraftprof.tablon_reforzado": "Tablón del cerco",
+ "block.imcraftprof.pilote_reforzado": "Pilote del cerco"
 }

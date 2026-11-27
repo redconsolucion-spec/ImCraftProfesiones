@@ -325,7 +325,10 @@ def edificios():
         f.row("K", x, 2, x, 2).row("M", x + 1, 2, x + 2, 2)
     for x in (3, 7, 11, 15, 19, 23):
         f.row("E", x, 7, x, 22)
-    f.row("f", 29, 6, 29, 23).row("f", 1, 27, 1, 30).row("X", 4, 28, 9, 28).row("B", 13, 26, 23, 26).row("B", 13, 29, 23, 29)
+    # refrigerados: pegados al muro del fondo y abiertos al piso de venta (antes quedaban encerrados)
+    f.gap(*[(24, z) for z in range(7, 23)])
+    f.fd("f", "w", *[(30, z) for z in range(6, 24)])
+    f.row("f", 1, 27, 1, 30).row("X", 4, 28, 9, 28).row("B", 13, 26, 23, 26).row("B", 13, 29, 23, 29)
     f.f("C", (24, 30)).f("V", (27, 27), (28, 27), (27, 28), (28, 28))
     out.append(b)
 

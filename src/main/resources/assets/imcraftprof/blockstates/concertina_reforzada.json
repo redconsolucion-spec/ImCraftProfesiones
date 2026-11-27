@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/concertina"
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/concertina",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/concertina",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/concertina",
+   "y": 270
+  }
+ }
+}

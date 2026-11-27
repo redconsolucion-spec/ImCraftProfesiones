@@ -131,6 +131,28 @@ public final class ModBlocks {
             () -> new net.minecraft.world.level.block.DoorBlock(fierro().strength(3f, 6f),
                     net.minecraft.world.level.block.state.properties.BlockSetType.OAK));
 
+    /** Versiones reforzadas para el cerco de cuarentena: no se rompen ni con explosiones (no tienen receta ni objeto). */
+    private static BlockBehaviour.Properties reforzado(BlockBehaviour.Properties p) {
+        return p.strength(-1f, 3600000f).noLootTable().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK);
+    }
+
+    public static final RegistryObject<Block> COSTALES_R = BLOCKS.register("costales_reforzados", () -> new Block(reforzado(costal())));
+    public static final RegistryObject<Block> CONCERTINA_R = BLOCKS.register("concertina_reforzada",
+            () -> new com.imcraft.profesiones.block.barricada.Barricadas.Concertina(reforzado(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).sound(SoundType.CHAIN).noOcclusion().noCollission())));
+    public static final RegistryObject<Block> ERIZO_R = BLOCKS.register("erizo_checo_reforzado",
+            () -> com.imcraft.profesiones.block.barricada.Barricadas.erizo(reforzado(fierro())));
+    public static final RegistryObject<Block> CABALLETE_R = BLOCKS.register("caballete_militar_reforzado",
+            () -> com.imcraft.profesiones.block.barricada.Barricadas.caballete(reforzado(madera().mapColor(MapColor.COLOR_GREEN))));
+    public static final RegistryObject<Block> MALLA_R = BLOCKS.register("malla_ciclonica_reforzada",
+            () -> new net.minecraft.world.level.block.IronBarsBlock(reforzado(fierro())));
+    public static final RegistryObject<Block> MALLA_PUAS_R = BLOCKS.register("malla_puas_reforzada",
+            () -> new net.minecraft.world.level.block.IronBarsBlock(reforzado(fierro())));
+    public static final RegistryObject<Block> TABLON_R = BLOCKS.register("tablon_reforzado",
+            () -> new Block(reforzado(madera().noOcclusion().mapColor(MapColor.WOOD).sound(SoundType.WOOD))));
+    public static final RegistryObject<Block> PILOTE_R = BLOCKS.register("pilote_reforzado",
+            () -> new net.minecraft.world.level.block.RotatedPillarBlock(reforzado(madera().mapColor(MapColor.WOOD))));
+
     /** Colores de lámina: bloque completo, escalera (techo inclinado) y losa. */
     public static final String[] LAMINAS = {"galvanizada", "oxidada", "roja", "verde", "azul"};
     public static final java.util.Map<String, RegistryObject<Block>> LAMINA = new java.util.LinkedHashMap<>();

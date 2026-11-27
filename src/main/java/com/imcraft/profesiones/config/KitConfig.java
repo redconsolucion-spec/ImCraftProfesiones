@@ -177,7 +177,7 @@ public final class KitConfig {
          */
         public String mapa_modo = "ciudades";
         /** Cuántas ciudades deben quedar dentro del mapa. */
-        public int mapa_ciudades = 4;
+        public int mapa_ciudades = 10;
         /** Bloques de campo entre la ciudad más lejana y el cerco. */
         public int mapa_margen = 256;
         public int mapa_tamano_fijo = 4000;
@@ -201,6 +201,13 @@ public final class KitConfig {
         public double ciudad_prob_parque = 0.15;
         public double ciudad_prob_parque_lote = 0.15;
         public double ciudad_prob_fuente = 0.02;
+        /**
+         * Ciudades separadas: probabilidad de que un chunk sea centro de ciudad y radio (bloques) de cada una.
+         * Lost Cities por defecto usa ruido (-1) y las ciudades se juntan en manchas enormes. Negativo = no tocar.
+         */
+        public double ciudad_prob_centro = 0.0008;
+        public int ciudad_radio_min = 80;
+        public int ciudad_radio_max = 176;
         /** Que Lost Cities no genere árboles ni plantas del bioma dentro de la ciudad. */
         public boolean ciudad_evitar_follaje = true;
 

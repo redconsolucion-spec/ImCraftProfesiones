@@ -167,5 +167,13 @@
  "block.imcraftprof.lamina_verde_losa": "Green sheet metal slab",
  "block.imcraftprof.lamina_azul": "Blue sheet metal",
  "block.imcraftprof.lamina_azul_escalera": "Blue sheet metal roof",
- "block.imcraftprof.lamina_azul_losa": "Blue sheet metal slab"
+ "block.imcraftprof.lamina_azul_losa": "Blue sheet metal slab",
+ "block.imcraftprof.costales_reforzados": "Quarantine sandbags",
+ "block.imcraftprof.concertina_reforzada": "Quarantine wire",
+ "block.imcraftprof.erizo_checo_reforzado": "Quarantine hedgehog",
+ "block.imcraftprof.caballete_militar_reforzado": "Quarantine barrier",
+ "block.imcraftprof.malla_ciclonica_reforzada": "Quarantine fence",
+ "block.imcraftprof.malla_puas_reforzada": "Quarantine barbed fence",
+ "block.imcraftprof.tablon_reforzado": "Quarantine plank",
+ "block.imcraftprof.pilote_reforzado": "Quarantine pile"
 }

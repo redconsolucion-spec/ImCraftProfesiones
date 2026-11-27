@@ -35,6 +35,22 @@ public final class WorldMap {
     public static final Map<String, int[]> SIZES = Map.of(
             "rancho", new int[]{44, 36}, "pueblito", new int[]{64, 48}, "base_militar", new int[]{64, 64}, "puesto", new int[]{12, 12});
 
+    /** Una ciudad (mancha de chunks de ciudad conectados): rectángulo en bloques y cuántos chunks tiene. */
+    public record City(int minX, int minZ, int maxX, int maxZ, int chunks) {
+        public int centerX() { return (minX + maxX) / 2; }
+        public int centerZ() { return (minZ + maxZ) / 2; }
+    }
+
+    public static long pack(int x, int z) {
+        return ((long) x << 32) ^ (z & 0xffffffffL);
+    }
+
+    /** ¿Este punto queda dentro del cerco (con un margen)? */
+    public static boolean inside(Data d, int x, int z, int margin) {
+        return !d.computed || d.half <= 0
+                || (Math.abs(x - d.cx) <= d.half - margin && Math.abs(z - d.cz) <= d.half - margin);
+    }
+
     /** Una estructura planeada. rot: 0 norte, 1 este, 2 sur, 3 oeste (hacia dónde mira su frente). */
     public record Planned(int id, String type, int x, int z, int rot) {
         public int[] size() {
@@ -77,7 +93,7 @@ public final class WorldMap {
         if (d.half <= 0) return;
         var border = level.getWorldBorder();
         border.setCenter(d.cx + 0.5, d.cz + 0.5);
-        border.setSize(2.0 * (d.half + BORDER_BEHIND) + 1);
+        border.setSize(2.0 * (Math.max(d.half, d.reach) + BORDER_BEHIND) + 1);
         LOG.info("Mapa cerrado: centro {} {}, {} bloques de lado (cerco a {} del centro)", d.cx, d.cz, 2 * d.half + 1, d.half);
     }
 
@@ -95,7 +111,7 @@ public final class WorldMap {
         } else if (mode.equals("fijo") || !LostCitiesCompat.active(level)) {
             half = Math.max(64, s.mapa_tamano_fijo / 2);
         } else {
-            half = halfFromCities(level, d.cx, d.cz, s);
+            half = halfFromCities(level, d, s);
         }
         if (half > 0) half = Math.max(s.mapa_tamano_min / 2, Math.min(s.mapa_tamano_max / 2, half));
         d.half = half;
@@ -104,45 +120,42 @@ public final class WorldMap {
         d.setDirty();
     }
 
-    /** Medio lado del cuadro que deja adentro las N ciudades más cercanas con su extensión y el margen. */
-    private static int halfFromCities(ServerLevel level, int sx, int sz, KitConfig.Ajustes s) {
+    /**
+     * Medio lado del cuadro que deja adentro las N ciudades más cercanas, completas, más el margen.
+     * Una "ciudad" es una mancha de chunks de ciudad conectados (se toleran huecos de 1 chunk: avenidas, ríos).
+     */
+    private static int halfFromCities(ServerLevel level, Data d, KitConfig.Ajustes s) {
+        int sx = d.cx, sz = d.cz;
         int wanted = Math.max(1, s.mapa_ciudades);
         int radius = Math.max(64, Math.max(s.radio_busqueda_ciudades, s.mapa_tamano_max / 2) / 16);
         int csx = sx >> 4, csz = sz >> 4;
-        List<int[]> cities = new ArrayList<>();      // {centro x, centro z, alcance en bloques}
-        int step = 4;
+        Set<Long> seen = new HashSet<>();
+        int step = 3;
         outer:
         for (int r = 0; r <= radius; r += step) {
             for (int dx = -r; dx <= r; dx += step)
                 for (int dz = -r; dz <= r; dz += step) {
                     if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
                     int cx = csx + dx, cz = csz + dz;
-                    if (!isCity(level, cx, cz)) continue;
-                    boolean known = false;
-                    for (int[] c : cities) {
-                        long ddx = c[0] - ((cx << 4) + 8), ddz = c[1] - ((cz << 4) + 8);
-                        if (ddx * ddx + ddz * ddz < (long) (c[2] + 128) * (c[2] + 128)) {
-                            known = true;
-                            break;
-                        }
-                    }
-                    if (known) continue;
-                    int[] city = measure(level, cx, cz);
-                    if (city == null) continue;
-                    cities.add(city);
-                    if (cities.size() >= wanted) break outer;
+                    if (seen.contains(net.minecraft.world.level.ChunkPos.asLong(cx, cz)) || !isCity(level, cx, cz)) continue;
+                    City c = blob(level, cx, cz, seen);
+                    if (c == null) continue;
+                    d.cities.add(c);
+                    if (d.cities.size() >= wanted) break outer;
                 }
         }
-        if (cities.isEmpty()) {
+        if (d.cities.isEmpty()) {
             LOG.info("No se encontraron ciudades: mapa de tamaño fijo");
             return Math.max(64, s.mapa_tamano_fijo / 2);
         }
         int half = 0;
-        for (int[] c : cities) {
-            half = Math.max(half, Math.abs(c[0] - sx) + c[2]);
-            half = Math.max(half, Math.abs(c[1] - sz) + c[2]);
+        for (City c : d.cities) {
+            half = Math.max(half, Math.max(Math.abs(c.minX - sx), Math.abs(c.maxX - sx)));
+            half = Math.max(half, Math.max(Math.abs(c.minZ - sz), Math.abs(c.maxZ - sz)));
         }
-        LOG.info("Mapa cerrado: {} ciudades dentro", cities.size());
+        LOG.info("Mapa cerrado: {} ciudades dentro", d.cities.size());
+        int max = s.mapa_tamano_max / 2;
+        if (half + s.mapa_margen > max) LOG.warn("Las ciudades no caben en mapa_tamano_max ({}): el cerco cortará alguna", s.mapa_tamano_max);
         return half + Math.max(0, s.mapa_margen);
     }
 
@@ -151,30 +164,32 @@ public final class WorldMap {
         return c != null && c.city();
     }
 
-    /** Centro y alcance de una ciudad desde uno de sus chunks; null si es muy chica (unos cuantos chunks sueltos). */
-    private static int[] measure(ServerLevel level, int cx, int cz) {
-        int minX = cx, maxX = cx, minZ = cz, maxZ = cz;
-        // caminar en cruz desde el punto hasta salir de la ciudad (huecos de 2 chunks se toleran)
-        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-        for (int[] dd : dirs) {
-            int miss = 0, k = 0, x = cx, z = cz;
-            while (k < 80 && miss <= 2) {
-                k++;
-                x += dd[0];
-                z += dd[1];
-                if (isCity(level, x, z)) {
-                    miss = 0;
-                    minX = Math.min(minX, x);
-                    maxX = Math.max(maxX, x);
-                    minZ = Math.min(minZ, z);
-                    maxZ = Math.max(maxZ, z);
-                } else miss++;
-            }
+    /** Rellena la mancha de ciudad desde un chunk. Null si es muy chica (menos de 12 chunks). */
+    private static City blob(ServerLevel level, int cx, int cz, Set<Long> seen) {
+        java.util.ArrayDeque<long[]> open = new java.util.ArrayDeque<>();
+        open.add(new long[]{cx, cz});
+        seen.add(net.minecraft.world.level.ChunkPos.asLong(cx, cz));
+        int minX = cx, maxX = cx, minZ = cz, maxZ = cz, n = 0;
+        while (!open.isEmpty() && n < 20000) {
+            long[] c = open.poll();
+            n++;
+            int x = (int) c[0], z = (int) c[1];
+            minX = Math.min(minX, x);
+            maxX = Math.max(maxX, x);
+            minZ = Math.min(minZ, z);
+            maxZ = Math.max(maxZ, z);
+            for (int dx = -2; dx <= 2; dx++)
+                for (int dz = -2; dz <= 2; dz++) {
+                    if (Math.abs(dx) + Math.abs(dz) > 2 || (dx == 0 && dz == 0)) continue;
+                    long k = net.minecraft.world.level.ChunkPos.asLong(x + dx, z + dz);
+                    if (seen.contains(k)) continue;
+                    if (!isCity(level, x + dx, z + dz)) continue;
+                    seen.add(k);
+                    open.add(new long[]{x + dx, z + dz});
+                }
         }
-        if ((maxX - minX + 1) * (maxZ - minZ + 1) < 9) return null;
-        int ccx = ((minX + maxX + 1) << 4) / 2, ccz = ((minZ + maxZ + 1) << 4) / 2;
-        int reach = Math.max(maxX - minX + 1, maxZ - minZ + 1) * 8 + 16;
-        return new int[]{ccx, ccz, reach};
+        if (n < 12) return null;
+        return new City(minX << 4, minZ << 4, (maxX << 4) + 15, (maxZ << 4) + 15, n);
     }
 
     // ------------------------------------------------------------------ plan de estructuras
@@ -183,6 +198,20 @@ public final class WorldMap {
         RandomSource r = RandomSource.create(level.getSeed() ^ 0x4D41504CL);
         int id = 0;
         int x0 = d.cx - d.half, x1 = d.cx + d.half, z0 = d.cz - d.half, z1 = d.cz + d.half;
+        // traza del cerco alrededor del agua (ríos: puente; lagos: rodear; mar: por la orilla)
+        if (s.cerco) {
+            FencePlanner fp = new FencePlanner(level);
+            int L = 2 * d.half;
+            fp.side(x0, z0, 1, 0, 0, 1, L);        // norte
+            fp.side(x0, z1, 1, 0, 0, -1, L);       // sur
+            fp.side(x0, z0, 0, 1, 1, 0, L);        // oeste
+            fp.side(x1, z0, 0, 1, -1, 0, L);       // este
+            for (long[] k : fp.skip) d.skip.add(pack((int) k[0], (int) k[1]));
+            d.extra.addAll(fp.extra);
+            for (int[] e : fp.extra) d.reach = Math.max(d.reach, Math.max(Math.abs(e[0] - d.cx), Math.abs(e[1] - d.cz)));
+            for (int[] p : fp.posts) d.planned.add(new Planned(id++, "puesto", p[0] - 6, p[1] - 6, 0));
+            LOG.info("Cerco: {} columnas de desvío o puente", fp.extra.size());
+        }
         // puestos del cerco, por dentro, con el frente hacia afuera
         if (s.cerco) {
             int every = Math.max(64, s.cerco_puesto_cada);
@@ -249,6 +278,23 @@ public final class WorldMap {
     public static final class Data extends SavedData {
         public boolean computed;
         public int cx, cz, half;
+        /** Hasta dónde llega el cerco desviado (lagos rodeados por fuera): el borde lo abarca. */
+        public int reach;
+        public final List<City> cities = new ArrayList<>();
+        /** Columnas de la línea recta sin cerco (las reemplazan desvíos o puentes). */
+        public final Set<Long> skip = new HashSet<>();
+        /** Desvíos y puentes: {x, z, tipo}. */
+        public final List<int[]> extra = new ArrayList<>();
+        private Map<Long, List<int[]>> extraByChunk;
+
+        public List<int[]> extraAt(int chunkX, int chunkZ) {
+            if (extraByChunk == null) {
+                extraByChunk = new HashMap<>();
+                for (int[] e : extra)
+                    extraByChunk.computeIfAbsent(net.minecraft.world.level.ChunkPos.asLong(e[0] >> 4, e[1] >> 4), k -> new ArrayList<>()).add(e);
+            }
+            return extraByChunk.getOrDefault(net.minecraft.world.level.ChunkPos.asLong(chunkX, chunkZ), List.of());
+        }
         public final List<Planned> planned = new ArrayList<>();
         public final Set<Integer> placed = new HashSet<>();
         private Map<Long, List<Planned>> byChunk;
@@ -280,6 +326,14 @@ public final class WorldMap {
                 d.planned.add(new Planned(c.getInt("id"), c.getString("tipo"), c.getInt("x"), c.getInt("z"), c.getInt("rot")));
             }
             for (int i : t.getIntArray("puestas")) d.placed.add(i);
+            d.reach = t.getInt("alcance");
+            for (long k : t.getLongArray("sin_cerco")) d.skip.add(k);
+            int[] ex = t.getIntArray("desvios");
+            for (int i = 0; i + 2 < ex.length; i += 3) d.extra.add(new int[]{ex[i], ex[i + 1], ex[i + 2]});
+            for (Tag e : t.getList("ciudades", Tag.TAG_COMPOUND)) {
+                CompoundTag c = (CompoundTag) e;
+                d.cities.add(new City(c.getInt("x0"), c.getInt("z0"), c.getInt("x1"), c.getInt("z1"), c.getInt("chunks")));
+            }
             return d;
         }
 
@@ -301,6 +355,22 @@ public final class WorldMap {
             }
             t.put("planeadas", l);
             t.putIntArray("puestas", placed.stream().mapToInt(Integer::intValue).toArray());
+            t.putInt("alcance", reach);
+            t.putLongArray("sin_cerco", skip.stream().mapToLong(Long::longValue).toArray());
+            int[] ex = new int[extra.size() * 3];
+            for (int i = 0; i < extra.size(); i++) System.arraycopy(extra.get(i), 0, ex, i * 3, 3);
+            t.putIntArray("desvios", ex);
+            ListTag cl = new ListTag();
+            for (City c : cities) {
+                CompoundTag ct = new CompoundTag();
+                ct.putInt("x0", c.minX);
+                ct.putInt("z0", c.minZ);
+                ct.putInt("x1", c.maxX);
+                ct.putInt("z1", c.maxZ);
+                ct.putInt("chunks", c.chunks);
+                cl.add(ct);
+            }
+            t.put("ciudades", cl);
             return t;
         }
     }

@@ -460,6 +460,25 @@ def main():
         shaped(n + "_escalera", ["L  ", "LL ", "LLL"], {"L": f"{NS}:{n}"}, 4)
         shaped(n + "_losa", ["LLL"], {"L": f"{NS}:{n}"}, 6)
 
+    # versiones reforzadas del cerco: mismos modelos, sin botín ni receta
+    import shutil
+    for base, ref in (("costales", "costales_reforzados"), ("concertina", "concertina_reforzada"),
+                      ("erizo_checo", "erizo_checo_reforzado"), ("caballete_militar", "caballete_militar_reforzado"),
+                      ("malla_ciclonica", "malla_ciclonica_reforzada"), ("malla_puas", "malla_puas_reforzada")):
+        shutil.copy(os.path.join(A, "blockstates", base + ".json"), os.path.join(A, "blockstates", ref + ".json"))
+    state("tablon_reforzado", {"variants": {"": {"model": "minecraft:block/spruce_planks"}}})
+    state("pilote_reforzado", {"variants": {"axis=y": {"model": "minecraft:block/spruce_log"},
+                                            "axis=x": {"model": "minecraft:block/spruce_log_horizontal", "x": 90, "y": 90},
+                                            "axis=z": {"model": "minecraft:block/spruce_log_horizontal", "x": 90}}})
+    lang({"costales_reforzados": ("Costales del cerco", "Quarantine sandbags"),
+          "concertina_reforzada": ("Alambre del cerco", "Quarantine wire"),
+          "erizo_checo_reforzado": ("Erizo checo del cerco", "Quarantine hedgehog"),
+          "caballete_militar_reforzado": ("Caballete del cerco", "Quarantine barrier"),
+          "malla_ciclonica_reforzada": ("Malla del cerco", "Quarantine fence"),
+          "malla_puas_reforzada": ("Malla con púas del cerco", "Quarantine barbed fence"),
+          "tablon_reforzado": ("Tablón del cerco", "Quarantine plank"),
+          "pilote_reforzado": ("Pilote del cerco", "Quarantine pile")})
+
     if "--imagen" in sys.argv:
         out = sys.argv[sys.argv.index("--imagen") + 1]
         keys = list(T)

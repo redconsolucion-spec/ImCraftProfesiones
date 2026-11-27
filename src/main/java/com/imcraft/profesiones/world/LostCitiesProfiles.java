@@ -36,11 +36,17 @@ public final class LostCitiesProfiles {
                 set(p, "PARK_CHANCE", cfg.ciudad_prob_parque, e.getKey());
                 set(p, "OPEN_LOT_PARK_CHANCE", cfg.ciudad_prob_parque_lote, e.getKey());
                 set(p, "FOUNTAIN_CHANCE", cfg.ciudad_prob_fuente, e.getKey());
+                set(p, "CITY_CHANCE", cfg.ciudad_prob_centro, e.getKey());
+                if (cfg.ciudad_radio_min > 0 && cfg.ciudad_radio_max >= cfg.ciudad_radio_min) {
+                    set(p, "CITY_MINRADIUS", cfg.ciudad_radio_min, e.getKey());
+                    set(p, "CITY_MAXRADIUS", cfg.ciudad_radio_max, e.getKey());
+                }
                 if (cfg.ciudad_evitar_follaje) setBool(p, "AVOID_FOLIAGE", true);
                 n++;
             }
-            LOG.info("Perfiles de Lost Cities ajustados ({}): edificio {}, parque {}, fuente {}",
-                    n, cfg.ciudad_prob_edificio, cfg.ciudad_prob_parque, cfg.ciudad_prob_fuente);
+            LOG.info("Perfiles de Lost Cities ajustados ({}): edificio {}, parque {}, fuente {}, centro {}, radio {}-{}",
+                    n, cfg.ciudad_prob_edificio, cfg.ciudad_prob_parque, cfg.ciudad_prob_fuente, cfg.ciudad_prob_centro,
+                    cfg.ciudad_radio_min, cfg.ciudad_radio_max);
         } catch (Throwable t) {
             LOG.warn("No se pudieron ajustar los perfiles de Lost Cities", t);
         }
@@ -53,6 +59,7 @@ public final class LostCitiesProfiles {
             Object old = f.get(profile);
             if (f.getType() == float.class) f.setFloat(profile, (float) value);
             else if (f.getType() == double.class) f.setDouble(profile, value);
+            else if (f.getType() == int.class) f.setInt(profile, (int) Math.round(value));
             else return;
             LOG.debug("Perfil {}: {} {} -> {}", key, name, old, value);
         } catch (NoSuchFieldException ex) {

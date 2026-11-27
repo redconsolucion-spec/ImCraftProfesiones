@@ -98,13 +98,54 @@ public final class CampoPlacer {
         for (int lineZ : new int[]{z0, z1}) {
             if (lineZ < bz0 || lineZ > bz1) continue;
             int out = lineZ == z0 ? -1 : 1;
-            for (int x = Math.max(bx0, x0); x <= Math.min(bx1, x1); x++) column(level, x, lineZ, true, out, x - x0);
+            for (int x = Math.max(bx0, x0); x <= Math.min(bx1, x1); x++)
+                if (!d.skip.contains(WorldMap.pack(x, lineZ))) column(level, x, lineZ, true, out, x - x0);
         }
         for (int lineX : new int[]{x0, x1}) {
             if (lineX < bx0 || lineX > bx1) continue;
             int out = lineX == x0 ? -1 : 1;
-            for (int z = Math.max(bz0, z0); z <= Math.min(bz1, z1); z++) column(level, lineX, z, false, out, z - z0);
+            for (int z = Math.max(bz0, z0); z <= Math.min(bz1, z1); z++)
+                if (!d.skip.contains(WorldMap.pack(lineX, z))) column(level, lineX, z, false, out, z - z0);
         }
+        for (int[] e : d.extraAt(cp.x, cp.z)) {
+            if (e[2] == FencePlanner.LAND) detourColumn(level, e[0], e[1]);
+            else bridgeColumn(level, e[0], e[1], e[2] == FencePlanner.BRIDGE_X);
+        }
+    }
+
+    /** Desvío alrededor de un lago o por la orilla del mar: trinchera de costales con alambre. */
+    private static void detourColumn(ServerLevel level, int x, int z) {
+        BlockPos base = groundAt(level, x, z);
+        if (base == null) return;
+        set(level, base, ModBlocks.COSTALES_R.get().defaultBlockState());
+        set(level, base.above(), ModBlocks.COSTALES_R.get().defaultBlockState());
+        set(level, base.above(2), ModBlocks.CONCERTINA_R.get().defaultBlockState());
+    }
+
+    /** Puente sobre un río: tablón al nivel del agua +1, pilotes cada 4 bloques hasta el fondo, malla con púas. */
+    private static void bridgeColumn(ServerLevel level, int x, int z, boolean alongX) {
+        int sea = level.getSeaLevel();
+        BlockPos deck = new BlockPos(x, sea, z);
+        BlockPos ground = groundAt(level, x, z);
+        if (ground != null && ground.getY() > sea) {
+            // en la orilla: cerco normal sobre tierra
+            detourColumn(level, x, z);
+            return;
+        }
+        level.setBlock(deck, ModBlocks.TABLON_R.get().defaultBlockState(), FLAGS);
+        if (((alongX ? x : z) & 3) == 0) {
+            BlockPos.MutableBlockPos q = deck.below().mutable();
+            for (int k = 0; k < 40 && q.getY() > level.getMinBuildHeight(); k++) {
+                BlockState s = level.getBlockState(q);
+                if (!s.isAir() && s.getFluidState().isEmpty() && !s.canBeReplaced()) break;
+                level.setBlock(q, ModBlocks.PILOTE_R.get().defaultBlockState(), FLAGS);
+                q.move(Direction.DOWN);
+            }
+        }
+        BlockState malla = conn(ModBlocks.MALLA_R.get().defaultBlockState(), alongX);
+        level.setBlock(deck.above(), malla, FLAGS);
+        level.setBlock(deck.above(2), malla, FLAGS);
+        level.setBlock(deck.above(3), conn(ModBlocks.MALLA_PUAS_R.get().defaultBlockState(), alongX), FLAGS);
     }
 
     /**
@@ -115,13 +156,13 @@ public final class CampoPlacer {
         BlockPos base = groundAt(level, x, z);
         if (base == null) return;
         boolean trinchera = (t / SECTION) % 2 == 1;
-        BlockState malla = conn(ModBlocks.MALLA.get().defaultBlockState(), alongX);
-        BlockState puas = conn(ModBlocks.MALLA_PUAS.get().defaultBlockState(), alongX);
+        BlockState malla = conn(ModBlocks.MALLA_R.get().defaultBlockState(), alongX);
+        BlockState puas = conn(ModBlocks.MALLA_PUAS_R.get().defaultBlockState(), alongX);
         Direction outward = alongX ? (out < 0 ? Direction.NORTH : Direction.SOUTH) : (out < 0 ? Direction.WEST : Direction.EAST);
         if (trinchera) {
-            set(level, base, ModBlocks.COSTALES.get().defaultBlockState());
-            set(level, base.above(), ModBlocks.COSTALES.get().defaultBlockState());
-            set(level, base.above(2), ModBlocks.CONCERTINA.get().defaultBlockState()
+            set(level, base, ModBlocks.COSTALES_R.get().defaultBlockState());
+            set(level, base.above(), ModBlocks.COSTALES_R.get().defaultBlockState());
+            set(level, base.above(2), ModBlocks.CONCERTINA_R.get().defaultBlockState()
                     .setValue(HorizontalDirectionalBlock.FACING, alongX ? Direction.NORTH : Direction.EAST));
         } else {
             set(level, base, malla);
@@ -132,17 +173,17 @@ public final class CampoPlacer {
         int ox = alongX ? 0 : out * 3, oz = alongX ? out * 3 : 0;
         if (trinchera && t % 4 == 0) {
             BlockPos p = groundAt(level, x + ox, z + oz);
-            if (p != null) set(level, p, ModBlocks.CABALLETE.get().defaultBlockState()
+            if (p != null) set(level, p, ModBlocks.CABALLETE_R.get().defaultBlockState()
                     .setValue(HorizontalDirectionalBlock.FACING, outward));
         } else if (!trinchera && t % 5 == 2) {
             BlockPos p = groundAt(level, x + ox, z + oz);
-            if (p != null) set(level, p, ModBlocks.ERIZO.get().defaultBlockState()
+            if (p != null) set(level, p, ModBlocks.ERIZO_R.get().defaultBlockState()
                     .setValue(HorizontalDirectionalBlock.FACING, outward));
         }
         // rollo de alambre en el suelo de afuera, corrido
         int wx = alongX ? 0 : out * 5, wz = alongX ? out * 5 : 0;
         BlockPos w = groundAt(level, x + wx, z + wz);
-        if (w != null && t % 7 != 0) set(level, w, ModBlocks.CONCERTINA.get().defaultBlockState()
+        if (w != null && t % 7 != 0) set(level, w, ModBlocks.CONCERTINA_R.get().defaultBlockState()
                 .setValue(HorizontalDirectionalBlock.FACING, alongX ? Direction.NORTH : Direction.EAST));
     }
 
@@ -202,7 +243,7 @@ public final class CampoPlacer {
             BlockPos top = new BlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1, z);
             if (!level.getBlockState(top).getFluidState().isEmpty()) water++;
         }
-        if (water > 8 && !p.type().equals("puesto")) {
+        if (water > (p.type().equals("puesto") ? 3 : 8)) {
             LOG.debug("{} en {} {} sobre agua: no se pone", p.type(), p.x(), p.z());
             return;
         }
