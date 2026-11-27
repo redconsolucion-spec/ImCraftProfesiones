@@ -171,6 +171,8 @@
   - Los cascos también sirven para otras cosas.
 - **6, Supervivencia avanzada.**
 - **7, Ambiente.**
+  - **Niebla tóxica en el borde (después de las pruebas del mapa):** desde ~150 bloques antes del cerco la niebla se vuelve verdosa y se cierra justo después de la malla (solo cliente; el cliente ya conoce el borde). Partículas tipo esporas cerca del cerco, aviso "Zona de cuarentena" y sonido opcional.
+  - **Afuera del borde, solo terreno sencillo:** en chunks fuera del cerco no poner estructuras nuestras, vehículos ni muebles. (Más adelante, opcional: que Lost Cities no ponga ciudades afuera; requiere meterse en su código interno.)
 - **Gráficos y clima:** solo instalar mods. La PC de juego tiene una RTX 3050 de 8 GB; la otra es de oficina, para pruebas.
 
 ## 8. Datos técnicos útiles
