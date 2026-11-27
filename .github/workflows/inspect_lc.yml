@@ -1,0 +1,26 @@
+name: Inspeccionar Lost Cities
+on: workflow_dispatch
+jobs:
+  lc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - name: Bajar y revisar
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse
+          UA={"User-Agent":"imcraftprof-inspect/1.0"}
+          def get(u): return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read()
+          F="?loaders="+urllib.parse.quote('["forge"]')+"&game_versions="+urllib.parse.quote('["1.20.1"]')
+          vs=json.loads(get("https://api.modrinth.com/v2/project/the-lost-cities/version"+F))
+          v=vs[0]; f=[x for x in v["files"] if x["primary"]][0]
+          print("LC", v["version_number"]); open("lc.jar","wb").write(get(f["url"]))
+          PY
+          mkdir x && cd x && unzip -q ../lc.jar
+          echo "=== archivos de perfiles"; find . -iname "*profile*" | head -50
+          for f in $(find . -iname "*.json" -path "*profile*" | head -40); do echo "--- $f"; cat "$f"; echo; done
+          echo "=== clases"; find . -name "*.class" | grep -iE "profile|ILost|api/" | head -60
+          for c in $(find . -name "LostCityProfile.class" -o -name "ILostChunkInfo.class" -o -name "ILostCityInformation.class" -o -name "ILostCities.class" -o -name "LostCityConfiguration.class" -o -name "ProfileSetup.class" -o -name "Config.class" | head); do echo "===== $c"; javap -p "$c" | head -200; done
+          echo "=== strings de perfil"; for c in $(find . -name "LostCityProfile.class"); do javap -p -c -constants "$c" | grep -oE 'String [A-Za-z_]+' | sort -u | head -300; done
+          echo "=== uso de buildingChance / park"; grep -rl -a -iE "buildingChance|parkChance|BUILDING_CHANCE" . | head
