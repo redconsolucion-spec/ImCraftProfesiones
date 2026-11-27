@@ -78,6 +78,7 @@ public final class TreeCleaner {
         int mushrooms = removeMushrooms(level, cp);
         if (!info.building() && isPark(level, cp)) {
             sweepFloating(level, cp);   // en parques solo se quitan hojas que quedaron flotando
+            leftovers(level, cp);
             return true;
         }
 
@@ -91,12 +92,14 @@ public final class TreeCleaner {
                     BlockState s = level.getBlockState(p.set(x, y, z));
                     if (!isNaturalLog(s)) continue;
                     BlockState below = level.getBlockState(p.set(x, y - 1, z));
-                    if (!below.is(BlockTags.DIRT)) continue;
+                    if (!below.is(BlockTags.DIRT) && !below.is(Blocks.MANGROVE_ROOTS) && !below.is(Blocks.MUDDY_MANGROVE_ROOTS)
+                            && !below.is(Blocks.MUD)) continue;
                     if (removeTree(level, new BlockPos(x, y, z), s.getBlock())) removed++;
                     break;
                 }
             }
         int floating = sweepFloating(level, cp);
+        floating += leftovers(level, cp);
         if (removed + floating + mushrooms > 0)
             LOG.debug("Chunk {}: {} árboles, {} hongos y {} hojas sueltas quitados", cp, removed, mushrooms, floating);
         return true;
@@ -160,6 +163,86 @@ public final class TreeCleaner {
                         removed++;
                     }
         return removed;
+    }
+
+    /** Cosas que cuelgan o se apoyan en un árbol: si ya no tienen de dónde agarrarse se quitan. */
+    private static boolean attached(BlockState s) {
+        Block b = s.getBlock();
+        return b instanceof net.minecraft.world.level.block.VineBlock
+                || b instanceof net.minecraft.world.level.block.CocoaBlock
+                || b instanceof net.minecraft.world.level.block.MultifaceBlock          // liquen brillante
+                || b instanceof net.minecraft.world.level.block.HangingRootsBlock
+                || b instanceof net.minecraft.world.level.block.MangrovePropaguleBlock
+                || b instanceof net.minecraft.world.level.block.SnowLayerBlock
+                || b instanceof net.minecraft.world.level.block.CarpetBlock              // alfombra de musgo sobre hojas
+                || b instanceof net.minecraft.world.level.block.SporeBlossomBlock
+                || s.is(Blocks.CAVE_VINES) || s.is(Blocks.CAVE_VINES_PLANT)
+                || s.is(Blocks.WEEPING_VINES) || s.is(Blocks.WEEPING_VINES_PLANT);
+    }
+
+    /**
+     * Restos del árbol quitado: lianas colgando, cacao, propágulos y raíces de mangle, nieve o musgo encima de
+     * hojas que ya no están, nidos de abejas, y bambú (nunca es de diseño; las macetas de bambú son otro bloque).
+     * Se repasa de arriba hacia abajo hasta que nada cambie, porque al quitar una liana se cae la de abajo.
+     */
+    private static int leftovers(ServerLevel level, ChunkPos cp) {
+        int removed = 0;
+        int y0 = Math.max(level.getMinBuildHeight() + 1, level.getSeaLevel() - 16);
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int pass = 0; pass < 12; pass++) {
+            int changed = 0;
+            for (int x = cp.getMinBlockX(); x <= cp.getMaxBlockX(); x++)
+                for (int z = cp.getMinBlockZ(); z <= cp.getMaxBlockZ(); z++) {
+                    int top = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
+                    for (int y = top; y >= y0; y--) {
+                        BlockState s = level.getBlockState(p.set(x, y, z));
+                        if (s.isAir()) continue;
+                        boolean drop = false;
+                        if (s.is(Blocks.BAMBOO) || s.is(Blocks.BAMBOO_SAPLING)
+                                || s.is(Blocks.MANGROVE_ROOTS) || s.is(Blocks.MUDDY_MANGROVE_ROOTS)) {
+                            drop = pass == 0;
+                        } else if (s.is(Blocks.BEE_NEST)) {
+                            drop = !nextToLog(level, p);   // nido que se quedó sin su árbol
+                        } else if (attached(s) && !s.canSurvive(level, p)) {
+                            drop = true;
+                        } else if (s.getBlock() instanceof net.minecraft.world.level.block.VineBlock && !vineHolds(level, p)) {
+                            drop = true;
+                        }
+                        if (drop) {
+                            level.setBlock(p, Blocks.AIR.defaultBlockState(), FLAGS);
+                            changed++;
+                        }
+                    }
+                }
+            removed += changed;
+            if (changed == 0) break;
+        }
+        return removed;
+    }
+
+    /** Una liana se sostiene si toca un bloque sólido u hojas con tronco, o cuelga de otra liana que sí se sostiene. */
+    private static boolean vineHolds(ServerLevel level, BlockPos pos) {
+        BlockPos.MutableBlockPos q = pos.mutable();
+        for (int i = 0; i < 64; i++) {
+            BlockState s = level.getBlockState(q);
+            if (!(s.getBlock() instanceof net.minecraft.world.level.block.VineBlock)) return false;
+            for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values()) {
+                if (d == net.minecraft.core.Direction.DOWN) continue;
+                BlockPos n = q.relative(d);
+                BlockState ns = level.getBlockState(n);
+                // las hojas que quedan ya pasaron por sweepFloating: tienen tronco y sí sostienen
+                if (!(ns.getBlock() instanceof net.minecraft.world.level.block.VineBlock)
+                        && (ns.getBlock() instanceof LeavesBlock || ns.isFaceSturdy(level, n, d.getOpposite()))) return true;
+            }
+            q.move(net.minecraft.core.Direction.UP);
+        }
+        return false;
+    }
+
+    private static boolean nextToLog(ServerLevel level, BlockPos pos) {
+        for (net.minecraft.core.Direction d : net.minecraft.core.Direction.values())
+            if (level.getBlockState(pos.relative(d)).is(BlockTags.LOGS)) return true;
+        return false;
     }
 
     private static boolean mushroomPart(BlockState s) {
