@@ -46,7 +46,8 @@ public final class ZoneZombies {
     public static void onFinalize(MobSpawnEvent.FinalizeSpawn event) {
         if (!(event.getEntity() instanceof Zombie)) return;
         if (event.getSpawnType() != MobSpawnType.NATURAL && event.getSpawnType() != MobSpawnType.CHUNK_GENERATION) return;
-        if (!(event.getLevel().getLevel() instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD) return;
+        ServerLevel level = event.getLevel().getLevel();
+        if (level.dimension() != Level.OVERWORLD) return;
         KitConfig.Ajustes s = KitConfig.settings();
         if (!s.zombies_por_zona) return;
         BlockPos p = event.getEntity().blockPosition();

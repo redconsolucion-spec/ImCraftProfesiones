@@ -98,8 +98,8 @@ public final class LostCitiesCompat {
             Object type = call(ci, "getBuildingType");
             float radius = 0;
             if (city) {
-                Object info = call(ci, "getCityInfo");
-                Object r = info == null ? null : call(info, "getCityRadius");
+                Object cityInfo = call(ci, "getCityInfo");
+                Object r = cityInfo == null ? null : call(cityInfo, "getCityRadius");
                 if (r instanceof Number n) radius = n.floatValue();
             }
             return new Chunk(city, floors, cellars, type == null ? "" : type.toString(), radius);
