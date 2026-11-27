@@ -1,0 +1,462 @@
+2026-11-27 02:18:03,753 main WARN Advanced terminal features are not available in this environment
+[02:18:03] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.forgeVersion, 47.4.28, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, nogui]
+[02:18:03] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1020-azure
+[02:18:04] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /home/runner/work/ImCraftProfesiones/ImCraftProfesiones/srv/config/fml.toml is not correct. Correcting
+[02:18:04] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[02:18:04] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[02:18:04] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[02:18:04] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[02:18:04] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[02:18:04] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/home/runner/work/ImCraftProfesiones/ImCraftProfesiones/srv/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%2365!/ Service=ModLauncher Env=SERVER
+[02:18:04] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/work/ImCraftProfesiones/ImCraftProfesiones/srv/libraries/net/minecraftforge/fmlcore/1.20.1-47.4.28/fmlcore-1.20.1-47.4.28.jar is missing mods.toml file
+[02:18:04] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/work/ImCraftProfesiones/ImCraftProfesiones/srv/libraries/net/minecraftforge/javafmllanguage/1.20.1-47.4.28/javafmllanguage-1.20.1-47.4.28.jar is missing mods.toml file
+[02:18:04] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/work/ImCraftProfesiones/ImCraftProfesiones/srv/libraries/net/minecraftforge/lowcodelanguage/1.20.1-47.4.28/lowcodelanguage-1.20.1-47.4.28.jar is missing mods.toml file
+[02:18:04] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file /home/runner/work/ImCraftProfesiones/ImCraftProfesiones/srv/libraries/net/minecraftforge/mclanguage/1.20.1-47.4.28/mclanguage-1.20.1-47.4.28.jar is missing mods.toml file
+[02:18:04] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: Found 1 dependencies adding them to mods collection
+[02:18:06] [main/INFO] [mixin/]: Compatibility level set to JAVA_17
+[02:18:06] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[02:18:13] [main/WARN] [mixin/]: @Inject(@At("INVOKE_ASSIGN")) Shift.BY=2 on refurbished_furniture.common.mixins.json:LevelChunkMixin::handler$zzd000$refurbishedFurniture$AfterRemoveBlockEntity exceeds the maximum allowed value: 0. Increase the value of maxShiftBy to suppress this warning.
+[02:18:15] [modloading-worker-0/INFO] [lostcities/]: Creating standard profiles into 'config/lostcities/profiles'
+[02:18:15] [modloading-worker-0/INFO] [lostcities/]: Reading existing profiles from 'config/lostcities/profiles'
+[02:18:15] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.28, for MC 1.20.1 with MCP 20230612.114412
+[02:18:15] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.4.28 Initialized
+[02:18:16] [modloading-worker-0/INFO] [co.im.pr.ImcraftProfesiones/]: ImCraft Profesiones cargado
+[02:18:17] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/ImCraftProfesiones/ImCraftProfesiones/srv/config/lostcities/common.toml is not correct. Correcting
+[02:18:17] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key profiles was corrected from null to its default, SimpleCommentedConfig:{}. 
+[02:18:17] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key profiles.dimensionsWithProfiles was corrected from null to its default, [lostcities:lostcity=biosphere, lostworlds:abyss=biosphere_caves]. 
+[02:18:17] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key profiles.optimizedHeightmap was corrected from null to its default, false. 
+[02:18:17] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key profiles.heightSampleSize was corrected from null to its default, 3. 
+[02:18:17] [main/INFO] [Framework/SYNCED_ENTITY_DATA]: Registered synced data key refurbished_furniture:lock_yaw for refurbished_furniture:seat
+[02:18:17] [modloading-worker-0/INFO] [imcraftprof/lostcities/]: API de Lost Cities lista
+[02:18:17] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[02:18:18] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: UP_TO_DATE Current: 47.4.28 Target: null
+[02:18:18] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [refurbished_furniture] Starting version check at https://mrcrayfish.com/api/mod_update/forge/refurbished_furniture
+[02:18:18] [Forge Version Check/WARN] [ne.mi.fm.VersionChecker/]: Failed to process update information
+com.google.gson.JsonSyntaxException: java.lang.IllegalStateException: Expected BEGIN_OBJECT but was STRING at line 1 column 1 path $
+	at com.google.gson.Gson.fromJson(Gson.java:1226) ~[gson-2.10.jar%2372!/:?] {}
+	at com.google.gson.Gson.fromJson(Gson.java:1124) ~[gson-2.10.jar%2372!/:?] {}
+	at com.google.gson.Gson.fromJson(Gson.java:1034) ~[gson-2.10.jar%2372!/:?] {}
+	at com.google.gson.Gson.fromJson(Gson.java:969) ~[gson-2.10.jar%2372!/:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.process(VersionChecker.java:186) ~[fmlcore-1.20.1-47.4.28.jar%23114!/:?] {}
+	at java.lang.Iterable.forEach(Iterable.java:75) ~[?:?] {}
+	at net.minecraftforge.fml.VersionChecker$1.run(VersionChecker.java:117) ~[fmlcore-1.20.1-47.4.28.jar%23114!/:?] {}
+Caused by: java.lang.IllegalStateException: Expected BEGIN_OBJECT but was STRING at line 1 column 1 path $
+	at com.google.gson.stream.JsonReader.beginObject(JsonReader.java:393) ~[gson-2.10.jar%2372!/:?] {}
+	at com.google.gson.internal.bind.MapTypeAdapterFactory$Adapter.read(MapTypeAdapterFactory.java:182) ~[gson-2.10.jar%2372!/:?] {}
+	at com.google.gson.internal.bind.MapTypeAdapterFactory$Adapter.read(MapTypeAdapterFactory.java:144) ~[gson-2.10.jar%2372!/:?] {}
+	at com.google.gson.Gson.fromJson(Gson.java:1214) ~[gson-2.10.jar%2372!/:?] {}
+	... 6 more
+[02:18:20] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[02:18:20] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/ImCraftProfesiones/ImCraftProfesiones/srv/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23113!/assets/.mcassetsroot' uses unexpected schema
+[02:18:20] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/ImCraftProfesiones/ImCraftProfesiones/srv/libraries/net/minecraft/server/1.20.1-20230612.114412/server-1.20.1-20230612.114412-srg.jar%23113!/data/.mcassetsroot' uses unexpected schema
+[02:18:20] [main/INFO] [co.im.pr.ImcraftProfesiones/]: Paquete de ciudades de ImCraft registrado (prioridad alta)
+[02:18:20] [main/INFO] [minecraft/MinecraftServer]: Found new data pack file/imcraft_terreno, loading it automatically
+[02:18:20] [main/INFO] [minecraft/MinecraftServer]: Found new data pack file/lcmt.zip, loading it automatically
+[02:18:20] [main/INFO] [minecraft/MinecraftServer]: Found new data pack imcraftprof_ciudades, loading it automatically
+[02:18:24] [main/INFO] [minecraft/RecipeManager]: Loaded 19 recipes
+[02:18:24] [main/INFO] [minecraft/AdvancementList]: Loaded 2002 advancements
+[02:18:25] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.20.1
+[02:18:25] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[02:18:25] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[02:18:25] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[02:18:25] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[02:18:25] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[02:18:26] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[02:18:26] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[02:18:26] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[02:18:26] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[02:18:26] [Server thread/INFO] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Loading default config file from path /home/runner/work/ImCraftProfesiones/ImCraftProfesiones/srv/defaultconfigs/lostcities-server.toml
+[02:18:26] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./world/serverconfig/lostcities-server.toml is not correct. Correcting
+[02:18:26] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key profiles.specialBedBlock was corrected from null to its default, minecraft:diamond_block. 
+[02:18:26] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key profiles.todoQueueSize was corrected from null to its default, 20. 
+[02:18:26] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key profiles.forceSaplingGrowth was corrected from null to its default, true. 
+[02:18:26] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key profiles.cacheCleanupSeconds was corrected from null to its default, 300. 
+[02:18:26] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key profiles.avoidStructures was corrected from null to its default, [minecraft:mansion, minecraft:jungle_pyramid, minecraft:desert_pyramid, minecraft:igloo, minecraft:swamp_huts, minecraft:pillager_outpost]. 
+[02:18:26] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key profiles.avoidStructuresAdjacent was corrected from null to its default, false. 
+[02:18:26] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key profiles.avoidVillagesAdjacent was corrected from null to its default, false. 
+[02:18:26] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key profiles.avoidVillages was corrected from null to its default, true. 
+[02:18:26] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key profiles.avoidFlattening was corrected from null to its default, true. 
+[02:18:26] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./world/serverconfig/forge-server.toml is not correct. Correcting
+[02:18:26] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[02:18:26] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[02:18:26] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[02:18:26] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[02:18:26] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[02:18:26] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[02:18:26] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[02:18:26] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[02:18:26] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.useItemWithDurationZero was corrected from null to its default, false. 
+[02:18:26] [Server thread/INFO] [ne.mi.fm.co.ConfigFileTypeHandler/CONFIG]: Loading default config file from path /home/runner/work/ImCraftProfesiones/ImCraftProfesiones/srv/defaultconfigs/vehicle_restored-server.toml
+[02:18:26] [Server thread/INFO] [Framework/]: Loading server configs...
+[02:18:26] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[02:18:57] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[02:18:58] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:18:58] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:18:58] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:18:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:18:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:03] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:03] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:06] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:06] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:09] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:12] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:14] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:16] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:16] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:17] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:17] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:18] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:18] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:20] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:21] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:22] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:22] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:24] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:25] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:25] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:26] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:26] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:27] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:27] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:29] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:30] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:31] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:32] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:32] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:33] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:33] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:34] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:34] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:35] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:36] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:37] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:38] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:38] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:39] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:39] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:40] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:41] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:42] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:43] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:43] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:44] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:45] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:45] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:46] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:46] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:47] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:48] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:48] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:49] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:50] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:50] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:52] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:52] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:53] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:54] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:55] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:55] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:56] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:57] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:58] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:58] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:19:59] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:20:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:20:00] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:20:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:20:01] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:20:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:20:02] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:20:03] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:20:03] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:20:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:20:04] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:20:05] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:20:06] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:20:06] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:20:06] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[02:20:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 37%
+[02:20:07] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 37%
+[02:20:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 42%
+[02:20:08] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 71%
+[02:20:10] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 72845 ms
+[02:20:10] [Server thread/INFO] [minecraft/DedicatedServer]: Done (104.459s)! For help, type "help"
+[02:20:10] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[02:20:12] [Server thread/INFO] [minecraft/MinecraftServer]: Hoy es el día 1. Agua: ?. Luz: ?
+[02:20:12] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2180ms or 43 ticks behind
+[02:20:19] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:policia en -504, -56 (a 507 bloques)
+[02:20:24] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:hospital_chico en -568, 728 (a 923 bloques)
+[02:20:26] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:libreria en -456, 648 (a 792 bloques)
+[02:20:26] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:videoclub en -328, -376 (a 499 bloques)
+[02:20:27] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:ferreteria en -344, 40 (a 346 bloques)
+[02:20:28] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:armas en -648, 40 (a 649 bloques)
+[02:20:29] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:bar en 360, 136 (a 384 bloques)
+[02:20:35] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:hospital_grande00 en -872, -856 (a 1222 bloques)
+[02:20:35] [Server thread/INFO] [imcraftprof/vehiculos/]: Vehículos abandonados colocados: 1 (último off_roader en BlockPos{x=-87, y=73, z=-92})
+[02:20:35] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:bomberos00 en 328, -200 (a 384 bloques)
+[02:20:36] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:gasolinera00 en -88, 168 (a 189 bloques)
+[02:20:36] [Server thread/INFO] [imcraftprof/servicios/]: Este mundo pierde el agua el día 14 y la luz el día 19
+[02:20:36] [Server thread/INFO] [imcraftprof/servicios/]: Luz con servicio (día 1)
+[02:20:36] [Server thread/INFO] [imcraftprof/servicios/]: Agua con servicio (día 1)
+[02:20:36] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:20:36] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:20:36] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:20:36] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:supermercado00 en 248, 200 (a 317 bloques)
+[02:20:38] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:escuela00 en 392, -536 (a 664 bloques)
+[02:20:38] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:iglesia00 en -216, 104 (a 239 bloques)
+[02:20:39] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:motel00 en -152, -72 (a 168 bloques)
+[02:20:39] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:carcel00 en 296, -360 (a 466 bloques)
+[02:20:40] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:reten00 en -104, -88 (a 136 bloques)
+[02:20:41] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:granja00 en -392, 232 (a 455 bloques)
+[02:20:41] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:casa_chica en 392, 136 (a 414 bloques)
+[02:20:42] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:casa_dos_pisos en -200, -88 (a 219 bloques)
+[02:20:42] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 14193ms or 283 ticks behind
+[02:20:42] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:casa_cochera en -104, 8 (a 104 bloques)
+[02:20:43] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:departamentos en -8, -200 (a 200 bloques)
+[02:20:43] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:vecindad00 en 232, 248 (a 338 bloques)
+[02:20:44] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:tiendita en 504, 280 (a 575 bloques)
+[02:20:47] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:farmacia en -440, 712 (a 836 bloques)
+[02:20:48] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:panaderia en -568, -296 (a 641 bloques)
+[02:20:48] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:fonda en -136, -120 (a 182 bloques)
+[02:20:49] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:papeleria en -376, -168 (a 412 bloques)
+[02:20:49] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:lavanderia en -280, -72 (a 289 bloques)
+[02:20:50] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:taller00 en -136, -184 (a 229 bloques)
+[02:20:50] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:bodega00 en -104, 104 (a 147 bloques)
+[02:20:51] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:banco en -184, -264 (a 322 bloques)
+[02:20:51] [Server thread/INFO] [minecraft/MinecraftServer]: imcraftprof:oficinas en -280, 8 (a 280 bloques)
+[02:20:58] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-33, -5] chunks in minecraft:overworld from [-33, -5] to [-31, -3] to be force loaded
+[02:21:02] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:21:03] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 6386ms or 127 ticks behind
+[02:21:23] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-37, 44] chunks in minecraft:overworld from [-37, 44] to [-35, 46] to be force loaded
+[02:21:27] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 8617ms or 172 ticks behind
+[02:21:47] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-30, 39] chunks in minecraft:overworld from [-30, 39] to [-28, 41] to be force loaded
+[02:21:47] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4944ms or 98 ticks behind
+[02:22:13] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-22, -25] chunks in minecraft:overworld from [-22, -25] to [-20, -23] to be force loaded
+[02:22:13] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 6727ms or 134 ticks behind
+[02:22:36] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-23, 1] chunks in minecraft:overworld from [-23, 1] to [-21, 3] to be force loaded
+[02:22:36] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4744ms or 94 ticks behind
+[02:23:02] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-42, 1] chunks in minecraft:overworld from [-42, 1] to [-40, 3] to be force loaded
+[02:23:02] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 5267ms or 105 ticks behind
+[02:23:04] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:23:27] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [21, 7] chunks in minecraft:overworld from [21, 7] to [23, 9] to be force loaded
+[02:23:27] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 5348ms or 106 ticks behind
+[02:23:30] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:23:56] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-56, -55] chunks in minecraft:overworld from [-56, -55] to [-53, -52] to be force loaded
+[02:23:56] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 8959ms or 179 ticks behind
+[02:23:56] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:23:56] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:23:56] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:23:56] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:24:19] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [19, -14] chunks in minecraft:overworld from [19, -14] to [22, -11] to be force loaded
+[02:24:19] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 7641ms or 152 ticks behind
+[02:24:39] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-7, 9] chunks in minecraft:overworld from [-7, 9] to [-4, 12] to be force loaded
+[02:24:39] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2309ms or 46 ticks behind
+[02:25:08] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [14, 11] chunks in minecraft:overworld from [14, 11] to [17, 14] to be force loaded
+[02:25:08] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 6637ms or 132 ticks behind
+[02:25:08] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:25:08] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:25:08] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:25:08] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:25:08] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:25:08] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:25:36] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [23, -35] chunks in minecraft:overworld from [23, -35] to [26, -32] to be force loaded
+[02:25:36] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=401, y=73, z=-540} but found not block entity block Block{minecraft:smooth_sandstone} at location
+[02:25:36] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:smooth_sandstone} but failed at location BlockPos{x=401, y=73, z=-540}
+[02:25:36] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 9221ms or 184 ticks behind
+[02:25:55] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-15, 5] chunks in minecraft:overworld from [-15, 5] to [-12, 8] to be force loaded
+[02:25:55] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3083ms or 61 ticks behind
+[02:26:17] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-11, -6] chunks in minecraft:overworld from [-11, -6] to [-8, -3] to be force loaded
+[02:26:48] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [17, -24] chunks in minecraft:overworld from [17, -24] to [20, -21] to be force loaded
+[02:26:48] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 6887ms or 137 ticks behind
+[02:27:07] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-8, -7] chunks in minecraft:overworld from [-8, -7] to [-5, -4] to be force loaded
+[02:27:41] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-26, 13] chunks in minecraft:overworld from [-26, 13] to [-23, 16] to be force loaded
+[02:27:41] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 9214ms or 184 ticks behind
+[02:27:41] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:27:57] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [24, 7] chunks in minecraft:overworld from [23, 7] to [25, 9] to be force loaded
+[02:28:00] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2649ms or 52 ticks behind
+[02:28:23] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-14, -7] chunks in minecraft:overworld from [-14, -7] to [-12, -5] to be force loaded
+[02:28:23] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:28:24] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2133ms or 42 ticks behind
+[02:28:47] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-8, -1] chunks in minecraft:overworld from [-8, -1] to [-6, 1] to be force loaded
+[02:29:15] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-2, -14] chunks in minecraft:overworld from [-2, -14] to [0, -12] to be force loaded
+[02:29:15] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3112ms or 62 ticks behind
+[02:29:16] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:29:16] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:29:16] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:29:16] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:29:38] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [13, 14] chunks in minecraft:overworld from [13, 14] to [16, 17] to be force loaded
+[02:30:06] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [30, 16] chunks in minecraft:overworld from [30, 16] to [32, 18] to be force loaded
+[02:30:06] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4890ms or 97 ticks behind
+[02:30:09] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:30:09] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:30:09] [Server thread/WARN] [minecraft/LootTable]: Tried to over-fill a container
+[02:30:28] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-29, 43] chunks in minecraft:overworld from [-29, 43] to [-27, 45] to be force loaded
+[02:30:29] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2751ms or 55 ticks behind
+[02:30:30] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-407, y=54, z=760} but found not block entity block Block{minecraft:rail}[shape=east_west,waterlogged=false] at location
+[02:30:30] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:rail}[shape=east_west,waterlogged=false] but failed at location BlockPos{x=-407, y=54, z=760}
+[02:30:30] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-409, y=54, z=760} but found not block entity block Block{minecraft:powered_rail}[powered=true,shape=east_west,waterlogged=false] at location
+[02:30:30] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:powered_rail}[powered=true,shape=east_west,waterlogged=false] but failed at location BlockPos{x=-409, y=54, z=760}
+[02:30:30] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-403, y=73, z=763} but found not block entity block Block{minecraft:glass} at location
+[02:30:30] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:glass} but failed at location BlockPos{x=-403, y=73, z=763}
+[02:30:30] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-403, y=73, z=765} but found not block entity block Block{minecraft:dark_oak_planks} at location
+[02:30:30] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:dark_oak_planks} but failed at location BlockPos{x=-403, y=73, z=765}
+[02:30:30] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-404, y=73, z=765} but found not block entity block Block{minecraft:air} at location
+[02:30:30] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-404, y=73, z=765}
+[02:30:30] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-403, y=74, z=763} but found not block entity block Block{minecraft:glass} at location
+[02:30:30] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:glass} but failed at location BlockPos{x=-403, y=74, z=763}
+[02:30:30] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-414, y=74, z=765} but found not block entity block Block{minecraft:air} at location
+[02:30:30] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-414, y=74, z=765}
+[02:30:56] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-37, -20] chunks in minecraft:overworld from [-37, -20] to [-35, -18] to be force loaded
+[02:30:56] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4455ms or 89 ticks behind
+[02:31:17] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-10, -9] chunks in minecraft:overworld from [-10, -9] to [-8, -7] to be force loaded
+[02:31:46] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-25, -12] chunks in minecraft:overworld from [-25, -12] to [-23, -10] to be force loaded
+[02:31:46] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4655ms or 93 ticks behind
+[02:32:07] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-19, -6] chunks in minecraft:overworld from [-19, -6] to [-17, -4] to be force loaded
+[02:32:34] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-10, -13] chunks in minecraft:overworld from [-10, -13] to [-7, -10] to be force loaded
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-116, y=73, z=-179} but found not block entity block Block{minecraft:gray_concrete} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:gray_concrete} but failed at location BlockPos{x=-116, y=73, z=-179}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-117, y=73, z=-179} but found not block entity block Block{minecraft:gray_concrete} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:gray_concrete} but failed at location BlockPos{x=-117, y=73, z=-179}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-118, y=73, z=-179} but found not block entity block Block{minecraft:air} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-118, y=73, z=-179}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-119, y=73, z=-179} but found not block entity block Block{minecraft:air} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-119, y=73, z=-179}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-120, y=73, z=-179} but found not block entity block Block{minecraft:air} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-120, y=73, z=-179}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-121, y=73, z=-179} but found not block entity block Block{minecraft:gray_concrete} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:gray_concrete} but failed at location BlockPos{x=-121, y=73, z=-179}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-122, y=73, z=-179} but found not block entity block Block{minecraft:gray_concrete} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:gray_concrete} but failed at location BlockPos{x=-122, y=73, z=-179}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-124, y=73, z=-179} but found not block entity block Block{minecraft:gray_concrete} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:gray_concrete} but failed at location BlockPos{x=-124, y=73, z=-179}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-125, y=73, z=-179} but found not block entity block Block{minecraft:gray_concrete} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:gray_concrete} but failed at location BlockPos{x=-125, y=73, z=-179}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-126, y=73, z=-179} but found not block entity block Block{minecraft:gray_concrete} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:gray_concrete} but failed at location BlockPos{x=-126, y=73, z=-179}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-127, y=73, z=-179} but found not block entity block Block{minecraft:air} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-127, y=73, z=-179}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-115, y=73, z=-181} but found not block entity block Block{minecraft:air} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-115, y=73, z=-181}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-117, y=73, z=-182} but found not block entity block Block{minecraft:air} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-117, y=73, z=-182}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-118, y=73, z=-182} but found not block entity block Block{minecraft:air} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-118, y=73, z=-182}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-119, y=73, z=-182} but found not block entity block Block{minecraft:air} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-119, y=73, z=-182}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-120, y=73, z=-182} but found not block entity block Block{minecraft:air} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-120, y=73, z=-182}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-115, y=73, z=-189} but found not block entity block Block{minecraft:air} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-115, y=73, z=-189}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-116, y=74, z=-179} but found not block entity block Block{minecraft:glass} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:glass} but failed at location BlockPos{x=-116, y=74, z=-179}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-117, y=74, z=-179} but found not block entity block Block{minecraft:gray_concrete} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:gray_concrete} but failed at location BlockPos{x=-117, y=74, z=-179}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-118, y=74, z=-179} but found not block entity block Block{minecraft:air} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-118, y=74, z=-179}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-119, y=74, z=-179} but found not block entity block Block{minecraft:air} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-119, y=74, z=-179}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-120, y=74, z=-179} but found not block entity block Block{minecraft:air} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=-120, y=74, z=-179}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-121, y=74, z=-179} but found not block entity block Block{minecraft:glass} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:glass} but failed at location BlockPos{x=-121, y=74, z=-179}
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=-122, y=74, z=-179} but found not block entity block Block{minecraft:glass} at location
+[02:32:34] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:glass} but failed at location BlockPos{x=-122, y=74, z=-179}
+[02:32:34] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2053ms or 41 ticks behind
+[02:32:57] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-8, 5] chunks in minecraft:overworld from [-8, 5] to [-5, 8] to be force loaded
+[02:33:25] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-13, -18] chunks in minecraft:overworld from [-13, -18] to [-11, -16] to be force loaded
+[02:33:25] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3408ms or 68 ticks behind
+[02:33:47] [Server thread/INFO] [minecraft/MinecraftServer]: Marked [-19, -1] chunks in minecraft:overworld from [-19, -1] to [-17, 1] to be force loaded
+[02:34:42] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed, count: 4
+[02:34:43] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed, count: 1
+[02:34:44] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed, count: 7
+[02:34:45] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed, count: 1
+[02:34:46] [Server thread/INFO] [minecraft/MinecraftServer]: Test failed
+[02:34:47] [Server thread/INFO] [minecraft/MinecraftServer]: Test failed
+[02:34:48] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed, count: 6
+[02:34:49] [Server thread/INFO] [minecraft/MinecraftServer]: Test failed
+[02:34:50] [Server thread/INFO] [minecraft/MinecraftServer]: Test failed
+[02:34:51] [Server thread/INFO] [minecraft/MinecraftServer]: Test failed
+[02:34:52] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed, count: 10
+[02:34:53] [Server thread/INFO] [minecraft/MinecraftServer]: Test passed, count: 2
+[02:34:54] [Server thread/INFO] [minecraft/MinecraftServer]: Test failed
+[02:34:58] [Server thread/INFO] [minecraft/MinecraftServer]: Set the time to 14913
+[02:35:02] [Server thread/INFO] [imcraftprof/servicios/]: Luz cortada (día 26)
+[02:35:02] [Server thread/INFO] [imcraftprof/servicios/]: Agua cortada (día 26)
+[02:35:08] [Server thread/INFO] [minecraft/MinecraftServer]: Hoy es el día 26. Agua: cortada desde el día 14. Luz: cortada desde el día 19
+[02:35:13] [Server thread/INFO] [minecraft/MinecraftServer]: Saving the game (this may take a moment!)
+[02:35:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[02:35:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (lostcity): All chunks are saved
+[02:35:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[02:35:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[02:35:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[02:35:13] [Server thread/INFO] [minecraft/MinecraftServer]: Saved the game
+[02:35:13] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[02:35:13] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[02:35:13] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[02:35:13] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[02:35:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[02:35:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/lostcities:lostcity
+[02:35:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[02:35:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[02:35:25] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[02:35:25] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (lostcity): All chunks are saved
+[02:35:25] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[02:35:25] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[02:35:25] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[02:35:25] [Server thread/INFO] [Framework/]: Unloading server configs...
+[02:35:25] [Server thread/INFO] [Framework/]: Sending config unload event for refurbished_furniture.server.toml
+[02:35:25] [Server thread/INFO] [Framework/]: Finished unloading server configs
