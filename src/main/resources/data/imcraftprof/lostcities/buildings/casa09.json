@@ -149,59 +149,63 @@
    },
    {
     "char": "g",
-    "block": "refurbished_furniture:white_kitchen_cabinetry[facing=south,shape=default]"
+    "block": "refurbished_furniture:white_basin[facing=south]"
    },
    {
     "char": "h",
-    "block": "refurbished_furniture:white_toilet[facing=north]"
+    "block": "refurbished_furniture:white_kitchen_cabinetry[facing=south,shape=default]"
    },
    {
     "char": "i",
+    "block": "refurbished_furniture:white_toilet[facing=north]"
+   },
+   {
+    "char": "j",
     "block": "imcraftprof:cajas_carton[facing=north,cantidad=2,carga=lleno]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
-    "char": "j",
+    "char": "k",
     "block": "refurbished_furniture:light_freezer[facing=south,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "k",
+    "char": "l",
     "block": "refurbished_furniture:light_fridge[facing=south,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "l",
+    "char": "m",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=east,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "m",
+    "char": "n",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=east,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "n",
+    "char": "o",
     "block": "refurbished_furniture:white_kitchen_drawer[facing=south,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "o",
+    "char": "p",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "p",
+    "char": "q",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "q",
+    "char": "r",
     "block": "refurbished_furniture:spruce_drawer[facing=north,left=false,right=false,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
    },
    {
-    "char": "r",
+    "char": "s",
     "block": "refurbished_furniture:white_kitchen_drawer[facing=north,open=false]",
     "loot": "imcraftprof:lc_edificio_supermercado"
    }

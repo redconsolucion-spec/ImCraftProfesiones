@@ -145,40 +145,44 @@
    },
    {
     "char": "f",
-    "block": "nfm:toilet_light[facing=south]"
+    "block": "nfm:sink_light[facing=south]"
    },
    {
     "char": "g",
+    "block": "nfm:toilet_light[facing=south]"
+   },
+   {
+    "char": "h",
     "block": "refurbished_furniture:white_kitchen_drawer[facing=east,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "h",
-    "block": "refurbished_furniture:oak_storage_cabinet[facing=north,hinge=left,open=false]",
-    "loot": "imcraftprof:lc_casa_lavanderia"
-   },
-   {
     "char": "i",
-    "block": "refurbished_furniture:oak_storage_cabinet[facing=north,hinge=right,open=false]",
+    "block": "refurbished_furniture:oak_storage_cabinet[facing=north,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_lavanderia"
    },
    {
     "char": "j",
+    "block": "refurbished_furniture:oak_storage_cabinet[facing=north,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_lavanderia"
+   },
+   {
+    "char": "k",
     "block": "refurbished_furniture:oak_crate[open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "k",
+    "char": "l",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=north,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "l",
+    "char": "m",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=north,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "m",
+    "char": "n",
     "block": "minecraft:barrel[facing=east,open=false]",
     "loot": "imcraftprof:lc_poner_cfm_fridge_light_casa_cocina"
    }

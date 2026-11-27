@@ -168,6 +168,17 @@ public final class KitConfig {
         /** Quitar los árboles naturales que crecen en calles y lotes de la ciudad (no toca parques ni árboles de diseño). */
         public boolean limpiar_arboles_ciudad = true;
 
+        /** Ajustar los perfiles de Lost Cities: más edificios y menos parques. Negativo = dejar el valor de Lost Cities. */
+        public boolean ciudad_ajustar_perfil = true;
+        /** Terreno plano (ríos, mar, árboles y cuevas) en mundos nuevos. Requiere reiniciar el juego. */
+        public boolean terreno_plano = true;
+        public double ciudad_prob_edificio = 0.7;
+        public double ciudad_prob_parque = 0.15;
+        public double ciudad_prob_parque_lote = 0.15;
+        public double ciudad_prob_fuente = 0.02;
+        /** Que Lost Cities no genere árboles ni plantas del bioma dentro de la ciudad. */
+        public boolean ciudad_evitar_follaje = true;
+
         /** Empezar en el edificio de tu profesión (policía en la comisaría, doctor en el hospital...). */
         public boolean spawn_en_trabajo = true;
         /** Edificios de trabajo por profesión (los primeros tienen prioridad si hay varios cerca). */

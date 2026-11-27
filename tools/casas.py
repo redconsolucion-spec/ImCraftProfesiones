@@ -157,15 +157,18 @@ class HouseBuilder:
             self.door_marks = {}
         self.door_marks.setdefault(lv.idx, []).append((x, z, facing))
 
-    def door_bad(self, lv):
-        """Casillas que deben quedar libres junto a las puertas (2 de cada lado y las esquinas)."""
+    def door_bad(self, lv, compact=False):
+        """Casillas que deben quedar libres junto a las puertas (2 de cada lado y las esquinas).
+        compact: solo el paso de la puerta (la casilla de enfrente y la de atrás), para baños chicos."""
         bad = set()
         for (x, z, facing) in getattr(self, "door_marks", {}).get(lv.idx, []):
             for d in ([facing] if facing else ["north", "east"]):
                 dx, dz = DIRS[d]
                 px, pz = dz, dx
-                for k in (1, 2):
+                for k in ((1,) if compact else (1, 2)):
                     bad.update({(x + dx * k, z + dz * k), (x - dx * k, z - dz * k)})
+                if compact:
+                    continue
                 for sg in (1, -1):
                     bad.update({(x + dx * sg + px, z + dz * sg + pz), (x + dx * sg - px, z + dz * sg - pz)})
             bad.add((x, z))
@@ -416,9 +419,14 @@ class HouseBuilder:
         chosen = []
         street_done = False
 
+        baths = {r for r, n in enumerate(lv.names) if "baño" in n.lower()}
+
         def score(c):
             cell, a, b, d = c
             s = 0
+            # el baño no es paso: una sola puerta, nunca a la calle
+            if any(r in baths and r in connected for r in (a, b)) or (b is None and a in baths):
+                s -= 8
             if b is None:
                 if lv.idx != 0:
                     return -99
@@ -605,6 +613,56 @@ class HouseBuilder:
                                 items.append((m[0], m[1], "b"))
                                 return
 
+            def bathroom(r, cells):
+                """Taza y lavabo juntos contra una pared; en baños chicos solo se respeta el paso de la puerta."""
+                cb = self.door_bad(lv, compact=True)
+                inside = {c for c in cells if c not in lv.walls and c not in lv.reserved and c not in cb
+                          and c not in getattr(lv, "stair_cells", set())}
+
+                def front_of(c):
+                    for dx, dz in DIRS.values():
+                        if blocked((c[0] + dx, c[1] + dz)):
+                            f = (c[0] - dx, c[1] - dz)
+                            if f in cells and not blocked(f) and f not in lv.reserved:
+                                return f
+                    return None
+                spots = sorted(c for c in inside if front_of(c) is not None)
+                best = None
+                for a in spots:
+                    for b in spots:
+                        if a >= b or abs(a[0] - b[0]) + abs(a[1] - b[1]) != 1:
+                            continue
+                        fa, fb = front_of(a), front_of(b)
+                        if fa in (a, b) or fb in (a, b) or fa == b or fb == a:
+                            continue
+                        best = (a, b)
+                        break
+                    if best:
+                        break
+                if best is None:
+                    # sin par pegado: dos lugares cualesquiera que no se tapen el frente
+                    for a in spots:
+                        for b in spots:
+                            if a != b and front_of(a) != b and front_of(b) != a and front_of(a) not in (b,) :
+                                best = (a, b)
+                                break
+                        if best:
+                            break
+                def letter(c):
+                    f = front_of(c)
+                    for d, (dx, dz) in DIRS.items():
+                        if (c[0] + dx, c[1] + dz) == f:
+                            return lcgen.LETTER[d]
+                    return None
+                if best:
+                    a, b = best
+                    items.append((a[0], a[1], "w", letter(a)))
+                    items.append((b[0], b[1], "l", letter(b)))
+                    used.update({a, b, front_of(a), front_of(b)})
+                elif spots:
+                    items.append((spots[0][0], spots[0][1], "w", letter(spots[0])))
+                    used.add(spots[0])
+
             def dining():
                 """Silla-mesa-silla: mesa con sillas a dos lados y espacio detrás de cada silla."""
                 fs = set(free)
@@ -628,7 +686,7 @@ class HouseBuilder:
                     wall("T")
             elif t == "serv":
                 if "baño" in name:
-                    wall("w", "l")
+                    bathroom(r, cells)
                 elif "cocina" in name or "sala-cocina" in name:
                     wall("k", "f", "M", "M", "E")
                     if "comedor" in name:

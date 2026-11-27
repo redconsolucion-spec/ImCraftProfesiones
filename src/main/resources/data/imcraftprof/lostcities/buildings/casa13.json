@@ -149,56 +149,54 @@
    },
    {
     "char": "g",
-    "block": "pfm:gray_freezer[facing=east]"
+    "block": "pfm:basic_sink[facing=south]"
    },
    {
     "char": "h",
-    "block": "pfm:green_simple_sofa[facing=east,shape=straight]"
+    "block": "pfm:basic_toilet[facing=south,toilet=clean]"
    },
    {
     "char": "i",
-    "block": "pfm:green_simple_sofa[facing=south,shape=straight]"
+    "block": "pfm:gray_freezer[facing=east]"
    },
    {
     "char": "j",
-    "block": "pfm:iron_stove[facing=east,open=false]"
+    "block": "pfm:green_simple_sofa[facing=east,shape=straight]"
    },
    {
     "char": "k",
-    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+    "block": "pfm:green_simple_sofa[facing=south,shape=straight]"
    },
    {
     "char": "l",
-    "block": "refurbished_furniture:television[facing=west,powered=false]"
+    "block": "pfm:iron_stove[facing=east,open=false]"
    },
    {
     "char": "m",
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+   },
+   {
+    "char": "n",
+    "block": "refurbished_furniture:television[facing=west,powered=false]"
+   },
+   {
+    "char": "o",
     "block": "refurbished_furniture:yellow_kitchen_drawer[facing=north,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "n",
+    "char": "p",
     "block": "refurbished_furniture:yellow_kitchen_drawer[facing=south,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "o",
+    "char": "q",
     "block": "refurbished_furniture:jungle_storage_cabinet[facing=north,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "p",
-    "block": "refurbished_furniture:jungle_storage_cabinet[facing=north,hinge=right,open=false]",
-    "loot": "imcraftprof:lc_casa_recamara"
-   },
-   {
-    "char": "q",
-    "block": "refurbished_furniture:jungle_storage_cabinet[facing=south,hinge=left,open=false]",
-    "loot": "imcraftprof:lc_casa_recamara"
-   },
-   {
     "char": "r",
-    "block": "refurbished_furniture:jungle_storage_cabinet[facing=south,hinge=right,open=false]",
+    "block": "refurbished_furniture:jungle_storage_cabinet[facing=north,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
@@ -218,16 +216,6 @@
    },
    {
     "char": "v",
-    "block": "refurbished_furniture:jungle_storage_cabinet[facing=south,hinge=left,open=false]",
-    "loot": "imcraftprof:lc_casa_sala"
-   },
-   {
-    "char": "w",
-    "block": "refurbished_furniture:jungle_storage_cabinet[facing=south,hinge=right,open=false]",
-    "loot": "imcraftprof:lc_casa_sala"
-   },
-   {
-    "char": "x",
     "block": "minecraft:barrel[facing=east,open=false]",
     "loot": "imcraftprof:lc_poner_pfm_gray_fridge_casa_cocina"
    }

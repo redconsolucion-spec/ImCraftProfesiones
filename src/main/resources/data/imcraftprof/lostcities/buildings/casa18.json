@@ -157,11 +157,11 @@
    },
    {
     "char": "i",
-    "block": "refurbished_furniture:white_toilet[facing=east]"
+    "block": "refurbished_furniture:white_basin[facing=north]"
    },
    {
     "char": "j",
-    "block": "refurbished_furniture:white_toilet[facing=south]"
+    "block": "refurbished_furniture:white_toilet[facing=west]"
    },
    {
     "char": "k",

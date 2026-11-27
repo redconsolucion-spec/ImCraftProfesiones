@@ -209,7 +209,7 @@
    },
    {
     "char": "v",
-    "block": "nfm:sink_light[facing=south]"
+    "block": "nfm:sink_light[facing=north]"
    },
    {
     "char": "w",

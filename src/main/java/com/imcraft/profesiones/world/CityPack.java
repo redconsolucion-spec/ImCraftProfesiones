@@ -21,21 +21,29 @@ public final class CityPack {
 
     public static final String ID = "imcraftprof_ciudades";
 
+    public static final String TERRAIN_ID = "imcraftprof_terreno";
+
     public static void onAddPackFinders(AddPackFindersEvent event) {
         if (event.getPackType() != PackType.SERVER_DATA) return;
-        if (!ModList.get().isLoaded("lostcities")) return;
-        Path path = ModList.get().getModFileById(ImcraftProfesiones.MODID).getFile().findResource("ciudades");
+        if (ModList.get().isLoaded("lostcities")) register(event, ID, "ciudades", "ImCraft: edificios en ciudades");
+        // Terreno plano con ríos, mar, árboles y cuevas (antes había que copiar el datapack a mano).
+        if (com.imcraft.profesiones.config.KitConfig.settings().terreno_plano)
+            register(event, TERRAIN_ID, "terreno", "ImCraft: terreno plano con ríos, mar y cuevas");
+    }
+
+    private static void register(AddPackFindersEvent event, String packId, String folder, String title) {
+        Path path = ModList.get().getModFileById(ImcraftProfesiones.MODID).getFile().findResource(folder);
         if (!Files.exists(path)) {
-            ImcraftProfesiones.LOGGER.warn("No se encontró el paquete de ciudades en {}", path);
+            ImcraftProfesiones.LOGGER.warn("No se encontró el paquete {} en {}", folder, path);
             return;
         }
         event.addRepositorySource(consumer -> {
-            Pack pack = Pack.readMetaAndCreate(ID, Component.literal("ImCraft: edificios en ciudades"), true,
+            Pack pack = Pack.readMetaAndCreate(packId, Component.literal(title), true,
                     id -> new PathPackResources(id, path, true),
                     PackType.SERVER_DATA, Pack.Position.TOP, PackSource.BUILT_IN);
             if (pack != null) {
                 consumer.accept(pack);
-                ImcraftProfesiones.LOGGER.info("Paquete de ciudades de ImCraft registrado (prioridad alta)");
+                ImcraftProfesiones.LOGGER.info("Paquete {} de ImCraft registrado (prioridad alta)", folder);
             }
         });
     }

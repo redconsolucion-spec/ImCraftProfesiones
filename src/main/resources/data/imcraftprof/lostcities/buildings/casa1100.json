@@ -125,87 +125,87 @@
    },
    {
     "char": "a",
-    "block": "minecraft:light_blue_bed[facing=north,part=foot]"
-   },
-   {
-    "char": "b",
-    "block": "minecraft:light_blue_bed[facing=north,part=head]"
-   },
-   {
-    "char": "c",
     "block": "minecraft:light_blue_bed[facing=west,part=foot]"
    },
    {
-    "char": "d",
+    "char": "b",
     "block": "minecraft:light_blue_bed[facing=west,part=head]"
    },
    {
-    "char": "e",
+    "char": "c",
     "block": "minecraft:lilac[half=lower]"
    },
    {
-    "char": "f",
+    "char": "d",
     "block": "minecraft:lilac[half=upper]"
    },
    {
-    "char": "g",
+    "char": "e",
     "block": "minecraft:oxeye_daisy"
    },
    {
-    "char": "h",
+    "char": "f",
     "block": "minecraft:peony[half=lower]"
    },
    {
-    "char": "i",
+    "char": "g",
     "block": "minecraft:peony[half=upper]"
    },
    {
-    "char": "j",
+    "char": "h",
     "block": "minecraft:polished_andesite"
    },
    {
-    "char": "k",
+    "char": "i",
     "block": "minecraft:poppy"
    },
    {
-    "char": "l",
+    "char": "j",
     "block": "minecraft:potted_fern"
    },
    {
-    "char": "m",
+    "char": "k",
     "block": "minecraft:rose_bush[half=lower]"
    },
    {
-    "char": "n",
+    "char": "l",
     "block": "minecraft:rose_bush[half=upper]"
    },
    {
-    "char": "o",
+    "char": "m",
     "block": "minecraft:smooth_stone"
    },
    {
-    "char": "p",
+    "char": "n",
     "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
    },
    {
-    "char": "q",
+    "char": "o",
     "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
    },
    {
-    "char": "r",
+    "char": "p",
     "block": "minecraft:stone_bricks"
    },
    {
-    "char": "s",
+    "char": "q",
     "block": "minecraft:white_concrete"
    },
    {
-    "char": "t",
+    "char": "r",
     "block": "nfm:liquid_crystal_display_television[facing=west,mounted=false]"
    },
    {
-    "char": "u",
+    "char": "s",
     "block": "nfm:oven_light[facing=north]"
+   },
+   {
+    "char": "t",
+    "block": "nfm:sink_light[facing=south]"
+   },
+   {
+    "char": "u",
+    "block": "nfm:toilet_light[facing=south]"
    },
    {
     "char": "v",
@@ -275,12 +275,12 @@
    },
    {
     "char": "9",
-    "block": "refurbished_furniture:birch_storage_cabinet[facing=north,hinge=left,open=false]",
+    "block": "refurbished_furniture:birch_storage_cabinet[facing=south,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
    },
    {
     "char": "!",
-    "block": "refurbished_furniture:birch_storage_cabinet[facing=north,hinge=right,open=false]",
+    "block": "refurbished_furniture:birch_storage_cabinet[facing=south,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
    },
    {

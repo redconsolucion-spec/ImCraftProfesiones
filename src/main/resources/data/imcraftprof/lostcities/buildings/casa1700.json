@@ -233,7 +233,7 @@
    },
    {
     "char": "1",
-    "block": "nfm:sink_light[facing=west]"
+    "block": "nfm:sink_light[facing=north]"
    },
    {
     "char": "2",

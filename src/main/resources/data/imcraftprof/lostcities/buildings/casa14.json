@@ -125,16 +125,15 @@
    },
    {
     "char": "a",
-    "block": "nfm:oven_light[facing=south]"
+    "block": "nfm:sink_light[facing=south]"
    },
    {
     "char": "b",
-    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+    "block": "nfm:toilet_light[facing=south]"
    },
    {
     "char": "c",
-    "block": "imcraftprof:cajas_carton[facing=south,cantidad=1,carga=lleno]",
-    "loot": "imcraftprof:lc_casa_bodega"
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
    },
    {
     "char": "d",

@@ -1,0 +1,74 @@
+package com.imcraft.profesiones.world;
+
+import com.imcraft.profesiones.ImcraftProfesiones;
+import com.imcraft.profesiones.config.KitConfig;
+import net.minecraftforge.event.server.ServerAboutToStartEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import java.lang.reflect.Field;
+import java.util.Map;
+
+/**
+ * Ajusta los perfiles de Lost Cities antes de que arranque el mundo: más edificios, menos parques y fuentes,
+ * y sin árboles del bioma dentro de la ciudad. Se hace por reflexión sobre los campos públicos de
+ * {@code mcjty.lostcities.config.LostCityProfile} (revisados con javap en LC 1.20-7.5.9); si algo no existe,
+ * se registra y se sigue.
+ */
+@Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID)
+public final class LostCitiesProfiles {
+
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("imcraftprof/lostcities");
+
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
+    public static void onServerAboutToStart(ServerAboutToStartEvent event) {
+        if (!LostCitiesCompat.present()) return;
+        KitConfig.Ajustes cfg = KitConfig.settings();
+        if (!cfg.ciudad_ajustar_perfil) return;
+        try {
+            Class<?> setup = Class.forName("mcjty.lostcities.config.ProfileSetup");
+            Map<?, ?> profiles = (Map<?, ?>) setup.getField("STANDARD_PROFILES").get(null);
+            int n = 0;
+            for (Map.Entry<?, ?> e : profiles.entrySet()) {
+                Object p = e.getValue();
+                set(p, "BUILDING_CHANCE", cfg.ciudad_prob_edificio, e.getKey());
+                set(p, "PARK_CHANCE", cfg.ciudad_prob_parque, e.getKey());
+                set(p, "OPEN_LOT_PARK_CHANCE", cfg.ciudad_prob_parque_lote, e.getKey());
+                set(p, "FOUNTAIN_CHANCE", cfg.ciudad_prob_fuente, e.getKey());
+                if (cfg.ciudad_evitar_follaje) setBool(p, "AVOID_FOLIAGE", true);
+                n++;
+            }
+            LOG.info("Perfiles de Lost Cities ajustados ({}): edificio {}, parque {}, fuente {}",
+                    n, cfg.ciudad_prob_edificio, cfg.ciudad_prob_parque, cfg.ciudad_prob_fuente);
+        } catch (Throwable t) {
+            LOG.warn("No se pudieron ajustar los perfiles de Lost Cities", t);
+        }
+    }
+
+    private static void set(Object profile, String name, double value, Object key) {
+        if (value < 0) return;
+        try {
+            Field f = profile.getClass().getField(name);
+            Object old = f.get(profile);
+            if (f.getType() == float.class) f.setFloat(profile, (float) value);
+            else if (f.getType() == double.class) f.setDouble(profile, value);
+            else return;
+            LOG.debug("Perfil {}: {} {} -> {}", key, name, old, value);
+        } catch (NoSuchFieldException ex) {
+            LOG.warn("Lost Cities no tiene el campo {}", name);
+        } catch (IllegalAccessException ex) {
+            LOG.warn("No se pudo cambiar {}", name, ex);
+        }
+    }
+
+    private static void setBool(Object profile, String name, boolean value) {
+        try {
+            profile.getClass().getField(name).setBoolean(profile, value);
+        } catch (ReflectiveOperationException ex) {
+            LOG.warn("No se pudo cambiar {}", name);
+        }
+    }
+
+    private LostCitiesProfiles() {}
+}

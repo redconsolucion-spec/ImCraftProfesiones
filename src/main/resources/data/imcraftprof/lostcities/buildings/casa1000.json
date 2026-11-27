@@ -117,43 +117,43 @@
    },
    {
     "char": "Y",
-    "block": "minecraft:orange_bed[facing=north,part=foot]"
-   },
-   {
-    "char": "Z",
-    "block": "minecraft:orange_bed[facing=north,part=head]"
-   },
-   {
-    "char": "a",
     "block": "minecraft:orange_bed[facing=west,part=foot]"
    },
    {
-    "char": "b",
+    "char": "Z",
     "block": "minecraft:orange_bed[facing=west,part=head]"
    },
    {
-    "char": "c",
+    "char": "a",
     "block": "minecraft:polished_andesite"
    },
    {
-    "char": "d",
+    "char": "b",
     "block": "minecraft:potted_azalea_bush"
    },
    {
-    "char": "e",
+    "char": "c",
     "block": "minecraft:smooth_stone"
    },
    {
-    "char": "f",
+    "char": "d",
     "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
    },
    {
-    "char": "g",
+    "char": "e",
     "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
    },
    {
-    "char": "h",
+    "char": "f",
     "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "g",
+    "block": "pfm:basic_sink[facing=south]"
+   },
+   {
+    "char": "h",
+    "block": "pfm:basic_toilet[facing=south,toilet=clean]"
    },
    {
     "char": "i",

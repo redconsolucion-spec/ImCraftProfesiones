@@ -125,148 +125,172 @@
    },
    {
     "char": "a",
-    "block": "minecraft:polished_andesite"
+    "block": "minecraft:orange_bed[facing=west,part=foot]"
    },
    {
     "char": "b",
-    "block": "minecraft:potted_azalea_bush"
+    "block": "minecraft:orange_bed[facing=west,part=head]"
    },
    {
     "char": "c",
-    "block": "minecraft:smooth_stone"
+    "block": "minecraft:polished_andesite"
    },
    {
     "char": "d",
-    "block": "minecraft:stone_brick_stairs[facing=east,half=bottom]"
+    "block": "minecraft:potted_azalea_bush"
    },
    {
     "char": "e",
-    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
+    "block": "minecraft:potted_bamboo"
    },
    {
     "char": "f",
-    "block": "minecraft:stone_bricks"
+    "block": "minecraft:smooth_stone"
    },
    {
     "char": "g",
-    "block": "minecraft:yellow_concrete"
+    "block": "minecraft:stone_brick_stairs[facing=east,half=bottom]"
    },
    {
     "char": "h",
-    "block": "pfm:basic_toilet[facing=north,toilet=clean]"
+    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
    },
    {
     "char": "i",
-    "block": "pfm:gray_stove[facing=south,open=false]"
+    "block": "minecraft:stone_bricks"
    },
    {
     "char": "j",
-    "block": "pfm:iron_freezer[facing=east]"
+    "block": "minecraft:yellow_concrete"
    },
    {
     "char": "k",
-    "block": "pfm:red_simple_sofa[facing=north,shape=straight]"
+    "block": "pfm:basic_sink[facing=north]"
    },
    {
     "char": "l",
-    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+    "block": "pfm:basic_sink[facing=south]"
    },
    {
     "char": "m",
-    "block": "refurbished_furniture:television[facing=south,powered=false]"
+    "block": "pfm:basic_toilet[facing=east,toilet=clean]"
    },
    {
     "char": "n",
+    "block": "pfm:basic_toilet[facing=north,toilet=clean]"
+   },
+   {
+    "char": "o",
+    "block": "pfm:gray_stove[facing=south,open=false]"
+   },
+   {
+    "char": "p",
+    "block": "pfm:iron_freezer[facing=east]"
+   },
+   {
+    "char": "q",
+    "block": "pfm:red_simple_sofa[facing=north,shape=straight]"
+   },
+   {
+    "char": "r",
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+   },
+   {
+    "char": "s",
+    "block": "refurbished_furniture:television[facing=south,powered=false]"
+   },
+   {
+    "char": "t",
     "block": "imcraftprof:anaquel_metalico[half=lower,facing=east,carga=lleno]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
-    "char": "o",
+    "char": "u",
     "block": "imcraftprof:cajas_carton[facing=east,cantidad=2,carga=lleno]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
-    "char": "p",
+    "char": "v",
     "block": "imcraftprof:cajas_carton[facing=south,cantidad=2,carga=lleno]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
-    "char": "q",
+    "char": "w",
     "block": "imcraftprof:gabinete_herramientas[facing=south]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "r",
+    "char": "x",
     "block": "refurbished_furniture:acacia_storage_cabinet[facing=south,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "s",
+    "char": "y",
     "block": "refurbished_furniture:acacia_storage_cabinet[facing=south,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "t",
+    "char": "z",
     "block": "refurbished_furniture:red_kitchen_drawer[facing=north,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "u",
+    "char": "0",
     "block": "refurbished_furniture:red_kitchen_drawer[facing=west,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "v",
+    "char": "1",
     "block": "minecraft:chest[facing=south,type=single]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "w",
+    "char": "2",
     "block": "refurbished_furniture:acacia_storage_cabinet[facing=east,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "x",
+    "char": "3",
     "block": "refurbished_furniture:acacia_storage_cabinet[facing=east,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "y",
+    "char": "4",
     "block": "refurbished_furniture:acacia_storage_cabinet[facing=north,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "z",
+    "char": "5",
     "block": "refurbished_furniture:acacia_storage_cabinet[facing=north,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "0",
+    "char": "6",
     "block": "refurbished_furniture:acacia_storage_cabinet[facing=west,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "1",
+    "char": "7",
     "block": "refurbished_furniture:acacia_storage_cabinet[facing=west,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "2",
+    "char": "8",
     "block": "refurbished_furniture:acacia_drawer[facing=south,left=false,right=false,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
    },
    {
-    "char": "3",
+    "char": "9",
     "block": "refurbished_furniture:acacia_storage_cabinet[facing=north,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
    },
    {
-    "char": "4",
+    "char": "!",
     "block": "refurbished_furniture:acacia_storage_cabinet[facing=north,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
    },
    {
-    "char": "5",
+    "char": "$",
     "block": "minecraft:barrel[facing=east,open=false]",
     "loot": "imcraftprof:lc_poner_pfm_iron_fridge_casa_cocina"
    }

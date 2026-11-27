@@ -129,73 +129,95 @@
    },
    {
     "char": "b",
-    "block": "pfm:basic_toilet[facing=south,toilet=clean]"
+    "block": "minecraft:white_bed[facing=west,part=foot]"
    },
    {
     "char": "c",
-    "block": "pfm:gray_simple_sofa[facing=east,shape=straight]"
+    "block": "minecraft:white_bed[facing=west,part=head]"
    },
    {
     "char": "d",
-    "block": "pfm:gray_simple_sofa[facing=south,shape=straight]"
+    "block": "pfm:basic_sink[facing=south]"
    },
    {
     "char": "e",
-    "block": "pfm:iron_stove[facing=south,open=false]"
+    "block": "pfm:basic_toilet[facing=south,toilet=clean]"
    },
    {
     "char": "f",
-    "block": "refurbished_furniture:computer[facing=north,powered=false]"
+    "block": "pfm:gray_simple_sofa[facing=east,shape=straight]"
    },
    {
     "char": "g",
-    "block": "refurbished_furniture:gray_kitchen_cabinetry[facing=north,shape=default]"
+    "block": "pfm:gray_simple_sofa[facing=south,shape=straight]"
    },
    {
     "char": "h",
-    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+    "block": "pfm:iron_stove[facing=south,open=false]"
    },
    {
     "char": "i",
-    "block": "refurbished_furniture:television[facing=east,powered=false]"
+    "block": "refurbished_furniture:computer[facing=north,powered=false]"
    },
    {
     "char": "j",
+    "block": "refurbished_furniture:gray_kitchen_cabinetry[facing=north,shape=default]"
+   },
+   {
+    "char": "k",
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+   },
+   {
+    "char": "l",
+    "block": "refurbished_furniture:television[facing=east,powered=false]"
+   },
+   {
+    "char": "m",
     "block": "imcraftprof:cajas_carton[facing=south,cantidad=2,carga=lleno]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
-    "char": "k",
-    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=north,hinge=left,open=false]",
-    "loot": "imcraftprof:lc_casa_recamara"
-   },
-   {
-    "char": "l",
-    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=north,hinge=right,open=false]",
-    "loot": "imcraftprof:lc_casa_recamara"
-   },
-   {
-    "char": "m",
-    "block": "refurbished_furniture:dark_oak_drawer[facing=east,left=false,right=false,open=false]",
-    "loot": "imcraftprof:lc_casa_sala"
-   },
-   {
     "char": "n",
     "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=north,hinge=left,open=false]",
-    "loot": "imcraftprof:lc_edificio_supermercado"
+    "loot": "imcraftprof:lc_casa_recamara"
    },
    {
     "char": "o",
     "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=north,hinge=right,open=false]",
-    "loot": "imcraftprof:lc_edificio_supermercado"
+    "loot": "imcraftprof:lc_casa_recamara"
    },
    {
     "char": "p",
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=west,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   },
+   {
+    "char": "q",
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=west,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   },
+   {
+    "char": "r",
+    "block": "refurbished_furniture:dark_oak_drawer[facing=east,left=false,right=false,open=false]",
+    "loot": "imcraftprof:lc_casa_sala"
+   },
+   {
+    "char": "s",
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=north,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_edificio_supermercado"
+   },
+   {
+    "char": "t",
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=north,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_edificio_supermercado"
+   },
+   {
+    "char": "u",
     "block": "refurbished_furniture:gray_kitchen_drawer[facing=north,open=false]",
     "loot": "imcraftprof:lc_edificio_supermercado"
    },
    {
-    "char": "q",
+    "char": "v",
     "block": "refurbished_furniture:gray_kitchen_drawer[facing=south,open=false]",
     "loot": "imcraftprof:lc_edificio_supermercado"
    }

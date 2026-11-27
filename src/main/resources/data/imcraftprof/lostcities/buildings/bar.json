@@ -145,25 +145,29 @@
    },
    {
     "char": "f",
-    "block": "refurbished_furniture:white_toilet[facing=south]"
+    "block": "refurbished_furniture:white_basin[facing=east]"
    },
    {
     "char": "g",
+    "block": "refurbished_furniture:white_toilet[facing=south]"
+   },
+   {
+    "char": "h",
     "block": "imcraftprof:cajas_carton[facing=north,cantidad=1,carga=lleno]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
-    "char": "h",
+    "char": "i",
     "block": "imcraftprof:cajas_carton[facing=north,cantidad=2,carga=lleno]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
-    "char": "i",
+    "char": "j",
     "block": "imcraftprof:cajas_carton[facing=north,cantidad=3,carga=lleno]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
-    "char": "j",
+    "char": "k",
     "block": "imcraftprof:anaquel_metalico[half=lower,facing=west,carga=lleno]",
     "loot": "imcraftprof:lc_edificio_bar"
    }

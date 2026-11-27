@@ -1232,9 +1232,19 @@ class Sanitizer:
                     bad.add((x + dx * sg + px, z + dz * sg + pz))
                     bad.add((x + dx * sg - px, z + dz * sg - pz))
             bad.add((x, z))
+        # baños chicos: taza y lavabo solo tienen que dejar libre el paso de la puerta
+        passage = set()
+        for (x, z, facing) in marks:
+            passage.add((x, z))
+            for d in ([facing] if facing else ["north", "east"]):
+                dx, dz = DIRS[d]
+                passage.update({(x + dx, z + dz), (x - dx, z - dz)})
         self.door_bad = bad
         for c in list(self.codes):
-            if c in bad and self.codes[c][0] not in FLOOR_MARKS:
+            code = self.codes[c][0]
+            if code in "wl" and c not in passage:
+                continue
+            if c in bad and code not in FLOOR_MARKS:
                 del self.codes[c]
 
     # ------------------------------------------------------------- mostradores

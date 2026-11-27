@@ -132,7 +132,7 @@ def furnish(g, key, style, W, D):
                     c = wallside[-1]
                     free.remove(c)
                     items.append((c[0], c[1], code))
-        for (x, z, _) in items:
+        for (x, z, *_) in items:
             if g.name(x, y, z) and "carpet" in g.name(x, y, z):
                 g.set(x, y, z, None)
         lv.fl.furn = items

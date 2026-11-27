@@ -121,58 +121,62 @@
    },
    {
     "char": "Z",
-    "block": "nfm:toilet_light[facing=south]"
+    "block": "nfm:sink_light[facing=north]"
    },
    {
     "char": "a",
-    "block": "refurbished_furniture:light_electricity_generator[facing=north,powered=false]"
+    "block": "nfm:toilet_light[facing=south]"
    },
    {
     "char": "b",
-    "block": "refurbished_furniture:red_kitchen_drawer[facing=south,open=false]"
+    "block": "refurbished_furniture:light_electricity_generator[facing=north,powered=false]"
    },
    {
     "char": "c",
+    "block": "refurbished_furniture:red_kitchen_drawer[facing=south,open=false]"
+   },
+   {
+    "char": "d",
     "block": "imcraftprof:cajas_carton[facing=east,cantidad=2,carga=lleno]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "d",
+    "char": "e",
     "block": "imcraftprof:cajas_carton[facing=south,cantidad=1,carga=lleno]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "e",
+    "char": "f",
     "block": "imcraftprof:cajas_carton[facing=south,cantidad=2,carga=lleno]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "f",
+    "char": "g",
     "block": "imcraftprof:cajas_carton[facing=south,cantidad=3,carga=lleno]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "g",
+    "char": "h",
     "block": "imcraftprof:cajas_carton[facing=west,cantidad=1,carga=lleno]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "h",
+    "char": "i",
     "block": "imcraftprof:anaquel_metalico[half=lower,facing=east,carga=lleno]",
     "loot": "imcraftprof:lc_edificio_gasolinera"
    },
    {
-    "char": "i",
+    "char": "j",
     "block": "minecraft:chest[facing=south,type=single]",
     "loot": "imcraftprof:lc_edificio_gasolinera"
    },
    {
-    "char": "j",
+    "char": "k",
     "block": "minecraft:barrel[facing=east,open=false]",
     "loot": "imcraftprof:lc_poner_cfm_fridge_light_edificio_supermercado_refri"
    },
    {
-    "char": "k",
+    "char": "l",
     "block": "minecraft:barrel[facing=north,open=false]",
     "loot": "imcraftprof:lc_poner_vehicle_restored_gas_pump_-"
    }

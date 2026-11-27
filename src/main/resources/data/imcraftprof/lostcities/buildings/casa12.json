@@ -177,7 +177,7 @@
    },
    {
     "char": "n",
-    "block": "refurbished_furniture:white_basin[facing=south]"
+    "block": "refurbished_furniture:white_basin[facing=north]"
    },
    {
     "char": "o",

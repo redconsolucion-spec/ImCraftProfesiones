@@ -10,11 +10,11 @@ def casa(n, nombre, chunks, desc, porque, botin, rareza, pisos, cortes=()):
 casa(1, "Casa en L", C1, "Un piso. Sala-comedor y cocina al frente; recámaras en el brazo de la L; jardín con lavadero en la esquina.",
      "Planta en L: el jardín ocupa la esquina trasera.", "Cocina, recámaras, lavadero", "Muy común",
      [("Planta baja", [("Sala-comedor","pub",[(0,0,8,5)]),("Cocina","serv",[(9,0,13,5)]),("Recámara 1","dorm",[(0,6,6,9)]),
-      ("Baño","serv",[(0,10,2,12)]),("Recámara 2","dorm",[(3,10,6,12)]),("Jardín y lavadero","ext",[(7,6,13,12)])])])
+      ("Baño","serv",[(0,10,3,12)]),("Recámara 2","dorm",[(4,10,6,12)]),("Jardín y lavadero","ext",[(7,6,13,12)])])])
 casa(2, "Casa en L con cochera techada", C1, "Un piso. La cochera techada se mete en la L, junto a la entrada.",
      "La cochera abierta rompe el rectángulo del frente.", "Cochera con herramienta, cocina, recámaras", "Muy común",
      [("Planta baja", [("Cochera techada","cub",[(9,0,13,6)]),("Sala","pub",[(0,0,8,6)]),("Recámara","dorm",[(0,7,4,12)]),
-      ("Comedor","pub",[(5,7,8,12)]),("Cocina","serv",[(9,7,13,12)])])])
+      ("Comedor","pub",[(5,7,8,9)]),("Baño","serv",[(5,10,8,12)]),("Cocina","serv",[(9,7,13,12)])])])
 casa(3, "Casa en U con patio", C2, "Un piso. Tres alas alrededor de un patio abierto hacia atrás.",
      "Planta en U: el patio corta el centro.", "Tres recámaras, cocina, comedor", "Común",
      [("Planta baja", [("Sala","pub",[(0,0,8,6)]),("Recámara 1","dorm",[(0,7,8,12)]),("Comedor","pub",[(9,0,14,5)]),
@@ -56,11 +56,11 @@ casa(9, "Casa con tiendita en esquina ochavada", C1, "Un piso. La tiendita ocupa
 casa(10, "Casa de rancho con portal", C2, "Un piso. Larga, con portal de columnas mirando a un corral; las recámaras forman la L.",
      "Planta en L con corredor techado.", "Cocina con fogón, herramienta de campo", "Común (orillas)",
      [("Planta baja", [("Sala","pub",[(0,0,9,5)]),("Comedor","pub",[(10,0,17,5)]),("Cocina con fogón","serv",[(18,0,29,5)]),
-      ("Portal","cub",[(0,6,18,8)]),("Recámara 1","dorm",[(19,6,24,12)]),("Recámara 2","dorm",[(25,6,29,12)]),("Corral","ext",[(0,9,18,12)])])])
+      ("Portal","cub",[(0,6,18,8)]),("Recámara 1","dorm",[(19,6,24,9)]),("Baño","serv",[(19,10,24,12)]),("Recámara 2","dorm",[(25,6,29,12)]),("Corral","ext",[(0,9,18,12)])])])
 casa(11, "Casa desfasada en Z", C2, "Un piso. Dos volúmenes corridos uno respecto al otro, con jardín al frente de uno y patio detrás del otro.",
      "Planta en Z.", "Cocina, dos recámaras", "Común",
      [("Planta baja", [("Sala","pub",[(0,0,7,7)]),("Cocina","serv",[(8,0,13,7)]),("Patio","ext",[(0,8,13,12)]),
-      ("Jardín","ext",[(14,0,29,4)]),("Comedor","pub",[(14,5,19,12)]),("Recámara 1","dorm",[(20,5,24,12)]),("Recámara 2","dorm",[(25,5,29,12)])])])
+      ("Jardín","ext",[(14,0,29,4)]),("Comedor","pub",[(14,5,19,12)]),("Recámara 1","dorm",[(20,5,24,8)]),("Baño","serv",[(20,9,24,12)]),("Recámara 2","dorm",[(25,5,29,12)])])])
 casa(12, "Casa moderna de cubos volados", C1, "Dos pisos. El piso alto vuela sobre la cochera; jardín bajo el volado.",
      "Piso alto desplazado respecto al bajo.", "Estudio con electrónicos, recámaras", "Poco común",
      [("Planta baja", [("Jardín","ext",[(0,0,9,2)]),("Sala","pub",[(0,3,6,8)]),("Comedor","pub",[(0,9,6,12)]),
@@ -69,11 +69,11 @@ casa(12, "Casa moderna de cubos volados", C1, "Dos pisos. El piso alto vuela sob
 casa(13, "Casa en C con jardín al frente", C1, "Un piso. Dos alas abrazan un jardín frontal; el comedor las une al fondo.",
      "Planta en C abierta a la calle.", "Cocina, dos recámaras", "Común",
      [("Planta baja", [("Sala","pub",[(0,0,4,6)]),("Recámara 1","dorm",[(0,7,4,12)]),("Jardín","ext",[(5,0,8,6)]),
-      ("Comedor","pub",[(5,7,8,12)]),("Cocina","serv",[(9,0,13,6)]),("Recámara 2","dorm",[(9,7,13,12)])])])
+      ("Comedor","pub",[(5,7,8,9)]),("Baño","serv",[(5,10,8,12)]),("Cocina","serv",[(9,0,13,6)]),("Recámara 2","dorm",[(9,7,13,12)])])])
 casa(14, "Cabaña con porche en U", C1, "Un piso. Núcleo de madera con chimenea, rodeado por un porche en tres lados; leñera atrás.",
      "Porche alrededor y leñera aparte.", "Despensa, leña, herramienta", "Poco común (orillas)",
      [("Planta baja", [("Porche","cub",[(0,0,13,1),(0,2,1,10),(12,2,13,10)]),("Estancia con chimenea","pub",[(2,2,8,6)]),
-      ("Cocina","serv",[(9,2,11,6)]),("Recámara","dorm",[(2,7,6,10)]),("Baño","serv",[(7,7,8,10)]),("Despensa","bod",[(9,7,11,10)]),
+      ("Cocina","serv",[(9,2,11,6)]),("Recámara","dorm",[(2,7,6,10)]),("Baño","serv",[(7,7,9,10)]),("Despensa","bod",[(10,7,11,10)]),
       ("Leñera","ext",[(2,11,11,12)])])])
 casa(15, "Casa con cuarto al fondo", C1, "Un piso. Casa al frente, patio en medio y un cuarto rentado al fondo con su baño.",
      "Dos volúmenes separados por el patio.", "Casa y cuarto con botín aparte", "Muy común",
@@ -102,5 +102,5 @@ casa(19, "Casa octagonal", C1, "Un piso. Esquinas cortadas en diagonal; estancia
      cortes=[(x,z) for x in range(14) for z in range(13) if min(x,13-x)+min(z,12-z)<3])
 casa(20, "Casa en obra negra", C1, "Dos pisos sin terminar: planta baja habitada y piso alto con muros a medias, varillas y material.",
      "Planta en L y segundo piso incompleto.", "Material de construcción: cemento, varilla, herramienta", "Muy común",
-     [("Planta baja", [("Sala","pub",[(0,0,6,6)]),("Cocina","serv",[(7,0,13,6)]),("Recámara","dorm",[(0,7,6,12)]),("Patio con material","ext",[(7,7,13,12)])]),
+     [("Planta baja", [("Sala","pub",[(0,0,6,6)]),("Cocina","serv",[(7,0,13,6)]),("Recámara","dorm",[(0,7,6,9),(4,10,6,12)]),("Baño","serv",[(0,10,3,12)]),("Patio con material","ext",[(7,7,13,12)])]),
       ("Piso 1", [("Cuarto en obra","obra",[(0,0,6,6)]),("Losa sin muros","terr",[(7,0,13,6)]),("Muros a medias","obra",[(0,7,6,12)])])])
