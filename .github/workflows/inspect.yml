@@ -28,7 +28,6 @@ jobs:
               ("steelhold", "1.2.3", "steelhold", ["steelhold"], "steelhold"),
               ("locks", "1.8.2", "locks", ["locks-unofficial", "locks-reforged", "locks-reforked", "locks"], "locks"),
               ("engineersdecor", "1.3.31", "engineersdecor", ["engineers-decor-ported", "engineers-decor-revived", "engineers-decor"], "engineer's decor"),
-              ("refurbished", "1.0.20", "refurbished_furniture", ["refurbished-furniture"], "refurbished furniture"),
               ("tacz", "1.2.0", "tacz", ["timeless-and-classics-zero", "tacz"], "timeless and classics zero"),
           ]
           FILT = "?loaders=" + urllib.parse.quote('["forge"]') + "&game_versions=" + urllib.parse.quote('["1.20.1"]')
@@ -64,7 +63,7 @@ jobs:
                       dest = os.path.join("jars", name + "__" + f["filename"])
                       open(dest, "wb").write(get(f["url"]))
                       ids, vers = mods_toml(dest)
-                      if modid not in ids:
+                      if not ids or ids[0] != modid:
                           os.remove(dest)
                           print(f"{name}: {slug} {v['version_number']} no trae modid {modid} ({ids}), descartado")
                           continue
@@ -85,19 +84,78 @@ jobs:
           python3 bajar.py
           # CurseMaven: los que se conocen por ID de archivo
           curl -sfL -o jars/vehicle_restored__vr-2.0.jar "https://www.cursemaven.com/curse/maven/vehicle-restored-1791462/9637150/vehicle-restored-1791462-9637150.jar" || echo "VR falló"
+          curl -sfL -o jars/nfm__cm-2026.11.25.jar "https://www.cursemaven.com/curse/maven/nosiphus-furniture-mod-593876/9821522/nosiphus-furniture-mod-593876-9821522.jar" || echo "NFM (CurseMaven) falló"
+          curl -sfL -o jars/refurbished__cm-1.0.12.jar "https://www.cursemaven.com/curse/maven/refurbished-furniture-897116/6272885/refurbished-furniture-897116-6272885.jar" || echo "Refurbished (CurseMaven) falló"
           if ! ls jars/letsdo_furniture__* >/dev/null 2>&1; then
             curl -sfL -o jars/letsdo_furniture__cm-1.0.4.jar "https://www.cursemaven.com/curse/maven/lets-do-furniture-1062363/5988125/lets-do-furniture-1062363-5988125.jar" || echo "Let's Do (CurseMaven) falló"
           fi
           ls -la jars
-      - name: Resumen rápido de clases (eléctrico, agua, contenedores)
+      - name: Analizar clases y blockstates
         run: |
-          cd jars
-          for j in *.jar; do
-            echo "===== $j"
-            unzip -l "$j" | awk '{print $4}' | grep '\.class$' | grep -i -E 'fridge|freezer|stove|oven|microwave|toaster|blender|washing|dishwasher|television|tv|computer|printer|stereo|lamp|light|switch|sink|tap|shower|bath|toilet|basin|pump|tank|locker|cabinet|safe|tool_?box|display|crate|generator|electric|power' | head -60
-          done
+          cat > analizar.py <<'EOF2'
+          import os, re, sys, json, zipfile, subprocess, collections
+          KW = re.compile(r"fridge|freezer|stove|oven|microwave|toaster|blender|washing|dishwasher|televis|tv|computer|printer|stereo|lamp|light|switch|sink|tap|shower|bath|toilet|basin|pump|tank|locker|cabinet|safe|tool_?box|display|crate|generator|electric|power|coffer|register|alarm|gun|pegboard|ammo|drum|jerry|workstation|cooler|grill|hood|fan|ceiling|lantern|vault", re.I)
+          REF = re.compile(r"water|fluid|bucket|bottle|potion|power|energy|electric|lit|redstone|signal|loot|randomizable|container|itemhandler|fuel|tank|neighbor|generator|node", re.I)
+          def blockstates(z, ns):
+              out = {}
+              for n in z.namelist():
+                  m = re.match(r"assets/([^/]+)/blockstates/([^/]+)\.json$", n)
+                  if not m or not KW.search(m.group(2)):
+                      continue
+                  try:
+                      d = json.loads(z.read(n))
+                  except Exception:
+                      continue
+                  props = collections.defaultdict(set)
+                  for k in d.get("variants", {}):
+                      for kv in k.split(","):
+                          if "=" in kv:
+                              a, b = kv.split("=", 1); props[a].add(b)
+                  for part in d.get("multipart", []):
+                      w = part.get("when", {})
+                      for c in (w.get("OR") or w.get("AND") or [w]):
+                          for a, b in c.items():
+                              for v in str(b).split("|"): props[a].add(v)
+                  out[m.group(1) + ":" + m.group(2)] = {k: sorted(v) for k, v in props.items()}
+              return out
+          for jar in sorted(os.listdir("jars")):
+              if not jar.endswith(".jar"): continue
+              path = os.path.join("jars", jar)
+              z = zipfile.ZipFile(path)
+              print("\n#################### " + jar)
+              print("## blockstates (propiedades)")
+              for k, v in sorted(blockstates(z, None).items()):
+                  # resumir: no imprimir los mismos 16 colores/maderas repetidos
+                  short = re.sub(r"^(white|orange|magenta|light_blue|yellow|lime|pink|gray|light_gray|cyan|purple|blue|brown|green|red|black|oak|spruce|birch|jungle|acacia|dark_oak|mangrove|cherry|bamboo|crimson|warped|stripped_\w+?)_", "*_", k.split(":")[1])
+                  print(f"  {k}: {v}")
+              d = "x_" + jar
+              os.makedirs(d, exist_ok=True)
+              z.extractall(d)
+              clases = [os.path.join(r, f) for r, _, fs in os.walk(d) for f in fs if f.endswith(".class") and KW.search(f) and "$" not in f]
+              print(f"## clases ({len(clases)})")
+              for c in sorted(clases)[:220]:
+                  try:
+                      t = subprocess.run(["javap", "-p", "-v", c], capture_output=True, text=True, timeout=60).stdout
+                  except Exception as e:
+                      print("  ERR", c, e); continue
+                  head = next((l.strip() for l in t.splitlines() if re.search(r"\b(class|interface) ", l) and ("extends" in l or "implements" in l or l.strip().startswith("public"))), "?")
+                  strings = sorted(set(re.findall(r"= Utf8 ([^\s].*)$", t, re.M)))
+                  refs = sorted(set(m for m in re.findall(r"// (?:Field|Method|InterfaceMethod) ([\w/$.:\"<>();\[]+)", t) if REF.search(m)))
+                  lits = sorted(set(re.findall(r"// String (.+)$", t, re.M)))
+                  meth = sorted(set(re.findall(r"^  (?:public|protected|private|static|final|\s)*[\w.$<>\[\], ]+ (m_\d+_|\w+)\(", t, re.M)))
+                  print("  -- " + c[len(d)+1:])
+                  print("     " + head)
+                  print("     metodos: " + ", ".join(meth[:40]))
+                  if lits: print("     strings: " + " | ".join(lits[:40]))
+                  if refs: print("     refs: " + " ; ".join(refs[:40]))
+          EOF2
+          python3 analizar.py > analisis.txt 2>&1 || true
+          wc -l analisis.txt
+          cat analisis.txt
       - uses: actions/upload-artifact@v4
         with:
           name: jars-inspeccion
-          path: jars/
+          path: |
+            jars/
+            analisis.txt
           retention-days: 3
