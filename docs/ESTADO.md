@@ -24,7 +24,7 @@
 - **Solo edificios ImCraft** en las ciudades, amueblados desde el plano. Se quitará el amueblado automático (`InteriorDecorator`) y la opción "solo ImCraft" pasa a ser lo normal.
 - **Todo atado a los cortes** de luz y agua (ver §5). La salida es el generador de Refurbished.
 - Bloques propios: **gabinete de herramientas** y **caja de herramientas** (armero y vitrinas ya los trae TaCZ; la `tool_box` de Let's Do no guarda cosas).
-- Mundo: terreno plano arriba con lomitas, ríos, árboles y mar, pero conservando la profundidad (cuevas, deep dark y ciudades antiguas). Datapack en `tools/terreno/pack`.
+- Mundo: terreno **plano completo** (tierra ~4 bloques sobre el mar, sin lomitas) con ríos, árboles, mar y cuevas; conserva la profundidad (deep dark, ciudades antiguas). Datapack en `tools/terreno/pack` (no va en el jar: se copia a `datapacks` del mundo al crearlo). `relieve_suave` = parte bajo el mar igual que vanilla + tierra tope 0.03; `factor` mínimo 12 para quitar salientes. Sin probar en el juego.
 
 ## 3. Dónde está cada cosa
 
