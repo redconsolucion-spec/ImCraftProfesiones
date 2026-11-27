@@ -185,6 +185,14 @@ public final class CampoPlacer {
             return;
         }
         int[] size = p.size();
+        if (p.type().equals("puesto")) {
+            // un puesto no se mete en una ciudad que quedó pegada al cerco
+            for (int cx = p.minChunkX(); cx <= p.maxChunkX(); cx++)
+                for (int cz = p.minChunkZ(); cz <= p.maxChunkZ(); cz++) {
+                    LostCitiesCompat.Chunk c = LostCitiesCompat.chunk(level, cx, cz);
+                    if (c != null && c.city()) return;
+                }
+        }
         // suelo: mediana de alturas del área; si más de un tercio es agua, no se pone (excepto puestos)
         int[] hs = new int[25];
         int water = 0;
