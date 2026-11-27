@@ -1,0 +1,131 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:spruce_planks"
+   },
+   {
+    "char": "A",
+    "block": "imcraftprof:lamina_oxidada_losa[type=bottom,waterlogged=false]"
+   },
+   {
+    "char": "B",
+    "block": "imcraftprof:lamina_oxidada_losa[type=top,waterlogged=false]"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:azalea"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:dirt_path"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:glass_pane"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:grass_block"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:spruce_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:spruce_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:spruce_log"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:white_bed[facing=north,part=foot]"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:white_bed[facing=north,part=head]"
+   },
+   {
+    "char": "T",
+    "block": "refurbished_furniture:light_stove[facing=north,open=false]"
+   },
+   {
+    "char": "U",
+    "block": "refurbished_furniture:spruce_chair[facing=north,tucked=false]"
+   },
+   {
+    "char": "V",
+    "block": "refurbished_furniture:spruce_chair[facing=south,tucked=false]"
+   },
+   {
+    "char": "W",
+    "block": "refurbished_furniture:spruce_table[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "X",
+    "block": "refurbished_furniture:spruce_crate[open=false]",
+    "loot": "imcraftprof:lc_casa_bodega"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:campo_jacal_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:campo_jacal_azotea",
+   "top": true
+  }
+ ]
+}

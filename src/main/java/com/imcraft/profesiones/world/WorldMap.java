@@ -215,6 +215,12 @@ public final class WorldMap {
                     if (seen.contains(net.minecraft.world.level.ChunkPos.asLong(cx, cz)) || !isCity(level, cx, cz)) continue;
                     City c = blob(level, cx, cz, seen);
                     if (c == null) continue;
+                    if (c.chunks() < s.mapa_ciudad_min_chunks) {
+                        // pueblo: existe, pero no cuenta para las ciudades del mapa
+                        if (Math.max(Math.abs(c.centerX() - sx), Math.abs(c.centerZ() - sz)) < Math.max(400, radius * 16))
+                            d.towns.add(c);
+                        continue;
+                    }
                     d.cities.add(c);
                     progress(0.6f * d.cities.size() / wanted, "ciudades: " + d.cities.size() + " de " + wanted);
                     if (d.cities.size() >= wanted) break outer;
@@ -330,7 +336,7 @@ public final class WorldMap {
             for (int rx = x0 + 64; rx + 64 < x1; rx += reg)
                 for (int rz = z0 + 64; rz + 64 < z1; rz += reg) {
                     if (r.nextDouble() >= s.campo_probabilidad) continue;
-                    String type = r.nextInt(7) < 5 ? "rancho" : "pueblito";
+                    String type = "rancho";      // los pueblos ahora son ciudades chicas con casas rurales
                     int rot = r.nextInt(4);
                     int[] sz = SIZES.get(type);
                     int w = rot % 2 == 0 ? sz[0] : sz[1], dep = rot % 2 == 0 ? sz[1] : sz[0];
@@ -362,6 +368,8 @@ public final class WorldMap {
         /** Hasta dónde llega el cerco desviado (lagos rodeados por fuera): el borde lo abarca. */
         public int reach;
         public final List<City> cities = new ArrayList<>();
+        /** Pueblos (manchas chicas) encontrados mientras se buscaban las ciudades. */
+        public final List<City> towns = new ArrayList<>();
         /** Columnas de la línea recta sin cerco (las reemplazan desvíos o puentes). */
         public final Set<Long> skip = new HashSet<>();
         /** Desvíos y puentes: {x, z, tipo}. */
@@ -403,6 +411,8 @@ public final class WorldMap {
             reach = o.reach;
             cities.clear();
             cities.addAll(o.cities);
+            towns.clear();
+            towns.addAll(o.towns);
             planned.clear();
             planned.addAll(o.planned);
             skip.clear();
@@ -431,6 +441,10 @@ public final class WorldMap {
             for (Tag e : t.getList("ciudades", Tag.TAG_COMPOUND)) {
                 CompoundTag c = (CompoundTag) e;
                 d.cities.add(new City(c.getInt("x0"), c.getInt("z0"), c.getInt("x1"), c.getInt("z1"), c.getInt("chunks")));
+            }
+            for (Tag e : t.getList("pueblos", Tag.TAG_COMPOUND)) {
+                CompoundTag c = (CompoundTag) e;
+                d.towns.add(new City(c.getInt("x0"), c.getInt("z0"), c.getInt("x1"), c.getInt("z1"), c.getInt("chunks")));
             }
             return d;
         }
@@ -469,6 +483,17 @@ public final class WorldMap {
                 cl.add(ct);
             }
             t.put("ciudades", cl);
+            ListTag tl = new ListTag();
+            for (City c : towns) {
+                CompoundTag ct = new CompoundTag();
+                ct.putInt("x0", c.minX);
+                ct.putInt("z0", c.minZ);
+                ct.putInt("x1", c.maxX);
+                ct.putInt("z1", c.maxZ);
+                ct.putInt("chunks", c.chunks);
+                tl.add(ct);
+            }
+            t.put("pueblos", tl);
             return t;
         }
     }

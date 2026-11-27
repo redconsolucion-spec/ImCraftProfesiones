@@ -140,6 +140,26 @@ OURS = [
         "factor": 0.12,
         "value": "imcraftprof:casa20"
     },
+    {
+        "factor": 0,
+        "value": "imcraftprof:campo_adobe"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:campo_jacal"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:campo_casa"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:campo_tienda"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:campo_capilla"
+    },
 ]
 OURS_MULTI = [{"factor": 0.04, "value": "imcraftprof:hospital_grande"}, {"factor": 0.05, "value": "imcraftprof:bomberos"}, {"factor": 0.06, "value": "imcraftprof:gasolinera"}, {"factor": 0.05, "value": "imcraftprof:supermercado"}, {"factor": 0.04, "value": "imcraftprof:escuela"}, {"factor": 0.05, "value": "imcraftprof:iglesia"}, {"factor": 0.05, "value": "imcraftprof:motel"}, {"factor": 0.015, "value": "imcraftprof:carcel"}, {"factor": 0.02, "value": "imcraftprof:reten"}, {"factor": 0.07, "value": "imcraftprof:vecindad"}, {"factor": 0.07, "value": "imcraftprof:taller"}, {"factor": 0.07, "value": "imcraftprof:bodega"}, {"factor": 0.08, "value": "imcraftprof:casa03"}, {"factor": 0.04, "value": "imcraftprof:casa04"}, {"factor": 0.12, "value": "imcraftprof:casa08"}, {"factor": 0.05, "value": "imcraftprof:casa10"}, {"factor": 0.08, "value": "imcraftprof:casa11"}, {"factor": 0.02, "value": "imcraftprof:casa17"}, {"factor": 0.04, "value": "imcraftprof:granja"}, {"factor": 0.03, "value": "imcraftprof:casa_moderna"}]
 
@@ -164,6 +184,31 @@ border["selectors"]["buildings"] = [b for b in OURS if one_floor(b["value"])]
 os.makedirs(os.path.join(D, "lostcities", "lostcities", "citystyles"), exist_ok=True)
 json.dump(border, open(os.path.join(D, "lostcities", "lostcities", "citystyles", "citystyle_border.json"), "w"), indent=1,
           ensure_ascii=False)
+
+# Estilos por tamaño (los elige el mod según el radio de cada ciudad; ver world/CitySizes):
+#   pueblo: casas rurales y negocios chicos; metrópoli: edificios grandes, pocas casas.
+PUEBLO = [{"factor": f, "value": "imcraftprof:" + k} for k, f in (
+    ("campo_adobe", 0.30), ("campo_jacal", 0.22), ("campo_casa", 0.22), ("campo_tienda", 0.10), ("campo_capilla", 0.05),
+    ("casa_chica", 0.12), ("casa01", 0.06), ("casa05", 0.05), ("casa14", 0.05), ("casa20", 0.06),
+    ("tiendita", 0.08), ("fonda", 0.06), ("papeleria", 0.03), ("farmacia", 0.03), ("panaderia", 0.04))]
+PUEBLO_MULTI = [{"factor": 0.12, "value": "imcraftprof:granja"}, {"factor": 0.05, "value": "imcraftprof:taller"},
+                {"factor": 0.04, "value": "imcraftprof:iglesia"}, {"factor": 0.05, "value": "imcraftprof:casa10"}]
+METRO = [{"factor": f, "value": "imcraftprof:" + k} for k, f in (
+    ("departamentos", 0.30), ("oficinas", 0.24), ("banco", 0.10), ("policia", 0.10), ("hospital_chico", 0.08),
+    ("armas", 0.04), ("bar", 0.08), ("farmacia", 0.08), ("libreria", 0.06), ("videoclub", 0.05), ("ferreteria", 0.06),
+    ("lavanderia", 0.05), ("tiendita", 0.06), ("casa_dos_pisos", 0.06), ("casa18", 0.04), ("casa12", 0.03))]
+METRO_MULTI = [{"factor": f, "value": "imcraftprof:" + k} for k, f in (
+    ("hospital_grande", 0.12), ("supermercado", 0.10), ("carcel", 0.05), ("escuela", 0.08), ("motel", 0.08), ("bodega", 0.10),
+    ("vecindad", 0.12), ("bomberos", 0.07), ("gasolinera", 0.05), ("casa_moderna", 0.03), ("reten", 0.02), ("taller", 0.05),
+    ("iglesia", 0.04), ("casa17", 0.03), ("casa04", 0.03))]
+base = json.load(open(os.path.join(D, "lostcities", "lostcities", "citystyles", "citystyle_common.json")))
+out_dir = os.path.join(D, "imcraftprof", "lostcities", "citystyles")
+os.makedirs(out_dir, exist_ok=True)
+for name, b1, bm in (("citystyle_pueblo", PUEBLO, PUEBLO_MULTI), ("citystyle_metropoli", METRO, METRO_MULTI)):
+    st = json.loads(json.dumps(base))
+    st["selectors"]["buildings"] = b1
+    st["selectors"]["multibuildings"] = bm
+    json.dump(st, open(os.path.join(out_dir, name + ".json"), "w"), indent=1)
 
 for rel in ("lostcities/lostcities/citystyles/citystyle_common.json", "lcmt/lostcities/citystyles/citystyle_common.json"):
     path = os.path.join(D, rel)

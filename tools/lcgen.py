@@ -1610,7 +1610,7 @@ class Writer:
                     cond = {"ground": True} if i == 0 else {"floor": i}
                     parts.append(dict({"part": f"imcraftprof:{pn}"}, **cond))
                 pn = f"{bname}_azotea"
-                top_h = max(3, min(FH, max(y for (_, y, _) in self.g.b) - n * FH + 1))
+                top_h = max(3, min(FH * 2, max(y for (_, y, _) in self.g.b) - n * FH + 1))   # techos inclinados
                 self.dump(pn, self.part(cx, cz, n * FH, top_h))
                 parts.append({"part": f"imcraftprof:{pn}", "top": True})
                 wall_ch = self.char[(st(s.style["wall"]), None)]

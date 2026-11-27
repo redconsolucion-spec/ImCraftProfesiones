@@ -24,6 +24,46 @@
   "sotano": 0
  },
  {
+  "clave": "campo_adobe",
+  "nombre": "Casa de adobe",
+  "ancho": 16,
+  "alto": 12,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "campo_capilla",
+  "nombre": "Capilla",
+  "ancho": 16,
+  "alto": 12,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "campo_casa",
+  "nombre": "Casa de campo de piedra",
+  "ancho": 16,
+  "alto": 13,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "campo_jacal",
+  "nombre": "Jacal",
+  "ancho": 16,
+  "alto": 11,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "campo_tienda",
+  "nombre": "Tienda de rancho",
+  "ancho": 16,
+  "alto": 12,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
   "clave": "casa01",
   "nombre": "Casa en L",
   "ancho": 16,

@@ -177,9 +177,13 @@ public final class KitConfig {
          */
         public String mapa_modo = "ciudades";
         /** Cuántas ciudades deben quedar dentro del mapa. */
-        public int mapa_ciudades = 10;
+        public int mapa_ciudades = 7;
         /** Bloques de campo entre la ciudad más lejana y el cerco. */
         public int mapa_margen = 256;
+        /** Para contar entre las mapa_ciudades, una ciudad necesita al menos estos chunks (las más chicas son pueblos). */
+        public int mapa_ciudad_min_chunks = 130;
+        /** Desde cuántos chunks una ciudad es metrópoli (no se ofrece para empezar). */
+        public int mapa_metropoli_chunks = 420;
         public int mapa_tamano_fijo = 4000;
         public int mapa_tamano_min = 1024;
         public int mapa_tamano_max = 16000;
@@ -213,8 +217,26 @@ public final class KitConfig {
          * Lost Cities por defecto usa ruido (-1) y las ciudades se juntan en manchas enormes. Negativo = no tocar.
          */
         public double ciudad_prob_centro = 0.0008;
-        public int ciudad_radio_min = 80;
-        public int ciudad_radio_max = 176;
+        public int ciudad_radio_min = 64;
+        public int ciudad_radio_max = 288;
+        /** Distancia mínima (bloques) entre centros de ciudad: así no se empalman. 0 = como Lost Cities. */
+        public int ciudad_separacion = 700;
+        /** Estilo por tamaño: radio menor que ciudad_radio_pueblo = pueblo (casas rurales); desde ciudad_radio_metropoli = metrópoli. */
+        public boolean ciudad_estilos_por_tamano = true;
+        /** Botín según la zona: en pueblos se quita parte (y casi todas las armas); en metrópolis, una tirada extra. */
+        public boolean botin_por_zona = true;
+        public double botin_pueblo_menos = 0.35;
+        public double botin_pueblo_sin_armas = 0.8;
+        public double botin_metropoli_extra = 0.6;
+        /**
+         * Zombies por zona: cuántos debe haber cerca de cada jugador (48 bloques). Si faltan aparecen más (en grupos en
+         * metrópolis); si sobran no aparecen nuevos. Orden: campo, pueblo, ciudad, metrópoli.
+         */
+        public boolean zombies_por_zona = true;
+        public List<Integer> zombies_minimo = new ArrayList<>(List.of(0, 3, 10, 22));
+        public List<Integer> zombies_maximo = new ArrayList<>(List.of(6, 10, 24, 45));
+        public int ciudad_radio_pueblo = 112;
+        public int ciudad_radio_metropoli = 240;
         /** Que Lost Cities no genere árboles ni plantas del bioma dentro de la ciudad. */
         public boolean ciudad_evitar_follaje = true;
 

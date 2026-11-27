@@ -18,7 +18,7 @@ public final class LostCitiesCompat {
     private static final Logger LOG = LoggerFactory.getLogger("imcraftprof/lostcities");
 
     /** Lo que nos interesa de un chunk. */
-    public record Chunk(boolean city, int floors, int cellars, String type) {
+    public record Chunk(boolean city, int floors, int cellars, String type, float radius) {
         public boolean building() {
             return city && floors > 0;
         }
@@ -96,7 +96,13 @@ public final class LostCitiesCompat {
             int floors = asInt(call(ci, "getNumFloors"), city ? 1 : 0);
             int cellars = asInt(call(ci, "getNumCellars"), 0);
             Object type = call(ci, "getBuildingType");
-            return new Chunk(city, floors, cellars, type == null ? "" : type.toString());
+            float radius = 0;
+            if (city) {
+                Object info = call(ci, "getCityInfo");
+                Object r = info == null ? null : call(info, "getCityRadius");
+                if (r instanceof Number n) radius = n.floatValue();
+            }
+            return new Chunk(city, floors, cellars, type == null ? "" : type.toString(), radius);
         } catch (Throwable t) {
             fail(t);
             return null;

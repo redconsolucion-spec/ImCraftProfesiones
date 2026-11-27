@@ -37,11 +37,18 @@ public final class MapCommand {
         src.sendSuccess(() -> Component.literal("Centro: " + d.cx + ", " + d.cz + ". Cerco a " + fmt(d.half) + " bloques del centro"
                 + (d.reach > d.half ? " (hasta " + fmt(d.reach) + " donde rodea lagos)" : "")
                 + "; borde " + WorldMap.BORDER_BEHIND + " bloques detrás."), false);
-        src.sendSuccess(() -> Component.literal("Ciudades dentro: " + d.cities.size()).withStyle(ChatFormatting.YELLOW), false);
+        int metro = com.imcraft.profesiones.config.KitConfig.settings().mapa_metropoli_chunks;
+        src.sendSuccess(() -> Component.literal("Ciudades dentro: " + d.cities.size() + " (y " + d.towns.size()
+                + " pueblos encontrados)").withStyle(ChatFormatting.YELLOW), false);
         int i = 1;
         for (WorldMap.City c : d.cities) {
             int w = c.maxX() - c.minX() + 1, h = c.maxZ() - c.minZ() + 1;
-            String txt = "  " + (i++) + ". " + w + "×" + h + " bloques (" + c.chunks() + " chunks) en ";
+            String kind = c.chunks() >= metro ? "Metrópoli" : "Ciudad";
+            String txt = "  " + (i++) + ". " + kind + " " + w + "×" + h + " bloques (" + c.chunks() + " chunks) en ";
+            src.sendSuccess(() -> Component.literal(txt).append(tp(c.centerX(), c.centerZ())), false);
+        }
+        for (WorldMap.City c : d.towns) {
+            String txt = "  Pueblo (" + c.chunks() + " chunks) en ";
             src.sendSuccess(() -> Component.literal(txt).append(tp(c.centerX(), c.centerZ())), false);
         }
         Map<String, int[]> count = new HashMap<>();      // {planeadas, puestas}

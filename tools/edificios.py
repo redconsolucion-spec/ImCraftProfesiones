@@ -417,6 +417,13 @@ def specs():
     out.extend(residencial.specs(make_style, Spec))
     import casas
     out.extend(casas.specs())
+    # casas rurales (las del campo) como lotes de pueblo: patio de pasto y orilla de terracería
+    import campo
+    for fn in (campo.casa_adobe, campo.jacal, campo.casa_campo, campo.tienda_rancho, campo.capilla):
+        sp = fn()
+        sp.style["sidewalk"] = "grass_block"
+        sp.style["curb"] = "dirt_path"
+        out.append(sp)
     add("granja", make_style(wall="birch_planks", corner="stripped_birch_log", stripe="red_terracotta", glass="glass",
                              inner="birch_planks", door="birch_door", wood="birch", kcolor="white", roof="red_terracotta",
                              fence="oak_fence", storefront=False, step="birch_stairs",

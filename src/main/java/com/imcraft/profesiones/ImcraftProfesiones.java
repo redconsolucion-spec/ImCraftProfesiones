@@ -27,6 +27,7 @@ public class ImcraftProfesiones {
         com.imcraft.profesiones.block.ModBlocks.BLOCK_ENTITIES.register(modBus);
         com.imcraft.profesiones.block.ModBlocks.MENUS.register(modBus);
         ModItems.ITEMS.register(modBus);
+        com.imcraft.profesiones.server.ZoneLoot.SERIALIZERS.register(modBus);
         modBus.addListener(this::addToCreativeTabs);
         modBus.addListener((net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent e) ->
                 com.imcraft.profesiones.world.LostCitiesCompat.requestApi());

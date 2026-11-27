@@ -1,0 +1,126 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "A",
+    "block": "minecraft:azalea"
+   },
+   {
+    "char": "B",
+    "block": "minecraft:brick_stairs[facing=east,half=bottom,shape=straight,waterlogged=false]"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:brick_stairs[facing=west,half=bottom,shape=straight,waterlogged=false]"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:dark_oak_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:dark_oak_door[facing=south,half=lower,hinge=right]"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:dark_oak_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:dark_oak_door[facing=south,half=upper,hinge=right]"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:dark_oak_stairs[facing=east,half=bottom]"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:dark_oak_stairs[facing=north,half=bottom]"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:dirt_path"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:glass_pane"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:grass_block"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:smooth_quartz"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "W",
+    "block": "minecraft:white_candle[candles=3,lit=false]"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:campo_capilla_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:campo_capilla_azotea",
+   "top": true
+  }
+ ]
+}

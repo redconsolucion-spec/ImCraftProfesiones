@@ -42,6 +42,11 @@ mixin {
 
 repositories {
     maven {
+        name = 'Modrinth'
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+    maven {
         name = 'GeckoLib'
         url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
         content { includeGroup 'software.bernie.geckolib' }
@@ -52,6 +57,8 @@ dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
     implementation fg.deobf("software.bernie.geckolib:geckolib-forge-1.20.1:${geckolib_version}")
+    // Solo para compilar los enganches de Lost Cities (mixin/LostCities*); en el juego lo pone el modpack
+    compileOnly fg.deobf("maven.modrinth:the-lost-cities:1.20-7.5.9")
 }
 
 tasks.named('processResources', ProcessResources).configure {

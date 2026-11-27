@@ -169,6 +169,26 @@
    {
     "factor": 0.12,
     "value": "imcraftprof:casa20"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:campo_adobe"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:campo_jacal"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:campo_casa"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:campo_tienda"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:campo_capilla"
    }
   ],
   "multibuildings": [
