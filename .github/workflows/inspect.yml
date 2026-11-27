@@ -1,27 +1,28 @@
-name: Probar terreno
+name: Inspeccionar mod
 on: workflow_dispatch
 jobs:
-  probar:
+  inspeccionar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 17}
-      - name: Servidor vanilla
+      - name: Vehicle Restored
         run: |
-          V=$(curl -s https://piston-meta.mojang.com/mc/game/version_manifest_v2.json | jq -r '.versions[] | select(.id=="1.20.1") | .url')
-          S=$(curl -s "$V" | jq -r '.downloads.server.url')
-          curl -sL -o server.jar "$S"
-          pip install nbtlib >/dev/null
-          for seed in imcraft123 zomboid knox; do for mode in vanilla suave; do
-            rm -rf $mode
-            mkdir -p $mode && cd $mode
-            echo "eula=true" > eula.txt
-            printf "level-seed=$seed\nspawn-protection=0\nonline-mode=false\n" > server.properties
-            if [ $mode = suave ]; then mkdir -p world/datapacks && cp -r ../tools/terreno/pack world/datapacks/imcraft_terreno; fi
-            (sleep 60; echo "locate structure minecraft:ancient_city"; sleep 40; echo "locate biome minecraft:deep_dark"; sleep 40; echo "stop") | timeout 900 java -Xmx3G -jar ../server.jar nogui > log.txt 2>&1 || true
-            grep -i "error\|exception\|failed\|Done\|nearest\|could not find\|locate" log.txt | head -20
-            echo "== $seed $mode"; grep -i "nearest\|could not find" log.txt
-            cd ..
-          done; done
-          python3 tools/terreno/alturas.py vanilla/world suave/world
+          curl -sL -o vr.jar "https://www.cursemaven.com/curse/maven/vehicle-restored-1791462/9637150/vehicle-restored-1791462-9637150.jar"
+          mkdir x && cd x && unzip -q ../vr.jar
+          cat META-INF/mods.toml | head -40
+          ls com/mrcrayfish/vehicle/entity/
+          # Campos y métodos solo de cliente (se borran en un servidor dedicado)
+          for f in $(find com/mrcrayfish/vehicle -name '*.class'); do
+            c=${f%.class}
+            javap -p -v "$f" 2>/dev/null | awk -v C="$c" '
+              /^  [a-z].*;$/ {member=$0}
+              /OnlyIn/ {flag=1}
+              /value=.*CLIENT|CLIENT/ { if (flag && member!="") print C ": " member; flag=0 }
+            ' | sort -u
+          done > solo_cliente.txt
+          grep -c . solo_cliente.txt; grep "entity/" solo_cliente.txt | head -80
+          # Quién usa esos campos fuera de métodos de cliente
+          for f in com/mrcrayfish/vehicle/entity/*.class com/mrcrayfish/vehicle/entity/vehicle/*.class; do
+            echo "== $f"; javap -p -c "$f" | grep -n "Field .*\(WheelRotation\|prevWheel\|renderWheel\|wheelAngle\|renderWheelAngle\|propeller\|blade\|Rotation:F\)" | head -20
+          done
