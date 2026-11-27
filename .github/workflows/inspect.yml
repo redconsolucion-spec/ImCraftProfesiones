@@ -6,23 +6,98 @@ jobs:
     steps:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 17}
-      - name: Vehicle Restored
+      - name: Bajar jars (Modrinth y CurseMaven)
         run: |
-          curl -sL -o vr.jar "https://www.cursemaven.com/curse/maven/vehicle-restored-1791462/9637150/vehicle-restored-1791462-9637150.jar"
-          mkdir x && cd x && unzip -q ../vr.jar
-          cat META-INF/mods.toml | head -40
-          ls com/mrcrayfish/vehicle/entity/
-          # Campos y métodos solo de cliente (se borran en un servidor dedicado)
-          for f in $(find com/mrcrayfish/vehicle -name '*.class'); do
-            c=${f%.class}
-            javap -p -v "$f" 2>/dev/null | awk -v C="$c" '
-              /^  [a-z].*;$/ {member=$0}
-              /OnlyIn/ {flag=1}
-              /value=.*CLIENT|CLIENT/ { if (flag && member!="") print C ": " member; flag=0 }
-            ' | sort -u
-          done > solo_cliente.txt
-          grep -c . solo_cliente.txt; grep "entity/" solo_cliente.txt | head -80
-          # Quién usa esos campos fuera de métodos de cliente
-          for f in com/mrcrayfish/vehicle/entity/*.class com/mrcrayfish/vehicle/entity/vehicle/*.class; do
-            echo "== $f"; javap -p -c "$f" | grep -n "Field .*\(WheelRotation\|prevWheel\|renderWheel\|wheelAngle\|renderWheelAngle\|propeller\|blade\|Rotation:F\)" | head -20
+          mkdir -p jars
+          cat > bajar.py <<'EOF'
+          import json, sys, urllib.request, urllib.parse, zipfile, re, os
+          UA = {"User-Agent": "imcraftprof-inspect/1.0 (github actions)"}
+          def get(url):
+              req = urllib.request.Request(url, headers=UA)
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  return r.read()
+          def mr(path):
+              return json.loads(get("https://api.modrinth.com/v2" + path))
+          # (nombre, versión esperada, modid esperado, slugs a probar, búsqueda)
+          MODS = [
+              ("pfm", "1.5.0", "pfm", ["paladins-furniture"], "paladin's furniture"),
+              ("assortedstorage", "10.0.3", "assortedstorage", ["assorted-storage"], "assorted storage"),
+              ("assortedlib", "3.0.1", "assortedlib", ["assorted-lib"], "assorted lib"),
+              ("letsdo_furniture", "1.0.4", "furniture", ["lets-do-furniture", "letsdo-furniture"], "let's do furniture"),
+              ("nfm", "2026.11.25", "nfm", ["nosiphus-furniture-mod", "nfm"], "nosiphus furniture"),
+              ("steelhold", "1.2.3", "steelhold", ["steelhold"], "steelhold"),
+              ("locks", "1.8.2", "locks", ["locks-unofficial", "locks-reforged", "locks-reforked", "locks"], "locks"),
+              ("engineersdecor", "1.3.31", "engineersdecor", ["engineers-decor-ported", "engineers-decor-revived", "engineers-decor"], "engineer's decor"),
+              ("refurbished", "1.0.20", "refurbished_furniture", ["refurbished-furniture"], "refurbished furniture"),
+              ("tacz", "1.2.0", "tacz", ["timeless-and-classics-zero", "tacz"], "timeless and classics zero"),
+          ]
+          FILT = "?loaders=" + urllib.parse.quote('["forge"]') + "&game_versions=" + urllib.parse.quote('["1.20.1"]')
+          def mods_toml(path):
+              try:
+                  with zipfile.ZipFile(path) as z:
+                      t = z.read("META-INF/mods.toml").decode("utf-8", "replace")
+                      ids = re.findall(r'modId\s*=\s*"([^"]+)"', t)
+                      vers = re.findall(r'^\s*version\s*=\s*"([^"]+)"', t, re.M)
+                      return ids, vers
+              except Exception as e:
+                  return [], [str(e)]
+          resumen = []
+          for name, want, modid, slugs, query in MODS:
+              got = None
+              cands = list(slugs)
+              try:
+                  facets = urllib.parse.quote('[["categories:forge"],["versions:1.20.1"]]')
+                  hits = mr("/search?query=" + urllib.parse.quote(query) + "&facets=" + facets + "&limit=5")["hits"]
+                  cands += [h["slug"] for h in hits if h["slug"] not in cands]
+              except Exception as e:
+                  print(name, "búsqueda falló:", e)
+              for slug in cands:
+                  try:
+                      vs = mr("/project/" + slug + "/version" + FILT)
+                  except Exception:
+                      continue
+                  if not vs:
+                      continue
+                  pick = next((v for v in vs if want in v["version_number"] or any(want in f["filename"] for f in v["files"])), None)
+                  for v in ([pick] if pick else vs[:1]):
+                      f = next((f for f in v["files"] if f.get("primary")), v["files"][0])
+                      dest = os.path.join("jars", name + "__" + f["filename"])
+                      open(dest, "wb").write(get(f["url"]))
+                      ids, vers = mods_toml(dest)
+                      if modid not in ids:
+                          os.remove(dest)
+                          print(f"{name}: {slug} {v['version_number']} no trae modid {modid} ({ids}), descartado")
+                          continue
+                      got = (slug, v["version_number"], f["filename"], ids, vers, bool(pick))
+                      break
+                  if got:
+                      break
+              print(name, "->", got if got else "NO ENCONTRADO EN MODRINTH")
+              resumen.append((name, want, got))
+          print("\n== RESUMEN ==")
+          for name, want, got in resumen:
+              if got:
+                  exacto = "exacta" if got[5] else "OTRA VERSION"
+                  print(f"{name:18} quiero {want:12} -> {got[0]} {got[1]} ({exacto}) modids={got[3]}")
+              else:
+                  print(f"{name:18} quiero {want:12} -> FALTA")
+          EOF
+          python3 bajar.py
+          # CurseMaven: los que se conocen por ID de archivo
+          curl -sfL -o jars/vehicle_restored__vr-2.0.jar "https://www.cursemaven.com/curse/maven/vehicle-restored-1791462/9637150/vehicle-restored-1791462-9637150.jar" || echo "VR falló"
+          if ! ls jars/letsdo_furniture__* >/dev/null 2>&1; then
+            curl -sfL -o jars/letsdo_furniture__cm-1.0.4.jar "https://www.cursemaven.com/curse/maven/lets-do-furniture-1062363/5988125/lets-do-furniture-1062363-5988125.jar" || echo "Let's Do (CurseMaven) falló"
+          fi
+          ls -la jars
+      - name: Resumen rápido de clases (eléctrico, agua, contenedores)
+        run: |
+          cd jars
+          for j in *.jar; do
+            echo "===== $j"
+            unzip -l "$j" | awk '{print $4}' | grep '\.class$' | grep -i -E 'fridge|freezer|stove|oven|microwave|toaster|blender|washing|dishwasher|television|tv|computer|printer|stereo|lamp|light|switch|sink|tap|shower|bath|toilet|basin|pump|tank|locker|cabinet|safe|tool_?box|display|crate|generator|electric|power' | head -60
           done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jars-inspeccion
+          path: jars/
+          retention-days: 3
