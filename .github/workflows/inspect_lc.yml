@@ -18,10 +18,9 @@ jobs:
           print("LC", v["version_number"]); open("lc.jar","wb").write(get(f["url"]))
           PY
           mkdir x && cd x && unzip -q ../lc.jar
-          for c in mcjty/lostcities/api/ILostCitiesPre mcjty/lostcities/api/ILostCityProfileSetup mcjty/lostcities/api/ILostCityProfile mcjty/lostcities/config/LostCityProfileSetupImp; do echo "===== $c"; javap -p "$c.class" 2>/dev/null; done
-          echo "===== metodos LostCityProfile"; javap -p mcjty/lostcities/config/LostCityProfile.class | grep -E "\(" 
-          echo "===== cadenas LostCityProfile"; javap -c -constants mcjty/lostcities/config/LostCityProfile.class | grep -oE 'ldc.*String .*' | sed 's/.*String //' | sort -u | tr '\n' '|' 
-          echo; echo "===== initStandardProfiles"; javap -c -constants mcjty/lostcities/config/ProfileSetup.class | grep -E "ldc|getstatic|putfield|invoke" | head -150
+          echo "===== quien llama setupProfiles / setOverworldProfile"
+          for c in $(find mcjty -name "*.class"); do if javap -c -p "$c" 2>/dev/null | grep -qE "setupProfiles|registerProfileSetupCallback|setOverworldProfile|profileSetupCallbacks|GET_LOST_CITIES_PRE|getLostCitiesPre"; then echo "## $c"; javap -c -p -constants "$c" | grep -nE "setupProfiles|ProfileSetup|setOverworldProfile|SELECTED_PROFILE|getLostCitiesPre|getLostCities|Method .*\(|public|private|protected|IMC|InterMod|ldc" | head -80; fi; done
+          echo "===== campos float defaults (initCities)"; javap -c -p -constants mcjty/lostcities/config/LostCityProfile.class | sed -n '/initCities/,/return/p' | grep -E "ldc|putfield|getfield|fconst|dconst|iconst|bipush|sipush" | grep -B6 -E "BUILDING_CHANCE|PARK_CHANCE|OPEN_LOT_PARK_CHANCE|FOUNTAIN_CHANCE|AVOID_FOLIAGE|BUILDING_MAXFLOORS" | head -80
           echo "===== lcmt"; python3 - <<'PY2'
           import json, urllib.request, urllib.parse
           UA={"User-Agent":"imcraftprof-inspect/1.0"}
