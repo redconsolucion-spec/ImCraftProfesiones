@@ -655,6 +655,23 @@ def imagenes(outdir):
     p = os.path.join(outdir, "3_escena.png")
     bg.save(p)
     files.append(p)
+    # escena 2: vestidor (taquillas de personal) y biblioteca
+    items = []
+    per = A["taquilla_personal"]
+    for i in range(4):
+        items.append((per[0].cubes, per[1], per[2], (i, 0, 0), per[0].bones, per[0].anim if i == 2 else None))
+    im, pos = ESTATICOS["estanteria_libros"]
+    for i, c in enumerate(("lleno", "algo", "lleno", "vacio")):
+        items.append((estanteria_cubes(c), im, pos, (i, 0, 3), {}, None))
+        items.append((estanteria_cubes("lleno" if i != 3 else "algo"), im, pos, (i, 1, 3), {}, None))
+    scene = render(items, scale=12)
+    bg = Image.new("RGB", (scene.width + 40, scene.height + 70), (232, 230, 224))
+    ImageDraw.Draw(bg).text((16, 14), "Ejemplo: vestidor y biblioteca", font=ImageFont.truetype(
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 22), fill=(30, 30, 30))
+    bg.paste(scene, (20, 55), scene)
+    p = os.path.join(outdir, "4_vestidor_biblioteca.png")
+    bg.save(p)
+    files.append(p)
     return files
 
 

@@ -58,6 +58,7 @@
   - `world/ServiceBlocker.java`: cortes de luz y agua para los muebles de otros mods (listas `corte_luz_bloques`, `corte_agua_bloques`, `corte_radio_generador` en la config).
   - `world/CatalogCommand.java`: `/imcraft catalogo` (permiso 2).
   - `block/`: gabinete de herramientas y caja de herramientas (contenedores con botín).
+  - `block/mueble/` + `client/mueble/`: muebles 3D propios (taquilla militar y de personal, caja militar y de munición con puerta/tapa animada por GeckoLib; anaquel metálico, cajas de cartón y librero que cambian de modelo según lo que tienen: vacío/algo/lleno). El librero solo acepta libros y revistas. Los modelos, texturas e imágenes salen de `tools/muebles3d.py` (`--imagenes DIR`). Si una puerta o tapa abre al revés: `GECKO_SIGN_Y` / `GECKO_SIGN_X` en ese archivo.
 - **Lienzo de diseño con los 20 planos:** https://claude.ai/artifact/C9U9ZnYS8LPb94i3qVXPWW
 - **IDs del modpack:** el usuario exporta `imcraftprof_ids.txt`; pedirlo si hace falta.
 
@@ -122,6 +123,8 @@
 - **Sugerencias de casas descargables** (Planet Minecraft, Abfielder, Minecraft-Schematics): ya se le pasaron al usuario. Para usarlas hay que agregar a `importar.py` los formatos `.litematic` y `.schem` (ahora solo lee `.nbt`), y el `.schematic` viejo con tabla de IDs heredados. Ojo con las licencias si el modpack se publica.
 
 ## 7. Pendientes (en orden aproximado)
+
+0. Probar en el juego los muebles 3D: sentido en que abren puertas y tapas, que el anaquel/cartón/librero cambien de modelo, que el librero rechace lo que no es libro. Los casilleros de Assorted Storage ya no se usan (los reemplazan las taquillas).
 
 1. **Prueba en el juego de 2.14.0** con `/imcraft catalogo` en un mundo plano (lista en §5) y corregir lo que salga.
 2. Config de Locks Reforged: agregar `imcraftprof:` a los patrones de tablas de botín para que salgan ganzúas y candados en nuestros contenedores.
