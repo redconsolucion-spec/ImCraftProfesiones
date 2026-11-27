@@ -336,6 +336,10 @@
    {
     "factor": 0.04,
     "value": "imcraftprof:granja"
+   },
+   {
+    "factor": 0.03,
+    "value": "imcraftprof:casa_moderna"
    }
   ],
   "bridges": [

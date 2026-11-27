@@ -14,7 +14,9 @@ EDIFICIOS = ["policia", "hospital_chico", "libreria", "videoclub", "ferreteria",
              "hospital_grande00", "bomberos00", "gasolinera00", "supermercado00", "escuela00", "iglesia00",
              "motel00", "carcel00", "reten00", "granja00",
              "casa_chica", "casa_dos_pisos", "casa_cochera", "departamentos", "vecindad00", "tiendita", "farmacia",
-             "panaderia", "fonda", "papeleria", "lavanderia", "taller00", "bodega00", "banco", "oficinas"]
+             "panaderia", "fonda", "papeleria", "lavanderia", "taller00", "bodega00", "banco", "oficinas", "casa_moderna00"]
+SIZES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "main", "resources",
+                                    "data", "imcraftprof", "edificios.json")))
 VEHICULOS = ["smart_car", "sports_car", "mini_bus", "moped", "dirt_bike", "mini_bike", "off_roader", "golf_cart",
              "quad_bike", "atv", "shopping_cart", "tractor", "dune_buggy"]
 ORIGENES = [(0, 0), (5000, 0), (0, 5000), (-5000, 0), (0, -5000), (5000, 5000), (-5000, -5000)]
@@ -85,7 +87,7 @@ for name in EDIFICIOS:
 # generar los chunks de cada edificio (con un chunk de margen)
 for name, (bx, bz, typ) in found.items():
     cx, cz = bx >> 4, bz >> 4
-    size = 2 if name.endswith("00") else 1
+    size = max(SIZES.get(name[:-2] if name.endswith("00") else name, [1, 1]))
     x0, z0 = (cx - 1) * 16, (cz - 1) * 16
     x1, z1 = (cx + size + 1) * 16 - 1, (cz + size + 1) * 16 - 1
     cmd(f"forceload add {x0} {z0} {x1} {z1}")

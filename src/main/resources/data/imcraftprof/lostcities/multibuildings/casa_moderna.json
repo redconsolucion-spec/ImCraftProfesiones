@@ -1,0 +1,21 @@
+{
+ "dimx": 3,
+ "dimz": 3,
+ "buildings": [
+  [
+   "imcraftprof:casa_moderna00",
+   "imcraftprof:casa_moderna01",
+   "imcraftprof:casa_moderna02"
+  ],
+  [
+   "imcraftprof:casa_moderna10",
+   "imcraftprof:casa_moderna11",
+   "imcraftprof:casa_moderna12"
+  ],
+  [
+   "imcraftprof:casa_moderna20",
+   "imcraftprof:casa_moderna21",
+   "imcraftprof:casa_moderna22"
+  ]
+ ]
+}

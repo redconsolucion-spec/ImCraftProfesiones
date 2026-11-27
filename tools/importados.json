@@ -1,0 +1,12 @@
+{
+ "casa_moderna": {
+  "archivo": "casa_moderna.nbt",
+  "nombre": "Casa moderna",
+  "frente": "norte",
+  "factor": 0.03,
+  "chunks": [
+   3,
+   3
+  ]
+ }
+}

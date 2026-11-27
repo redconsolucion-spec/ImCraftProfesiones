@@ -87,6 +87,7 @@ def surface(x, z, ytop=200):
 
 
 specs = {s.key: s for s in edificios.specs()}
+HERE_TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 found = json.load(open(FOUND))
 log = open("servidor.log", errors="replace").read() if os.path.exists("servidor.log") else ""
 report = ["# Prueba de generación de edificios", ""]
@@ -108,9 +109,16 @@ report[-1] = "|---|---|---|---|---|---|---|"
 
 for name, (bx, bz, typ) in found.items():
     key = name[:-2] if name.endswith("00") else name
-    spec = specs[key]
-    b = lcgen.Builder(spec)
-    g = lcgen.frame(spec, b.build())
+    if key in specs:
+        spec = specs[key]
+        b = lcgen.Builder(spec)
+        g = lcgen.frame(spec, b.build())
+    else:   # casa importada de otro mundo
+        import importar
+        v = edificios.importados()[key]
+        spec, g, _, _ = importar.generate(os.path.join(HERE_TOOLS, "ref", v["archivo"]), key, v["nombre"], v["frente"], v["factor"])
+        spec.plan.title = v["nombre"]
+        b = None
     W, D = spec.FW, spec.FD
     ox, oz = (bx >> 4) * 16, (bz >> 4) * 16
     statuses = [(read_chunk((ox >> 4) + i, (oz >> 4) + j) or {}).get("status") for i in range(spec.plan.cw) for j in range(spec.plan.ch)]
@@ -163,7 +171,7 @@ for name, (bx, bz, typ) in found.items():
                 if st and name_of(st) not in ("minecraft:air", "minecraft:cave_air", "minecraft:void_air"):
                     G.b[(x + 4, y - ymin, z + 4)] = st
     iso = lcpreview.iso_img(G, W + 8, D + 8, 0, ymax - ymin)
-    plans = [lcpreview.plan_img(G, W + 8, D + 8, lv.b + best_y - ymin, max(lv.floor_ys) + best_y - ymin, f"nivel {lv.idx} (giro: {SIDE[rot]})") for lv in b.levels]
+    plans = [lcpreview.plan_img(G, W + 8, D + 8, lv.b + best_y - ymin, max(lv.floor_ys) + best_y - ymin, f"nivel {lv.idx} (giro: {SIDE[rot]})") for lv in getattr(b, "levels", [])]
     from PIL import Image
     wtot = iso.width + sum(p.width + 6 for p in plans)
     img = Image.new("RGB", (wtot, max([iso.height] + [p.height for p in plans])), (34, 36, 42))

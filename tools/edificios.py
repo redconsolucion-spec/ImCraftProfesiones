@@ -467,9 +467,16 @@ def post_iglesia(bd):
 
 # ====================================================================== estilos de ciudad
 
+def importados():
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "importados.json")
+    return json.load(open(p)) if os.path.exists(p) else {}
+
+
 def citystyles(all_specs):
     singles = [{"factor": s.factor, "value": f"imcraftprof:{s.key}"} for s in all_specs if s.plan.cw == s.plan.ch == 1]
     multis = [{"factor": s.factor, "value": f"imcraftprof:{s.key}"} for s in all_specs if s.plan.cw * s.plan.ch > 1]
+    for k, v in importados().items():     # casas copiadas de otros mundos (importar.py)
+        (singles if v["chunks"] == [1, 1] else multis).append({"factor": v["factor"], "value": f"imcraftprof:{k}"})
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gen_citystyles.py")
     src = open(p).read()
     import re
@@ -491,5 +498,6 @@ if __name__ == "__main__":
     if not only:
         citystyles(all_specs)
         sizes = {s.key: [s.plan.cw, s.plan.ch] for s in all_specs}
+        sizes.update({k: v["chunks"] for k, v in importados().items()})
         out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "main", "resources", "data", "imcraftprof", "edificios.json")
         json.dump(sizes, open(out, "w"), indent=1)

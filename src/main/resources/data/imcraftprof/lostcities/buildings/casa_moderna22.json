@@ -1,0 +1,558 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 3,
+ "maxfloors": 3,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "A",
+    "block": "minecraft:azalea"
+   },
+   {
+    "char": "B",
+    "block": "minecraft:azalea_leaves[waterlogged=false,distance=7,persistent=true]"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:bamboo[leaves=large,stage=0,age=1]"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:bamboo[leaves=none,stage=0,age=0]"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:bamboo[leaves=none,stage=0,age=1]"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:bamboo[leaves=small,stage=0,age=0]"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:bamboo[leaves=small,stage=0,age=1]"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:black_stained_glass_pane[east=false,waterlogged=false,south=false,north=false,west=true]"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:black_stained_glass_pane[east=false,waterlogged=false,south=false,north=true,west=false]"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:black_stained_glass_pane[east=false,waterlogged=false,south=false,north=true,west=true]"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:black_stained_glass_pane[east=false,waterlogged=false,south=true,north=false,west=false]"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:black_stained_glass_pane[east=false,waterlogged=false,south=true,north=false,west=true]"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:black_stained_glass_pane[east=false,waterlogged=false,south=true,north=true,west=false]"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:black_stained_glass_pane[east=false,waterlogged=false,south=true,north=true,west=true]"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:black_stained_glass_pane[east=true,waterlogged=false,south=false,north=false,west=true]"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:black_stained_glass_pane[east=true,waterlogged=false,south=false,north=true,west=false]"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:black_stained_glass_pane[east=true,waterlogged=false,south=false,north=true,west=true]"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:black_stained_glass_pane[east=true,waterlogged=false,south=true,north=false,west=false]"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:black_stained_glass_pane[east=true,waterlogged=false,south=true,north=false,west=true]"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:black_stained_glass_pane[east=true,waterlogged=false,south=true,north=true,west=false]"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:brown_stained_glass"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:chain[waterlogged=false,axis=x]"
+   },
+   {
+    "char": "W",
+    "block": "minecraft:chain[waterlogged=false,axis=y]"
+   },
+   {
+    "char": "X",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "Y",
+    "block": "minecraft:composter"
+   },
+   {
+    "char": "Z",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "a",
+    "block": "minecraft:cyan_stained_glass"
+   },
+   {
+    "char": "b",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "c",
+    "block": "minecraft:deepslate_tile_slab[waterlogged=false,type=bottom]"
+   },
+   {
+    "char": "d",
+    "block": "minecraft:deepslate_tile_slab[waterlogged=false,type=top]"
+   },
+   {
+    "char": "e",
+    "block": "minecraft:deepslate_tile_wall[east=low,waterlogged=false,south=tall,north=none,west=tall,up=true]"
+   },
+   {
+    "char": "f",
+    "block": "minecraft:deepslate_tile_wall[east=none,waterlogged=false,south=none,north=tall,west=none,up=true]"
+   },
+   {
+    "char": "g",
+    "block": "minecraft:deepslate_tile_wall[east=none,waterlogged=false,south=tall,north=none,west=low,up=true]"
+   },
+   {
+    "char": "h",
+    "block": "minecraft:deepslate_tile_wall[east=none,waterlogged=false,south=tall,north=none,west=none,up=true]"
+   },
+   {
+    "char": "i",
+    "block": "minecraft:deepslate_tile_wall[east=none,waterlogged=false,south=tall,north=none,west=tall,up=true]"
+   },
+   {
+    "char": "j",
+    "block": "minecraft:deepslate_tile_wall[east=none,waterlogged=false,south=tall,north=tall,west=none,up=false]"
+   },
+   {
+    "char": "k",
+    "block": "minecraft:deepslate_tile_wall[east=tall,waterlogged=false,south=none,north=low,west=none,up=true]"
+   },
+   {
+    "char": "l",
+    "block": "minecraft:deepslate_tile_wall[east=tall,waterlogged=false,south=none,north=none,west=none,up=true]"
+   },
+   {
+    "char": "m",
+    "block": "minecraft:deepslate_tile_wall[east=tall,waterlogged=false,south=none,north=none,west=tall,up=false]"
+   },
+   {
+    "char": "n",
+    "block": "minecraft:deepslate_tile_wall[east=tall,waterlogged=false,south=none,north=tall,west=none,up=true]"
+   },
+   {
+    "char": "o",
+    "block": "minecraft:deepslate_tile_wall[east=tall,waterlogged=false,south=tall,north=none,west=low,up=true]"
+   },
+   {
+    "char": "p",
+    "block": "minecraft:deepslate_tile_wall[east=tall,waterlogged=false,south=tall,north=none,west=none,up=true]"
+   },
+   {
+    "char": "q",
+    "block": "minecraft:deepslate_tiles"
+   },
+   {
+    "char": "r",
+    "block": "minecraft:dirt"
+   },
+   {
+    "char": "s",
+    "block": "minecraft:end_rod[facing=down]"
+   },
+   {
+    "char": "t",
+    "block": "minecraft:end_rod[facing=up]"
+   },
+   {
+    "char": "u",
+    "block": "minecraft:flowering_azalea"
+   },
+   {
+    "char": "v",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "w",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "x",
+    "block": "minecraft:gray_carpet"
+   },
+   {
+    "char": "y",
+    "block": "minecraft:gray_concrete"
+   },
+   {
+    "char": "z",
+    "block": "minecraft:iron_bars[east=false,waterlogged=false,south=false,north=false,west=true]"
+   },
+   {
+    "char": "0",
+    "block": "minecraft:iron_bars[east=false,waterlogged=false,south=false,north=true,west=false]"
+   },
+   {
+    "char": "1",
+    "block": "minecraft:iron_bars[east=false,waterlogged=false,south=true,north=false,west=false]"
+   },
+   {
+    "char": "2",
+    "block": "minecraft:iron_trapdoor[half=top,waterlogged=false,powered=false,facing=north,open=false]"
+   },
+   {
+    "char": "3",
+    "block": "minecraft:iron_trapdoor[half=top,waterlogged=false,powered=false,facing=south,open=false]"
+   },
+   {
+    "char": "4",
+    "block": "minecraft:iron_trapdoor[half=top,waterlogged=true,powered=false,facing=east,open=false]"
+   },
+   {
+    "char": "5",
+    "block": "minecraft:iron_trapdoor[half=top,waterlogged=true,powered=false,facing=north,open=false]"
+   },
+   {
+    "char": "6",
+    "block": "minecraft:iron_trapdoor[half=top,waterlogged=true,powered=false,facing=south,open=false]"
+   },
+   {
+    "char": "7",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "8",
+    "block": "minecraft:lantern[waterlogged=false,hanging=true]"
+   },
+   {
+    "char": "9",
+    "block": "minecraft:large_fern[half=lower]"
+   },
+   {
+    "char": "!",
+    "block": "minecraft:large_fern[half=upper]"
+   },
+   {
+    "char": "$",
+    "block": "minecraft:light_blue_carpet"
+   },
+   {
+    "char": "%",
+    "block": "minecraft:light_blue_stained_glass"
+   },
+   {
+    "char": "&",
+    "block": "minecraft:light_gray_carpet"
+   },
+   {
+    "char": "(",
+    "block": "minecraft:mangrove_leaves[waterlogged=false,distance=1,persistent=false]"
+   },
+   {
+    "char": ")",
+    "block": "minecraft:mangrove_leaves[waterlogged=false,distance=1,persistent=true]"
+   },
+   {
+    "char": "*",
+    "block": "minecraft:mangrove_leaves[waterlogged=false,distance=2,persistent=false]"
+   },
+   {
+    "char": "+",
+    "block": "minecraft:mangrove_leaves[waterlogged=false,distance=2,persistent=true]"
+   },
+   {
+    "char": ",",
+    "block": "minecraft:mangrove_leaves[waterlogged=false,distance=3,persistent=false]"
+   },
+   {
+    "char": "-",
+    "block": "minecraft:mangrove_leaves[waterlogged=false,distance=3,persistent=true]"
+   },
+   {
+    "char": ".",
+    "block": "minecraft:mangrove_leaves[waterlogged=false,distance=4,persistent=false]"
+   },
+   {
+    "char": "/",
+    "block": "minecraft:mangrove_leaves[waterlogged=false,distance=4,persistent=true]"
+   },
+   {
+    "char": ":",
+    "block": "minecraft:mangrove_leaves[waterlogged=false,distance=5,persistent=false]"
+   },
+   {
+    "char": ";",
+    "block": "minecraft:mangrove_leaves[waterlogged=false,distance=5,persistent=true]"
+   },
+   {
+    "char": "<",
+    "block": "minecraft:mangrove_leaves[waterlogged=false,distance=6,persistent=false]"
+   },
+   {
+    "char": "=",
+    "block": "minecraft:mangrove_leaves[waterlogged=false,distance=6,persistent=true]"
+   },
+   {
+    "char": ">",
+    "block": "minecraft:mangrove_leaves[waterlogged=false,distance=7,persistent=true]"
+   },
+   {
+    "char": "?",
+    "block": "minecraft:mud_brick_wall[east=none,waterlogged=false,south=none,north=none,west=none,up=true]"
+   },
+   {
+    "char": "@",
+    "block": "minecraft:oak_planks"
+   },
+   {
+    "char": "[",
+    "block": "minecraft:orange_stained_glass_pane[east=false,waterlogged=true,south=false,north=true,west=true]"
+   },
+   {
+    "char": "]",
+    "block": "minecraft:orange_stained_glass_pane[east=false,waterlogged=true,south=true,north=false,west=true]"
+   },
+   {
+    "char": "^",
+    "block": "minecraft:orange_stained_glass_pane[east=true,waterlogged=true,south=false,north=true,west=false]"
+   },
+   {
+    "char": "_",
+    "block": "minecraft:orange_stained_glass_pane[east=true,waterlogged=true,south=true,north=false,west=false]"
+   },
+   {
+    "char": "{",
+    "block": "minecraft:pink_petals[facing=north,flower_amount=4]"
+   },
+   {
+    "char": "|",
+    "block": "minecraft:pink_petals[facing=south,flower_amount=4]"
+   },
+   {
+    "char": "}",
+    "block": "minecraft:pink_petals[facing=west,flower_amount=4]"
+   },
+   {
+    "char": "~",
+    "block": "minecraft:polished_deepslate"
+   },
+   {
+    "char": "À",
+    "block": "minecraft:polished_deepslate_slab[type=bottom,waterlogged=false]"
+   },
+   {
+    "char": "Á",
+    "block": "minecraft:potted_flowering_azalea_bush"
+   },
+   {
+    "char": "Â",
+    "block": "minecraft:smooth_quartz"
+   },
+   {
+    "char": "Ã",
+    "block": "minecraft:smooth_quartz_slab[waterlogged=false,type=bottom]"
+   },
+   {
+    "char": "Ä",
+    "block": "minecraft:smooth_quartz_stairs[half=bottom,waterlogged=false,shape=straight,facing=east]"
+   },
+   {
+    "char": "Å",
+    "block": "minecraft:smooth_quartz_stairs[half=bottom,waterlogged=false,shape=straight,facing=south]"
+   },
+   {
+    "char": "Æ",
+    "block": "minecraft:smooth_quartz_stairs[half=bottom,waterlogged=false,shape=straight,facing=west]"
+   },
+   {
+    "char": "Ç",
+    "block": "minecraft:smooth_quartz_stairs[half=top,waterlogged=false,shape=straight,facing=east]"
+   },
+   {
+    "char": "È",
+    "block": "minecraft:smooth_quartz_stairs[half=top,waterlogged=false,shape=straight,facing=north]"
+   },
+   {
+    "char": "É",
+    "block": "minecraft:smooth_quartz_stairs[half=top,waterlogged=false,shape=straight,facing=west]"
+   },
+   {
+    "char": "Ê",
+    "block": "minecraft:snow_block"
+   },
+   {
+    "char": "Ë",
+    "block": "minecraft:spruce_fence[east=false,waterlogged=false,south=false,north=false,west=false]"
+   },
+   {
+    "char": "Ì",
+    "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "Í",
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "Î",
+    "block": "minecraft:sweet_berry_bush[age=3]"
+   },
+   {
+    "char": "Ï",
+    "block": "minecraft:tall_grass[half=lower]"
+   },
+   {
+    "char": "Ð",
+    "block": "minecraft:tall_grass[half=upper]"
+   },
+   {
+    "char": "Ñ",
+    "block": "minecraft:torch"
+   },
+   {
+    "char": "Ò",
+    "block": "minecraft:torchflower"
+   },
+   {
+    "char": "Ó",
+    "block": "minecraft:tripwire[disarmed=false,east=false,powered=false,south=false,north=false,attached=false,west=false]"
+   },
+   {
+    "char": "Ô",
+    "block": "minecraft:tripwire[disarmed=false,east=false,powered=false,south=false,north=false,attached=false,west=true]"
+   },
+   {
+    "char": "Õ",
+    "block": "minecraft:tripwire[disarmed=false,east=true,powered=false,south=false,north=false,attached=false,west=false]"
+   },
+   {
+    "char": "Ö",
+    "block": "minecraft:tripwire[disarmed=false,east=true,powered=false,south=false,north=false,attached=false,west=true]"
+   },
+   {
+    "char": "×",
+    "block": "minecraft:wall_torch[facing=north]"
+   },
+   {
+    "char": "Ø",
+    "block": "minecraft:water[level=0]"
+   },
+   {
+    "char": "Ù",
+    "block": "minecraft:white_carpet"
+   },
+   {
+    "char": "Ú",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "Û",
+    "block": "minecraft:white_stained_glass"
+   },
+   {
+    "char": "Ü",
+    "block": "minecraft:white_stained_glass_pane[east=false,waterlogged=false,south=false,north=true,west=true]"
+   },
+   {
+    "char": "Ý",
+    "block": "minecraft:white_stained_glass_pane[east=false,waterlogged=false,south=true,north=false,west=true]"
+   },
+   {
+    "char": "Þ",
+    "block": "minecraft:white_stained_glass_pane[east=false,waterlogged=false,south=true,north=true,west=false]"
+   },
+   {
+    "char": "ß",
+    "block": "minecraft:white_stained_glass_pane[east=true,waterlogged=false,south=false,north=false,west=true]"
+   },
+   {
+    "char": "à",
+    "block": "minecraft:white_stained_glass_pane[east=true,waterlogged=false,south=false,north=true,west=false]"
+   },
+   {
+    "char": "á",
+    "block": "minecraft:white_stained_glass_pane[east=true,waterlogged=false,south=true,north=false,west=false]"
+   },
+   {
+    "char": "â",
+    "block": "minecraft:white_stained_glass_pane[east=true,waterlogged=false,south=true,north=false,west=true]"
+   },
+   {
+    "char": "ã",
+    "block": "minecraft:white_stained_glass_pane[east=true,waterlogged=false,south=true,north=true,west=false]"
+   },
+   {
+    "char": "ä",
+    "block": "minecraft:yellow_stained_glass_pane[east=false,waterlogged=true,south=false,north=true,west=true]"
+   },
+   {
+    "char": "å",
+    "block": "minecraft:yellow_stained_glass_pane[east=false,waterlogged=true,south=true,north=false,west=true]"
+   },
+   {
+    "char": "æ",
+    "block": "minecraft:yellow_stained_glass_pane[east=true,waterlogged=true,south=false,north=true,west=false]"
+   },
+   {
+    "char": "ç",
+    "block": "minecraft:yellow_stained_glass_pane[east=true,waterlogged=true,south=true,north=false,west=false]"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:casa_moderna22_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:casa_moderna22_piso1",
+   "floor": 1
+  },
+  {
+   "part": "imcraftprof:casa_moderna22_piso2",
+   "floor": 2
+  },
+  {
+   "part": "imcraftprof:casa_moderna22_azotea",
+   "top": true
+  }
+ ]
+}
