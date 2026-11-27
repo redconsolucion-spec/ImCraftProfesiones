@@ -152,6 +152,33 @@ jobs:
           python3 analizar.py > analisis.txt 2>&1 || true
           wc -l analisis.txt
           cat analisis.txt
+      - name: Estados de todos los bloques (formato ref/*_states.txt)
+        run: |
+          cat > estados.py <<'EOF3'
+          import os, re, json, zipfile, collections
+          for jar in sorted(os.listdir("jars")):
+              if not jar.endswith(".jar"): continue
+              z = zipfile.ZipFile(os.path.join("jars", jar))
+              for n in sorted(z.namelist()):
+                  m = re.match(r"assets/([^/]+)/blockstates/([^/]+)\.json$", n)
+                  if not m: continue
+                  try:
+                      d = json.loads(z.read(n))
+                  except Exception:
+                      continue
+                  props = collections.defaultdict(set)
+                  for k in d.get("variants", {}):
+                      for kv in k.split(","):
+                          if "=" in kv:
+                              a, b = kv.split("=", 1); props[a].add(b)
+                  for part in d.get("multipart", []):
+                      w = part.get("when", {})
+                      for c in (w.get("OR") or w.get("AND") or [w]):
+                          for a, b in c.items():
+                              for v in str(b).split("|"): props[a].add(v)
+                  print("STATE", m.group(1), m.group(2), json.dumps({k: sorted(v) for k, v in sorted(props.items())}))
+          EOF3
+          python3 estados.py
       - uses: actions/upload-artifact@v4
         with:
           name: jars-inspeccion
