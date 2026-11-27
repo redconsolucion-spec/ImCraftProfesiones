@@ -22,6 +22,9 @@ public class ImcraftProfesiones {
 
     public ImcraftProfesiones() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+        com.imcraft.profesiones.block.ModBlocks.init();
+        com.imcraft.profesiones.block.ModBlocks.BLOCKS.register(modBus);
+        com.imcraft.profesiones.block.ModBlocks.BLOCK_ENTITIES.register(modBus);
         ModItems.ITEMS.register(modBus);
         modBus.addListener(this::addToCreativeTabs);
         modBus.addListener((net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent e) ->
@@ -42,6 +45,10 @@ public class ImcraftProfesiones {
             for (var book : ModItems.BOOKS.values()) {
                 event.accept(book);
             }
+        }
+        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            event.accept(com.imcraft.profesiones.block.ModBlocks.GABINETE_ITEM);
+            event.accept(com.imcraft.profesiones.block.ModBlocks.CAJA_ITEM);
         }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             for (var piece : ModItems.OUTFIT_PIECES.values()) {

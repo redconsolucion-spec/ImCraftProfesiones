@@ -1,0 +1,19 @@
+advanced_workshop {"facing": ["east", "north", "south", "west"], "part": ["0"]}
+blaze_juice {}
+boost_pad {"facing": ["east", "north", "south", "west"], "left": ["false", "true"], "right": ["false", "true"]}
+creative_battery {}
+ender_sap {}
+fluid_extractor {"enabled": ["false", "true"], "facing": ["east", "north", "south", "west"]}
+fluid_mixer {"enabled": ["false", "true"], "facing": ["east", "north", "south", "west"]}
+fluid_pipe {"disabled": ["false", "true"], "down": ["true"], "east": ["true"], "north": ["true"], "south": ["true"], "up": ["true"], "west": ["true"]}
+fluid_pump {"disabled": ["false", "true"], "down": ["true"], "east": ["true"], "facing": ["down", "east", "north", "south", "up", "west"], "north": ["true"], "south": ["true"], "up": ["true"], "west": ["true"]}
+fuel_drum {"axis": ["x", "y", "z"], "inverted": ["false", "true"]}
+fuelium {}
+gas_pump {"facing": ["east", "north", "south", "west"], "top": ["false", "true"]}
+industrial_fuel_drum {"axis": ["x", "y", "z"], "inverted": ["false", "true"]}
+jack {"enabled": ["false", "true"], "facing": ["east", "north", "south", "west"]}
+jack_head {}
+military_crate {"facing": ["east", "north", "south", "west"], "opened": ["false"], "part": ["0"]}
+traffic_cone {}
+vehicle_crate {}
+workstation {"facing": ["east", "north", "south", "west"]}

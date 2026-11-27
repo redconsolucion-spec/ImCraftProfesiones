@@ -88,37 +88,6 @@ public final class SpawnCommands {
         return list(src);
     }
 
-    /** /profesion interiores [radio]: amuebla los edificios ya generados alrededor y muestra qué detecta. */
-    public static int furnish(CommandSourceStack src, int radius) {
-        return furnish(src, radius, false);
-    }
-
-    public static int furnish(CommandSourceStack src, int radius, boolean force) {
-        ServerPlayer p;
-        try {
-            p = src.getPlayerOrException();
-        } catch (Exception e) {
-            src.sendFailure(Component.literal("Usa este comando estando dentro del juego."));
-            return 0;
-        }
-        ServerLevel level = p.server.overworld();
-        if (p.level() != level) {
-            src.sendFailure(Component.literal("Solo funciona en el mundo normal."));
-            return 0;
-        }
-        LostCitiesCompat.Chunk here = LostCitiesCompat.chunk(level, p.blockPosition().getX() >> 4, p.blockPosition().getZ() >> 4);
-        String hereText = here == null ? "Lost Cities no respondió (¿mundo sin ciudades?)"
-                : "Chunk actual: " + (here.city() ? "ciudad" : "fuera de ciudad") + ", pisos " + here.floors()
-                + ", sótanos " + here.cellars();
-        src.sendSuccess(() -> Component.literal(hereText).withStyle(ChatFormatting.GRAY), false);
-        String scan = InteriorDecorator.scan(level, new net.minecraft.world.level.ChunkPos(p.blockPosition()));
-        src.sendSuccess(() -> Component.literal(scan).withStyle(ChatFormatting.GRAY), false);
-        InteriorDecorator.Result r = InteriorDecorator.around(level, p.blockPosition(), Math.max(0, Math.min(radius, 16)), force);
-        src.sendSuccess(() -> Component.literal("Amueblado: " + r.buildings() + " edificios, " + r.floors()
-                + " pisos, " + r.furniture() + " muebles.").withStyle(ChatFormatting.GREEN), true);
-        return r.furniture();
-    }
-
     /** /profesion buscar <edificio>: el edificio más cercano de ese tipo (policia, hospital...). */
     public static int locate(CommandSourceStack src, String what) {
         ServerLevel level = src.getServer().overworld();

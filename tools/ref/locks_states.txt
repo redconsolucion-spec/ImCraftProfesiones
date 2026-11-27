@@ -1,0 +1,2 @@
+deepslate_steel_ore {}
+steel_ore {}

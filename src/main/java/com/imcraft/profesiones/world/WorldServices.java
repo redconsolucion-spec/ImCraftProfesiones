@@ -35,7 +35,7 @@ public final class WorldServices {
         if (event.phase != TickEvent.Phase.END) return;
         MinecraftServer server = event.getServer();
         if (server.getTickCount() % 100 != 0) return;
-        if (!ModList.get().isLoaded("refurbished_furniture")) return;
+        // Los días se eligen aunque no esté Refurbished: los demás mods de muebles también dependen del corte.
         KitConfig.Ajustes set = KitConfig.settings();
         ServerLevel level = server.overworld();
         Data data = Data.get(level);
@@ -88,6 +88,26 @@ public final class WorldServices {
         src.sendSuccess(() -> Component.literal("Hoy es el día " + day + ". Agua: " + w + ". Luz: " + l
                 + (on ? "" : " (cortes desactivados)")).withStyle(ChatFormatting.GOLD), false);
         return 1;
+    }
+
+    /** ¿Ya se fue la luz en este mundo? (false si los cortes están apagados o aún no se elige el día). */
+    public static boolean powerOut(ServerLevel level) {
+        return out(level, true);
+    }
+
+    /** ¿Ya se cortó el agua en este mundo? */
+    public static boolean waterOut(ServerLevel level) {
+        return out(level, false);
+    }
+
+    private static boolean out(ServerLevel level, boolean power) {
+        if (!KitConfig.settings().corte_servicios) return false;
+        ServerLevel ow = level.getServer().overworld();
+        Data data = Data.get(ow);
+        int d = power ? data.powerDay : data.waterDay;
+        if (d < 0) return false;
+        long day = ow.getDayTime() / 24000L + 1;
+        return day >= d;
     }
 
     private static int between(RandomSource r, int a, int b) {

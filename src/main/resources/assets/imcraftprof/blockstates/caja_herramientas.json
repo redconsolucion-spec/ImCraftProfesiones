@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/caja_herramientas"
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/caja_herramientas",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/caja_herramientas",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/caja_herramientas",
+   "y": 270
+  }
+ }
+}

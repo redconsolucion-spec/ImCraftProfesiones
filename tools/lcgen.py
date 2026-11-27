@@ -42,12 +42,23 @@ def _load_states(path, ns):
 KNOWN = {}
 KNOWN.update(_load_states(os.path.join(HERE, "ref", "mc_states.txt"), "minecraft"))
 KNOWN.update(_load_states(os.path.join(HERE, "ref", "rf_states.txt"), "refurbished_furniture"))
+# Otros mods de muebles (sacados de sus blockstates con .github/workflows/inspect.yml)
+for _ns in ("pfm", "cfm", "nfm", "furniture", "assortedstorage", "steelhold", "tacz", "vehicle_restored", "engineersdecor"):
+    _p = os.path.join(HERE, "ref", f"{_ns}_states.txt")
+    if os.path.exists(_p):
+        KNOWN.update(_load_states(_p, _ns))
+# Bloques de ImCraft
+KNOWN["imcraftprof:gabinete_herramientas"] = {"facing": ["east", "north", "south", "west"]}
+KNOWN["imcraftprof:caja_herramientas"] = {"facing": ["east", "north", "south", "west"]}
+
+# Mods cuyo "facing" es la espalda del mueble (MrCrayfish y Nosiphus). En los demás es el frente.
+BACK_FACING = {"refurbished_furniture", "cfm", "nfm", "vehicle_restored"}
 EXTRA_PROPS = {"waterlogged": ["true", "false"]}
 BUILTIN_PROPS = {
     "chest": {"facing": ["north", "south", "east", "west"], "type": ["single", "left", "right"]},
     "bed": {"facing": ["north", "south", "east", "west"], "part": ["head", "foot"], "occupied": ["true", "false"]},
 }
-CONTAINERS = re.compile(r"(chest|barrel|_crate|_drawer|storage_cabinet|_fridge|_freezer|mail_box|_cooler)$")
+CONTAINERS = re.compile(r"(chest|barrel|_crate|_drawer|storage_cabinet|_fridge|_freezer|mail_box|_cooler|_herramientas|_cabinet|coffer)$")
 
 
 def parse(state):
@@ -611,6 +622,7 @@ class Builder:
 
     # ------------------------------------------------------------------ luces de techo
     def ceiling_lights(self, lv, ceil_y):
+        """Lámparas de techo de Refurbished colgadas bajo el techo: se apagan solas con el corte de luz."""
         g = self.g
         for i, (x0, z0, x1, z1, name, kind) in enumerate(lv.fl.rooms):
             if kind == "exterior" or lv.idx < -1:
@@ -624,7 +636,11 @@ class Builder:
                         continue
                     if g.get(x, ceil_y, z) is None:
                         continue
-                    g.set(x, ceil_y, z, st_(self.st["light"]))
+                    if self.st.get("luz_techo", "refurbished") == "refurbished":
+                        if g.get(x, ceil_y - 1, z) is None:
+                            g.set(x, ceil_y - 1, z, rf("light_ceiling_light", face="ceiling", facing="north", powered="false"))
+                    else:
+                        g.set(x, ceil_y, z, st_(self.st["light"]))
 
     # ------------------------------------------------------------------ muebles
     def furniture(self, lv):
@@ -738,6 +754,29 @@ class Furnisher:
         t = t or self.B.s.loot.get(code)
         return cond_id(t) if t else None
 
+    def table(self, code, x, z):
+        r = self.lv.room.get((x, z))
+        kind = self.lv.kinds.get(r) if r is not None else None
+        return self.B.s.loot.get(f"{code}@{kind}") or self.B.s.loot.get(code)
+
+    def brand(self):
+        """Marca de muebles del edificio: Refurbished, Paladin's o CFM/Nosiphus (fija por edificio)."""
+        b = self.st.get("marca")
+        if b:
+            return b
+        return ("rf", "pfm", "cfm")[sum(map(ord, self.B.s.key)) % 3]
+
+    def poner(self, x, y, z, block, front, code=None, table=None):
+        """Marcador para FurniturePlacer (Java): barril cuyo facing es el valor de facing del mueble real."""
+        ns = block.split(":")[0]
+        fval = OPP[front] if ns in BACK_FACING else front
+        t = table or (self.table(code, x, z) if code else None)
+        self.put(x, y, z, st("barrel", facing=fval, open="false"), cond_id(f"poner/{block.replace(':', '/')}/{t or '-'}"))
+
+    def workshop(self, x, z):
+        name = self.B.room_name(self.lv, self.lv.room.get((x, z))).lower()
+        return self.B.s.key == "taller" or bool(re.search(r"taller|cochera|garaje|mec[aá]n|herramient|mantenim|refacc", name))
+
     def solid(self, x, z):
         if not (0 <= x < self.B.s.W and 0 <= z < self.B.s.D):
             return True
@@ -829,8 +868,13 @@ class Furnisher:
         for k in range(min(3, self.lv.top - y)):
             self.put(x, y + k, z, st("bookshelf"))
 
-    def f_EE(self, x, y, z, front):  # estante con botín
+    def f_EE(self, x, y, z, front):  # estante con botín (en talleres: gabinete rodante y caja de herramientas)
         f = self.facing(x, z, "E", front)
+        if self.workshop(x, z):
+            self.put(x, y, z, st("imcraftprof:gabinete_herramientas", facing=OPP[f]), self.loot("E", x, z))
+            if (x + z) % 2 == 0 and y + 1 < self.lv.top:
+                self.put(x, y + 1, z, st("imcraftprof:caja_herramientas", facing=OPP[f]), self.loot("E", x, z))
+            return
         w = self.st["wood"]
         self.put(x, y, z, rf(f"{w}_storage_cabinet", facing=f, hinge="left", open="false"), self.loot("E", x, z))
         self.put(x, y + 1, z, rf(f"{w}_storage_cabinet", facing=f, hinge="right", open="false"), self.loot("E", x, z))
@@ -851,7 +895,13 @@ class Furnisher:
 
     def f_SS(self, x, y, z, front):  # sillón
         f = self.facing(x, z, "S", front)
-        self.put(x, y, z, rf(f"{self.st['sofa']}_sofa", facing=f, shape="default"))
+        b, c = self.brand(), self.st["sofa"]
+        if b == "pfm":
+            self.put(x, y, z, st(f"pfm:{c}_simple_sofa", facing=OPP[f], shape="straight"))
+        elif b == "cfm":
+            self.put(x, y, z, st(f"cfm:{c}_sofa", facing=f, type="single"))
+        else:
+            self.put(x, y, z, rf(f"{c}_sofa", facing=f, shape="default"))
 
     def f_s(self, x, y, z, front):  # silla: mirando a la mesa/escritorio/mostrador
         fr = front or self.front_toward(x, z, ("m", "D", "M", "K", "T", "p"))
@@ -889,9 +939,9 @@ class Furnisher:
         f = front or OPP[self.back_dir(x, z, "C")]
         self.put(x, y, z, st("chest", facing=f, type="single"), self.loot("C", x, z))
 
-    def f_AA(self, x, y, z, front):
-        f = front or OPP[self.back_dir(x, z, "A")]
-        self.put(x, y, z, st("chest", facing=f, type="single"), self.loot("A", x, z))
+    def f_AA(self, x, y, z, front):  # cofre de armería: caja fuerte de Steelhold
+        fr = front or OPP[self.back_dir(x, z, "A")]
+        self.poner(x, y, z, "steelhold:reinforced_safe", fr, "A")
 
     def f_BB(self, x, y, z, front):  # caja con botín
         self.put(x, y, z, rf(f"{self.st['wood']}_crate", open="false"), self.loot("B", x, z))
@@ -899,30 +949,62 @@ class Furnisher:
     def f_TT(self, x, y, z, front):  # tele sobre cajonera
         f = self.facing(x, z, "T", front)
         self.put(x, y, z, rf(f"{self.st['wood']}_drawer", facing=f, left="false", right="false", open="false"), self.loot("T", x, z))
-        self.put(x, y + 1, z, rf("television", facing=f, powered="false"))
+        if self.brand() == "cfm":
+            self.put(x, y + 1, z, st("nfm:liquid_crystal_display_television", facing=f, mounted="false"))
+        else:
+            self.put(x, y + 1, z, rf("television", facing=f, powered="false"))
 
     def f_k(self, x, y, z, front):  # estufa
         f = self.facing(x, z, "k", front)
-        self.put(x, y, z, rf("light_stove", facing=f, open="false"))
+        b = self.brand()
+        if b == "pfm":
+            self.put(x, y, z, st(("pfm:white_stove", "pfm:iron_stove", "pfm:gray_stove")[(x + z) % 3], facing=OPP[f], open="false"))
+        elif b == "cfm":
+            self.put(x, y, z, st("nfm:oven_light", facing=f))
+        else:
+            self.put(x, y, z, rf("light_stove", facing=f, open="false"))
 
     def f_f(self, x, y, z, front):  # refri con congelador
         f = self.facing(x, z, "f", front)
+        b = self.brand()
+        if b == "pfm":
+            col = ("white", "iron", "gray")[(x + z) % 3]
+            self.poner(x, y, z, f"pfm:{col}_fridge", OPP[f], "f")
+            if y + 1 < self.lv.top:
+                self.put(x, y + 1, z, st(f"pfm:{col}_freezer", facing=OPP[f]))
+            return
+        if b == "cfm":
+            self.poner(x, y, z, "cfm:fridge_light", OPP[f], "f")
+            if y + 1 < self.lv.top:
+                self.put(x, y + 1, z, st("cfm:freezer_light", facing=f, open="false"))
+            return
         self.put(x, y, z, rf("light_fridge", facing=f, open="false"), self.loot("f", x, z))
         if y + 1 < self.lv.top:
             self.put(x, y + 1, z, rf("light_freezer", facing=f, open="false"), self.loot("f", x, z))
 
     def f_w(self, x, y, z, front):  # excusado
         f = self.facing(x, z, "w", front)
-        self.put(x, y, z, rf(f"{self.st['toilet']}_toilet", facing=f))
+        b = self.brand()
+        if b == "pfm":
+            self.put(x, y, z, st("pfm:basic_toilet", facing=OPP[f], toilet="clean"))
+        elif b == "cfm":
+            self.put(x, y, z, st("nfm:toilet_light", facing=f))
+        else:
+            self.put(x, y, z, rf(f"{self.st['toilet']}_toilet", facing=f))
 
     def f_l(self, x, y, z, front):  # lavabo
         f = self.facing(x, z, "l", front)
-        self.put(x, y, z, rf(f"{self.st['toilet']}_basin", facing=f))
+        b = self.brand()
+        if b == "pfm":
+            self.put(x, y, z, st("pfm:basic_sink", facing=OPP[f]))
+        elif b == "cfm":
+            self.put(x, y, z, st("nfm:sink_light", facing=f))
+        else:
+            self.put(x, y, z, rf(f"{self.st['toilet']}_basin", facing=f))
 
-    def f_RR(self, x, y, z, front):  # vitrina de armas
+    def f_RR(self, x, y, z, front):  # vitrina de armas (TaCZ)
         f = self.facing(x, z, "R", front)
-        self.put(x, y, z, rf("dark_oak_storage_cabinet", facing=f, hinge="left", open="false"), self.loot("R", x, z))
-        self.put(x, y + 1, z, rf("dark_oak_storage_cabinet", facing=f, hinge="right", open="false"), self.loot("R", x, z))
+        self.poner(x, y, z, "tacz:gun_display_case", OPP[f], "R")
 
     def outdoor(self, x, z):
         return self.lv.kinds.get(self.lv.room.get((x, z))) == "exterior"
@@ -949,14 +1031,25 @@ class Furnisher:
         for fy in self.lv.floor_ys[-1:]:
             self.put(x, fy, z, st("white_concrete" if (x + z) % 2 else "red_concrete"))
 
-    def f_g(self, x, y, z, front):  # bomba de gasolina
-        self.put(x, y, z, st("red_concrete"))
-        self.put(x, y + 1, z, st("red_concrete"))
-        self.put(x, y + 2, z, st("white_concrete"))
+    def f_g(self, x, y, z, front):  # bomba de gasolina de Vehicle Restored (2 de alto; la pone FurniturePlacer)
+        fr = front or OPP[self.back_dir(x, z, "g")]
+        self.poner(x, y, z, "vehicle_restored:gas_pump", fr, table="-")
+        self.put(x, y + 1, z, None)
+        self.put(x, y + 2, z, None)
 
-    def f_XX(self, x, y, z, front):
+    def f_XX(self, x, y, z, front):  # banco de trabajo (en talleres, con caja de herramientas encima)
         f = self.facing(x, z, "X", front)
         self.put(x, y, z, rf("workbench", facing=f, powered="false"))
+        if self.workshop(x, z) and self.g.get(x, y + 1, z) is None and (x + z) % 2 == 0:
+            self.put(x, y + 1, z, st("imcraftprof:caja_herramientas", facing=OPP[f]), self.loot("E", x, z) or self.loot("B", x, z))
+
+    def f_O(self, x, y, z, front):  # gabinete rodante de herramientas
+        fr = front or OPP[self.back_dir(x, z, "O")]
+        self.put(x, y, z, st("imcraftprof:gabinete_herramientas", facing=fr), self.loot("O", x, z) or self.loot("E", x, z))
+
+    def f_o(self, x, y, z, front):  # caja de herramientas (sobre el piso o sobre lo que esté abajo)
+        fr = front or OPP[self.back_dir(x, z, "o")]
+        self.put(x, y, z, st("imcraftprof:caja_herramientas", facing=fr), self.loot("o", x, z) or self.loot("B", x, z))
 
     def f_QQ(self, x, y, z, front):  # banca: escalón de madera; la gente mira hacia el púlpito
         altar = [(ax, az) for (ax, az), (c, _) in self.codes.items() if c == "j"]
@@ -990,10 +1083,9 @@ class Furnisher:
         self.put(x, y, z, st("green_wool"))
         self.put(x, y + 1, z, st("green_carpet"))
 
-    def f_d(self, x, y, z, front):  # lockers
-        f = self.facing(x, z, "d", front)
-        self.put(x, y, z, rf("light_gray_kitchen_storage_cabinet", facing=f, hinge="left", open="false"), self.loot("d", x, z))
-        self.put(x, y + 1, z, rf("light_gray_kitchen_storage_cabinet", facing=f, hinge="left", open="false"))
+    def f_d(self, x, y, z, front):  # casillero de Assorted Storage (alto; FurniturePlacer pone la mitad de arriba si la tiene)
+        fr = OPP[self.facing(x, z, "d", front)]
+        self.poner(x, y, z, "assortedstorage:locker", fr, "d")
 
     def f_j(self, x, y, z, front):  # altar / escenario
         self.put(x, y, z, st("smooth_quartz"))
@@ -1083,8 +1175,13 @@ CHARS = [c for c in "#ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz012345
 CHARS += [chr(c) for c in range(0xC0, 0x24F) if chr(c).isprintable()]
 
 
+COND_TABLES = {}
+
+
 def cond_id(table):
-    return "imcraftprof:lc_" + table.replace("/", "_")
+    cid = "imcraftprof:lc_" + table.replace("/", "_")
+    COND_TABLES[cid] = table
+    return cid
 
 
 class Writer:
@@ -1171,7 +1268,8 @@ class Writer:
                 json.dump({"dimx": cw, "dimz": ch, "buildings": grid}, f, indent=1)
         # condiciones de botín
         os.makedirs(f"{RES}/conditions", exist_ok=True)
-        for t in set(s.loot.values()):
+        tables = set(s.loot.values()) | {COND_TABLES[c] for c in self.g.loot.values() if c in COND_TABLES}
+        for t in sorted(tables):
             cid = cond_id(t).split(":")[1]
             with open(f"{RES}/conditions/{cid}.json", "w") as f:
                 json.dump({"values": [{"factor": 1, "value": f"imcraftprof:{t}"}]}, f, indent=1)

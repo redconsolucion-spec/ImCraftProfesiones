@@ -117,53 +117,70 @@
    },
    {
     "char": "Y",
-    "block": "refurbished_furniture:computer[facing=south,powered=false]"
+    "block": "pfm:gray_freezer[facing=west]"
    },
    {
     "char": "Z",
-    "block": "refurbished_furniture:oak_chair[facing=south,tucked=false]"
+    "block": "pfm:iron_freezer[facing=west]"
    },
    {
     "char": "a",
-    "block": "refurbished_furniture:red_kitchen_cabinetry[facing=south,shape=default]"
+    "block": "pfm:white_freezer[facing=west]"
    },
    {
     "char": "b",
-    "block": "refurbished_furniture:red_kitchen_drawer[facing=south,open=false]"
+    "block": "refurbished_furniture:computer[facing=south,powered=false]"
    },
    {
     "char": "c",
-    "block": "refurbished_furniture:television[facing=east,powered=false]"
+    "block": "refurbished_furniture:oak_chair[facing=south,tucked=false]"
    },
    {
     "char": "d",
+    "block": "refurbished_furniture:red_kitchen_cabinetry[facing=south,shape=default]"
+   },
+   {
+    "char": "e",
+    "block": "refurbished_furniture:red_kitchen_drawer[facing=south,open=false]"
+   },
+   {
+    "char": "f",
+    "block": "refurbished_furniture:television[facing=east,powered=false]"
+   },
+   {
+    "char": "g",
     "block": "refurbished_furniture:oak_crate[open=false]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
-    "char": "e",
+    "char": "h",
     "block": "refurbished_furniture:oak_drawer[facing=east,left=false,right=false,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
    },
    {
-    "char": "f",
+    "char": "i",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=west,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_supermercado"
    },
    {
-    "char": "g",
+    "char": "j",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=west,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_supermercado"
    },
    {
-    "char": "h",
-    "block": "refurbished_furniture:light_freezer[facing=east,open=false]",
-    "loot": "imcraftprof:lc_edificio_supermercado_refri"
+    "char": "k",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_pfm_gray_fridge_edificio_supermercado_refri"
    },
    {
-    "char": "i",
-    "block": "refurbished_furniture:light_fridge[facing=east,open=false]",
-    "loot": "imcraftprof:lc_edificio_supermercado_refri"
+    "char": "l",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_pfm_iron_fridge_edificio_supermercado_refri"
+   },
+   {
+    "char": "m",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_pfm_white_fridge_edificio_supermercado_refri"
    }
   ]
  },

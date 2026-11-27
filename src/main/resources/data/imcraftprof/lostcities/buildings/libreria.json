@@ -21,135 +21,135 @@
    },
    {
     "char": "A",
-    "block": "minecraft:azalea"
+    "block": "cfm:green_sofa[facing=west,type=single]"
    },
    {
     "char": "B",
-    "block": "minecraft:birch_planks"
+    "block": "minecraft:azalea"
    },
    {
     "char": "C",
-    "block": "minecraft:bookshelf"
+    "block": "minecraft:birch_planks"
    },
    {
     "char": "D",
-    "block": "minecraft:brick_stairs[facing=south,half=bottom]"
+    "block": "minecraft:bookshelf"
    },
    {
     "char": "E",
-    "block": "minecraft:coarse_dirt"
+    "block": "minecraft:brick_stairs[facing=south,half=bottom]"
    },
    {
     "char": "F",
-    "block": "minecraft:cracked_stone_bricks"
+    "block": "minecraft:coarse_dirt"
    },
    {
     "char": "G",
-    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+    "block": "minecraft:cracked_stone_bricks"
    },
    {
     "char": "H",
-    "block": "minecraft:dark_oak_planks"
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
    },
    {
     "char": "I",
-    "block": "minecraft:glass"
+    "block": "minecraft:dark_oak_planks"
    },
    {
     "char": "J",
-    "block": "minecraft:grass"
+    "block": "minecraft:glass"
    },
    {
     "char": "K",
-    "block": "minecraft:grass_block[snowy=false]"
+    "block": "minecraft:grass"
    },
    {
     "char": "L",
-    "block": "minecraft:green_concrete"
+    "block": "minecraft:grass_block[snowy=false]"
    },
    {
     "char": "M",
-    "block": "minecraft:lantern[hanging=false]"
+    "block": "minecraft:green_concrete"
    },
    {
     "char": "N",
-    "block": "minecraft:oak_planks"
+    "block": "minecraft:lantern[hanging=false]"
    },
    {
     "char": "O",
-    "block": "minecraft:polished_andesite"
+    "block": "minecraft:oak_planks"
    },
    {
     "char": "P",
-    "block": "minecraft:potted_bamboo"
+    "block": "minecraft:polished_andesite"
    },
    {
     "char": "Q",
-    "block": "minecraft:sea_lantern"
+    "block": "minecraft:potted_bamboo"
    },
    {
     "char": "R",
-    "block": "minecraft:smooth_stone"
+    "block": "minecraft:sea_lantern"
    },
    {
     "char": "S",
-    "block": "minecraft:spruce_door[facing=east,half=lower,hinge=left]"
+    "block": "minecraft:smooth_stone"
    },
    {
     "char": "T",
-    "block": "minecraft:spruce_door[facing=east,half=upper,hinge=left]"
+    "block": "minecraft:spruce_door[facing=east,half=lower,hinge=left]"
    },
    {
     "char": "U",
-    "block": "minecraft:spruce_door[facing=south,half=lower,hinge=left]"
+    "block": "minecraft:spruce_door[facing=east,half=upper,hinge=left]"
    },
    {
     "char": "V",
-    "block": "minecraft:spruce_door[facing=south,half=lower,hinge=right]"
+    "block": "minecraft:spruce_door[facing=south,half=lower,hinge=left]"
    },
    {
     "char": "W",
-    "block": "minecraft:spruce_door[facing=south,half=upper,hinge=left]"
+    "block": "minecraft:spruce_door[facing=south,half=lower,hinge=right]"
    },
    {
     "char": "X",
-    "block": "minecraft:spruce_door[facing=south,half=upper,hinge=right]"
+    "block": "minecraft:spruce_door[facing=south,half=upper,hinge=left]"
    },
    {
     "char": "Y",
-    "block": "minecraft:spruce_planks"
+    "block": "minecraft:spruce_door[facing=south,half=upper,hinge=right]"
    },
    {
     "char": "Z",
-    "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
+    "block": "minecraft:spruce_planks"
    },
    {
     "char": "a",
-    "block": "minecraft:stone_bricks"
+    "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
    },
    {
     "char": "b",
-    "block": "refurbished_furniture:computer[facing=east,powered=false]"
+    "block": "minecraft:stone_bricks"
    },
    {
     "char": "c",
-    "block": "refurbished_furniture:computer[facing=south,powered=false]"
+    "block": "refurbished_furniture:computer[facing=east,powered=false]"
    },
    {
     "char": "d",
-    "block": "refurbished_furniture:green_kitchen_cabinetry[facing=south,shape=default]"
+    "block": "refurbished_furniture:computer[facing=south,powered=false]"
    },
    {
     "char": "e",
-    "block": "refurbished_furniture:green_kitchen_drawer[facing=south,open=false]"
+    "block": "refurbished_furniture:green_kitchen_cabinetry[facing=south,shape=default]"
    },
    {
     "char": "f",
-    "block": "refurbished_furniture:green_sofa[facing=west,shape=left]"
+    "block": "refurbished_furniture:green_kitchen_drawer[facing=south,open=false]"
    },
    {
     "char": "g",
-    "block": "refurbished_furniture:green_sofa[facing=west,shape=right]"
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
    },
    {
     "char": "h",

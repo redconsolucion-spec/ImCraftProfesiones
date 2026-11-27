@@ -162,18 +162,8 @@ public final class KitConfig {
         /** Permite elegir "cerca de un amigo". */
         public boolean spawn_cerca_amigo = true;
 
-        /** Amuebla los edificios nuevos de Lost Cities (muebles y contenedores con botín). */
-        public boolean interiores_activos = true;
         /** Girar nuestros edificios para que la entrada mire a la calle. */
         public boolean orientar_edificios = true;
-        /** Muebles por piso: mínimo y máximo. */
-        public int interiores_muebles_min = 0;
-        public int interiores_muebles_max = 2;
-        /** Cuántos tipos de cuarto por piso (cocina + sala, recámara + baño...). */
-        public int interiores_cuartos_por_piso = 2;
-        /** Juegos de muebles por cuarto: mínimo y máximo. */
-        public int interiores_juegos_min = 1;
-        public int interiores_juegos_max = 2;
 
         /** Empezar en el edificio de tu profesión (policía en la comisaría, doctor en el hospital...). */
         public boolean spawn_en_trabajo = true;
@@ -191,6 +181,24 @@ public final class KitConfig {
         /** Día en que se va la luz: se elige al azar entre estos dos. */
         public int corte_luz_dia_min = 10;
         public int corte_luz_dia_max = 20;
+        /**
+         * Bloques de otros mods que dejan de funcionar sin luz (expresiones regulares sobre el id "mod:bloque").
+         * Los de Refurbished ya se apagan solos. Las lámparas y apagadores se pueden apagar, pero no prender.
+         */
+        public List<String> corte_luz_bloques = new ArrayList<>(List.of(
+                "vehicle_restored:gas_pump",
+                "pfm:.*_(stove|microwave|toaster|oven_range_hood)", "pfm:kitchen_stovetop", "pfm:.*_kitchen_counter_oven",
+                "pfm:light_switch", "pfm:simple_light", "pfm:.*_modern_pendant", "pfm:basic_lamp",
+                "nfm:(oven|microwave|toaster|blender|dishwasher|washing_machine|computer|oven_range_hood)_(light|dark)",
+                "nfm:printer", "nfm:stereo", "nfm:.*_television", "nfm:.*_lamp", "nfm:.*_digital_clock", "nfm:fire_alarm",
+                "cfm:.*_grill", "furniture:lamp_.*", "furniture:gramophone"));
+        /** Bloques que dejan de dar agua con el corte (lavabos, llaves, tinas, regaderas, escusados). */
+        public List<String> corte_agua_bloques = new ArrayList<>(List.of(
+                "pfm:basic_(sink|bathtub|toilet|shower_handle|shower_head)", "pfm:.*_kitchen_sink",
+                "nfm:(sink|bath|toilet|shower|shower_head)_(light|dark)", "nfm:.*_tap", "nfm:.*_bird_bath",
+                "cfm:.*_kitchen_sink.*"));
+        /** Un generador de Refurbished encendido a esta distancia (bloques) da luz a los aparatos de otros mods. */
+        public int corte_radio_generador = 12;
 
         /** Vehículos abandonados (Vehicle Restored) en calles, gasolineras, cocheras, granjas y retenes. */
         public boolean vehiculos_abandonados = true;
@@ -222,37 +230,6 @@ public final class KitConfig {
         return m;
     }
 
-    /** Un mueble que se puede colocar en un cuarto (bloque de cualquier mod). */
-    public static final class Mueble {
-        public String bloque = "minecraft:barrel";
-        public int peso = 1;
-        /** Tabla de botín si es un contenedor (cofre, barril o de otro mod). Vacío = sin botín. */
-        public String botin = "";
-    }
-
-    /**
-     * Juego de muebles que se pone en fila contra una pared (cocina integral, cama con burós...).
-     * Cada pieza: "bloque" o "bloque|botin". Sin "mod:" se asume refurbished_furniture.
-     * Comodines (se elige uno por juego, así combinan): {madera} {color} {cocina} {electro} {blanco} {cama}
-     * Con "^" al inicio la pieza va encima de la anterior (ej. "^{electro}_microwave").
-     */
-    public static final class Conjunto {
-        public int peso = 1;
-        public List<String> piezas = new ArrayList<>();
-        /**
-         * Fila opcional al centro del cuarto, dejando un pasillo de 1 bloque frente a "piezas".
-         * Cada lugar va alineado con una pieza de la pared; "-" deja el lugar vacío.
-         */
-        public List<String> centro = new ArrayList<>();
-    }
-
-    /** Tipo de cuarto: qué tan seguido sale, juegos de muebles y muebles sueltos. */
-    public static final class Cuarto {
-        public int peso = 1;
-        public List<Conjunto> conjuntos = new ArrayList<>();
-        public List<Mueble> muebles = new ArrayList<>();
-    }
-
     public static final class Data {
         public String _ayuda = "Edita este archivo y usa /profesion recargar. 'nbt' usa el formato de /give. "
                 + "Los objetos de mods no instalados se saltan.";
@@ -261,8 +238,6 @@ public final class KitConfig {
         public Map<String, Kit> profesiones = new LinkedHashMap<>();
         public List<ZombieOutfit> ropa_zombies = new ArrayList<>();
         public List<RecipeRule> recetas_bloqueadas = new ArrayList<>();
-        /** Muebles de los edificios de Lost Cities por tipo de cuarto. */
-        public Map<String, Cuarto> cuartos = new LinkedHashMap<>();
     }
 
     // ------------------------------------------------------------ carga
@@ -433,152 +408,8 @@ public final class KitConfig {
         return new String[]{prefix + "_helmet", prefix + "_chestplate", prefix + "_leggings", prefix + "_boots"};
     }
 
-    private static Mueble m(String bloque, int peso, String botin) {
-        Mueble x = new Mueble();
-        x.bloque = bloque;
-        x.peso = peso;
-        x.botin = botin.isEmpty() ? "" : ImcraftProfesiones.MODID + ":casa/" + botin;
-        return x;
-    }
-
-    private static Cuarto room(int peso, Mueble... muebles) {
-        Cuarto c = new Cuarto();
-        c.peso = peso;
-        c.muebles.addAll(List.of(muebles));
-        return c;
-    }
-
-    private static final String RF = "refurbished_furniture:";
-
-    /** Variantes de madera/color de un mueble de Refurbished Furniture. */
-    private static void rf(List<Mueble> out, String suffix, int peso, String botin, String... variants) {
-        for (String v : variants) out.add(m(RF + v + "_" + suffix, peso, botin));
-    }
-
-    private static Conjunto set(int peso, String... piezas) {
-        Conjunto c = new Conjunto();
-        c.peso = peso;
-        c.piezas.addAll(List.of(piezas));
-        return c;
-    }
-
-    private static Cuarto room(int peso, List<Mueble> muebles) {
-        Cuarto c = new Cuarto();
-        c.peso = peso;
-        c.muebles.addAll(muebles);
-        return c;
-    }
-
-    private static Conjunto set(int peso, String[] pared, String... centro) {
-        Conjunto c = set(peso, pared);
-        c.centro.addAll(List.of(centro));
-        return c;
-    }
-
-    private static String[] w(String... piezas) {
-        return piezas;
-    }
-
-    private static Cuarto room(int peso, Conjunto... sets) {
-        Cuarto c = new Cuarto();
-        c.peso = peso;
-        c.conjuntos.addAll(List.of(sets));
-        return c;
-    }
-
-    /**
-     * Cuartos y juegos de muebles por defecto. Usa MrCrayfish's Furniture: Refurbished, TaCZ,
-     * Vehicle Restored y Tough As Nails si están instalados; un juego con un bloque que no existe
-     * simplemente se salta, y siempre hay juegos de respaldo con bloques de Minecraft.
-     * Peso = qué tan seguido sale (cocina 30 ... laboratorio 1).
-     */
-    public static Map<String, Cuarto> defaultRooms() {
-        Map<String, Cuarto> r = new LinkedHashMap<>();
-        r.put("cocina", room(30,
-                set(4, w("{color}_cooler|cocina", "{cocina}_kitchen_storage_cabinet|cocina", "{cocina}_kitchen_drawer|cocina",
-                        "{cocina}_kitchen_sink", "{electro}_stove", "{cocina}_kitchen_cabinetry", "^{electro}_microwave",
-                        "{cocina}_kitchen_cabinetry", "^{electro}_toaster")),
-                set(3, w("{cocina}_kitchen_storage_cabinet|cocina", "{electro}_stove", "{cocina}_kitchen_sink",
-                        "{cocina}_kitchen_drawer|cocina", "{cocina}_kitchen_cabinetry", "^{electro}_microwave"),
-                        "-", "{madera}_chair", "{madera}_table", "^plate", "{madera}_chair"),
-                set(2, w("{cocina}_kitchen_storage_cabinet|cocina", "{electro}_stove", "{cocina}_kitchen_drawer|cocina",
-                        "^{electro}_toaster")),
-                set(1, w("{color}_cooler|cocina", "{cocina}_kitchen_cabinetry", "^{electro}_microwave",
-                        "{cocina}_kitchen_cabinetry", "^{electro}_toaster", "toughasnails:water_purifier")),
-                set(1, w("minecraft:barrel|cocina", "minecraft:smoker", "minecraft:cauldron", "minecraft:barrel|cocina"))));
-        r.put("recamara", room(30,
-                set(3, w("{madera}_storage_cabinet|recamara", "{madera}_drawer|recamara", "minecraft:{cama}_bed",
-                        "minecraft:{cama}_bed", "{madera}_drawer|recamara", "{color}_lamp")),
-                set(2, w("{madera}_drawer|recamara", "minecraft:{cama}_bed", "{madera}_storage_cabinet|recamara",
-                        "{madera}_desk", "minecraft:{cama}_bed", "{madera}_drawer|recamara", "minecraft:chest|recamara")),
-                set(2, w("minecraft:{cama}_bed", "{madera}_drawer|recamara", "{color}_lamp")),
-                set(1, w("{madera}_storage_cabinet|recamara", "{madera}_desk", "^{electro}_toaster", "{color}_lamp")),
-                set(1, w("minecraft:chest|recamara", "minecraft:{cama}_bed", "minecraft:bookshelf"))));
-        r.put("bano", room(20,
-                set(3, w("{madera}_storage_cabinet|bano", "{blanco}_basin", "{blanco}_toilet", "{blanco}_basin",
-                        "{madera}_storage_cabinet|bano")),
-                set(3, w("{blanco}_toilet", "{blanco}_basin", "{madera}_storage_cabinet|bano")),
-                set(1, w("minecraft:cauldron", "minecraft:barrel|bano"))));
-        r.put("sala", room(20,
-                set(3, w("{color}_lamp", "{color}_sofa", "{color}_sofa", "{color}_sofa", "{color}_lamp", "minecraft:bookshelf"),
-                        "-", "-", "{madera}_table", "^television"),
-                set(2, w("minecraft:bookshelf", "{madera}_crate|sala", "^television", "minecraft:bookshelf")),
-                set(2, w("minecraft:bookshelf", "minecraft:bookshelf", "{color}_lamp", "{color}_sofa",
-                        "minecraft:bookshelf", "minecraft:bookshelf")),
-                set(1, w("minecraft:bookshelf", "minecraft:jukebox", "minecraft:bookshelf"))));
-        r.put("comedor", room(10,
-                set(3, w("minecraft:bookshelf", "{madera}_storage_cabinet|comedor", "minecraft:flower_pot",
-                        "{madera}_storage_cabinet|comedor", "minecraft:bookshelf"),
-                        "{madera}_chair", "{madera}_table", "^plate", "{madera}_table", "^plate", "{madera}_table", "{madera}_chair")));
-        r.put("oficina", room(10,
-                set(3, w("{madera}_drawer|oficina", "{madera}_desk", "^computer", "{madera}_desk", "^computer",
-                        "{madera}_drawer|oficina", "minecraft:bookshelf", "minecraft:bookshelf"),
-                        "-", "{madera}_chair", "{madera}_chair"),
-                set(2, w("minecraft:flower_pot", "{madera}_desk", "^computer", "{madera}_desk",
-                        "{madera}_storage_cabinet|oficina", "minecraft:flower_pot"),
-                        "{madera}_chair", "{madera}_chair", "-", "{madera}_chair", "{madera}_chair"),
-                set(2, w("minecraft:bookshelf", "{madera}_storage_cabinet|oficina", "minecraft:bookshelf")),
-                set(1, w("minecraft:bookshelf", "minecraft:barrel|oficina", "minecraft:cartography_table"))));
-        r.put("bodega", room(10,
-                set(3, w("{madera}_crate|bodega", "{madera}_crate|bodega", "workbench", "{madera}_crate|bodega",
-                        "minecraft:barrel|bodega", "minecraft:barrel|bodega")),
-                set(1, w("light_electricity_generator", "{madera}_crate|bodega", "recycle_bin")),
-                set(1, w("minecraft:chest|bodega", "minecraft:barrel|bodega", "minecraft:smithing_table"))));
-        r.put("cochera", room(6,
-                set(3, w("workbench", "{madera}_crate|cochera", "light_electricity_generator", "minecraft:barrel|cochera",
-                        "{madera}_crate|cochera", "minecraft:anvil")),
-                set(2, w("vehicle_restored:workstation", "vehicle_restored:fuel_drum", "{madera}_crate|cochera",
-                        "minecraft:barrel|cochera")),
-                set(1, w("minecraft:chest|cochera", "minecraft:anvil", "minecraft:barrel|cochera", "minecraft:grindstone"))));
-        r.put("lavanderia", room(5,
-                set(2, w("{blanco}_basin", "{madera}_storage_cabinet|lavanderia", "{blanco}_basin", "recycle_bin")),
-                set(1, w("minecraft:cauldron", "minecraft:barrel|lavanderia", "toughasnails:water_purifier"))));
-        r.put("biblioteca", room(6,
-                set(3, w("minecraft:bookshelf", "minecraft:bookshelf", "minecraft:bookshelf", "minecraft:bookshelf",
-                        "minecraft:bookshelf", "minecraft:bookshelf", "minecraft:bookshelf"),
-                        "-", "{madera}_chair", "{madera}_table", "minecraft:lectern", "{madera}_table", "{madera}_chair"),
-                set(2, w("minecraft:bookshelf", "minecraft:bookshelf", "{color}_lamp", "{color}_sofa",
-                        "minecraft:bookshelf", "minecraft:bookshelf", "minecraft:chest|biblioteca"))));
-        r.put("consultorio", room(4,
-                set(3, w("{madera}_storage_cabinet|consultorio", "minecraft:white_bed", "{blanco}_basin",
-                        "{madera}_desk", "^computer", "{madera}_drawer|consultorio"),
-                        "-", "-", "-", "{madera}_chair"),
-                set(1, w("minecraft:white_bed", "minecraft:barrel|consultorio", "minecraft:white_bed"))));
-        r.put("armeria", room(2,
-                set(2, w("tacz:gun_smith_table", "minecraft:chest|armeria", "minecraft:barrel|armeria",
-                        "{madera}_crate|armeria")),
-                set(1, w("minecraft:chest|armeria", "minecraft:barrel|armeria", "minecraft:smithing_table"))));
-        r.put("laboratorio", room(1,
-                set(3, w("minecraft:bookshelf", "minecraft:brewing_stand", "minecraft:cauldron", "minecraft:brewing_stand",
-                        "minecraft:chest|laboratorio", "minecraft:bookshelf"),
-                        "-", "{madera}_table", "^minecraft:decorated_pot", "{madera}_table", "minecraft:lectern"),
-                set(1, w("minecraft:brewing_stand", "minecraft:cauldron", "minecraft:chest|laboratorio", "minecraft:bookshelf"))));
-        return r;
-    }
-
     public static Data defaults() {
         Data d = new Data();
-        d.cuartos = defaultRooms();
         // Todos empiezan con agua y una venda, como en PZ.
         d.todos.add(e("toughasnails:leather_purified_water_canteen", 1));
         d.todos.add(e("firstaid:bandage", 1));

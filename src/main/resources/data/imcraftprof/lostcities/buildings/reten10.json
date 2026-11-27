@@ -178,6 +178,11 @@
     "char": "m",
     "block": "refurbished_furniture:spruce_crate[open=false]",
     "loot": "imcraftprof:lc_edificio_reten"
+   },
+   {
+    "char": "n",
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_steelhold_reinforced_safe_edificio_reten"
    }
   ]
  },

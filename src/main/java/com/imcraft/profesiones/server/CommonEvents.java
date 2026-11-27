@@ -73,6 +73,10 @@ public final class CommonEvents {
 
     @SubscribeEvent
     public static void onCommands(RegisterCommandsEvent event) {
+        event.getDispatcher().register(Commands.literal("imcraft")
+                .requires(src -> src.hasPermission(2))
+                .then(Commands.literal("catalogo")
+                        .executes(ctx -> com.imcraft.profesiones.world.CatalogCommand.run(ctx.getSource()))));
         event.getDispatcher().register(Commands.literal("profesion")
                 .executes(ctx -> info(ctx.getSource()))
                 .then(Commands.literal("elegir")
@@ -114,15 +118,6 @@ public final class CommonEvents {
                 .then(Commands.literal("servicios")
                         .requires(src -> src.hasPermission(2))
                         .executes(ctx -> com.imcraft.profesiones.world.WorldServices.report(ctx.getSource())))
-                .then(Commands.literal("interiores")
-                        .requires(src -> src.hasPermission(2))
-                        .executes(ctx -> com.imcraft.profesiones.world.SpawnCommands.furnish(ctx.getSource(), 4))
-                        .then(Commands.argument("radio", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 16))
-                                .executes(ctx -> com.imcraft.profesiones.world.SpawnCommands.furnish(ctx.getSource(),
-                                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "radio")))
-                                .then(Commands.literal("forzar")
-                                        .executes(ctx -> com.imcraft.profesiones.world.SpawnCommands.furnish(ctx.getSource(),
-                                                com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "radio"), true)))))
                 .then(Commands.literal("exportar")
                         .requires(src -> src.hasPermission(2))
                         .executes(ctx -> IdExporter.export(ctx.getSource())))

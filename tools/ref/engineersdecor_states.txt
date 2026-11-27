@@ -1,0 +1,101 @@
+clinker_brick_block {}
+clinker_brick_recessed {"facing": ["east", "north", "south", "west"]}
+clinker_brick_sastor_corner_block {"facing": ["down", "east", "north", "south", "up", "west"]}
+clinker_brick_slab {"tvariant": ["0", "1", "2", "3"], "type": ["bottom", "double", "top"]}
+clinker_brick_stained_block {}
+clinker_brick_stained_slab {"tvariant": ["0", "1", "2", "3"], "type": ["bottom", "double", "top"]}
+clinker_brick_stained_stairs {"facing": ["east", "north", "south", "west"], "half": ["bottom", "top"], "shape": ["inner_left", "inner_right", "outer_left", "outer_right", "straight"]}
+clinker_brick_stairs {"facing": ["east", "north", "south", "west"], "half": ["bottom", "top"], "shape": ["inner_left", "inner_right", "outer_left", "outer_right", "straight"]}
+clinker_brick_vertical_slab_structured {"facing": ["east", "north", "south", "west"]}
+clinker_brick_vertically_slit {"facing": ["east", "north", "south", "west"]}
+clinker_brick_wall {"east": ["low", "tall"], "north": ["low", "tall"], "south": ["low", "tall"], "up": ["true"], "west": ["low", "tall"]}
+dark_shingle_roof {"facing": ["east", "north", "south", "west"], "half": ["bottom", "top"], "shape": ["inner_left", "inner_right", "outer_left", "outer_right", "straight"]}
+dark_shingle_roof_block {}
+dark_shingle_roof_chimney {}
+dark_shingle_roof_chimneytrunk {"facing": ["east", "north", "south", "west"], "half": ["bottom", "top"], "shape": ["inner_left", "inner_right", "outer_left", "outer_right", "straight"]}
+dark_shingle_roof_metallized {"facing": ["east", "north", "south", "west"], "half": ["bottom", "top"], "shape": ["inner_left", "inner_right", "outer_left", "outer_right", "straight"]}
+dark_shingle_roof_skylight {"facing": ["east", "north", "south", "west"], "half": ["bottom", "top"], "shape": ["inner_left", "inner_right", "outer_left", "outer_right", "straight"]}
+dark_shingle_roof_slab {"tvariant": ["0", "1", "2", "3"], "type": ["bottom", "double", "top"]}
+dark_shingle_roof_slabslice {"parts": ["0", "1", "10", "11", "12", "13", "14", "2", "3", "4", "5", "6", "7", "8", "9"]}
+dark_shingle_roof_wireconduit {"facing": ["east", "north", "south", "west"], "half": ["bottom", "top"], "shape": ["inner_left", "inner_right", "outer_left", "outer_right", "straight"]}
+dense_grit_dirt_block {}
+dense_grit_sand_block {}
+factory_dropper {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+factory_hopper {"facing": ["down", "east", "north", "south", "up", "west"]}
+factory_placer {"facing": ["down", "east", "north", "south", "up", "west"]}
+fluid_barrel {"facing": ["down", "east", "north", "south", "up", "west"], "level": ["0", "1", "2", "3", "4"]}
+halfslab_clinker_brick {"parts": ["0", "1", "10", "11", "12", "13", "14", "2", "3", "4", "5", "6", "7", "8", "9"]}
+halfslab_rebar_concrete {"parts": ["0", "1", "10", "11", "12", "13", "14", "2", "3", "4", "5", "6", "7", "8", "9"]}
+iron_bulb_light {"facing": ["down", "east", "north", "south", "up", "west"]}
+iron_ceiling_edge_light {"facing": ["down", "east", "north", "south", "up", "west"]}
+iron_floor_edge_light {"facing": ["down", "east", "north", "south", "up", "west"]}
+iron_hatch {"facing": ["east", "north", "south", "west"], "open": ["false", "true"], "powered": ["false", "true"]}
+iron_inset_light {"facing": ["down", "east", "north", "south", "up", "west"]}
+metal_rung_ladder {"facing": ["east", "north", "south", "west"]}
+metal_rung_steps {"facing": ["east", "north", "south", "west"]}
+metal_sliding_door {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"], "hinge": ["left", "right"], "open": ["false", "true"]}
+old_industrial_wood_door {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"], "hinge": ["left", "right"], "open": ["false", "true"]}
+old_industrial_wood_planks {}
+old_industrial_wood_slab {"tvariant": ["0", "1", "2", "3"], "type": ["bottom", "double", "top"]}
+old_industrial_wood_slabslice {"parts": ["0", "1", "10", "11", "12", "13", "14", "2", "3", "4", "5", "6", "7", "8", "9"]}
+old_industrial_wood_stairs {"facing": ["east", "north", "south", "west"], "half": ["bottom", "top"], "shape": ["inner_left", "inner_right", "outer_left", "outer_right", "straight"]}
+panzerglass_block {}
+panzerglass_slab {"tvariant": ["0", "1", "2", "3"], "type": ["bottom", "double", "top"]}
+passive_fluid_accumulator {}
+rebar_concrete {}
+rebar_concrete_slab {"tvariant": ["0", "1", "2", "3"], "type": ["bottom", "double", "top"]}
+rebar_concrete_stairs {"facing": ["east", "north", "south", "west"], "half": ["bottom", "top"], "shape": ["inner_left", "inner_right", "outer_left", "outer_right", "straight"]}
+rebar_concrete_tile {}
+rebar_concrete_tile_slab {"tvariant": ["0", "1", "2", "3"], "type": ["bottom", "double", "top"]}
+rebar_concrete_tile_stairs {"facing": ["east", "north", "south", "west"], "half": ["bottom", "top"], "shape": ["inner_left", "inner_right", "outer_left", "outer_right", "straight"]}
+rebar_concrete_wall {"east": ["low", "tall"], "north": ["low", "tall"], "south": ["low", "tall"], "up": ["true"], "west": ["low", "tall"]}
+sign_caution {"facing": ["down", "east", "north", "south", "up", "west"]}
+sign_danger {"facing": ["down", "east", "north", "south", "up", "west"]}
+sign_decor {"facing": ["down", "east", "north", "south", "up", "west"]}
+sign_defense {"facing": ["down", "east", "north", "south", "up", "west"]}
+sign_exit {"facing": ["down", "east", "north", "south", "up", "west"]}
+sign_firehazard {"facing": ["down", "east", "north", "south", "up", "west"]}
+sign_frost {"facing": ["down", "east", "north", "south", "up", "west"]}
+sign_hotsurface {"facing": ["down", "east", "north", "south", "up", "west"]}
+sign_hotwire {"facing": ["down", "east", "north", "south", "up", "west"]}
+sign_laser {"facing": ["down", "east", "north", "south", "up", "west"]}
+sign_magichazard {"facing": ["down", "east", "north", "south", "up", "west"]}
+sign_magneticfield {"facing": ["down", "east", "north", "south", "up", "west"]}
+sign_mindstep {"facing": ["down", "east", "north", "south", "up", "west"]}
+sign_radioactive {"facing": ["down", "east", "north", "south", "up", "west"]}
+slag_brick_block {}
+slag_brick_slab {"tvariant": ["0", "1", "2", "3"], "type": ["bottom", "double", "top"]}
+slag_brick_stairs {"facing": ["east", "north", "south", "west"], "half": ["bottom", "top"], "shape": ["inner_left", "inner_right", "outer_left", "outer_right", "straight"]}
+slag_brick_wall {"east": ["low", "tall"], "north": ["low", "tall"], "south": ["low", "tall"], "up": ["true"], "west": ["low", "tall"]}
+small_block_breaker {"active": ["false", "true"], "facing": ["east", "north", "south", "west"]}
+small_electrical_furnace {"facing": ["east", "north", "south", "west"], "lit": ["false", "true"]}
+small_fluid_funnel {"level": ["0", "1", "2", "3"]}
+small_freezer {"facing": ["east", "north", "south", "west"], "phase": ["0", "1", "2", "3", "4"]}
+small_lab_furnace {"facing": ["east", "north", "south", "west"], "lit": ["false", "true"]}
+small_milking_machine {"active": ["false", "true"], "facing": ["east", "north", "south", "west"], "filled": ["false", "true"]}
+small_mineral_smelter {"facing": ["east", "north", "south", "west"], "phase": ["0", "1", "2", "3"]}
+small_solar_panel {"exposition": ["0", "1", "2", "3", "4"]}
+small_tree_cutter {"active": ["false", "true"], "facing": ["east", "north", "south", "west"]}
+small_waste_incinerator {"lit": ["false", "true"]}
+steel_catwalk {"east": ["false", "true"], "north": ["false", "true"], "south": ["false", "true"], "waterlogged": ["false", "true"], "west": ["false", "true"]}
+steel_catwalk_stairs {"facing": ["east", "north", "south", "west"], "left_railing": ["false", "true"], "right_railing": ["false", "true"], "waterlogged": ["false", "true"]}
+steel_catwalk_ta {"variant": ["0", "1", "2", "3", "4"]}
+steel_double_t_support {"downconnect": ["1", "2"], "eastwest": ["false", "true"], "leftbeam": ["true"], "rightbeam": ["true"]}
+steel_floor_grating {}
+steel_framed_window {"facing": ["down", "east", "north", "south", "up", "west"]}
+steel_mesh_fence {"east": ["low", "tall"], "north": ["low", "tall"], "south": ["low", "tall"], "up": ["true"], "west": ["low", "tall"]}
+steel_mesh_fence_gate {"facing": ["east", "north", "south", "west"], "open": ["false", "true"], "segment": ["0", "1"]}
+steel_railing {"east": ["false", "true"], "north": ["false", "true"], "south": ["false", "true"], "waterlogged": ["false", "true"], "west": ["false", "true"]}
+steel_table {}
+straight_pipe_valve {"facing": ["down", "east", "north", "south", "up", "west"]}
+straight_pipe_valve_redstone {"facing": ["down", "east", "north", "south", "up", "west"], "rs_d": ["true"], "rs_e": ["true"], "rs_n": ["true"], "rs_s": ["true"], "rs_u": ["true"], "rs_w": ["true"]}
+straight_pipe_valve_redstone_analog {"facing": ["down", "east", "north", "south", "up", "west"], "rs_d": ["true"], "rs_e": ["true"], "rs_n": ["true"], "rs_s": ["true"], "rs_u": ["true"], "rs_w": ["true"]}
+test_block {"facing": ["down", "east", "north", "south", "up", "west"]}
+thick_steel_pole {"facing": ["down", "east", "north", "south", "up", "west"]}
+thick_steel_pole_head {"facing": ["down", "east", "north", "south", "up", "west"]}
+thin_steel_pole {"facing": ["down", "east", "north", "south", "up", "west"]}
+thin_steel_pole_head {"facing": ["down", "east", "north", "south", "up", "west"]}
+treated_wood_pole {"facing": ["down", "east", "north", "south", "up", "west"]}
+treated_wood_pole_head {"facing": ["down", "east", "north", "south", "up", "west"]}
+treated_wood_pole_support {"facing": ["down", "east", "north", "south", "up", "west"]}
+treated_wood_stool {}

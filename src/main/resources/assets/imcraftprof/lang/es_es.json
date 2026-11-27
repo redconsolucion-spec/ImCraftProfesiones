@@ -126,5 +126,9 @@
   "item.imcraftprof.revista_caza": "Revista: Revista de caza",
   "item.imcraftprof.revista_mecanica": "Revista: Mecánica automotriz",
   "item.imcraftprof.revista_medicina": "Revista: Manual de medicina",
-  "item.imcraftprof.revista_armas": "Revista: Revista de armas"
+  "item.imcraftprof.revista_armas": "Revista: Revista de armas",
+  "block.imcraftprof.gabinete_herramientas": "Carro de herramientas",
+  "block.imcraftprof.caja_herramientas": "Caja de herramientas",
+  "container.imcraftprof.gabinete_herramientas": "Carro de herramientas",
+  "container.imcraftprof.caja_herramientas": "Caja de herramientas"
 }

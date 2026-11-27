@@ -109,68 +109,75 @@
    },
    {
     "char": "W",
-    "block": "refurbished_furniture:acacia_chair[facing=north,tucked=false]"
+    "block": "pfm:basic_sink[facing=north]"
    },
    {
     "char": "X",
-    "block": "refurbished_furniture:acacia_chair[facing=south,tucked=false]"
+    "block": "pfm:basic_toilet[facing=north,toilet=clean]"
    },
    {
     "char": "Y",
-    "block": "refurbished_furniture:acacia_table[north=false,east=false,south=false,west=true]"
+    "block": "pfm:gray_stove[facing=north,open=false]"
    },
    {
     "char": "Z",
-    "block": "refurbished_furniture:acacia_table[north=false,east=true,south=false,west=false]"
+    "block": "pfm:iron_stove[facing=north,open=false]"
    },
    {
     "char": "a",
-    "block": "refurbished_furniture:acacia_table[north=false,east=true,south=false,west=true]"
+    "block": "pfm:white_freezer[facing=north]"
    },
    {
     "char": "b",
-    "block": "refurbished_furniture:computer[facing=south,powered=false]"
+    "block": "pfm:white_stove[facing=north,open=false]"
    },
    {
     "char": "c",
-    "block": "refurbished_furniture:light_stove[facing=south,open=false]"
+    "block": "refurbished_furniture:acacia_chair[facing=north,tucked=false]"
    },
    {
     "char": "d",
-    "block": "refurbished_furniture:orange_kitchen_cabinetry[facing=south,shape=default]"
+    "block": "refurbished_furniture:acacia_chair[facing=south,tucked=false]"
    },
    {
     "char": "e",
-    "block": "refurbished_furniture:white_basin[facing=south]"
+    "block": "refurbished_furniture:acacia_table[north=false,east=false,south=false,west=true]"
    },
    {
     "char": "f",
-    "block": "refurbished_furniture:white_toilet[facing=south]"
+    "block": "refurbished_furniture:acacia_table[north=false,east=true,south=false,west=false]"
    },
    {
     "char": "g",
+    "block": "refurbished_furniture:acacia_table[north=false,east=true,south=false,west=true]"
+   },
+   {
+    "char": "h",
+    "block": "refurbished_furniture:computer[facing=south,powered=false]"
+   },
+   {
+    "char": "i",
+    "block": "refurbished_furniture:orange_kitchen_cabinetry[facing=south,shape=default]"
+   },
+   {
+    "char": "j",
     "block": "refurbished_furniture:orange_kitchen_drawer[facing=south,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "h",
+    "char": "k",
     "block": "refurbished_furniture:acacia_storage_cabinet[facing=west,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_bar"
    },
    {
-    "char": "i",
+    "char": "l",
     "block": "refurbished_furniture:acacia_storage_cabinet[facing=west,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_bar"
    },
    {
-    "char": "j",
-    "block": "refurbished_furniture:light_freezer[facing=south,open=false]",
-    "loot": "imcraftprof:lc_edificio_supermercado_refri"
-   },
-   {
-    "char": "k",
-    "block": "refurbished_furniture:light_fridge[facing=south,open=false]",
-    "loot": "imcraftprof:lc_edificio_supermercado_refri"
+    "char": "m",
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_pfm_white_fridge_edificio_supermercado_refri"
    }
   ]
  },

@@ -1,0 +1,162 @@
+acacia_crate {"facing": ["down", "east", "north", "south", "up", "west"]}
+acacia_crate_double {"facing": ["down", "east", "north", "south", "up", "west"]}
+acacia_crate_quadruple {"facing": ["down", "east", "north", "south", "up", "west"]}
+acacia_crate_triple {"facing": ["down", "east", "north", "south", "up", "west"]}
+acacia_warehouse_crate {}
+barrel_aluminum {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_amethyst {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_bronze {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_copper {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_diamond {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_electrum {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_emerald {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_gold {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_invar {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_iron {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_lead {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_netherite {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_nickel {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_peridot {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_platinum {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_ruby {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_sapphire {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_silver {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_steel {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_stone {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_tin {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+barrel_topaz {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+birch_crate {"facing": ["down", "east", "north", "south", "up", "west"]}
+birch_crate_double {"facing": ["down", "east", "north", "south", "up", "west"]}
+birch_crate_quadruple {"facing": ["down", "east", "north", "south", "up", "west"]}
+birch_crate_triple {"facing": ["down", "east", "north", "south", "up", "west"]}
+birch_warehouse_crate {}
+chest_aluminum {}
+chest_amethyst {}
+chest_bronze {}
+chest_copper {}
+chest_diamond {}
+chest_electrum {}
+chest_emerald {}
+chest_gold {}
+chest_invar {}
+chest_iron {}
+chest_lead {}
+chest_netherite {}
+chest_nickel {}
+chest_peridot {}
+chest_platinum {}
+chest_ruby {}
+chest_sapphire {}
+chest_silver {}
+chest_steel {}
+chest_stone {}
+chest_tin {}
+chest_topaz {}
+crate_bridge {}
+crate_compacting {"facing": ["down", "east", "north", "south", "up", "west"]}
+crate_controller {"facing": ["down", "east", "north", "south", "up", "west"]}
+crimson_crate {"facing": ["down", "east", "north", "south", "up", "west"]}
+crimson_crate_double {"facing": ["down", "east", "north", "south", "up", "west"]}
+crimson_crate_quadruple {"facing": ["down", "east", "north", "south", "up", "west"]}
+crimson_crate_triple {"facing": ["down", "east", "north", "south", "up", "west"]}
+crimson_warehouse_crate {}
+dark_oak_crate {"facing": ["down", "east", "north", "south", "up", "west"]}
+dark_oak_crate_double {"facing": ["down", "east", "north", "south", "up", "west"]}
+dark_oak_crate_quadruple {"facing": ["down", "east", "north", "south", "up", "west"]}
+dark_oak_crate_triple {"facing": ["down", "east", "north", "south", "up", "west"]}
+dark_oak_warehouse_crate {}
+glass_cabinet {}
+gold_safe {}
+hopper_aluminum {"facing": ["down", "east", "north", "south", "west"]}
+hopper_amethyst {"facing": ["down", "east", "north", "south", "west"]}
+hopper_bronze {"facing": ["down", "east", "north", "south", "west"]}
+hopper_copper {"facing": ["down", "east", "north", "south", "west"]}
+hopper_diamond {"facing": ["down", "east", "north", "south", "west"]}
+hopper_electrum {"facing": ["down", "east", "north", "south", "west"]}
+hopper_emerald {"facing": ["down", "east", "north", "south", "west"]}
+hopper_gold {"facing": ["down", "east", "north", "south", "west"]}
+hopper_invar {"facing": ["down", "east", "north", "south", "west"]}
+hopper_iron {"facing": ["down", "east", "north", "south", "west"]}
+hopper_lead {"facing": ["down", "east", "north", "south", "west"]}
+hopper_netherite {"facing": ["down", "east", "north", "south", "west"]}
+hopper_nickel {"facing": ["down", "east", "north", "south", "west"]}
+hopper_peridot {"facing": ["down", "east", "north", "south", "west"]}
+hopper_platinum {"facing": ["down", "east", "north", "south", "west"]}
+hopper_ruby {"facing": ["down", "east", "north", "south", "west"]}
+hopper_sapphire {"facing": ["down", "east", "north", "south", "west"]}
+hopper_silver {"facing": ["down", "east", "north", "south", "west"]}
+hopper_steel {"facing": ["down", "east", "north", "south", "west"]}
+hopper_stone {"facing": ["down", "east", "north", "south", "west"]}
+hopper_tin {"facing": ["down", "east", "north", "south", "west"]}
+hopper_topaz {"facing": ["down", "east", "north", "south", "west"]}
+item_tower {}
+jungle_crate {"facing": ["down", "east", "north", "south", "up", "west"]}
+jungle_crate_double {"facing": ["down", "east", "north", "south", "up", "west"]}
+jungle_crate_quadruple {"facing": ["down", "east", "north", "south", "up", "west"]}
+jungle_crate_triple {"facing": ["down", "east", "north", "south", "up", "west"]}
+jungle_warehouse_crate {}
+locked_acacia_door {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"], "hinge": ["left", "right"], "open": ["false", "true"]}
+locked_barrel {"facing": ["down", "east", "north", "south", "up", "west"], "open": ["false", "true"]}
+locked_birch_door {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"], "hinge": ["left", "right"], "open": ["false", "true"]}
+locked_chain_link_door {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"], "hinge": ["left", "right"], "open": ["false", "true"]}
+locked_chest {}
+locked_crimson_door {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"], "hinge": ["left", "right"], "open": ["false", "true"]}
+locked_dark_oak_door {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"], "hinge": ["left", "right"], "open": ["false", "true"]}
+locked_ender_chest {}
+locked_glass_door {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"], "hinge": ["left", "right"], "open": ["false", "true"]}
+locked_hopper {"facing": ["down", "east", "north", "south", "west"]}
+locked_iron_door {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"], "hinge": ["left", "right"], "open": ["false", "true"]}
+locked_jungle_door {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"], "hinge": ["left", "right"], "open": ["false", "true"]}
+locked_mangrove_door {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"], "hinge": ["left", "right"], "open": ["false", "true"]}
+locked_oak_door {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"], "hinge": ["left", "right"], "open": ["false", "true"]}
+locked_quartz_door {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"], "hinge": ["left", "right"], "open": ["false", "true"]}
+locked_shulker_box {}
+locked_spruce_door {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"], "hinge": ["left", "right"], "open": ["false", "true"]}
+locked_steel_door {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"], "hinge": ["left", "right"], "open": ["false", "true"]}
+locked_warped_door {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"], "hinge": ["left", "right"], "open": ["false", "true"]}
+locker {}
+locksmith_workbench {}
+mangrove_crate {"facing": ["down", "east", "north", "south", "up", "west"]}
+mangrove_crate_double {"facing": ["down", "east", "north", "south", "up", "west"]}
+mangrove_crate_quadruple {"facing": ["down", "east", "north", "south", "up", "west"]}
+mangrove_crate_triple {"facing": ["down", "east", "north", "south", "up", "west"]}
+mangrove_warehouse_crate {}
+oak_crate {"facing": ["down", "east", "north", "south", "up", "west"]}
+oak_crate_double {"facing": ["down", "east", "north", "south", "up", "west"]}
+oak_crate_quadruple {"facing": ["down", "east", "north", "south", "up", "west"]}
+oak_crate_triple {"facing": ["down", "east", "north", "south", "up", "west"]}
+oak_warehouse_crate {}
+obsidian_safe {}
+shulker_box_aluminum {}
+shulker_box_amethyst {}
+shulker_box_bronze {}
+shulker_box_copper {}
+shulker_box_diamond {}
+shulker_box_electrum {}
+shulker_box_emerald {}
+shulker_box_gold {}
+shulker_box_invar {}
+shulker_box_iron {}
+shulker_box_lead {}
+shulker_box_netherite {}
+shulker_box_nickel {}
+shulker_box_peridot {}
+shulker_box_platinum {}
+shulker_box_ruby {}
+shulker_box_sapphire {}
+shulker_box_silver {}
+shulker_box_steel {}
+shulker_box_stone {}
+shulker_box_tin {}
+shulker_box_topaz {}
+spruce_crate {"facing": ["down", "east", "north", "south", "up", "west"]}
+spruce_crate_double {"facing": ["down", "east", "north", "south", "up", "west"]}
+spruce_crate_quadruple {"facing": ["down", "east", "north", "south", "up", "west"]}
+spruce_crate_triple {"facing": ["down", "east", "north", "south", "up", "west"]}
+spruce_warehouse_crate {}
+warped_crate {"facing": ["down", "east", "north", "south", "up", "west"]}
+warped_crate_double {"facing": ["down", "east", "north", "south", "up", "west"]}
+warped_crate_quadruple {"facing": ["down", "east", "north", "south", "up", "west"]}
+warped_crate_triple {"facing": ["down", "east", "north", "south", "up", "west"]}
+warped_warehouse_crate {}
+wood_cabinet {}

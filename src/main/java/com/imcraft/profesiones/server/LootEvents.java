@@ -52,7 +52,7 @@ public final class LootEvents {
             // The Lost Cities: cofres de los edificios y de los túneles del metro
             Map.entry("lostcities:chests/lostcitychest", 1),
             Map.entry("lostcities:chests/raildungeonchest", 2),
-            // Muebles de las casas (InteriorDecorator)
+            // Muebles de nuestros edificios (tools/lcgen.py)
             Map.entry("imcraftprof:edificio/libreria", 3),
             Map.entry("imcraftprof:edificio/escuela", 2),
             Map.entry("imcraftprof:edificio/reten", 2),

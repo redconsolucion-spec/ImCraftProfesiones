@@ -129,70 +129,72 @@
    },
    {
     "char": "b",
-    "block": "refurbished_furniture:birch_table[north=false,east=false,south=false,west=false]"
+    "block": "pfm:basic_sink[facing=south]"
    },
    {
     "char": "c",
-    "block": "refurbished_furniture:light_blue_sofa[facing=east,shape=default]"
+    "block": "pfm:gray_freezer[facing=west]"
    },
    {
     "char": "d",
-    "block": "refurbished_furniture:light_blue_sofa[facing=west,shape=default]"
+    "block": "pfm:gray_stove[facing=east,open=false]"
    },
    {
     "char": "e",
-    "block": "refurbished_furniture:light_electricity_generator[facing=north,powered=false]"
+    "block": "pfm:iron_stove[facing=west,open=false]"
    },
    {
     "char": "f",
-    "block": "refurbished_furniture:light_stove[facing=east,open=false]"
+    "block": "pfm:light_blue_simple_sofa[facing=east,shape=straight]"
    },
    {
     "char": "g",
-    "block": "refurbished_furniture:light_stove[facing=west,open=false]"
+    "block": "pfm:light_blue_simple_sofa[facing=west,shape=straight]"
    },
    {
     "char": "h",
-    "block": "refurbished_furniture:television[facing=south,powered=false]"
+    "block": "pfm:white_freezer[facing=east]"
    },
    {
     "char": "i",
-    "block": "refurbished_furniture:white_basin[facing=north]"
+    "block": "refurbished_furniture:birch_table[north=false,east=false,south=false,west=false]"
    },
    {
     "char": "j",
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+   },
+   {
+    "char": "k",
+    "block": "refurbished_furniture:light_electricity_generator[facing=north,powered=false]"
+   },
+   {
+    "char": "l",
+    "block": "refurbished_furniture:television[facing=south,powered=false]"
+   },
+   {
+    "char": "m",
     "block": "refurbished_furniture:birch_crate[open=false]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
-    "char": "k",
-    "block": "refurbished_furniture:light_freezer[facing=east,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
-   },
-   {
-    "char": "l",
-    "block": "refurbished_furniture:light_freezer[facing=west,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
-   },
-   {
-    "char": "m",
-    "block": "refurbished_furniture:light_fridge[facing=east,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
-   },
-   {
     "char": "n",
-    "block": "refurbished_furniture:light_fridge[facing=west,open=false]",
-    "loot": "imcraftprof:lc_casa_cocina"
-   },
-   {
-    "char": "o",
     "block": "minecraft:chest[facing=north,type=single]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "p",
+    "char": "o",
     "block": "refurbished_furniture:birch_drawer[facing=south,left=false,right=false,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
+   },
+   {
+    "char": "p",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_pfm_gray_fridge_casa_cocina"
+   },
+   {
+    "char": "q",
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_pfm_white_fridge_casa_cocina"
    }
   ]
  },

@@ -1,0 +1,113 @@
+arm_chair_leather {"facing": ["east", "north", "south", "west"]}
+bamboo_herringbone_planks {}
+basic_bathtub {"facing": ["east", "north", "south", "west"], "level": ["1", "2", "3", "4", "5", "6", "7", "8"], "part": ["foot", "head"]}
+basic_cutlery {"facing": ["east", "north", "south", "west"]}
+basic_plate {"cutlery": ["true"], "facing": ["east", "north", "south", "west"]}
+basic_shower_handle {"facing": ["east", "north", "south", "west"], "powered": ["false", "true"]}
+basic_shower_head {"facing": ["east", "north", "south", "west"]}
+basic_sink {"facing": ["east", "north", "south", "west"], "level": ["1", "2", "3"]}
+basic_toilet {"facing": ["east", "north", "south", "west"], "toilet": ["clean", "dirty", "empty", "flushing"]}
+black_arm_chair {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+black_shower_towel {"facing": ["east", "north", "south", "west"]}
+black_simple_sofa {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+blue_arm_chair {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+blue_shower_towel {"facing": ["east", "north", "south", "west"]}
+blue_simple_sofa {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+brown_arm_chair {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+brown_shower_towel {"facing": ["east", "north", "south", "west"]}
+brown_simple_sofa {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+cherry_herringbone_planks {}
+cooking_table {}
+cyan_arm_chair {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+cyan_shower_towel {"facing": ["east", "north", "south", "west"]}
+cyan_simple_sofa {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+froggy_chair {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+froggy_chair_blue {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+froggy_chair_light_blue {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+froggy_chair_orange {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+froggy_chair_pink {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+froggy_chair_yellow {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+glass_modern_pendant {"down": ["false", "true"], "lit": ["false", "true"], "up": ["false", "true"]}
+gray_arm_chair {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+gray_freezer {"facing": ["east", "north", "south", "west"]}
+gray_fridge {"facing": ["east", "north", "south", "west"]}
+gray_mirror {"facing": ["east", "north", "south", "west"]}
+gray_modern_pendant {"down": ["false", "true"], "lit": ["false", "true"], "up": ["false", "true"]}
+gray_oven_range_hood {"down": ["false", "true"], "drawer": ["false", "true"], "facing": ["east", "north", "south", "west"]}
+gray_shower_towel {"facing": ["east", "north", "south", "west"]}
+gray_simple_sofa {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+gray_stove {"facing": ["east", "north", "south", "west"], "open": ["false", "true"]}
+green_arm_chair {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+green_shower_towel {"facing": ["east", "north", "south", "west"]}
+green_simple_sofa {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+iron_chain {"axis": ["x", "y", "z"]}
+iron_freezer {"facing": ["east", "north", "south", "west"], "open": ["false", "true"]}
+iron_fridge {"facing": ["east", "north", "south", "west"]}
+iron_microwave {"facing": ["east", "north", "south", "west"], "open": ["false", "true"]}
+iron_oven_range_hood {"down": ["false", "true"], "drawer": ["false", "true"], "facing": ["east", "north", "south", "west"]}
+iron_stove {"facing": ["east", "north", "south", "west"], "open": ["false", "true"]}
+iron_toaster {"facing": ["east", "north", "south", "west"], "on": ["false", "true"]}
+kitchen_stovetop {"facing": ["east", "north", "south", "west"]}
+leather_block {}
+light_blue_arm_chair {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+light_blue_shower_towel {"facing": ["east", "north", "south", "west"]}
+light_blue_simple_sofa {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+light_gray_arm_chair {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+light_gray_shower_towel {"facing": ["east", "north", "south", "west"]}
+light_gray_simple_sofa {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+light_switch {"facing": ["east", "north", "south", "west"], "powered": ["false", "true"]}
+lime_arm_chair {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+lime_shower_towel {"facing": ["east", "north", "south", "west"]}
+lime_simple_sofa {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+magenta_arm_chair {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+magenta_shower_towel {"facing": ["east", "north", "south", "west"]}
+magenta_simple_sofa {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+mangrove_herringbone_planks {}
+mesh_trashcan {"facing": ["east", "north", "south", "west"]}
+oak_chair_classic_black {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+oak_chair_classic_blue {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+oak_chair_classic_brown {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+oak_chair_classic_cyan {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+oak_chair_classic_gray {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+oak_chair_classic_green {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+oak_chair_classic_light_blue {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+oak_chair_classic_light_gray {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+oak_chair_classic_lime {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+oak_chair_classic_magenta {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+oak_chair_classic_orange {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+oak_chair_classic_pink {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+oak_chair_classic_purple {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+oak_chair_classic_red {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+oak_chair_classic_white {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+oak_chair_classic_yellow {"facing": ["east", "north", "south", "west"], "tucked": ["false", "true"]}
+orange_arm_chair {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+orange_shower_towel {"facing": ["east", "north", "south", "west"]}
+orange_simple_sofa {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+pink_arm_chair {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+pink_shower_towel {"facing": ["east", "north", "south", "west"]}
+pink_simple_sofa {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+purple_arm_chair {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+purple_shower_towel {"facing": ["east", "north", "south", "west"]}
+purple_simple_sofa {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+raw_concrete {}
+raw_concrete_powder {}
+red_arm_chair {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+red_shower_towel {"facing": ["east", "north", "south", "west"]}
+red_simple_sofa {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+simple_light {"lit": ["false", "true"]}
+trashcan {"open": ["false", "true"]}
+wall_toilet_paper {"facing": ["east", "north", "south", "west"], "wall": ["false", "true"]}
+white_arm_chair {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+white_freezer {"facing": ["east", "north", "south", "west"]}
+white_fridge {"facing": ["east", "north", "south", "west"]}
+white_mirror {"facing": ["east", "north", "south", "west"]}
+white_modern_pendant {"down": ["false", "true"], "lit": ["false", "true"], "up": ["false", "true"]}
+white_oven_range_hood {"down": ["false", "true"], "drawer": ["false", "true"], "facing": ["east", "north", "south", "west"]}
+white_shower_towel {"facing": ["east", "north", "south", "west"]}
+white_simple_sofa {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+white_stove {"facing": ["east", "north", "south", "west"], "open": ["false", "true"]}
+working_table {"facing": ["east", "north", "south", "west"]}
+xbox_fridge {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"], "open": ["false", "true"]}
+yellow_arm_chair {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}
+yellow_shower_towel {"facing": ["east", "north", "south", "west"]}
+yellow_simple_sofa {"facing": ["east", "north", "south", "west"], "shape": ["inner_left", "inner_right", "left_edge", "middle", "outer_left", "outer_right", "right_edge", "straight"]}

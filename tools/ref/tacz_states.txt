@@ -1,0 +1,12 @@
+ammo_storage {"facing": ["east", "north", "south", "west"]}
+ammo_storage_diamond {"facing": ["east", "north", "south", "west"]}
+ammo_storage_gold {"facing": ["east", "north", "south", "west"]}
+glow_gun_pegboard {"dyed": ["false", "true"], "facing": ["east", "north", "south", "west"], "shape": ["corner_left", "corner_right", "straight"]}
+gun_display_case {"down": ["false", "true"], "facing": ["east", "north", "south", "west"], "left": ["false", "true"], "locked": ["true"], "right": ["false", "true"], "up": ["false", "true"]}
+gun_pegboard {"dyed": ["false", "true"], "facing": ["east", "north", "south", "west"], "shape": ["corner_left", "corner_right", "straight"]}
+gun_smith_table {}
+statue {}
+target {}
+workbench_a {}
+workbench_b {}
+workbench_c {}

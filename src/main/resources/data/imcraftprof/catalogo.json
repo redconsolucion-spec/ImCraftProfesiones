@@ -1,0 +1,266 @@
+[
+ {
+  "clave": "armas",
+  "nombre": "Tienda de armas",
+  "ancho": 16,
+  "alto": 9,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "banco",
+  "nombre": "Banco",
+  "ancho": 16,
+  "alto": 9,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "bar",
+  "nombre": "Bar / restaurante",
+  "ancho": 16,
+  "alto": 9,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "casa_chica",
+  "nombre": "Casa chica",
+  "ancho": 16,
+  "alto": 9,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "casa_cochera",
+  "nombre": "Casa con cochera",
+  "ancho": 16,
+  "alto": 9,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "casa_dos_pisos",
+  "nombre": "Casa de dos pisos",
+  "ancho": 16,
+  "alto": 15,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "departamentos",
+  "nombre": "Edificio de departamentos",
+  "ancho": 16,
+  "alto": 27,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "farmacia",
+  "nombre": "Farmacia",
+  "ancho": 16,
+  "alto": 9,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "ferreteria",
+  "nombre": "Ferretería",
+  "ancho": 16,
+  "alto": 9,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "fonda",
+  "nombre": "Fonda",
+  "ancho": 16,
+  "alto": 9,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "hospital_chico",
+  "nombre": "Hospital chico",
+  "ancho": 16,
+  "alto": 21,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "lavanderia",
+  "nombre": "Lavandería",
+  "ancho": 16,
+  "alto": 9,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "libreria",
+  "nombre": "Librería",
+  "ancho": 16,
+  "alto": 15,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "oficinas",
+  "nombre": "Edificio de oficinas",
+  "ancho": 16,
+  "alto": 27,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "panaderia",
+  "nombre": "Panadería",
+  "ancho": 16,
+  "alto": 9,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "papeleria",
+  "nombre": "Papelería",
+  "ancho": 16,
+  "alto": 9,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "policia",
+  "nombre": "Estación de policía",
+  "ancho": 16,
+  "alto": 21,
+  "fondo": 16,
+  "sotano": 6
+ },
+ {
+  "clave": "tiendita",
+  "nombre": "Tiendita de la esquina",
+  "ancho": 16,
+  "alto": 9,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "videoclub",
+  "nombre": "Videoclub",
+  "ancho": 16,
+  "alto": 9,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "bodega",
+  "nombre": "Bodega / almacén",
+  "ancho": 32,
+  "alto": 9,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "bomberos",
+  "nombre": "Estación de bomberos",
+  "ancho": 32,
+  "alto": 15,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "gasolinera",
+  "nombre": "Gasolinera",
+  "ancho": 32,
+  "alto": 9,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "granja",
+  "nombre": "Granja con casa de campo",
+  "ancho": 32,
+  "alto": 9,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "iglesia",
+  "nombre": "Iglesia",
+  "ancho": 16,
+  "alto": 12,
+  "fondo": 32,
+  "sotano": 0
+ },
+ {
+  "clave": "motel",
+  "nombre": "Motel",
+  "ancho": 32,
+  "alto": 15,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "reten",
+  "nombre": "Retén militar",
+  "ancho": 32,
+  "alto": 9,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "taller",
+  "nombre": "Taller mecánico",
+  "ancho": 32,
+  "alto": 9,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "vecindad",
+  "nombre": "Vecindad",
+  "ancho": 32,
+  "alto": 9,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "carcel",
+  "nombre": "Cárcel",
+  "ancho": 32,
+  "alto": 15,
+  "fondo": 32,
+  "sotano": 0
+ },
+ {
+  "clave": "escuela",
+  "nombre": "Escuela",
+  "ancho": 32,
+  "alto": 15,
+  "fondo": 32,
+  "sotano": 0
+ },
+ {
+  "clave": "hospital_grande",
+  "nombre": "Hospital grande",
+  "ancho": 32,
+  "alto": 27,
+  "fondo": 32,
+  "sotano": 0
+ },
+ {
+  "clave": "supermercado",
+  "nombre": "Supermercado",
+  "ancho": 32,
+  "alto": 9,
+  "fondo": 32,
+  "sotano": 0
+ },
+ {
+  "clave": "casa_moderna",
+  "nombre": "Casa moderna",
+  "ancho": 48,
+  "alto": 18,
+  "fondo": 48,
+  "sotano": 0
+ }
+]

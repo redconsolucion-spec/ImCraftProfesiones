@@ -1,0 +1,176 @@
+acacia_bench {"facing": ["east", "north", "south", "west"], "rest": ["false", "true"], "type": ["left", "middle", "none", "right"]}
+acacia_cabinet {"facing": ["east", "north", "south", "west"], "open": ["false", "true"]}
+acacia_clock {"facing": ["east", "north", "south", "west"]}
+acacia_desk {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+acacia_desk_chair {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"]}
+acacia_dresser {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+acacia_grandfather_clock {"facing": ["east", "north", "south", "west"]}
+acacia_mirror {"facing": ["east", "north", "south", "west"], "type": ["bottom", "middle", "none", "top"]}
+acacia_shutter {"facing": ["east", "north", "south", "west"], "left": ["false", "true"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+bin {"fill_stage": ["0", "1", "10", "11", "2", "3", "4", "5", "6", "7", "8", "9"]}
+birch_bench {"facing": ["east", "north", "south", "west"], "rest": ["false", "true"], "type": ["left", "middle", "none", "right"]}
+birch_cabinet {"facing": ["east", "north", "south", "west"], "open": ["false", "true"]}
+birch_clock {"facing": ["east", "north", "south", "west"]}
+birch_desk {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+birch_desk_chair {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"]}
+birch_dresser {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+birch_grandfather_clock {"facing": ["east", "north", "south", "west"]}
+birch_mirror {"facing": ["east", "north", "south", "west"], "type": ["bottom", "middle", "none", "top"]}
+birch_shutter {"facing": ["east", "north", "south", "west"], "left": ["false", "true"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+blueprints {"facing": ["east", "north", "south", "west"]}
+boat_in_a_jar {"facing": ["east", "north", "south", "west"]}
+brick_chimney {"sooty": ["false", "true"]}
+cash_register {"facing": ["east", "north", "south", "west"]}
+cherry_bench {"facing": ["east", "north", "south", "west"], "rest": ["false", "true"], "type": ["left", "middle", "none", "right"]}
+cherry_cabinet {"facing": ["east", "north", "south", "west"], "open": ["false", "true"]}
+cherry_clock {"facing": ["east", "north", "south", "west"]}
+cherry_desk {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+cherry_desk_chair {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"]}
+cherry_dresser {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+cherry_grandfather_clock {"facing": ["east", "north", "south", "west"]}
+cherry_mirror {"facing": ["east", "north", "south", "west"], "type": ["bottom", "middle", "none", "top"]}
+cherry_shutter {"facing": ["east", "north", "south", "west"], "left": ["false", "true"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+coffer {"facing": ["east", "north", "south", "west"]}
+copper_chimney {"sooty": ["false", "true"]}
+copper_fish_tank {"facing": ["east", "north", "south", "west"], "part": ["foot", "head"]}
+curtain_black {"facing": ["east", "north", "south", "west"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+curtain_blue {"facing": ["east", "north", "south", "west"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+curtain_brown {"facing": ["east", "north", "south", "west"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+curtain_cyan {"facing": ["east", "north", "south", "west"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+curtain_gray {"facing": ["east", "north", "south", "west"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+curtain_green {"facing": ["east", "north", "south", "west"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+curtain_light_blue {"facing": ["east", "north", "south", "west"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+curtain_light_gray {"facing": ["east", "north", "south", "west"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+curtain_lime {"facing": ["east", "north", "south", "west"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+curtain_magenta {"facing": ["east", "north", "south", "west"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+curtain_orange {"facing": ["east", "north", "south", "west"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+curtain_pink {"facing": ["east", "north", "south", "west"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+curtain_purple {"facing": ["east", "north", "south", "west"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+curtain_red {"facing": ["east", "north", "south", "west"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+curtain_white {"facing": ["east", "north", "south", "west"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+curtain_yellow {"facing": ["east", "north", "south", "west"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+dark_oak_bench {"facing": ["east", "north", "south", "west"], "rest": ["false", "true"], "type": ["left", "middle", "none", "right"]}
+dark_oak_cabinet {"facing": ["east", "north", "south", "west"], "open": ["false", "true"]}
+dark_oak_clock {"facing": ["east", "north", "south", "west"]}
+dark_oak_desk {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+dark_oak_desk_chair {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"]}
+dark_oak_dresser {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+dark_oak_grandfather_clock {"facing": ["east", "north", "south", "west"]}
+dark_oak_mirror {"facing": ["east", "north", "south", "west"], "type": ["bottom", "middle", "none", "top"]}
+dark_oak_shutter {"facing": ["east", "north", "south", "west"], "left": ["false", "true"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+display {"facing": ["east", "north", "south", "west"]}
+explorers_box {"facing": ["east", "north", "south", "west"]}
+gramophone {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"], "has_record": ["false", "true"]}
+iron_fish_tank {"facing": ["east", "north", "south", "west"], "part": ["foot", "head"]}
+jungle_bench {"facing": ["east", "north", "south", "west"], "rest": ["false", "true"], "type": ["left", "middle", "none", "right"]}
+jungle_cabinet {"facing": ["east", "north", "south", "west"], "open": ["false", "true"]}
+jungle_clock {"facing": ["east", "north", "south", "west"]}
+jungle_desk {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+jungle_desk_chair {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"]}
+jungle_dresser {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+jungle_grandfather_clock {"facing": ["east", "north", "south", "west"]}
+jungle_mirror {"facing": ["east", "north", "south", "west"], "type": ["bottom", "middle", "none", "top"]}
+jungle_shutter {"facing": ["east", "north", "south", "west"], "left": ["false", "true"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+lamp_black {"lit": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+lamp_blue {"lit": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+lamp_brown {"lit": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+lamp_cyan {"lit": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+lamp_gray {"lit": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+lamp_green {"lit": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+lamp_light_blue {"lit": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+lamp_light_gray {"lit": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+lamp_lime {"lit": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+lamp_magenta {"lit": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+lamp_orange {"lit": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+lamp_pink {"lit": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+lamp_purple {"lit": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+lamp_red {"lit": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+lamp_wall_black {"facing": ["east", "north", "south", "west"]}
+lamp_wall_blue {"facing": ["east", "north", "south", "west"]}
+lamp_wall_brown {"facing": ["east", "north", "south", "west"]}
+lamp_wall_cyan {"facing": ["east", "north", "south", "west"]}
+lamp_wall_gray {"facing": ["east", "north", "south", "west"]}
+lamp_wall_green {"facing": ["east", "north", "south", "west"]}
+lamp_wall_light_blue {"facing": ["east", "north", "south", "west"]}
+lamp_wall_light_gray {"facing": ["east", "north", "south", "west"]}
+lamp_wall_lime {"facing": ["east", "north", "south", "west"]}
+lamp_wall_magenta {"facing": ["east", "north", "south", "west"]}
+lamp_wall_orange {"facing": ["east", "north", "south", "west"]}
+lamp_wall_pink {"facing": ["east", "north", "south", "west"]}
+lamp_wall_purple {"facing": ["east", "north", "south", "west"]}
+lamp_wall_red {"facing": ["east", "north", "south", "west"]}
+lamp_wall_white {"facing": ["east", "north", "south", "west"]}
+lamp_wall_yellow {"facing": ["east", "north", "south", "west"]}
+lamp_white {"lit": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+lamp_yellow {"lit": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+mangrove_bench {"facing": ["east", "north", "south", "west"], "rest": ["false", "true"], "type": ["left", "middle", "none", "right"]}
+mangrove_cabinet {"facing": ["east", "north", "south", "west"], "open": ["false", "true"]}
+mangrove_clock {"facing": ["east", "north", "south", "west"]}
+mangrove_desk {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+mangrove_desk_chair {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"]}
+mangrove_dresser {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+mangrove_grandfather_clock {"facing": ["east", "north", "south", "west"]}
+mangrove_mirror {"facing": ["east", "north", "south", "west"], "type": ["bottom", "middle", "none", "top"]}
+mangrove_shutter {"facing": ["east", "north", "south", "west"], "left": ["false", "true"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+oak_bench {"facing": ["east", "north", "south", "west"], "rest": ["false", "true"], "type": ["left", "middle", "none", "right"]}
+oak_cabinet {"facing": ["east", "north", "south", "west"], "open": ["false", "true"]}
+oak_clock {"facing": ["east", "north", "south", "west"]}
+oak_desk {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+oak_desk_chair {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"]}
+oak_dresser {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+oak_grandfather_clock {"facing": ["east", "north", "south", "west"]}
+oak_mirror {"facing": ["east", "north", "south", "west"], "type": ["bottom", "middle", "none", "top"]}
+oak_shutter {"facing": ["east", "north", "south", "west"], "left": ["false", "true"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+plated_street_lantern {"bulbs": ["0", "1"], "facing": ["east", "north", "south", "west"], "type": ["bottom", "middle", "none", "top"]}
+plated_street_lantern_wall {"bulbs": ["0", "1"], "facing": ["east", "north", "south", "west"]}
+pouffe_black {}
+pouffe_blue {}
+pouffe_brown {}
+pouffe_cyan {}
+pouffe_gray {}
+pouffe_green {}
+pouffe_light_blue {}
+pouffe_light_gray {}
+pouffe_lime {}
+pouffe_magenta {}
+pouffe_orange {}
+pouffe_pink {}
+pouffe_purple {}
+pouffe_red {}
+pouffe_white {}
+pouffe_yellow {}
+sewing_kit {"facing": ["east", "north", "south", "west"]}
+sofa_black {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+sofa_blue {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+sofa_brown {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+sofa_cyan {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+sofa_gray {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+sofa_green {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+sofa_light_blue {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+sofa_light_gray {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+sofa_lime {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+sofa_magenta {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+sofa_orange {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+sofa_pink {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+sofa_purple {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+sofa_red {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+sofa_white {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+sofa_yellow {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+spruce_bench {"facing": ["east", "north", "south", "west"], "rest": ["false", "true"], "type": ["left", "middle", "none", "right"]}
+spruce_cabinet {"facing": ["east", "north", "south", "west"], "open": ["false", "true"]}
+spruce_clock {"facing": ["east", "north", "south", "west"]}
+spruce_desk {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+spruce_desk_chair {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"]}
+spruce_dresser {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+spruce_grandfather_clock {"facing": ["east", "north", "south", "west"]}
+spruce_mirror {"facing": ["east", "north", "south", "west"], "type": ["bottom", "middle", "none", "top"]}
+spruce_shutter {"facing": ["east", "north", "south", "west"], "left": ["false", "true"], "open": ["false", "true"], "type": ["bottom", "middle", "none", "top"]}
+steam_vent {"type": ["bottom", "middle", "none", "top"]}
+stone_brick_planter {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}
+stone_bricks_chimney {"sooty": ["false", "true"]}
+street_lantern {"bulbs": ["0", "1"], "facing": ["east", "north", "south", "west"], "type": ["bottom", "middle", "none", "top"]}
+street_lantern_wall {"bulbs": ["0", "1"], "facing": ["east", "north", "south", "west"]}
+telescope {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"]}
+terrarium {"facing": ["east", "north", "south", "west"]}
+tool_box {"facing": ["east", "north", "south", "west"]}
+wooden_planter {"facing": ["east", "north", "south", "west"], "type": ["left", "middle", "none", "right"]}

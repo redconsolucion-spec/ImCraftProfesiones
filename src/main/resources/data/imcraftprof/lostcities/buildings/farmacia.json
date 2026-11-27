@@ -109,19 +109,19 @@
    },
    {
     "char": "W",
-    "block": "refurbished_furniture:birch_chair[facing=east,tucked=false]"
+    "block": "pfm:basic_sink[facing=north]"
    },
    {
     "char": "X",
-    "block": "refurbished_furniture:birch_desk[facing=west,left=false,right=false]"
+    "block": "refurbished_furniture:birch_chair[facing=east,tucked=false]"
    },
    {
     "char": "Y",
-    "block": "refurbished_furniture:computer[facing=south,powered=false]"
+    "block": "refurbished_furniture:birch_desk[facing=west,left=false,right=false]"
    },
    {
     "char": "Z",
-    "block": "refurbished_furniture:white_basin[facing=south]"
+    "block": "refurbished_furniture:computer[facing=south,powered=false]"
    },
    {
     "char": "a",

@@ -1,0 +1,5 @@
+bank_safe {"facing": ["east", "north", "south", "west"], "open": ["false", "true"], "px": ["0", "1"], "py": ["0", "1"], "pz": ["0", "1"]}
+basic_safe {"facing": ["east", "north", "south", "west"], "open": ["false", "true"]}
+reinforced_safe {"facing": ["east", "north", "south", "west"], "open": ["false", "true"]}
+steelhold_safe {"facing": ["east", "north", "south", "west"], "open": ["false", "true"]}
+vault_safe {"facing": ["east", "north", "south", "west"], "half": ["lower", "upper"], "open": ["false", "true"]}

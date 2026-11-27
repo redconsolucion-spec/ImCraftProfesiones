@@ -161,23 +161,23 @@
    },
    {
     "char": "j",
-    "block": "refurbished_furniture:light_stove[facing=north,open=false]"
+    "block": "nfm:oven_light[facing=north]"
    },
    {
     "char": "k",
-    "block": "refurbished_furniture:light_stove[facing=south,open=false]"
+    "block": "nfm:oven_light[facing=south]"
    },
    {
     "char": "l",
-    "block": "refurbished_furniture:white_basin[facing=east]"
+    "block": "nfm:sink_light[facing=east]"
    },
    {
     "char": "m",
-    "block": "refurbished_furniture:white_basin[facing=south]"
+    "block": "nfm:sink_light[facing=south]"
    },
    {
     "char": "n",
-    "block": "refurbished_furniture:white_toilet[facing=south]"
+    "block": "nfm:toilet_light[facing=south]"
    },
    {
     "char": "o",

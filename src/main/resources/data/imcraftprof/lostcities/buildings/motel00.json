@@ -141,51 +141,55 @@
    },
    {
     "char": "e",
-    "block": "refurbished_furniture:black_kitchen_cabinetry[facing=west,shape=default]"
+    "block": "nfm:liquid_crystal_display_television[facing=east,mounted=false]"
    },
    {
     "char": "f",
-    "block": "refurbished_furniture:computer[facing=west,powered=false]"
+    "block": "nfm:liquid_crystal_display_television[facing=north,mounted=false]"
    },
    {
     "char": "g",
-    "block": "refurbished_furniture:light_blue_kitchen_drawer[facing=east,open=false]"
+    "block": "nfm:sink_light[facing=east]"
    },
    {
     "char": "h",
-    "block": "refurbished_furniture:light_blue_kitchen_drawer[facing=north,open=false]"
+    "block": "nfm:sink_light[facing=north]"
    },
    {
     "char": "i",
-    "block": "refurbished_furniture:oak_desk[facing=north,left=false,right=false]"
+    "block": "nfm:toilet_light[facing=north]"
    },
    {
     "char": "j",
-    "block": "refurbished_furniture:television[facing=east,powered=false]"
+    "block": "refurbished_furniture:black_kitchen_cabinetry[facing=west,shape=default]"
    },
    {
     "char": "k",
-    "block": "refurbished_furniture:television[facing=north,powered=false]"
+    "block": "refurbished_furniture:computer[facing=west,powered=false]"
    },
    {
     "char": "l",
-    "block": "refurbished_furniture:white_basin[facing=east]"
+    "block": "refurbished_furniture:light_blue_kitchen_drawer[facing=east,open=false]"
    },
    {
     "char": "m",
-    "block": "refurbished_furniture:white_basin[facing=north]"
+    "block": "refurbished_furniture:light_blue_kitchen_drawer[facing=north,open=false]"
    },
    {
     "char": "n",
-    "block": "refurbished_furniture:white_toilet[facing=north]"
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
    },
    {
     "char": "o",
+    "block": "refurbished_furniture:oak_desk[facing=north,left=false,right=false]"
+   },
+   {
+    "char": "p",
     "block": "refurbished_furniture:oak_drawer[facing=east,left=false,right=false,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
    },
    {
-    "char": "p",
+    "char": "q",
     "block": "refurbished_furniture:oak_drawer[facing=north,left=false,right=false,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
    }
