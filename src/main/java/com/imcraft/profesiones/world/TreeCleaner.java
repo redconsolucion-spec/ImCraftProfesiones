@@ -74,7 +74,10 @@ public final class TreeCleaner {
         if (info == null || !info.city()) return true;
         // Esperar a que el edificio esté girado, para no borrar a medias algo que se va a mover.
         if (info.ours() && !BuildingOrienter.settled(level, cp.x, cp.z)) return false;
-        if (!info.building() && isPark(level, cp)) return true;
+        if (!info.building() && isPark(level, cp)) {
+            sweepFloating(level, cp);   // en parques solo se quitan hojas que quedaron flotando
+            return true;
+        }
 
         int removed = 0;
         int y0 = Math.max(level.getMinBuildHeight() + 1, level.getSeaLevel() - 16);
@@ -91,8 +94,69 @@ public final class TreeCleaner {
                     break;
                 }
             }
-        if (removed > 0) LOG.debug("{} árboles quitados en el chunk {}", removed, cp);
+        int floating = sweepFloating(level, cp);
+        if (removed + floating > 0) LOG.debug("Chunk {}: {} árboles y {} hojas sueltas quitados", cp, removed, floating);
         return true;
+    }
+
+    /**
+     * Hojas naturales que ya no tienen tronco cerca (a 6 pasos de hoja, como cuenta Minecraft): flotan para siempre
+     * porque al generar no se recalcula su distancia. Se buscan troncos hasta 8 bloques fuera del chunk.
+     */
+    private static int sweepFloating(ServerLevel level, ChunkPos cp) {
+        int x0 = cp.getMinBlockX(), z0 = cp.getMinBlockZ(), m = 8, size = 16 + 2 * m;
+        int yMin = Math.max(level.getMinBuildHeight() + 1, level.getSeaLevel() - 16), yMax = yMin;
+        int[] tops = new int[size * size];
+        for (int i = 0; i < size; i++)
+            for (int k = 0; k < size; k++) {
+                int x = x0 - m + i, z = z0 - m + k;
+                int t = loaded(level, new BlockPos(x, 0, z)) ? level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) : yMin;
+                tops[i * size + k] = t;
+                yMax = Math.max(yMax, t);
+            }
+        int h = yMax - yMin + 1;
+        if (h <= 1) return 0;
+        // 0 = otra cosa, 1 = hoja natural sin revisar, 2 = hoja con tronco, 3 = tronco
+        byte[] g = new byte[size * size * h];
+        ArrayDeque<int[]> open = new ArrayDeque<>();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        boolean anyLeaf = false;
+        for (int i = 0; i < size; i++)
+            for (int k = 0; k < size; k++)
+                for (int y = yMin; y < tops[i * size + k]; y++) {
+                    BlockState s = level.getBlockState(p.set(x0 - m + i, y, z0 - m + k));
+                    int idx = (i * size + k) * h + (y - yMin);
+                    if (s.is(BlockTags.LOGS)) {
+                        g[idx] = 3;
+                        open.add(new int[]{i, y - yMin, k, 0});
+                    } else if (naturalLeaves(s)) {
+                        g[idx] = 1;
+                        if (i >= m && i < m + 16 && k >= m && k < m + 16) anyLeaf = true;
+                    }
+                }
+        if (!anyLeaf) return 0;
+        int[][] dirs = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
+        while (!open.isEmpty()) {
+            int[] c = open.poll();
+            if (c[3] >= 6) continue;
+            for (int[] d : dirs) {
+                int i = c[0] + d[0], y = c[1] + d[1], k = c[2] + d[2];
+                if (i < 0 || k < 0 || i >= size || k >= size || y < 0 || y >= h) continue;
+                int idx = (i * size + k) * h + y;
+                if (g[idx] != 1) continue;
+                g[idx] = 2;
+                open.add(new int[]{i, y, k, c[3] + 1});
+            }
+        }
+        int removed = 0;
+        for (int i = m; i < m + 16; i++)
+            for (int k = m; k < m + 16; k++)
+                for (int y = 0; y < h; y++)
+                    if (g[(i * size + k) * h + y] == 1) {
+                        level.setBlock(p.set(x0 - m + i, yMin + y, z0 - m + k), Blocks.AIR.defaultBlockState(), FLAGS);
+                        removed++;
+                    }
+        return removed;
     }
 
     /** Un parque: más de una cuarta parte del suelo es pasto, tierra o musgo. Las calles son de piedra/asfalto. */
