@@ -24,6 +24,118 @@
   "sotano": 0
  },
  {
+  "clave": "casa01",
+  "nombre": "Casa en L",
+  "ancho": 16,
+  "alto": 8,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "casa02",
+  "nombre": "Casa en L con cochera techada",
+  "ancho": 16,
+  "alto": 8,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "casa05",
+  "nombre": "Casa en T",
+  "ancho": 16,
+  "alto": 8,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "casa06",
+  "nombre": "Casa escalonada con terrazas",
+  "ancho": 16,
+  "alto": 14,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "casa07",
+  "nombre": "Casa con cuarto de azotea",
+  "ancho": 16,
+  "alto": 20,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "casa09",
+  "nombre": "Casa con tiendita en esquina ochavada",
+  "ancho": 16,
+  "alto": 8,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "casa12",
+  "nombre": "Casa moderna de cubos volados",
+  "ancho": 16,
+  "alto": 14,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "casa13",
+  "nombre": "Casa en C con jardín al frente",
+  "ancho": 16,
+  "alto": 8,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "casa14",
+  "nombre": "Cabaña con porche en U",
+  "ancho": 16,
+  "alto": 8,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "casa15",
+  "nombre": "Casa con cuarto al fondo",
+  "ancho": 16,
+  "alto": 8,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "casa16",
+  "nombre": "Casa con local comercial",
+  "ancho": 16,
+  "alto": 8,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "casa18",
+  "nombre": "Casa con departamento arriba",
+  "ancho": 16,
+  "alto": 14,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "casa19",
+  "nombre": "Casa octagonal",
+  "ancho": 16,
+  "alto": 8,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "casa20",
+  "nombre": "Casa en obra negra",
+  "ancho": 16,
+  "alto": 11,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
   "clave": "casa_chica",
   "nombre": "Casa chica",
   "ancho": 16,
@@ -168,6 +280,38 @@
   "sotano": 0
  },
  {
+  "clave": "casa03",
+  "nombre": "Casa en U con patio",
+  "ancho": 32,
+  "alto": 8,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "casa08",
+  "nombre": "Dúplex de interés social",
+  "ancho": 32,
+  "alto": 8,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "casa10",
+  "nombre": "Casa de rancho con portal",
+  "ancho": 32,
+  "alto": 8,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "casa11",
+  "nombre": "Casa desfasada en Z",
+  "ancho": 32,
+  "alto": 8,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
   "clave": "gasolinera",
   "nombre": "Gasolinera",
   "ancho": 32,
@@ -228,6 +372,22 @@
   "nombre": "Cárcel",
   "ancho": 32,
   "alto": 15,
+  "fondo": 32,
+  "sotano": 0
+ },
+ {
+  "clave": "casa04",
+  "nombre": "Casa colonial con patio central",
+  "ancho": 32,
+  "alto": 8,
+  "fondo": 32,
+  "sotano": 0
+ },
+ {
+  "clave": "casa17",
+  "nombre": "Casa de campo en cruz",
+  "ancho": 32,
+  "alto": 8,
   "fondo": 32,
   "sotano": 0
  },

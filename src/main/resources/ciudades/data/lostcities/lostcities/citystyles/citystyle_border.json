@@ -1,0 +1,205 @@
+{
+ "style": "lcmt:standard_border",
+ "inherit": "lcmt:citystyle_common",
+ "generalblocks": {
+  "leaves": "☘"
+ },
+ "buildingsettings": {
+  "maxfloors": 1,
+  "maxcellars": 1,
+  "buildingchance": 0.2
+ },
+ "selectors": {
+  "buildings": [
+   {
+    "factor": 0.05,
+    "value": "imcraftprof:videoclub"
+   },
+   {
+    "factor": 0.05,
+    "value": "imcraftprof:ferreteria"
+   },
+   {
+    "factor": 0.015,
+    "value": "imcraftprof:armas"
+   },
+   {
+    "factor": 0.08,
+    "value": "imcraftprof:bar"
+   },
+   {
+    "factor": 0.3,
+    "value": "imcraftprof:casa_chica"
+   },
+   {
+    "factor": 0.18,
+    "value": "imcraftprof:casa_cochera"
+   },
+   {
+    "factor": 0.14,
+    "value": "imcraftprof:tiendita"
+   },
+   {
+    "factor": 0.08,
+    "value": "imcraftprof:farmacia"
+   },
+   {
+    "factor": 0.08,
+    "value": "imcraftprof:panaderia"
+   },
+   {
+    "factor": 0.08,
+    "value": "imcraftprof:fonda"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:papeleria"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:lavanderia"
+   },
+   {
+    "factor": 0.04,
+    "value": "imcraftprof:banco"
+   },
+   {
+    "factor": 0.12,
+    "value": "imcraftprof:casa01"
+   },
+   {
+    "factor": 0.12,
+    "value": "imcraftprof:casa02"
+   },
+   {
+    "factor": 0.08,
+    "value": "imcraftprof:casa05"
+   },
+   {
+    "factor": 0.08,
+    "value": "imcraftprof:casa09"
+   },
+   {
+    "factor": 0.08,
+    "value": "imcraftprof:casa13"
+   },
+   {
+    "factor": 0.03,
+    "value": "imcraftprof:casa14"
+   },
+   {
+    "factor": 0.12,
+    "value": "imcraftprof:casa15"
+   },
+   {
+    "factor": 0.08,
+    "value": "imcraftprof:casa16"
+   },
+   {
+    "factor": 0.02,
+    "value": "imcraftprof:casa19"
+   }
+  ],
+  "multibuildings": [],
+  "bridges": [
+   {
+    "factor": 1.0,
+    "value": "lcmt:bridge/bridge_open"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:bridge/bridge_covered"
+   }
+  ],
+  "fronts": [
+   {
+    "factor": 1.0,
+    "value": "lcmt:building_front/building_front1"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:building_front/building_front2"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:building_front/building_front3"
+   }
+  ],
+  "stairs": [
+   {
+    "factor": 1.0,
+    "value": "lcmt:staircase/stairs1"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:staircase/stairs2"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:staircase/stairsnormal"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:staircase/stairsbig"
+   }
+  ],
+  "fountains": [
+   {
+    "factor": 1.0,
+    "value": "lcmt:fountain/fountain_small_stone_1"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:fountain/fountain_small_quartz_1"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:fountain/fountain_medium_bricks_1"
+   }
+  ],
+  "parks": [
+   {
+    "factor": 1.0,
+    "value": "lcmt:park/park_pool"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:park/park_plants"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:park/park_trees"
+   },
+   {
+    "factor": 1.0,
+    "value": "lcmt:park/park_plants_pillars"
+   },
+   {
+    "factor": 0.8,
+    "value": "lcmt:park/park_fountain1"
+   },
+   {
+    "factor": 0.8,
+    "value": "lcmt:park/park_fountain2"
+   },
+   {
+    "factor": 0.3,
+    "value": "lcmt:park/park_building"
+   },
+   {
+    "factor": 0.3,
+    "value": "lcmt:park/park_building2"
+   }
+  ],
+  "raildungeons": [
+   {
+    "factor": 1.0,
+    "value": "rail_dungeon1"
+   },
+   {
+    "factor": 1.0,
+    "value": "rail_dungeon2"
+   }
+  ]
+ }
+}

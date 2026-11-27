@@ -164,6 +164,9 @@ if __name__ == "__main__":
     for sp in edificios.specs():
         if only and sp.key not in only:
             continue
-        b = lcgen.Builder(sp)
-        g = b.build()
+        if hasattr(sp, "generate"):
+            b, g, _ = sp.generate()
+        else:
+            b = lcgen.Builder(sp)
+            g = b.build()
         print(sheet(b, g))

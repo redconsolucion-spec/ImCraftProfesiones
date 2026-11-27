@@ -1,0 +1,239 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:yellow_terracotta"
+   },
+   {
+    "char": "A",
+    "block": "minecraft:brown_terracotta"
+   },
+   {
+    "char": "B",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:flowering_azalea"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:glass"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:green_bed[facing=north,part=foot]"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:green_bed[facing=north,part=head]"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:jungle_door[facing=east,half=lower,hinge=left]"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:jungle_door[facing=east,half=upper,hinge=left]"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:jungle_door[facing=north,half=lower,hinge=left]"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:jungle_door[facing=north,half=upper,hinge=left]"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:jungle_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:jungle_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:jungle_planks"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:lilac[half=lower]"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:lilac[half=upper]"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:oxeye_daisy"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:peony[half=lower]"
+   },
+   {
+    "char": "W",
+    "block": "minecraft:peony[half=upper]"
+   },
+   {
+    "char": "X",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "Y",
+    "block": "minecraft:poppy"
+   },
+   {
+    "char": "Z",
+    "block": "minecraft:potted_oak_sapling"
+   },
+   {
+    "char": "a",
+    "block": "minecraft:rose_bush[half=lower]"
+   },
+   {
+    "char": "b",
+    "block": "minecraft:rose_bush[half=upper]"
+   },
+   {
+    "char": "c",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "d",
+    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "e",
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "f",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "g",
+    "block": "pfm:green_simple_sofa[facing=east,shape=straight]"
+   },
+   {
+    "char": "h",
+    "block": "pfm:iron_freezer[facing=east]"
+   },
+   {
+    "char": "i",
+    "block": "pfm:white_stove[facing=east,open=false]"
+   },
+   {
+    "char": "j",
+    "block": "refurbished_furniture:jungle_chair[facing=north,tucked=false]"
+   },
+   {
+    "char": "k",
+    "block": "refurbished_furniture:jungle_chair[facing=south,tucked=false]"
+   },
+   {
+    "char": "l",
+    "block": "refurbished_furniture:jungle_table[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "m",
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+   },
+   {
+    "char": "n",
+    "block": "refurbished_furniture:television[facing=west,powered=false]"
+   },
+   {
+    "char": "o",
+    "block": "refurbished_furniture:jungle_storage_cabinet[facing=north,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "p",
+    "block": "refurbished_furniture:jungle_storage_cabinet[facing=north,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "q",
+    "block": "refurbished_furniture:yellow_kitchen_drawer[facing=west,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "r",
+    "block": "refurbished_furniture:jungle_storage_cabinet[facing=west,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   },
+   {
+    "char": "s",
+    "block": "refurbished_furniture:jungle_storage_cabinet[facing=west,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   },
+   {
+    "char": "t",
+    "block": "refurbished_furniture:jungle_drawer[facing=west,left=false,right=false,open=false]",
+    "loot": "imcraftprof:lc_casa_sala"
+   },
+   {
+    "char": "u",
+    "block": "refurbished_furniture:jungle_storage_cabinet[facing=north,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_sala"
+   },
+   {
+    "char": "v",
+    "block": "refurbished_furniture:jungle_storage_cabinet[facing=north,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_sala"
+   },
+   {
+    "char": "w",
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_pfm_iron_fridge_casa_cocina"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:casa13_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:casa13_azotea",
+   "top": true
+  }
+ ]
+}

@@ -76,7 +76,14 @@ public final class VehicleSpawner {
             Map.entry("bomberos", new Rule(0.5, 1, 1, OFFICIAL, false)),
             Map.entry("hospital_grande", new Rule(0.5, 1, 1, OFFICIAL, false)),
             Map.entry("motel", new Rule(0.6, 1, 2, CARS, false)),
-            Map.entry("escuela", new Rule(0.4, 1, 1, new Pick[]{new Pick("mini_bus", 1)}, false)));
+            Map.entry("escuela", new Rule(0.4, 1, 1, new Pick[]{new Pick("mini_bus", 1)}, false)),
+            // casas no rectangulares con cochera o cajón (tools/casas.py)
+            Map.entry("casa02", new Rule(0.6, 1, 1, CARS, false)),
+            Map.entry("casa07", new Rule(0.6, 1, 1, CARS, false)),
+            Map.entry("casa08", new Rule(0.6, 1, 2, CARS, false)),
+            Map.entry("casa12", new Rule(0.6, 1, 1, CARS, false)),
+            Map.entry("casa18", new Rule(0.6, 1, 1, CARS, false)),
+            Map.entry("casa10", new Rule(0.5, 1, 1, new Pick[]{new Pick("tractor", 2), new Pick("off_roader", 2), new Pick("atv", 1)}, false)));
 
     // ------------------------------------------------------------------ eventos
 

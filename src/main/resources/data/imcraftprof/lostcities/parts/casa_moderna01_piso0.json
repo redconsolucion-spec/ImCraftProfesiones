@@ -3,22 +3,22 @@
  "zsize": 16,
  "slices": [
   [
-   "#w;ÚwwwwwwwwwwwÚ",
-   "#w/ÚwwwwwwwwwwwÚ",
-   "#w,Úwwwwwwwwwwww",
-   "#w+Úwwwwwwwwwwww",
-   "#w)Úwwwwwwwwwwww",
-   "#w+Úwwwwwwwwwwww",
-   "#w-Úwwwwwwwwwwww",
-   "#w.Úwwwwwwwwwwww",
-   "#w;Úwwwwwwwwwwww",
-   "#w<Úwwwwwwwwwwww",
-   "#wwÚwwwwwwwwwwww",
-   "#ww>Úwwwwwwwwwww",
-   "#www>Úwwwwwwwwww",
-   "#wwww>Úwwwwwwwww",
-   "#wwwww>ÚwÚwwwwww",
-   "#wwwwww>Úwwwwwww"
+   "#w;æwwwwwwwwwwwæ",
+   "#w/æwwwwwwwwwwwæ",
+   "#w,æwwwwwwwwwwww",
+   "#w+æwwwwwwwwwwww",
+   "#w)æwwwwwwwwwwww",
+   "#w+æwwwwwwwwwwww",
+   "#w-æwwwwwwwwwwww",
+   "#w.æwwwwwwwwwwww",
+   "#w;æwwwwwwwwwwww",
+   "#w<æwwwwwwwwwwww",
+   "#wwæwwwwwwwwwwww",
+   "#ww>æwwwwwwwwwww",
+   "#www>æwwwwwwwwww",
+   "#wwww>æwwwwwwwww",
+   "#wwwww>æwæwwwwww",
+   "#wwwwww>æwwwwwww"
   ],
   [
    "   ~ww~~~~~~~~~~",
@@ -36,25 +36,25 @@
    "     ~ww~~@@@@@@",
    "      ~ww~~@@@@@",
    "       ~ww~~@@@@",
-   "        ~ww~Ú@@@"
+   "        ~ww~æ@@@"
   ],
   [
    "    {v          ",
    "    v           ",
-   "    A           ",
-   "    v           ",
+   "    A     Ą     ",
+   "    v    Ă      ",
    "    v   ROOOi   ",
    "    }  pJ   PL  ",
    "      RJ     PL ",
    "      M       Pi",
-   "      M        P",
-   "      M         ",
+   "     ĀM        P",
+   "     ăM         ",
    "      PL        ",
    "       nL       ",
-   "      v PL      ",
-   "       Ë PL     ",
+   "      v PLć     ",
+   "       Ñ PLĊ    ",
    "        v PL    ",
-   "         } nÂ   "
+   "         } nÄ   "
   ],
   [
    "                ",
@@ -69,10 +69,10 @@
    "      M         ",
    "      PL        ",
    "       nL       ",
-   "        PL      ",
+   "        PLĆ     ",
    "       > PL     ",
    "          PL    ",
-   "           nÂ   "
+   "           nÄ   "
   ],
   [
    "                ",
@@ -90,7 +90,7 @@
    "        PL      ",
    "         PL     ",
    "          PL    ",
-   "           nÂ   "
+   "           nÄ   "
   ],
   [
    "                ",
@@ -101,14 +101,14 @@
    "       pJ   PL  ",
    "      RJ     PL ",
    "      M       Pi",
-   "      M        P",
+   "     öM        P",
    "      M         ",
    "      PL        ",
    "       nL       ",
-   "        PL      ",
+   "        PL    ö ",
    "         PL     ",
    "          PL    ",
-   "           nÂ   "
+   "           nÄ   "
   ]
  ],
  "meta": [

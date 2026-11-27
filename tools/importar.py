@@ -1,6 +1,6 @@
 """Convierte una estructura guardada (.nbt de bloque de estructura) en edificio de Lost Cities.
 
-Uso:  python3 importar.py archivo.nbt clave "Nombre" [frente] [factor]
+Uso:  python3 importar.py archivo.nbt clave "Nombre" [frente] [factor] [--sin-muebles]
   frente: lado de la casa que da a la calle: norte (por omisión), sur, este u oeste.
 
 El edificio ocupa los chunks que hagan falta (con banqueta alrededor), se gira para que el
@@ -130,7 +130,7 @@ class Imported:
         self.s, self.notes = spec, []
 
 
-def generate(path, key, name, front="norte", factor=0.03):
+def generate(path, key, name, front="norte", factor=0.03, furnish=True):
     cells, W, H, D = load(path, front)
     spec = spec_for(key, name, cells, W, H, D, factor)
     g = Grid(spec.W, spec.D)
@@ -143,6 +143,10 @@ def generate(path, key, name, front="norte", factor=0.03):
             if g.get(x, 0, z) is None:
                 g.set(x, 0, z, st("grass_block", snowy="false") if z < D else st("smooth_stone"))
     spec.style["wall"] = "smooth_stone"
+    if furnish:
+        import amueblar
+        for n in amueblar.furnish(g, key, lcgen.make_style(), spec.W, spec.D):
+            print("  ", n)
     G = lcgen.frame(spec, g)
     b = Imported(spec)
     names = lcgen.Writer(spec, G, b).write()
@@ -150,10 +154,11 @@ def generate(path, key, name, front="norte", factor=0.03):
 
 
 if __name__ == "__main__":
-    path, key, name = sys.argv[1:4]
-    front = sys.argv[4] if len(sys.argv) > 4 else "norte"
-    factor = float(sys.argv[5]) if len(sys.argv) > 5 else 0.03
-    spec, G, names, size = generate(path, key, name, front, factor)
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    path, key, name = args[0:3]
+    front = args[3] if len(args) > 3 else "norte"
+    factor = float(args[4]) if len(args) > 4 else 0.03
+    spec, G, names, size = generate(path, key, name, front, factor, furnish="--sin-muebles" not in sys.argv)
     print(f"{key}: {size[0]}×{size[1]}×{size[2]} bloques -> {spec.plan.cw}×{spec.plan.ch} chunks, {len(spec.stories)} pisos, "
           f"{len(G.b)} bloques, {len({v for v in G.b.values()})} estados")
     data = json.load(open(IMPORTS)) if os.path.exists(IMPORTS) else {}

@@ -48,8 +48,9 @@ import java.util.concurrent.ConcurrentLinkedQueue;
  * cajas fuertes de Steelhold, vitrinas de TaCZ, la bomba de gasolina...).
  *
  * El generador de edificios (tools/lcgen.py) deja en su lugar un barril con una tabla de botín especial:
- * {@code imcraftprof:poner/<mod>/<bloque>/<tabla>} (tabla "-" = sin botín). Cuando el edificio ya quedó
- * orientado hacia la calle, aquí se cambia el barril por el mueble real mirando hacia el mismo lado y se
+ * {@code imcraftprof:poner/<mod>/<bloque>/<tabla>} (tabla "-" = sin botín). El "facing" del barril es el valor
+ * que lleva la propiedad "facing" del mueble (lcgen ya resolvió si en ese mod es el frente o la espalda).
+ * Cuando el edificio ya quedó orientado hacia la calle, aquí se cambia el barril por el mueble real y se
  * llena con la tabla de botín. Si el mod del mueble no está instalado, se queda el barril con su botín.
  */
 @Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID)
@@ -61,6 +62,7 @@ public final class FurniturePlacer {
     private static final int MAX_QUEUE = 4000;
     private static final int FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE;
     private static int placed;
+    private static final java.util.Set<String> warned = java.util.concurrent.ConcurrentHashMap.newKeySet();
 
     @SubscribeEvent
     public static void onChunkLoad(ChunkEvent.Load event) {
@@ -225,7 +227,8 @@ public final class FurniturePlacer {
             level.sendBlockUpdated(pos, be.getBlockState(), be.getBlockState(), Block.UPDATE_CLIENTS);
             return;
         }
-        LOG.debug("{} en {} no guarda cosas; botín {} sin colocar", be.getType(), pos, table);
+        if (warned.add(String.valueOf(ForgeRegistries.BLOCK_ENTITY_TYPES.getKey(be.getType()))))
+            LOG.warn("{} no acepta objetos; su botín ({}) no se pudo colocar", ForgeRegistries.BLOCK_ENTITY_TYPES.getKey(be.getType()), table);
     }
 
     private static boolean setItems(BlockEntity be, List<ItemStack> items) {

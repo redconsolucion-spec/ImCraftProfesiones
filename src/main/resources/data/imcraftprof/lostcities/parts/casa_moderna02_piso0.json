@@ -3,13 +3,13 @@
  "zsize": 16,
  "slices": [
   [
-   "#wwwwwww>Úwwwwww",
-   "#wwwwwwww>Úwwwww",
-   "#wwwwwwwww>Úwwww",
-   "#ww?wwwwwww>Úwww",
-   "#wwwwwwwwwww>Úww",
-   "#wwwwwwwwwwww>Úw",
-   "#wwwwwwwwwwwww>Ú",
+   "#wwwwwww>æwwwwww",
+   "#wwwwwwww>æwwwww",
+   "#wwwwwwwww>æwwww",
+   "#ww?wwwwwww>æwww",
+   "#wwwwwwwwwww>æww",
+   "#wwwwwwwwwwww>æw",
+   "#wwwwwwwwwwwww>æ",
    "#wwwwwwwwwwwwww>",
    "#wwwwwwwwww?wwww",
    "#wwwwwwwwwwwwwww",
@@ -21,9 +21,9 @@
    "#XZ#############"
   ],
   [
-   "         ~ww~Ú@@",
-   "          ~ww~Ú@",
-   "           ~ww~Ú",
+   "         ~ww~æ@@",
+   "          ~ww~æ@",
+   "           ~ww~æ",
    "   ?        ~ww~",
    "             ~ww",
    "              ~w",
@@ -39,11 +39,11 @@
    " v              "
   ],
   [
-   "          Ë  Â  ",
-   "           v  Â ",
-   "            }  Â",
+   "          Ñ  Ä  ",
+   "           v  Ä÷",
+   "            }  Ä",
    "   ?         v  ",
-   "              Ë ",
+   "              Ñ ",
    "               v",
    "                ",
    "                ",
@@ -57,9 +57,9 @@
    "                "
   ],
   [
-   "          >  Â  ",
-   "              Â ",
-   "               Â",
+   "          >  Ä  ",
+   "              Ä ",
+   "               Ä",
    "   ?            ",
    "              > ",
    "                ",
@@ -75,9 +75,9 @@
    "                "
   ],
   [
-   "             Â  ",
-   "              Â ",
-   "               Â",
+   "             Ä  ",
+   "              Ä ",
+   "               Ä",
    "   ?            ",
    "                ",
    "                ",
@@ -93,9 +93,9 @@
    "                "
   ],
   [
-   "             Â  ",
-   "              Â ",
-   "               Â",
+   "             Ä  ",
+   "              Ä ",
+   "               Ä",
    "   ?            ",
    "                ",
    "                ",

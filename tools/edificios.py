@@ -415,6 +415,8 @@ def specs():
         courtyards=("Camino con barrera",))
     import residencial
     out.extend(residencial.specs(make_style, Spec))
+    import casas
+    out.extend(casas.specs())
     add("granja", make_style(wall="birch_planks", corner="stripped_birch_log", stripe="red_terracotta", glass="glass",
                              inner="birch_planks", door="birch_door", wood="birch", kcolor="white", roof="red_terracotta",
                              fence="oak_fence", storefront=False, step="birch_stairs",
@@ -491,7 +493,7 @@ if __name__ == "__main__":
     for s in all_specs:
         if only and s.key not in only:
             continue
-        bd, g, names = lcgen.generate(s)
+        bd, g, names = s.generate() if hasattr(s, "generate") else lcgen.generate(s)
         print(f"{s.key}: {len(names)} chunk(s), {len(g.b)} bloques, {len({v for v in g.b.values()})} estados")
         for n in bd.notes:
             print("   ", n)

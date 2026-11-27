@@ -198,6 +198,62 @@
    {
     "factor": 0.08,
     "value": "imcraftprof:oficinas"
+   },
+   {
+    "factor": 0.12,
+    "value": "imcraftprof:casa01"
+   },
+   {
+    "factor": 0.12,
+    "value": "imcraftprof:casa02"
+   },
+   {
+    "factor": 0.08,
+    "value": "imcraftprof:casa05"
+   },
+   {
+    "factor": 0.08,
+    "value": "imcraftprof:casa06"
+   },
+   {
+    "factor": 0.12,
+    "value": "imcraftprof:casa07"
+   },
+   {
+    "factor": 0.08,
+    "value": "imcraftprof:casa09"
+   },
+   {
+    "factor": 0.04,
+    "value": "imcraftprof:casa12"
+   },
+   {
+    "factor": 0.08,
+    "value": "imcraftprof:casa13"
+   },
+   {
+    "factor": 0.03,
+    "value": "imcraftprof:casa14"
+   },
+   {
+    "factor": 0.12,
+    "value": "imcraftprof:casa15"
+   },
+   {
+    "factor": 0.08,
+    "value": "imcraftprof:casa16"
+   },
+   {
+    "factor": 0.12,
+    "value": "imcraftprof:casa18"
+   },
+   {
+    "factor": 0.02,
+    "value": "imcraftprof:casa19"
+   },
+   {
+    "factor": 0.12,
+    "value": "imcraftprof:casa20"
    }
   ],
   "multibuildings": [
@@ -248,6 +304,30 @@
    {
     "factor": 0.07,
     "value": "imcraftprof:bodega"
+   },
+   {
+    "factor": 0.08,
+    "value": "imcraftprof:casa03"
+   },
+   {
+    "factor": 0.04,
+    "value": "imcraftprof:casa04"
+   },
+   {
+    "factor": 0.12,
+    "value": "imcraftprof:casa08"
+   },
+   {
+    "factor": 0.05,
+    "value": "imcraftprof:casa10"
+   },
+   {
+    "factor": 0.08,
+    "value": "imcraftprof:casa11"
+   },
+   {
+    "factor": 0.02,
+    "value": "imcraftprof:casa17"
    },
    {
     "factor": 0.04,

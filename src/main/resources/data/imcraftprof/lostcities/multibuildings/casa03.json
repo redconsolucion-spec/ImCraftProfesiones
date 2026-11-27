@@ -1,0 +1,12 @@
+{
+ "dimx": 2,
+ "dimz": 1,
+ "buildings": [
+  [
+   "imcraftprof:casa0300"
+  ],
+  [
+   "imcraftprof:casa0310"
+  ]
+ ]
+}

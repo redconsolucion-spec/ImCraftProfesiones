@@ -1,0 +1,351 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "A",
+    "block": "cfm:brown_sofa[facing=west,type=single]"
+   },
+   {
+    "char": "B",
+    "block": "cfm:freezer_light[facing=west,open=false]"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:azalea"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:dandelion"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:farmland[moisture=7]"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:flowering_azalea"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:glass"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:gravel"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:light_gray_concrete"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:lilac[half=lower]"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:lilac[half=upper]"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:oak_planks"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:oxeye_daisy"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:peony[half=lower]"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:peony[half=upper]"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:poppy"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:potatoes[age=7]"
+   },
+   {
+    "char": "W",
+    "block": "minecraft:potted_bamboo"
+   },
+   {
+    "char": "X",
+    "block": "minecraft:potted_fern"
+   },
+   {
+    "char": "Y",
+    "block": "minecraft:red_bed[facing=north,part=foot]"
+   },
+   {
+    "char": "Z",
+    "block": "minecraft:red_bed[facing=north,part=head]"
+   },
+   {
+    "char": "a",
+    "block": "minecraft:red_bed[facing=west,part=foot]"
+   },
+   {
+    "char": "b",
+    "block": "minecraft:red_bed[facing=west,part=head]"
+   },
+   {
+    "char": "c",
+    "block": "minecraft:rose_bush[half=lower]"
+   },
+   {
+    "char": "d",
+    "block": "minecraft:rose_bush[half=upper]"
+   },
+   {
+    "char": "e",
+    "block": "minecraft:smooth_quartz"
+   },
+   {
+    "char": "f",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "g",
+    "block": "minecraft:spruce_door[facing=east,half=lower,hinge=left]"
+   },
+   {
+    "char": "h",
+    "block": "minecraft:spruce_door[facing=east,half=upper,hinge=left]"
+   },
+   {
+    "char": "i",
+    "block": "minecraft:spruce_door[facing=north,half=lower,hinge=left]"
+   },
+   {
+    "char": "j",
+    "block": "minecraft:spruce_door[facing=north,half=upper,hinge=left]"
+   },
+   {
+    "char": "k",
+    "block": "minecraft:spruce_fence[north=false,east=false,south=true,west=false]"
+   },
+   {
+    "char": "l",
+    "block": "minecraft:spruce_fence[north=false,east=true,south=false,west=true]"
+   },
+   {
+    "char": "m",
+    "block": "minecraft:spruce_fence[north=true,east=false,south=false,west=true]"
+   },
+   {
+    "char": "n",
+    "block": "minecraft:spruce_fence[north=true,east=false,south=true,west=false]"
+   },
+   {
+    "char": "o",
+    "block": "minecraft:spruce_fence[north=true,east=false,south=true,west=true]"
+   },
+   {
+    "char": "p",
+    "block": "minecraft:spruce_fence[north=true,east=true,south=false,west=false]"
+   },
+   {
+    "char": "q",
+    "block": "minecraft:spruce_fence[north=true,east=true,south=false,west=true]"
+   },
+   {
+    "char": "r",
+    "block": "minecraft:spruce_fence[north=true,east=true,south=true,west=false]"
+   },
+   {
+    "char": "s",
+    "block": "minecraft:spruce_planks"
+   },
+   {
+    "char": "t",
+    "block": "minecraft:spruce_stairs[facing=east,half=bottom]"
+   },
+   {
+    "char": "u",
+    "block": "minecraft:spruce_stairs[facing=north,half=bottom]"
+   },
+   {
+    "char": "v",
+    "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "w",
+    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "x",
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "y",
+    "block": "minecraft:terracotta"
+   },
+   {
+    "char": "z",
+    "block": "minecraft:wheat[age=7]"
+   },
+   {
+    "char": "0",
+    "block": "minecraft:white_candle[candles=3,lit=false]"
+   },
+   {
+    "char": "1",
+    "block": "nfm:liquid_crystal_display_television[facing=west,mounted=false]"
+   },
+   {
+    "char": "2",
+    "block": "nfm:oven_light[facing=north]"
+   },
+   {
+    "char": "3",
+    "block": "nfm:sink_light[facing=west]"
+   },
+   {
+    "char": "4",
+    "block": "nfm:toilet_light[facing=north]"
+   },
+   {
+    "char": "5",
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+   },
+   {
+    "char": "6",
+    "block": "refurbished_furniture:spruce_chair[facing=east,tucked=false]"
+   },
+   {
+    "char": "7",
+    "block": "refurbished_furniture:spruce_chair[facing=north,tucked=false]"
+   },
+   {
+    "char": "8",
+    "block": "refurbished_furniture:spruce_chair[facing=south,tucked=false]"
+   },
+   {
+    "char": "9",
+    "block": "refurbished_furniture:spruce_chair[facing=west,tucked=false]"
+   },
+   {
+    "char": "!",
+    "block": "refurbished_furniture:spruce_table[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "$",
+    "block": "refurbished_furniture:spruce_crate[open=false]",
+    "loot": "imcraftprof:lc_casa_bodega"
+   },
+   {
+    "char": "%",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=north,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_bodega"
+   },
+   {
+    "char": "&",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=north,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_bodega"
+   },
+   {
+    "char": "(",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": ")",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "*",
+    "block": "refurbished_furniture:white_kitchen_drawer[facing=west,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "+",
+    "block": "minecraft:chest[facing=east,type=single]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   },
+   {
+    "char": ",",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   },
+   {
+    "char": "-",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=west,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   },
+   {
+    "char": ".",
+    "block": "refurbished_furniture:spruce_drawer[facing=west,left=false,right=false,open=false]",
+    "loot": "imcraftprof:lc_casa_sala"
+   },
+   {
+    "char": "/",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=north,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_sala"
+   },
+   {
+    "char": ":",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=north,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_sala"
+   },
+   {
+    "char": ";",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_cfm_fridge_light_casa_cocina"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:casa1700_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:casa1700_azotea",
+   "top": true
+  }
+ ]
+}
