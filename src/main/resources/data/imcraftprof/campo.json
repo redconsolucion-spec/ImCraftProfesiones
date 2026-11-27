@@ -1,0 +1,30 @@
+{
+ "rancho": {
+  "ancho": 44,
+  "fondo": 36,
+  "alto": 14,
+  "abajo": 1,
+  "nombre": "Rancho"
+ },
+ "pueblito": {
+  "ancho": 64,
+  "fondo": 48,
+  "alto": 14,
+  "abajo": 1,
+  "nombre": "Pueblito"
+ },
+ "base_militar": {
+  "ancho": 64,
+  "fondo": 64,
+  "alto": 12,
+  "abajo": 0,
+  "nombre": "Base militar"
+ },
+ "puesto": {
+  "ancho": 12,
+  "fondo": 12,
+  "alto": 11,
+  "abajo": 0,
+  "nombre": "Puesto del cerco"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "replace": false,
+ "values": [
+  "imcraftprof:costales_losa",
+  "imcraftprof:lamina_galvanizada_losa",
+  "imcraftprof:lamina_oxidada_losa",
+  "imcraftprof:lamina_roja_losa",
+  "imcraftprof:lamina_verde_losa",
+  "imcraftprof:lamina_azul_losa"
+ ]
+}

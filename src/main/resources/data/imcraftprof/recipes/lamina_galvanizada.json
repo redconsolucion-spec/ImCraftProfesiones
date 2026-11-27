@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "NNN",
+  "NNN"
+ ],
+ "key": {
+  "N": {
+   "item": "minecraft:iron_nugget"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:lamina_galvanizada",
+  "count": 3
+ }
+}

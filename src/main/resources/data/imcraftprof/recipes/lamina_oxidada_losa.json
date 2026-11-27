@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "LLL"
+ ],
+ "key": {
+  "L": {
+   "item": "imcraftprof:lamina_oxidada"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:lamina_oxidada_losa",
+  "count": 6
+ }
+}

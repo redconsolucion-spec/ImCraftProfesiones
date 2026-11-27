@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "L  ",
+  "LL ",
+  "LLL"
+ ],
+ "key": {
+  "L": {
+   "item": "imcraftprof:lamina_galvanizada"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:lamina_galvanizada_escalera",
+  "count": 4
+ }
+}

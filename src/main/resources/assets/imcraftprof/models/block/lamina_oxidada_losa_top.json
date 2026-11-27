@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab_top",
+ "textures": {
+  "bottom": "imcraftprof:block/lamina_oxidada",
+  "top": "imcraftprof:block/lamina_oxidada",
+  "side": "imcraftprof:block/lamina_oxidada"
+ }
+}

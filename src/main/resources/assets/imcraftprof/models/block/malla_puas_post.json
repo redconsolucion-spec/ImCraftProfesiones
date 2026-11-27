@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/iron_bars_post",
+ "textures": {
+  "particle": "imcraftprof:block/malla_puas",
+  "bars": "imcraftprof:block/malla_puas",
+  "edge": "imcraftprof:block/malla_poste"
+ },
+ "render_type": "minecraft:cutout"
+}

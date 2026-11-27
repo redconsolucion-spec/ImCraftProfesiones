@@ -1,0 +1,309 @@
+package com.imcraft.profesiones.world;
+
+import com.imcraft.profesiones.ImcraftProfesiones;
+import com.imcraft.profesiones.config.KitConfig;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.saveddata.SavedData;
+import net.minecraftforge.event.server.ServerStartedEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * Mapa cerrado: calcula una vez por mundo el cuadro que encierra las ciudades más cercanas al spawn, pone ahí
+ * el borde del mundo (unos bloques detrás del cerco) y planea dónde van las estructuras propias del campo:
+ * puestos del cerco, bases militares, ranchos y pueblitos. Las coloca {@link CampoPlacer} al cargarse sus chunks.
+ */
+@Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID)
+public final class WorldMap {
+
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("imcraftprof/mapa");
+    /** El borde de Minecraft queda estos bloques afuera del cerco. */
+    public static final int BORDER_BEHIND = 8;
+    /** Tamaños de las plantillas (data/imcraftprof/campo.json, tools/campo.py). */
+    public static final Map<String, int[]> SIZES = Map.of(
+            "rancho", new int[]{44, 36}, "pueblito", new int[]{64, 48}, "base_militar", new int[]{64, 64}, "puesto", new int[]{12, 12});
+
+    /** Una estructura planeada. rot: 0 norte, 1 este, 2 sur, 3 oeste (hacia dónde mira su frente). */
+    public record Planned(int id, String type, int x, int z, int rot) {
+        public int[] size() {
+            int[] s = SIZES.getOrDefault(type, new int[]{16, 16});
+            return rot % 2 == 0 ? s : new int[]{s[1], s[0]};
+        }
+
+        public int minChunkX() { return x >> 4; }
+        public int minChunkZ() { return z >> 4; }
+        public int maxChunkX() { return (x + size()[0] - 1) >> 4; }
+        public int maxChunkZ() { return (z + size()[1] - 1) >> 4; }
+    }
+
+    @SubscribeEvent
+    public static void onServerStarted(ServerStartedEvent event) {
+        ServerLevel level = event.getServer().overworld();
+        Data d = Data.get(level);
+        if (!d.computed) {
+            try {
+                compute(level, d);
+            } catch (RuntimeException ex) {
+                LOG.warn("No se pudo calcular el mapa cerrado", ex);
+                return;
+            }
+        }
+        applyBorder(level, d);
+    }
+
+    public static Data data(ServerLevel level) {
+        return Data.get(level);
+    }
+
+    /** ¿Hay mapa cerrado en este mundo? */
+    public static boolean active(ServerLevel level) {
+        Data d = Data.get(level);
+        return d.computed && d.half > 0;
+    }
+
+    private static void applyBorder(ServerLevel level, Data d) {
+        if (d.half <= 0) return;
+        var border = level.getWorldBorder();
+        border.setCenter(d.cx + 0.5, d.cz + 0.5);
+        border.setSize(2.0 * (d.half + BORDER_BEHIND) + 1);
+        LOG.info("Mapa cerrado: centro {} {}, {} bloques de lado (cerco a {} del centro)", d.cx, d.cz, 2 * d.half + 1, d.half);
+    }
+
+    // ------------------------------------------------------------------ cálculo
+
+    private static void compute(ServerLevel level, Data d) {
+        KitConfig.Ajustes s = KitConfig.settings();
+        BlockPos spawn = level.getSharedSpawnPos();
+        d.cx = spawn.getX();
+        d.cz = spawn.getZ();
+        String mode = s.mapa_modo == null ? "ciudades" : s.mapa_modo.toLowerCase();
+        int half;
+        if (mode.equals("apagado")) {
+            half = 0;
+        } else if (mode.equals("fijo") || !LostCitiesCompat.active(level)) {
+            half = Math.max(64, s.mapa_tamano_fijo / 2);
+        } else {
+            half = halfFromCities(level, d.cx, d.cz, s);
+        }
+        if (half > 0) half = Math.max(s.mapa_tamano_min / 2, Math.min(s.mapa_tamano_max / 2, half));
+        d.half = half;
+        if (half > 0) plan(level, d, s);
+        d.computed = true;
+        d.setDirty();
+    }
+
+    /** Medio lado del cuadro que deja adentro las N ciudades más cercanas con su extensión y el margen. */
+    private static int halfFromCities(ServerLevel level, int sx, int sz, KitConfig.Ajustes s) {
+        int wanted = Math.max(1, s.mapa_ciudades);
+        int radius = Math.max(64, Math.max(s.radio_busqueda_ciudades, s.mapa_tamano_max / 2) / 16);
+        int csx = sx >> 4, csz = sz >> 4;
+        List<int[]> cities = new ArrayList<>();      // {centro x, centro z, alcance en bloques}
+        int step = 4;
+        outer:
+        for (int r = 0; r <= radius; r += step) {
+            for (int dx = -r; dx <= r; dx += step)
+                for (int dz = -r; dz <= r; dz += step) {
+                    if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
+                    int cx = csx + dx, cz = csz + dz;
+                    if (!isCity(level, cx, cz)) continue;
+                    boolean known = false;
+                    for (int[] c : cities) {
+                        long ddx = c[0] - ((cx << 4) + 8), ddz = c[1] - ((cz << 4) + 8);
+                        if (ddx * ddx + ddz * ddz < (long) (c[2] + 128) * (c[2] + 128)) {
+                            known = true;
+                            break;
+                        }
+                    }
+                    if (known) continue;
+                    int[] city = measure(level, cx, cz);
+                    if (city == null) continue;
+                    cities.add(city);
+                    if (cities.size() >= wanted) break outer;
+                }
+        }
+        if (cities.isEmpty()) {
+            LOG.info("No se encontraron ciudades: mapa de tamaño fijo");
+            return Math.max(64, s.mapa_tamano_fijo / 2);
+        }
+        int half = 0;
+        for (int[] c : cities) {
+            half = Math.max(half, Math.abs(c[0] - sx) + c[2]);
+            half = Math.max(half, Math.abs(c[1] - sz) + c[2]);
+        }
+        LOG.info("Mapa cerrado: {} ciudades dentro", cities.size());
+        return half + Math.max(0, s.mapa_margen);
+    }
+
+    private static boolean isCity(ServerLevel level, int cx, int cz) {
+        LostCitiesCompat.Chunk c = LostCitiesCompat.chunk(level, cx, cz);
+        return c != null && c.city();
+    }
+
+    /** Centro y alcance de una ciudad desde uno de sus chunks; null si es muy chica (unos cuantos chunks sueltos). */
+    private static int[] measure(ServerLevel level, int cx, int cz) {
+        int minX = cx, maxX = cx, minZ = cz, maxZ = cz;
+        // caminar en cruz desde el punto hasta salir de la ciudad (huecos de 2 chunks se toleran)
+        int[][] dirs = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+        for (int[] dd : dirs) {
+            int miss = 0, k = 0, x = cx, z = cz;
+            while (k < 80 && miss <= 2) {
+                k++;
+                x += dd[0];
+                z += dd[1];
+                if (isCity(level, x, z)) {
+                    miss = 0;
+                    minX = Math.min(minX, x);
+                    maxX = Math.max(maxX, x);
+                    minZ = Math.min(minZ, z);
+                    maxZ = Math.max(maxZ, z);
+                } else miss++;
+            }
+        }
+        if ((maxX - minX + 1) * (maxZ - minZ + 1) < 9) return null;
+        int ccx = ((minX + maxX + 1) << 4) / 2, ccz = ((minZ + maxZ + 1) << 4) / 2;
+        int reach = Math.max(maxX - minX + 1, maxZ - minZ + 1) * 8 + 16;
+        return new int[]{ccx, ccz, reach};
+    }
+
+    // ------------------------------------------------------------------ plan de estructuras
+
+    private static void plan(ServerLevel level, Data d, KitConfig.Ajustes s) {
+        RandomSource r = RandomSource.create(level.getSeed() ^ 0x4D41504CL);
+        int id = 0;
+        int x0 = d.cx - d.half, x1 = d.cx + d.half, z0 = d.cz - d.half, z1 = d.cz + d.half;
+        // puestos del cerco, por dentro, con el frente hacia afuera
+        if (s.cerco) {
+            int every = Math.max(64, s.cerco_puesto_cada);
+            for (int t = every / 2; t < 2 * d.half - 16; t += every) {
+                d.planned.add(new Planned(id++, "puesto", x0 + t, z0 + 2, 0));            // lado norte
+                d.planned.add(new Planned(id++, "puesto", x0 + t, z1 - 2 - 11, 2));       // lado sur
+                d.planned.add(new Planned(id++, "puesto", x1 - 2 - 11, z0 + t, 1));       // lado este
+                d.planned.add(new Planned(id++, "puesto", x0 + 2, z0 + t, 3));            // lado oeste
+            }
+        }
+        // bases militares: cerca del cerco, lejos de ciudades y entre ellas
+        List<int[]> taken = new ArrayList<>();
+        for (int b = 0; b < s.bases_militares; b++) {
+            for (int tries = 0; tries < 60; tries++) {
+                int side = r.nextInt(4);
+                int along = -d.half + 100 + r.nextInt(Math.max(1, 2 * d.half - 264));
+                int in = 40 + r.nextInt(60);
+                int bx, bz, rot;
+                switch (side) {
+                    case 0 -> { bx = d.cx + along; bz = z0 + in; rot = 2; }
+                    case 1 -> { bx = x1 - in - 64; bz = d.cz + along; rot = 3; }
+                    case 2 -> { bx = d.cx + along; bz = z1 - in - 64; rot = 0; }
+                    default -> { bx = x0 + in; bz = d.cz + along; rot = 1; }
+                }
+                if (!clear(level, bx, bz, 64, 64, taken)) continue;
+                Planned p = new Planned(id++, "base_militar", bx, bz, rot);
+                d.planned.add(p);
+                taken.add(new int[]{bx, bz, 64, 64});
+                break;
+            }
+        }
+        // ranchos y pueblitos: un intento por región
+        if (s.campo_estructuras) {
+            int reg = Math.max(8, s.campo_region) * 16;
+            for (int rx = x0 + 64; rx + 64 < x1; rx += reg)
+                for (int rz = z0 + 64; rz + 64 < z1; rz += reg) {
+                    if (r.nextDouble() >= s.campo_probabilidad) continue;
+                    String type = r.nextInt(7) < 5 ? "rancho" : "pueblito";
+                    int rot = r.nextInt(4);
+                    int[] sz = SIZES.get(type);
+                    int w = rot % 2 == 0 ? sz[0] : sz[1], dep = rot % 2 == 0 ? sz[1] : sz[0];
+                    int px = rx + r.nextInt(Math.max(1, reg - w - 16)), pz = rz + r.nextInt(Math.max(1, reg - dep - 16));
+                    if (px + w > x1 - 40 || pz + dep > z1 - 40) continue;
+                    if (!clear(level, px, pz, w, dep, taken)) continue;
+                    d.planned.add(new Planned(id++, type, px, pz, rot));
+                    taken.add(new int[]{px, pz, w, dep});
+                }
+        }
+        LOG.info("Mapa cerrado: {} estructuras planeadas", d.planned.size());
+    }
+
+    /** Sin ciudad en el área (y 2 chunks alrededor) ni encima de otra estructura planeada. */
+    private static boolean clear(ServerLevel level, int x, int z, int w, int dep, List<int[]> taken) {
+        for (int[] t : taken)
+            if (x < t[0] + t[2] + 32 && t[0] < x + w + 32 && z < t[1] + t[3] + 32 && t[1] < z + dep + 32) return false;
+        for (int cx = (x >> 4) - 2; cx <= ((x + w) >> 4) + 2; cx++)
+            for (int cz = (z >> 4) - 2; cz <= ((z + dep) >> 4) + 2; cz++)
+                if (isCity(level, cx, cz)) return false;
+        return true;
+    }
+
+    // ------------------------------------------------------------------ guardado
+
+    public static final class Data extends SavedData {
+        public boolean computed;
+        public int cx, cz, half;
+        public final List<Planned> planned = new ArrayList<>();
+        public final Set<Integer> placed = new HashSet<>();
+        private Map<Long, List<Planned>> byChunk;
+
+        public static Data get(ServerLevel level) {
+            return level.getServer().overworld().getDataStorage().computeIfAbsent(Data::load, Data::new, "imcraftprof_mapa");
+        }
+
+        /** Estructuras que tocan este chunk. */
+        public List<Planned> at(int chunkX, int chunkZ) {
+            if (byChunk == null) {
+                byChunk = new HashMap<>();
+                for (Planned p : planned)
+                    for (int x = p.minChunkX(); x <= p.maxChunkX(); x++)
+                        for (int z = p.minChunkZ(); z <= p.maxChunkZ(); z++)
+                            byChunk.computeIfAbsent(net.minecraft.world.level.ChunkPos.asLong(x, z), k -> new ArrayList<>()).add(p);
+            }
+            return byChunk.getOrDefault(net.minecraft.world.level.ChunkPos.asLong(chunkX, chunkZ), List.of());
+        }
+
+        static Data load(CompoundTag t) {
+            Data d = new Data();
+            d.computed = t.getBoolean("calculado");
+            d.cx = t.getInt("cx");
+            d.cz = t.getInt("cz");
+            d.half = t.getInt("medio");
+            for (Tag e : t.getList("planeadas", Tag.TAG_COMPOUND)) {
+                CompoundTag c = (CompoundTag) e;
+                d.planned.add(new Planned(c.getInt("id"), c.getString("tipo"), c.getInt("x"), c.getInt("z"), c.getInt("rot")));
+            }
+            for (int i : t.getIntArray("puestas")) d.placed.add(i);
+            return d;
+        }
+
+        @Override
+        public CompoundTag save(CompoundTag t) {
+            t.putBoolean("calculado", computed);
+            t.putInt("cx", cx);
+            t.putInt("cz", cz);
+            t.putInt("medio", half);
+            ListTag l = new ListTag();
+            for (Planned p : planned) {
+                CompoundTag c = new CompoundTag();
+                c.putInt("id", p.id());
+                c.putString("tipo", p.type());
+                c.putInt("x", p.x());
+                c.putInt("z", p.z());
+                c.putInt("rot", p.rot());
+                l.add(c);
+            }
+            t.put("planeadas", l);
+            t.putIntArray("puestas", placed.stream().mapToInt(Integer::intValue).toArray());
+            return t;
+        }
+    }
+
+    private WorldMap() {}
+}

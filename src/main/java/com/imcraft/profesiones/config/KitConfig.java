@@ -170,6 +170,31 @@ public final class KitConfig {
 
         /** Ajustar los perfiles de Lost Cities: más edificios y menos parques. Negativo = dejar el valor de Lost Cities. */
         public boolean ciudad_ajustar_perfil = true;
+
+        /**
+         * Mapa cerrado. "ciudades": el tamaño sale de las ciudades más cercanas al spawn; "fijo": cuadro de
+         * mapa_tamano_fijo bloques de lado; "apagado": sin borde ni cerco. Se calcula una vez por mundo.
+         */
+        public String mapa_modo = "ciudades";
+        /** Cuántas ciudades deben quedar dentro del mapa. */
+        public int mapa_ciudades = 4;
+        /** Bloques de campo entre la ciudad más lejana y el cerco. */
+        public int mapa_margen = 256;
+        public int mapa_tamano_fijo = 4000;
+        public int mapa_tamano_min = 1024;
+        public int mapa_tamano_max = 16000;
+        /** Cerco de cuarentena (malla, costales, púas y puestos) justo antes del borde. */
+        public boolean cerco = true;
+        /** Cada cuántos bloques hay un puesto con torre en el cerco. */
+        public int cerco_puesto_cada = 192;
+        /** Ranchos y pueblitos en el campo: un intento cada campo_region×campo_region chunks. */
+        public boolean campo_estructuras = true;
+        public int campo_region = 20;
+        public double campo_probabilidad = 0.55;
+        /** Bases militares por mapa (cerca del cerco). */
+        public int bases_militares = 2;
+        /** Zombies con uniforme militar en bases y puestos. */
+        public int base_zombies = 8;
         /** Terreno plano (ríos, mar, árboles y cuevas) en mundos nuevos. Requiere reiniciar el juego. */
         public boolean terreno_plano = true;
         public double ciudad_prob_edificio = 0.7;

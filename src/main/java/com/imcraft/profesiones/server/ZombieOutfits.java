@@ -31,6 +31,9 @@ import java.util.List;
 @Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID)
 public final class ZombieOutfits {
 
+    /** Marca para zombies de bases y puestos militares: siempre llevan uniforme militar. */
+    public static final String MILITARY_TAG = "imcraftprof_militar";
+
     private static final String DROP_KEY = "imcraftprof_suelta_ropa";
 
     @SubscribeEvent
@@ -39,10 +42,11 @@ public final class ZombieOutfits {
         if (!(event.getEntity() instanceof Zombie zombie) || zombie.isBaby()) return;
         KitConfig.Ajustes s = KitConfig.settings();
         RandomSource random = zombie.getRandom();
-        if (random.nextFloat() >= s.zombies_vestidos) return;
+        boolean military = zombie.getPersistentData().getBoolean(MILITARY_TAG);
+        if (!military && random.nextFloat() >= s.zombies_vestidos) return;
 
-        boolean uniform = random.nextFloat() < s.zombies_uniforme;
-        KitConfig.ZombieOutfit choice = pick(random, uniform);
+        boolean uniform = military || random.nextFloat() < s.zombies_uniforme;
+        KitConfig.ZombieOutfit choice = military ? militaryOutfit(random) : pick(random, uniform);
         if (choice == null) return;
         uniform = choice.isUniform();
 
@@ -97,6 +101,19 @@ public final class ZombieOutfits {
             drop.setDefaultPickUpDelay();
             event.getDrops().add(drop);
         }
+    }
+
+    /** Uniforme militar de la lista (ropa o piezas con "milit"); si no hay, cualquier uniforme. */
+    private static KitConfig.ZombieOutfit militaryOutfit(RandomSource random) {
+        List<KitConfig.ZombieOutfit> all = KitConfig.get().ropa_zombies;
+        if (all == null) return null;
+        List<KitConfig.ZombieOutfit> list = new ArrayList<>();
+        for (KitConfig.ZombieOutfit z : all) {
+            String text = (z.ropa == null ? "" : z.ropa) + " " + (z.piezas == null ? "" : String.join(" ", z.piezas));
+            if (text.toLowerCase().contains("milit")) list.add(z);
+        }
+        if (list.isEmpty()) return pick(random, true);
+        return list.get(random.nextInt(list.size()));
     }
 
     /** Ropa al azar según su peso, solo del tipo pedido (civil o uniforme); si no hay de ese tipo, cualquiera. */

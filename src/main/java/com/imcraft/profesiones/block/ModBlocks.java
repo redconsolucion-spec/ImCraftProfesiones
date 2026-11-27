@@ -100,6 +100,76 @@ public final class ModBlocks {
         return ModItems.ITEMS.register(name, () -> new BlockItem(b.get(), new Item.Properties()));
     }
 
+
+    // ------------------------------------------------------------------ barricadas y lámina (tools/barricadas.py)
+
+    private static BlockBehaviour.Properties costal() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.SAND).strength(1.5f, 6f).sound(SoundType.SAND);
+    }
+
+    private static BlockBehaviour.Properties fierro() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(4f, 8f).sound(SoundType.METAL)
+                .requiresCorrectToolForDrops().noOcclusion();
+    }
+
+    public static final RegistryObject<Block> COSTALES = BLOCKS.register("costales", () -> new Block(costal()));
+    public static final RegistryObject<Block> COSTALES_LOSA = BLOCKS.register("costales_losa",
+            () -> new net.minecraft.world.level.block.SlabBlock(costal()));
+    public static final RegistryObject<Block> CONCERTINA = BLOCKS.register("concertina",
+            () -> new com.imcraft.profesiones.block.barricada.Barricadas.Concertina(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).strength(2f, 4f).sound(SoundType.CHAIN).noOcclusion().noCollission()
+                    .requiresCorrectToolForDrops()));
+    public static final RegistryObject<Block> ERIZO = BLOCKS.register("erizo_checo",
+            () -> com.imcraft.profesiones.block.barricada.Barricadas.erizo(fierro()));
+    public static final RegistryObject<Block> CABALLETE = BLOCKS.register("caballete_militar",
+            () -> com.imcraft.profesiones.block.barricada.Barricadas.caballete(madera().mapColor(MapColor.COLOR_GREEN)));
+    public static final RegistryObject<Block> MALLA = BLOCKS.register("malla_ciclonica",
+            () -> new net.minecraft.world.level.block.IronBarsBlock(fierro().strength(3f, 6f)));
+    public static final RegistryObject<Block> MALLA_PUAS = BLOCKS.register("malla_puas",
+            () -> new net.minecraft.world.level.block.IronBarsBlock(fierro().strength(3f, 6f)));
+    public static final RegistryObject<Block> PORTON = BLOCKS.register("porton_malla",
+            () -> new net.minecraft.world.level.block.DoorBlock(fierro().strength(3f, 6f),
+                    net.minecraft.world.level.block.state.properties.BlockSetType.OAK));
+
+    /** Colores de lámina: bloque completo, escalera (techo inclinado) y losa. */
+    public static final String[] LAMINAS = {"galvanizada", "oxidada", "roja", "verde", "azul"};
+    public static final java.util.Map<String, RegistryObject<Block>> LAMINA = new java.util.LinkedHashMap<>();
+    public static final java.util.List<RegistryObject<Item>> BARRICADA_ITEMS = new java.util.ArrayList<>();
+
+    static {
+        for (String c : LAMINAS) {
+            String id = "lamina_" + c;
+            RegistryObject<Block> full = BLOCKS.register(id, () -> new Block(lamina(c)));
+            RegistryObject<Block> stairs = BLOCKS.register(id + "_escalera",
+                    () -> new net.minecraft.world.level.block.StairBlock(() -> full.get().defaultBlockState(), lamina(c)));
+            RegistryObject<Block> slab = BLOCKS.register(id + "_losa",
+                    () -> new net.minecraft.world.level.block.SlabBlock(lamina(c)));
+            LAMINA.put(id, full);
+            LAMINA.put(id + "_escalera", stairs);
+            LAMINA.put(id + "_losa", slab);
+        }
+        BARRICADA_ITEMS.add(item("costales", COSTALES));
+        BARRICADA_ITEMS.add(item("costales_losa", COSTALES_LOSA));
+        BARRICADA_ITEMS.add(item("concertina", CONCERTINA));
+        BARRICADA_ITEMS.add(item("erizo_checo", ERIZO));
+        BARRICADA_ITEMS.add(item("caballete_militar", CABALLETE));
+        BARRICADA_ITEMS.add(item("malla_ciclonica", MALLA));
+        BARRICADA_ITEMS.add(item("malla_puas", MALLA_PUAS));
+        BARRICADA_ITEMS.add(item("porton_malla", PORTON));
+        LAMINA.forEach((id, b) -> BARRICADA_ITEMS.add(item(id, b)));
+    }
+
+    private static BlockBehaviour.Properties lamina(String color) {
+        MapColor mc = switch (color) {
+            case "oxidada" -> MapColor.TERRACOTTA_ORANGE;
+            case "roja" -> MapColor.COLOR_RED;
+            case "verde" -> MapColor.COLOR_GREEN;
+            case "azul" -> MapColor.COLOR_BLUE;
+            default -> MapColor.METAL;
+        };
+        return BlockBehaviour.Properties.of().mapColor(mc).strength(2.5f, 5f).sound(SoundType.METAL).requiresCorrectToolForDrops();
+    }
+
     /** Llamar desde el constructor del mod para que se registren junto con los objetos. */
     public static void init() {}
 

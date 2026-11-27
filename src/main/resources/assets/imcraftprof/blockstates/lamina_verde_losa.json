@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "imcraftprof:block/lamina_verde_losa"
+  },
+  "type=top": {
+   "model": "imcraftprof:block/lamina_verde_losa_top"
+  },
+  "type=double": {
+   "model": "imcraftprof:block/lamina_verde"
+  }
+ }
+}

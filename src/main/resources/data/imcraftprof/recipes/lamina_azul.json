@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "imcraftprof:lamina_galvanizada"
+  },
+  {
+   "item": "minecraft:blue_dye"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:lamina_azul",
+  "count": 1
+ }
+}

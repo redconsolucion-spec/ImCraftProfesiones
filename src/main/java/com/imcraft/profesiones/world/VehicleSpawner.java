@@ -158,6 +158,22 @@ public final class VehicleSpawner {
         return true;
     }
 
+    /** Vehículos de una base militar: en sus marcas amarillas (todoterrenos), 2 a 4. */
+    public static void military(ServerLevel level, net.minecraft.world.level.levelgen.structure.BoundingBox box, RandomSource r) {
+        if (!present() || !KitConfig.settings().vehiculos_abandonados) return;
+        List<BlockPos> marks = new ArrayList<>();
+        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+        for (int x = box.minX(); x <= box.maxX(); x++)
+            for (int z = box.minZ(); z <= box.maxZ(); z++)
+                for (int y = box.minY(); y <= Math.min(box.maxY(), box.minY() + 3); y++)
+                    if (level.getBlockState(p.set(x, y, z)).is(Blocks.YELLOW_CONCRETE)) marks.add(new BlockPos(x, y, z));
+        int n = 2 + r.nextInt(3);
+        for (int i = 0; i < n && !marks.isEmpty(); i++) {
+            BlockPos at = fits(level, marks.remove(r.nextInt(marks.size())).above());
+            if (at != null) spawn(level, at, r.nextFloat() < 0.8f ? "off_roader" : "atv", r, r.nextFloat() < 0.3f);
+        }
+    }
+
     // ------------------------------------------------------------------ lugar
 
     /**

@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "imcraftprof:block/costales_losa"
+  },
+  "type=top": {
+   "model": "imcraftprof:block/costales_losa_top"
+  },
+  "type=double": {
+   "model": "imcraftprof:block/costales"
+  }
+ }
+}

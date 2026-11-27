@@ -51,6 +51,7 @@ public class ImcraftProfesiones {
             event.accept(com.imcraft.profesiones.block.ModBlocks.GABINETE_ITEM);
             event.accept(com.imcraft.profesiones.block.ModBlocks.CAJA_ITEM);
             for (var it : com.imcraft.profesiones.block.ModBlocks.MUEBLE_ITEMS) event.accept(it);
+            for (var it : com.imcraft.profesiones.block.ModBlocks.BARRICADA_ITEMS) event.accept(it);
         }
         if (event.getTabKey() == CreativeModeTabs.COMBAT) {
             for (var piece : ModItems.OUTFIT_PIECES.values()) {

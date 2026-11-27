@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "LLL"
+ ],
+ "key": {
+  "L": {
+   "item": "imcraftprof:lamina_azul"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:lamina_azul_losa",
+  "count": 6
+ }
+}

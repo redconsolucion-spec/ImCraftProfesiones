@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "L  ",
+  "LL ",
+  "LLL"
+ ],
+ "key": {
+  "L": {
+   "item": "imcraftprof:lamina_verde"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:lamina_verde_escalera",
+  "count": 4
+ }
+}

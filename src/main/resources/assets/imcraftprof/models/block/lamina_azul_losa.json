@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/slab",
+ "textures": {
+  "bottom": "imcraftprof:block/lamina_azul",
+  "top": "imcraftprof:block/lamina_azul",
+  "side": "imcraftprof:block/lamina_azul"
+ }
+}

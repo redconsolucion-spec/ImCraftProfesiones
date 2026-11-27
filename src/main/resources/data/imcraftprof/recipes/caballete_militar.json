@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "PWP",
+  "S S"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:green_dye"
+  },
+  "W": {
+   "item": "minecraft:white_dye"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:caballete_militar",
+  "count": 2
+ }
+}

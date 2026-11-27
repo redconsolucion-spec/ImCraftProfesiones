@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/door_top_left_open",
+ "textures": {
+  "bottom": "imcraftprof:block/porton_malla_bottom",
+  "top": "imcraftprof:block/porton_malla_top"
+ },
+ "render_type": "minecraft:cutout"
+}

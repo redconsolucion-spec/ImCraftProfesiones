@@ -6,6 +6,26 @@
   "imcraftprof:taquilla_militar",
   "imcraftprof:taquilla_personal",
   "imcraftprof:caja_municion",
-  "imcraftprof:anaquel_metalico"
+  "imcraftprof:anaquel_metalico",
+  "imcraftprof:concertina",
+  "imcraftprof:erizo_checo",
+  "imcraftprof:malla_ciclonica",
+  "imcraftprof:malla_puas",
+  "imcraftprof:porton_malla",
+  "imcraftprof:lamina_galvanizada",
+  "imcraftprof:lamina_galvanizada_escalera",
+  "imcraftprof:lamina_galvanizada_losa",
+  "imcraftprof:lamina_oxidada",
+  "imcraftprof:lamina_oxidada_escalera",
+  "imcraftprof:lamina_oxidada_losa",
+  "imcraftprof:lamina_roja",
+  "imcraftprof:lamina_roja_escalera",
+  "imcraftprof:lamina_roja_losa",
+  "imcraftprof:lamina_verde",
+  "imcraftprof:lamina_verde_escalera",
+  "imcraftprof:lamina_verde_losa",
+  "imcraftprof:lamina_azul",
+  "imcraftprof:lamina_azul_escalera",
+  "imcraftprof:lamina_azul_losa"
  ]
 }

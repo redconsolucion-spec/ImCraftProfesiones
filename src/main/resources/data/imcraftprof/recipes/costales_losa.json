@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "CCC"
+ ],
+ "key": {
+  "C": {
+   "item": "imcraftprof:costales"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:costales_losa",
+  "count": 6
+ }
+}

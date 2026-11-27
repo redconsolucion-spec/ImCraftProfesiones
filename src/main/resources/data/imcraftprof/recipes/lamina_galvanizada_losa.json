@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "LLL"
+ ],
+ "key": {
+  "L": {
+   "item": "imcraftprof:lamina_galvanizada"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:lamina_galvanizada_losa",
+  "count": 6
+ }
+}

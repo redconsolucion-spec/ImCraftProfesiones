@@ -58,6 +58,21 @@ for _n in ("caja_militar", "caja_municion"):
     KNOWN[f"imcraftprof:{_n}"] = {"facing": _F4, "open": ["false", "true"]}
 KNOWN["imcraftprof:anaquel_metalico"] = {"facing": _F4, "half": ["lower", "upper"], "carga": _CARGA}
 KNOWN["imcraftprof:cajas_carton"] = {"facing": _F4, "cantidad": ["1", "2", "3"], "carga": _CARGA}
+# barricadas y lámina (tools/barricadas.py)
+KNOWN["imcraftprof:costales"] = {}
+KNOWN["imcraftprof:costales_losa"] = {"type": ["bottom", "double", "top"], "waterlogged": ["false", "true"]}
+for _n in ("concertina", "erizo_checo", "caballete_militar"):
+    KNOWN[f"imcraftprof:{_n}"] = {"facing": _F4}
+for _n in ("malla_ciclonica", "malla_puas"):
+    KNOWN[f"imcraftprof:{_n}"] = {d: ["false", "true"] for d in ("east", "north", "south", "west", "waterlogged")}
+KNOWN["imcraftprof:porton_malla"] = {"facing": _F4, "half": ["lower", "upper"], "hinge": ["left", "right"],
+                                     "open": ["false", "true"], "powered": ["false", "true"]}
+for _c in ("galvanizada", "oxidada", "roja", "verde", "azul"):
+    KNOWN[f"imcraftprof:lamina_{_c}"] = {}
+    KNOWN[f"imcraftprof:lamina_{_c}_escalera"] = {"facing": _F4, "half": ["bottom", "top"],
+                                                  "shape": ["inner_left", "inner_right", "outer_left", "outer_right", "straight"],
+                                                  "waterlogged": ["false", "true"]}
+    KNOWN[f"imcraftprof:lamina_{_c}_losa"] = {"type": ["bottom", "double", "top"], "waterlogged": ["false", "true"]}
 KNOWN["imcraftprof:estanteria_libros"] = {"facing": _F4, "carga": _CARGA}
 
 # Mods cuyo "facing" es la espalda del mueble (MrCrayfish y Nosiphus). En los demás es el frente.
@@ -679,6 +694,9 @@ class Builder:
                     roofed.add((x, z))
         for (x, z) in roofed:
             g.set(x, y, z, st_(s["roof"]))
+        if s.get("techo", "plano") != "plano" and roofed:
+            sloped_roof(g, roofed, y + 1, s)
+            return
         for (x, z) in roofed:
             edge = self.perimeter(x, z) or any((x + dx, z + dz) not in roofed for dx, dz in DIRS.values())
             if edge:
@@ -745,6 +763,76 @@ class Builder:
         return self.g
 
 
+def sloped_roof(g, cells, y0, s):
+    """Techo inclinado sobre las casillas techadas (se usa su rectángulo envolvente).
+
+    s["techo"]: "dos_aguas" (cumbrera a lo largo del lado largo), "una_caida" (baja hacia el frente, z=0),
+    "cuatro_aguas". s["techo_escalera"], s["techo_losa"], s["techo_lleno"]: bloques del techo.
+    s["techo_pendiente"]: "normal" (escaleras, sube 1 por casilla) o "baja" (losas, sube 1/2 por casilla).
+    Los muros de los extremos (hastiales) se rellenan con s["wall"]. Deja 1 de alero si cabe en la rejilla.
+    """
+    kind = s["techo"]
+    stairs = s.get("techo_escalera", "imcraftprof:lamina_roja_escalera")
+    slab = s.get("techo_losa", "imcraftprof:lamina_roja_losa")
+    full = s.get("techo_lleno", "imcraftprof:lamina_roja")
+    low = s.get("techo_pendiente", "normal") == "baja" or kind == "una_caida"
+    wall = s["wall"]
+    xs = [c[0] for c in cells]
+    zs = [c[1] for c in cells]
+    x0, x1, z0, z1 = min(xs) - 1, max(xs) + 1, min(zs) - 1, max(zs) + 1     # alero
+    ridge_x = (x1 - x0) >= (z1 - z0)                                        # cumbrera a lo largo de x
+
+    def put_slope(x, z, level2, facing):
+        """level2 = altura en medios bloques."""
+        y = y0 + level2 // 2
+        if low:
+            g.set(x, y, z, st(slab, type="top" if level2 % 2 else "bottom", waterlogged="false"))
+        else:
+            g.set(x, y0 + level2 // 2, z, st(stairs, facing=facing, half="bottom", shape="straight", waterlogged="false"))
+        return y
+
+    def fill_gable(x, z, ytop):
+        for yy in range(y0, ytop):
+            if g.get(x, yy, z) is None:
+                g.set(x, yy, z, st(wall))
+
+    for z in range(z0, z1 + 1):
+        for x in range(x0, x1 + 1):
+            if kind == "una_caida":
+                k = z - z0                                  # sube hacia atrás
+                yy = put_slope(x, z, k, "south")
+                if (x in (x0 + 1, x1 - 1)) and z0 < z < z1:
+                    fill_gable(x, z, yy)
+                continue
+            if kind == "dos_aguas":
+                if ridge_x:
+                    d1, d2 = z - z0, z1 - z
+                    f1, f2 = "south", "north"
+                else:
+                    d1, d2 = x - x0, x1 - x
+                    f1, f2 = "east", "west"
+                d = min(d1, d2)
+                facing = f1 if d1 < d2 else f2
+            else:  # cuatro aguas
+                ds = {"south": z - z0, "north": z1 - z, "east": x - x0, "west": x1 - x}
+                facing = min(ds, key=ds.get)
+                d = ds[facing]
+                d1 = d2 = None
+            lv = d * (1 if low else 2)
+            if kind == "dos_aguas" and d1 == d2:
+                # cumbrera: losa arriba (ancho impar)
+                yy = y0 + lv // 2
+                g.set(x, yy, z, st(slab, type="bottom" if not low or lv % 2 == 0 else "top", waterlogged="false")
+                      if low else st(full))
+            else:
+                yy = put_slope(x, z, lv, facing)
+            if kind == "dos_aguas":
+                end = (x in (x0 + 1, x1 - 1)) if ridge_x else (z in (z0 + 1, z1 - 1))
+                inside = (z0 < z < z1) if ridge_x else (x0 < x < x1)
+                if end and inside:
+                    fill_gable(x, z, yy)
+
+
 def st_(name, **props):
     return st(name, **props)
 
@@ -796,7 +884,7 @@ class Furnisher:
 
     def military(self, x, z):
         name = self.B.room_name(self.lv, self.lv.room.get((x, z))).lower()
-        return self.B.s.key in ("reten", "carcel") or "armer" in name or "militar" in name
+        return self.B.s.key in ("reten", "carcel") or self.B.s.key.startswith(("base_", "puesto")) or "armer" in name or "militar" in name
 
     def store(self, x, z):
         r = self.lv.room.get((x, z))

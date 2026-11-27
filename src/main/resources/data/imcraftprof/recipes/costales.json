@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "imcraftprof:trapo"
+  },
+  {
+   "item": "imcraftprof:trapo"
+  },
+  {
+   "item": "minecraft:sand"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:costales",
+  "count": 2
+ }
+}

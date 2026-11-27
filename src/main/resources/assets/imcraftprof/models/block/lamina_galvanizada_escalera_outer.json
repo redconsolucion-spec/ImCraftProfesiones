@@ -1,0 +1,8 @@
+{
+ "parent": "minecraft:block/outer_stairs",
+ "textures": {
+  "bottom": "imcraftprof:block/lamina_galvanizada",
+  "top": "imcraftprof:block/lamina_galvanizada",
+  "side": "imcraftprof:block/lamina_galvanizada"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "parent": "minecraft:block/iron_bars_post",
+ "textures": {
+  "particle": "imcraftprof:block/malla_ciclonica",
+  "bars": "imcraftprof:block/malla_ciclonica",
+  "edge": "imcraftprof:block/malla_poste"
+ },
+ "render_type": "minecraft:cutout"
+}
