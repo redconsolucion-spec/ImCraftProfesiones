@@ -191,7 +191,7 @@ jobs:
             for f in $(unzip -l "$j" | awk '{print $4}' | grep -E 'citystyles/.*\.json$'); do
               echo "--- $f"; unzip -p "$j" "$f" | python3 -c "import json,sys; d=json.load(sys.stdin); s=d.get('selectors',{}); print('inherit=',d.get('inherit'),'buildings=',len(s.get('buildings',[])),'multi=',len(s.get('multibuildings',[])))"
             done
-            for f in $(unzip -l "$j" | awk '{print $4}' | grep -E 'worldstyles/.*\.json$'); do echo "--- $f"; unzip -p "$j" "$f" | head -c 1500; echo; done
+            for f in $(unzip -l "$j" | awk '{print $4}' | grep -E 'citystyle_border\.json$'); do echo "--- $f"; unzip -p "$j" "$f" | python3 -c "import json,sys; print('BORDE', json.dumps(json.load(sys.stdin)))"; done
           done
           mkdir -p y && cd y && unzip -q -o ../assortedstorage__*.jar && unzip -q -o ../nfm__*.jar
           for c in com/grim3212/assorted/storage/common/block/BaseStorageBlock com/grim3212/assorted/storage/common/block/LockerBlock com/grim3212/assorted/storage/common/block/blockentity/BaseStorageBlockEntity com/mrcrayfish/furniture/world/level/block/entity/BasicLootBlockEntity; do
