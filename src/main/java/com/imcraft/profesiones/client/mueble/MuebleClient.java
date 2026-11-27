@@ -27,8 +27,7 @@ public final class MuebleClient {
 
     @SubscribeEvent
     public static void onSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> MenuScreens.<LibroMenu, ContainerScreen>register(ModBlocks.LIBRO_MENU.get(),
-                (menu, inv, title) -> new ContainerScreen(menu, inv, title)));
+        event.enqueueWork(() -> MenuScreens.register(ModBlocks.LIBRO_MENU.get(), LibroScreen::new));
     }
 
     /** geo/block/<bloque>.geo.json, animations/block/<bloque>.animation.json, textures/block/<bloque>.png */
