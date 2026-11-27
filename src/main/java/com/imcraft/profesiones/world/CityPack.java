@@ -27,8 +27,10 @@ public final class CityPack {
         if (event.getPackType() != PackType.SERVER_DATA) return;
         if (ModList.get().isLoaded("lostcities")) register(event, ID, "ciudades", "ImCraft: edificios en ciudades");
         // Terreno plano con ríos, mar, árboles y cuevas (antes había que copiar el datapack a mano).
-        if (com.imcraft.profesiones.config.KitConfig.settings().terreno_plano)
-            register(event, TERRAIN_ID, "terreno", "ImCraft: terreno plano con ríos, mar y cuevas");
+        var cfg = com.imcraft.profesiones.config.KitConfig.settings();
+        if (cfg.terreno_plano) register(event, TERRAIN_ID, "terreno", "ImCraft: terreno plano con ríos, mar y cuevas");
+        if (cfg.terreno_sin_mar) register(event, "imcraftprof_sin_mar", "sin_mar", "ImCraft: sin mar (ríos y lagos sí)");
+        if (cfg.biomas_limitados) register(event, "imcraftprof_biomas", "biomas", "ImCraft: biomas limitados");
     }
 
     private static void register(AddPackFindersEvent event, String packId, String folder, String title) {

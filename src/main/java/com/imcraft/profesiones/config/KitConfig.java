@@ -197,6 +197,13 @@ public final class KitConfig {
         public int base_zombies = 8;
         /** Terreno plano (ríos, mar, árboles y cuevas) en mundos nuevos. Requiere reiniciar el juego. */
         public boolean terreno_plano = true;
+        /** Sin océanos (todo tierra; ríos y lagos sí). Mundos nuevos; requiere reiniciar el juego. */
+        public boolean terreno_sin_mar = true;
+        /**
+         * Solo biomas nevados (taiga y llanura nevadas), templados (planicie, girasoles, bosque, abedules) y calientes
+         * (desierto, sabana), más ríos y cuevas. Mundos nuevos; requiere reiniciar el juego.
+         */
+        public boolean biomas_limitados = true;
         public double ciudad_prob_edificio = 0.7;
         public double ciudad_prob_parque = 0.15;
         public double ciudad_prob_parque_lote = 0.15;

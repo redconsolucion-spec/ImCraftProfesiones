@@ -31,9 +31,10 @@ public final class FencePlanner {
     private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger("imcraftprof/cerco");
     /** Tipos de columna extra. */
     public static final int LAND = 0, BRIDGE_X = 1, BRIDGE_Z = 2;
-    private static final int STEP = 2;          // rejilla de búsqueda (bloques)
-    private static final int DEPTH = 240;       // hasta dónde se puede alejar el desvío de la línea
-    private static final int NARROW = 32;       // agua más angosta que esto: puente
+    private static final int STEP = 8;          // rejilla de búsqueda alrededor de lagos (bloques)
+    private static final int DEPTH = 320;       // hasta dónde se puede alejar el desvío de la línea
+    private static final int RIVER_MAX = 64;    // un río más ancho que esto se trata como lago
+    private static final int MERGE = 64;        // tramos de agua separados por menos tierra que esto son uno solo
 
     private final ServerLevel level;
     private final ChunkGenerator gen;
@@ -78,7 +79,7 @@ public final class FencePlanner {
         int start = -1, lastWater = -100;
         for (int t = 0; t <= L; t += 4) {
             if (water(x0 + ux * t, z0 + uz * t)) {
-                if (start < 0 || t - lastWater > 8) {
+                if (start < 0 || t - lastWater > MERGE) {
                     if (start >= 0) runs.add(new int[]{start, lastWater});
                     start = t;
                 }
@@ -90,19 +91,53 @@ public final class FencePlanner {
             int a = Math.max(0, run[0] - 3), b = Math.min(L, run[1] + 3);
             int mx = x0 + ux * (a + b) / 2, mz = z0 + uz * (a + b) / 2;
             Holder<Biome> bio = biome(mx, mz);
-            boolean river = bio.is(BiomeTags.IS_RIVER);
+            boolean river = bio.is(BiomeTags.IS_RIVER) && b - a <= RIVER_MAX;
             boolean ocean = bio.is(BiomeTags.IS_OCEAN) || bio.is(BiomeTags.IS_BEACH);
-            if (river || (!ocean && b - a <= NARROW)) {
+            if (river || (!ocean && b - a <= 12)) {
                 bridge(x0, z0, ux, uz, nx, nz, a, b, alongX);
                 continue;
             }
-            int sideSign;   // +1 desvío por adentro, -1 por afuera
-            if (ocean) sideSign = 1;
-            else sideSign = insideShare(x0, z0, ux, uz, nx, nz, a, b) > 0.5 ? -1 : 1;
-            if (!detour(x0, z0, ux, uz, nx, nz, a, b, L, sideSign)) {
-                LOG.info("Cerco: agua muy grande en {} {}, se hace puente", mx, mz);
-                bridge(x0, z0, ux, uz, nx, nz, a, b, alongX);
+            if (!ocean) {
+                // lago: rodearlo por fuera si más de la mitad queda dentro del mapa; si no, por dentro
+                int sideSign = insideShare(x0, z0, ux, uz, nx, nz, a, b) > 0.5 ? -1 : 1;
+                if (detour(x0, z0, ux, uz, nx, nz, a, b, L, sideSign)) continue;
+                if (sideSign < 0 && detour(x0, z0, ux, uz, nx, nz, a, b, L, 1)) continue;
             }
+            // mar (o lago enorme): el cerco va por la orilla, del lado de tierra
+            shore(x0, z0, ux, uz, nx, nz, a, b, L);
+        }
+    }
+
+    /** Para cada punto del tramo, avanzar hacia adentro hasta la tierra y poner ahí el cerco (por la playa). */
+    private void shore(int x0, int z0, int ux, int uz, int nx, int nz, int a, int b, int L) {
+        int ta = Math.max(0, a - 8), tb = Math.min(L, b + 8);
+        int[] prev = null;
+        for (int t = ta; t <= tb; t += 2) {
+            int n = 0;
+            while (n < 1200) {
+                int x = x0 + ux * t + nx * n, z = z0 + uz * t + nz * n;
+                if (!water(x, z) && !water(x + nx * 2, z + nz * 2)) break;
+                n += 2;
+            }
+            int[] p = {x0 + ux * t + nx * n, z0 + uz * t + nz * n};
+            if (prev != null) line(prev, p);
+            prev = p;
+        }
+        for (int t = ta; t <= tb; t++) skip.add(new long[]{x0 + ux * t, z0 + uz * t});
+    }
+
+    /** Columnas de cerco entre dos puntos (sin huecos en diagonal). */
+    private void line(int[] p, int[] q) {
+        int dx = q[0] - p[0], dz = q[1] - p[1];
+        int steps = Math.max(Math.abs(dx), Math.abs(dz));
+        int lx = p[0], lz = p[1];
+        extra.add(new int[]{lx, lz, LAND});
+        for (int s = 1; s <= steps; s++) {
+            int x = p[0] + Math.round(dx * s / (float) steps), z = p[1] + Math.round(dz * s / (float) steps);
+            if (x != lx && z != lz) extra.add(new int[]{x, lz, LAND});
+            extra.add(new int[]{x, z, LAND});
+            lx = x;
+            lz = z;
         }
     }
 
@@ -123,7 +158,7 @@ public final class FencePlanner {
         ArrayDeque<int[]> open = new ArrayDeque<>();
         java.util.HashSet<Long> seen = new java.util.HashSet<>();
         for (int t = a; t <= b; t += STEP) open.add(new int[]{t, 0});
-        int limit = 40000;
+        int limit = 6000;
         while (!open.isEmpty() && total < limit) {
             int[] c = open.poll();
             long k = ((long) c[0] << 32) ^ (c[1] & 0xffffffffL);
@@ -141,7 +176,7 @@ public final class FencePlanner {
         return total == 0 ? 0 : inside / (double) total;
     }
 
-    /** Camino por tierra de t=a-3 a t=b+3, del lado pedido de la línea (BFS en rejilla de 2 bloques). */
+    /** Camino por tierra alrededor del tramo, del lado pedido de la línea (BFS en rejilla de 8 bloques). */
     private boolean detour(int x0, int z0, int ux, int uz, int nx, int nz, int a, int b, int L, int sideSign) {
         int ta = Math.max(0, a - 4), tb = Math.min(L, b + 4);
         int tMin = Math.max(-16, ta - DEPTH), tMax = tb + DEPTH;
@@ -149,7 +184,7 @@ public final class FencePlanner {
         // celda (i, j): t = tMin + i*STEP, n = sideSign * j*STEP
         int[] prev = new int[W * H];
         java.util.Arrays.fill(prev, -2);
-        int si = (ta - tMin) / STEP, ei = (tb - tMin) / STEP;
+        int si = (ta - tMin) / STEP, ei = Math.min(W - 1, (tb - tMin + STEP - 1) / STEP);
         ArrayDeque<Integer> open = new ArrayDeque<>();
         prev[si] = -1;
         open.add(si);
@@ -171,7 +206,8 @@ public final class FencePlanner {
                     int t = tMin + ni * STEP, off = sideSign * nj * STEP;
                     int x = x0 + ux * t + nx * off, z = z0 + uz * t + nz * off;
                     // la celda y su vecina hacia el agua deben ser tierra (deja 1 de orilla)
-                    if (water(x, z) || water(x + nx * sideSign, z + nz * sideSign) || water(x - nx * sideSign, z - nz * sideSign)) {
+                    if (water(x, z) || water(x + nx * 4, z + nz * 4) || water(x - nx * 4, z - nz * 4)
+                            || water(x + ux * 4, z + uz * 4) || water(x - ux * 4, z - uz * 4)) {
                         prev[n] = -3;
                         continue;
                     }
@@ -187,21 +223,8 @@ public final class FencePlanner {
             pts.add(new int[]{x0 + ux * t + nx * off, z0 + uz * t + nz * off});
         }
         // la línea recta entre ta y tb se quita; el desvío se dibuja por bloques
-        for (int t = ta; t <= tb; t++) skip.add(new long[]{x0 + ux * t, z0 + uz * t});
-        for (int k = 0; k + 1 < pts.size(); k++) {
-            int[] p = pts.get(k), q = pts.get(k + 1);
-            int steps = Math.max(Math.abs(q[0] - p[0]), Math.abs(q[1] - p[1]));
-            for (int s = 0; s < steps; s++) {
-                int x = p[0] + (q[0] - p[0]) * s / steps, z = p[1] + (q[1] - p[1]) * s / steps;
-                extra.add(new int[]{x, z, LAND});
-                if (s > 0 && (q[0] - p[0]) != 0 && (q[1] - p[1]) != 0) {
-                    // en diagonal se rellena la esquina para que no quede hueco
-                    int px = p[0] + (q[0] - p[0]) * (s - 1) / steps;
-                    extra.add(new int[]{x, p[1] + (q[1] - p[1]) * (s - 1) / steps, LAND});
-                    extra.add(new int[]{px, z, LAND});
-                }
-            }
-        }
+        for (int t = tMin + si * STEP; t <= tMin + ei * STEP; t++) skip.add(new long[]{x0 + ux * t, z0 + uz * t});
+        for (int k = 0; k + 1 < pts.size(); k++) line(pts.get(k), pts.get(k + 1));
         return true;
     }
 }

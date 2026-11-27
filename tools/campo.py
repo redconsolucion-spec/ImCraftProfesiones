@@ -237,7 +237,7 @@ def ground(c, x0, z0, x1, z1, block="dirt_path", over=("minecraft:grass_block", 
                 c.set(x, 0, z, st(block))
 
 
-def fence_ring(c, x0, z0, x1, z1, block="oak_fence", gate_x=None):
+def fence_ring(c, x0, z0, x1, z1, block="oak_fence", gate_x=None, gate_top=False):
     for x in range(x0, x1 + 1):
         for z in (z0, z1):
             c.set(x, 1, z, st(block, north="false", east=str(x < x1).lower(), south="false", west=str(x > x0).lower(),
@@ -246,7 +246,8 @@ def fence_ring(c, x0, z0, x1, z1, block="oak_fence", gate_x=None):
         for x in (x0, x1):
             c.set(x, 1, z, st(block, north="true", east="false", south="true", west="false", waterlogged="false"))
     if gate_x is not None:
-        c.set(gate_x, 1, z1, st(block.replace("fence", "fence_gate"), facing="south", in_wall="false", open="false", powered="false"))
+        c.set(gate_x, 1, z0 if gate_top else z1, st(block.replace("fence", "fence_gate"), facing="south", in_wall="false",
+                                                    open="false", powered="false"))
 
 
 def bars_line(c, x0, z0, x1, z1, y, block):
@@ -325,23 +326,25 @@ def concertina_line(c, x0, z0, x1, z1, y=1):
 def rancho():
     c = Canvas(44, 36)
     ground(c, 0, 0, 43, 35, "grass_block")
-    w, d = c.stamp(build(casa_campo()), 4, 6)
-    c.stamp(build(granero()), 28, 4)
-    ground(c, 9, 16, 10, 35)                 # camino a la casa
-    ground(c, 10, 18, 33, 19)               # camino al granero
-    ground(c, 32, 16, 33, 18)
-    fence_ring(c, 4, 22, 22, 33, gate_x=13)
-    for x, z in ((8, 26), (15, 28), (19, 24)):
+    # casa y troje con la entrada hacia el sur (camino, corral y huerto)
+    c.stamp(build(casa_campo()), 4, 4, rot180=True)
+    c.stamp(build(granero()), 28, 2, rot180=True)
+    ground(c, 10, 18, 34, 19)               # camino que une todo
+    ground(c, 11, 14, 12, 17)               # a la puerta de la casa
+    ground(c, 32, 14, 33, 17)               # a la puerta del troje
+    ground(c, 23, 20, 24, 35)               # salida al campo
+    fence_ring(c, 4, 22, 21, 33, gate_x=12, gate_top=True)
+    for x, z in ((8, 26), (15, 28), (18, 24)):
         c.set(x, 1, z, st("hay_block", axis="y"))
     c.set(6, 1, 31, st("water_cauldron", level="3"))
-    well(c, 26, 26)
+    well(c, 28, 24)
     for x in range(30, 42, 2):              # huerto
-        for z in range(24, 33):
+        for z in range(27, 34):
             c.set(x, 0, z, st("farmland", moisture="0"))
             c.set(x, 1, z, st("wheat", age=str((x + z) % 8)))
-        for z in range(24, 33):
+        for z in range(27, 34):
             c.set(x + 1, 0, z, st("coarse_dirt"))
-    c.set(41, 0, 23, st("water"))
+    c.set(41, 0, 26, st("water"))
     return c, "Rancho"
 
 
@@ -438,6 +441,38 @@ def puesto():
 COMPOSITIONS = {"rancho": rancho, "pueblito": pueblito, "base_militar": base_militar, "puesto": puesto}
 
 
+def check_entrances():
+    """Cada puerta de planta baja debe dar, por algún lado, a un camino (o grava/tierra) a 5 casillas o menos."""
+    bad, total = [], 0
+    for key, fn in COMPOSITIONS.items():
+        c, _ = fn()
+        for (x, y, z), s in c.b.items():
+            name, props = parse(s)
+            if not name.endswith("_door") or props.get("half") != "lower" or y != 2:
+                continue
+            f = props.get("facing")
+            dx, dz = {"north": (0, -1), "south": (0, 1), "east": (1, 0), "west": (-1, 0)}[f]
+            floor = [c.get(x + dx * sg, 1, z + dz * sg) for sg in (1, -1)]
+            if all(fl and "_stairs" not in fl and "_slab" not in fl for fl in floor):
+                continue                     # puerta entre cuartos
+            total += 1
+            ok = False
+            for sg in (1, -1):
+                for k in range(1, 6):
+                    ox, oz = x + dx * sg * k, z + dz * sg * k
+                    if c.get(ox, 2, oz) not in (None, "minecraft:air"):
+                        break
+                    g = c.get(ox, 0, oz) or ""
+                    if any(w in g for w in ("dirt_path", "gravel", "coarse_dirt", "light_gray_concrete")):
+                        ok = True
+                        break
+                if ok:
+                    break
+            if not ok:
+                bad.append((key, x, z, f))
+    return bad, total
+
+
 # ====================================================================== salida
 
 def to_nbt(key, c):
@@ -520,6 +555,8 @@ def preview(key, title, c, out_dir):
 
 
 def main():
+    bad, total = check_entrances()
+    print(f"puertas revisadas: {total}; sin camino: {bad}")
     info = {}
     imgs = sys.argv[sys.argv.index("--imagenes") + 1] if "--imagenes" in sys.argv else None
     for key, fn in COMPOSITIONS.items():

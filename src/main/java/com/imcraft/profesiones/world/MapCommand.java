@@ -25,7 +25,7 @@ public final class MapCommand {
         ServerLevel level = src.getServer().overworld();
         WorldMap.Data d = WorldMap.data(level);
         if (!d.computed) {
-            src.sendFailure(Component.literal("El mapa todavía no se calcula."));
+            src.sendFailure(Component.literal("Calculando el mapa: " + Math.round(WorldMap.progress() * 100) + "% (" + WorldMap.stage() + ")"));
             return 0;
         }
         if (d.half <= 0) {
@@ -65,6 +65,48 @@ public final class MapCommand {
             src.sendSuccess(() -> Component.literal("  Base militar en ").append(tp(p.x() + 32, p.z() + 32)), false);
         }
         return 1;
+    }
+
+    /** /imcraft mapa cerca: lo más cercano de cada tipo a donde está quien lo pide. */
+    public static int near(CommandSourceStack src) {
+        ServerLevel level = src.getServer().overworld();
+        WorldMap.Data d = WorldMap.data(level);
+        if (!d.computed) {
+            src.sendFailure(Component.literal("Calculando el mapa: " + Math.round(WorldMap.progress() * 100) + "%"));
+            return 0;
+        }
+        var pos = src.getPosition();
+        src.sendSuccess(() -> Component.literal("Lo más cercano a ti:").withStyle(ChatFormatting.GOLD), false);
+        java.util.List<WorldMap.City> cities = new java.util.ArrayList<>(d.cities);
+        cities.sort(java.util.Comparator.comparingDouble(c -> dist(pos, c.centerX(), c.centerZ())));
+        for (int i = 0; i < Math.min(2, cities.size()); i++) {
+            WorldMap.City c = cities.get(i);
+            src.sendSuccess(() -> Component.literal("  Ciudad (" + c.chunks() + " chunks) a " + (int) dist(pos, c.centerX(), c.centerZ())
+                    + " bloques: ").append(tp(c.centerX(), c.centerZ())), false);
+        }
+        for (String type : new String[]{"pueblito", "rancho", "base_militar", "puesto"}) {
+            java.util.List<WorldMap.Planned> list = new java.util.ArrayList<>();
+            for (WorldMap.Planned p : d.planned) if (p.type().equals(type)) list.add(p);
+            list.sort(java.util.Comparator.comparingDouble(p -> dist(pos, p.x() + p.size()[0] / 2, p.z() + p.size()[1] / 2)));
+            for (int i = 0; i < Math.min(type.equals("puesto") ? 1 : 2, list.size()); i++) {
+                WorldMap.Planned p = list.get(i);
+                int x = p.x() + p.size()[0] / 2, z = p.z() + p.size()[1] / 2;
+                String name = switch (type) {
+                    case "pueblito" -> "Pueblito";
+                    case "rancho" -> "Rancho";
+                    case "base_militar" -> "Base militar";
+                    default -> "Puesto del cerco";
+                };
+                String gen = d.placed.contains(p.id()) ? "" : " (aún no generado)";
+                src.sendSuccess(() -> Component.literal("  " + name + " a " + (int) dist(pos, x, z) + " bloques" + gen + ": ").append(tp(x, z)), false);
+            }
+        }
+        return 1;
+    }
+
+    private static double dist(net.minecraft.world.phys.Vec3 p, int x, int z) {
+        double dx = p.x - x, dz = p.z - z;
+        return Math.sqrt(dx * dx + dz * dz);
     }
 
     private static MutableComponent tp(int x, int z) {

@@ -66,6 +66,38 @@ public final class WorldMap {
 
     /** true mientras se calcula el mapa en segundo plano. */
     private static volatile boolean working;
+    /** Avance del cálculo (0..1) y etapa, para la barra de los jugadores. */
+    private static volatile float progress;
+    private static volatile String stage = "";
+    private static net.minecraft.server.level.ServerBossEvent bar;
+
+    private static void progress(float p, String what) {
+        progress = Math.max(0f, Math.min(1f, p));
+        stage = what;
+    }
+
+    public static float progress() { return progress; }
+    public static String stage() { return stage; }
+
+    @SubscribeEvent
+    public static void onTick(net.minecraftforge.event.TickEvent.ServerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END) return;
+        if (!working) {
+            if (bar != null) {
+                bar.removeAllPlayers();
+                bar = null;
+            }
+            return;
+        }
+        if (event.getServer().getTickCount() % 10 != 0) return;
+        if (bar == null) {
+            bar = new net.minecraft.server.level.ServerBossEvent(net.minecraft.network.chat.Component.literal("Preparando el mapa"),
+                    net.minecraft.world.BossEvent.BossBarColor.GREEN, net.minecraft.world.BossEvent.BossBarOverlay.PROGRESS);
+        }
+        for (var p : event.getServer().getPlayerList().getPlayers()) bar.addPlayer(p);
+        bar.setProgress(progress);
+        bar.setName(net.minecraft.network.chat.Component.literal("Preparando el mapa: " + Math.round(progress * 100) + "% · " + stage));
+    }
 
     @SubscribeEvent
     public static void onServerStarted(ServerStartedEvent event) {
@@ -79,6 +111,7 @@ public final class WorldMap {
         if (working) return;
         working = true;
         // en segundo plano: buscar ciudades y trazar el cerco puede tardar; el juego sigue mientras tanto
+        progress(0, "buscando ciudades");
         Thread t = new Thread(() -> {
             long t0 = System.currentTimeMillis();
             Data tmp = new Data();
@@ -183,6 +216,7 @@ public final class WorldMap {
                     City c = blob(level, cx, cz, seen);
                     if (c == null) continue;
                     d.cities.add(c);
+                    progress(0.6f * d.cities.size() / wanted, "ciudades: " + d.cities.size() + " de " + wanted);
                     if (d.cities.size() >= wanted) break outer;
                 }
         }
@@ -244,10 +278,15 @@ public final class WorldMap {
         if (s.cerco) {
             FencePlanner fp = new FencePlanner(level);
             int L = 2 * d.half;
+            progress(0.6f, "cerco: lado norte");
             fp.side(x0, z0, 1, 0, 0, 1, L);        // norte
+            progress(0.69f, "cerco: lado sur");
             fp.side(x0, z1, 1, 0, 0, -1, L);       // sur
+            progress(0.78f, "cerco: lado oeste");
             fp.side(x0, z0, 0, 1, 1, 0, L);        // oeste
+            progress(0.87f, "cerco: lado este");
             fp.side(x1, z0, 0, 1, -1, 0, L);       // este
+            progress(0.95f, "ranchos y bases");
             for (long[] k : fp.skip) d.skip.add(pack((int) k[0], (int) k[1]));
             d.extra.addAll(fp.extra);
             for (int[] e : fp.extra) d.reach = Math.max(d.reach, Math.max(Math.abs(e[0] - d.cx), Math.abs(e[1] - d.cz)));

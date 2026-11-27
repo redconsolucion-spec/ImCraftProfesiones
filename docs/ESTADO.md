@@ -126,6 +126,11 @@
 
 - **2.14.1–2.14.2 (falta probar):** 2.14.2 quita hojas flotantes sin tronco a 6 pasos (también en parques); 2.14.3–2.14.4 quita hongos gigantes en toda la ciudad (2.14.4: borra todo bloque de hongo del chunk; antes quedaban anillos del sombrero). Ojo: en la foto del usuario la ciudad es casi toda parques con estanque (Lost Cities pone pocos edificios): falta perfil propio con más probabilidad de edificio.
    autos ya no salen en azoteas (solo a nivel de la calle vecina; marcas amarillas solo cerca de ese nivel, así la H del helipuerto no cuenta). `TreeCleaner` quita árboles naturales en calles y lotes de ciudad (salta parques = >25% pasto; solo tronco natural sobre tierra con hojas no persistentes); opción `limpiar_arboles_ciudad`.
+- **2.18.0, entrega A (falta probar):**
+  - Cerco con agua: tramos separados por <64 bloques de tierra son uno; río (bioma río, ≤64 de ancho) o agua ≤12 = puente; lago = BFS en rejilla de 8 (por fuera si >50% adentro); mar o lago sin camino = por la orilla (`FencePlanner.shore`), nunca puente.
+  - Barra de avance (boss bar) mientras se calcula; `/imcraft mapa cerca`.
+  - Rancho con casa y troje girados (entradas al camino); `campo.py` revisa que toda puerta exterior llegue a un camino.
+  - Paquetes nuevos (en el jar, `CityPack`): `sin_mar` (continentalidad recorrida y acotada: clamp(0.3 + 0.6·ruido, -0.05, 1)) con `terreno_sin_mar`=true; `biomas` (lista de climas de 1.20.1 de misode/mcmeta remapeada, `tools/biomas.py`) con `biomas_limitados`=true.
 - **2.17.1:** el `factor` del terreno ahora es constante 12 (el `max(…, 12)` hacía que Minecraft escribiera una advertencia enorme cada vez que se pedía la altura del terreno: el log llegó a 1.5 GB y el mundo se quedó en 100%). El mapa se calcula en un hilo aparte (búsqueda de ciudades máx. 60 s, manchas hasta 6000 chunks, agua del cerco cada 4 bloques); la pantalla de inicio espera a que termine (`WorldMap.pending`).
 - **2.17.0 (falta probar):**
   - Ciudades separadas: `LostCitiesProfiles` también pone CITY_CHANCE (`ciudad_prob_centro` 0.0008; LC usa -1 = ruido, que junta todo en manchas), CITY_MINRADIUS/MAXRADIUS (`ciudad_radio_min/max` 80/176). `mapa_ciudades` = 10.
