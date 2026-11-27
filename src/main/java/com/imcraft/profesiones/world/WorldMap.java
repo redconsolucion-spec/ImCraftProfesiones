@@ -64,19 +64,58 @@ public final class WorldMap {
         public int maxChunkZ() { return (z + size()[1] - 1) >> 4; }
     }
 
+    /** true mientras se calcula el mapa en segundo plano. */
+    private static volatile boolean working;
+
     @SubscribeEvent
     public static void onServerStarted(ServerStartedEvent event) {
-        ServerLevel level = event.getServer().overworld();
+        var server = event.getServer();
+        ServerLevel level = server.overworld();
         Data d = Data.get(level);
-        if (!d.computed) {
-            try {
-                compute(level, d);
-            } catch (RuntimeException ex) {
-                LOG.warn("No se pudo calcular el mapa cerrado", ex);
-                return;
-            }
+        if (d.computed) {
+            applyBorder(level, d);
+            return;
         }
-        applyBorder(level, d);
+        if (working) return;
+        working = true;
+        // en segundo plano: buscar ciudades y trazar el cerco puede tardar; el juego sigue mientras tanto
+        Thread t = new Thread(() -> {
+            long t0 = System.currentTimeMillis();
+            Data tmp = new Data();
+            try {
+                compute(level, tmp);
+            } catch (Throwable ex) {
+                LOG.warn("No se pudo calcular el mapa cerrado; se usa el tamaño fijo", ex);
+                tmp = new Data();
+                BlockPos sp = level.getSharedSpawnPos();
+                tmp.cx = sp.getX();
+                tmp.cz = sp.getZ();
+                tmp.half = Math.max(64, KitConfig.settings().mapa_tamano_fijo / 2);
+            }
+            Data done = tmp;
+            long secs = (System.currentTimeMillis() - t0) / 1000;
+            server.execute(() -> {
+                d.copyFrom(done);
+                d.computed = true;
+                d.setDirty();
+                working = false;
+                applyBorder(level, d);
+                LOG.info("Mapa calculado en {} s", secs);
+                for (var p : server.getPlayerList().getPlayers())
+                    if (!com.imcraft.profesiones.server.PlayerData.hasChosen(p)) com.imcraft.profesiones.server.PlayerData.openScreen(p);
+                for (var p : server.getPlayerList().getPlayers())
+                    if (p.hasPermissions(2)) p.sendSystemMessage(net.minecraft.network.chat.Component.literal(
+                            "[OP] Mapa listo (" + (2 * d.half + 1) + " bloques de lado, " + d.cities.size() + " ciudades). /imcraft mapa")
+                            .withStyle(net.minecraft.ChatFormatting.GRAY));
+            });
+        }, "ImCraft-mapa");
+        t.setDaemon(true);
+        t.start();
+    }
+
+    /** ¿Se está calculando el mapa? (las ciudades de inicio esperan) */
+    public static boolean pending(ServerLevel level) {
+        return working || (!Data.get(level).computed && !"apagado".equalsIgnoreCase(KitConfig.settings().mapa_modo));
     }
 
     public static Data data(ServerLevel level) {
@@ -116,8 +155,6 @@ public final class WorldMap {
         if (half > 0) half = Math.max(s.mapa_tamano_min / 2, Math.min(s.mapa_tamano_max / 2, half));
         d.half = half;
         if (half > 0) plan(level, d, s);
-        d.computed = true;
-        d.setDirty();
     }
 
     /**
@@ -131,12 +168,17 @@ public final class WorldMap {
         int csx = sx >> 4, csz = sz >> 4;
         Set<Long> seen = new HashSet<>();
         int step = 3;
+        long deadline = System.currentTimeMillis() + 60_000;     // nunca más de un minuto buscando
         outer:
         for (int r = 0; r <= radius; r += step) {
             for (int dx = -r; dx <= r; dx += step)
                 for (int dz = -r; dz <= r; dz += step) {
                     if (Math.max(Math.abs(dx), Math.abs(dz)) != r) continue;
                     int cx = csx + dx, cz = csz + dz;
+                    if (System.currentTimeMillis() > deadline) {
+                        LOG.warn("Búsqueda de ciudades cortada por tiempo: {} encontradas", d.cities.size());
+                        break outer;
+                    }
                     if (seen.contains(net.minecraft.world.level.ChunkPos.asLong(cx, cz)) || !isCity(level, cx, cz)) continue;
                     City c = blob(level, cx, cz, seen);
                     if (c == null) continue;
@@ -170,7 +212,7 @@ public final class WorldMap {
         open.add(new long[]{cx, cz});
         seen.add(net.minecraft.world.level.ChunkPos.asLong(cx, cz));
         int minX = cx, maxX = cx, minZ = cz, maxZ = cz, n = 0;
-        while (!open.isEmpty() && n < 20000) {
+        while (!open.isEmpty() && n < 6000) {
             long[] c = open.poll();
             n++;
             int x = (int) c[0], z = (int) c[1];
@@ -276,7 +318,7 @@ public final class WorldMap {
     // ------------------------------------------------------------------ guardado
 
     public static final class Data extends SavedData {
-        public boolean computed;
+        public volatile boolean computed;
         public int cx, cz, half;
         /** Hasta dónde llega el cerco desviado (lagos rodeados por fuera): el borde lo abarca. */
         public int reach;
@@ -313,6 +355,23 @@ public final class WorldMap {
                             byChunk.computeIfAbsent(net.minecraft.world.level.ChunkPos.asLong(x, z), k -> new ArrayList<>()).add(p);
             }
             return byChunk.getOrDefault(net.minecraft.world.level.ChunkPos.asLong(chunkX, chunkZ), List.of());
+        }
+
+        void copyFrom(Data o) {
+            cx = o.cx;
+            cz = o.cz;
+            half = o.half;
+            reach = o.reach;
+            cities.clear();
+            cities.addAll(o.cities);
+            planned.clear();
+            planned.addAll(o.planned);
+            skip.clear();
+            skip.addAll(o.skip);
+            extra.clear();
+            extra.addAll(o.extra);
+            byChunk = null;
+            extraByChunk = null;
         }
 
         static Data load(CompoundTag t) {

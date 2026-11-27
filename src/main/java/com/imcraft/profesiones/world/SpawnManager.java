@@ -90,6 +90,7 @@ public final class SpawnManager {
     public static void ensureCities(ServerLevel level) {
         SpawnData data = SpawnData.get(level);
         WorldMap.Data map = WorldMap.data(level);
+        if (LostCitiesCompat.active(level) && WorldMap.pending(level)) return;   // primero el mapa
         if (map.computed && map.half > 0) {
             // nunca ofrecer una ciudad que quedó fuera del cerco
             if (data.cities.removeIf(c -> !WorldMap.inside(map, c.x, c.z, 48))) data.setDirty();

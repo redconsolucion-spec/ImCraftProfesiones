@@ -268,6 +268,12 @@ public final class PlayerData {
     }
 
     public static void openScreen(ServerPlayer p) {
+        var level = p.server.overworld();
+        if (com.imcraft.profesiones.world.LostCitiesCompat.active(level) && com.imcraft.profesiones.world.WorldMap.pending(level)) {
+            // las ciudades de inicio salen del mapa: la pantalla se abre en cuanto termine de calcularse
+            p.sendSystemMessage(Component.literal("Preparando el mapa, espera unos segundos...").withStyle(ChatFormatting.GRAY));
+            return;
+        }
         java.util.List<OpenScreenPacket.SpawnOption> options = new java.util.ArrayList<>();
         try {
             for (com.imcraft.profesiones.world.SpawnManager.Option o : com.imcraft.profesiones.world.SpawnManager.options(p)) {

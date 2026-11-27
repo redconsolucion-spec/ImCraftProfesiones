@@ -76,9 +76,9 @@ public final class FencePlanner {
         // tramos con agua sobre la línea (muestreo cada 2 bloques, huecos de tierra chicos se unen)
         List<int[]> runs = new ArrayList<>();
         int start = -1, lastWater = -100;
-        for (int t = 0; t <= L; t += STEP) {
+        for (int t = 0; t <= L; t += 4) {
             if (water(x0 + ux * t, z0 + uz * t)) {
-                if (start < 0 || t - lastWater > 6) {
+                if (start < 0 || t - lastWater > 8) {
                     if (start >= 0) runs.add(new int[]{start, lastWater});
                     start = t;
                 }
@@ -87,7 +87,7 @@ public final class FencePlanner {
         }
         if (start >= 0) runs.add(new int[]{start, lastWater});
         for (int[] run : runs) {
-            int a = Math.max(0, run[0] - 1), b = Math.min(L, run[1] + 1);
+            int a = Math.max(0, run[0] - 3), b = Math.min(L, run[1] + 3);
             int mx = x0 + ux * (a + b) / 2, mz = z0 + uz * (a + b) / 2;
             Holder<Biome> bio = biome(mx, mz);
             boolean river = bio.is(BiomeTags.IS_RIVER);
