@@ -31,6 +31,7 @@ public final class CityPack {
         if (cfg.terreno_plano) register(event, TERRAIN_ID, "terreno", "ImCraft: terreno plano con ríos, mar y cuevas");
         if (cfg.terreno_sin_mar) register(event, "imcraftprof_sin_mar", "sin_mar", "ImCraft: sin mar (ríos y lagos sí)");
         if (cfg.biomas_limitados) register(event, "imcraftprof_biomas", "biomas", "ImCraft: biomas limitados");
+        if (cfg.quitar_aldeas) register(event, "imcraftprof_sin_aldeas", "sin_aldeas", "ImCraft: sin aldeas");
     }
 
     private static void register(AddPackFindersEvent event, String packId, String folder, String title) {

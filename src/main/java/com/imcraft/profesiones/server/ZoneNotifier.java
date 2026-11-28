@@ -140,8 +140,8 @@ public final class ZoneNotifier {
         else if (!c.city()) txt = "Campo abierto";
         else {
             String style = c.style() == null || c.style().isEmpty() ? "?" : c.style().replace("lostcities:", "").replace("citystyle_", "");
-            txt = (place == null ? "Ciudad" : place.kind() + " " + place.name()) + " · radio " + Math.round(c.radius())
-                    + " · estilo " + style + (place == null ? "" : " · centro " + place.blockX() + ", " + place.blockZ());
+            txt = (place == null ? "Ciudad sin centro" : place.kind() + " " + place.name() + " · radio " + Math.round(c.radius())
+                    + " · centro " + place.blockX() + ", " + place.blockZ()) + " · estilo " + style;
         }
         p.connection.send(new ClientboundSetActionBarTextPacket(Component.literal(txt).withStyle(ChatFormatting.GRAY)));
     }

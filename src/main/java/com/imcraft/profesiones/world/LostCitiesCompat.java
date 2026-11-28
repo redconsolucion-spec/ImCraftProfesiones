@@ -109,18 +109,14 @@ public final class LostCitiesCompat {
             int cx = Chunk.NONE, cz = Chunk.NONE;
             String style = "";
             if (city) {
-                Object cityInfo = call(ci, "getCityInfo");
-                if (cityInfo != null) {
-                    Object r = call(cityInfo, "getRadius");
-                    if (!(r instanceof Number)) r = call(cityInfo, "getCityRadius");
-                    if (r instanceof Number n) radius = n.floatValue();
-                    Object c = call(cityInfo, "getCenter");
-                    if (c != null) {
-                        Object x = call(c, "chunkX"), z = call(c, "chunkZ");
-                        if (x instanceof Number nx && z instanceof Number nz) {
-                            cx = nx.intValue();
-                            cz = nz.intValue();
-                        }
+                // Lost Cities solo da el centro si este chunk ES el centro; la ciudad dueña la calculamos nosotros
+                Object provider = provider(info);
+                if (provider != null) {
+                    CitySizes.Owner o = CitySizes.ownerAt(provider, chunkX, chunkZ);
+                    if (o != null) {
+                        cx = o.centerX();
+                        cz = o.centerZ();
+                        radius = o.radius();
                     }
                 }
                 Object st = call(ci, "getCityStyle");
@@ -136,6 +132,29 @@ public final class LostCitiesCompat {
             return null;
         } catch (Throwable t) {
             fail(t);
+            return null;
+        }
+    }
+
+    private static volatile Method providerGetter;
+
+    /** El IDimensionInfo de Lost Cities guardado dentro de la info del mundo (componente del record). */
+    private static Object provider(Object info) {
+        try {
+            Method m = providerGetter;
+            if (m == null || !m.getDeclaringClass().isInstance(info)) {
+                m = null;
+                for (Method x : info.getClass().getMethods())
+                    if (x.getParameterCount() == 0 && x.getReturnType().getName().equals("mcjty.lostcities.worldgen.IDimensionInfo")) m = x;
+                if (m == null) for (java.lang.reflect.Field f : info.getClass().getDeclaredFields())
+                    if (f.getType().getName().equals("mcjty.lostcities.worldgen.IDimensionInfo")) {
+                        f.setAccessible(true);
+                        return f.get(info);
+                    }
+                providerGetter = m;
+            }
+            return m == null ? null : m.invoke(info);
+        } catch (Throwable t) {
             return null;
         }
     }

@@ -50,6 +50,28 @@ public final class LostCitiesProfiles {
         } catch (Throwable t) {
             LOG.warn("No se pudieron ajustar los perfiles de Lost Cities", t);
         }
+        report();
+    }
+
+    /** Escribe en el registro qué perfil usa el mundo normal y si las ciudades van por centros (CITY_CHANCE >= 0). */
+    @SubscribeEvent
+    public static void onServerStarted(net.minecraftforge.event.server.ServerStartedEvent event) {
+        if (LostCitiesCompat.present()) report();
+    }
+
+    private static void report() {
+        try {
+            Class<?> config = Class.forName("mcjty.lostcities.setup.Config");
+            Object name = config.getMethod("getProfileForDimension", net.minecraft.resources.ResourceKey.class)
+                    .invoke(null, net.minecraft.world.level.Level.OVERWORLD);
+            Map<?, ?> profiles = (Map<?, ?>) Class.forName("mcjty.lostcities.config.ProfileSetup").getField("STANDARD_PROFILES").get(null);
+            Object p = name == null ? null : profiles.get(String.valueOf(name));
+            Object chance = p == null ? null : p.getClass().getField("CITY_CHANCE").get(p);
+            LOG.info("Perfil de Lost Cities del mundo: {} (CITY_CHANCE {} → {})", name, chance,
+                    chance instanceof Number n && n.doubleValue() >= 0 ? "ciudades por centros" : "ciudades por ruido: sin centros, sin tipos");
+        } catch (Throwable t) {
+            LOG.info("No se pudo leer el perfil de Lost Cities del mundo: {}", t.toString());
+        }
     }
 
     private static void set(Object profile, String name, double value, Object key) {

@@ -5,6 +5,8 @@ import com.imcraft.profesiones.config.KitConfig;
 import mcjty.lostcities.varia.ChunkCoord;
 import mcjty.lostcities.worldgen.IDimensionInfo;
 import mcjty.lostcities.worldgen.lost.City;
+import mcjty.lostcities.worldgen.lost.cityassets.AssetRegistries;
+import mcjty.lostcities.worldgen.lost.cityassets.CityStyle;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -30,6 +32,7 @@ public final class CitySizes {
     public static void onStopped(ServerStoppedEvent event) {
         RAW_CACHE.clear();
         KEEP_CACHE.clear();
+        OWNER_CACHE.clear();
     }
 
     /** true mientras se pregunta por un centro "crudo" (sin la regla de separación). */
@@ -80,15 +83,71 @@ public final class CitySizes {
         });
     }
 
-    /** Estilo del centro según su radio; null = dejar el que eligió Lost Cities (estilo normal o por bioma). */
-    public static String styleFor(ChunkCoord coord, IDimensionInfo provider, String current) {
+    /** Ciudad dueña de un chunk: centro (en chunks) y radio (en bloques). */
+    public record Owner(int centerX, int centerZ, float radius) {}
+
+    private static final Owner NO_OWNER = new Owner(Integer.MIN_VALUE, Integer.MIN_VALUE, 0);
+    private static final Map<Long, Owner> OWNER_CACHE = new ConcurrentHashMap<>();
+
+    /**
+     * El centro de ciudad más cercano (en proporción a su radio) que alcanza este chunk, o null. Misma regla que usa
+     * Lost Cities para repartir estilos (distancia menor al radio); con la separación entre centros solo suele haber uno.
+     */
+    public static Owner owner(ChunkCoord coord, IDimensionInfo provider) {
+        Owner o = OWNER_CACHE.computeIfAbsent(key(coord.chunkX(), coord.chunkZ()), k -> {
+            int maxR = Math.max(16, KitConfig.settings().ciudad_radio_max);
+            int r = (maxR + 15) / 16 + 1;
+            Owner best = NO_OWNER;
+            double bestF = 0;
+            for (int dx = -r; dx <= r; dx++)
+                for (int dz = -r; dz <= r; dz++) {
+                    double dist = Math.sqrt((dx * 16.0) * (dx * 16.0) + (dz * 16.0) * (dz * 16.0));
+                    if (dist > maxR) continue;
+                    ChunkCoord c = new ChunkCoord(coord.dimension(), coord.chunkX() + dx, coord.chunkZ() + dz);
+                    if (!City.isCityCenter(c, provider)) continue;
+                    float rad = City.getCityRadius(c, provider);
+                    if (dist >= rad) continue;
+                    double f = (rad - dist) / rad;
+                    if (f > bestF) {
+                        bestF = f;
+                        best = new Owner(c.chunkX(), c.chunkZ(), rad);
+                    }
+                }
+            return best;
+        });
+        return o == NO_OWNER ? null : o;
+    }
+
+    /** Para quien no conoce las clases de Lost Cities (LostCitiesCompat): provider es un IDimensionInfo. */
+    public static Owner ownerAt(Object provider, int chunkX, int chunkZ) {
+        if (!(provider instanceof IDimensionInfo p)) return null;
+        return owner(new ChunkCoord(p.getType(), chunkX, chunkZ), p);
+    }
+
+    /** Estilo de un chunk según su ciudad dueña; null = dejar el que eligió Lost Cities (ciudad normal). */
+    public static CityStyle chunkStyle(ChunkCoord coord, IDimensionInfo provider) {
         KitConfig.Ajustes s = KitConfig.settings();
         if (!s.ciudad_estilos_por_tamano) return null;
-        float r = City.getCityRadius(coord, provider);
-        if (r < s.ciudad_radio_pueblo) return STYLE_PUEBLO;
-        if (r >= s.ciudad_radio_metropoli) return STYLE_METROPOLI;
+        Owner o = owner(coord, provider);
+        if (o == null) return null;
+        String name = o.radius() < s.ciudad_radio_pueblo ? STYLE_PUEBLO : o.radius() >= s.ciudad_radio_metropoli ? STYLE_METROPOLI : null;
+        if (name == null) return null;
+        try {
+            Object a = AssetRegistries.CITYSTYLES.get(provider.getWorld(), name);
+            if (a instanceof CityStyle cs) {
+                cs.init(provider.getWorld());
+                return cs;
+            }
+        } catch (Throwable t) {
+            if (!styleWarned) {
+                styleWarned = true;
+                org.slf4j.LoggerFactory.getLogger("imcraftprof/lostcities").warn("No se pudo usar el estilo {}", name, t);
+            }
+        }
         return null;
     }
+
+    private static volatile boolean styleWarned;
 
     private CitySizes() {}
 }

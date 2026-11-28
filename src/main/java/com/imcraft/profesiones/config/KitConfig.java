@@ -208,6 +208,8 @@ public final class KitConfig {
          * (desierto, sabana), más ríos y cuevas. Mundos nuevos; requiere reiniciar el juego.
          */
         public boolean biomas_limitados = true;
+        /** Sin aldeas de Minecraft (los pueblos son los de las ciudades). Solo cuenta en mundos nuevos. */
+        public boolean quitar_aldeas = true;
         public double ciudad_prob_edificio = 0.7;
         public double ciudad_prob_parque = 0.15;
         public double ciudad_prob_parque_lote = 0.15;
