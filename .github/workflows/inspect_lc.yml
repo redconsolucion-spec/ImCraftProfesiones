@@ -19,9 +19,10 @@ jobs:
           PY
           mkdir x && cd x && unzip -q ../lc.jar
           set +e
-          echo "===== getLostInfo impl"; grep -rl "getChunkInfo" --include=*.class mcjty | head
-          for c in $(grep -rl "ILostChunkInfo\|getCityInfo" --include=*.class mcjty | head -12); do echo "## $c"; javap -p $c | grep -i "getCityInfo\|getCityStyle\|getChunkInfo\|getCenter\|getRadius\|class \|interface "; done
-          echo "===== impl codigo"; for c in $(grep -rl "getCityInfo" --include=*.class mcjty | head -12); do javap -c -p $c | awk '/ getCityInfo\(|getCityStyle\(\)|getCenter\(|getRadius\(/{p=1;print "## '"'"'$c'"'"'"} p{print} p&&/^$/{p=0}' | grep -E "##|invoke|getfield|getstatic|areturn|aconst_null|^  [a-z]" | head -60; done
-          echo "===== City todo"; javap -p mcjty/lostcities/worldgen/lost/City.class
-          javap -c -p mcjty/lostcities/worldgen/lost/City.class | awk '/ getCityStyle\(|getCityStyleInt|getCityFactor\(/{p=1} p{print} p&&/^$/{p=0}' | grep -E "invoke|getstatic|^  [a-z]|ldc|bipush|sipush|ifl|ifg|fcmp" | head -150
+          echo "===== quien usa STANDARD_PROFILES"; grep -rl "STANDARD_PROFILES" --include=*.class mcjty
+          for c in $(grep -rl "STANDARD_PROFILES\|getProfileForDimension\|LostCityProfile\.<init>" --include=*.class mcjty | head -12); do echo "## $c"; javap -c -p $c | grep -E "^  [a-z].*\(|STANDARD_PROFILES|LostCityProfile|getProfile|ldc .*String" | head -60; done
+          echo "===== LostCityProfile metodos"; javap -p mcjty/lostcities/config/LostCityProfile.class | grep -v "public [a-z.]*[A-Z_]* *[A-Z_][A-Z_0-9]*;" | head -40
+          echo "===== isCityCenter"; javap -c -p mcjty/lostcities/worldgen/lost/City.class | awk '/ isCityCenter\(/{p=1} p{print} p&&/^$/{p=0}' | grep -E "invoke|getfield|getstatic|ldc|fcmp|dcmp|if" | head -40
+          echo "===== isCityChunk / factor"; for c in mcjty/lostcities/worldgen/lost/BuildingInfo.class; do javap -c -p $c | awk '/ isCityRaw|isCity\(|static boolean isCity/{p=1;print} p{print} p&&/^$/{p=0}' | grep -E "^  [a-z]|invoke|getfield|CITY_|fcmp|dcmp" | head -60; done
+          echo "===== toml"; find . -name "*.toml" | head; 
           exit 0
