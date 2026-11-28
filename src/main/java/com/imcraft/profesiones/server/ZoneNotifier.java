@@ -141,7 +141,9 @@ public final class ZoneNotifier {
         else {
             String style = c.style() == null || c.style().isEmpty() ? "?" : c.style().replace("lostcities:", "").replace("citystyle_", "");
             txt = (place == null ? "Ciudad sin centro" : place.kind() + " " + place.name() + " · radio " + Math.round(c.radius())
-                    + " · centro " + place.blockX() + ", " + place.blockZ()) + " · estilo " + style;
+                    + " · centro " + place.blockX() + ", " + place.blockZ()) + " · estilo " + style
+                    + " · " + (c.building() && c.type() != null && !c.type().isEmpty()
+                    ? "edificio " + c.type().replace("imcraftprof:", "").replace("lostcities:", "") : "calle/parque");
         }
         p.connection.send(new ClientboundSetActionBarTextPacket(Component.literal(txt).withStyle(ChatFormatting.GRAY)));
     }
