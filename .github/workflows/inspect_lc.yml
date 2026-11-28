@@ -18,9 +18,10 @@ jobs:
           print("LC", v["version_number"]); open("lc.jar","wb").write(get(f["url"]))
           PY
           mkdir x && cd x && unzip -q ../lc.jar
-          echo "===== API"; for c in $(find mcjty/lostcities/api -name "*.class"); do javap -p $c | grep -i "city\|radius\|center"; done
-          echo "===== City"; javap -p mcjty/lostcities/worldgen/lost/City.class
-          echo "===== cityinfo classes"; grep -rl "getCityRadius" --include=*.class . | head
-          for c in $(grep -rl "getCityRadius" --include=*.class mcjty | head -8); do echo "## $c"; javap -p $c | grep -i "radius\|center\|style\|class "; done
-          echo "===== impl getCityRadius"; for c in $(grep -rl "getCityRadius" --include=*.class mcjty | head -8); do javap -c -p $c | awk '/getCityRadius\(\)|getCityInfo\(\)/{p=1} p{print} p&&/^$/{p=0}' | grep -E "invoke|getfield|^  [a-z]" | head -40; done
-          echo "===== City code"; javap -c -p mcjty/lostcities/worldgen/lost/City.class | awk '/ getCityFactor|getCityStyle\(|getCityStyleInt/{p=1} p{print} p&&/^$/{p=0}' | grep -E "invoke|getstatic|^  [a-z]|bipush|sipush" | head -120
+          set +e
+          echo "===== getLostInfo impl"; grep -rl "getChunkInfo" --include=*.class mcjty | head
+          for c in $(grep -rl "ILostChunkInfo\|getCityInfo" --include=*.class mcjty | head -12); do echo "## $c"; javap -p $c | grep -i "getCityInfo\|getCityStyle\|getChunkInfo\|getCenter\|getRadius\|class \|interface "; done
+          echo "===== impl codigo"; for c in $(grep -rl "getCityInfo" --include=*.class mcjty | head -12); do javap -c -p $c | awk '/ getCityInfo\(|getCityStyle\(\)|getCenter\(|getRadius\(/{p=1;print "## '"'"'$c'"'"'"} p{print} p&&/^$/{p=0}' | grep -E "##|invoke|getfield|getstatic|areturn|aconst_null|^  [a-z]" | head -60; done
+          echo "===== City todo"; javap -p mcjty/lostcities/worldgen/lost/City.class
+          javap -c -p mcjty/lostcities/worldgen/lost/City.class | awk '/ getCityStyle\(|getCityStyleInt|getCityFactor\(/{p=1} p{print} p&&/^$/{p=0}' | grep -E "invoke|getstatic|^  [a-z]|ldc|bipush|sipush|ifl|ifg|fcmp" | head -150
+          exit 0
