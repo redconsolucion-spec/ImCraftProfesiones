@@ -1662,7 +1662,30 @@ CHARS += [chr(c) for c in range(0xC0, 0x24F) if chr(c).isprintable()]
 COND_TABLES = {}
 
 
+_IDS = None
+
+
+def check_block(block):
+    """Truena si el bloque es de un mod que está en tools/ids_juego.txt (exportado del juego con /imcraft exportar)
+    y ese mod no lo registra. Así no se cuelan nombres sacados de texturas que el mod no registra."""
+    global _IDS
+    if _IDS is None:
+        _IDS, path = {}, os.path.join(os.path.dirname(os.path.abspath(__file__)), "ids_juego.txt")
+        if os.path.exists(path):
+            for line in open(path, encoding="utf-8"):
+                tok = line.strip().split(" ")[0]
+                if ":" in tok and not tok.startswith("#"):
+                    ns, name = tok.split(":", 1)
+                    _IDS.setdefault(ns, set()).add(name)
+    ns, name = block.split(":", 1)
+    if ns in _IDS and name not in _IDS[ns]:
+        raise ValueError(f"El bloque {block} no existe en el juego (tools/ids_juego.txt)")
+
+
 def cond_id(table):
+    if table.startswith("poner/"):
+        ns, name = table.split("/")[1:3]
+        check_block(f"{ns}:{name}")
     cid = "imcraftprof:lc_" + table.replace("/", "_")
     COND_TABLES[cid] = table
     return cid

@@ -271,473 +271,478 @@
    },
    {
     "char": "9",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_doomsday_decoration_scale_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_sandbag_-"
    },
    {
     "char": "!",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_birch_-"
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_sandbag_-"
    },
    {
     "char": "$",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_birch_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_sandbag_-"
    },
    {
     "char": "%",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_birch_-"
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_sandbag_2_-"
    },
    {
     "char": "&",
     "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_darkoak_-"
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_sandbag_3_-"
    },
    {
     "char": "(",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_darkoak_-"
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_sandbag_3_-"
    },
    {
     "char": ")",
     "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_darkoak_-"
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_sandbag_3_-"
    },
    {
     "char": "*",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_oak_bloody_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_scale_-"
    },
    {
     "char": "+",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_oak_bloody_-"
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_trashbag_-"
    },
    {
     "char": ",",
     "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_oak_bloody_-"
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_trashbag_-"
    },
    {
     "char": "-",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_spruce_bloody_-"
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_wastepaper_1_-"
    },
    {
     "char": ".",
     "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_spruce_bloody_-"
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_wastepaper_1_-"
    },
    {
     "char": "/",
     "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_spruce_bloody_-"
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barbed_wire_-"
    },
    {
     "char": ":",
     "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadeoak_-"
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barbed_wire_bloody_-"
    },
    {
     "char": ";",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadeoak_-"
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barbed_wire_bloody_-"
    },
    {
     "char": "<",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadeoak_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_birch_-"
    },
    {
     "char": "=",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadespruce_-"
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_birch_-"
    },
    {
     "char": ">",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadespruce_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_birch_-"
    },
    {
     "char": "?",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadespruce_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_darkoak_-"
    },
    {
     "char": "@",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_blood_10_-"
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_darkoak_-"
    },
    {
     "char": "[",
     "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_blood_10_-"
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_darkoak_-"
    },
    {
     "char": "]",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_blood_5_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_oak_bloody_-"
    },
    {
     "char": "^",
     "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_blood_6_-"
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_oak_bloody_-"
    },
    {
     "char": "_",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_blood_9_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_oak_bloody_-"
    },
    {
     "char": "{",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_blood_9_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_spruce_bloody_-"
    },
    {
     "char": "|",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_imcraftprof_fajos_billetes_-"
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_spruce_bloody_-"
    },
    {
     "char": "}",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_imcraftprof_fajos_billetes_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_spruce_bloody_-"
    },
    {
     "char": "~",
     "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_steelhold_reinforced_safe_edificio_armas"
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadeoak_-"
    },
    {
     "char": "À",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_steelhold_reinforced_safe_edificio_armas"
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadeoak_-"
    },
    {
     "char": "Á",
     "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_tacz_gun_display_case_edificio_armas"
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadeoak_-"
    },
    {
     "char": "Â",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_blood_17_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadespruce_-"
    },
    {
     "char": "Ã",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_blood_20_-"
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadespruce_-"
    },
    {
     "char": "Ä",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_blood_9_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadespruce_-"
    },
    {
     "char": "Å",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_deadman_2_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_blood_10_-"
    },
    {
     "char": "Æ",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_trash_02_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_blood_10_-"
    },
    {
     "char": "Ç",
     "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_trash_03_-"
+    "loot": "imcraftprof:lc_poner_horror_element_mod_blood_5_-"
    },
    {
     "char": "È",
     "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_trash_05_-"
+    "loot": "imcraftprof:lc_poner_horror_element_mod_blood_6_-"
    },
    {
     "char": "É",
     "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_trash_06_-"
+    "loot": "imcraftprof:lc_poner_horror_element_mod_blood_9_-"
    },
    {
     "char": "Ê",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_trash_07_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_blood_9_-"
    },
    {
     "char": "Ë",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_trash_08_-"
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_imcraftprof_fajos_billetes_-"
    },
    {
     "char": "Ì",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_trash_09_-"
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_imcraftprof_fajos_billetes_-"
    },
    {
     "char": "Í",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_trash_09_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_steelhold_reinforced_safe_edificio_armas"
    },
    {
     "char": "Î",
     "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_trash_10_-"
+    "loot": "imcraftprof:lc_poner_steelhold_reinforced_safe_edificio_armas"
    },
    {
     "char": "Ï",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_trash_11_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_tacz_gun_display_case_edificio_armas"
    },
    {
     "char": "Ð",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_ammobox_11_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_ammobox_01_-"
    },
    {
     "char": "Ñ",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_ammobox_13_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_ammobox_02_-"
    },
    {
     "char": "Ò",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_ammobox_3_-"
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_blood_17_-"
    },
    {
     "char": "Ó",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_ammobox_4_-"
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_blood_20_-"
    },
    {
     "char": "Ô",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_barbed_wire_1_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_blood_24_-"
    },
    {
     "char": "Õ",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_barbed_wire_2_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_blood_9_-"
    },
    {
     "char": "Ö",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_barbed_wire_3_-"
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_deadman_2_-"
    },
    {
     "char": "×",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_barbed_wire_3_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_ironbed_-"
    },
    {
     "char": "Ø",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_brickbroken_1_-"
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_ironbed_-"
    },
    {
     "char": "Ù",
     "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_broken_chair_1_-"
+    "loot": "imcraftprof:lc_poner_the_last_day_ironbed_-"
    },
    {
     "char": "Ú",
     "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_broken_chair_4_-"
+    "loot": "imcraftprof:lc_poner_the_last_day_ironbed_-"
    },
    {
     "char": "Û",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_broken_chair_5_-"
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_trash_02_-"
    },
    {
     "char": "Ü",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_broken_chair_6_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_trash_03_-"
    },
    {
     "char": "Ý",
     "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_broken_chair_8_-"
+    "loot": "imcraftprof:lc_poner_the_last_day_trash_05_-"
    },
    {
     "char": "Þ",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_broken_table_1_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_trash_06_-"
    },
    {
     "char": "ß",
     "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_broken_table_2_-"
+    "loot": "imcraftprof:lc_poner_the_last_day_trash_07_-"
    },
    {
     "char": "à",
     "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_broken_table_2_-"
+    "loot": "imcraftprof:lc_poner_the_last_day_trash_08_-"
    },
    {
     "char": "á",
     "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_broken_table_3_-"
+    "loot": "imcraftprof:lc_poner_the_last_day_trash_09_-"
    },
    {
     "char": "â",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_broken_table_3_-"
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_trash_09_-"
    },
    {
     "char": "ã",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_broken_table_4_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_trash_10_-"
    },
    {
     "char": "ä",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_broken_table_4_-"
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_trash_11_-"
    },
    {
     "char": "å",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_broken_table_5_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_firebarrol_2_-"
    },
    {
     "char": "æ",
     "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_broken_table_5_-"
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_la_ji_1_-"
    },
    {
     "char": "ç",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_broken_table_6_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_la_ji_5_-"
    },
    {
     "char": "è",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_bunk_bed_-"
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_la_ji_6_-"
    },
    {
     "char": "é",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_bunk_bed_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_la_ji_7_-"
    },
    {
     "char": "ê",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_bunk_bed_-"
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_la_ji_9_-"
    },
    {
     "char": "ë",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_fierbarrol_1_-"
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_cstiesiwang_-"
    },
    {
     "char": "ì",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_firebarrol_2_-"
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_daxingwuqixiang_-"
    },
    {
     "char": "í",
     "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_firebarrol_2_-"
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_gongwenbao_-"
    },
    {
     "char": "î",
     "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sandbag_1_-"
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_gouhuo_-"
    },
    {
     "char": "ï",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sandbag_1_-"
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_gouhuo_-"
    },
    {
     "char": "ð",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sandbag_1_-"
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_laji_3_-"
    },
    {
     "char": "ñ",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sandbag_2_-"
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_lajidai_-"
    },
    {
     "char": "ò",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sandbag_3_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_lajidai_-"
    },
    {
     "char": "ó",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sandbag_3_-"
-   },
-   {
-    "char": "ô",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_gongwenbao_-"
-   },
-   {
-    "char": "õ",
     "block": "minecraft:barrel[facing=east,open=false]",
     "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_lvsewuqixiang_-"
    },
    {
-    "char": "ö",
+    "char": "ô",
     "block": "minecraft:barrel[facing=north,open=false]",
     "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_lvsewuqixiang_-"
    },
    {
-    "char": "÷",
+    "char": "õ",
     "block": "minecraft:barrel[facing=north,open=false]",
     "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_siqudenvren_-"
    },
    {
-    "char": "ø",
+    "char": "ö",
     "block": "minecraft:barrel[facing=south,open=false]",
     "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_siren_13_-"
    },
    {
-    "char": "ù",
+    "char": "÷",
     "block": "minecraft:barrel[facing=east,open=false]",
     "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_siren_8_-"
    },
    {
-    "char": "ú",
+    "char": "ø",
     "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_tiesiwang_-"
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_tiejiachuang_-"
+   },
+   {
+    "char": "ù",
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_tiejiachuang_-"
+   },
+   {
+    "char": "ú",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_tiejiachuang_-"
    },
    {
     "char": "û",
     "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_wqx_11_-"
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_tiejiachuang_2_-"
    },
    {
     "char": "ü",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_wqx_11_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_tiejiachuang_2_-"
    },
    {
     "char": "ý",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_wqx_11_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_tiesiwang_-"
    },
    {
     "char": "þ",
     "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_xuejibed_-"
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_wqx_11_-"
    },
    {
     "char": "ÿ",
     "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_xuejibed_-"
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_wqx_11_-"
    },
    {
     "char": "Ā",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_xuejibed_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_wqx_11_-"
    },
    {
     "char": "ā",
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_yiduizhuantou_-"
+   },
+   {
+    "char": "Ă",
     "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_xuejibed_-"
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_yiduizhuantou_-"
    }
   ]
  },

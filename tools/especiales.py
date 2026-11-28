@@ -26,36 +26,36 @@ CADAVERES = [f"{ZC}:sfz_siren_{i}" for i in range(1, 19)] + [f"{ZC}:sfz_siqudenv
             [f"{TLD}:deadman_{i}" for i in range(1, 11)] + [f"{HE}:rotten_body", f"{HE}:human_remains"]
 RESTOS = [f"{DD}:remains_{i}" for i in range(1, 10)] + [f"{DD}:bodybag"]
 SANGRE = [f"{TLD}:blood_{i}" for i in range(1, 25)] + [f"{HE}:blood_{i}" for i in range(1, 11)] + [f"{ZC}:sfz_dishangxueye"]
-BASURA = [f"{TLD}:trash_{i:02d}" for i in range(1, 12)] + [f"{ZC}:broken_chair_{i}" for i in range(1, 10)] + \
-         [f"{ZC}:broken_table_{i}" for i in range(1, 7)] + [f"{ZC}:brickbroken_1", f"{ZC}:brickbroken_3"]
+BASURA = [f"{TLD}:trash_{i:02d}" for i in range(1, 12)] + [f"{ZC}:la_ji_{i}" for i in (1, 2, 4, 5, 6, 7, 8, 9)] + \
+         [f"{ZC}:sfz_laji", f"{ZC}:sfz_laji_3", f"{ZC}:sfz_lajidai", f"{ZC}:sfz_yiduizhuantou", f"{DD}:trashbag", f"{DD}:wastepaper_1"]
 BARRICADA = [f"{HE}:barricadeoak", f"{HE}:barricadespruce", f"{HE}:barricade_darkoak", f"{HE}:barricade_birch",
              f"{HE}:barricade_oak_bloody", f"{HE}:barricade_spruce_bloody"]
-COSTALES = [f"{ZC}:sandbag_{i}" for i in range(1, 5)]
-ALAMBRE = [f"{ZC}:sfz_tiesiwang", f"{ZC}:barbed_wire_1", f"{ZC}:barbed_wire_2", f"{ZC}:barbed_wire_3"]
-FOGATA = [f"{ZC}:fierbarrol_1", f"{ZC}:firebarrol_2"]
-MUNICION = [f"{ZC}:ammobox_{i}" for i in range(1, 16)] + [f"{TLD}:ammobox_01", f"{TLD}:ammobox_02"]
+COSTALES = [f"{DD}:sandbag", f"{DD}:sandbag_2", f"{DD}:sandbag_3", f"{DD}:sandbag_4", f"{DD}:sandbag_5", f"{ZC}:sha_dai_1"]
+ALAMBRE = [f"{ZC}:sfz_tiesiwang", f"{ZC}:sfz_cstiesiwang", f"{ZC}:tie_si_wang_1", f"{HE}:barbed_wire", f"{HE}:barbed_wire_bloody"]
+FOGATA = [f"{ZC}:firebarrol_2", f"{ZC}:sfz_gouhuo", f"{ZC}:sfz_ranhaodetietong"]
+MUNICION = [f"{TLD}:ammobox_01", f"{TLD}:ammobox_02", f"{DD}:ammunitionbox", f"{ZC}:sfz_csdanyaoxiang"]
 CASQUILLOS = [f"{TLD}:bullet_01", f"{TLD}:bullet_02"]
 ARMAS = [f"{ZC}:sfz_qiangjiazi", f"{ZC}:sfz_qiangguizi", f"{DD}:weapon_rack", f"{DD}:weapon_rack_2", f"{DD}:weapon_rack_3"]
 CAJAS_ARMAS = [f"{ZC}:sfz_lvsewuqixiang", f"{ZC}:sfz_daxingwuqixiang", f"{ZC}:sfz_wqx_11", f"{DD}:weaponbox"]
 NARCO = [f"{DD}:drug", f"{DD}:scale"]
 DINERO = ["imcraftprof:fajos_billetes", f"{ZC}:sfz_gongwenbao"]
-LAB = [f"{DD}:centrifuge", f"{DD}:microscope", f"{DD}:test_tube_rack", f"{DD}:test_tube_rack_2", f"{DD}:test_tube_rack_3",
-       f"{DD}:constant_temperature_incubator", f"{DD}:laboratory_report", f"{DD}:flask", f"{DD}:jar"]
-TRAJES = [f"{DD}:chemical_protective_clothing", f"{DD}:chemical_protective_clothing_2"]
-HOSPITAL = [f"{ZC}:medicalbed_1", f"{ZC}:medicalbed_2", f"{ZC}:medicalbed_3", f"{HE}:hospital_bed", f"{DD}:stretcher",
-            f"{ZC}:sfz_xuejibed"]
-HOSP_EQUIPO = [f"{ZC}:infusionstand", f"{ZC}:sfz_diaozhen", f"{ZC}:medicalcart_1", f"{ZC}:medicalcart_2", f"{ZC}:wheelchair"]
-CORTINAS = [f"{ZC}:hospitalpartitioncurtain_1", f"{ZC}:hospitalpartitioncurtain_2"]
-MEDICINA = [f"{ZC}:sfz_sanluoyaopin", f"{ZC}:sfz_sanluoyaopin_2", f"{ZC}:sfz_sanluoyaopin_3", f"{ZC}:medicine_1",
-            f"{TLD}:medicinebox", f"{TLD}:usedmedicine", f"{ZC}:sfz_dakaideyiliaoxiang"]
-BOTIQUINES = [f"{ZC}:medicinecabinet_{i}" for i in range(1, 7)] + [f"{ZC}:sfz_yaojiazi"]
-DESPENSA = [f"{ZC}:foodandwater", f"{ZC}:gfoodandwater", f"{ZC}:sfz_dishangguantou_1", f"{ZC}:sfz_dishangguantou_2",
-            f"{ZC}:sfz_dishangguantou_3", f"{TLD}:cannedbeaf", f"{TLD}:cannedpea", f"{TLD}:cannedmilk", f"{TLD}:purewater",
-            f"{TLD}:waterbottle"]
+LAB = [f"{DD}:centrifuge", f"{DD}:microscope", f"{DD}:testtuberack", f"{DD}:testtuberack_2", f"{DD}:testtuberack_3",
+       f"{DD}:constanttemperatureincubator", f"{DD}:laboratoryreport", f"{DD}:flask", f"{DD}:jar", f"{DD}:spectrophotometer",
+       f"{DD}:petridish", f"{DD}:beaker"]
+TRAJES = [f"{DD}:chemicalprotectiveclothing", f"{DD}:chemicalprotectiveclothing_2"]
+HOSPITAL = [f"{ZC}:yi_liao_chuang", f"{ZC}:yi_hu_chuang_1", f"{ZC}:yi_hu_chuanga_2", f"{HE}:hospital_bed", f"{DD}:stretcher",
+            f"{DD}:medical_bed", f"{ZC}:sfz_xuejibed"]
+HOSP_EQUIPO = [f"{ZC}:sfz_diaozhen", f"{ZC}:sfz_diaozhen_1", f"{ZC}:yi_liao_gui_1", f"{ZC}:yi_liao_gui_2", f"{DD}:wheelchair"]
+CORTINAS = [f"{ZC}:ping_zhang_1", f"{ZC}:ping_zhang_2"]
+MEDICINA = [f"{ZC}:sfz_sanluoyaopin", f"{ZC}:sfz_sanluoyaopin_2", f"{ZC}:sfz_sanluoyaopin_3", f"{ZC}:sfz_dishangyiliaobao",
+            f"{TLD}:medicinebox", f"{TLD}:usedmedicine", f"{ZC}:sfz_dakaideyiliaoxiang", f"{DD}:medicalbox"]
+BOTIQUINES = [f"{ZC}:yi_yao_gui_1", f"{ZC}:yi_yao_gui_2", f"{ZC}:yao_xiang_1", f"{ZC}:yao_xiang_2", f"{ZC}:sfz_yaojiazi", f"{ZC}:sfz_qiangshangyiliaoxiang"]
+DESPENSA = [f"{ZC}:sfz_sanluodeshiwu", f"{ZC}:sfz_dishangguantou_1", f"{ZC}:sfz_dishangguantou_2", f"{ZC}:sfz_dishangguantou_3",
+            f"{TLD}:cannedbeaf", f"{TLD}:cannedpea", f"{TLD}:cannedmilk", f"{TLD}:purewater", f"{TLD}:waterbottle", f"{TLD}:mre"]
 RADIO = [f"{ZC}:sfz_shouyinji", f"{ZC}:sfz_laoshishouyinji", f"{DD}:radio"]
-MILITAR = [f"{ZC}:military_box_1", f"{ZC}:military_box_2", f"{ZC}:sfz_micaibao"]
+MILITAR = [f"{ZC}:wu_zi_xiang_1", f"{ZC}:wu_zi_xiang_2", f"{ZC}:sfz_micaibao"]
 POLICIA = [f"{ZC}:sfz_jcqb", f"{ZC}:sfz_jingdeng", f"{ZC}:sfz_buliangdejingdeng"]
-TROFEOS = [f"{DD}:trophy", f"{ZC}:raccoon_trophy"]
+TROFEOS = [f"{DD}:trophy"]
 FRASCOS = [f"{DD}:jar", f"{DD}:flask"]
 
 
@@ -330,7 +330,7 @@ def prepper():
 
     def deco(bd):
         scatter(bd, -1, DESPENSA, 6, "p1", rooms=("Búnker",), wall=True)
-        scatter(bd, -1, [f"{ZC}:bunk_bed"], 2, "p2", rooms=("Búnker",), wall=True)
+        scatter(bd, -1, [f"{ZC}:sfz_tiejiachuang", f"{ZC}:sfz_tiejiachuang_2", f"{TLD}:ironbed"], 2, "p2", rooms=("Búnker",), wall=True)
         scatter(bd, -1, RADIO + [f"{ZC}:sfz_fadianji"], 2, "p3", rooms=("Búnker",))
         scatter(bd, -1, ARMAS, 1, "p4", rooms=("Búnker",), wall=True)
     s = style("light_gray_concrete", "white_concrete", "gray_concrete", floors={"especial": "gray_concrete"})
@@ -548,7 +548,7 @@ def bandidos():
                 continue
             if 0 < lv.idx < top:
                 barricade_windows(bd, lv.idx, 0.5, f"b{lv.idx}")
-                scatter(bd, lv.idx, [f"{ZC}:bunk_bed", f"{ZC}:sfz_xuejibed"], 6, f"d{lv.idx}", rooms=("Dormitorio",), wall=True)
+                scatter(bd, lv.idx, [f"{ZC}:sfz_tiejiachuang", f"{ZC}:sfz_tiejiachuang_2", f"{TLD}:ironbed"], 6, f"d{lv.idx}", rooms=("Dormitorio",), wall=True)
                 scatter(bd, lv.idx, BASURA + FOGATA, 6, f"t{lv.idx}", rooms=("Dormitorio",))
             scatter(bd, lv.idx, SANGRE + BASURA, 4, f"s{lv.idx}")
         scatter(bd, 0, FOGATA, 4, "fg", rooms=("Patio de fogatas",))

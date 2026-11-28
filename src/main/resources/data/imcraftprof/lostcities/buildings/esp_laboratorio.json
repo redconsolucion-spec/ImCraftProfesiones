@@ -216,32 +216,32 @@
    {
     "char": "v",
     "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_doomsday_decoration_chemical_protective_clothing_-"
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_chemicalprotectiveclothing_-"
    },
    {
     "char": "w",
     "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_doomsday_decoration_chemical_protective_clothing_2_-"
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_chemicalprotectiveclothing_2_-"
    },
    {
     "char": "x",
     "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_doomsday_decoration_constant_temperature_incubator_-"
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_constanttemperatureincubator_-"
    },
    {
     "char": "y",
     "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_doomsday_decoration_test_tube_rack_-"
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_testtuberack_-"
    },
    {
     "char": "z",
     "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_doomsday_decoration_test_tube_rack_2_-"
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_testtuberack_2_-"
    },
    {
     "char": "0",
     "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_doomsday_decoration_test_tube_rack_3_-"
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_testtuberack_3_-"
    },
    {
     "char": "1",

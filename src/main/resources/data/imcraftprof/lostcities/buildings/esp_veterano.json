@@ -195,32 +195,32 @@
    {
     "char": "q",
     "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_ammobox_14_-"
+    "loot": "imcraftprof:lc_poner_the_last_day_ammobox_01_-"
    },
    {
     "char": "r",
     "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_ammobox_1_-"
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_csdanyaoxiang_-"
    },
    {
     "char": "s",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_military_box_1_-"
-   },
-   {
-    "char": "t",
     "block": "minecraft:barrel[facing=north,open=false]",
     "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_micaibao_-"
    },
    {
-    "char": "u",
+    "char": "t",
     "block": "minecraft:barrel[facing=north,open=false]",
     "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_qiangjiazi_-"
    },
    {
-    "char": "v",
+    "char": "u",
     "block": "minecraft:barrel[facing=south,open=false]",
     "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_wqx_11_-"
+   },
+   {
+    "char": "v",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_wu_zi_xiang_1_-"
    }
   ]
  },

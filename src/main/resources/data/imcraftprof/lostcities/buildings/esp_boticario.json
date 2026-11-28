@@ -212,38 +212,38 @@
    },
    {
     "char": "u",
-    "block": "minecraft:barrel[facing=east,open=false]",
+    "block": "minecraft:barrel[facing=north,open=false]",
     "loot": "imcraftprof:lc_poner_the_last_day_medicinebox_-"
    },
    {
     "char": "v",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_medicinebox_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_usedmedicine_-"
    },
    {
     "char": "w",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_medicine_1_-"
-   },
-   {
-    "char": "x",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_medicinecabinet_1_-"
-   },
-   {
-    "char": "y",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_medicinecabinet_3_-"
-   },
-   {
-    "char": "z",
     "block": "minecraft:barrel[facing=south,open=false]",
     "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_dakaideyiliaoxiang_-"
    },
    {
-    "char": "0",
+    "char": "x",
     "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_sanluoyaopin_3_-"
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_dakaideyiliaoxiang_-"
+   },
+   {
+    "char": "y",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_dishangyiliaobao_-"
+   },
+   {
+    "char": "z",
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_yao_xiang_1_-"
+   },
+   {
+    "char": "0",
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_yi_yao_gui_1_-"
    }
   ]
  },

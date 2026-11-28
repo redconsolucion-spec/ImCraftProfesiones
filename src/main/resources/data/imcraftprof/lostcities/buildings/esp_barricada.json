@@ -320,33 +320,33 @@
    },
    {
     "char": "+",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_purewater_-"
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_trash_10_-"
    },
    {
     "char": ",",
     "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_brickbroken_1_-"
+    "loot": "imcraftprof:lc_poner_the_last_day_waterbottle_-"
    },
    {
     "char": "-",
     "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_brickbroken_1_-"
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_la_ji_7_-"
    },
    {
     "char": ".",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_broken_chair_6_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_dishangguantou_1_-"
    },
    {
     "char": "/",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_gfoodandwater_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_dishangguantou_3_-"
    },
    {
     "char": ":",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_dishangguantou_2_-"
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_laji_3_-"
    }
   ]
  },

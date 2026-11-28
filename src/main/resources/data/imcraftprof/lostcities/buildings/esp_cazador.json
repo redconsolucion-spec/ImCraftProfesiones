@@ -154,28 +154,28 @@
    },
    {
     "char": "h",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_doomsday_decoration_trophy_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_ammunitionbox_-"
    },
    {
     "char": "i",
-    "block": "minecraft:barrel[facing=west,open=false]",
+    "block": "minecraft:barrel[facing=north,open=false]",
     "loot": "imcraftprof:lc_poner_doomsday_decoration_trophy_-"
    },
    {
     "char": "j",
     "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_steelhold_reinforced_safe_casa_armeria"
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_trophy_-"
    },
    {
     "char": "k",
     "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_tacz_gun_display_case_casa_armeria"
+    "loot": "imcraftprof:lc_poner_steelhold_reinforced_safe_casa_armeria"
    },
    {
     "char": "l",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_ammobox_02_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_tacz_gun_display_case_casa_armeria"
    },
    {
     "char": "m",
@@ -190,15 +190,10 @@
    {
     "char": "o",
     "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_ammobox_15_-"
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_csdanyaoxiang_-"
    },
    {
     "char": "p",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_raccoon_trophy_-"
-   },
-   {
-    "char": "q",
     "block": "minecraft:barrel[facing=west,open=false]",
     "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_qiangjiazi_-"
    }

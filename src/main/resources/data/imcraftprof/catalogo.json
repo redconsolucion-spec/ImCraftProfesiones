@@ -3,7 +3,7 @@
   "clave": "armas",
   "nombre": "Tienda de armas",
   "ancho": 16,
-  "alto": 9,
+  "alto": 11,
   "fondo": 16,
   "sotano": 0
  },
@@ -11,7 +11,7 @@
   "clave": "banco",
   "nombre": "Banco",
   "ancho": 16,
-  "alto": 9,
+  "alto": 10,
   "fondo": 16,
   "sotano": 0
  },
@@ -19,7 +19,7 @@
   "clave": "bar",
   "nombre": "Bar / restaurante",
   "ancho": 16,
-  "alto": 9,
+  "alto": 11,
   "fondo": 16,
   "sotano": 0
  },
@@ -179,7 +179,7 @@
   "clave": "casa_chica",
   "nombre": "Casa chica",
   "ancho": 16,
-  "alto": 9,
+  "alto": 11,
   "fondo": 16,
   "sotano": 0
  },
@@ -187,7 +187,7 @@
   "clave": "casa_cochera",
   "nombre": "Casa con cochera",
   "ancho": 16,
-  "alto": 9,
+  "alto": 10,
   "fondo": 16,
   "sotano": 0
  },
@@ -195,7 +195,127 @@
   "clave": "casa_dos_pisos",
   "nombre": "Casa de dos pisos",
   "ancho": 16,
-  "alto": 15,
+  "alto": 16,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "ciudad_abarrotes",
+  "nombre": "Abarrotes",
+  "ancho": 16,
+  "alto": 16,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "ciudad_ciber",
+  "nombre": "Cibercafé",
+  "ancho": 16,
+  "alto": 17,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "ciudad_consultorio",
+  "nombre": "Consultorio",
+  "ancho": 16,
+  "alto": 17,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "ciudad_correos",
+  "nombre": "Oficina de correos",
+  "ancho": 16,
+  "alto": 11,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "ciudad_duplex",
+  "nombre": "Dúplex",
+  "ancho": 16,
+  "alto": 16,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "ciudad_esquina",
+  "nombre": "Casa de esquina con cochera",
+  "ancho": 16,
+  "alto": 17,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "ciudad_estetica",
+  "nombre": "Estética",
+  "ancho": 16,
+  "alto": 17,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "ciudad_gimnasio",
+  "nombre": "Gimnasio",
+  "ancho": 16,
+  "alto": 11,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "ciudad_guarderia",
+  "nombre": "Guardería",
+  "ancho": 16,
+  "alto": 10,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "ciudad_lavado",
+  "nombre": "Lavado de autos",
+  "ancho": 16,
+  "alto": 10,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "ciudad_polleria",
+  "nombre": "Pollería",
+  "ancho": 16,
+  "alto": 17,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "ciudad_refaccionaria",
+  "nombre": "Refaccionaria",
+  "ancho": 16,
+  "alto": 16,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "ciudad_ropa",
+  "nombre": "Tienda de ropa",
+  "ancho": 16,
+  "alto": 16,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "ciudad_taqueria",
+  "nombre": "Taquería",
+  "ancho": 16,
+  "alto": 16,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "ciudad_zapateria",
+  "nombre": "Zapatería",
+  "ancho": 16,
+  "alto": 17,
   "fondo": 16,
   "sotano": 0
  },
@@ -208,10 +328,98 @@
   "sotano": 0
  },
  {
+  "clave": "esp_barricada",
+  "nombre": "Casa barricada",
+  "ancho": 16,
+  "alto": 17,
+  "fondo": 16,
+  "sotano": 6
+ },
+ {
+  "clave": "esp_boticario",
+  "nombre": "Botica del boticario",
+  "ancho": 16,
+  "alto": 21,
+  "fondo": 16,
+  "sotano": 6
+ },
+ {
+  "clave": "esp_cazador",
+  "nombre": "Cabaña del cazador",
+  "ancho": 16,
+  "alto": 15,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "esp_curandera",
+  "nombre": "Casa de la curandera",
+  "ancho": 16,
+  "alto": 14,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "esp_francotirador",
+  "nombre": "Nido del francotirador",
+  "ancho": 16,
+  "alto": 53,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "esp_hospital",
+  "nombre": "Hospital improvisado",
+  "ancho": 16,
+  "alto": 29,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "esp_laboratorio",
+  "nombre": "Laboratorio del científico",
+  "ancho": 16,
+  "alto": 28,
+  "fondo": 16,
+  "sotano": 6
+ },
+ {
+  "clave": "esp_penthouse",
+  "nombre": "Torre con penthouse",
+  "ancho": 16,
+  "alto": 70,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "esp_policia",
+  "nombre": "Casa del policía",
+  "ancho": 16,
+  "alto": 10,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "esp_prepper",
+  "nombre": "Casa del prepper",
+  "ancho": 16,
+  "alto": 17,
+  "fondo": 16,
+  "sotano": 6
+ },
+ {
+  "clave": "esp_veterano",
+  "nombre": "Casa del veterano",
+  "ancho": 16,
+  "alto": 11,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
   "clave": "farmacia",
   "nombre": "Farmacia",
   "ancho": 16,
-  "alto": 9,
+  "alto": 11,
   "fondo": 16,
   "sotano": 0
  },
@@ -219,7 +427,7 @@
   "clave": "ferreteria",
   "nombre": "Ferretería",
   "ancho": 16,
-  "alto": 9,
+  "alto": 10,
   "fondo": 16,
   "sotano": 0
  },
@@ -227,7 +435,7 @@
   "clave": "fonda",
   "nombre": "Fonda",
   "ancho": 16,
-  "alto": 9,
+  "alto": 10,
   "fondo": 16,
   "sotano": 0
  },
@@ -243,7 +451,7 @@
   "clave": "lavanderia",
   "nombre": "Lavandería",
   "ancho": 16,
-  "alto": 9,
+  "alto": 10,
   "fondo": 16,
   "sotano": 0
  },
@@ -251,7 +459,103 @@
   "clave": "libreria",
   "nombre": "Librería",
   "ancho": 16,
-  "alto": 15,
+  "alto": 16,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "metro_banco",
+  "nombre": "Banco central",
+  "ancho": 16,
+  "alto": 40,
+  "fondo": 16,
+  "sotano": 6
+ },
+ {
+  "clave": "metro_consultorios",
+  "nombre": "Torre de consultorios",
+  "ancho": 16,
+  "alto": 41,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "metro_deptos_altos",
+  "nombre": "Departamentos altos",
+  "ancho": 16,
+  "alto": 64,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "metro_entrada",
+  "nombre": "Entrada del metro",
+  "ancho": 16,
+  "alto": 16,
+  "fondo": 16,
+  "sotano": 6
+ },
+ {
+  "clave": "metro_estacionamiento",
+  "nombre": "Estacionamiento de varios pisos",
+  "ancho": 16,
+  "alto": 41,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "metro_gobierno",
+  "nombre": "Edificio de gobierno",
+  "ancho": 16,
+  "alto": 37,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "metro_hotel",
+  "nombre": "Hotel",
+  "ancho": 16,
+  "alto": 65,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "metro_obra_negra",
+  "nombre": "Torre en obra negra",
+  "ancho": 16,
+  "alto": 51,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "metro_radio_tv",
+  "nombre": "Estación de radio y TV",
+  "ancho": 16,
+  "alto": 42,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "metro_rascacielos",
+  "nombre": "Rascacielos",
+  "ancho": 16,
+  "alto": 132,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "metro_restaurantes",
+  "nombre": "Restaurantes y oficinas",
+  "ancho": 16,
+  "alto": 53,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "metro_torre_oficinas",
+  "nombre": "Torre de oficinas",
+  "ancho": 16,
+  "alto": 77,
   "fondo": 16,
   "sotano": 0
  },
@@ -259,7 +563,7 @@
   "clave": "oficinas",
   "nombre": "Edificio de oficinas",
   "ancho": 16,
-  "alto": 27,
+  "alto": 29,
   "fondo": 16,
   "sotano": 0
  },
@@ -267,7 +571,7 @@
   "clave": "panaderia",
   "nombre": "Panadería",
   "ancho": 16,
-  "alto": 9,
+  "alto": 11,
   "fondo": 16,
   "sotano": 0
  },
@@ -275,7 +579,7 @@
   "clave": "papeleria",
   "nombre": "Papelería",
   "ancho": 16,
-  "alto": 9,
+  "alto": 11,
   "fondo": 16,
   "sotano": 0
  },
@@ -288,10 +592,122 @@
   "sotano": 6
  },
  {
+  "clave": "pueblo_adobe_corral",
+  "nombre": "Casa de adobe con corral",
+  "ancho": 16,
+  "alto": 15,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "pueblo_caballeriza",
+  "nombre": "Caballeriza",
+  "ancho": 16,
+  "alto": 14,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "pueblo_cantina",
+  "nombre": "Cantina",
+  "ancho": 16,
+  "alto": 14,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "pueblo_carniceria",
+  "nombre": "Carnicería",
+  "ancho": 16,
+  "alto": 13,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "pueblo_casa_cura",
+  "nombre": "Casa del cura",
+  "ancho": 16,
+  "alto": 14,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "pueblo_centro_salud",
+  "nombre": "Centro de salud rural",
+  "ancho": 16,
+  "alto": 14,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "pueblo_dos_aguas",
+  "nombre": "Casa colonial de dos pisos",
+  "ancho": 16,
+  "alto": 20,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "pueblo_escuelita",
+  "nombre": "Escuelita rural",
+  "ancho": 16,
+  "alto": 14,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "pueblo_herreria",
+  "nombre": "Herrería",
+  "ancho": 16,
+  "alto": 13,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "pueblo_miscelanea",
+  "nombre": "Miscelánea",
+  "ancho": 16,
+  "alto": 13,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "pueblo_presidencia",
+  "nombre": "Presidencia municipal",
+  "ancho": 16,
+  "alto": 20,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "pueblo_tortilleria",
+  "nombre": "Tortillería",
+  "ancho": 16,
+  "alto": 13,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "pueblo_troje",
+  "nombre": "Troje",
+  "ancho": 16,
+  "alto": 13,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "pueblo_una_caida",
+  "nombre": "Casa de una caída",
+  "ancho": 16,
+  "alto": 13,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
   "clave": "tiendita",
   "nombre": "Tiendita de la esquina",
   "ancho": 16,
-  "alto": 9,
+  "alto": 10,
   "fondo": 16,
   "sotano": 0
  },
@@ -299,7 +715,7 @@
   "clave": "videoclub",
   "nombre": "Videoclub",
   "ancho": 16,
-  "alto": 9,
+  "alto": 11,
   "fondo": 16,
   "sotano": 0
  },
@@ -307,7 +723,7 @@
   "clave": "bodega",
   "nombre": "Bodega / almacén",
   "ancho": 32,
-  "alto": 9,
+  "alto": 11,
   "fondo": 16,
   "sotano": 0
  },
@@ -315,7 +731,7 @@
   "clave": "bomberos",
   "nombre": "Estación de bomberos",
   "ancho": 32,
-  "alto": 15,
+  "alto": 16,
   "fondo": 16,
   "sotano": 0
  },
@@ -352,10 +768,18 @@
   "sotano": 0
  },
  {
+  "clave": "esp_narco",
+  "nombre": "Rancho del narco",
+  "ancho": 32,
+  "alto": 21,
+  "fondo": 16,
+  "sotano": 6
+ },
+ {
   "clave": "gasolinera",
   "nombre": "Gasolinera",
   "ancho": 32,
-  "alto": 9,
+  "alto": 10,
   "fondo": 16,
   "sotano": 0
  },
@@ -363,7 +787,7 @@
   "clave": "granja",
   "nombre": "Granja con casa de campo",
   "ancho": 32,
-  "alto": 9,
+  "alto": 11,
   "fondo": 16,
   "sotano": 0
  },
@@ -376,8 +800,32 @@
   "sotano": 0
  },
  {
+  "clave": "metro_departamental",
+  "nombre": "Tienda departamental",
+  "ancho": 32,
+  "alto": 22,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "metro_universidad",
+  "nombre": "Universidad",
+  "ancho": 32,
+  "alto": 29,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
   "clave": "motel",
   "nombre": "Motel",
+  "ancho": 32,
+  "alto": 17,
+  "fondo": 16,
+  "sotano": 0
+ },
+ {
+  "clave": "pueblo_mercado",
+  "nombre": "Mercado de pueblo",
   "ancho": 32,
   "alto": 15,
   "fondo": 16,
@@ -387,7 +835,7 @@
   "clave": "reten",
   "nombre": "Retén militar",
   "ancho": 32,
-  "alto": 9,
+  "alto": 10,
   "fondo": 16,
   "sotano": 0
  },
@@ -395,7 +843,7 @@
   "clave": "taller",
   "nombre": "Taller mecánico",
   "ancho": 32,
-  "alto": 9,
+  "alto": 10,
   "fondo": 16,
   "sotano": 0
  },
@@ -403,7 +851,7 @@
   "clave": "vecindad",
   "nombre": "Vecindad",
   "ancho": 32,
-  "alto": 9,
+  "alto": 11,
   "fondo": 16,
   "sotano": 0
  },
@@ -411,7 +859,7 @@
   "clave": "carcel",
   "nombre": "Cárcel",
   "ancho": 32,
-  "alto": 15,
+  "alto": 17,
   "fondo": 32,
   "sotano": 0
  },
@@ -435,9 +883,17 @@
   "clave": "escuela",
   "nombre": "Escuela",
   "ancho": 32,
-  "alto": 15,
+  "alto": 17,
   "fondo": 32,
   "sotano": 0
+ },
+ {
+  "clave": "esp_bandidos",
+  "nombre": "Edificio tomado por bandidos",
+  "ancho": 32,
+  "alto": 40,
+  "fondo": 32,
+  "sotano": 6
  },
  {
   "clave": "hospital_grande",
@@ -448,10 +904,18 @@
   "sotano": 0
  },
  {
+  "clave": "metro_plaza",
+  "nombre": "Centro comercial",
+  "ancho": 32,
+  "alto": 17,
+  "fondo": 32,
+  "sotano": 0
+ },
+ {
   "clave": "supermercado",
   "nombre": "Supermercado",
   "ancho": 32,
-  "alto": 9,
+  "alto": 10,
   "fondo": 32,
   "sotano": 0
  },

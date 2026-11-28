@@ -139,267 +139,272 @@
    {
     "char": "d",
     "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_doomsday_decoration_remains_3_-"
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_medical_bed_-"
    },
    {
     "char": "e",
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_medical_bed_-"
+   },
+   {
+    "char": "f",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_medicalbox_-"
+   },
+   {
+    "char": "g",
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_remains_3_-"
+   },
+   {
+    "char": "h",
     "block": "minecraft:barrel[facing=west,open=false]",
     "loot": "imcraftprof:lc_poner_doomsday_decoration_remains_7_-"
    },
    {
-    "char": "f",
+    "char": "i",
     "block": "minecraft:barrel[facing=north,open=false]",
     "loot": "imcraftprof:lc_poner_doomsday_decoration_stretcher_-"
-   },
-   {
-    "char": "g",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_doomsday_decoration_stretcher_-"
-   },
-   {
-    "char": "h",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_birch_-"
-   },
-   {
-    "char": "i",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_oak_bloody_-"
    },
    {
     "char": "j",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_oak_bloody_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_stretcher_-"
    },
    {
     "char": "k",
     "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_spruce_bloody_-"
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_wheelchair_-"
    },
    {
     "char": "l",
     "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadeoak_-"
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_wheelchair_-"
    },
    {
     "char": "m",
     "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadeoak_-"
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_wheelchair_-"
    },
    {
     "char": "n",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_blood_3_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_birch_-"
    },
    {
     "char": "o",
     "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_blood_5_-"
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_oak_bloody_-"
    },
    {
     "char": "p",
     "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_blood_5_-"
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_oak_bloody_-"
    },
    {
     "char": "q",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_blood_8_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_spruce_bloody_-"
    },
    {
     "char": "r",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_hospital_bed_-"
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadeoak_-"
    },
    {
     "char": "s",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_hospital_bed_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadeoak_-"
    },
    {
     "char": "t",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_hospital_bed_-"
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_blood_3_-"
    },
    {
     "char": "u",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_rotten_body_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_blood_5_-"
    },
    {
     "char": "v",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_horror_element_mod_rotten_body_-"
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_blood_5_-"
    },
    {
     "char": "w",
     "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_blood_11_-"
+    "loot": "imcraftprof:lc_poner_horror_element_mod_blood_8_-"
    },
    {
     "char": "x",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_blood_13_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_hospital_bed_-"
    },
    {
     "char": "y",
     "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_blood_17_-"
+    "loot": "imcraftprof:lc_poner_horror_element_mod_hospital_bed_-"
    },
    {
     "char": "z",
     "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_blood_6_-"
+    "loot": "imcraftprof:lc_poner_horror_element_mod_hospital_bed_-"
    },
    {
     "char": "0",
     "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_the_last_day_blood_7_-"
+    "loot": "imcraftprof:lc_poner_horror_element_mod_rotten_body_-"
    },
    {
     "char": "1",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_rotten_body_-"
+   },
+   {
+    "char": "2",
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_blood_11_-"
+   },
+   {
+    "char": "3",
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_blood_13_-"
+   },
+   {
+    "char": "4",
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_blood_17_-"
+   },
+   {
+    "char": "5",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_blood_6_-"
+   },
+   {
+    "char": "6",
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_blood_7_-"
+   },
+   {
+    "char": "7",
     "block": "minecraft:barrel[facing=south,open=false]",
     "loot": "imcraftprof:lc_poner_the_last_day_deadman_10_-"
    },
    {
-    "char": "2",
+    "char": "8",
     "block": "minecraft:barrel[facing=south,open=false]",
     "loot": "imcraftprof:lc_poner_the_last_day_deadman_6_-"
    },
    {
-    "char": "3",
+    "char": "9",
     "block": "minecraft:barrel[facing=north,open=false]",
     "loot": "imcraftprof:lc_poner_the_last_day_medicinebox_-"
    },
    {
-    "char": "4",
+    "char": "!",
     "block": "minecraft:barrel[facing=north,open=false]",
     "loot": "imcraftprof:lc_poner_the_last_day_usedmedicine_-"
    },
    {
-    "char": "5",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_hospitalpartitioncurtain_1_-"
-   },
-   {
-    "char": "6",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_hospitalpartitioncurtain_1_-"
-   },
-   {
-    "char": "7",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_hospitalpartitioncurtain_2_-"
-   },
-   {
-    "char": "8",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_medicalbed_1_-"
-   },
-   {
-    "char": "9",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_medicalbed_2_-"
-   },
-   {
-    "char": "!",
-    "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_medicalbed_2_-"
-   },
-   {
     "char": "$",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_medicalbed_2_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_ping_zhang_1_-"
    },
    {
     "char": "%",
     "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_medicalbed_2_-"
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_ping_zhang_1_-"
    },
    {
     "char": "&",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_medicalcart_1_-"
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_ping_zhang_2_-"
    },
    {
     "char": "(",
     "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_medicalcart_2_-"
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_diaozhen_1_-"
    },
    {
     "char": ")",
-    "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_medicalcart_2_-"
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_diaozhen_1_-"
    },
    {
     "char": "*",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_medicine_1_-"
-   },
-   {
-    "char": "+",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_diaozhen_-"
-   },
-   {
-    "char": ",",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_diaozhen_-"
-   },
-   {
-    "char": "-",
     "block": "minecraft:barrel[facing=west,open=false]",
     "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_dishangxueye_-"
    },
    {
-    "char": ".",
+    "char": "+",
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_dishangyiliaobao_-"
+   },
+   {
+    "char": ",",
     "block": "minecraft:barrel[facing=north,open=false]",
     "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_sanluoyaopin_2_-"
    },
    {
-    "char": "/",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_sanluoyaopin_2_-"
-   },
-   {
-    "char": ":",
+    "char": "-",
     "block": "minecraft:barrel[facing=west,open=false]",
     "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_sanluoyaopin_2_-"
    },
    {
-    "char": ";",
+    "char": ".",
     "block": "minecraft:barrel[facing=east,open=false]",
     "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_siren_13_-"
    },
    {
-    "char": "<",
+    "char": "/",
     "block": "minecraft:barrel[facing=north,open=false]",
     "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_siren_1_-"
    },
    {
+    "char": ":",
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_xuejibed_-"
+   },
+   {
+    "char": ";",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_xuejibed_-"
+   },
+   {
+    "char": "<",
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_yi_hu_chuang_1_-"
+   },
+   {
     "char": "=",
     "block": "minecraft:barrel[facing=north,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_xuejibed_-"
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_yi_hu_chuang_1_-"
    },
    {
     "char": ">",
     "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_xuejibed_-"
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_yi_hu_chuang_1_-"
    },
    {
     "char": "?",
-    "block": "minecraft:barrel[facing=east,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_wheelchair_-"
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_yi_liao_chuang_-"
    },
    {
     "char": "@",
-    "block": "minecraft:barrel[facing=south,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_wheelchair_-"
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_yi_liao_gui_1_-"
    },
    {
     "char": "[",
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_yi_liao_gui_2_-"
+   },
+   {
+    "char": "]",
     "block": "minecraft:barrel[facing=west,open=false]",
-    "loot": "imcraftprof:lc_poner_zcraft_decorations_wheelchair_-"
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_yi_liao_gui_2_-"
    }
   ]
  },
