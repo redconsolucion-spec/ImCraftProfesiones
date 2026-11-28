@@ -124,39 +124,39 @@
  "selectors": {
   "buildings": [
    {
-    "factor": 0.12,
+    "factor": 0.06,
     "value": "imcraftprof:pueblo_dos_aguas"
    },
    {
-    "factor": 0.1,
+    "factor": 0.06,
     "value": "imcraftprof:pueblo_adobe_corral"
    },
    {
-    "factor": 0.08,
+    "factor": 0.06,
     "value": "imcraftprof:pueblo_una_caida"
    },
    {
-    "factor": 0.03,
+    "factor": 0.04,
     "value": "imcraftprof:pueblo_casa_cura"
    },
    {
-    "factor": 0.1,
+    "factor": 0.05,
     "value": "imcraftprof:campo_adobe"
    },
    {
-    "factor": 0.06,
+    "factor": 0.05,
     "value": "imcraftprof:campo_jacal"
    },
    {
-    "factor": 0.06,
+    "factor": 0.05,
     "value": "imcraftprof:campo_casa"
    },
    {
-    "factor": 0.05,
+    "factor": 0.04,
     "value": "imcraftprof:casa_chica"
    },
    {
-    "factor": 0.05,
+    "factor": 0.04,
     "value": "imcraftprof:pueblo_troje"
    },
    {
@@ -164,7 +164,7 @@
     "value": "imcraftprof:pueblo_caballeriza"
    },
    {
-    "factor": 0.03,
+    "factor": 0.04,
     "value": "imcraftprof:pueblo_herreria"
    },
    {
@@ -180,7 +180,7 @@
     "value": "imcraftprof:pueblo_tortilleria"
    },
    {
-    "factor": 0.03,
+    "factor": 0.04,
     "value": "imcraftprof:pueblo_carniceria"
    },
    {
@@ -188,11 +188,11 @@
     "value": "imcraftprof:pueblo_miscelanea"
    },
    {
-    "factor": 0.03,
+    "factor": 0.04,
     "value": "imcraftprof:pueblo_cantina"
    },
    {
-    "factor": 0.03,
+    "factor": 0.04,
     "value": "imcraftprof:tiendita"
    },
    {
@@ -200,29 +200,29 @@
     "value": "imcraftprof:fonda"
    },
    {
-    "factor": 0.03,
+    "factor": 0.04,
     "value": "imcraftprof:panaderia"
    },
    {
-    "factor": 0.02,
+    "factor": 0.03,
     "value": "imcraftprof:pueblo_presidencia"
    },
    {
-    "factor": 0.02,
+    "factor": 0.03,
     "value": "imcraftprof:pueblo_escuelita"
    },
    {
-    "factor": 0.02,
+    "factor": 0.03,
     "value": "imcraftprof:pueblo_centro_salud"
    }
   ],
   "multibuildings": [
    {
-    "factor": 0.1,
+    "factor": 0.04,
     "value": "imcraftprof:granja"
    },
    {
-    "factor": 0.05,
+    "factor": 0.04,
     "value": "imcraftprof:iglesia"
    },
    {
@@ -230,7 +230,7 @@
     "value": "imcraftprof:taller"
    },
    {
-    "factor": 0.06,
+    "factor": 0.05,
     "value": "imcraftprof:pueblo_mercado"
    }
   ],
@@ -413,5 +413,8 @@
    }
   ]
  },
- "style": "lcmt:standard"
+ "style": "lcmt:standard",
+ "buildingsettings": {
+  "buildingchance": 0.85
+ }
 }

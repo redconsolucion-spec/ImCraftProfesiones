@@ -220,7 +220,7 @@ public final class KitConfig {
          * Lost Cities por defecto usa ruido (-1) y las ciudades se juntan en manchas enormes. Negativo = no tocar.
          */
         public double ciudad_prob_centro = 0.0008;
-        public int ciudad_radio_min = 64;
+        public int ciudad_radio_min = 110;
         public int ciudad_radio_max = 288;
         /** Distancia mínima (bloques) entre centros de ciudad: así no se empalman. 0 = como Lost Cities. */
         public int ciudad_separacion = 700;
@@ -242,7 +242,9 @@ public final class KitConfig {
         public boolean zombies_por_zona = true;
         public List<Integer> zombies_minimo = new ArrayList<>(List.of(0, 3, 10, 22));
         public List<Integer> zombies_maximo = new ArrayList<>(List.of(6, 10, 24, 45));
-        public int ciudad_radio_pueblo = 112;
+        public int ciudad_radio_pueblo = 160;
+        /** Que no salga el mismo edificio pegado a otro igual (en todas las ciudades). */
+        public boolean edificios_sin_repetir = true;
         public int ciudad_radio_metropoli = 240;
         /** Que Lost Cities no genere árboles ni plantas del bioma dentro de la ciudad. */
         public boolean ciudad_evitar_follaje = true;
@@ -312,7 +314,12 @@ public final class KitConfig {
         return m;
     }
 
+    /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
+    public static final int AJUSTES_VERSION = 3;
+
     public static final class Data {
+        /** null = archivo de antes de la 3.0.0. */
+        public Integer version_ajustes;
         public String _ayuda = "Edita este archivo y usa /profesion recargar. 'nbt' usa el formato de /give. "
                 + "Los objetos de mods no instalados se saltan.";
         public Ajustes ajustes = new Ajustes();
@@ -353,6 +360,11 @@ public final class KitConfig {
                 Data d = GSON.fromJson(r, Data.class);
                 data = d != null ? d : defaults();
             }
+            if (migrate(data)) {
+                try (Writer w = Files.newBufferedWriter(path, StandardCharsets.UTF_8)) {
+                    GSON.toJson(data, w);
+                }
+            }
             applySettings();
             return null;
         } catch (Exception ex) {
@@ -360,6 +372,21 @@ public final class KitConfig {
             if (data == null) data = defaults();
             return ex.getMessage();
         }
+    }
+
+    /** Cambia valores de versiones viejas que ya no sirven; true si cambió algo (se reescribe el archivo). */
+    private static boolean migrate(Data d) {
+        int v = d.version_ajustes == null ? 2 : d.version_ajustes;
+        if (v >= AJUSTES_VERSION) return false;
+        Ajustes a = d.ajustes != null ? d.ajustes : (d.ajustes = new Ajustes());
+        if (v < 3) {
+            // 3.0.0: pueblos más grandes (radio 110-160 en vez de 64-112)
+            if (a.ciudad_radio_min == 64) a.ciudad_radio_min = 110;
+            if (a.ciudad_radio_pueblo == 112) a.ciudad_radio_pueblo = 160;
+        }
+        d.version_ajustes = AJUSTES_VERSION;
+        ImcraftProfesiones.LOGGER.info("[ImCraft] Ajustes actualizados a la versión {}", AJUSTES_VERSION);
+        return true;
     }
 
     // ------------------------------------------------------------ consultas
@@ -492,6 +519,7 @@ public final class KitConfig {
 
     public static Data defaults() {
         Data d = new Data();
+        d.version_ajustes = AJUSTES_VERSION;
         // Todos empiezan con agua y una venda, como en PZ.
         d.todos.add(e("toughasnails:leather_purified_water_canteen", 1));
         d.todos.add(e("firstaid:bandage", 1));

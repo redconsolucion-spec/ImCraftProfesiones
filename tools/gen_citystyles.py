@@ -244,18 +244,15 @@ json.dump(border, open(os.path.join(D, "lostcities", "lostcities", "citystyles",
 # Estilos por tamaño (los elige el mod según el radio de cada ciudad; ver world/CitySizes):
 #   pueblo: casas rurales y negocios chicos; metrópoli: edificios grandes, pocas casas.
 PUEBLO = [{"factor": f, "value": "imcraftprof:" + k} for k, f in (
-    # casas: coloniales y rústicas (lo que más se ve)
-    ("pueblo_dos_aguas", 0.12), ("pueblo_adobe_corral", 0.10), ("pueblo_una_caida", 0.08), ("pueblo_casa_cura", 0.03),
-    ("campo_adobe", 0.10), ("campo_jacal", 0.06), ("campo_casa", 0.06), ("casa_chica", 0.05),
-    # campo y oficios
-    ("pueblo_troje", 0.05), ("pueblo_caballeriza", 0.04), ("pueblo_herreria", 0.03), ("campo_tienda", 0.04), ("campo_capilla", 0.03),
-    # negocios chicos
-    ("pueblo_tortilleria", 0.04), ("pueblo_carniceria", 0.03), ("pueblo_miscelanea", 0.04), ("pueblo_cantina", 0.03),
-    ("tiendita", 0.03), ("fonda", 0.04), ("panaderia", 0.03),
-    # servicios (pocos por pueblo)
-    ("pueblo_presidencia", 0.02), ("pueblo_escuelita", 0.02), ("pueblo_centro_salud", 0.02))]
-PUEBLO_MULTI = [{"factor": 0.10, "value": "imcraftprof:granja"}, {"factor": 0.05, "value": "imcraftprof:iglesia"},
-                {"factor": 0.03, "value": "imcraftprof:taller"}, {"factor": 0.06, "value": "imcraftprof:pueblo_mercado"}]
+    # pesos parejos (ninguno pasa de ~6%) para que se vean todos; casas un poco más que negocios
+    ("pueblo_dos_aguas", 0.06), ("pueblo_adobe_corral", 0.06), ("pueblo_una_caida", 0.06), ("pueblo_casa_cura", 0.04),
+    ("campo_adobe", 0.05), ("campo_jacal", 0.05), ("campo_casa", 0.05), ("casa_chica", 0.04),
+    ("pueblo_troje", 0.04), ("pueblo_caballeriza", 0.04), ("pueblo_herreria", 0.04), ("campo_tienda", 0.04), ("campo_capilla", 0.03),
+    ("pueblo_tortilleria", 0.04), ("pueblo_carniceria", 0.04), ("pueblo_miscelanea", 0.04), ("pueblo_cantina", 0.04),
+    ("tiendita", 0.04), ("fonda", 0.04), ("panaderia", 0.04),
+    ("pueblo_presidencia", 0.03), ("pueblo_escuelita", 0.03), ("pueblo_centro_salud", 0.03))]
+PUEBLO_MULTI = [{"factor": 0.04, "value": "imcraftprof:granja"}, {"factor": 0.04, "value": "imcraftprof:iglesia"},
+                {"factor": 0.03, "value": "imcraftprof:taller"}, {"factor": 0.05, "value": "imcraftprof:pueblo_mercado"}]
 METRO = [{"factor": f, "value": "imcraftprof:" + k} for k, f in (
     ("departamentos", 0.30), ("oficinas", 0.24), ("banco", 0.10), ("policia", 0.10), ("hospital_chico", 0.08),
     ("armas", 0.04), ("bar", 0.08), ("farmacia", 0.08), ("libreria", 0.06), ("videoclub", 0.05), ("ferreteria", 0.06),
@@ -275,6 +272,8 @@ for name, b1, bm in (("citystyle_imcraft_pueblo", PUEBLO, PUEBLO_MULTI), ("citys
     st = json.loads(json.dumps(base))
     st["selectors"]["buildings"] = b1
     st["selectors"]["multibuildings"] = bm
+    if name.endswith("pueblo"):
+        st["buildingsettings"] = dict(st.get("buildingsettings", {}), buildingchance=0.85)   # pueblo apretado
     json.dump(st, open(os.path.join(out_dir, name + ".json"), "w"), indent=1)
 
 for rel in ("lostcities/lostcities/citystyles/citystyle_common.json", "lcmt/lostcities/citystyles/citystyle_common.json"):
