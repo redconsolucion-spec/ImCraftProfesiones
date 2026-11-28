@@ -1,0 +1,48 @@
+name: Inspeccionar un mod
+on:
+  workflow_dispatch:
+    inputs:
+      query:
+        description: "Nombre a buscar en Modrinth"
+        required: true
+      slugs:
+        description: "Slugs a probar (separados por coma)"
+        required: false
+jobs:
+  mod:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - name: Bajar y revisar
+        env:
+          Q: ${{ inputs.query }}
+          SLUGS: ${{ inputs.slugs }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse
+          UA={"User-Agent":"imcraftprof-inspect/1.0"}
+          def get(u): return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read()
+          F="?loaders="+urllib.parse.quote('["forge"]')+"&game_versions="+urllib.parse.quote('["1.20.1"]')
+          cands=[s for s in os.environ.get("SLUGS","").split(",") if s]
+          facets=urllib.parse.quote('[["categories:forge"],["versions:1.20.1"]]')
+          hits=json.loads(get("https://api.modrinth.com/v2/search?query="+urllib.parse.quote(os.environ["Q"])+"&facets="+facets+"&limit=8"))["hits"]
+          for h in hits: print("RESULTADO", h["slug"], "|", h["title"], "|", h["description"][:120])
+          cands += [h["slug"] for h in hits]
+          for slug in cands:
+              try: vs=json.loads(get("https://api.modrinth.com/v2/project/"+slug+"/version"+F))
+              except Exception as e: print("no", slug, e); continue
+              if not vs: continue
+              v=vs[0]; f=[x for x in v["files"] if x["primary"]][0]
+              print("BAJADO", slug, v["version_number"], f["filename"])
+              print("DEPENDENCIAS", json.dumps(v.get("dependencies")))
+              open("mod.jar","wb").write(get(f["url"])); break
+          PY
+          mkdir x && cd x && unzip -q ../mod.jar
+          echo "===== mods.toml"; cat META-INF/mods.toml
+          echo "===== namespaces"; ls assets data 2>/dev/null
+          echo "===== entidades (lang)"; for f in assets/*/lang/en_us.json; do python3 -c "import json,sys;d=json.load(open('$f'));[print(k,'=',v) for k,v in d.items() if k.startswith('entity.') or k.startswith('item.') and ('heli' in k or 'plane' in k or 'jet' in k or 'craft' in k or 'vehicle' in k)]" | head -120; done
+          echo "===== geo"; find assets -path "*geo*" | head -80
+          echo "===== clases de entidad"; find . -name "*.class" | grep -iE "entity" | head -80
+          echo "===== mixins"; ls *.mixins.json 2>/dev/null; cat *.mixins.json 2>/dev/null | head -60
+          echo "===== tamaño"; ls -la ../mod.jar
