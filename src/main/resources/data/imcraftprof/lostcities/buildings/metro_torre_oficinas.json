@@ -165,51 +165,65 @@
    },
    {
     "char": "k",
-    "block": "refurbished_furniture:birch_desk[facing=north,left=false,right=true]"
+    "block": "refurbished_furniture:birch_desk[facing=north,left=false,right=false]"
    },
    {
     "char": "l",
-    "block": "refurbished_furniture:birch_desk[facing=north,left=true,right=false]"
+    "block": "refurbished_furniture:birch_desk[facing=north,left=false,right=true]"
    },
    {
     "char": "m",
-    "block": "refurbished_furniture:computer[facing=north,powered=false]"
+    "block": "refurbished_furniture:birch_desk[facing=north,left=true,right=false]"
    },
    {
     "char": "n",
-    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+    "block": "refurbished_furniture:computer[facing=north,powered=false]"
    },
    {
     "char": "o",
-    "block": "refurbished_furniture:white_kitchen_cabinetry[facing=north,shape=default]"
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
    },
    {
     "char": "p",
+    "block": "refurbished_furniture:white_kitchen_cabinetry[facing=north,shape=default]"
+   },
+   {
+    "char": "q",
     "block": "imcraftprof:cajas_carton[facing=west,cantidad=3,carga=lleno]",
     "loot": "imcraftprof:lc_casa_bodega"
    },
    {
-    "char": "q",
+    "char": "r",
     "block": "imcraftprof:anaquel_metalico[half=lower,facing=north,carga=lleno]",
     "loot": "imcraftprof:lc_casa_oficina"
    },
    {
-    "char": "r",
-    "block": "imcraftprof:taquilla_personal[half=lower,facing=west,open=false]",
-    "loot": "imcraftprof:lc_casa_oficina"
-   },
-   {
     "char": "s",
-    "block": "refurbished_furniture:white_kitchen_drawer[facing=north,open=false]",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=1,carga=lleno]",
     "loot": "imcraftprof:lc_casa_oficina"
    },
    {
     "char": "t",
-    "block": "refurbished_furniture:white_kitchen_drawer[facing=south,open=false]",
+    "block": "imcraftprof:taquilla_personal[half=lower,facing=west,open=false]",
     "loot": "imcraftprof:lc_casa_oficina"
    },
    {
     "char": "u",
+    "block": "refurbished_furniture:birch_storage_cabinet[facing=north,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "v",
+    "block": "refurbished_furniture:white_kitchen_drawer[facing=north,open=false]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "w",
+    "block": "refurbished_furniture:white_kitchen_drawer[facing=south,open=false]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "x",
     "block": "refurbished_furniture:white_kitchen_drawer[facing=west,open=false]",
     "loot": "imcraftprof:lc_casa_oficina"
    }

@@ -1157,6 +1157,16 @@ class Furnisher:
         kind = self.lv.kinds.get(self.lv.room.get((x, z)))
         if kind in ("oficina", "clinico", "especial") and (x + z) % 2 == 0:
             self.put(x, y + 1, z, rf("computer", facing=f, powered="false"))
+        elif kind in ("oficina", "clinico", "especial"):
+            # escritorio sin computadora: algo con botín de oficina (cajonera, caja de papeles encima o gabinete)
+            loot = self.loot("D", x, z) or cond_id("casa/oficina")
+            pick = (x * 7 + z * 3 + y) % 3
+            if pick == 0:
+                self.put(x, y, z, rf(f"{self.st['kcolor']}_kitchen_drawer", facing=f, open="false"), loot)
+            elif pick == 1:
+                self.put(x, y + 1, z, st("imcraftprof:cajas_carton", facing=f, cantidad=1, carga="lleno"), loot)
+            else:
+                self.put(x, y, z, rf(f"{self.st['wood']}_storage_cabinet", facing=f, hinge="left", open="false"), loot)
 
     def f_p(self, x, y, z, front):  # pupitre: escritorio + silla mirando al pizarrón
         boards = [(bx, bz) for (bx, bz), (c, _) in self.codes.items() if c == "y"]

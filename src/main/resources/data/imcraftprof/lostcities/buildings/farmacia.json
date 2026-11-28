@@ -185,21 +185,26 @@
    },
    {
     "char": "p",
+    "block": "imcraftprof:cajas_carton[facing=west,cantidad=1,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "q",
     "block": "imcraftprof:anaquel_metalico[half=lower,facing=east,carga=lleno]",
     "loot": "imcraftprof:lc_edificio_hospital_farmacia"
    },
    {
-    "char": "q",
+    "char": "r",
     "block": "imcraftprof:anaquel_metalico[half=lower,facing=north,carga=lleno]",
     "loot": "imcraftprof:lc_edificio_hospital_farmacia"
    },
    {
-    "char": "r",
+    "char": "s",
     "block": "imcraftprof:anaquel_metalico[half=lower,facing=south,carga=lleno]",
     "loot": "imcraftprof:lc_edificio_hospital_farmacia"
    },
    {
-    "char": "s",
+    "char": "t",
     "block": "refurbished_furniture:white_kitchen_drawer[facing=south,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital_farmacia"
    }

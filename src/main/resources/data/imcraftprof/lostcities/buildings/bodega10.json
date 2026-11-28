@@ -205,11 +205,16 @@
    },
    {
     "char": "t",
-    "block": "minecraft:chest[facing=south,type=single]",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=1,carga=lleno]",
     "loot": "imcraftprof:lc_casa_oficina"
    },
    {
     "char": "u",
+    "block": "minecraft:chest[facing=south,type=single]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "v",
     "block": "imcraftprof:anaquel_metalico[half=lower,facing=east,carga=lleno]",
     "loot": "imcraftprof:lc_edificio_ferreteria"
    }

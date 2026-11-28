@@ -201,31 +201,41 @@
    },
    {
     "char": "t",
-    "block": "imcraftprof:taquilla_personal[half=lower,facing=west,open=false]",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=1,carga=lleno]",
     "loot": "imcraftprof:lc_casa_oficina"
    },
    {
     "char": "u",
-    "block": "minecraft:chest[facing=north,type=single]",
+    "block": "imcraftprof:taquilla_personal[half=lower,facing=west,open=false]",
     "loot": "imcraftprof:lc_casa_oficina"
    },
    {
     "char": "v",
-    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=south,hinge=left,open=false]",
+    "block": "minecraft:chest[facing=north,type=single]",
     "loot": "imcraftprof:lc_casa_oficina"
    },
    {
     "char": "w",
-    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=south,hinge=right,open=false]",
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=north,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_oficina"
    },
    {
     "char": "x",
-    "block": "refurbished_furniture:white_kitchen_drawer[facing=north,open=false]",
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=south,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_oficina"
    },
    {
     "char": "y",
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=south,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "z",
+    "block": "refurbished_furniture:white_kitchen_drawer[facing=north,open=false]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "0",
     "block": "minecraft:barrel[facing=east,open=false]",
     "loot": "imcraftprof:lc_poner_steelhold_reinforced_safe_casa_armeria"
    }

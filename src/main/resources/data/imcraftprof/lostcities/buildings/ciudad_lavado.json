@@ -157,26 +157,27 @@
    },
    {
     "char": "i",
-    "block": "refurbished_furniture:spruce_desk[facing=east,left=false,right=false]"
-   },
-   {
-    "char": "j",
     "block": "refurbished_furniture:white_kitchen_cabinetry[facing=south,shape=default]"
    },
    {
-    "char": "k",
+    "char": "j",
     "block": "imcraftprof:anaquel_metalico[half=lower,facing=west,carga=lleno]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "l",
+    "char": "k",
     "block": "imcraftprof:cajas_carton[facing=north,cantidad=1,carga=lleno]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "m",
+    "char": "l",
     "block": "imcraftprof:cajas_carton[facing=north,cantidad=2,carga=lleno]",
     "loot": "imcraftprof:lc_casa_cochera"
+   },
+   {
+    "char": "m",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=east,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_oficina"
    }
   ]
  },

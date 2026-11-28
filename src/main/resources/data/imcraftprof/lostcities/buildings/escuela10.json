@@ -247,21 +247,26 @@
    },
    {
     "char": "4",
+    "block": "refurbished_furniture:oak_storage_cabinet[facing=north,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "5",
     "block": "minecraft:chest[facing=south,type=single]",
     "loot": "imcraftprof:lc_edificio_escuela"
    },
    {
-    "char": "5",
+    "char": "6",
     "block": "minecraft:chest[facing=west,type=single]",
     "loot": "imcraftprof:lc_edificio_escuela"
    },
    {
-    "char": "6",
+    "char": "7",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=east,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_escuela"
    },
    {
-    "char": "7",
+    "char": "8",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=east,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_escuela"
    }

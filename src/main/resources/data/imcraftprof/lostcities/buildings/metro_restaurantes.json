@@ -169,48 +169,67 @@
    },
    {
     "char": "l",
-    "block": "refurbished_furniture:birch_desk[facing=north,left=false,right=true]"
+    "block": "refurbished_furniture:birch_desk[facing=north,left=false,right=false]"
    },
    {
     "char": "m",
-    "block": "refurbished_furniture:birch_desk[facing=north,left=true,right=false]"
+    "block": "refurbished_furniture:birch_desk[facing=north,left=false,right=true]"
    },
    {
     "char": "n",
-    "block": "refurbished_furniture:birch_table[north=false,east=false,south=false,west=false]"
+    "block": "refurbished_furniture:birch_desk[facing=north,left=true,right=false]"
    },
    {
     "char": "o",
-    "block": "refurbished_furniture:computer[facing=north,powered=false]"
+    "block": "refurbished_furniture:birch_table[north=false,east=false,south=false,west=false]"
    },
    {
     "char": "p",
-    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+    "block": "refurbished_furniture:computer[facing=north,powered=false]"
    },
    {
     "char": "q",
-    "block": "refurbished_furniture:light_stove[facing=south,open=false]"
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
    },
    {
     "char": "r",
-    "block": "refurbished_furniture:white_basin[facing=south]"
+    "block": "refurbished_furniture:light_stove[facing=south,open=false]"
    },
    {
     "char": "s",
-    "block": "refurbished_furniture:white_toilet[facing=south]"
+    "block": "refurbished_furniture:white_basin[facing=south]"
    },
    {
     "char": "t",
+    "block": "refurbished_furniture:white_toilet[facing=south]"
+   },
+   {
+    "char": "u",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=1,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "v",
     "block": "imcraftprof:taquilla_personal[half=lower,facing=west,open=false]",
     "loot": "imcraftprof:lc_casa_oficina"
    },
    {
-    "char": "u",
+    "char": "w",
+    "block": "refurbished_furniture:birch_storage_cabinet[facing=north,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "x",
+    "block": "refurbished_furniture:white_kitchen_drawer[facing=north,open=false]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "y",
     "block": "refurbished_furniture:light_freezer[facing=south,open=false]",
     "loot": "imcraftprof:lc_edificio_supermercado_refri"
    },
    {
-    "char": "v",
+    "char": "z",
     "block": "refurbished_furniture:light_fridge[facing=south,open=false]",
     "loot": "imcraftprof:lc_edificio_supermercado_refri"
    }

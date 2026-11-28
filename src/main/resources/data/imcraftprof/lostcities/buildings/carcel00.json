@@ -245,55 +245,69 @@
    },
    {
     "char": "4",
-    "block": "refurbished_furniture:spruce_desk[facing=north,left=false,right=true]"
+    "block": "refurbished_furniture:spruce_desk[facing=north,left=false,right=false]"
    },
    {
     "char": "5",
-    "block": "refurbished_furniture:spruce_desk[facing=north,left=true,right=false]"
+    "block": "refurbished_furniture:spruce_desk[facing=north,left=false,right=true]"
    },
    {
     "char": "6",
-    "block": "refurbished_furniture:spruce_table[north=false,east=false,south=false,west=true]"
+    "block": "refurbished_furniture:spruce_desk[facing=north,left=true,right=false]"
    },
    {
     "char": "7",
-    "block": "refurbished_furniture:spruce_table[north=false,east=true,south=false,west=false]"
+    "block": "refurbished_furniture:spruce_table[north=false,east=false,south=false,west=true]"
    },
    {
     "char": "8",
-    "block": "refurbished_furniture:spruce_table[north=false,east=true,south=false,west=true]"
+    "block": "refurbished_furniture:spruce_table[north=false,east=true,south=false,west=false]"
    },
    {
     "char": "9",
-    "block": "refurbished_furniture:white_toilet[facing=north]"
+    "block": "refurbished_furniture:spruce_table[north=false,east=true,south=false,west=true]"
    },
    {
     "char": "!",
+    "block": "refurbished_furniture:white_toilet[facing=north]"
+   },
+   {
+    "char": "$",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=1,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "%",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=north,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "&",
     "block": "imcraftprof:taquilla_militar[half=lower,facing=north,open=false]",
     "loot": "imcraftprof:lc_edificio_carcel"
    },
    {
-    "char": "$",
+    "char": "(",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=east,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital"
    },
    {
-    "char": "%",
+    "char": ")",
     "block": "refurbished_furniture:spruce_storage_cabinet[facing=east,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_hospital"
    },
    {
-    "char": "&",
+    "char": "*",
     "block": "imcraftprof:caja_militar[facing=west,open=false]",
     "loot": "imcraftprof:lc_edificio_policia_armeria"
    },
    {
-    "char": "(",
+    "char": "+",
     "block": "imcraftprof:caja_municion[facing=west,open=false]",
     "loot": "imcraftprof:lc_edificio_policia_armeria"
    },
    {
-    "char": ")",
+    "char": ",",
     "block": "minecraft:barrel[facing=south,open=false]",
     "loot": "imcraftprof:lc_poner_tacz_gun_display_case_edificio_policia_armeria"
    }

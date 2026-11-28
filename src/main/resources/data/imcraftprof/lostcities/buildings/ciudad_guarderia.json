@@ -153,15 +153,16 @@
    },
    {
     "char": "h",
-    "block": "refurbished_furniture:spruce_desk[facing=east,left=false,right=false]"
-   },
-   {
-    "char": "i",
     "block": "refurbished_furniture:spruce_table[north=false,east=false,south=false,west=false]"
    },
    {
-    "char": "j",
+    "char": "i",
     "block": "minecraft:chest[facing=north,type=single]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "j",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=east,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_oficina"
    },
    {

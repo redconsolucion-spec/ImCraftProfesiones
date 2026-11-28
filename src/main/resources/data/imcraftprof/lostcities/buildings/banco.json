@@ -137,19 +137,20 @@
    },
    {
     "char": "d",
-    "block": "refurbished_furniture:dark_oak_desk[facing=west,left=false,right=false]"
-   },
-   {
-    "char": "e",
     "block": "refurbished_furniture:white_kitchen_cabinetry[facing=south,shape=default]"
    },
    {
-    "char": "f",
+    "char": "e",
     "block": "refurbished_furniture:white_kitchen_drawer[facing=south,open=false]"
    },
    {
-    "char": "g",
+    "char": "f",
     "block": "refurbished_furniture:dark_oak_crate[open=false]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "g",
+    "block": "refurbished_furniture:white_kitchen_drawer[facing=west,open=false]",
     "loot": "imcraftprof:lc_casa_oficina"
    },
    {

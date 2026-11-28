@@ -243,16 +243,21 @@
    },
    {
     "char": "3",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=1,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "4",
     "block": "refurbished_furniture:red_kitchen_storage_cabinet[facing=west,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_bomberos"
    },
    {
-    "char": "4",
+    "char": "5",
     "block": "minecraft:barrel[facing=north,open=false]",
     "loot": "imcraftprof:lc_poner_cfm_fridge_light_casa_cocina"
    },
    {
-    "char": "5",
+    "char": "6",
     "block": "minecraft:barrel[facing=east,open=false]",
     "loot": "imcraftprof:lc_poner_steelhold_reinforced_safe_casa_cochera"
    }
