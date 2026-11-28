@@ -1,0 +1,79 @@
+name: Inspeccionar mods de decoración
+on:
+  workflow_dispatch:
+    inputs:
+      mods:
+        description: "Lista: busqueda=archivo_esperado;... (Modrinth). 'curse:nombre:pid:fid' para CurseForge"
+        required: true
+jobs:
+  mods:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bajar y revisar
+        env:
+          MODS: ${{ inputs.mods }}
+        run: |
+          mkdir -p out
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse, zipfile, io, re
+          UA={"User-Agent":"imcraftprof-inspect/1.0"}
+          def get(u): return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=90).read()
+          F="?loaders="+urllib.parse.quote('["forge"]')+"&game_versions="+urllib.parse.quote('["1.20.1"]')
+          facets=urllib.parse.quote('[["categories:forge"],["versions:1.20.1"]]')
+          for item in [x for x in os.environ["MODS"].split(";") if x.strip()]:
+              q, _, want = item.partition("=")
+              data=None
+              if q.startswith("curse:"):
+                  _, name, pid, fid = q.split(":")
+                  try:
+                      data=get(f"https://cursemaven.com/curse/maven/{name}-{pid}/{fid}/{name}-{pid}-{fid}.jar"); label=name
+                  except Exception as e: print("#### NO", q, e); continue
+              else:
+                  hits=json.loads(get("https://api.modrinth.com/v2/search?query="+urllib.parse.quote(q)+"&facets="+facets+"&limit=5"))["hits"]
+                  print("#### BUSQUEDA", q, "->", [h["slug"] for h in hits])
+                  for h in hits:
+                      try: vs=json.loads(get("https://api.modrinth.com/v2/project/"+h["slug"]+"/version"+F))
+                      except Exception: continue
+                      pick=None
+                      for v in vs:
+                          for f in v["files"]:
+                              if want and want.lower() in f["filename"].lower(): pick=(v,f)
+                      if not pick and vs and not want: pick=(vs[0],[f for f in vs[0]["files"] if f["primary"]][0])
+                      if pick:
+                          v,f=pick; data=get(f["url"]); label=h["slug"]; print("#### BAJADO", h["slug"], f["filename"]); break
+              if not data: print("#### NO ENCONTRADO", q); continue
+              z=zipfile.ZipFile(io.BytesIO(data))
+              names=z.namelist()
+              ns=sorted({n.split("/")[1] for n in names if n.startswith("assets/") and n.count("/")>1})
+              print("#### MOD", label, "namespaces", ns)
+              lang={}
+              for n in names:
+                  if re.match(r"assets/[^/]+/lang/en_us.json$", n):
+                      try: lang.update(json.loads(z.read(n).decode("utf-8","ignore")))
+                      except Exception: pass
+              states=[n for n in names if re.match(r"assets/[^/]+/blockstates/.+\.json$", n)]
+              print("#### BLOQUES", len(states))
+              rows=[]
+              for n in states:
+                  nsp=n.split("/")[1]; bid=n.split("/")[-1][:-5]
+                  try: st=json.loads(z.read(n))
+                  except Exception: st={}
+                  keys=set()
+                  for k in (st.get("variants") or {}).keys():
+                      for kv in k.split(","):
+                          if "=" in kv: keys.add(kv.split("=")[0])
+                  if "multipart" in st: keys.add("multipart")
+                  rows.append(f"{nsp}:{bid} | {lang.get(f'block.{nsp}.{bid}','')} | {','.join(sorted(keys))}")
+              for r in rows: print(r)
+              wg=[n for n in names if re.search(r"(biome_modifier|placed_feature|configured_feature|structure_set|structure/)", n) and n.endswith(".json")]
+              print("#### MUNDO", len(wg)); [print(n) for n in wg[:80]]
+              os.makedirs(f"out/{label}", exist_ok=True)
+              for n in names:
+                  if re.match(r"assets/[^/]+/(blockstates|models/block|textures/block|lang/en_us)", n) or re.match(r"data/[^/]+/forge/biome_modifier", n):
+                      p=os.path.join("out",label,n); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,"wb").write(z.read(n))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: decoracion
+          path: out
+          retention-days: 3
