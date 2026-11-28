@@ -201,8 +201,12 @@ METRO_MULTI = [{"factor": f, "value": "imcraftprof:" + k} for k, f in (
     ("hospital_grande", 0.12), ("supermercado", 0.10), ("carcel", 0.05), ("escuela", 0.08), ("motel", 0.08), ("bodega", 0.10),
     ("vecindad", 0.12), ("bomberos", 0.07), ("gasolinera", 0.05), ("casa_moderna", 0.03), ("reten", 0.02), ("taller", 0.05),
     ("iglesia", 0.04), ("casa17", 0.03), ("casa04", 0.03))]
-base = json.load(open(os.path.join(D, "lostcities", "lostcities", "citystyles", "citystyle_common.json")))
-out_dir = os.path.join(D, "lostcities", "lostcities", "citystyles")   # junto al común: así hereda bien citystyle_config
+# Base: el común de Modern Tweaks (completo, sin "inherit", así no se mezclan listas de edificios).
+# "style" es obligatorio: es la paleta de bloques (sin él Lost Cities truena en createPalette).
+base = json.load(open(os.path.join(D, "lcmt", "lostcities", "citystyles", "citystyle_common.json")))
+base.pop("inherit", None)
+base["style"] = "lcmt:standard"
+out_dir = os.path.join(D, "lostcities", "lostcities", "citystyles")
 os.makedirs(out_dir, exist_ok=True)
 for name, b1, bm in (("citystyle_imcraft_pueblo", PUEBLO, PUEBLO_MULTI), ("citystyle_imcraft_metropoli", METRO, METRO_MULTI)):
     st = json.loads(json.dumps(base))
