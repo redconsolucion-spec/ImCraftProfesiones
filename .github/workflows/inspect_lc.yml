@@ -18,14 +18,9 @@ jobs:
           print("LC", v["version_number"]); open("lc.jar","wb").write(get(f["url"]))
           PY
           mkdir x && cd x && unzip -q ../lc.jar
-          for f in data/lostcities/lostcities/citystyles/*.json; do echo "--- $f"; head -c 400 $f; echo; done
-          ls data/lostcities/lostcities/styles/
-          python3 - <<'PY2'
-          import json, urllib.request, urllib.parse
-          UA={"User-Agent":"imcraftprof-inspect/1.0"}
-          def get(u): return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read()
-          F="?loaders="+urllib.parse.quote('["forge"]')+"&game_versions="+urllib.parse.quote('["1.20.1"]')
-          vs=json.loads(get("https://api.modrinth.com/v2/project/lost-cities-modern-tweaks/version"+F))
-          v=vs[0]; f=[x for x in v["files"] if x["primary"]][0]; print("LCMT", v["version_number"]); open("../lcmt.jar","wb").write(get(f["url"]))
-          PY2
-          mkdir ../y && cd ../y && unzip -q ../lcmt.jar && ls data/*/lostcities/styles/ data/*/lostcities/citystyles/ && for f in data/*/lostcities/citystyles/*.json data/*/lostcities/worldstyles/*.json; do echo "--- $f"; head -c 300 $f; echo; done
+          echo "===== API"; for c in $(find mcjty/lostcities/api -name "*.class"); do javap -p $c | grep -i "city\|radius\|center"; done
+          echo "===== City"; javap -p mcjty/lostcities/worldgen/lost/City.class
+          echo "===== cityinfo classes"; grep -rl "getCityRadius" --include=*.class . | head
+          for c in $(grep -rl "getCityRadius" --include=*.class mcjty | head -8); do echo "## $c"; javap -p $c | grep -i "radius\|center\|style\|class "; done
+          echo "===== impl getCityRadius"; for c in $(grep -rl "getCityRadius" --include=*.class mcjty | head -8); do javap -c -p $c | awk '/getCityRadius\(\)|getCityInfo\(\)/{p=1} p{print} p&&/^$/{p=0}' | grep -E "invoke|getfield|^  [a-z]" | head -40; done
+          echo "===== City code"; javap -c -p mcjty/lostcities/worldgen/lost/City.class | awk '/ getCityFactor|getCityStyle\(|getCityStyleInt/{p=1} p{print} p&&/^$/{p=0}' | grep -E "invoke|getstatic|^  [a-z]|bipush|sipush" | head -120
