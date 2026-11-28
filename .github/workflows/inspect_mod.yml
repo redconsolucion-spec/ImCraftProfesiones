@@ -29,6 +29,11 @@ jobs:
           hits=json.loads(get("https://api.modrinth.com/v2/search?query="+urllib.parse.quote(os.environ["Q"])+"&facets="+facets+"&limit=8"))["hits"]
           for h in hits: print("RESULTADO", h["slug"], "|", h["title"], "|", h["description"][:120])
           cands += [h["slug"] for h in hits]
+          for slug in list(cands):
+              if slug.startswith("curse:"):
+                  _, name, pid, fid = slug.split(":")
+                  u=f"https://cursemaven.com/curse/maven/{name}-{pid}/{fid}/{name}-{pid}-{fid}.jar"
+                  open("mod.jar","wb").write(get(u)); print("BAJADO", u); cands=[]; break
           for slug in cands:
               try: vs=json.loads(get("https://api.modrinth.com/v2/project/"+slug+"/version"+F))
               except Exception as e: print("no", slug, e); continue
