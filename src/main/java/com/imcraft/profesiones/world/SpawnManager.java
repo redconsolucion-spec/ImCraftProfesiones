@@ -150,15 +150,22 @@ public final class SpawnManager {
         int wanted = Math.max(1, s.ciudades_inicio);
         int minDist = Math.max(64, s.distancia_entre_ciudades);
         BlockPos spawn = level.getSharedSpawnPos();
-        // ciudades y pueblos; las metrópolis no se ofrecen (se descubren jugando)
-        List<WorldMap.City> pool = new ArrayList<>();
-        for (WorldMap.City c : map.cities) if (c.chunks() < s.mapa_metropoli_chunks) pool.add(c);
-        pool.addAll(map.towns);
-        pool.sort((a, b) -> Long.compare(dist2(a, spawn), dist2(b, spawn)));
-        List<String> names = new ArrayList<>(s.nombres_ciudades == null ? List.of() : s.nombres_ciudades);
-        Collections.shuffle(names, new Random(level.getSeed()));
+        // ciudades y pueblos; las metrópolis no se ofrecen (se descubren jugando). Tipo y nombre salen del centro de
+        // Lost Cities, igual que los avisos al caminar y los edificios.
+        record Cand(WorldMap.City c, CityNames.Place place) {}
+        List<Cand> pool = new ArrayList<>();
+        java.util.Set<Long> seen = new java.util.HashSet<>();
+        List<WorldMap.City> all = new ArrayList<>(map.cities);
+        all.addAll(map.towns);
+        for (WorldMap.City c : all) {
+            CityNames.Place pl = CityNames.near(level, c.centerX(), c.centerZ());
+            if (pl != null && (pl.zone() == Zones.Zone.METROPOLI || !seen.add(pl.key()))) continue;
+            pool.add(new Cand(c, pl));
+        }
+        pool.sort((a, b) -> Long.compare(dist2(a.c(), spawn), dist2(b.c(), spawn)));
         for (int pass = 0; pass < 2 && data.cities.size() < wanted; pass++) {
-            for (WorldMap.City c : pool) {
+            for (Cand cand : pool) {
+                WorldMap.City c = cand.c();
                 if (data.cities.size() >= wanted) break;
                 int bx = c.centerX(), bz = c.centerZ();
                 if (!WorldMap.inside(map, bx, bz, 48)) continue;
@@ -172,9 +179,10 @@ public final class SpawnManager {
                     }
                 }
                 if (!far) continue;
-                String size = c.chunks() < s.mapa_ciudad_min_chunks ? SIZE_TEXT[2] : SIZE_TEXT[1];
-                int index = data.cities.size();
-                String name = index < names.size() ? names.get(index) : "Ciudad " + (index + 1);
+                CityNames.Place pl = cand.place();
+                boolean town = pl != null ? pl.zone() == Zones.Zone.PUEBLO : c.chunks() < s.mapa_ciudad_min_chunks;
+                String size = town ? SIZE_TEXT[2] : SIZE_TEXT[1];
+                String name = pl != null ? pl.name() : "Ciudad " + (data.cities.size() + 1);
                 data.cities.add(new SpawnData.City(name, bx, bz, size));
             }
         }

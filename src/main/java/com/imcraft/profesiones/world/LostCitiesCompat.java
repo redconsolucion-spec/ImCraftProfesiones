@@ -18,7 +18,16 @@ public final class LostCitiesCompat {
     private static final Logger LOG = LoggerFactory.getLogger("imcraftprof/lostcities");
 
     /** Lo que nos interesa de un chunk. */
-    public record Chunk(boolean city, int floors, int cellars, String type, float radius) {
+    /**
+     * centerX/centerZ: chunk del centro de la ciudad a la que pertenece (NONE si no se sabe); style: estilo de ciudad.
+     */
+    public record Chunk(boolean city, int floors, int cellars, String type, float radius, int centerX, int centerZ, String style) {
+        public static final int NONE = Integer.MIN_VALUE;
+
+        public boolean hasCenter() {
+            return city && centerX != NONE;
+        }
+
         public boolean building() {
             return city && floors > 0;
         }
@@ -97,12 +106,30 @@ public final class LostCitiesCompat {
             int cellars = asInt(call(ci, "getNumCellars"), 0);
             Object type = call(ci, "getBuildingType");
             float radius = 0;
+            int cx = Chunk.NONE, cz = Chunk.NONE;
+            String style = "";
             if (city) {
                 Object cityInfo = call(ci, "getCityInfo");
-                Object r = cityInfo == null ? null : call(cityInfo, "getCityRadius");
-                if (r instanceof Number n) radius = n.floatValue();
+                if (cityInfo != null) {
+                    Object r = call(cityInfo, "getRadius");
+                    if (!(r instanceof Number)) r = call(cityInfo, "getCityRadius");
+                    if (r instanceof Number n) radius = n.floatValue();
+                    Object c = call(cityInfo, "getCenter");
+                    if (c != null) {
+                        Object x = call(c, "chunkX"), z = call(c, "chunkZ");
+                        if (x instanceof Number nx && z instanceof Number nz) {
+                            cx = nx.intValue();
+                            cz = nz.intValue();
+                        }
+                    }
+                }
+                Object st = call(ci, "getCityStyle");
+                if (st != null) {
+                    Object n = call(st, "getName");
+                    style = String.valueOf(n != null ? n : st);
+                }
             }
-            return new Chunk(city, floors, cellars, type == null ? "" : type.toString(), radius);
+            return new Chunk(city, floors, cellars, type == null ? "" : type.toString(), radius, cx, cz, style);
         } catch (java.lang.reflect.InvocationTargetException t) {
             // Lost Cities falló en ESTE chunk (p. ej. un estilo con error): se ignora solo este, la API sigue sirviendo
             chunkError(chunkX, chunkZ, t.getCause());

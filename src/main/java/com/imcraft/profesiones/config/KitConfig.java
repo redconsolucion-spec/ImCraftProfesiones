@@ -223,6 +223,10 @@ public final class KitConfig {
         public int ciudad_separacion = 700;
         /** Estilo por tamaño: radio menor que ciudad_radio_pueblo = pueblo (casas rurales); desde ciudad_radio_metropoli = metrópoli. */
         public boolean ciudad_estilos_por_tamano = true;
+        /** Aviso al entrar a un pueblo, ciudad o metrópoli (nombre en grande) y "Campo abierto" al salir. */
+        public boolean aviso_zonas = true;
+        /** Solo OP: radio, tipo y estilo de Lost Cities del chunk en la barra de acción (para pruebas). */
+        public boolean aviso_zonas_info_op = true;
         /** Botín según la zona: en pueblos se quita parte (y casi todas las armas); en metrópolis, una tirada extra. */
         public boolean botin_por_zona = true;
         public double botin_pueblo_menos = 0.35;

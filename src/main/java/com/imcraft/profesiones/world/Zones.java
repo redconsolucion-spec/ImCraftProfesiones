@@ -12,6 +12,12 @@ public final class Zones {
         if (!LostCitiesCompat.present()) return Zone.CAMPO;
         LostCitiesCompat.Chunk c = LostCitiesCompat.chunk(level, x >> 4, z >> 4);
         if (c == null || !c.city()) return Zone.CAMPO;
+        return of(c);
+    }
+
+    /** Zona de un chunk de Lost Cities ya consultado. */
+    public static Zone of(LostCitiesCompat.Chunk c) {
+        if (c == null || !c.city()) return Zone.CAMPO;
         KitConfig.Ajustes s = KitConfig.settings();
         float r = c.radius();
         if (r <= 0) return Zone.CIUDAD;

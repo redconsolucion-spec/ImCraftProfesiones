@@ -37,18 +37,20 @@ public final class MapCommand {
         src.sendSuccess(() -> Component.literal("Centro: " + d.cx + ", " + d.cz + ". Cerco a " + fmt(d.half) + " bloques del centro"
                 + (d.reach > d.half ? " (hasta " + fmt(d.reach) + " donde rodea lagos)" : "")
                 + "; borde " + WorldMap.BORDER_BEHIND + " bloques detrás."), false);
-        int metro = com.imcraft.profesiones.config.KitConfig.settings().mapa_metropoli_chunks;
         src.sendSuccess(() -> Component.literal("Ciudades dentro: " + d.cities.size() + " (y " + d.towns.size()
-                + " pueblos encontrados)").withStyle(ChatFormatting.YELLOW), false);
+                + " manchas chicas)").withStyle(ChatFormatting.YELLOW), false);
         int i = 1;
         for (WorldMap.City c : d.cities) {
             int w = c.maxX() - c.minX() + 1, h = c.maxZ() - c.minZ() + 1;
-            String kind = c.chunks() >= metro ? "Metrópoli" : "Ciudad";
-            String txt = "  " + (i++) + ". " + kind + " " + w + "×" + h + " bloques (" + c.chunks() + " chunks) en ";
+            CityNames.Place pl = CityNames.near(level, c.centerX(), c.centerZ());
+            String kind = pl == null ? "Ciudad" : pl.kind() + " " + pl.name() + " (radio " + Math.round(pl.radius()) + ")";
+            String txt = "  " + (i++) + ". " + kind + ", " + w + "×" + h + " bloques (" + c.chunks() + " chunks) en ";
             src.sendSuccess(() -> Component.literal(txt).append(tp(c.centerX(), c.centerZ())), false);
         }
         for (WorldMap.City c : d.towns) {
-            String txt = "  Pueblo (" + c.chunks() + " chunks) en ";
+            CityNames.Place pl = CityNames.near(level, c.centerX(), c.centerZ());
+            String kind = pl == null ? "Mancha chica" : pl.kind() + " " + pl.name() + " (radio " + Math.round(pl.radius()) + ")";
+            String txt = "  " + kind + ", " + c.chunks() + " chunks, en ";
             src.sendSuccess(() -> Component.literal(txt).append(tp(c.centerX(), c.centerZ())), false);
         }
         Map<String, int[]> count = new HashMap<>();      // {planeadas, puestas}
@@ -88,7 +90,9 @@ public final class MapCommand {
         cities.sort(java.util.Comparator.comparingDouble(c -> dist(pos, c.centerX(), c.centerZ())));
         for (int i = 0; i < Math.min(2, cities.size()); i++) {
             WorldMap.City c = cities.get(i);
-            src.sendSuccess(() -> Component.literal("  Ciudad (" + c.chunks() + " chunks) a " + (int) dist(pos, c.centerX(), c.centerZ())
+            CityNames.Place pl = CityNames.near(level, c.centerX(), c.centerZ());
+            String kind = pl == null ? "Ciudad" : pl.kind() + " " + pl.name();
+            src.sendSuccess(() -> Component.literal("  " + kind + " (" + c.chunks() + " chunks) a " + (int) dist(pos, c.centerX(), c.centerZ())
                     + " bloques: ").append(tp(c.centerX(), c.centerZ())), false);
         }
         for (String type : new String[]{"pueblito", "rancho", "base_militar", "puesto"}) {
