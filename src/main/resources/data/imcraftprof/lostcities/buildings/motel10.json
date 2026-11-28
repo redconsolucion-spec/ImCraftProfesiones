@@ -25,163 +25,203 @@
    },
    {
     "char": "B",
-    "block": "minecraft:coarse_dirt"
+    "block": "minecraft:blue_wool"
    },
    {
     "char": "C",
-    "block": "minecraft:composter"
+    "block": "minecraft:chain[axis=x]"
    },
    {
     "char": "D",
-    "block": "minecraft:cracked_stone_bricks"
+    "block": "minecraft:coarse_dirt"
    },
    {
     "char": "E",
-    "block": "minecraft:cut_sandstone"
+    "block": "minecraft:composter"
    },
    {
     "char": "F",
-    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+    "block": "minecraft:cracked_stone_bricks"
    },
    {
     "char": "G",
-    "block": "minecraft:flowering_azalea"
+    "block": "minecraft:cut_sandstone"
    },
    {
     "char": "H",
-    "block": "minecraft:glass"
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
    },
    {
     "char": "I",
-    "block": "minecraft:grass"
+    "block": "minecraft:flowering_azalea"
    },
    {
     "char": "J",
-    "block": "minecraft:grass_block[snowy=false]"
+    "block": "minecraft:glass"
    },
    {
     "char": "K",
-    "block": "minecraft:lantern[hanging=false]"
+    "block": "minecraft:grass"
    },
    {
     "char": "L",
-    "block": "minecraft:light_blue_concrete"
+    "block": "minecraft:grass_block[snowy=false]"
    },
    {
     "char": "M",
-    "block": "minecraft:oak_fence[north=false,south=false,west=true,east=true]"
+    "block": "minecraft:iron_bars[north=false,south=false,west=false,east=false]"
    },
    {
     "char": "N",
-    "block": "minecraft:oak_fence[north=true,south=true,west=false,east=false]"
+    "block": "minecraft:iron_bars[north=true,south=false,west=false,east=false]"
    },
    {
     "char": "O",
-    "block": "minecraft:oak_fence[north=true,south=true,west=true,east=false]"
+    "block": "minecraft:lantern[hanging=false]"
    },
    {
     "char": "P",
-    "block": "minecraft:oak_planks"
+    "block": "minecraft:light_blue_concrete"
    },
    {
     "char": "Q",
-    "block": "minecraft:polished_andesite"
+    "block": "minecraft:light_blue_wool"
    },
    {
     "char": "R",
-    "block": "minecraft:sandstone_stairs[facing=south,half=bottom]"
+    "block": "minecraft:lightning_rod[facing=up]"
    },
    {
     "char": "S",
-    "block": "minecraft:sea_lantern"
+    "block": "minecraft:oak_fence[north=false,south=false,west=false,east=false]"
    },
    {
     "char": "T",
-    "block": "minecraft:smooth_stone"
+    "block": "minecraft:oak_fence[north=false,south=false,west=false,east=true]"
    },
    {
     "char": "U",
-    "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
+    "block": "minecraft:oak_fence[north=false,south=false,west=true,east=false]"
    },
    {
     "char": "V",
-    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
+    "block": "minecraft:oak_fence[north=false,south=false,west=true,east=true]"
    },
    {
     "char": "W",
-    "block": "minecraft:stone_bricks"
+    "block": "minecraft:oak_fence[north=true,south=true,west=false,east=false]"
    },
    {
     "char": "X",
-    "block": "minecraft:warped_door[facing=east,half=lower,hinge=left]"
+    "block": "minecraft:oak_fence[north=true,south=true,west=true,east=false]"
    },
    {
     "char": "Y",
-    "block": "minecraft:warped_door[facing=east,half=upper,hinge=left]"
+    "block": "minecraft:oak_planks"
    },
    {
     "char": "Z",
-    "block": "minecraft:warped_door[facing=north,half=lower,hinge=left]"
+    "block": "minecraft:polished_andesite"
    },
    {
     "char": "a",
-    "block": "minecraft:warped_door[facing=north,half=upper,hinge=left]"
+    "block": "minecraft:sandstone_stairs[facing=south,half=bottom]"
    },
    {
     "char": "b",
-    "block": "minecraft:warped_door[facing=south,half=lower,hinge=left]"
+    "block": "minecraft:sea_lantern"
    },
    {
     "char": "c",
-    "block": "minecraft:warped_door[facing=south,half=upper,hinge=left]"
+    "block": "minecraft:smooth_stone"
    },
    {
     "char": "d",
-    "block": "minecraft:white_concrete"
+    "block": "minecraft:smooth_stone_slab[type=bottom]"
    },
    {
     "char": "e",
-    "block": "nfm:liquid_crystal_display_television[facing=east,mounted=false]"
+    "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
    },
    {
     "char": "f",
-    "block": "nfm:liquid_crystal_display_television[facing=north,mounted=false]"
+    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
    },
    {
     "char": "g",
-    "block": "nfm:sink_light[facing=east]"
+    "block": "minecraft:stone_bricks"
    },
    {
     "char": "h",
-    "block": "nfm:sink_light[facing=north]"
+    "block": "minecraft:warped_door[facing=east,half=lower,hinge=left]"
    },
    {
     "char": "i",
-    "block": "nfm:toilet_light[facing=north]"
+    "block": "minecraft:warped_door[facing=east,half=upper,hinge=left]"
    },
    {
     "char": "j",
-    "block": "refurbished_furniture:light_blue_kitchen_drawer[facing=east,open=false]"
+    "block": "minecraft:warped_door[facing=north,half=lower,hinge=left]"
    },
    {
     "char": "k",
-    "block": "refurbished_furniture:light_blue_kitchen_drawer[facing=north,open=false]"
+    "block": "minecraft:warped_door[facing=north,half=upper,hinge=left]"
    },
    {
     "char": "l",
-    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+    "block": "minecraft:warped_door[facing=south,half=lower,hinge=left]"
    },
    {
     "char": "m",
-    "block": "refurbished_furniture:oak_desk[facing=north,left=false,right=false]"
+    "block": "minecraft:warped_door[facing=south,half=upper,hinge=left]"
    },
    {
     "char": "n",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "o",
+    "block": "nfm:liquid_crystal_display_television[facing=east,mounted=false]"
+   },
+   {
+    "char": "p",
+    "block": "nfm:liquid_crystal_display_television[facing=north,mounted=false]"
+   },
+   {
+    "char": "q",
+    "block": "nfm:sink_light[facing=east]"
+   },
+   {
+    "char": "r",
+    "block": "nfm:sink_light[facing=north]"
+   },
+   {
+    "char": "s",
+    "block": "nfm:toilet_light[facing=north]"
+   },
+   {
+    "char": "t",
+    "block": "refurbished_furniture:light_blue_kitchen_drawer[facing=east,open=false]"
+   },
+   {
+    "char": "u",
+    "block": "refurbished_furniture:light_blue_kitchen_drawer[facing=north,open=false]"
+   },
+   {
+    "char": "v",
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+   },
+   {
+    "char": "w",
+    "block": "refurbished_furniture:oak_desk[facing=north,left=false,right=false]"
+   },
+   {
+    "char": "x",
     "block": "refurbished_furniture:oak_drawer[facing=east,left=false,right=false,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
    },
    {
-    "char": "o",
+    "char": "y",
     "block": "refurbished_furniture:oak_drawer[facing=north,left=false,right=false,open=false]",
     "loot": "imcraftprof:lc_casa_sala"
    }

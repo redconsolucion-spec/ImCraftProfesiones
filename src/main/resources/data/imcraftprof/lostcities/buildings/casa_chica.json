@@ -65,124 +65,144 @@
    },
    {
     "char": "L",
-    "block": "minecraft:lantern[hanging=false]"
+    "block": "minecraft:gray_concrete"
    },
    {
     "char": "M",
-    "block": "minecraft:oak_door[facing=east,half=lower,hinge=left]"
+    "block": "minecraft:iron_bars[north=false,south=false,west=false,east=false]"
    },
    {
     "char": "N",
-    "block": "minecraft:oak_door[facing=east,half=upper,hinge=left]"
+    "block": "minecraft:lantern[hanging=false]"
    },
    {
     "char": "O",
-    "block": "minecraft:oak_door[facing=south,half=lower,hinge=left]"
+    "block": "minecraft:oak_door[facing=east,half=lower,hinge=left]"
    },
    {
     "char": "P",
-    "block": "minecraft:oak_door[facing=south,half=upper,hinge=left]"
+    "block": "minecraft:oak_door[facing=east,half=upper,hinge=left]"
    },
    {
     "char": "Q",
-    "block": "minecraft:oak_planks"
+    "block": "minecraft:oak_door[facing=south,half=lower,hinge=left]"
    },
    {
     "char": "R",
-    "block": "minecraft:polished_andesite"
+    "block": "minecraft:oak_door[facing=south,half=upper,hinge=left]"
    },
    {
     "char": "S",
-    "block": "minecraft:potted_oak_sapling"
+    "block": "minecraft:oak_planks"
    },
    {
     "char": "T",
-    "block": "minecraft:red_bed[facing=east,part=foot]"
+    "block": "minecraft:polished_andesite"
    },
    {
     "char": "U",
-    "block": "minecraft:red_bed[facing=east,part=head]"
+    "block": "minecraft:potted_oak_sapling"
    },
    {
     "char": "V",
-    "block": "minecraft:red_bed[facing=west,part=foot]"
+    "block": "minecraft:potted_poppy"
    },
    {
     "char": "W",
-    "block": "minecraft:red_bed[facing=west,part=head]"
+    "block": "minecraft:potted_red_tulip"
    },
    {
     "char": "X",
-    "block": "minecraft:red_terracotta"
+    "block": "minecraft:red_bed[facing=east,part=foot]"
    },
    {
     "char": "Y",
-    "block": "minecraft:sea_lantern"
+    "block": "minecraft:red_bed[facing=east,part=head]"
    },
    {
     "char": "Z",
-    "block": "minecraft:smooth_stone"
+    "block": "minecraft:red_bed[facing=west,part=foot]"
    },
    {
     "char": "a",
-    "block": "minecraft:spruce_planks"
+    "block": "minecraft:red_bed[facing=west,part=head]"
    },
    {
     "char": "b",
-    "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
+    "block": "minecraft:red_terracotta"
    },
    {
     "char": "c",
-    "block": "minecraft:stone_bricks"
+    "block": "minecraft:sea_lantern"
    },
    {
     "char": "d",
-    "block": "minecraft:white_concrete"
+    "block": "minecraft:smooth_stone"
    },
    {
     "char": "e",
-    "block": "nfm:oven_light[facing=east]"
+    "block": "minecraft:smooth_stone_slab[type=bottom]"
    },
    {
     "char": "f",
-    "block": "nfm:sink_light[facing=south]"
+    "block": "minecraft:spruce_planks"
    },
    {
     "char": "g",
-    "block": "nfm:toilet_light[facing=south]"
+    "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
    },
    {
     "char": "h",
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "i",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "j",
+    "block": "nfm:oven_light[facing=east]"
+   },
+   {
+    "char": "k",
+    "block": "nfm:sink_light[facing=south]"
+   },
+   {
+    "char": "l",
+    "block": "nfm:toilet_light[facing=south]"
+   },
+   {
+    "char": "m",
     "block": "refurbished_furniture:white_kitchen_drawer[facing=east,open=false]",
     "loot": "imcraftprof:lc_casa_cocina"
    },
    {
-    "char": "i",
+    "char": "n",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=north,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_lavanderia"
    },
    {
-    "char": "j",
+    "char": "o",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=north,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_lavanderia"
    },
    {
-    "char": "k",
+    "char": "p",
     "block": "refurbished_furniture:oak_crate[open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "l",
+    "char": "q",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=north,hinge=left,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "m",
+    "char": "r",
     "block": "refurbished_furniture:oak_storage_cabinet[facing=north,hinge=right,open=false]",
     "loot": "imcraftprof:lc_casa_recamara"
    },
    {
-    "char": "n",
+    "char": "s",
     "block": "minecraft:barrel[facing=east,open=false]",
     "loot": "imcraftprof:lc_poner_cfm_fridge_light_casa_cocina"
    }

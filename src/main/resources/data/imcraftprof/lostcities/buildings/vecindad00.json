@@ -25,158 +25,174 @@
    },
    {
     "char": "B",
-    "block": "minecraft:coarse_dirt"
+    "block": "minecraft:black_concrete"
    },
    {
     "char": "C",
-    "block": "minecraft:composter"
+    "block": "minecraft:coarse_dirt"
    },
    {
     "char": "D",
-    "block": "minecraft:cracked_stone_bricks"
+    "block": "minecraft:composter"
    },
    {
     "char": "E",
-    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+    "block": "minecraft:cracked_stone_bricks"
    },
    {
     "char": "F",
-    "block": "minecraft:farmland[moisture=7]"
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
    },
    {
     "char": "G",
-    "block": "minecraft:flowering_azalea"
+    "block": "minecraft:farmland[moisture=7]"
    },
    {
     "char": "H",
-    "block": "minecraft:glass"
+    "block": "minecraft:flowering_azalea"
    },
    {
     "char": "I",
-    "block": "minecraft:grass"
+    "block": "minecraft:glass"
    },
    {
     "char": "J",
-    "block": "minecraft:grass_block[snowy=false]"
+    "block": "minecraft:grass"
    },
    {
     "char": "K",
-    "block": "minecraft:gravel"
+    "block": "minecraft:grass_block[snowy=false]"
    },
    {
     "char": "L",
-    "block": "minecraft:jungle_door[facing=north,half=lower,hinge=left]"
+    "block": "minecraft:gravel"
    },
    {
     "char": "M",
-    "block": "minecraft:jungle_door[facing=north,half=upper,hinge=left]"
+    "block": "minecraft:iron_bars[north=false,south=false,west=false,east=false]"
    },
    {
     "char": "N",
-    "block": "minecraft:jungle_door[facing=south,half=lower,hinge=left]"
+    "block": "minecraft:jungle_door[facing=north,half=lower,hinge=left]"
    },
    {
     "char": "O",
-    "block": "minecraft:jungle_door[facing=south,half=lower,hinge=right]"
+    "block": "minecraft:jungle_door[facing=north,half=upper,hinge=left]"
    },
    {
     "char": "P",
-    "block": "minecraft:jungle_door[facing=south,half=upper,hinge=left]"
+    "block": "minecraft:jungle_door[facing=south,half=lower,hinge=left]"
    },
    {
     "char": "Q",
-    "block": "minecraft:jungle_door[facing=south,half=upper,hinge=right]"
+    "block": "minecraft:jungle_door[facing=south,half=lower,hinge=right]"
    },
    {
     "char": "R",
-    "block": "minecraft:jungle_fence[north=true,south=true,west=false,east=false]"
+    "block": "minecraft:jungle_door[facing=south,half=upper,hinge=left]"
    },
    {
     "char": "S",
-    "block": "minecraft:jungle_fence[north=true,south=true,west=false,east=true]"
+    "block": "minecraft:jungle_door[facing=south,half=upper,hinge=right]"
    },
    {
     "char": "T",
-    "block": "minecraft:jungle_fence[north=true,south=true,west=true,east=false]"
+    "block": "minecraft:jungle_fence[north=true,south=true,west=false,east=false]"
    },
    {
     "char": "U",
-    "block": "minecraft:lantern[hanging=false]"
+    "block": "minecraft:jungle_fence[north=true,south=true,west=false,east=true]"
    },
    {
     "char": "V",
-    "block": "minecraft:light_blue_terracotta"
+    "block": "minecraft:jungle_fence[north=true,south=true,west=true,east=false]"
    },
    {
     "char": "W",
-    "block": "minecraft:pink_bed[facing=west,part=foot]"
+    "block": "minecraft:lantern[hanging=false]"
    },
    {
     "char": "X",
-    "block": "minecraft:pink_bed[facing=west,part=head]"
+    "block": "minecraft:light_blue_terracotta"
    },
    {
     "char": "Y",
-    "block": "minecraft:polished_andesite"
+    "block": "minecraft:lightning_rod[facing=up]"
    },
    {
     "char": "Z",
-    "block": "minecraft:sandstone_stairs[facing=south,half=bottom]"
+    "block": "minecraft:pink_bed[facing=west,part=foot]"
    },
    {
     "char": "a",
-    "block": "minecraft:sea_lantern"
+    "block": "minecraft:pink_bed[facing=west,part=head]"
    },
    {
     "char": "b",
-    "block": "minecraft:smooth_stone"
+    "block": "minecraft:polished_andesite"
    },
    {
     "char": "c",
-    "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
+    "block": "minecraft:sandstone_stairs[facing=south,half=bottom]"
    },
    {
     "char": "d",
-    "block": "minecraft:stone_bricks"
+    "block": "minecraft:sea_lantern"
    },
    {
     "char": "e",
-    "block": "minecraft:terracotta"
+    "block": "minecraft:smooth_stone"
    },
    {
     "char": "f",
-    "block": "minecraft:wheat[age=7]"
+    "block": "minecraft:smooth_stone_slab[type=bottom]"
    },
    {
     "char": "g",
-    "block": "minecraft:white_concrete"
+    "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
    },
    {
     "char": "h",
-    "block": "minecraft:white_terracotta"
+    "block": "minecraft:stone_bricks"
    },
    {
     "char": "i",
-    "block": "nfm:oven_light[facing=north]"
+    "block": "minecraft:terracotta"
    },
    {
     "char": "j",
-    "block": "nfm:oven_light[facing=south]"
+    "block": "minecraft:wheat[age=7]"
    },
    {
     "char": "k",
-    "block": "nfm:sink_light[facing=east]"
+    "block": "minecraft:white_concrete"
    },
    {
     "char": "l",
-    "block": "nfm:sink_light[facing=south]"
+    "block": "minecraft:white_terracotta"
    },
    {
     "char": "m",
-    "block": "nfm:toilet_light[facing=south]"
+    "block": "nfm:oven_light[facing=north]"
    },
    {
     "char": "n",
+    "block": "nfm:oven_light[facing=south]"
+   },
+   {
+    "char": "o",
+    "block": "nfm:sink_light[facing=east]"
+   },
+   {
+    "char": "p",
+    "block": "nfm:sink_light[facing=south]"
+   },
+   {
+    "char": "q",
+    "block": "nfm:toilet_light[facing=south]"
+   },
+   {
+    "char": "r",
     "block": "minecraft:chest[facing=west,type=single]",
     "loot": "imcraftprof:lc_casa_recamara"
    }

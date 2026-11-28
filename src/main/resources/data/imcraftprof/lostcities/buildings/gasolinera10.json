@@ -57,126 +57,142 @@
    },
    {
     "char": "J",
-    "block": "minecraft:coarse_dirt"
+    "block": "minecraft:black_concrete"
    },
    {
     "char": "K",
-    "block": "minecraft:composter"
+    "block": "minecraft:coarse_dirt"
    },
    {
     "char": "L",
-    "block": "minecraft:cracked_stone_bricks"
+    "block": "minecraft:composter"
    },
    {
     "char": "M",
-    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+    "block": "minecraft:cracked_stone_bricks"
    },
    {
     "char": "N",
-    "block": "minecraft:flowering_azalea"
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
    },
    {
     "char": "O",
-    "block": "minecraft:glass"
+    "block": "minecraft:flowering_azalea"
    },
    {
     "char": "P",
-    "block": "minecraft:grass"
+    "block": "minecraft:glass"
    },
    {
     "char": "Q",
-    "block": "minecraft:grass_block[snowy=false]"
+    "block": "minecraft:grass"
    },
    {
     "char": "R",
-    "block": "minecraft:gray_concrete"
+    "block": "minecraft:grass_block[snowy=false]"
    },
    {
     "char": "S",
-    "block": "minecraft:lantern[hanging=false]"
+    "block": "minecraft:gray_concrete"
    },
    {
     "char": "T",
-    "block": "minecraft:polished_andesite"
+    "block": "minecraft:iron_bars[north=false,south=false,west=false,east=false]"
    },
    {
     "char": "U",
-    "block": "minecraft:red_concrete"
+    "block": "minecraft:lantern[hanging=false]"
    },
    {
     "char": "V",
-    "block": "minecraft:sea_lantern"
+    "block": "minecraft:lightning_rod[facing=up]"
    },
    {
     "char": "W",
-    "block": "minecraft:smooth_stone"
+    "block": "minecraft:polished_andesite"
    },
    {
     "char": "X",
-    "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
+    "block": "minecraft:red_concrete"
    },
    {
     "char": "Y",
-    "block": "minecraft:stone_bricks"
+    "block": "minecraft:sea_lantern"
    },
    {
     "char": "Z",
-    "block": "nfm:sink_light[facing=north]"
+    "block": "minecraft:smooth_stone"
    },
    {
     "char": "a",
-    "block": "nfm:toilet_light[facing=south]"
+    "block": "minecraft:smooth_stone_slab[type=bottom]"
    },
    {
     "char": "b",
-    "block": "refurbished_furniture:light_electricity_generator[facing=north,powered=false]"
+    "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
    },
    {
     "char": "c",
-    "block": "refurbished_furniture:red_kitchen_drawer[facing=south,open=false]"
+    "block": "minecraft:stone_bricks"
    },
    {
     "char": "d",
+    "block": "nfm:sink_light[facing=north]"
+   },
+   {
+    "char": "e",
+    "block": "nfm:toilet_light[facing=south]"
+   },
+   {
+    "char": "f",
+    "block": "refurbished_furniture:light_electricity_generator[facing=north,powered=false]"
+   },
+   {
+    "char": "g",
+    "block": "refurbished_furniture:red_kitchen_drawer[facing=south,open=false]"
+   },
+   {
+    "char": "h",
     "block": "imcraftprof:cajas_carton[facing=east,cantidad=2,carga=lleno]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "e",
+    "char": "i",
     "block": "imcraftprof:cajas_carton[facing=south,cantidad=1,carga=lleno]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "f",
+    "char": "j",
     "block": "imcraftprof:cajas_carton[facing=south,cantidad=2,carga=lleno]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "g",
+    "char": "k",
     "block": "imcraftprof:cajas_carton[facing=south,cantidad=3,carga=lleno]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "h",
+    "char": "l",
     "block": "imcraftprof:cajas_carton[facing=west,cantidad=1,carga=lleno]",
     "loot": "imcraftprof:lc_casa_cochera"
    },
    {
-    "char": "i",
+    "char": "m",
     "block": "imcraftprof:anaquel_metalico[half=lower,facing=east,carga=lleno]",
     "loot": "imcraftprof:lc_edificio_gasolinera"
    },
    {
-    "char": "j",
+    "char": "n",
     "block": "minecraft:chest[facing=south,type=single]",
     "loot": "imcraftprof:lc_edificio_gasolinera"
    },
    {
-    "char": "k",
+    "char": "o",
     "block": "minecraft:barrel[facing=east,open=false]",
     "loot": "imcraftprof:lc_poner_cfm_fridge_light_edificio_supermercado_refri"
    },
    {
-    "char": "l",
+    "char": "p",
     "block": "minecraft:barrel[facing=north,open=false]",
     "loot": "imcraftprof:lc_poner_vehicle_restored_gas_pump_-"
    }

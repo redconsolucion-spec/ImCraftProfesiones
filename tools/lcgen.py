@@ -709,6 +709,8 @@ class Builder:
                 g.set(x, y + 1, z, st_(s["corner"] if self.corner(x, z) else s["stripe"]))
                 if self.corner(x, z):
                     g.set(x, y + 2, z, st_(s["light"]))
+        if self.s.roof is None and self.st.get("azotea_viva", True):
+            self.roof_details(roofed, y)
         if self.s.roof is not None:
             fl = self.s.plan.floors[self.s.roof]
             rl = Level(len(self.s.stories), fl, [y], y + 1, y + 2)
@@ -718,6 +720,105 @@ class Builder:
         for (x, z) in self.ladders:
             if (x, z) in roofed and g.name(x, y - 1, z) == "minecraft:ladder":
                 g.set(x, y, z, g.get(x, y - 1, z))
+
+    def roof_details(self, roofed, y):
+        """Azotea mexicana: tinacos, antenas, tendederos, tanque de gas, macetas, cuarto en obra negra y varillas.
+        Todo dentro del pretil, sin tapar la escotilla de la escalera. Sorteo fijo por edificio."""
+        import zlib
+        import random
+        g = self.g
+        r = random.Random(zlib.crc32(self.s.key.encode()))
+        inner = {(x, z) for (x, z) in roofed
+                 if all((x + dx, z + dz) in roofed for dx in (-1, 0, 1) for dz in (-1, 0, 1))}
+        inner -= {(x, z) for (x, z) in self.ladders}
+        inner -= {(x + dx, z + dz) for (x, z) in self.ladders for dx in (-1, 0, 1) for dz in (-1, 0, 1)}
+        used = set()
+        top = y + 1
+
+        def fits(cells, h=2):
+            return all(c in inner and c not in used for c in cells) and \
+                all(g.get(x, top + k, z) is None for (x, z) in cells for k in range(h))
+
+        def spot(w, d, h=2, tries=40):
+            cells = sorted(inner)
+            if not cells:
+                return None
+            for _ in range(tries):
+                x, z = r.choice(cells)
+                fp = [(x + i, z + j) for i in range(w) for j in range(d)]
+                if fits(fp, h):
+                    # un bloque de aire alrededor para poder pasar
+                    used.update((a + dx, b + dz) for (a, b) in fp for dx in (-1, 0, 1) for dz in (-1, 0, 1))
+                    return x, z
+            return None
+
+        # cuarto de azotea en obra negra (solo azoteas grandes): muros de block, sin techo, varillas en las esquinas
+        if len(inner) >= 60 and r.random() < 0.3:
+            p = spot(4, 4, 3)
+            if p:
+                x0, z0 = p
+                door = (x0 + 1 + r.randrange(2), z0)
+                for i in range(4):
+                    for j in range(4):
+                        if i in (0, 3) or j in (0, 3):
+                            for k in range(2):
+                                if (x0 + i, z0 + j) != door:
+                                    g.set(x0 + i, top + k, z0 + j, st("gray_concrete" if (i + j + k) % 3 else "stone_bricks"))
+                for (i, j) in ((0, 0), (3, 0), (0, 3), (3, 3)):
+                    g.set(x0 + i, top + 2, z0 + j, st("iron_bars"))
+                    g.set(x0 + i, top + 3, z0 + j, st("iron_bars"))
+        # tinacos (1 o 2): negros o blancos, 2x2 de 2 de alto con tapa
+        for _ in range(1 if len(inner) < 40 else 2):
+            if r.random() < 0.85:
+                p = spot(2, 2, 3)
+                if p:
+                    col = "black" if r.random() < 0.6 else "white"
+                    for i in range(2):
+                        for j in range(2):
+                            g.set(p[0] + i, top, p[1] + j, st(f"{col}_concrete"))
+                            g.set(p[0] + i, top + 1, p[1] + j, st(f"{col}_concrete"))
+                            g.set(p[0] + i, top + 2, p[1] + j, st("smooth_stone_slab", type="bottom"))
+        # tendedero: dos postes y cadena, con ropa colgando
+        if r.random() < 0.45:
+            p = spot(5, 1, 3)
+            if p:
+                x0, z0 = p
+                for x in (x0, x0 + 4):
+                    g.set(x, top, z0, st("oak_fence"))
+                    g.set(x, top + 1, z0, st("oak_fence"))
+                for x in range(x0 + 1, x0 + 4):
+                    g.set(x, top + 1, z0, st("chain", axis="x"))
+                ropa = ["red_wool", "blue_wool", "white_wool", "yellow_wool", "light_blue_wool", "pink_wool"]
+                for x in range(x0 + 1, x0 + 4):
+                    if r.random() < 0.7:
+                        g.set(x, top, z0, st(r.choice(ropa)))
+        # antena de TV
+        if r.random() < 0.6:
+            p = spot(1, 1, 4)
+            if p:
+                g.set(p[0], top, p[1], st("iron_bars"))
+                g.set(p[0], top + 1, p[1], st("iron_bars"))
+                g.set(p[0], top + 2, p[1], st("lightning_rod", facing="up"))
+        # tanque de gas estacionario (acostado)
+        if r.random() < 0.45:
+            p = spot(2, 1, 1)
+            if p:
+                g.set(p[0], top, p[1], st("white_concrete"))
+                g.set(p[0] + 1, top, p[1], st("white_concrete"))
+        # macetas junto al pretil
+        if r.random() < 0.35:
+            for _ in range(3):
+                p = spot(1, 1, 1, tries=10)
+                if p:
+                    g.set(p[0], top, p[1], st(r.choice(["potted_red_tulip", "potted_cactus", "potted_fern", "potted_poppy"])))
+        # varillas saliendo de las esquinas del pretil (casa "por terminar")
+        if r.random() < 0.35:
+            xs = [x for (x, _) in roofed]
+            zs = [z for (_, z) in roofed]
+            for (x, z) in ((min(xs), min(zs)), (max(xs), min(zs)), (min(xs), max(zs)), (max(xs), max(zs))):
+                if (x, z) in roofed and g.get(x, y + 3, z) is None:
+                    g.set(x, y + 3, z, st("iron_bars"))
+                    g.set(x, y + 4, z, st("iron_bars"))
 
     def analyse_roof(self, rl):
         for i, (x0, z0, x1, z1, name, kind) in enumerate(rl.fl.rooms):

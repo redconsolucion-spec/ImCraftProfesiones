@@ -41,136 +41,164 @@
    },
    {
     "char": "F",
-    "block": "minecraft:coarse_dirt"
+    "block": "minecraft:black_concrete"
    },
    {
     "char": "G",
-    "block": "minecraft:cracked_stone_bricks"
+    "block": "minecraft:chain[axis=x]"
    },
    {
     "char": "H",
-    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+    "block": "minecraft:coarse_dirt"
    },
    {
     "char": "I",
-    "block": "minecraft:glass"
+    "block": "minecraft:cracked_stone_bricks"
    },
    {
     "char": "J",
-    "block": "minecraft:grass"
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
    },
    {
     "char": "K",
-    "block": "minecraft:grass_block[snowy=false]"
+    "block": "minecraft:glass"
    },
    {
     "char": "L",
-    "block": "minecraft:lantern[hanging=false]"
+    "block": "minecraft:grass"
    },
    {
     "char": "M",
-    "block": "minecraft:magenta_terracotta"
+    "block": "minecraft:grass_block[snowy=false]"
    },
    {
     "char": "N",
-    "block": "minecraft:orange_terracotta"
+    "block": "minecraft:lantern[hanging=false]"
    },
    {
     "char": "O",
-    "block": "minecraft:polished_andesite"
+    "block": "minecraft:magenta_terracotta"
    },
    {
     "char": "P",
-    "block": "minecraft:sea_lantern"
+    "block": "minecraft:oak_fence[north=false,south=false,west=false,east=false]"
    },
    {
     "char": "Q",
-    "block": "minecraft:smooth_stone"
+    "block": "minecraft:oak_fence[north=false,south=false,west=false,east=true]"
    },
    {
     "char": "R",
-    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
+    "block": "minecraft:oak_fence[north=false,south=false,west=true,east=false]"
    },
    {
     "char": "S",
-    "block": "minecraft:stone_bricks"
+    "block": "minecraft:orange_terracotta"
    },
    {
     "char": "T",
-    "block": "minecraft:terracotta"
+    "block": "minecraft:pink_wool"
    },
    {
     "char": "U",
-    "block": "minecraft:white_concrete"
+    "block": "minecraft:polished_andesite"
    },
    {
     "char": "V",
-    "block": "minecraft:white_terracotta"
+    "block": "minecraft:sea_lantern"
    },
    {
     "char": "W",
-    "block": "pfm:basic_sink[facing=north]"
+    "block": "minecraft:smooth_stone"
    },
    {
     "char": "X",
-    "block": "pfm:basic_toilet[facing=north,toilet=clean]"
+    "block": "minecraft:smooth_stone_slab[type=bottom]"
    },
    {
     "char": "Y",
-    "block": "pfm:gray_stove[facing=north,open=false]"
+    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
    },
    {
     "char": "Z",
-    "block": "pfm:iron_stove[facing=north,open=false]"
+    "block": "minecraft:stone_bricks"
    },
    {
     "char": "a",
-    "block": "pfm:white_freezer[facing=north]"
+    "block": "minecraft:terracotta"
    },
    {
     "char": "b",
-    "block": "pfm:white_stove[facing=north,open=false]"
+    "block": "minecraft:white_concrete"
    },
    {
     "char": "c",
-    "block": "refurbished_furniture:acacia_chair[facing=north,tucked=false]"
+    "block": "minecraft:white_terracotta"
    },
    {
     "char": "d",
-    "block": "refurbished_furniture:acacia_chair[facing=south,tucked=false]"
+    "block": "pfm:basic_sink[facing=north]"
    },
    {
     "char": "e",
-    "block": "refurbished_furniture:acacia_table[north=false,east=false,south=false,west=true]"
+    "block": "pfm:basic_toilet[facing=north,toilet=clean]"
    },
    {
     "char": "f",
-    "block": "refurbished_furniture:acacia_table[north=false,east=true,south=false,west=false]"
+    "block": "pfm:gray_stove[facing=north,open=false]"
    },
    {
     "char": "g",
-    "block": "refurbished_furniture:acacia_table[north=false,east=true,south=false,west=true]"
+    "block": "pfm:iron_stove[facing=north,open=false]"
    },
    {
     "char": "h",
-    "block": "refurbished_furniture:computer[facing=south,powered=false]"
+    "block": "pfm:white_freezer[facing=north]"
    },
    {
     "char": "i",
-    "block": "refurbished_furniture:orange_kitchen_cabinetry[facing=south,shape=default]"
+    "block": "pfm:white_stove[facing=north,open=false]"
    },
    {
     "char": "j",
+    "block": "refurbished_furniture:acacia_chair[facing=north,tucked=false]"
+   },
+   {
+    "char": "k",
+    "block": "refurbished_furniture:acacia_chair[facing=south,tucked=false]"
+   },
+   {
+    "char": "l",
+    "block": "refurbished_furniture:acacia_table[north=false,east=false,south=false,west=true]"
+   },
+   {
+    "char": "m",
+    "block": "refurbished_furniture:acacia_table[north=false,east=true,south=false,west=false]"
+   },
+   {
+    "char": "n",
+    "block": "refurbished_furniture:acacia_table[north=false,east=true,south=false,west=true]"
+   },
+   {
+    "char": "o",
+    "block": "refurbished_furniture:computer[facing=south,powered=false]"
+   },
+   {
+    "char": "p",
+    "block": "refurbished_furniture:orange_kitchen_cabinetry[facing=south,shape=default]"
+   },
+   {
+    "char": "q",
     "block": "refurbished_furniture:acacia_storage_cabinet[facing=west,hinge=left,open=false]",
     "loot": "imcraftprof:lc_edificio_bar"
    },
    {
-    "char": "k",
+    "char": "r",
     "block": "refurbished_furniture:acacia_storage_cabinet[facing=west,hinge=right,open=false]",
     "loot": "imcraftprof:lc_edificio_bar"
    },
    {
-    "char": "l",
+    "char": "s",
     "block": "minecraft:barrel[facing=north,open=false]",
     "loot": "imcraftprof:lc_poner_pfm_white_fridge_edificio_supermercado_refri"
    }
