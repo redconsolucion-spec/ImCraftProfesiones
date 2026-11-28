@@ -43,13 +43,13 @@ public final class MapCommand {
         for (WorldMap.City c : d.cities) {
             int w = c.maxX() - c.minX() + 1, h = c.maxZ() - c.minZ() + 1;
             CityNames.Place pl = CityNames.near(level, c.centerX(), c.centerZ());
-            String kind = pl == null ? "Ciudad" : pl.kind() + " " + pl.name() + " (radio " + Math.round(pl.radius()) + ")";
+            String kind = pl == null ? "Ciudad" : pl.label() + " (radio " + Math.round(pl.radius()) + ")";
             String txt = "  " + (i++) + ". " + kind + ", " + w + "×" + h + " bloques (" + c.chunks() + " chunks) en ";
             src.sendSuccess(() -> Component.literal(txt).append(tp(c.centerX(), c.centerZ())), false);
         }
         for (WorldMap.City c : d.towns) {
             CityNames.Place pl = CityNames.near(level, c.centerX(), c.centerZ());
-            String kind = pl == null ? "Mancha chica" : pl.kind() + " " + pl.name() + " (radio " + Math.round(pl.radius()) + ")";
+            String kind = pl == null ? "Mancha chica" : pl.label() + " (radio " + Math.round(pl.radius()) + ")";
             String txt = "  " + kind + ", " + c.chunks() + " chunks, en ";
             src.sendSuccess(() -> Component.literal(txt).append(tp(c.centerX(), c.centerZ())), false);
         }
@@ -91,7 +91,7 @@ public final class MapCommand {
         for (int i = 0; i < Math.min(2, cities.size()); i++) {
             WorldMap.City c = cities.get(i);
             CityNames.Place pl = CityNames.near(level, c.centerX(), c.centerZ());
-            String kind = pl == null ? "Ciudad" : pl.kind() + " " + pl.name();
+            String kind = pl == null ? "Ciudad" : pl.label();
             src.sendSuccess(() -> Component.literal("  " + kind + " (" + c.chunks() + " chunks) a " + (int) dist(pos, c.centerX(), c.centerZ())
                     + " bloques: ").append(tp(c.centerX(), c.centerZ())), false);
         }

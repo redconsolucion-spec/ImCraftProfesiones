@@ -22,6 +22,11 @@ public final class CityNames {
             };
         }
 
+        /** "Pueblo San Mateo…", "Ciudad Villa Herrera", pero "Ciudad Ocampo" (sin repetir "Ciudad"). */
+        public String label() {
+            return name.startsWith(kind() + " ") ? name : kind() + " " + name;
+        }
+
         public int blockX() {
             return centerX * 16 + 8;
         }

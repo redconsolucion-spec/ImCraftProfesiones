@@ -92,6 +92,24 @@ public final class LostCitiesCompat {
         return info(level) != null;
     }
 
+    /** Solo si el chunk es de ciudad (rápido: sin buscar la ciudad dueña). Para recorrer muchos chunks. */
+    public static boolean isCity(Level level, int chunkX, int chunkZ) {
+        Object info = info(level);
+        if (info == null) return false;
+        try {
+            Method get = find(info.getClass(), "getChunkInfo", 2);
+            if (get == null) return false;
+            Object ci = get.invoke(info, chunkX, chunkZ);
+            return ci != null && asBool(call(ci, "isCity"));
+        } catch (java.lang.reflect.InvocationTargetException t) {
+            chunkError(chunkX, chunkZ, t.getCause());
+            return false;
+        } catch (Throwable t) {
+            fail(t);
+            return false;
+        }
+    }
+
     /** Datos de un chunk (no hace falta que esté generado). Null si no se puede saber. */
     public static Chunk chunk(Level level, int chunkX, int chunkZ) {
         Object info = info(level);

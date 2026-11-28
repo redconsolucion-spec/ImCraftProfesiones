@@ -201,7 +201,7 @@ public final class WorldMap {
         int csx = sx >> 4, csz = sz >> 4;
         Set<Long> seen = new HashSet<>();
         int step = 3;
-        long deadline = System.currentTimeMillis() + 60_000;     // nunca más de un minuto buscando
+        long deadline = System.currentTimeMillis() + 120_000;    // nunca más de dos minutos buscando
         outer:
         for (int r = 0; r <= radius; r += step) {
             for (int dx = -r; dx <= r; dx += step)
@@ -244,8 +244,7 @@ public final class WorldMap {
     }
 
     private static boolean isCity(ServerLevel level, int cx, int cz) {
-        LostCitiesCompat.Chunk c = LostCitiesCompat.chunk(level, cx, cz);
-        return c != null && c.city();
+        return LostCitiesCompat.isCity(level, cx, cz);
     }
 
     /** Rellena la mancha de ciudad desde un chunk. Null si es muy chica (menos de 12 chunks). */

@@ -163,27 +163,33 @@ public final class SpawnManager {
             pool.add(new Cand(c, pl));
         }
         pool.sort((a, b) -> Long.compare(dist2(a.c(), spawn), dist2(b.c(), spawn)));
-        for (int pass = 0; pass < 2 && data.cities.size() < wanted; pass++) {
-            for (Cand cand : pool) {
-                WorldMap.City c = cand.c();
-                if (data.cities.size() >= wanted) break;
-                int bx = c.centerX(), bz = c.centerZ();
-                if (!WorldMap.inside(map, bx, bz, 48)) continue;
-                boolean far = true;
-                for (SpawnData.City o : data.cities) {
-                    long dx = o.x - bx, dz = o.z - bz;
-                    long md = pass == 0 ? minDist : minDist / 3;
-                    if (dx * dx + dz * dz < md * md) {
-                        far = false;
-                        break;
+        // mitad pueblos y mitad ciudades (si falta de uno, se completa con el otro)
+        int wantTowns = wanted / 2, wantCities = wanted - wantTowns;
+        for (int stage = 0; stage < 3 && data.cities.size() < wanted; stage++) {
+            for (int pass = 0; pass < 2 && data.cities.size() < wanted; pass++) {
+                for (Cand cand : pool) {
+                    if (data.cities.size() >= wanted) break;
+                    WorldMap.City c = cand.c();
+                    CityNames.Place pl = cand.place();
+                    boolean town = pl != null ? pl.zone() == Zones.Zone.PUEBLO : c.chunks() < s.mapa_ciudad_min_chunks;
+                    long towns = data.cities.stream().filter(o -> o.size.equals(SIZE_TEXT[2])).count();
+                    long cities = data.cities.size() - towns;
+                    if (stage == 0 && (!town || towns >= wantTowns)) continue;          // primero los pueblos
+                    if (stage == 1 && (town || cities >= wantCities)) continue;         // luego las ciudades
+                    int bx = c.centerX(), bz = c.centerZ();
+                    if (!WorldMap.inside(map, bx, bz, 48)) continue;
+                    boolean taken = false, far = true;
+                    for (SpawnData.City o : data.cities) {
+                        if (o.x == bx && o.z == bz) taken = true;
+                        long dx = o.x - bx, dz = o.z - bz;
+                        long md = pass == 0 ? minDist : minDist / 3;
+                        if (dx * dx + dz * dz < md * md) far = false;
                     }
+                    if (taken || !far) continue;
+                    String size = town ? SIZE_TEXT[2] : SIZE_TEXT[1];
+                    String name = pl != null ? pl.name() : "Ciudad " + (data.cities.size() + 1);
+                    data.cities.add(new SpawnData.City(name, bx, bz, size));
                 }
-                if (!far) continue;
-                CityNames.Place pl = cand.place();
-                boolean town = pl != null ? pl.zone() == Zones.Zone.PUEBLO : c.chunks() < s.mapa_ciudad_min_chunks;
-                String size = town ? SIZE_TEXT[2] : SIZE_TEXT[1];
-                String name = pl != null ? pl.name() : "Ciudad " + (data.cities.size() + 1);
-                data.cities.add(new SpawnData.City(name, bx, bz, size));
             }
         }
         data.citiesSearched = true;
