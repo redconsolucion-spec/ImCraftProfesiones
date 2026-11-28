@@ -434,6 +434,12 @@ def specs():
         out.append(sp)
     import metro
     out.extend(metro.specs())
+    # 3.3.0: casas especiales (raras). Las de ciudad entran a la lista común con peso bajo; las de pueblo y metrópoli
+    # solo a su estilo (gen_citystyles.py).
+    import especiales
+    for sp in especiales.specs():
+        sp.factor = 0.012 if sp.key in ("esp_prepper", "esp_barricada", "esp_veterano", "esp_policia", "esp_bandidos") else 0
+        out.append(sp)
     add("granja", make_style(wall="birch_planks", corner="stripped_birch_log", stripe="red_terracotta", glass="glass",
                              inner="birch_planks", door="birch_door", wood="birch", kcolor="white", roof="red_terracotta",
                              fence="oak_fence", storefront=False, step="birch_stairs",

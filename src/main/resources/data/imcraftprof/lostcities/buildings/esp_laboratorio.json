@@ -1,0 +1,295 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 3,
+ "maxfloors": 3,
+ "mincellars": 1,
+ "maxcellars": 1,
+ "preferslonely": 0.0,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "A",
+    "block": "imcraftprof:taquilla_personal[half=upper,facing=north,open=false]"
+   },
+   {
+    "char": "B",
+    "block": "minecraft:black_concrete"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:flowering_azalea"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:glass"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:gray_concrete"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:iron_bars[north=true,east=false,south=false,west=true]"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:iron_bars[north=true,east=false,south=true,west=true]"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:iron_bars[north=true,east=true,south=false,west=false]"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:iron_bars[north=true,east=true,south=false,west=true]"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:iron_bars[north=true,east=true,south=true,west=true]"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:ladder[facing=east]"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:light_gray_concrete"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:lime_concrete"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:oak_planks"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:sea_lantern"
+   },
+   {
+    "char": "W",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "X",
+    "block": "minecraft:smooth_stone_slab[type=bottom]"
+   },
+   {
+    "char": "Y",
+    "block": "minecraft:spruce_door[facing=east,half=lower,hinge=left]"
+   },
+   {
+    "char": "Z",
+    "block": "minecraft:spruce_door[facing=east,half=upper,hinge=left]"
+   },
+   {
+    "char": "a",
+    "block": "minecraft:spruce_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "b",
+    "block": "minecraft:spruce_door[facing=south,half=lower,hinge=right]"
+   },
+   {
+    "char": "c",
+    "block": "minecraft:spruce_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "d",
+    "block": "minecraft:spruce_door[facing=south,half=upper,hinge=right]"
+   },
+   {
+    "char": "e",
+    "block": "minecraft:stone_brick_stairs[facing=north,half=bottom]"
+   },
+   {
+    "char": "f",
+    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "g",
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "h",
+    "block": "refurbished_furniture:computer[facing=north,powered=false]"
+   },
+   {
+    "char": "i",
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+   },
+   {
+    "char": "j",
+    "block": "refurbished_furniture:spruce_chair[facing=south,tucked=false]"
+   },
+   {
+    "char": "k",
+    "block": "refurbished_furniture:spruce_desk[facing=north,left=false,right=false]"
+   },
+   {
+    "char": "l",
+    "block": "refurbished_furniture:spruce_desk[facing=north,left=false,right=true]"
+   },
+   {
+    "char": "m",
+    "block": "refurbished_furniture:spruce_desk[facing=north,left=true,right=false]"
+   },
+   {
+    "char": "n",
+    "block": "refurbished_furniture:workbench[facing=north,powered=false]"
+   },
+   {
+    "char": "o",
+    "block": "refurbished_furniture:workbench[facing=south,powered=false]"
+   },
+   {
+    "char": "p",
+    "block": "imcraftprof:taquilla_personal[half=lower,facing=north,open=false]",
+    "loot": "imcraftprof:lc_casa_laboratorio"
+   },
+   {
+    "char": "q",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=1,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "r",
+    "block": "minecraft:chest[facing=north,type=single]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "s",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=north,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "t",
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_centrifuge_-"
+   },
+   {
+    "char": "u",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_centrifuge_-"
+   },
+   {
+    "char": "v",
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_chemical_protective_clothing_-"
+   },
+   {
+    "char": "w",
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_chemical_protective_clothing_2_-"
+   },
+   {
+    "char": "x",
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_constant_temperature_incubator_-"
+   },
+   {
+    "char": "y",
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_test_tube_rack_-"
+   },
+   {
+    "char": "z",
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_test_tube_rack_2_-"
+   },
+   {
+    "char": "0",
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_test_tube_rack_3_-"
+   },
+   {
+    "char": "1",
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_dead_experiment_-"
+   },
+   {
+    "char": "2",
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_green_blood_2_-"
+   },
+   {
+    "char": "3",
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_scientist_body_-"
+   },
+   {
+    "char": "4",
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_blood_1_-"
+   },
+   {
+    "char": "5",
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_blood_3_-"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:esp_laboratorio_sotano",
+   "cellar": true
+  },
+  {
+   "part": "imcraftprof:esp_laboratorio_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:esp_laboratorio_piso1",
+   "floor": 1
+  },
+  {
+   "part": "imcraftprof:esp_laboratorio_piso2",
+   "floor": 2
+  },
+  {
+   "part": "imcraftprof:esp_laboratorio_azotea",
+   "top": true
+  }
+ ]
+}

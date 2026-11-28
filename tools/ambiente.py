@@ -450,6 +450,16 @@ blk("camilla", "Camilla", "Stretcher", [
 ])
 
 
+# Solo los que ningún mod de decoración trae (los demás vienen de Doomsday, ZCraft, Horror Elements, The Last Day y
+# Supplementaries): se quedan registrados estos.
+KEEP = ("fajos_billetes", "altar_flores", "hierbas_colgando", "vitrina_medallas", "esposas", "escudo_antimotin")
+BLOCKS[:] = [b for b in BLOCKS if b["key"] in KEEP]
+_USED = {e["mat"] for b in BLOCKS for e in b["el"]}
+for _m in list(MATERIALS):
+    if _m not in _USED:
+        del MATERIALS[_m]
+
+
 # ====================================================================== salida
 
 ALLF = ["north", "south", "east", "west", "up", "down"]
@@ -571,8 +581,7 @@ def preview(outdir, texs):
         tall = max(e["to"][1] for e in b["el"]) > 16
         cards.append(M.card(b["es"], M.render([(cubes, img, pos, (0, 0, 0), bones, anim)], scale=11 if tall else 15)))
     os.makedirs(outdir, exist_ok=True)
-    groups = [("1_comunes", 0, 9), ("2_curandera_boticario_narco", 9, 20), ("3_francotirador_prepper_cientifico", 20, 30),
-              ("4_veterano_policia_cazador_millonario_hospital", 30, len(cards))]
+    groups = [("1_propios", 0, len(cards))]
     out = []
     for name, a, z in groups:
         out.append(M.sheet(cards[a:z], 4, "Bloques de ambientación: " + name.split("_", 1)[1].replace("_", ", "),

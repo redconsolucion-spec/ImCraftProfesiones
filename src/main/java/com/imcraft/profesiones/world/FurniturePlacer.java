@@ -132,7 +132,12 @@ public final class FurniturePlacer {
 
         Block block = ForgeRegistries.BLOCKS.getValue(blockId);
         if (block == null || block == Blocks.AIR) {
-            // Sin el mod: se queda el barril con el botín de verdad.
+            // Sin el mod: si era solo decoración (sin botín), se quita el barril; si tenía botín, se queda el barril.
+            if (table == null) {
+                level.removeBlockEntity(pos);
+                level.setBlock(pos, Blocks.AIR.defaultBlockState(), FLAGS);
+                return true;
+            }
             if (old instanceof RandomizableContainerBlockEntity rc) {
                 if (table != null) rc.setLootTable(table, r.nextLong());
                 else rc.setLootTable(null, 0);

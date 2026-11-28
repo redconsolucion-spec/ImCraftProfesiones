@@ -214,9 +214,25 @@
    {
     "factor": 0.03,
     "value": "imcraftprof:pueblo_centro_salud"
+   },
+   {
+    "factor": 0.012,
+    "value": "imcraftprof:esp_curandera"
+   },
+   {
+    "factor": 0.012,
+    "value": "imcraftprof:esp_boticario"
+   },
+   {
+    "factor": 0.012,
+    "value": "imcraftprof:esp_cazador"
    }
   ],
   "multibuildings": [
+   {
+    "factor": 0.015,
+    "value": "imcraftprof:esp_narco"
+   },
    {
     "factor": 0.04,
     "value": "imcraftprof:granja"

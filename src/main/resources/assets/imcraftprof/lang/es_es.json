@@ -178,5 +178,11 @@
  "block.imcraftprof.pilote_reforzado": "Pilote del cerco",
  "block.imcraftprof.teja": "Teja de barro",
  "block.imcraftprof.teja_escalera": "Techo de teja",
- "block.imcraftprof.teja_losa": "Teja de barro (losa)"
+ "block.imcraftprof.teja_losa": "Teja de barro (losa)",
+ "block.imcraftprof.hierbas_colgando": "Hierbas colgando",
+ "block.imcraftprof.altar_flores": "Altar con flores",
+ "block.imcraftprof.fajos_billetes": "Fajos de billetes",
+ "block.imcraftprof.vitrina_medallas": "Vitrina de medallas",
+ "block.imcraftprof.esposas": "Esposas",
+ "block.imcraftprof.escudo_antimotin": "Escudo antimotín"
 }

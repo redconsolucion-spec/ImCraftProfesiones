@@ -1,0 +1,14 @@
+{
+ "dimx": 2,
+ "dimz": 2,
+ "buildings": [
+  [
+   "imcraftprof:esp_bandidos00",
+   "imcraftprof:esp_bandidos01"
+  ],
+  [
+   "imcraftprof:esp_bandidos10",
+   "imcraftprof:esp_bandidos11"
+  ]
+ ]
+}

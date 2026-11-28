@@ -1,0 +1,367 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 1,
+ "maxcellars": 1,
+ "preferslonely": 0.0,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:white_terracotta"
+   },
+   {
+    "char": "A",
+    "block": "minecraft:andesite"
+   },
+   {
+    "char": "B",
+    "block": "minecraft:black_concrete"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:bricks"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:dirt"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:flowering_azalea"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:glass_pane"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:gravel"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:gray_concrete"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:iron_bars[north=false,south=false,west=false,east=false]"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:ladder[facing=east]"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:lantern[hanging=true]"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:lightning_rod[facing=up]"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:oak_planks"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:rail[shape=north_south]"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:red_terracotta"
+   },
+   {
+    "char": "W",
+    "block": "minecraft:rooted_dirt"
+   },
+   {
+    "char": "X",
+    "block": "minecraft:sea_lantern"
+   },
+   {
+    "char": "Y",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "Z",
+    "block": "minecraft:smooth_stone_slab[type=bottom]"
+   },
+   {
+    "char": "a",
+    "block": "minecraft:spruce_door[facing=east,half=lower,hinge=left]"
+   },
+   {
+    "char": "b",
+    "block": "minecraft:spruce_door[facing=east,half=upper,hinge=left]"
+   },
+   {
+    "char": "c",
+    "block": "minecraft:spruce_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "d",
+    "block": "minecraft:spruce_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "e",
+    "block": "minecraft:spruce_door[facing=west,half=lower,hinge=left]"
+   },
+   {
+    "char": "f",
+    "block": "minecraft:spruce_door[facing=west,half=upper,hinge=left]"
+   },
+   {
+    "char": "g",
+    "block": "minecraft:spruce_planks"
+   },
+   {
+    "char": "h",
+    "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "i",
+    "block": "minecraft:stone"
+   },
+   {
+    "char": "j",
+    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "k",
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "l",
+    "block": "minecraft:stripped_spruce_log[axis=y]"
+   },
+   {
+    "char": "m",
+    "block": "minecraft:white_bed[facing=east,part=foot]"
+   },
+   {
+    "char": "n",
+    "block": "minecraft:white_bed[facing=east,part=head]"
+   },
+   {
+    "char": "o",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "p",
+    "block": "refurbished_furniture:gray_sofa[facing=south,shape=default]"
+   },
+   {
+    "char": "q",
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+   },
+   {
+    "char": "r",
+    "block": "refurbished_furniture:light_stove[facing=east,open=false]"
+   },
+   {
+    "char": "s",
+    "block": "refurbished_furniture:white_basin[facing=south]"
+   },
+   {
+    "char": "t",
+    "block": "refurbished_furniture:white_toilet[facing=south]"
+   },
+   {
+    "char": "u",
+    "block": "refurbished_furniture:spruce_crate[open=false]",
+    "loot": "imcraftprof:lc_casa_bodega"
+   },
+   {
+    "char": "v",
+    "block": "refurbished_furniture:light_freezer[facing=east,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "w",
+    "block": "refurbished_furniture:light_fridge[facing=east,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "x",
+    "block": "minecraft:chest[facing=south,type=single]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   },
+   {
+    "char": "y",
+    "block": "minecraft:chest[facing=west,type=single]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   },
+   {
+    "char": "z",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=north,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   },
+   {
+    "char": "0",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=north,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   },
+   {
+    "char": "1",
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_darkoak_-"
+   },
+   {
+    "char": "2",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_darkoak_-"
+   },
+   {
+    "char": "3",
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_oak_bloody_-"
+   },
+   {
+    "char": "4",
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricade_spruce_bloody_-"
+   },
+   {
+    "char": "5",
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadeoak_-"
+   },
+   {
+    "char": "6",
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadeoak_-"
+   },
+   {
+    "char": "7",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadeoak_-"
+   },
+   {
+    "char": "8",
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadespruce_-"
+   },
+   {
+    "char": "9",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_horror_element_mod_barricadespruce_-"
+   },
+   {
+    "char": "!",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_blood_13_-"
+   },
+   {
+    "char": "$",
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_blood_23_-"
+   },
+   {
+    "char": "%",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_blood_5_-"
+   },
+   {
+    "char": "&",
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_blood_9_-"
+   },
+   {
+    "char": "(",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_deadman_3_-"
+   },
+   {
+    "char": ")",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_deadman_4_-"
+   },
+   {
+    "char": "*",
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_deadman_7_-"
+   },
+   {
+    "char": "+",
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_the_last_day_purewater_-"
+   },
+   {
+    "char": ",",
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_brickbroken_1_-"
+   },
+   {
+    "char": "-",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_brickbroken_1_-"
+   },
+   {
+    "char": ".",
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_broken_chair_6_-"
+   },
+   {
+    "char": "/",
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_gfoodandwater_-"
+   },
+   {
+    "char": ":",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_zcraft_decorations_sfz_dishangguantou_2_-"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:esp_barricada_sotano",
+   "cellar": true
+  },
+  {
+   "part": "imcraftprof:esp_barricada_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:esp_barricada_azotea",
+   "top": true
+  }
+ ]
+}

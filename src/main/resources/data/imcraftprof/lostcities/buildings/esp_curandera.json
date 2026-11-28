@@ -1,0 +1,200 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.0,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:mud_bricks"
+   },
+   {
+    "char": "A",
+    "block": "imcraftprof:teja_losa[type=bottom,waterlogged=false]"
+   },
+   {
+    "char": "B",
+    "block": "imcraftprof:teja_losa[type=top,waterlogged=false]"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:azalea"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:candle[candles=4,lit=false]"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:dirt_path"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:glass_pane"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:grass_block"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:oak_door[facing=east,half=lower,hinge=left]"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:oak_door[facing=east,half=upper,hinge=left]"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:oak_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:oak_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:oak_planks"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:oak_stairs[facing=north,half=bottom]"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:packed_mud"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:potted_orange_tulip"
+   },
+   {
+    "char": "W",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "X",
+    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "Y",
+    "block": "minecraft:stripped_oak_log"
+   },
+   {
+    "char": "Z",
+    "block": "minecraft:terracotta"
+   },
+   {
+    "char": "a",
+    "block": "refurbished_furniture:light_stove[facing=east,open=false]"
+   },
+   {
+    "char": "b",
+    "block": "refurbished_furniture:white_basin[facing=south]"
+   },
+   {
+    "char": "c",
+    "block": "refurbished_furniture:white_toilet[facing=south]"
+   },
+   {
+    "char": "d",
+    "block": "refurbished_furniture:light_freezer[facing=east,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "e",
+    "block": "refurbished_furniture:light_fridge[facing=east,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "f",
+    "block": "refurbished_furniture:oak_storage_cabinet[facing=west,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_consultorio"
+   },
+   {
+    "char": "g",
+    "block": "refurbished_furniture:oak_storage_cabinet[facing=west,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_consultorio"
+   },
+   {
+    "char": "h",
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_flask_-"
+   },
+   {
+    "char": "i",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_flask_-"
+   },
+   {
+    "char": "j",
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_jar_-"
+   },
+   {
+    "char": "k",
+    "block": "minecraft:barrel[facing=south,open=false]",
+    "loot": "imcraftprof:lc_poner_doomsday_decoration_jar_-"
+   },
+   {
+    "char": "l",
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_imcraftprof_altar_flores_-"
+   },
+   {
+    "char": "m",
+    "block": "minecraft:barrel[facing=north,open=false]",
+    "loot": "imcraftprof:lc_poner_imcraftprof_hierbas_colgando_-"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:esp_curandera_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:esp_curandera_azotea",
+   "top": true
+  }
+ ]
+}

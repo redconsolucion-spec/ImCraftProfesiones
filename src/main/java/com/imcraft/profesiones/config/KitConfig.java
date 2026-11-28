@@ -211,6 +211,8 @@ public final class KitConfig {
         public boolean biomas_limitados = true;
         /** Sin aldeas de Minecraft (los pueblos son los de las ciudades). Solo cuenta en mundos nuevos. */
         public boolean quitar_aldeas = true;
+        /** Horror Elements sin sus construcciones ni cadáveres sueltos en el mundo (sus bloques solo en nuestras casas). */
+        public boolean horror_solo_decoracion = true;
         public double ciudad_prob_edificio = 0.7;
         public double ciudad_prob_parque = 0.15;
         public double ciudad_prob_parque_lote = 0.15;

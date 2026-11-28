@@ -182,6 +182,22 @@
    {
     "factor": 0.06,
     "value": "imcraftprof:ciudad_guarderia"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:esp_curandera"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:esp_cazador"
+   },
+   {
+    "factor": 0.012,
+    "value": "imcraftprof:esp_veterano"
+   },
+   {
+    "factor": 0.012,
+    "value": "imcraftprof:esp_policia"
    }
   ],
   "multibuildings": [],

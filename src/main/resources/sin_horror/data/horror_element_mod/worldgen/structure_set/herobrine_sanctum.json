@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "horror_element_mod:herobrine_sanctum",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 4096,
+  "separation": 4000,
+  "salt": 594372582
+ }
+}

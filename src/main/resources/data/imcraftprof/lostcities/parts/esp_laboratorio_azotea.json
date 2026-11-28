@@ -1,0 +1,84 @@
+{
+ "xsize": 16,
+ "zsize": 16,
+ "slices": [
+  [
+   "                ",
+   "                ",
+   " WWWWWWWWWWWWWW ",
+   " WWWWWWWWWWWWWW ",
+   " WWWWWWWWWWWWWW ",
+   " WWWWWWWWWWWWWW ",
+   " WWWWWWWWWWWWWW ",
+   " WWWWWWWWWWWWWW ",
+   " WWWWWWWWWWWWWW ",
+   " WWWWWWWWWWWWWW ",
+   " WWWWWWWWWWWWWW ",
+   " WWWWWWWWWWWWWW ",
+   " WWWWWWWWWWWWWW ",
+   " WWWWWWWWWWWWWW ",
+   " WWWWWWWWWWWWWW ",
+   "                "
+  ],
+  [
+   "                ",
+   "                ",
+   " RSSSSSSSSSSSSR ",
+   " S     BB     S ",
+   " S     BB     S ",
+   " S            S ",
+   " S            S ",
+   " S            S ",
+   " S            S ",
+   " S            S ",
+   " S            S ",
+   " S    ##      S ",
+   " S            S ",
+   " S            S ",
+   " RSSSSSSSSSSSSR ",
+   "                "
+  ],
+  [
+   "                ",
+   "                ",
+   " V            V ",
+   "       BB       ",
+   "       BB       ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   " V            V ",
+   "                "
+  ],
+  [
+   "                ",
+   "                ",
+   "                ",
+   "       XX       ",
+   "       XX       ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                "
+  ]
+ ],
+ "meta": [
+  {
+   "key": "dontconnect",
+   "boolean": true
+  }
+ ]
+}

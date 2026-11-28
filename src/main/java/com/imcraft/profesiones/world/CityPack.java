@@ -32,6 +32,8 @@ public final class CityPack {
         if (cfg.terreno_sin_mar) register(event, "imcraftprof_sin_mar", "sin_mar", "ImCraft: sin mar (ríos y lagos sí)");
         if (cfg.biomas_limitados) register(event, "imcraftprof_biomas", "biomas", "ImCraft: biomas limitados");
         if (cfg.quitar_aldeas) register(event, "imcraftprof_sin_aldeas", "sin_aldeas", "ImCraft: sin aldeas");
+        if (cfg.horror_solo_decoracion && ModList.get().isLoaded("horror_element_mod"))
+            register(event, "imcraftprof_sin_horror", "sin_horror", "ImCraft: Horror Elements solo como decoración");
     }
 
     private static void register(AddPackFindersEvent event, String packId, String folder, String title) {

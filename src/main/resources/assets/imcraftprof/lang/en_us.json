@@ -178,5 +178,11 @@
  "block.imcraftprof.pilote_reforzado": "Quarantine pile",
  "block.imcraftprof.teja": "Clay roof tile",
  "block.imcraftprof.teja_escalera": "Clay tile roof",
- "block.imcraftprof.teja_losa": "Clay roof tile slab"
+ "block.imcraftprof.teja_losa": "Clay roof tile slab",
+ "block.imcraftprof.hierbas_colgando": "Hanging herbs",
+ "block.imcraftprof.altar_flores": "Flower altar",
+ "block.imcraftprof.fajos_billetes": "Cash stacks",
+ "block.imcraftprof.vitrina_medallas": "Medal case",
+ "block.imcraftprof.esposas": "Handcuffs",
+ "block.imcraftprof.escudo_antimotin": "Riot shield"
 }

@@ -186,6 +186,13 @@ public final class ModBlocks {
         BARRICADA_ITEMS.add(item("malla_puas", MALLA_PUAS));
         BARRICADA_ITEMS.add(item("porton_malla", PORTON));
         LAMINA.forEach((id, b) -> BARRICADA_ITEMS.add(item(id, b)));
+        // ambientación propia (tools/ambiente.py): lo que ningún mod de decoración trae
+        for (var d : com.imcraft.profesiones.block.ambiente.AmbienteDatos.TODOS) {
+            RegistryObject<Block> b = BLOCKS.register(d.id(), () -> new com.imcraft.profesiones.block.ambiente.DecorBlock(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.6f).noOcclusion()
+                            .sound(net.minecraft.world.level.block.SoundType.WOOD).lightLevel(st -> d.luz()), d));
+            BARRICADA_ITEMS.add(item(d.id(), b));
+        }
     }
 
     private static BlockBehaviour.Properties teja() {

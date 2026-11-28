@@ -353,6 +353,50 @@
    {
     "factor": 0,
     "value": "imcraftprof:metro_entrada"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:esp_curandera"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:esp_boticario"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:esp_cazador"
+   },
+   {
+    "factor": 0.012,
+    "value": "imcraftprof:esp_prepper"
+   },
+   {
+    "factor": 0.012,
+    "value": "imcraftprof:esp_barricada"
+   },
+   {
+    "factor": 0.012,
+    "value": "imcraftprof:esp_veterano"
+   },
+   {
+    "factor": 0.012,
+    "value": "imcraftprof:esp_policia"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:esp_laboratorio"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:esp_francotirador"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:esp_penthouse"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:esp_hospital"
    }
   ],
   "multibuildings": [
@@ -443,6 +487,14 @@
    {
     "factor": 0,
     "value": "imcraftprof:metro_universidad"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:esp_narco"
+   },
+   {
+    "factor": 0.012,
+    "value": "imcraftprof:esp_bandidos"
    },
    {
     "factor": 0.04,

@@ -234,6 +234,22 @@
    {
     "factor": 0.04,
     "value": "imcraftprof:metro_entrada"
+   },
+   {
+    "factor": 0.02,
+    "value": "imcraftprof:esp_laboratorio"
+   },
+   {
+    "factor": 0.02,
+    "value": "imcraftprof:esp_francotirador"
+   },
+   {
+    "factor": 0.02,
+    "value": "imcraftprof:esp_penthouse"
+   },
+   {
+    "factor": 0.02,
+    "value": "imcraftprof:esp_hospital"
    }
   ],
   "multibuildings": [
@@ -308,6 +324,10 @@
    {
     "factor": 0.08,
     "value": "imcraftprof:metro_universidad"
+   },
+   {
+    "factor": 0.03,
+    "value": "imcraftprof:esp_bandidos"
    }
   ],
   "bridges": [
