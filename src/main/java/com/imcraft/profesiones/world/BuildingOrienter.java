@@ -104,7 +104,7 @@ public final class BuildingOrienter {
         for (int i = 0; i < 4 && budget-- > 0 && !QUEUE.isEmpty(); i++) {
             long[] e = QUEUE.poll();
             try {
-                if (!process(level, new ChunkPos(e[0])) && e[1] < 400) QUEUE.add(new long[]{e[0], e[1] + 1});
+                if (!process(level, new ChunkPos(e[0]), e[1]) && e[1] < 400) QUEUE.add(new long[]{e[0], e[1] + 1});
             } catch (RuntimeException ex) {
                 LOG.warn("No se pudo orientar el edificio en {}", new ChunkPos(e[0]), ex);
             }
@@ -128,7 +128,7 @@ public final class BuildingOrienter {
     }
 
     /** @return false si hay que reintentar más tarde (faltan chunks por cargar). */
-    private static boolean process(ServerLevel level, ChunkPos cp) {
+    private static boolean process(ServerLevel level, ChunkPos cp, long tries) {
         if (!level.hasChunk(cp.x, cp.z)) return false;
         LostCitiesCompat.Chunk info = LostCitiesCompat.chunk(level, cp.x, cp.z);
         if (info == null || !info.ours()) return true;
@@ -141,6 +141,12 @@ public final class BuildingOrienter {
         for (int x = 0; x < m.cw(); x++)
             for (int z = 0; z < m.ch(); z++)
                 if (!level.hasChunk(ox + x, oz + z)) return false;
+        // Lost Cities pone el botín (y nuestras marcas de muebles) unos ticks después de generar el chunk. Si giramos
+        // antes, los barriles se mueven sin marca y la marca cae en otro bloque. Esperar a que termine (máx. ~300 intentos).
+        if (tries < 300)
+            for (int x = 0; x < m.cw(); x++)
+                for (int z = 0; z < m.ch(); z++)
+                    if (LostCitiesCompat.pendingTodo(level, ox + x, oz + z)) return false;
         Direction side = streetSide(level, ox, oz, m.cw(), m.ch());
         Rotation rot = switch (side) {
             case EAST -> Rotation.CLOCKWISE_90;

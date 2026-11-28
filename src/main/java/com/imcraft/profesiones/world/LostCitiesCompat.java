@@ -208,4 +208,36 @@ public final class LostCitiesCompat {
     }
 
     private LostCitiesCompat() {}
+
+    // ------------------------------------------------------------------ pendientes de Lost Cities (botín, etc.)
+    private static java.lang.reflect.Method todoGet;
+    private static java.lang.reflect.Field todoMap;
+    private static boolean todoBroken;
+
+    /** true si Lost Cities todavía tiene pendientes (botín de cofres, antorchas...) en ese chunk. */
+    public static boolean pendingTodo(net.minecraft.server.level.ServerLevel level, int cx, int cz) {
+        if (todoBroken) return false;
+        try {
+            if (todoGet == null) {
+                Class<?> c = Class.forName("mcjty.lostcities.worldgen.GlobalTodo");
+                todoGet = c.getMethod("get", net.minecraft.world.level.Level.class);
+                for (java.lang.reflect.Field f : c.getDeclaredFields())
+                    if (java.util.Map.class.isAssignableFrom(f.getType()) && !java.lang.reflect.Modifier.isStatic(f.getModifiers())) {
+                        f.setAccessible(true);
+                        todoMap = f;
+                    }
+                if (todoMap == null) throw new NoSuchFieldException("mapa de pendientes");
+            }
+            Object todo = todoGet.invoke(null, level);
+            Object q = ((java.util.Map<?, ?>) todoMap.get(todo)).get(new net.minecraft.world.level.ChunkPos(cx, cz));
+            if (q == null) return false;
+            java.lang.reflect.Method empty = q.getClass().getMethod("isEmpty");
+            empty.setAccessible(true);
+            return !(Boolean) empty.invoke(q);
+        } catch (Throwable t) {
+            todoBroken = true;
+            org.slf4j.LoggerFactory.getLogger("imcraftprof/orientar").warn("No se pudo leer los pendientes de Lost Cities; los edificios se giran sin esperar", t);
+            return false;
+        }
+    }
 }
