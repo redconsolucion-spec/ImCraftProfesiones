@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/suero"
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/suero",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/suero",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/suero",
+   "y": 270
+  }
+ }
+}

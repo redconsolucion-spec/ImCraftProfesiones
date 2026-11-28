@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/hierbas_colgando"
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/hierbas_colgando",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/hierbas_colgando",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/hierbas_colgando",
+   "y": 270
+  }
+ }
+}

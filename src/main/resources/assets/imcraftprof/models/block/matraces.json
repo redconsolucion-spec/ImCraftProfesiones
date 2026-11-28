@@ -1,0 +1,288 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "amb_liquido_verde": "imcraftprof:block/amb_liquido_verde",
+  "amb_tela_azul": "imcraftprof:block/amb_tela_azul",
+  "amb_vela_roja": "imcraftprof:block/amb_vela_roja",
+  "amb_vidrio": "imcraftprof:block/amb_vidrio",
+  "particle": "imcraftprof:block/amb_liquido_verde"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    2
+   ],
+   "to": [
+    6,
+    3,
+    7
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_vidrio"
+    },
+    "south": {
+     "texture": "#amb_vidrio"
+    },
+    "east": {
+     "texture": "#amb_vidrio"
+    },
+    "west": {
+     "texture": "#amb_vidrio"
+    },
+    "up": {
+     "texture": "#amb_vidrio"
+    },
+    "down": {
+     "texture": "#amb_vidrio"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    0,
+    3
+   ],
+   "to": [
+    5,
+    2,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_liquido_verde"
+    },
+    "south": {
+     "texture": "#amb_liquido_verde"
+    },
+    "east": {
+     "texture": "#amb_liquido_verde"
+    },
+    "west": {
+     "texture": "#amb_liquido_verde"
+    },
+    "up": {
+     "texture": "#amb_liquido_verde"
+    },
+    "down": {
+     "texture": "#amb_liquido_verde"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    3,
+    3.5
+   ],
+   "to": [
+    4.5,
+    7,
+    5.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_vidrio"
+    },
+    "south": {
+     "texture": "#amb_vidrio"
+    },
+    "east": {
+     "texture": "#amb_vidrio"
+    },
+    "west": {
+     "texture": "#amb_vidrio"
+    },
+    "up": {
+     "texture": "#amb_vidrio"
+    },
+    "down": {
+     "texture": "#amb_vidrio"
+    }
+   }
+  },
+  {
+   "from": [
+    8,
+    0,
+    2
+   ],
+   "to": [
+    13,
+    4,
+    7
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_vidrio"
+    },
+    "south": {
+     "texture": "#amb_vidrio"
+    },
+    "east": {
+     "texture": "#amb_vidrio"
+    },
+    "west": {
+     "texture": "#amb_vidrio"
+    },
+    "up": {
+     "texture": "#amb_vidrio"
+    },
+    "down": {
+     "texture": "#amb_vidrio"
+    }
+   }
+  },
+  {
+   "from": [
+    9,
+    0,
+    3
+   ],
+   "to": [
+    12,
+    3,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_vela_roja"
+    },
+    "south": {
+     "texture": "#amb_vela_roja"
+    },
+    "east": {
+     "texture": "#amb_vela_roja"
+    },
+    "west": {
+     "texture": "#amb_vela_roja"
+    },
+    "up": {
+     "texture": "#amb_vela_roja"
+    },
+    "down": {
+     "texture": "#amb_vela_roja"
+    }
+   }
+  },
+  {
+   "from": [
+    9.5,
+    4,
+    3.5
+   ],
+   "to": [
+    11.5,
+    8,
+    5.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_vidrio"
+    },
+    "south": {
+     "texture": "#amb_vidrio"
+    },
+    "east": {
+     "texture": "#amb_vidrio"
+    },
+    "west": {
+     "texture": "#amb_vidrio"
+    },
+    "up": {
+     "texture": "#amb_vidrio"
+    },
+    "down": {
+     "texture": "#amb_vidrio"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    0,
+    10
+   ],
+   "to": [
+    8,
+    6,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_vidrio"
+    },
+    "south": {
+     "texture": "#amb_vidrio"
+    },
+    "east": {
+     "texture": "#amb_vidrio"
+    },
+    "west": {
+     "texture": "#amb_vidrio"
+    },
+    "up": {
+     "texture": "#amb_vidrio"
+    },
+    "down": {
+     "texture": "#amb_vidrio"
+    }
+   }
+  },
+  {
+   "from": [
+    4.5,
+    0,
+    10.5
+   ],
+   "to": [
+    7.5,
+    2,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_tela_azul"
+    },
+    "south": {
+     "texture": "#amb_tela_azul"
+    },
+    "east": {
+     "texture": "#amb_tela_azul"
+    },
+    "west": {
+     "texture": "#amb_tela_azul"
+    },
+    "up": {
+     "texture": "#amb_tela_azul"
+    },
+    "down": {
+     "texture": "#amb_tela_azul"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  }
+ },
+ "render_type": "minecraft:translucent"
+}

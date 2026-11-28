@@ -1,0 +1,240 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "amb_metal_oscuro": "imcraftprof:block/amb_metal_oscuro",
+  "amb_negro": "imcraftprof:block/amb_negro",
+  "amb_verde_militar": "imcraftprof:block/amb_verde_militar",
+  "particle": "imcraftprof:block/amb_metal_oscuro"
+ },
+ "elements": [
+  {
+   "from": [
+    7,
+    4,
+    -2
+   ],
+   "to": [
+    9,
+    6,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_negro"
+    },
+    "south": {
+     "texture": "#amb_negro"
+    },
+    "east": {
+     "texture": "#amb_negro"
+    },
+    "west": {
+     "texture": "#amb_negro"
+    },
+    "up": {
+     "texture": "#amb_negro"
+    },
+    "down": {
+     "texture": "#amb_negro"
+    }
+   }
+  },
+  {
+   "from": [
+    6.5,
+    3,
+    8
+   ],
+   "to": [
+    9.5,
+    7,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_verde_militar"
+    },
+    "south": {
+     "texture": "#amb_verde_militar"
+    },
+    "east": {
+     "texture": "#amb_verde_militar"
+    },
+    "west": {
+     "texture": "#amb_verde_militar"
+    },
+    "up": {
+     "texture": "#amb_verde_militar"
+    },
+    "down": {
+     "texture": "#amb_verde_militar"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    6,
+    5
+   ],
+   "to": [
+    9,
+    8.5,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_metal_oscuro"
+    },
+    "south": {
+     "texture": "#amb_metal_oscuro"
+    },
+    "east": {
+     "texture": "#amb_metal_oscuro"
+    },
+    "west": {
+     "texture": "#amb_metal_oscuro"
+    },
+    "up": {
+     "texture": "#amb_metal_oscuro"
+    },
+    "down": {
+     "texture": "#amb_metal_oscuro"
+    }
+   }
+  },
+  {
+   "from": [
+    7.5,
+    2,
+    6.5
+   ],
+   "to": [
+    8.5,
+    4,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_negro"
+    },
+    "south": {
+     "texture": "#amb_negro"
+    },
+    "east": {
+     "texture": "#amb_negro"
+    },
+    "west": {
+     "texture": "#amb_negro"
+    },
+    "up": {
+     "texture": "#amb_negro"
+    },
+    "down": {
+     "texture": "#amb_negro"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    0,
+    1
+   ],
+   "to": [
+    6,
+    5,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_metal_oscuro"
+    },
+    "south": {
+     "texture": "#amb_metal_oscuro"
+    },
+    "east": {
+     "texture": "#amb_metal_oscuro"
+    },
+    "west": {
+     "texture": "#amb_metal_oscuro"
+    },
+    "up": {
+     "texture": "#amb_metal_oscuro"
+    },
+    "down": {
+     "texture": "#amb_metal_oscuro"
+    }
+   },
+   "rotation": {
+    "origin": [
+     5.5,
+     5,
+     1.5
+    ],
+    "axis": "z",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    10,
+    0,
+    1
+   ],
+   "to": [
+    11,
+    5,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_metal_oscuro"
+    },
+    "south": {
+     "texture": "#amb_metal_oscuro"
+    },
+    "east": {
+     "texture": "#amb_metal_oscuro"
+    },
+    "west": {
+     "texture": "#amb_metal_oscuro"
+    },
+    "up": {
+     "texture": "#amb_metal_oscuro"
+    },
+    "down": {
+     "texture": "#amb_metal_oscuro"
+    }
+   },
+   "rotation": {
+    "origin": [
+     10.5,
+     5,
+     1.5
+    ],
+    "axis": "z",
+    "angle": 22.5
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  }
+ }
+}

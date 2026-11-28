@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/trampa"
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/trampa",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/trampa",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/trampa",
+   "y": 270
+  }
+ }
+}

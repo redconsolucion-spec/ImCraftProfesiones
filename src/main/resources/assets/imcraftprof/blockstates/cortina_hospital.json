@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/cortina_hospital"
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/cortina_hospital",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/cortina_hospital",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/cortina_hospital",
+   "y": 270
+  }
+ }
+}

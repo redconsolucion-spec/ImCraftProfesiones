@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/rifle_bipode"
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/rifle_bipode",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/rifle_bipode",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/rifle_bipode",
+   "y": 270
+  }
+ }
+}

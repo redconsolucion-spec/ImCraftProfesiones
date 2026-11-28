@@ -1,0 +1,188 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "amb_pelaje": "imcraftprof:block/amb_pelaje",
+  "particle": "imcraftprof:block/amb_pelaje"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    1
+   ],
+   "to": [
+    14,
+    0.4,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_pelaje"
+    },
+    "south": {
+     "texture": "#amb_pelaje"
+    },
+    "east": {
+     "texture": "#amb_pelaje"
+    },
+    "west": {
+     "texture": "#amb_pelaje"
+    },
+    "up": {
+     "texture": "#amb_pelaje"
+    },
+    "down": {
+     "texture": "#amb_pelaje"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    3
+   ],
+   "to": [
+    2,
+    0.4,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_pelaje"
+    },
+    "south": {
+     "texture": "#amb_pelaje"
+    },
+    "east": {
+     "texture": "#amb_pelaje"
+    },
+    "west": {
+     "texture": "#amb_pelaje"
+    },
+    "up": {
+     "texture": "#amb_pelaje"
+    },
+    "down": {
+     "texture": "#amb_pelaje"
+    }
+   }
+  },
+  {
+   "from": [
+    14,
+    0,
+    3
+   ],
+   "to": [
+    16,
+    0.4,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_pelaje"
+    },
+    "south": {
+     "texture": "#amb_pelaje"
+    },
+    "east": {
+     "texture": "#amb_pelaje"
+    },
+    "west": {
+     "texture": "#amb_pelaje"
+    },
+    "up": {
+     "texture": "#amb_pelaje"
+    },
+    "down": {
+     "texture": "#amb_pelaje"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    10
+   ],
+   "to": [
+    2,
+    0.4,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_pelaje"
+    },
+    "south": {
+     "texture": "#amb_pelaje"
+    },
+    "east": {
+     "texture": "#amb_pelaje"
+    },
+    "west": {
+     "texture": "#amb_pelaje"
+    },
+    "up": {
+     "texture": "#amb_pelaje"
+    },
+    "down": {
+     "texture": "#amb_pelaje"
+    }
+   }
+  },
+  {
+   "from": [
+    14,
+    0,
+    10
+   ],
+   "to": [
+    16,
+    0.4,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_pelaje"
+    },
+    "south": {
+     "texture": "#amb_pelaje"
+    },
+    "east": {
+     "texture": "#amb_pelaje"
+    },
+    "west": {
+     "texture": "#amb_pelaje"
+    },
+    "up": {
+     "texture": "#amb_pelaje"
+    },
+    "down": {
+     "texture": "#amb_pelaje"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  }
+ }
+}

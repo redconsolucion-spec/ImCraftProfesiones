@@ -1,0 +1,317 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "amb_metal": "imcraftprof:block/amb_metal",
+  "amb_rojo": "imcraftprof:block/amb_rojo",
+  "particle": "imcraftprof:block/amb_metal"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    1
+   ],
+   "to": [
+    5,
+    5,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_metal"
+    },
+    "south": {
+     "texture": "#amb_metal"
+    },
+    "east": {
+     "texture": "#amb_metal"
+    },
+    "west": {
+     "texture": "#amb_metal"
+    },
+    "up": {
+     "texture": "#amb_metal"
+    },
+    "down": {
+     "texture": "#amb_metal"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    0,
+    1
+   ],
+   "to": [
+    10,
+    5,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_metal"
+    },
+    "south": {
+     "texture": "#amb_metal"
+    },
+    "east": {
+     "texture": "#amb_metal"
+    },
+    "west": {
+     "texture": "#amb_metal"
+    },
+    "up": {
+     "texture": "#amb_metal"
+    },
+    "down": {
+     "texture": "#amb_metal"
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    0,
+    1
+   ],
+   "to": [
+    15,
+    5,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_rojo"
+    },
+    "south": {
+     "texture": "#amb_rojo"
+    },
+    "east": {
+     "texture": "#amb_rojo"
+    },
+    "west": {
+     "texture": "#amb_rojo"
+    },
+    "up": {
+     "texture": "#amb_rojo"
+    },
+    "down": {
+     "texture": "#amb_rojo"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    0,
+    6
+   ],
+   "to": [
+    5,
+    5,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_metal"
+    },
+    "south": {
+     "texture": "#amb_metal"
+    },
+    "east": {
+     "texture": "#amb_metal"
+    },
+    "west": {
+     "texture": "#amb_metal"
+    },
+    "up": {
+     "texture": "#amb_metal"
+    },
+    "down": {
+     "texture": "#amb_metal"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    0,
+    6
+   ],
+   "to": [
+    10,
+    5,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_rojo"
+    },
+    "south": {
+     "texture": "#amb_rojo"
+    },
+    "east": {
+     "texture": "#amb_rojo"
+    },
+    "west": {
+     "texture": "#amb_rojo"
+    },
+    "up": {
+     "texture": "#amb_rojo"
+    },
+    "down": {
+     "texture": "#amb_rojo"
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    0,
+    6
+   ],
+   "to": [
+    15,
+    5,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_metal"
+    },
+    "south": {
+     "texture": "#amb_metal"
+    },
+    "east": {
+     "texture": "#amb_metal"
+    },
+    "west": {
+     "texture": "#amb_metal"
+    },
+    "up": {
+     "texture": "#amb_metal"
+    },
+    "down": {
+     "texture": "#amb_metal"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    5,
+    2
+   ],
+   "to": [
+    7,
+    10,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_metal"
+    },
+    "south": {
+     "texture": "#amb_metal"
+    },
+    "east": {
+     "texture": "#amb_metal"
+    },
+    "west": {
+     "texture": "#amb_metal"
+    },
+    "up": {
+     "texture": "#amb_metal"
+    },
+    "down": {
+     "texture": "#amb_metal"
+    }
+   }
+  },
+  {
+   "from": [
+    8,
+    5,
+    2
+   ],
+   "to": [
+    12,
+    10,
+    6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_rojo"
+    },
+    "south": {
+     "texture": "#amb_rojo"
+    },
+    "east": {
+     "texture": "#amb_rojo"
+    },
+    "west": {
+     "texture": "#amb_rojo"
+    },
+    "up": {
+     "texture": "#amb_rojo"
+    },
+    "down": {
+     "texture": "#amb_rojo"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    5,
+    7
+   ],
+   "to": [
+    9,
+    10,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_metal"
+    },
+    "south": {
+     "texture": "#amb_metal"
+    },
+    "east": {
+     "texture": "#amb_metal"
+    },
+    "west": {
+     "texture": "#amb_metal"
+    },
+    "up": {
+     "texture": "#amb_metal"
+    },
+    "down": {
+     "texture": "#amb_metal"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  }
+ }
+}

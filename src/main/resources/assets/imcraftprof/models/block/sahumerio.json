@@ -1,0 +1,157 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "amb_fuego": "imcraftprof:block/amb_fuego",
+  "amb_hueso": "imcraftprof:block/amb_hueso",
+  "particle": "imcraftprof:block/amb_fuego"
+ },
+ "elements": [
+  {
+   "from": [
+    6,
+    0,
+    6
+   ],
+   "to": [
+    10,
+    2,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_hueso"
+    },
+    "south": {
+     "texture": "#amb_hueso"
+    },
+    "east": {
+     "texture": "#amb_hueso"
+    },
+    "west": {
+     "texture": "#amb_hueso"
+    },
+    "up": {
+     "texture": "#amb_hueso"
+    },
+    "down": {
+     "texture": "#amb_hueso"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    2,
+    7
+   ],
+   "to": [
+    9,
+    3,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_hueso"
+    },
+    "south": {
+     "texture": "#amb_hueso"
+    },
+    "east": {
+     "texture": "#amb_hueso"
+    },
+    "west": {
+     "texture": "#amb_hueso"
+    },
+    "up": {
+     "texture": "#amb_hueso"
+    },
+    "down": {
+     "texture": "#amb_hueso"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    3,
+    5
+   ],
+   "to": [
+    11,
+    6,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_hueso"
+    },
+    "south": {
+     "texture": "#amb_hueso"
+    },
+    "east": {
+     "texture": "#amb_hueso"
+    },
+    "west": {
+     "texture": "#amb_hueso"
+    },
+    "up": {
+     "texture": "#amb_hueso"
+    },
+    "down": {
+     "texture": "#amb_hueso"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    6,
+    6
+   ],
+   "to": [
+    10,
+    7,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_fuego"
+    },
+    "south": {
+     "texture": "#amb_fuego"
+    },
+    "east": {
+     "texture": "#amb_fuego"
+    },
+    "west": {
+     "texture": "#amb_fuego"
+    },
+    "up": {
+     "texture": "#amb_fuego"
+    },
+    "down": {
+     "texture": "#amb_fuego"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  }
+ }
+}

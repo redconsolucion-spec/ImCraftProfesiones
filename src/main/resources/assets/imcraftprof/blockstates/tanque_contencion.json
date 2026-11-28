@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/tanque_contencion"
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/tanque_contencion",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/tanque_contencion",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/tanque_contencion",
+   "y": 270
+  }
+ }
+}

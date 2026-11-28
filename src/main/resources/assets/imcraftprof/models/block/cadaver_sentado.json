@@ -1,0 +1,264 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "amb_mezclilla": "imcraftprof:block/amb_mezclilla",
+  "amb_piel_muerta": "imcraftprof:block/amb_piel_muerta",
+  "amb_sangre": "imcraftprof:block/amb_sangre",
+  "amb_tela_gris": "imcraftprof:block/amb_tela_gris",
+  "particle": "imcraftprof:block/amb_mezclilla"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    10,
+    10
+   ],
+   "to": [
+    11,
+    16,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_piel_muerta"
+    },
+    "south": {
+     "texture": "#amb_piel_muerta"
+    },
+    "east": {
+     "texture": "#amb_piel_muerta"
+    },
+    "west": {
+     "texture": "#amb_piel_muerta"
+    },
+    "up": {
+     "texture": "#amb_piel_muerta"
+    },
+    "down": {
+     "texture": "#amb_piel_muerta"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     10,
+     13
+    ],
+    "axis": "x",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    4,
+    3,
+    11
+   ],
+   "to": [
+    12,
+    11,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_tela_gris"
+    },
+    "south": {
+     "texture": "#amb_tela_gris"
+    },
+    "east": {
+     "texture": "#amb_tela_gris"
+    },
+    "west": {
+     "texture": "#amb_tela_gris"
+    },
+    "up": {
+     "texture": "#amb_tela_gris"
+    },
+    "down": {
+     "texture": "#amb_tela_gris"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    4,
+    10
+   ],
+   "to": [
+    4,
+    10,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_piel_muerta"
+    },
+    "south": {
+     "texture": "#amb_piel_muerta"
+    },
+    "east": {
+     "texture": "#amb_piel_muerta"
+    },
+    "west": {
+     "texture": "#amb_piel_muerta"
+    },
+    "up": {
+     "texture": "#amb_piel_muerta"
+    },
+    "down": {
+     "texture": "#amb_piel_muerta"
+    }
+   }
+  },
+  {
+   "from": [
+    12,
+    4,
+    10
+   ],
+   "to": [
+    14,
+    10,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_piel_muerta"
+    },
+    "south": {
+     "texture": "#amb_piel_muerta"
+    },
+    "east": {
+     "texture": "#amb_piel_muerta"
+    },
+    "west": {
+     "texture": "#amb_piel_muerta"
+    },
+    "up": {
+     "texture": "#amb_piel_muerta"
+    },
+    "down": {
+     "texture": "#amb_piel_muerta"
+    }
+   }
+  },
+  {
+   "from": [
+    4,
+    0,
+    2
+   ],
+   "to": [
+    7,
+    3,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_mezclilla"
+    },
+    "south": {
+     "texture": "#amb_mezclilla"
+    },
+    "east": {
+     "texture": "#amb_mezclilla"
+    },
+    "west": {
+     "texture": "#amb_mezclilla"
+    },
+    "up": {
+     "texture": "#amb_mezclilla"
+    },
+    "down": {
+     "texture": "#amb_mezclilla"
+    }
+   }
+  },
+  {
+   "from": [
+    9,
+    0,
+    2
+   ],
+   "to": [
+    12,
+    3,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_mezclilla"
+    },
+    "south": {
+     "texture": "#amb_mezclilla"
+    },
+    "east": {
+     "texture": "#amb_mezclilla"
+    },
+    "west": {
+     "texture": "#amb_mezclilla"
+    },
+    "up": {
+     "texture": "#amb_mezclilla"
+    },
+    "down": {
+     "texture": "#amb_mezclilla"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    0,
+    4
+   ],
+   "to": [
+    14,
+    0.2,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_sangre"
+    },
+    "south": {
+     "texture": "#amb_sangre"
+    },
+    "east": {
+     "texture": "#amb_sangre"
+    },
+    "west": {
+     "texture": "#amb_sangre"
+    },
+    "up": {
+     "texture": "#amb_sangre"
+    },
+    "down": {
+     "texture": "#amb_sangre"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  }
+ }
+}

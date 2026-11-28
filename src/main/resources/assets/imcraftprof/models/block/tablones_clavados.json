@@ -1,0 +1,166 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "amb_madera": "imcraftprof:block/amb_madera",
+  "amb_madera_oscura": "imcraftprof:block/amb_madera_oscura",
+  "particle": "imcraftprof:block/amb_madera"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    1,
+    14
+   ],
+   "to": [
+    16,
+    5,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_madera"
+    },
+    "south": {
+     "texture": "#amb_madera"
+    },
+    "east": {
+     "texture": "#amb_madera"
+    },
+    "west": {
+     "texture": "#amb_madera"
+    },
+    "up": {
+     "texture": "#amb_madera"
+    },
+    "down": {
+     "texture": "#amb_madera"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    6,
+    14
+   ],
+   "to": [
+    16,
+    10,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_madera_oscura"
+    },
+    "south": {
+     "texture": "#amb_madera_oscura"
+    },
+    "east": {
+     "texture": "#amb_madera_oscura"
+    },
+    "west": {
+     "texture": "#amb_madera_oscura"
+    },
+    "up": {
+     "texture": "#amb_madera_oscura"
+    },
+    "down": {
+     "texture": "#amb_madera_oscura"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    11,
+    14
+   ],
+   "to": [
+    16,
+    15,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_madera"
+    },
+    "south": {
+     "texture": "#amb_madera"
+    },
+    "east": {
+     "texture": "#amb_madera"
+    },
+    "west": {
+     "texture": "#amb_madera"
+    },
+    "up": {
+     "texture": "#amb_madera"
+    },
+    "down": {
+     "texture": "#amb_madera"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    0,
+    13
+   ],
+   "to": [
+    15,
+    3,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_madera"
+    },
+    "south": {
+     "texture": "#amb_madera"
+    },
+    "east": {
+     "texture": "#amb_madera"
+    },
+    "west": {
+     "texture": "#amb_madera"
+    },
+    "up": {
+     "texture": "#amb_madera"
+    },
+    "down": {
+     "texture": "#amb_madera"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "z",
+    "angle": 22.5
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  }
+ }
+}

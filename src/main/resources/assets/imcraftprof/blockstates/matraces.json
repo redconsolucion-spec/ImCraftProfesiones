@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/matraces"
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/matraces",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/matraces",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/matraces",
+   "y": 270
+  }
+ }
+}

@@ -29,7 +29,10 @@ jobs:
                       data=get(f"https://cursemaven.com/curse/maven/{name}-{pid}/{fid}/{name}-{pid}-{fid}.jar"); label=name
                   except Exception as e: print("#### NO", q, e); continue
               else:
-                  hits=json.loads(get("https://api.modrinth.com/v2/search?query="+urllib.parse.quote(q)+"&facets="+facets+"&limit=5"))["hits"]
+                  if q.startswith("mr:"):
+                      hits=[{"slug": s} for s in q[3:].split(",")]
+                  else:
+                      hits=json.loads(get("https://api.modrinth.com/v2/search?query="+urllib.parse.quote(q)+"&facets="+facets+"&limit=5"))["hits"]
                   print("#### BUSQUEDA", q, "->", [h["slug"] for h in hits])
                   for h in hits:
                       try: vs=json.loads(get("https://api.modrinth.com/v2/project/"+h["slug"]+"/version"+F))
@@ -69,6 +72,7 @@ jobs:
               print("#### MUNDO", len(wg)); [print(n) for n in wg[:80]]
               os.makedirs(f"out/{label}", exist_ok=True)
               for n in names:
+                  if n.endswith("/"): continue
                   if re.match(r"assets/[^/]+/(blockstates|models/block|textures/block|lang/en_us)", n) or re.match(r"data/[^/]+/forge/biome_modifier", n):
                       p=os.path.join("out",label,n); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,"wb").write(z.read(n))
           PY

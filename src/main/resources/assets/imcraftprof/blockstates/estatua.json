@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/estatua"
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/estatua",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/estatua",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/estatua",
+   "y": 270
+  }
+ }
+}

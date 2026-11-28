@@ -1,0 +1,92 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "amb_sangre": "imcraftprof:block/amb_sangre",
+  "particle": "imcraftprof:block/amb_sangre"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    2
+   ],
+   "to": [
+    14,
+    0.15,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_sangre"
+    },
+    "south": {
+     "texture": "#amb_sangre"
+    },
+    "east": {
+     "texture": "#amb_sangre"
+    },
+    "west": {
+     "texture": "#amb_sangre"
+    },
+    "up": {
+     "texture": "#amb_sangre"
+    },
+    "down": {
+     "texture": "#amb_sangre"
+    }
+   }
+  },
+  {
+   "from": [
+    10,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    0.15,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_sangre"
+    },
+    "south": {
+     "texture": "#amb_sangre"
+    },
+    "east": {
+     "texture": "#amb_sangre"
+    },
+    "west": {
+     "texture": "#amb_sangre"
+    },
+    "up": {
+     "texture": "#amb_sangre"
+    },
+    "down": {
+     "texture": "#amb_sangre"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  }
+ }
+}

@@ -1,0 +1,289 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "amb_cera": "imcraftprof:block/amb_cera",
+  "amb_flor": "imcraftprof:block/amb_flor",
+  "amb_madera_oscura": "imcraftprof:block/amb_madera_oscura",
+  "amb_papel": "imcraftprof:block/amb_papel",
+  "amb_tela_blanca": "imcraftprof:block/amb_tela_blanca",
+  "amb_vela_roja": "imcraftprof:block/amb_vela_roja",
+  "particle": "imcraftprof:block/amb_cera"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    4
+   ],
+   "to": [
+    16,
+    10,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_madera_oscura"
+    },
+    "south": {
+     "texture": "#amb_madera_oscura"
+    },
+    "east": {
+     "texture": "#amb_madera_oscura"
+    },
+    "west": {
+     "texture": "#amb_madera_oscura"
+    },
+    "up": {
+     "texture": "#amb_madera_oscura"
+    },
+    "down": {
+     "texture": "#amb_madera_oscura"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    10,
+    4
+   ],
+   "to": [
+    16,
+    11,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_tela_blanca"
+    },
+    "south": {
+     "texture": "#amb_tela_blanca"
+    },
+    "east": {
+     "texture": "#amb_tela_blanca"
+    },
+    "west": {
+     "texture": "#amb_tela_blanca"
+    },
+    "up": {
+     "texture": "#amb_tela_blanca"
+    },
+    "down": {
+     "texture": "#amb_tela_blanca"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    11,
+    11
+   ],
+   "to": [
+    6,
+    15,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_flor"
+    },
+    "south": {
+     "texture": "#amb_flor"
+    },
+    "east": {
+     "texture": "#amb_flor"
+    },
+    "west": {
+     "texture": "#amb_flor"
+    },
+    "up": {
+     "texture": "#amb_flor"
+    },
+    "down": {
+     "texture": "#amb_flor"
+    }
+   }
+  },
+  {
+   "from": [
+    10,
+    11,
+    11
+   ],
+   "to": [
+    15,
+    15,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_flor"
+    },
+    "south": {
+     "texture": "#amb_flor"
+    },
+    "east": {
+     "texture": "#amb_flor"
+    },
+    "west": {
+     "texture": "#amb_flor"
+    },
+    "up": {
+     "texture": "#amb_flor"
+    },
+    "down": {
+     "texture": "#amb_flor"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    11,
+    13
+   ],
+   "to": [
+    10,
+    16,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_papel"
+    },
+    "south": {
+     "texture": "#amb_papel"
+    },
+    "east": {
+     "texture": "#amb_papel"
+    },
+    "west": {
+     "texture": "#amb_papel"
+    },
+    "up": {
+     "texture": "#amb_papel"
+    },
+    "down": {
+     "texture": "#amb_papel"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    11,
+    6
+   ],
+   "to": [
+    5,
+    15,
+    8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_cera"
+    },
+    "south": {
+     "texture": "#amb_cera"
+    },
+    "east": {
+     "texture": "#amb_cera"
+    },
+    "west": {
+     "texture": "#amb_cera"
+    },
+    "up": {
+     "texture": "#amb_cera"
+    },
+    "down": {
+     "texture": "#amb_cera"
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    11,
+    6
+   ],
+   "to": [
+    13,
+    15,
+    8
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_cera"
+    },
+    "south": {
+     "texture": "#amb_cera"
+    },
+    "east": {
+     "texture": "#amb_cera"
+    },
+    "west": {
+     "texture": "#amb_cera"
+    },
+    "up": {
+     "texture": "#amb_cera"
+    },
+    "down": {
+     "texture": "#amb_cera"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    11,
+    7
+   ],
+   "to": [
+    9,
+    13,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_vela_roja"
+    },
+    "south": {
+     "texture": "#amb_vela_roja"
+    },
+    "east": {
+     "texture": "#amb_vela_roja"
+    },
+    "west": {
+     "texture": "#amb_vela_roja"
+    },
+    "up": {
+     "texture": "#amb_vela_roja"
+    },
+    "down": {
+     "texture": "#amb_vela_roja"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  }
+ }
+}

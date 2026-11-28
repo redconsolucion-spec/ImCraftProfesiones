@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/casco_viejo"
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/casco_viejo",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/casco_viejo",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/casco_viejo",
+   "y": 270
+  }
+ }
+}

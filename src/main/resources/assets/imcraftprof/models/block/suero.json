@@ -1,0 +1,191 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "amb_metal": "imcraftprof:block/amb_metal",
+  "amb_vela_roja": "imcraftprof:block/amb_vela_roja",
+  "amb_vidrio": "imcraftprof:block/amb_vidrio",
+  "particle": "imcraftprof:block/amb_metal"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    0,
+    5
+   ],
+   "to": [
+    11,
+    1,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_metal"
+    },
+    "south": {
+     "texture": "#amb_metal"
+    },
+    "east": {
+     "texture": "#amb_metal"
+    },
+    "west": {
+     "texture": "#amb_metal"
+    },
+    "up": {
+     "texture": "#amb_metal"
+    },
+    "down": {
+     "texture": "#amb_metal"
+    }
+   }
+  },
+  {
+   "from": [
+    7.5,
+    1,
+    7.5
+   ],
+   "to": [
+    8.5,
+    28,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_metal"
+    },
+    "south": {
+     "texture": "#amb_metal"
+    },
+    "east": {
+     "texture": "#amb_metal"
+    },
+    "west": {
+     "texture": "#amb_metal"
+    },
+    "up": {
+     "texture": "#amb_metal"
+    },
+    "down": {
+     "texture": "#amb_metal"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    27,
+    7.5
+   ],
+   "to": [
+    11,
+    28,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_metal"
+    },
+    "south": {
+     "texture": "#amb_metal"
+    },
+    "east": {
+     "texture": "#amb_metal"
+    },
+    "west": {
+     "texture": "#amb_metal"
+    },
+    "up": {
+     "texture": "#amb_metal"
+    },
+    "down": {
+     "texture": "#amb_metal"
+    }
+   }
+  },
+  {
+   "from": [
+    9,
+    20,
+    7
+   ],
+   "to": [
+    11,
+    26,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_vidrio"
+    },
+    "south": {
+     "texture": "#amb_vidrio"
+    },
+    "east": {
+     "texture": "#amb_vidrio"
+    },
+    "west": {
+     "texture": "#amb_vidrio"
+    },
+    "up": {
+     "texture": "#amb_vidrio"
+    },
+    "down": {
+     "texture": "#amb_vidrio"
+    }
+   }
+  },
+  {
+   "from": [
+    9.5,
+    20,
+    7.5
+   ],
+   "to": [
+    10.5,
+    23,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_vela_roja"
+    },
+    "south": {
+     "texture": "#amb_vela_roja"
+    },
+    "east": {
+     "texture": "#amb_vela_roja"
+    },
+    "west": {
+     "texture": "#amb_vela_roja"
+    },
+    "up": {
+     "texture": "#amb_vela_roja"
+    },
+    "down": {
+     "texture": "#amb_vela_roja"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  }
+ },
+ "render_type": "minecraft:translucent"
+}

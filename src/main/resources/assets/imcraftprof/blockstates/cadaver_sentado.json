@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/cadaver_sentado"
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/cadaver_sentado",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/cadaver_sentado",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/cadaver_sentado",
+   "y": 270
+  }
+ }
+}

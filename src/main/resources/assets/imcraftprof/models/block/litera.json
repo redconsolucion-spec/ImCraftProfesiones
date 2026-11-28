@@ -1,0 +1,286 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "amb_colchon": "imcraftprof:block/amb_colchon",
+  "amb_metal": "imcraftprof:block/amb_metal",
+  "amb_tela_blanca": "imcraftprof:block/amb_tela_blanca",
+  "particle": "imcraftprof:block/amb_colchon"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    2,
+    32,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_metal"
+    },
+    "south": {
+     "texture": "#amb_metal"
+    },
+    "east": {
+     "texture": "#amb_metal"
+    },
+    "west": {
+     "texture": "#amb_metal"
+    },
+    "up": {
+     "texture": "#amb_metal"
+    },
+    "down": {
+     "texture": "#amb_metal"
+    }
+   }
+  },
+  {
+   "from": [
+    14,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    32,
+    2
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_metal"
+    },
+    "south": {
+     "texture": "#amb_metal"
+    },
+    "east": {
+     "texture": "#amb_metal"
+    },
+    "west": {
+     "texture": "#amb_metal"
+    },
+    "up": {
+     "texture": "#amb_metal"
+    },
+    "down": {
+     "texture": "#amb_metal"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    14
+   ],
+   "to": [
+    2,
+    32,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_metal"
+    },
+    "south": {
+     "texture": "#amb_metal"
+    },
+    "east": {
+     "texture": "#amb_metal"
+    },
+    "west": {
+     "texture": "#amb_metal"
+    },
+    "up": {
+     "texture": "#amb_metal"
+    },
+    "down": {
+     "texture": "#amb_metal"
+    }
+   }
+  },
+  {
+   "from": [
+    14,
+    0,
+    14
+   ],
+   "to": [
+    16,
+    32,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_metal"
+    },
+    "south": {
+     "texture": "#amb_metal"
+    },
+    "east": {
+     "texture": "#amb_metal"
+    },
+    "west": {
+     "texture": "#amb_metal"
+    },
+    "up": {
+     "texture": "#amb_metal"
+    },
+    "down": {
+     "texture": "#amb_metal"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    4,
+    0
+   ],
+   "to": [
+    16,
+    8,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_colchon"
+    },
+    "south": {
+     "texture": "#amb_colchon"
+    },
+    "east": {
+     "texture": "#amb_colchon"
+    },
+    "west": {
+     "texture": "#amb_colchon"
+    },
+    "up": {
+     "texture": "#amb_colchon"
+    },
+    "down": {
+     "texture": "#amb_colchon"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    20,
+    0
+   ],
+   "to": [
+    16,
+    24,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_colchon"
+    },
+    "south": {
+     "texture": "#amb_colchon"
+    },
+    "east": {
+     "texture": "#amb_colchon"
+    },
+    "west": {
+     "texture": "#amb_colchon"
+    },
+    "up": {
+     "texture": "#amb_colchon"
+    },
+    "down": {
+     "texture": "#amb_colchon"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    8,
+    12
+   ],
+   "to": [
+    6,
+    9,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_tela_blanca"
+    },
+    "south": {
+     "texture": "#amb_tela_blanca"
+    },
+    "east": {
+     "texture": "#amb_tela_blanca"
+    },
+    "west": {
+     "texture": "#amb_tela_blanca"
+    },
+    "up": {
+     "texture": "#amb_tela_blanca"
+    },
+    "down": {
+     "texture": "#amb_tela_blanca"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    24,
+    12
+   ],
+   "to": [
+    6,
+    25,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_tela_blanca"
+    },
+    "south": {
+     "texture": "#amb_tela_blanca"
+    },
+    "east": {
+     "texture": "#amb_tela_blanca"
+    },
+    "west": {
+     "texture": "#amb_tela_blanca"
+    },
+    "up": {
+     "texture": "#amb_tela_blanca"
+    },
+    "down": {
+     "texture": "#amb_tela_blanca"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  }
+ }
+}

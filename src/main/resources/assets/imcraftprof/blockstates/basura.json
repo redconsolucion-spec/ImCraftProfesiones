@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/basura"
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/basura",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/basura",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/basura",
+   "y": 270
+  }
+ }
+}

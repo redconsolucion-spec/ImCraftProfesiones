@@ -1,0 +1,167 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "amb_concreto": "imcraftprof:block/amb_concreto",
+  "amb_hierba": "imcraftprof:block/amb_hierba",
+  "amb_madera": "imcraftprof:block/amb_madera",
+  "particle": "imcraftprof:block/amb_concreto"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    0,
+    4
+   ],
+   "to": [
+    12,
+    2,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_concreto"
+    },
+    "south": {
+     "texture": "#amb_concreto"
+    },
+    "east": {
+     "texture": "#amb_concreto"
+    },
+    "west": {
+     "texture": "#amb_concreto"
+    },
+    "up": {
+     "texture": "#amb_concreto"
+    },
+    "down": {
+     "texture": "#amb_concreto"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    2,
+    3
+   ],
+   "to": [
+    13,
+    6,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_concreto"
+    },
+    "south": {
+     "texture": "#amb_concreto"
+    },
+    "east": {
+     "texture": "#amb_concreto"
+    },
+    "west": {
+     "texture": "#amb_concreto"
+    },
+    "up": {
+     "texture": "#amb_concreto"
+    },
+    "down": {
+     "texture": "#amb_concreto"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    5,
+    5
+   ],
+   "to": [
+    11,
+    6,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_hierba"
+    },
+    "south": {
+     "texture": "#amb_hierba"
+    },
+    "east": {
+     "texture": "#amb_hierba"
+    },
+    "west": {
+     "texture": "#amb_hierba"
+    },
+    "up": {
+     "texture": "#amb_hierba"
+    },
+    "down": {
+     "texture": "#amb_hierba"
+    }
+   }
+  },
+  {
+   "from": [
+    9,
+    4,
+    7
+   ],
+   "to": [
+    11,
+    13,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_madera"
+    },
+    "south": {
+     "texture": "#amb_madera"
+    },
+    "east": {
+     "texture": "#amb_madera"
+    },
+    "west": {
+     "texture": "#amb_madera"
+    },
+    "up": {
+     "texture": "#amb_madera"
+    },
+    "down": {
+     "texture": "#amb_madera"
+    }
+   },
+   "rotation": {
+    "origin": [
+     10,
+     4,
+     8
+    ],
+    "axis": "z",
+    "angle": -22.5
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  }
+ }
+}

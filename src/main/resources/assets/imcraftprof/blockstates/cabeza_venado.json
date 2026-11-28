@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/cabeza_venado"
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/cabeza_venado",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/cabeza_venado",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/cabeza_venado",
+   "y": 270
+  }
+ }
+}

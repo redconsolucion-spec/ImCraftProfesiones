@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/maletin_dinero"
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/maletin_dinero",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/maletin_dinero",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/maletin_dinero",
+   "y": 270
+  }
+ }
+}

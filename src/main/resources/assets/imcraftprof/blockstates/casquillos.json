@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/casquillos"
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/casquillos",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/casquillos",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/casquillos",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,277 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "amb_blanco": "imcraftprof:block/amb_blanco",
+  "amb_negro": "imcraftprof:block/amb_negro",
+  "amb_vidrio": "imcraftprof:block/amb_vidrio",
+  "particle": "imcraftprof:block/amb_blanco"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    12
+   ],
+   "to": [
+    14,
+    16,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_vidrio"
+    },
+    "south": {
+     "texture": "#amb_vidrio"
+    },
+    "east": {
+     "texture": "#amb_vidrio"
+    },
+    "west": {
+     "texture": "#amb_vidrio"
+    },
+    "up": {
+     "texture": "#amb_vidrio"
+    },
+    "down": {
+     "texture": "#amb_vidrio"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     0,
+     13
+    ],
+    "axis": "x",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    2,
+    0,
+    11.8
+   ],
+   "to": [
+    3,
+    16,
+    13.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_negro"
+    },
+    "south": {
+     "texture": "#amb_negro"
+    },
+    "east": {
+     "texture": "#amb_negro"
+    },
+    "west": {
+     "texture": "#amb_negro"
+    },
+    "up": {
+     "texture": "#amb_negro"
+    },
+    "down": {
+     "texture": "#amb_negro"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     0,
+     13
+    ],
+    "axis": "x",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    13,
+    0,
+    11.8
+   ],
+   "to": [
+    14,
+    16,
+    13.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_negro"
+    },
+    "south": {
+     "texture": "#amb_negro"
+    },
+    "east": {
+     "texture": "#amb_negro"
+    },
+    "west": {
+     "texture": "#amb_negro"
+    },
+    "up": {
+     "texture": "#amb_negro"
+    },
+    "down": {
+     "texture": "#amb_negro"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     0,
+     13
+    ],
+    "axis": "x",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    2,
+    15,
+    11.8
+   ],
+   "to": [
+    14,
+    16,
+    13.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_negro"
+    },
+    "south": {
+     "texture": "#amb_negro"
+    },
+    "east": {
+     "texture": "#amb_negro"
+    },
+    "west": {
+     "texture": "#amb_negro"
+    },
+    "up": {
+     "texture": "#amb_negro"
+    },
+    "down": {
+     "texture": "#amb_negro"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     0,
+     13
+    ],
+    "axis": "x",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    2,
+    0,
+    11.8
+   ],
+   "to": [
+    14,
+    1,
+    13.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_negro"
+    },
+    "south": {
+     "texture": "#amb_negro"
+    },
+    "east": {
+     "texture": "#amb_negro"
+    },
+    "west": {
+     "texture": "#amb_negro"
+    },
+    "up": {
+     "texture": "#amb_negro"
+    },
+    "down": {
+     "texture": "#amb_negro"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     0,
+     13
+    ],
+    "axis": "x",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    4,
+    9,
+    12.4
+   ],
+   "to": [
+    12,
+    11,
+    13.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_blanco"
+    },
+    "south": {
+     "texture": "#amb_blanco"
+    },
+    "east": {
+     "texture": "#amb_blanco"
+    },
+    "west": {
+     "texture": "#amb_blanco"
+    },
+    "up": {
+     "texture": "#amb_blanco"
+    },
+    "down": {
+     "texture": "#amb_blanco"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     0,
+     13
+    ],
+    "axis": "x",
+    "angle": -22.5
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  }
+ },
+ "render_type": "minecraft:translucent"
+}

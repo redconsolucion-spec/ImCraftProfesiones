@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/piel_suelo"
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/piel_suelo",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/piel_suelo",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/piel_suelo",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,124 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "amb_verde_militar": "imcraftprof:block/amb_verde_militar",
+  "particle": "imcraftprof:block/amb_verde_militar"
+ },
+ "elements": [
+  {
+   "from": [
+    4,
+    0,
+    4
+   ],
+   "to": [
+    12,
+    4,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_verde_militar"
+    },
+    "south": {
+     "texture": "#amb_verde_militar"
+    },
+    "east": {
+     "texture": "#amb_verde_militar"
+    },
+    "west": {
+     "texture": "#amb_verde_militar"
+    },
+    "up": {
+     "texture": "#amb_verde_militar"
+    },
+    "down": {
+     "texture": "#amb_verde_militar"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    4,
+    5
+   ],
+   "to": [
+    11,
+    6,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_verde_militar"
+    },
+    "south": {
+     "texture": "#amb_verde_militar"
+    },
+    "east": {
+     "texture": "#amb_verde_militar"
+    },
+    "west": {
+     "texture": "#amb_verde_militar"
+    },
+    "up": {
+     "texture": "#amb_verde_militar"
+    },
+    "down": {
+     "texture": "#amb_verde_militar"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    0,
+    3
+   ],
+   "to": [
+    13,
+    1,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#amb_verde_militar"
+    },
+    "south": {
+     "texture": "#amb_verde_militar"
+    },
+    "east": {
+     "texture": "#amb_verde_militar"
+    },
+    "west": {
+     "texture": "#amb_verde_militar"
+    },
+    "up": {
+     "texture": "#amb_verde_militar"
+    },
+    "down": {
+     "texture": "#amb_verde_militar"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  }
+ }
+}
