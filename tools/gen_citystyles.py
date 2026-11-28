@@ -202,9 +202,9 @@ METRO_MULTI = [{"factor": f, "value": "imcraftprof:" + k} for k, f in (
     ("vecindad", 0.12), ("bomberos", 0.07), ("gasolinera", 0.05), ("casa_moderna", 0.03), ("reten", 0.02), ("taller", 0.05),
     ("iglesia", 0.04), ("casa17", 0.03), ("casa04", 0.03))]
 base = json.load(open(os.path.join(D, "lostcities", "lostcities", "citystyles", "citystyle_common.json")))
-out_dir = os.path.join(D, "imcraftprof", "lostcities", "citystyles")
+out_dir = os.path.join(D, "lostcities", "lostcities", "citystyles")   # junto al común: así hereda bien citystyle_config
 os.makedirs(out_dir, exist_ok=True)
-for name, b1, bm in (("citystyle_pueblo", PUEBLO, PUEBLO_MULTI), ("citystyle_metropoli", METRO, METRO_MULTI)):
+for name, b1, bm in (("citystyle_imcraft_pueblo", PUEBLO, PUEBLO_MULTI), ("citystyle_imcraft_metropoli", METRO, METRO_MULTI)):
     st = json.loads(json.dumps(base))
     st["selectors"]["buildings"] = b1
     st["selectors"]["multibuildings"] = bm

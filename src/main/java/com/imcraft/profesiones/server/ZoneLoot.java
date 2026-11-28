@@ -53,7 +53,9 @@ public class ZoneLoot extends LootModifier {
             case METROPOLI -> {
                 if (ctx.getRandom().nextFloat() < s.botin_metropoli_extra) {
                     LootTable t = ctx.getLevel().getServer().getLootData().getLootTable(id);
-                    t.getRandomItemsRaw(ctx, loot::add);
+                    t.getRandomItemsRaw(ctx, st -> {
+                        if (loot.size() < 9) loot.add(st);      // que quepa hasta en los contenedores chicos (9 casillas)
+                    });
                 }
             }
             default -> { }

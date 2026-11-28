@@ -19,8 +19,8 @@ import java.util.concurrent.ConcurrentHashMap;
 @Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID)
 public final class CitySizes {
 
-    public static final String STYLE_PUEBLO = "imcraftprof:citystyle_pueblo";
-    public static final String STYLE_METROPOLI = "imcraftprof:citystyle_metropoli";
+    public static final String STYLE_PUEBLO = "lostcities:citystyle_imcraft_pueblo";
+    public static final String STYLE_METROPOLI = "lostcities:citystyle_imcraft_metropoli";
 
     private static final ThreadLocal<Boolean> RAW = ThreadLocal.withInitial(() -> false);
     private static final Map<Long, Boolean> RAW_CACHE = new ConcurrentHashMap<>();

@@ -235,7 +235,7 @@ public final class WorldMap {
             half = Math.max(half, Math.max(Math.abs(c.minX - sx), Math.abs(c.maxX - sx)));
             half = Math.max(half, Math.max(Math.abs(c.minZ - sz), Math.abs(c.maxZ - sz)));
         }
-        LOG.info("Mapa cerrado: {} ciudades dentro", d.cities.size());
+        LOG.info("Mapa cerrado: {} ciudades dentro y {} pueblos", d.cities.size(), d.towns.size());
         int max = s.mapa_tamano_max / 2;
         if (half + s.mapa_margen > max) LOG.warn("Las ciudades no caben en mapa_tamano_max ({}): el cerco cortará alguna", s.mapa_tamano_max);
         return half + Math.max(0, s.mapa_margen);
@@ -282,6 +282,7 @@ public final class WorldMap {
         int x0 = d.cx - d.half, x1 = d.cx + d.half, z0 = d.cz - d.half, z1 = d.cz + d.half;
         // traza del cerco alrededor del agua (ríos: puente; lagos: rodear; mar: por la orilla)
         if (s.cerco) {
+            long tFence = System.currentTimeMillis();
             FencePlanner fp = new FencePlanner(level);
             int L = 2 * d.half;
             progress(0.6f, "cerco: lado norte");
@@ -297,7 +298,8 @@ public final class WorldMap {
             d.extra.addAll(fp.extra);
             for (int[] e : fp.extra) d.reach = Math.max(d.reach, Math.max(Math.abs(e[0] - d.cx), Math.abs(e[1] - d.cz)));
             for (int[] p : fp.posts) d.planned.add(new Planned(id++, "puesto", p[0] - 6, p[1] - 6, 0));
-            LOG.info("Cerco: {} columnas de desvío o puente", fp.extra.size());
+            LOG.info("Cerco: {} columnas de desvío o puente ({}) en {} s", fp.extra.size(), fp.stats(),
+                    (System.currentTimeMillis() - tFence) / 1000);
         }
         // puestos del cerco, por dentro, con el frente hacia afuera
         if (s.cerco) {

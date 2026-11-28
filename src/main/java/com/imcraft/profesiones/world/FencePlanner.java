@@ -6,7 +6,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.ChunkGenerator;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
 
 import java.util.ArrayDeque;
@@ -56,15 +55,30 @@ public final class FencePlanner {
         this.sea = level.getSeaLevel();
     }
 
+    /**
+     * ¿Hay agua aquí? Barato: densidad del terreno justo abajo y justo arriba del nivel del agua. Si las dos están
+     * huecas es agua (río, lago, mar); si arriba es sólido, es tierra (aunque abajo haya una cueva).
+     */
     boolean water(int x, int z) {
         long k = ((long) x << 32) ^ (z & 0xffffffffL);
         Boolean w = waterCache.get(k);
         if (w == null) {
-            int h = gen.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, rs);
-            w = h < sea;
+            var f = rs.router().finalDensity();
+            w = f.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, sea - 1, z)) <= 0
+                    && f.compute(new net.minecraft.world.level.levelgen.DensityFunction.SinglePointContext(x, sea + 1, z)) <= 0;
             waterCache.put(k, w);
+            samples++;
         }
         return w;
+    }
+
+    /** Estadísticas para el registro. */
+    private int samples, rivers, lakes, shores, skipped;
+    private long deadline = System.currentTimeMillis() + 90_000;
+
+    public String stats() {
+        return samples + " puntos revisados; ríos " + rivers + ", lagos rodeados " + lakes + ", por la orilla " + shores
+                + (skipped > 0 ? ", sin revisar por tiempo " + skipped : "");
     }
 
     private Holder<Biome> biome(int x, int z) {
@@ -88,22 +102,30 @@ public final class FencePlanner {
         }
         if (start >= 0) runs.add(new int[]{start, lastWater});
         for (int[] run : runs) {
+            if (System.currentTimeMillis() > deadline) {
+                skipped++;
+                continue;                       // se acabó el tiempo: ahí el cerco queda recto (no se pone sobre el agua)
+            }
             int a = Math.max(0, run[0] - 3), b = Math.min(L, run[1] + 3);
             int mx = x0 + ux * (a + b) / 2, mz = z0 + uz * (a + b) / 2;
             Holder<Biome> bio = biome(mx, mz);
             boolean river = bio.is(BiomeTags.IS_RIVER) && b - a <= RIVER_MAX;
             boolean ocean = bio.is(BiomeTags.IS_OCEAN) || bio.is(BiomeTags.IS_BEACH);
             if (river || (!ocean && b - a <= 12)) {
+                rivers++;
                 bridge(x0, z0, ux, uz, nx, nz, a, b, alongX);
                 continue;
             }
             if (!ocean) {
                 // lago: rodearlo por fuera si más de la mitad queda dentro del mapa; si no, por dentro
                 int sideSign = insideShare(x0, z0, ux, uz, nx, nz, a, b) > 0.5 ? -1 : 1;
-                if (detour(x0, z0, ux, uz, nx, nz, a, b, L, sideSign)) continue;
-                if (sideSign < 0 && detour(x0, z0, ux, uz, nx, nz, a, b, L, 1)) continue;
+                if (detour(x0, z0, ux, uz, nx, nz, a, b, L, sideSign) || (sideSign < 0 && detour(x0, z0, ux, uz, nx, nz, a, b, L, 1))) {
+                    lakes++;
+                    continue;
+                }
             }
             // mar (o lago enorme): el cerco va por la orilla, del lado de tierra
+            shores++;
             shore(x0, z0, ux, uz, nx, nz, a, b, L);
         }
     }
@@ -112,12 +134,12 @@ public final class FencePlanner {
     private void shore(int x0, int z0, int ux, int uz, int nx, int nz, int a, int b, int L) {
         int ta = Math.max(0, a - 8), tb = Math.min(L, b + 8);
         int[] prev = null;
-        for (int t = ta; t <= tb; t += 2) {
+        for (int t = ta; t <= tb; t += 4) {
             int n = 0;
             while (n < 1200) {
                 int x = x0 + ux * t + nx * n, z = z0 + uz * t + nz * n;
-                if (!water(x, z) && !water(x + nx * 2, z + nz * 2)) break;
-                n += 2;
+                if (!water(x, z) && !water(x + nx * 4, z + nz * 4)) break;
+                n += 4;
             }
             int[] p = {x0 + ux * t + nx * n, z0 + uz * t + nz * n};
             if (prev != null) line(prev, p);
@@ -206,8 +228,7 @@ public final class FencePlanner {
                     int t = tMin + ni * STEP, off = sideSign * nj * STEP;
                     int x = x0 + ux * t + nx * off, z = z0 + uz * t + nz * off;
                     // la celda y su vecina hacia el agua deben ser tierra (deja 1 de orilla)
-                    if (water(x, z) || water(x + nx * 4, z + nz * 4) || water(x - nx * 4, z - nz * 4)
-                            || water(x + ux * 4, z + uz * 4) || water(x - ux * 4, z - uz * 4)) {
+                    if (water(x, z) || water(x + nx * 4, z + nz * 4) || water(x - nx * 4, z - nz * 4)) {
                         prev[n] = -3;
                         continue;
                     }

@@ -103,6 +103,10 @@ public final class LostCitiesCompat {
                 if (r instanceof Number n) radius = n.floatValue();
             }
             return new Chunk(city, floors, cellars, type == null ? "" : type.toString(), radius);
+        } catch (java.lang.reflect.InvocationTargetException t) {
+            // Lost Cities falló en ESTE chunk (p. ej. un estilo con error): se ignora solo este, la API sigue sirviendo
+            chunkError(chunkX, chunkZ, t.getCause());
+            return null;
         } catch (Throwable t) {
             fail(t);
             return null;
@@ -124,6 +128,12 @@ public final class LostCitiesCompat {
 
     private static int asInt(Object o, int def) {
         return o instanceof Number n ? n.intValue() : def;
+    }
+
+    private static volatile int chunkErrors;
+
+    private static void chunkError(int x, int z, Throwable cause) {
+        if (chunkErrors++ < 5) LOG.warn("Lost Cities falló en el chunk {} {}: {}", x, z, cause == null ? "?" : cause.toString());
     }
 
     private static void fail(Throwable t) {
