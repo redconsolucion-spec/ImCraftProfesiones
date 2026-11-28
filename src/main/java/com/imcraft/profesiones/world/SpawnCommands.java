@@ -88,6 +88,19 @@ public final class SpawnCommands {
         return list(src);
     }
 
+    /**
+     * Coordenadas que se pueden pulsar: llevan al jugador ahí, parado sobre el suelo (spreadplayers busca la
+     * superficie aunque el chunk no esté generado todavía). Necesita permiso de comandos (OP).
+     */
+    public static net.minecraft.network.chat.MutableComponent teleportLink(int x, int z) {
+        String cmd = "/spreadplayers " + x + " " + z + " 0 1 false @s";
+        return Component.literal("[" + x + ", " + z + "]").withStyle(st -> st
+                .withColor(ChatFormatting.AQUA).withUnderlined(true)
+                .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, cmd))
+                .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT,
+                        Component.literal("Clic para ir ahí"))));
+    }
+
     /** /profesion buscar <edificio>: el edificio más cercano de ese tipo (policia, hospital...). */
     public static int locate(CommandSourceStack src, String what) {
         ServerLevel level = src.getServer().overworld();
@@ -107,9 +120,10 @@ public final class SpawnCommands {
                             && c.type().toLowerCase(java.util.Locale.ROOT).contains(needle)) {
                         int bx = ((cx + dx) << 4) + 8, bz = ((cz + dz) << 4) + 8;
                         String name = c.type();
-                        src.sendSuccess(() -> Component.literal(name + " en " + bx + ", " + bz + " (a "
-                                + (int) Math.sqrt((bx - at.x) * (bx - at.x) + (bz - at.z) * (bz - at.z)) + " bloques)")
-                                .withStyle(ChatFormatting.GREEN), false);
+                        int dist = (int) Math.sqrt((bx - at.x) * (bx - at.x) + (bz - at.z) * (bz - at.z));
+                        src.sendSuccess(() -> Component.literal(name + " en ").withStyle(ChatFormatting.GREEN)
+                                .append(teleportLink(bx, bz))
+                                .append(Component.literal(" (a " + dist + " bloques)").withStyle(ChatFormatting.GREEN)), false);
                         return 1;
                     }
                 }

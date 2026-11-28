@@ -121,9 +121,7 @@ public final class MapCommand {
     }
 
     private static MutableComponent tp(int x, int z) {
-        return Component.literal(x + ", " + z).setStyle(Style.EMPTY.withColor(ChatFormatting.AQUA).withUnderlined(true)
-                .withClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, "/tp @s " + x + " ~ " + z))
-                .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("Clic para teletransportarte"))));
+        return SpawnCommands.teleportLink(x, z);
     }
 
     private static String fmt(int n) {
