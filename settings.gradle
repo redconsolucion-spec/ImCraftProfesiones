@@ -1,11 +1,12 @@
 pluginManagement {
     repositories {
-        gradlePluginPortal()
-        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        // Forge primero: también tiene MixinGradle. Sin el repo de Sponge (caído con error 522 en nov 2026,
+        // y si falla tumba toda la búsqueda de plugins).
         maven {
             name = 'MinecraftForge'
             url = 'https://maven.minecraftforge.net/'
         }
+        gradlePluginPortal()
     }
 }
 
