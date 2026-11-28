@@ -186,6 +186,54 @@
    {
     "factor": 0.03,
     "value": "imcraftprof:casa12"
+   },
+   {
+    "factor": 0.1,
+    "value": "imcraftprof:metro_torre_oficinas"
+   },
+   {
+    "factor": 0.08,
+    "value": "imcraftprof:metro_rascacielos"
+   },
+   {
+    "factor": 0.08,
+    "value": "imcraftprof:metro_hotel"
+   },
+   {
+    "factor": 0.1,
+    "value": "imcraftprof:metro_deptos_altos"
+   },
+   {
+    "factor": 0.05,
+    "value": "imcraftprof:metro_obra_negra"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:metro_gobierno"
+   },
+   {
+    "factor": 0.05,
+    "value": "imcraftprof:metro_banco"
+   },
+   {
+    "factor": 0.04,
+    "value": "imcraftprof:metro_radio_tv"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:metro_estacionamiento"
+   },
+   {
+    "factor": 0.08,
+    "value": "imcraftprof:metro_restaurantes"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:metro_consultorios"
+   },
+   {
+    "factor": 0.04,
+    "value": "imcraftprof:metro_entrada"
    }
   ],
   "multibuildings": [
@@ -248,6 +296,18 @@
    {
     "factor": 0.03,
     "value": "imcraftprof:casa04"
+   },
+   {
+    "factor": 0.1,
+    "value": "imcraftprof:metro_departamental"
+   },
+   {
+    "factor": 0.08,
+    "value": "imcraftprof:metro_plaza"
+   },
+   {
+    "factor": 0.08,
+    "value": "imcraftprof:metro_universidad"
    }
   ],
   "bridges": [
@@ -429,5 +489,8 @@
    }
   ]
  },
- "style": "lcmt:standard"
+ "style": "lcmt:standard",
+ "buildingsettings": {
+  "maxfloors": 22
+ }
 }

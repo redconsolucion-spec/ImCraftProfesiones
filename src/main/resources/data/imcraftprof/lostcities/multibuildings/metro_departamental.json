@@ -1,0 +1,12 @@
+{
+ "dimx": 2,
+ "dimz": 1,
+ "buildings": [
+  [
+   "imcraftprof:metro_departamental00"
+  ],
+  [
+   "imcraftprof:metro_departamental10"
+  ]
+ ]
+}

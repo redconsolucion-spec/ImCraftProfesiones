@@ -245,6 +245,114 @@
    {
     "factor": 0,
     "value": "imcraftprof:pueblo_centro_salud"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:ciudad_duplex"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:ciudad_esquina"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:ciudad_estetica"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:ciudad_consultorio"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:ciudad_ropa"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:ciudad_zapateria"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:ciudad_taqueria"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:ciudad_polleria"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:ciudad_ciber"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:ciudad_gimnasio"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:ciudad_correos"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:ciudad_refaccionaria"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:ciudad_lavado"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:ciudad_guarderia"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:ciudad_abarrotes"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:metro_torre_oficinas"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:metro_rascacielos"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:metro_hotel"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:metro_deptos_altos"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:metro_obra_negra"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:metro_gobierno"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:metro_banco"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:metro_radio_tv"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:metro_estacionamiento"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:metro_restaurantes"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:metro_consultorios"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:metro_entrada"
    }
   ],
   "multibuildings": [
@@ -323,6 +431,18 @@
    {
     "factor": 0,
     "value": "imcraftprof:pueblo_mercado"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:metro_departamental"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:metro_plaza"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:metro_universidad"
    },
    {
     "factor": 0.04,

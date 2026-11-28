@@ -1,0 +1,167 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 6,
+ "maxfloors": 6,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.0,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:light_gray_concrete"
+   },
+   {
+    "char": "A",
+    "block": "minecraft:azalea"
+   },
+   {
+    "char": "B",
+    "block": "minecraft:birch_door[facing=east,half=lower,hinge=left]"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:birch_door[facing=east,half=upper,hinge=left]"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:black_concrete"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:gray_concrete"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:iron_bars[north=false,south=false,west=false,east=false]"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:iron_bars[north=false,south=false,west=false,east=true]"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:iron_bars[north=false,south=false,west=true,east=true]"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:iron_bars[north=true,south=true,west=false,east=false]"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:iron_bars[north=true,south=true,west=true,east=false]"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:sea_lantern"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:smooth_stone_slab[type=bottom]"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:smooth_stone_slab[type=top]"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:stone_brick_stairs[facing=north,half=bottom]"
+   },
+   {
+    "char": "W",
+    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "X",
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "Y",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "Z",
+    "block": "minecraft:yellow_concrete"
+   },
+   {
+    "char": "a",
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+   },
+   {
+    "char": "b",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=2,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_cochera"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:metro_estacionamiento_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:metro_estacionamiento_piso1",
+   "floor": 1
+  },
+  {
+   "part": "imcraftprof:metro_estacionamiento_piso2",
+   "floor": 2
+  },
+  {
+   "part": "imcraftprof:metro_estacionamiento_piso3",
+   "floor": 3
+  },
+  {
+   "part": "imcraftprof:metro_estacionamiento_piso4",
+   "floor": 4
+  },
+  {
+   "part": "imcraftprof:metro_estacionamiento_piso5",
+   "floor": 5
+  },
+  {
+   "part": "imcraftprof:metro_estacionamiento_azotea",
+   "top": true
+  }
+ ]
+}

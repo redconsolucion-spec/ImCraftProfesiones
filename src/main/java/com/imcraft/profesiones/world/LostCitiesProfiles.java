@@ -42,6 +42,7 @@ public final class LostCitiesProfiles {
                     set(p, "CITY_MAXRADIUS", cfg.ciudad_radio_max, e.getKey());
                 }
                 if (cfg.ciudad_evitar_follaje) setBool(p, "AVOID_FOLIAGE", true);
+                raiseInt(p, "BUILDING_MAXFLOORS", 22);     // torres de metrópoli de hasta 20 pisos
                 n++;
             }
             LOG.info("Perfiles de Lost Cities ajustados ({}): edificio {}, parque {}, fuente {}, centro {}, radio {}-{}",
@@ -88,6 +89,15 @@ public final class LostCitiesProfiles {
             LOG.warn("Lost Cities no tiene el campo {}", name);
         } catch (IllegalAccessException ex) {
             LOG.warn("No se pudo cambiar {}", name, ex);
+        }
+    }
+
+    private static void raiseInt(Object profile, String name, int min) {
+        try {
+            Field f = profile.getClass().getField(name);
+            if (f.getType() == int.class && f.getInt(profile) < min) f.setInt(profile, min);
+        } catch (ReflectiveOperationException ex) {
+            LOG.warn("No se pudo cambiar {}", name);
         }
     }
 

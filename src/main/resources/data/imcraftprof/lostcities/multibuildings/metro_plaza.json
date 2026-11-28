@@ -1,0 +1,14 @@
+{
+ "dimx": 2,
+ "dimz": 2,
+ "buildings": [
+  [
+   "imcraftprof:metro_plaza00",
+   "imcraftprof:metro_plaza01"
+  ],
+  [
+   "imcraftprof:metro_plaza10",
+   "imcraftprof:metro_plaza11"
+  ]
+ ]
+}

@@ -1,0 +1,237 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 10,
+ "maxfloors": 10,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.0,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "A",
+    "block": "cfm:freezer_light[facing=east,open=false]"
+   },
+   {
+    "char": "B",
+    "block": "cfm:freezer_light[facing=west,open=false]"
+   },
+   {
+    "char": "C",
+    "block": "cfm:gray_sofa[facing=east,type=single]"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:birch_door[facing=east,half=lower,hinge=left]"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:birch_door[facing=east,half=upper,hinge=left]"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:birch_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:birch_door[facing=south,half=lower,hinge=right]"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:birch_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:birch_door[facing=south,half=upper,hinge=right]"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:birch_planks"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:black_concrete"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:flowering_azalea"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:glass"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:iron_bars[north=false,south=false,west=false,east=false]"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:light_gray_concrete"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:lightning_rod[facing=up]"
+   },
+   {
+    "char": "W",
+    "block": "minecraft:orange_terracotta"
+   },
+   {
+    "char": "X",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "Y",
+    "block": "minecraft:potted_poppy"
+   },
+   {
+    "char": "Z",
+    "block": "minecraft:potted_red_tulip"
+   },
+   {
+    "char": "a",
+    "block": "minecraft:sea_lantern"
+   },
+   {
+    "char": "b",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "c",
+    "block": "minecraft:smooth_stone_slab[type=bottom]"
+   },
+   {
+    "char": "d",
+    "block": "minecraft:stone_brick_stairs[facing=north,half=bottom]"
+   },
+   {
+    "char": "e",
+    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "f",
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "g",
+    "block": "minecraft:white_bed[facing=west,part=foot]"
+   },
+   {
+    "char": "h",
+    "block": "minecraft:white_bed[facing=west,part=head]"
+   },
+   {
+    "char": "i",
+    "block": "nfm:oven_light[facing=east]"
+   },
+   {
+    "char": "j",
+    "block": "nfm:oven_light[facing=west]"
+   },
+   {
+    "char": "k",
+    "block": "nfm:sink_light[facing=north]"
+   },
+   {
+    "char": "l",
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+   },
+   {
+    "char": "m",
+    "block": "minecraft:chest[facing=north,type=single]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   },
+   {
+    "char": "n",
+    "block": "minecraft:barrel[facing=east,open=false]",
+    "loot": "imcraftprof:lc_poner_cfm_fridge_light_casa_cocina"
+   },
+   {
+    "char": "o",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_cfm_fridge_light_casa_cocina"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:metro_deptos_altos_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:metro_deptos_altos_piso1",
+   "floor": 1
+  },
+  {
+   "part": "imcraftprof:metro_deptos_altos_piso2",
+   "floor": 2
+  },
+  {
+   "part": "imcraftprof:metro_deptos_altos_piso3",
+   "floor": 3
+  },
+  {
+   "part": "imcraftprof:metro_deptos_altos_piso4",
+   "floor": 4
+  },
+  {
+   "part": "imcraftprof:metro_deptos_altos_piso5",
+   "floor": 5
+  },
+  {
+   "part": "imcraftprof:metro_deptos_altos_piso6",
+   "floor": 6
+  },
+  {
+   "part": "imcraftprof:metro_deptos_altos_piso7",
+   "floor": 7
+  },
+  {
+   "part": "imcraftprof:metro_deptos_altos_piso8",
+   "floor": 8
+  },
+  {
+   "part": "imcraftprof:metro_deptos_altos_piso9",
+   "floor": 9
+  },
+  {
+   "part": "imcraftprof:metro_deptos_altos_azotea",
+   "top": true
+  }
+ ]
+}

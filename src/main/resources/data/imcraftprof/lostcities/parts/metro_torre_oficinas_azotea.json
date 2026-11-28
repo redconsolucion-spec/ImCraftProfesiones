@@ -1,0 +1,102 @@
+{
+ "xsize": 16,
+ "zsize": 16,
+ "slices": [
+  [
+   "                ",
+   "                ",
+   " bbbbbbbbbbbbbb ",
+   " bbbbbbbbbbbbbb ",
+   " bbbbbbbbbbbbbb ",
+   " bbbbbbbbbbbbbb ",
+   " bbbbbbbbbbbbbb ",
+   " bbbbbbbbbbbbbb ",
+   " bbbbbbbbbbbbbb ",
+   " bbbbbbbbbbbbbb ",
+   " bbbbbbbbbbbbbb ",
+   " bbbbbbbbbbbbbb ",
+   " bbbbbbbbbbbbbb ",
+   " bbbbbbbbbbbbbb ",
+   " bbbbbbbbbbbbbb ",
+   "                "
+  ],
+  [
+   "                ",
+   "                ",
+   " RggggggggggggR ",
+   " g   JJ       g ",
+   " g   JJ   f Rfg ",
+   " g        R  Rg ",
+   " g      Y R  Rg ",
+   " g        fRRfg ",
+   " g     Y      g ",
+   " g            g ",
+   " g            g ",
+   " gJJ gg     Y g ",
+   " gJJ          g ",
+   " g            g ",
+   " RggggggggggggR ",
+   "                "
+  ],
+  [
+   "                ",
+   "                ",
+   " a            a ",
+   "     JJ         ",
+   "     JJ   R fR  ",
+   "          R  R  ",
+   "          f  f  ",
+   "          RRfR  ",
+   "                ",
+   "                ",
+   "                ",
+   "  JJ            ",
+   "  JJ            ",
+   "                ",
+   " a            a ",
+   "                "
+  ],
+  [
+   "                ",
+   "                ",
+   " S            S ",
+   "     cc         ",
+   "     cc   S  S  ",
+   "                ",
+   "                ",
+   "          S  S  ",
+   "                ",
+   "                ",
+   "                ",
+   "  cc            ",
+   "  cc            ",
+   "                ",
+   " S            S ",
+   "                "
+  ],
+  [
+   "                ",
+   "                ",
+   " S            S ",
+   "                ",
+   "          S  S  ",
+   "                ",
+   "                ",
+   "          S  S  ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   "                ",
+   " S            S ",
+   "                "
+  ]
+ ],
+ "meta": [
+  {
+   "key": "dontconnect",
+   "boolean": true
+  }
+ ]
+}

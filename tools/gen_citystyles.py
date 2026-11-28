@@ -216,8 +216,116 @@ OURS = [
         "factor": 0,
         "value": "imcraftprof:pueblo_centro_salud"
     },
+    {
+        "factor": 0.06,
+        "value": "imcraftprof:ciudad_duplex"
+    },
+    {
+        "factor": 0.06,
+        "value": "imcraftprof:ciudad_esquina"
+    },
+    {
+        "factor": 0.06,
+        "value": "imcraftprof:ciudad_estetica"
+    },
+    {
+        "factor": 0.06,
+        "value": "imcraftprof:ciudad_consultorio"
+    },
+    {
+        "factor": 0.06,
+        "value": "imcraftprof:ciudad_ropa"
+    },
+    {
+        "factor": 0.06,
+        "value": "imcraftprof:ciudad_zapateria"
+    },
+    {
+        "factor": 0.06,
+        "value": "imcraftprof:ciudad_taqueria"
+    },
+    {
+        "factor": 0.06,
+        "value": "imcraftprof:ciudad_polleria"
+    },
+    {
+        "factor": 0.06,
+        "value": "imcraftprof:ciudad_ciber"
+    },
+    {
+        "factor": 0.06,
+        "value": "imcraftprof:ciudad_gimnasio"
+    },
+    {
+        "factor": 0.06,
+        "value": "imcraftprof:ciudad_correos"
+    },
+    {
+        "factor": 0.06,
+        "value": "imcraftprof:ciudad_refaccionaria"
+    },
+    {
+        "factor": 0.06,
+        "value": "imcraftprof:ciudad_lavado"
+    },
+    {
+        "factor": 0.06,
+        "value": "imcraftprof:ciudad_guarderia"
+    },
+    {
+        "factor": 0.06,
+        "value": "imcraftprof:ciudad_abarrotes"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:metro_torre_oficinas"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:metro_rascacielos"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:metro_hotel"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:metro_deptos_altos"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:metro_obra_negra"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:metro_gobierno"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:metro_banco"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:metro_radio_tv"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:metro_estacionamiento"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:metro_restaurantes"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:metro_consultorios"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:metro_entrada"
+    },
 ]
-OURS_MULTI = [{"factor": 0.04, "value": "imcraftprof:hospital_grande"}, {"factor": 0.05, "value": "imcraftprof:bomberos"}, {"factor": 0.06, "value": "imcraftprof:gasolinera"}, {"factor": 0.05, "value": "imcraftprof:supermercado"}, {"factor": 0.04, "value": "imcraftprof:escuela"}, {"factor": 0.05, "value": "imcraftprof:iglesia"}, {"factor": 0.05, "value": "imcraftprof:motel"}, {"factor": 0.015, "value": "imcraftprof:carcel"}, {"factor": 0.02, "value": "imcraftprof:reten"}, {"factor": 0.07, "value": "imcraftprof:vecindad"}, {"factor": 0.07, "value": "imcraftprof:taller"}, {"factor": 0.07, "value": "imcraftprof:bodega"}, {"factor": 0.08, "value": "imcraftprof:casa03"}, {"factor": 0.04, "value": "imcraftprof:casa04"}, {"factor": 0.12, "value": "imcraftprof:casa08"}, {"factor": 0.05, "value": "imcraftprof:casa10"}, {"factor": 0.08, "value": "imcraftprof:casa11"}, {"factor": 0.02, "value": "imcraftprof:casa17"}, {"factor": 0, "value": "imcraftprof:pueblo_mercado"}, {"factor": 0.04, "value": "imcraftprof:granja"}, {"factor": 0.03, "value": "imcraftprof:casa_moderna"}]
+OURS_MULTI = [{"factor": 0.04, "value": "imcraftprof:hospital_grande"}, {"factor": 0.05, "value": "imcraftprof:bomberos"}, {"factor": 0.06, "value": "imcraftprof:gasolinera"}, {"factor": 0.05, "value": "imcraftprof:supermercado"}, {"factor": 0.04, "value": "imcraftprof:escuela"}, {"factor": 0.05, "value": "imcraftprof:iglesia"}, {"factor": 0.05, "value": "imcraftprof:motel"}, {"factor": 0.015, "value": "imcraftprof:carcel"}, {"factor": 0.02, "value": "imcraftprof:reten"}, {"factor": 0.07, "value": "imcraftprof:vecindad"}, {"factor": 0.07, "value": "imcraftprof:taller"}, {"factor": 0.07, "value": "imcraftprof:bodega"}, {"factor": 0.08, "value": "imcraftprof:casa03"}, {"factor": 0.04, "value": "imcraftprof:casa04"}, {"factor": 0.12, "value": "imcraftprof:casa08"}, {"factor": 0.05, "value": "imcraftprof:casa10"}, {"factor": 0.08, "value": "imcraftprof:casa11"}, {"factor": 0.02, "value": "imcraftprof:casa17"}, {"factor": 0, "value": "imcraftprof:pueblo_mercado"}, {"factor": 0, "value": "imcraftprof:metro_departamental"}, {"factor": 0, "value": "imcraftprof:metro_plaza"}, {"factor": 0, "value": "imcraftprof:metro_universidad"}, {"factor": 0.04, "value": "imcraftprof:granja"}, {"factor": 0.03, "value": "imcraftprof:casa_moderna"}]
 
 def add(style):
     style["selectors"]["buildings"] = list(OURS)
@@ -256,11 +364,16 @@ PUEBLO_MULTI = [{"factor": 0.04, "value": "imcraftprof:granja"}, {"factor": 0.04
 METRO = [{"factor": f, "value": "imcraftprof:" + k} for k, f in (
     ("departamentos", 0.30), ("oficinas", 0.24), ("banco", 0.10), ("policia", 0.10), ("hospital_chico", 0.08),
     ("armas", 0.04), ("bar", 0.08), ("farmacia", 0.08), ("libreria", 0.06), ("videoclub", 0.05), ("ferreteria", 0.06),
-    ("lavanderia", 0.05), ("tiendita", 0.06), ("casa_dos_pisos", 0.06), ("casa18", 0.04), ("casa12", 0.03))]
+    ("lavanderia", 0.05), ("tiendita", 0.06), ("casa_dos_pisos", 0.06), ("casa18", 0.04), ("casa12", 0.03),
+    # 3.2.0: torres (Parte 2)
+    ("metro_torre_oficinas", 0.10), ("metro_rascacielos", 0.08), ("metro_hotel", 0.08), ("metro_deptos_altos", 0.10),
+    ("metro_obra_negra", 0.05), ("metro_gobierno", 0.06), ("metro_banco", 0.05), ("metro_radio_tv", 0.04),
+    ("metro_estacionamiento", 0.06), ("metro_restaurantes", 0.08), ("metro_consultorios", 0.06), ("metro_entrada", 0.04))]
 METRO_MULTI = [{"factor": f, "value": "imcraftprof:" + k} for k, f in (
     ("hospital_grande", 0.12), ("supermercado", 0.10), ("carcel", 0.05), ("escuela", 0.08), ("motel", 0.08), ("bodega", 0.10),
     ("vecindad", 0.12), ("bomberos", 0.07), ("gasolinera", 0.05), ("casa_moderna", 0.03), ("reten", 0.02), ("taller", 0.05),
-    ("iglesia", 0.04), ("casa17", 0.03), ("casa04", 0.03))]
+    ("iglesia", 0.04), ("casa17", 0.03), ("casa04", 0.03),
+    ("metro_departamental", 0.10), ("metro_plaza", 0.08), ("metro_universidad", 0.08))]
 # Base: el común de Modern Tweaks (completo, sin "inherit", así no se mezclan listas de edificios).
 # "style" es obligatorio: es la paleta de bloques (sin él Lost Cities truena en createPalette).
 base = json.load(open(os.path.join(D, "lcmt", "lostcities", "citystyles", "citystyle_common.json")))
@@ -272,6 +385,8 @@ for name, b1, bm in (("citystyle_imcraft_pueblo", PUEBLO, PUEBLO_MULTI), ("citys
     st = json.loads(json.dumps(base))
     st["selectors"]["buildings"] = b1
     st["selectors"]["multibuildings"] = bm
+    if name.endswith("metropoli"):
+        st["buildingsettings"] = dict(st.get("buildingsettings", {}), maxfloors=22)   # torres de hasta 20 pisos
     if name.endswith("pueblo"):
         st["buildingsettings"] = dict(st.get("buildingsettings", {}), buildingchance=0.85)   # pueblo apretado
     json.dump(st, open(os.path.join(out_dir, name + ".json"), "w"), indent=1)

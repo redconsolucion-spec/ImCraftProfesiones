@@ -1,0 +1,198 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 8,
+ "maxfloors": 8,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.0,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:gray_concrete"
+   },
+   {
+    "char": "A",
+    "block": "minecraft:azalea"
+   },
+   {
+    "char": "B",
+    "block": "minecraft:birch_door[facing=east,half=lower,hinge=left]"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:birch_door[facing=east,half=upper,hinge=left]"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:birch_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:birch_door[facing=south,half=lower,hinge=right]"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:birch_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:birch_door[facing=south,half=upper,hinge=right]"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:iron_bars[north=false,south=false,west=false,east=false]"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:iron_bars[north=false,south=false,west=false,east=true]"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:iron_bars[north=false,south=false,west=true,east=false]"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:iron_bars[north=false,south=false,west=true,east=true]"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:iron_bars[north=true,south=true,west=false,east=false]"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:iron_bars[north=true,south=true,west=true,east=false]"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:sea_lantern"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:smooth_sandstone"
+   },
+   {
+    "char": "W",
+    "block": "minecraft:smooth_sandstone_slab[type=bottom]"
+   },
+   {
+    "char": "X",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "Y",
+    "block": "minecraft:stone_brick_stairs[facing=north,half=bottom]"
+   },
+   {
+    "char": "Z",
+    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "a",
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "b",
+    "block": "refurbished_furniture:light_ceiling_light[face=ceiling,facing=north,powered=false]"
+   },
+   {
+    "char": "c",
+    "block": "refurbished_furniture:workbench[facing=north,powered=false]"
+   },
+   {
+    "char": "d",
+    "block": "imcraftprof:caja_herramientas[facing=south]",
+    "loot": "imcraftprof:lc_edificio_ferreteria"
+   },
+   {
+    "char": "e",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=2,carga=lleno]",
+    "loot": "imcraftprof:lc_edificio_ferreteria"
+   },
+   {
+    "char": "f",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=3,carga=lleno]",
+    "loot": "imcraftprof:lc_edificio_ferreteria"
+   },
+   {
+    "char": "g",
+    "block": "imcraftprof:cajas_carton[facing=west,cantidad=1,carga=lleno]",
+    "loot": "imcraftprof:lc_edificio_ferreteria"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:metro_obra_negra_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:metro_obra_negra_piso1",
+   "floor": 1
+  },
+  {
+   "part": "imcraftprof:metro_obra_negra_piso2",
+   "floor": 2
+  },
+  {
+   "part": "imcraftprof:metro_obra_negra_piso3",
+   "floor": 3
+  },
+  {
+   "part": "imcraftprof:metro_obra_negra_piso4",
+   "floor": 4
+  },
+  {
+   "part": "imcraftprof:metro_obra_negra_piso5",
+   "floor": 5
+  },
+  {
+   "part": "imcraftprof:metro_obra_negra_piso6",
+   "floor": 6
+  },
+  {
+   "part": "imcraftprof:metro_obra_negra_piso7",
+   "floor": 7
+  },
+  {
+   "part": "imcraftprof:metro_obra_negra_azotea",
+   "top": true
+  }
+ ]
+}

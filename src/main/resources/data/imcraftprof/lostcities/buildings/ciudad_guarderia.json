@@ -1,0 +1,194 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.0,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:yellow_terracotta"
+   },
+   {
+    "char": "A",
+    "block": "cfm:freezer_light[facing=west,open=false]"
+   },
+   {
+    "char": "B",
+    "block": "minecraft:black_concrete"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:flowering_azalea"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:glass_pane"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:green_terracotta"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:light_blue_concrete"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:lime_concrete"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:oak_planks"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:sea_lantern"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:smooth_stone_slab[type=bottom]"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:spruce_door[facing=east,half=lower,hinge=left]"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:spruce_door[facing=east,half=upper,hinge=left]"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:spruce_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:spruce_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "W",
+    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "X",
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "Y",
+    "block": "minecraft:white_bed[facing=north,part=foot]"
+   },
+   {
+    "char": "Z",
+    "block": "minecraft:white_bed[facing=north,part=head]"
+   },
+   {
+    "char": "a",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "b",
+    "block": "nfm:oven_light[facing=west]"
+   },
+   {
+    "char": "c",
+    "block": "nfm:sink_light[facing=east]"
+   },
+   {
+    "char": "d",
+    "block": "nfm:toilet_light[facing=south]"
+   },
+   {
+    "char": "e",
+    "block": "refurbished_furniture:spruce_chair[facing=north,tucked=false]"
+   },
+   {
+    "char": "f",
+    "block": "refurbished_furniture:spruce_chair[facing=south,tucked=false]"
+   },
+   {
+    "char": "g",
+    "block": "refurbished_furniture:spruce_chair[facing=west,tucked=false]"
+   },
+   {
+    "char": "h",
+    "block": "refurbished_furniture:spruce_desk[facing=east,left=false,right=false]"
+   },
+   {
+    "char": "i",
+    "block": "refurbished_furniture:spruce_table[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "j",
+    "block": "minecraft:chest[facing=north,type=single]",
+    "loot": "imcraftprof:lc_casa_oficina"
+   },
+   {
+    "char": "k",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=east,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   },
+   {
+    "char": "l",
+    "block": "refurbished_furniture:spruce_storage_cabinet[facing=east,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   },
+   {
+    "char": "m",
+    "block": "minecraft:barrel[facing=west,open=false]",
+    "loot": "imcraftprof:lc_poner_cfm_fridge_light_casa_cocina"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:ciudad_guarderia_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:ciudad_guarderia_azotea",
+   "top": true
+  }
+ ]
+}

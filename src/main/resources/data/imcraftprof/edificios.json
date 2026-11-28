@@ -283,6 +283,126 @@
   2,
   1
  ],
+ "ciudad_duplex": [
+  1,
+  1
+ ],
+ "ciudad_esquina": [
+  1,
+  1
+ ],
+ "ciudad_estetica": [
+  1,
+  1
+ ],
+ "ciudad_consultorio": [
+  1,
+  1
+ ],
+ "ciudad_ropa": [
+  1,
+  1
+ ],
+ "ciudad_zapateria": [
+  1,
+  1
+ ],
+ "ciudad_taqueria": [
+  1,
+  1
+ ],
+ "ciudad_polleria": [
+  1,
+  1
+ ],
+ "ciudad_ciber": [
+  1,
+  1
+ ],
+ "ciudad_gimnasio": [
+  1,
+  1
+ ],
+ "ciudad_correos": [
+  1,
+  1
+ ],
+ "ciudad_refaccionaria": [
+  1,
+  1
+ ],
+ "ciudad_lavado": [
+  1,
+  1
+ ],
+ "ciudad_guarderia": [
+  1,
+  1
+ ],
+ "ciudad_abarrotes": [
+  1,
+  1
+ ],
+ "metro_torre_oficinas": [
+  1,
+  1
+ ],
+ "metro_rascacielos": [
+  1,
+  1
+ ],
+ "metro_hotel": [
+  1,
+  1
+ ],
+ "metro_deptos_altos": [
+  1,
+  1
+ ],
+ "metro_obra_negra": [
+  1,
+  1
+ ],
+ "metro_gobierno": [
+  1,
+  1
+ ],
+ "metro_banco": [
+  1,
+  1
+ ],
+ "metro_radio_tv": [
+  1,
+  1
+ ],
+ "metro_estacionamiento": [
+  1,
+  1
+ ],
+ "metro_restaurantes": [
+  1,
+  1
+ ],
+ "metro_consultorios": [
+  1,
+  1
+ ],
+ "metro_entrada": [
+  1,
+  1
+ ],
+ "metro_departamental": [
+  2,
+  1
+ ],
+ "metro_plaza": [
+  2,
+  2
+ ],
+ "metro_universidad": [
+  2,
+  1
+ ],
  "granja": [
   2,
   1

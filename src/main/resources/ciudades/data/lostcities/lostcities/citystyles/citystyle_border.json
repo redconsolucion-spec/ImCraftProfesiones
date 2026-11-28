@@ -166,6 +166,22 @@
    {
     "factor": 0,
     "value": "imcraftprof:pueblo_centro_salud"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:ciudad_gimnasio"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:ciudad_correos"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:ciudad_lavado"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:ciudad_guarderia"
    }
   ],
   "multibuildings": [],
