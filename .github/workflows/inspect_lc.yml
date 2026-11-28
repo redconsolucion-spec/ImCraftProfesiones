@@ -12,8 +12,11 @@ jobs:
                    https://repo.spongepowered.org/repository/maven-public/org/spongepowered/mixingradle/maven-metadata.xml \
                    https://maven.minecraftforge.net/net/minecraftforge/gradle/ForgeGradle/maven-metadata.xml \
                    https://maven.minecraftforge.net/net/minecraftforge/gradle/net.minecraftforge.gradle.gradle.plugin/maven-metadata.xml \
-                   https://plugins.gradle.org/m2/org/spongepowered/mixin/org.spongepowered.mixin.gradle.plugin/maven-metadata.xml; do
-            echo "== $u"; curl -s -o /dev/null -w "%{http_code} %{time_total}s\n" --max-time 30 "$u"
+                   https://plugins.gradle.org/m2/org/spongepowered/mixin/org.spongepowered.mixin.gradle.plugin/maven-metadata.xml \
+                   https://maven.minecraftforge.net/org/spongepowered/mixin/org.spongepowered.mixin.gradle.plugin/maven-metadata.xml \
+                   https://maven.minecraftforge.net/org/spongepowered/mixingradle/maven-metadata.xml \
+                   https://maven.minecraftforge.net/org/spongepowered/mixin/0.8.5/mixin-0.8.5-processor.jar; do
+            echo "== $u"; curl -s -o /tmp/o -w "%{http_code} %{time_total}s %{redirect_url}\n" --max-time 30 "$u"; head -c 600 /tmp/o | grep -o "<version>[^<]*</version>" | tail -3
           done
           exit 0
       - name: Bajar y revisar
