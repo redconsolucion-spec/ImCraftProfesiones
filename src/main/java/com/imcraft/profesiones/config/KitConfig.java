@@ -194,7 +194,8 @@ public final class KitConfig {
         /** Ranchos y pueblitos en el campo: un intento cada campo_region×campo_region chunks. */
         public boolean campo_estructuras = true;
         public int campo_region = 20;
-        public double campo_probabilidad = 0.55;
+        /** Probabilidad de rancho por región (antes campo_probabilidad = 0.55: salían ~180 en mapas grandes). */
+        public double ranchos_probabilidad = 0.25;
         /** Bases militares por mapa (cerca del cerco). */
         public int bases_militares = 2;
         /** Zombies con uniforme militar en bases y puestos. */

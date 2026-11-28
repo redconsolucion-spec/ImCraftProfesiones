@@ -31,6 +31,13 @@ NAMED = {
     "coarse_dirt": (119, 85, 59), "dirt_path": (148, 122, 65), "hay_block": (166, 136, 38), "bell": (250, 210, 60),
     "pearlescent_froglight": (230, 200, 220), "smooth_quartz_slab": (236, 230, 222), "red_nether_bricks": (69, 7, 9),
     "stripped_birch_log": (196, 176, 118), "spruce_log": (58, 37, 16), "dark_oak_log": (60, 46, 26),
+    "teja": (196, 104, 58), "teja_escalera": (196, 104, 58), "teja_losa": (196, 104, 58),
+    "lamina_galvanizada": (165, 170, 175), "lamina_galvanizada_escalera": (165, 170, 175), "lamina_galvanizada_losa": (165, 170, 175),
+    "lamina_oxidada": (140, 82, 48), "lamina_oxidada_escalera": (140, 82, 48), "lamina_oxidada_losa": (140, 82, 48),
+    "lamina_roja": (150, 40, 35), "lamina_roja_escalera": (150, 40, 35), "lamina_roja_losa": (150, 40, 35),
+    "lamina_verde": (60, 100, 55), "lamina_verde_escalera": (60, 100, 55), "lamina_verde_losa": (60, 100, 55),
+    "mud_bricks": (137, 104, 79), "mud_brick_stairs": (137, 104, 79), "packed_mud": (142, 106, 79),
+    "potted_red_tulip": (200, 50, 40), "potted_poppy": (200, 40, 40), "potted_azure_bluet": (200, 200, 230),
     "computer": (60, 60, 60), "television": (30, 30, 30), "workbench": (90, 90, 90),
 }
 

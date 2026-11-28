@@ -1,0 +1,213 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:mud_bricks"
+   },
+   {
+    "char": "A",
+    "block": "imcraftprof:teja_losa[type=bottom,waterlogged=false]"
+   },
+   {
+    "char": "B",
+    "block": "imcraftprof:teja_losa[type=top,waterlogged=false]"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:beetroots[age=3]"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:carrots[age=7]"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:cobblestone"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:dirt_path"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:farmland[moisture=7]"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:flowering_azalea"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:glass_pane"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:grass_block"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:hay_block[axis=y]"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:mud_brick_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:oak_door[facing=east,half=lower,hinge=left]"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:oak_door[facing=east,half=upper,hinge=left]"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:oak_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:oak_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "W",
+    "block": "minecraft:oak_fence[north=false,south=false,west=true,east=true]"
+   },
+   {
+    "char": "X",
+    "block": "minecraft:oak_fence[north=true,south=false,west=true,east=true]"
+   },
+   {
+    "char": "Y",
+    "block": "minecraft:oak_fence[north=true,south=true,west=false,east=false]"
+   },
+   {
+    "char": "Z",
+    "block": "minecraft:oak_fence[north=true,south=true,west=false,east=true]"
+   },
+   {
+    "char": "a",
+    "block": "minecraft:oak_fence[north=true,south=true,west=true,east=false]"
+   },
+   {
+    "char": "b",
+    "block": "minecraft:oak_planks"
+   },
+   {
+    "char": "c",
+    "block": "minecraft:packed_mud"
+   },
+   {
+    "char": "d",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "e",
+    "block": "minecraft:potatoes[age=7]"
+   },
+   {
+    "char": "f",
+    "block": "minecraft:stripped_oak_log"
+   },
+   {
+    "char": "g",
+    "block": "minecraft:wheat[age=7]"
+   },
+   {
+    "char": "h",
+    "block": "refurbished_furniture:light_stove[facing=north,open=false]"
+   },
+   {
+    "char": "i",
+    "block": "refurbished_furniture:white_basin[facing=east]"
+   },
+   {
+    "char": "j",
+    "block": "refurbished_furniture:white_toilet[facing=north]"
+   },
+   {
+    "char": "k",
+    "block": "imcraftprof:cajas_carton[facing=east,cantidad=2,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_bodega"
+   },
+   {
+    "char": "l",
+    "block": "refurbished_furniture:oak_crate[open=false]",
+    "loot": "imcraftprof:lc_casa_bodega"
+   },
+   {
+    "char": "m",
+    "block": "refurbished_furniture:light_freezer[facing=north,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "n",
+    "block": "refurbished_furniture:light_fridge[facing=north,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "o",
+    "block": "minecraft:chest[facing=south,type=single]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   },
+   {
+    "char": "p",
+    "block": "refurbished_furniture:oak_storage_cabinet[facing=west,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   },
+   {
+    "char": "q",
+    "block": "refurbished_furniture:oak_storage_cabinet[facing=west,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:pueblo_adobe_corral_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:pueblo_adobe_corral_azotea",
+   "top": true
+  }
+ ]
+}

@@ -73,6 +73,12 @@ for _c in ("galvanizada", "oxidada", "roja", "verde", "azul"):
                                                   "shape": ["inner_left", "inner_right", "outer_left", "outer_right", "straight"],
                                                   "waterlogged": ["false", "true"]}
     KNOWN[f"imcraftprof:lamina_{_c}_losa"] = {"type": ["bottom", "double", "top"], "waterlogged": ["false", "true"]}
+# teja de barro (techos de pueblo)
+KNOWN["imcraftprof:teja"] = {}
+KNOWN["imcraftprof:teja_escalera"] = {"facing": _F4, "half": ["bottom", "top"],
+                                     "shape": ["inner_left", "inner_right", "outer_left", "outer_right", "straight"],
+                                     "waterlogged": ["false", "true"]}
+KNOWN["imcraftprof:teja_losa"] = {"type": ["bottom", "double", "top"], "waterlogged": ["false", "true"]}
 KNOWN["imcraftprof:estanteria_libros"] = {"facing": _F4, "carga": _CARGA}
 
 # Mods cuyo "facing" es la espalda del mueble (MrCrayfish y Nosiphus). En los demás es el frente.

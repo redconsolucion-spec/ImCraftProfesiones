@@ -1,0 +1,127 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "A",
+    "block": "imcraftprof:teja_escalera[facing=north,half=bottom,shape=straight,waterlogged=false]"
+   },
+   {
+    "char": "B",
+    "block": "imcraftprof:teja_escalera[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:dirt_path"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:flowering_azalea"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:glass_pane"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:grass_block"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:green_terracotta"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:oak_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:oak_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:oak_planks"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:stone_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "S",
+    "block": "refurbished_furniture:oak_chair[facing=south,tucked=false]"
+   },
+   {
+    "char": "T",
+    "block": "refurbished_furniture:oak_desk[facing=north,left=false,right=false]"
+   },
+   {
+    "char": "U",
+    "block": "refurbished_furniture:white_basin[facing=east]"
+   },
+   {
+    "char": "V",
+    "block": "refurbished_furniture:white_toilet[facing=south]"
+   },
+   {
+    "char": "W",
+    "block": "minecraft:chest[facing=north,type=single]",
+    "loot": "imcraftprof:lc_edificio_escuela"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:pueblo_escuelita_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:pueblo_escuelita_azotea",
+   "top": true
+  }
+ ]
+}

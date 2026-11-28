@@ -170,6 +170,13 @@ public final class ModBlocks {
             LAMINA.put(id + "_escalera", stairs);
             LAMINA.put(id + "_losa", slab);
         }
+        {   // teja de barro (techos de pueblo)
+            RegistryObject<Block> full = BLOCKS.register("teja", () -> new Block(teja()));
+            LAMINA.put("teja", full);
+            LAMINA.put("teja_escalera", BLOCKS.register("teja_escalera",
+                    () -> new net.minecraft.world.level.block.StairBlock(() -> full.get().defaultBlockState(), teja())));
+            LAMINA.put("teja_losa", BLOCKS.register("teja_losa", () -> new net.minecraft.world.level.block.SlabBlock(teja())));
+        }
         BARRICADA_ITEMS.add(item("costales", COSTALES));
         BARRICADA_ITEMS.add(item("costales_losa", COSTALES_LOSA));
         BARRICADA_ITEMS.add(item("concertina", CONCERTINA));
@@ -179,6 +186,11 @@ public final class ModBlocks {
         BARRICADA_ITEMS.add(item("malla_puas", MALLA_PUAS));
         BARRICADA_ITEMS.add(item("porton_malla", PORTON));
         LAMINA.forEach((id, b) -> BARRICADA_ITEMS.add(item(id, b)));
+    }
+
+    private static BlockBehaviour.Properties teja() {
+        return BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.5f, 6f)
+                .requiresCorrectToolForDrops().sound(net.minecraft.world.level.block.SoundType.STONE);
     }
 
     private static BlockBehaviour.Properties lamina(String color) {

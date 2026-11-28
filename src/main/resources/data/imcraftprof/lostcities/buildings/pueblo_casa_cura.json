@@ -1,0 +1,175 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "A",
+    "block": "imcraftprof:teja_escalera[facing=north,half=bottom,shape=straight,waterlogged=false]"
+   },
+   {
+    "char": "B",
+    "block": "imcraftprof:teja_escalera[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:bricks"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:dark_oak_door[facing=east,half=lower,hinge=left]"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:dark_oak_door[facing=east,half=upper,hinge=left]"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:dark_oak_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:dark_oak_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:dark_oak_planks"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:dirt_path"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:flowering_azalea"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:glass_pane"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:grass_block"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:smooth_quartz"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "W",
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "X",
+    "block": "minecraft:white_bed[facing=west,part=foot]"
+   },
+   {
+    "char": "Y",
+    "block": "minecraft:white_bed[facing=west,part=head]"
+   },
+   {
+    "char": "Z",
+    "block": "minecraft:white_candle[candles=3,lit=false]"
+   },
+   {
+    "char": "a",
+    "block": "refurbished_furniture:light_stove[facing=east,open=false]"
+   },
+   {
+    "char": "b",
+    "block": "refurbished_furniture:white_basin[facing=south]"
+   },
+   {
+    "char": "c",
+    "block": "refurbished_furniture:white_toilet[facing=south]"
+   },
+   {
+    "char": "d",
+    "block": "refurbished_furniture:light_freezer[facing=east,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "e",
+    "block": "refurbished_furniture:light_fridge[facing=east,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "f",
+    "block": "imcraftprof:estanteria_libros[facing=east,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_libros"
+   },
+   {
+    "char": "g",
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=south,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_libros"
+   },
+   {
+    "char": "h",
+    "block": "refurbished_furniture:dark_oak_storage_cabinet[facing=south,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_libros"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:pueblo_casa_cura_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:pueblo_casa_cura_azotea",
+   "top": true
+  }
+ ]
+}

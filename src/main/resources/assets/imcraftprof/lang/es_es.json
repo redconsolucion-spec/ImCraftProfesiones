@@ -175,5 +175,8 @@
  "block.imcraftprof.malla_ciclonica_reforzada": "Malla del cerco",
  "block.imcraftprof.malla_puas_reforzada": "Malla con púas del cerco",
  "block.imcraftprof.tablon_reforzado": "Tablón del cerco",
- "block.imcraftprof.pilote_reforzado": "Pilote del cerco"
+ "block.imcraftprof.pilote_reforzado": "Pilote del cerco",
+ "block.imcraftprof.teja": "Teja de barro",
+ "block.imcraftprof.teja_escalera": "Techo de teja",
+ "block.imcraftprof.teja_losa": "Teja de barro (losa)"
 }

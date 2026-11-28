@@ -26,6 +26,9 @@
   "imcraftprof:lamina_verde_losa",
   "imcraftprof:lamina_azul",
   "imcraftprof:lamina_azul_escalera",
-  "imcraftprof:lamina_azul_losa"
+  "imcraftprof:lamina_azul_losa",
+  "imcraftprof:teja",
+  "imcraftprof:teja_escalera",
+  "imcraftprof:teja_losa"
  ]
 }

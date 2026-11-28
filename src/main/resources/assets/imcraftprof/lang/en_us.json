@@ -175,5 +175,8 @@
  "block.imcraftprof.malla_ciclonica_reforzada": "Quarantine fence",
  "block.imcraftprof.malla_puas_reforzada": "Quarantine barbed fence",
  "block.imcraftprof.tablon_reforzado": "Quarantine plank",
- "block.imcraftprof.pilote_reforzado": "Quarantine pile"
+ "block.imcraftprof.pilote_reforzado": "Quarantine pile",
+ "block.imcraftprof.teja": "Clay roof tile",
+ "block.imcraftprof.teja_escalera": "Clay tile roof",
+ "block.imcraftprof.teja_losa": "Clay roof tile slab"
 }

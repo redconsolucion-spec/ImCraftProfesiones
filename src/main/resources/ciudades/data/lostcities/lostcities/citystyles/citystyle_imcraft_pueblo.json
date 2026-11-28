@@ -124,82 +124,114 @@
  "selectors": {
   "buildings": [
    {
-    "factor": 0.3,
-    "value": "imcraftprof:campo_adobe"
-   },
-   {
-    "factor": 0.22,
-    "value": "imcraftprof:campo_jacal"
-   },
-   {
-    "factor": 0.22,
-    "value": "imcraftprof:campo_casa"
+    "factor": 0.12,
+    "value": "imcraftprof:pueblo_dos_aguas"
    },
    {
     "factor": 0.1,
-    "value": "imcraftprof:campo_tienda"
-   },
-   {
-    "factor": 0.05,
-    "value": "imcraftprof:campo_capilla"
-   },
-   {
-    "factor": 0.12,
-    "value": "imcraftprof:casa_chica"
-   },
-   {
-    "factor": 0.06,
-    "value": "imcraftprof:casa01"
-   },
-   {
-    "factor": 0.05,
-    "value": "imcraftprof:casa05"
-   },
-   {
-    "factor": 0.05,
-    "value": "imcraftprof:casa14"
-   },
-   {
-    "factor": 0.06,
-    "value": "imcraftprof:casa20"
+    "value": "imcraftprof:pueblo_adobe_corral"
    },
    {
     "factor": 0.08,
-    "value": "imcraftprof:tiendita"
+    "value": "imcraftprof:pueblo_una_caida"
+   },
+   {
+    "factor": 0.03,
+    "value": "imcraftprof:pueblo_casa_cura"
+   },
+   {
+    "factor": 0.1,
+    "value": "imcraftprof:campo_adobe"
    },
    {
     "factor": 0.06,
+    "value": "imcraftprof:campo_jacal"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:campo_casa"
+   },
+   {
+    "factor": 0.05,
+    "value": "imcraftprof:casa_chica"
+   },
+   {
+    "factor": 0.05,
+    "value": "imcraftprof:pueblo_troje"
+   },
+   {
+    "factor": 0.04,
+    "value": "imcraftprof:pueblo_caballeriza"
+   },
+   {
+    "factor": 0.03,
+    "value": "imcraftprof:pueblo_herreria"
+   },
+   {
+    "factor": 0.04,
+    "value": "imcraftprof:campo_tienda"
+   },
+   {
+    "factor": 0.03,
+    "value": "imcraftprof:campo_capilla"
+   },
+   {
+    "factor": 0.04,
+    "value": "imcraftprof:pueblo_tortilleria"
+   },
+   {
+    "factor": 0.03,
+    "value": "imcraftprof:pueblo_carniceria"
+   },
+   {
+    "factor": 0.04,
+    "value": "imcraftprof:pueblo_miscelanea"
+   },
+   {
+    "factor": 0.03,
+    "value": "imcraftprof:pueblo_cantina"
+   },
+   {
+    "factor": 0.03,
+    "value": "imcraftprof:tiendita"
+   },
+   {
+    "factor": 0.04,
     "value": "imcraftprof:fonda"
    },
    {
     "factor": 0.03,
-    "value": "imcraftprof:papeleria"
-   },
-   {
-    "factor": 0.03,
-    "value": "imcraftprof:farmacia"
-   },
-   {
-    "factor": 0.04,
     "value": "imcraftprof:panaderia"
+   },
+   {
+    "factor": 0.02,
+    "value": "imcraftprof:pueblo_presidencia"
+   },
+   {
+    "factor": 0.02,
+    "value": "imcraftprof:pueblo_escuelita"
+   },
+   {
+    "factor": 0.02,
+    "value": "imcraftprof:pueblo_centro_salud"
    }
   ],
   "multibuildings": [
    {
-    "factor": 0.12,
+    "factor": 0.1,
     "value": "imcraftprof:granja"
    },
    {
     "factor": 0.05,
-    "value": "imcraftprof:taller"
-   },
-   {
-    "factor": 0.04,
     "value": "imcraftprof:iglesia"
    },
    {
-    "factor": 0.05,
-    "value": "imcraftprof:casa10"
+    "factor": 0.03,
+    "value": "imcraftprof:taller"
+   },
+   {
+    "factor": 0.06,
+    "value": "imcraftprof:pueblo_mercado"
    }
   ],
   "bridges": [

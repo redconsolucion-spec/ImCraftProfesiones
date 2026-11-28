@@ -424,6 +424,9 @@ def specs():
         sp.style["sidewalk"] = "grass_block"
         sp.style["curb"] = "dirt_path"
         out.append(sp)
+    # edificios de pueblo (3.0.0): solo los usa el estilo de pueblo (factor 0 en las ciudades)
+    import pueblo
+    out.extend(pueblo.specs())
     add("granja", make_style(wall="birch_planks", corner="stripped_birch_log", stripe="red_terracotta", glass="glass",
                              inner="birch_planks", door="birch_door", wood="birch", kcolor="white", roof="red_terracotta",
                              fence="oak_fence", storefront=False, step="birch_stairs",

@@ -1,0 +1,13 @@
+{
+ "variants": {
+  "type=bottom": {
+   "model": "imcraftprof:block/teja_losa"
+  },
+  "type=top": {
+   "model": "imcraftprof:block/teja_losa_top"
+  },
+  "type=double": {
+   "model": "imcraftprof:block/teja"
+  }
+ }
+}

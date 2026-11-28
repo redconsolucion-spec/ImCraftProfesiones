@@ -1,0 +1,172 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:stone_bricks"
+   },
+   {
+    "char": "A",
+    "block": "imcraftprof:anaquel_metalico[half=upper,facing=north,carga=lleno]"
+   },
+   {
+    "char": "B",
+    "block": "imcraftprof:teja_losa[type=bottom,waterlogged=false]"
+   },
+   {
+    "char": "C",
+    "block": "imcraftprof:teja_losa[type=top,waterlogged=false]"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:cobblestone"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:dirt_path"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:flowering_azalea"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:glass_pane"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:grass_block"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:gravel"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:polished_blackstone_bricks"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:spruce_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:spruce_door[facing=south,half=lower,hinge=right]"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:spruce_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:spruce_door[facing=south,half=upper,hinge=right]"
+   },
+   {
+    "char": "W",
+    "block": "minecraft:stone_brick_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "X",
+    "block": "refurbished_furniture:white_basin[facing=south]"
+   },
+   {
+    "char": "Y",
+    "block": "refurbished_furniture:white_kitchen_drawer[facing=east,open=false]"
+   },
+   {
+    "char": "Z",
+    "block": "refurbished_furniture:white_toilet[facing=south]"
+   },
+   {
+    "char": "a",
+    "block": "refurbished_furniture:workbench[facing=north,powered=false]"
+   },
+   {
+    "char": "b",
+    "block": "imcraftprof:anaquel_metalico[half=lower,facing=north,carga=lleno]",
+    "loot": "imcraftprof:lc_edificio_ferreteria"
+   },
+   {
+    "char": "c",
+    "block": "imcraftprof:caja_herramientas[facing=south]",
+    "loot": "imcraftprof:lc_edificio_ferreteria"
+   },
+   {
+    "char": "d",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=2,carga=lleno]",
+    "loot": "imcraftprof:lc_edificio_ferreteria"
+   },
+   {
+    "char": "e",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=3,carga=lleno]",
+    "loot": "imcraftprof:lc_edificio_ferreteria"
+   },
+   {
+    "char": "f",
+    "block": "imcraftprof:gabinete_herramientas[facing=south]",
+    "loot": "imcraftprof:lc_edificio_ferreteria"
+   },
+   {
+    "char": "g",
+    "block": "refurbished_furniture:red_kitchen_storage_cabinet[facing=west,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_edificio_ferreteria"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:pueblo_herreria_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:pueblo_herreria_azotea",
+   "top": true
+  }
+ ]
+}

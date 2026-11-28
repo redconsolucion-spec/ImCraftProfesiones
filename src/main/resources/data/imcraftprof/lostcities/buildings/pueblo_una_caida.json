@@ -1,0 +1,159 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:stripped_birch_log"
+   },
+   {
+    "char": "A",
+    "block": "imcraftprof:teja_losa[type=bottom,waterlogged=false]"
+   },
+   {
+    "char": "B",
+    "block": "imcraftprof:teja_losa[type=top,waterlogged=false]"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:birch_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:birch_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:birch_log"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:birch_planks"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:birch_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:cobblestone"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:dirt_path"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:flowering_azalea"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:glass_pane"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:grass_block"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:white_bed[facing=west,part=foot]"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:white_bed[facing=west,part=head]"
+   },
+   {
+    "char": "W",
+    "block": "refurbished_furniture:light_stove[facing=north,open=false]"
+   },
+   {
+    "char": "X",
+    "block": "refurbished_furniture:white_basin[facing=south]"
+   },
+   {
+    "char": "Y",
+    "block": "refurbished_furniture:white_toilet[facing=south]"
+   },
+   {
+    "char": "Z",
+    "block": "refurbished_furniture:birch_storage_cabinet[facing=east,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "a",
+    "block": "refurbished_furniture:birch_storage_cabinet[facing=east,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "b",
+    "block": "refurbished_furniture:light_freezer[facing=north,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "c",
+    "block": "refurbished_furniture:light_fridge[facing=north,open=false]",
+    "loot": "imcraftprof:lc_casa_cocina"
+   },
+   {
+    "char": "d",
+    "block": "minecraft:chest[facing=north,type=single]",
+    "loot": "imcraftprof:lc_casa_recamara"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:pueblo_una_caida_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:pueblo_una_caida_azotea",
+   "top": true
+  }
+ ]
+}

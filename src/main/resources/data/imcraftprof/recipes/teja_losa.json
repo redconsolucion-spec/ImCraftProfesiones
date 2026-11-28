@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "building",
+ "pattern": [
+  "LLL"
+ ],
+ "key": {
+  "L": {
+   "item": "imcraftprof:teja"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:teja_losa",
+  "count": 6
+ }
+}

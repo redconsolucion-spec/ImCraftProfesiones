@@ -1,0 +1,178 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:white_concrete"
+   },
+   {
+    "char": "A",
+    "block": "imcraftprof:teja_escalera[facing=north,half=bottom,shape=straight,waterlogged=false]"
+   },
+   {
+    "char": "B",
+    "block": "imcraftprof:teja_escalera[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:dirt_path"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:flowering_azalea"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:glass_pane"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:grass_block"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:green_terracotta"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:oak_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:oak_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:smooth_stone"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:stone_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:terracotta"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:white_terracotta"
+   },
+   {
+    "char": "U",
+    "block": "refurbished_furniture:computer[facing=north,powered=false]"
+   },
+   {
+    "char": "V",
+    "block": "refurbished_furniture:light_stove[facing=north,open=false]"
+   },
+   {
+    "char": "W",
+    "block": "refurbished_furniture:white_basin[facing=south]"
+   },
+   {
+    "char": "X",
+    "block": "refurbished_furniture:white_kitchen_cabinetry[facing=north,shape=default]"
+   },
+   {
+    "char": "Y",
+    "block": "refurbished_furniture:white_toilet[facing=south]"
+   },
+   {
+    "char": "Z",
+    "block": "refurbished_furniture:workbench[facing=north,powered=false]"
+   },
+   {
+    "char": "a",
+    "block": "imcraftprof:cajas_carton[facing=north,cantidad=2,carga=lleno]",
+    "loot": "imcraftprof:lc_casa_bodega"
+   },
+   {
+    "char": "b",
+    "block": "refurbished_furniture:oak_storage_cabinet[facing=east,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_edificio_supermercado"
+   },
+   {
+    "char": "c",
+    "block": "refurbished_furniture:oak_storage_cabinet[facing=east,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_edificio_supermercado"
+   },
+   {
+    "char": "d",
+    "block": "refurbished_furniture:oak_storage_cabinet[facing=west,hinge=left,open=false]",
+    "loot": "imcraftprof:lc_edificio_supermercado"
+   },
+   {
+    "char": "e",
+    "block": "refurbished_furniture:oak_storage_cabinet[facing=west,hinge=right,open=false]",
+    "loot": "imcraftprof:lc_edificio_supermercado"
+   },
+   {
+    "char": "f",
+    "block": "refurbished_furniture:white_kitchen_drawer[facing=north,open=false]",
+    "loot": "imcraftprof:lc_edificio_supermercado"
+   },
+   {
+    "char": "g",
+    "block": "refurbished_furniture:light_freezer[facing=west,open=false]",
+    "loot": "imcraftprof:lc_edificio_supermercado_refri"
+   },
+   {
+    "char": "h",
+    "block": "refurbished_furniture:light_fridge[facing=west,open=false]",
+    "loot": "imcraftprof:lc_edificio_supermercado_refri"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:pueblo_tortilleria_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:pueblo_tortilleria_azotea",
+   "top": true
+  }
+ ]
+}

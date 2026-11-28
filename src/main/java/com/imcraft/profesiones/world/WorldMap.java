@@ -343,7 +343,7 @@ public final class WorldMap {
             int reg = Math.max(8, s.campo_region) * 16;
             for (int rx = x0 + 64; rx + 64 < x1; rx += reg)
                 for (int rz = z0 + 64; rz + 64 < z1; rz += reg) {
-                    if (r.nextDouble() >= s.campo_probabilidad) continue;
+                    if (r.nextDouble() >= s.ranchos_probabilidad) continue;
                     String type = "rancho";      // los pueblos ahora son ciudades chicas con casas rurales
                     for (int tries = 0; tries < 4; tries++) {     // hasta 4 lugares en la región (por agua o ciudad)
                         int rot = r.nextInt(4);

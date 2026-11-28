@@ -1,0 +1,137 @@
+{
+ "filler": "#",
+ "rubble": "#",
+ "allowDoors": false,
+ "allowFillers": false,
+ "overrideFloors": true,
+ "minfloors": 1,
+ "maxfloors": 1,
+ "mincellars": 0,
+ "maxcellars": 0,
+ "preferslonely": 0.5,
+ "palette": {
+  "palette": [
+   {
+    "char": " ",
+    "block": "minecraft:air"
+   },
+   {
+    "char": "#",
+    "block": "minecraft:spruce_planks"
+   },
+   {
+    "char": "A",
+    "block": "imcraftprof:lamina_oxidada_escalera[facing=north,half=bottom,shape=straight,waterlogged=false]"
+   },
+   {
+    "char": "B",
+    "block": "imcraftprof:lamina_oxidada_escalera[facing=south,half=bottom,shape=straight,waterlogged=false]"
+   },
+   {
+    "char": "C",
+    "block": "minecraft:azalea"
+   },
+   {
+    "char": "D",
+    "block": "minecraft:coarse_dirt"
+   },
+   {
+    "char": "E",
+    "block": "minecraft:cracked_stone_bricks"
+   },
+   {
+    "char": "F",
+    "block": "minecraft:dark_oak_fence[north=false,east=false,south=false,west=false]"
+   },
+   {
+    "char": "G",
+    "block": "minecraft:dirt_path"
+   },
+   {
+    "char": "H",
+    "block": "minecraft:glass_pane"
+   },
+   {
+    "char": "I",
+    "block": "minecraft:grass"
+   },
+   {
+    "char": "J",
+    "block": "minecraft:grass_block"
+   },
+   {
+    "char": "K",
+    "block": "minecraft:grass_block[snowy=false]"
+   },
+   {
+    "char": "L",
+    "block": "minecraft:hay_block[axis=y]"
+   },
+   {
+    "char": "M",
+    "block": "minecraft:lantern[hanging=false]"
+   },
+   {
+    "char": "N",
+    "block": "minecraft:polished_andesite"
+   },
+   {
+    "char": "O",
+    "block": "minecraft:smooth_sandstone"
+   },
+   {
+    "char": "P",
+    "block": "minecraft:smooth_sandstone_slab[type=bottom]"
+   },
+   {
+    "char": "Q",
+    "block": "minecraft:spruce_door[facing=south,half=lower,hinge=left]"
+   },
+   {
+    "char": "R",
+    "block": "minecraft:spruce_door[facing=south,half=lower,hinge=right]"
+   },
+   {
+    "char": "S",
+    "block": "minecraft:spruce_door[facing=south,half=upper,hinge=left]"
+   },
+   {
+    "char": "T",
+    "block": "minecraft:spruce_door[facing=south,half=upper,hinge=right]"
+   },
+   {
+    "char": "U",
+    "block": "minecraft:spruce_log"
+   },
+   {
+    "char": "V",
+    "block": "minecraft:spruce_stairs[facing=south,half=bottom]"
+   },
+   {
+    "char": "W",
+    "block": "imcraftprof:cajas_carton[facing=east,cantidad=2,carga=lleno]",
+    "loot": "imcraftprof:lc_edificio_granja"
+   },
+   {
+    "char": "X",
+    "block": "imcraftprof:cajas_carton[facing=west,cantidad=3,carga=lleno]",
+    "loot": "imcraftprof:lc_edificio_granja"
+   },
+   {
+    "char": "Y",
+    "block": "minecraft:chest[facing=east,type=single]",
+    "loot": "imcraftprof:lc_edificio_granja"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "part": "imcraftprof:pueblo_troje_piso0",
+   "ground": true
+  },
+  {
+   "part": "imcraftprof:pueblo_troje_azotea",
+   "top": true
+  }
+ ]
+}

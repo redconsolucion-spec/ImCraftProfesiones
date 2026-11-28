@@ -160,8 +160,64 @@ OURS = [
         "factor": 0,
         "value": "imcraftprof:campo_capilla"
     },
+    {
+        "factor": 0,
+        "value": "imcraftprof:pueblo_adobe_corral"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:pueblo_dos_aguas"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:pueblo_una_caida"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:pueblo_casa_cura"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:pueblo_troje"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:pueblo_caballeriza"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:pueblo_herreria"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:pueblo_tortilleria"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:pueblo_carniceria"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:pueblo_miscelanea"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:pueblo_cantina"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:pueblo_presidencia"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:pueblo_escuelita"
+    },
+    {
+        "factor": 0,
+        "value": "imcraftprof:pueblo_centro_salud"
+    },
 ]
-OURS_MULTI = [{"factor": 0.04, "value": "imcraftprof:hospital_grande"}, {"factor": 0.05, "value": "imcraftprof:bomberos"}, {"factor": 0.06, "value": "imcraftprof:gasolinera"}, {"factor": 0.05, "value": "imcraftprof:supermercado"}, {"factor": 0.04, "value": "imcraftprof:escuela"}, {"factor": 0.05, "value": "imcraftprof:iglesia"}, {"factor": 0.05, "value": "imcraftprof:motel"}, {"factor": 0.015, "value": "imcraftprof:carcel"}, {"factor": 0.02, "value": "imcraftprof:reten"}, {"factor": 0.07, "value": "imcraftprof:vecindad"}, {"factor": 0.07, "value": "imcraftprof:taller"}, {"factor": 0.07, "value": "imcraftprof:bodega"}, {"factor": 0.08, "value": "imcraftprof:casa03"}, {"factor": 0.04, "value": "imcraftprof:casa04"}, {"factor": 0.12, "value": "imcraftprof:casa08"}, {"factor": 0.05, "value": "imcraftprof:casa10"}, {"factor": 0.08, "value": "imcraftprof:casa11"}, {"factor": 0.02, "value": "imcraftprof:casa17"}, {"factor": 0.04, "value": "imcraftprof:granja"}, {"factor": 0.03, "value": "imcraftprof:casa_moderna"}]
+OURS_MULTI = [{"factor": 0.04, "value": "imcraftprof:hospital_grande"}, {"factor": 0.05, "value": "imcraftprof:bomberos"}, {"factor": 0.06, "value": "imcraftprof:gasolinera"}, {"factor": 0.05, "value": "imcraftprof:supermercado"}, {"factor": 0.04, "value": "imcraftprof:escuela"}, {"factor": 0.05, "value": "imcraftprof:iglesia"}, {"factor": 0.05, "value": "imcraftprof:motel"}, {"factor": 0.015, "value": "imcraftprof:carcel"}, {"factor": 0.02, "value": "imcraftprof:reten"}, {"factor": 0.07, "value": "imcraftprof:vecindad"}, {"factor": 0.07, "value": "imcraftprof:taller"}, {"factor": 0.07, "value": "imcraftprof:bodega"}, {"factor": 0.08, "value": "imcraftprof:casa03"}, {"factor": 0.04, "value": "imcraftprof:casa04"}, {"factor": 0.12, "value": "imcraftprof:casa08"}, {"factor": 0.05, "value": "imcraftprof:casa10"}, {"factor": 0.08, "value": "imcraftprof:casa11"}, {"factor": 0.02, "value": "imcraftprof:casa17"}, {"factor": 0, "value": "imcraftprof:pueblo_mercado"}, {"factor": 0.04, "value": "imcraftprof:granja"}, {"factor": 0.03, "value": "imcraftprof:casa_moderna"}]
 
 def add(style):
     style["selectors"]["buildings"] = list(OURS)
@@ -188,11 +244,18 @@ json.dump(border, open(os.path.join(D, "lostcities", "lostcities", "citystyles",
 # Estilos por tamaño (los elige el mod según el radio de cada ciudad; ver world/CitySizes):
 #   pueblo: casas rurales y negocios chicos; metrópoli: edificios grandes, pocas casas.
 PUEBLO = [{"factor": f, "value": "imcraftprof:" + k} for k, f in (
-    ("campo_adobe", 0.30), ("campo_jacal", 0.22), ("campo_casa", 0.22), ("campo_tienda", 0.10), ("campo_capilla", 0.05),
-    ("casa_chica", 0.12), ("casa01", 0.06), ("casa05", 0.05), ("casa14", 0.05), ("casa20", 0.06),
-    ("tiendita", 0.08), ("fonda", 0.06), ("papeleria", 0.03), ("farmacia", 0.03), ("panaderia", 0.04))]
-PUEBLO_MULTI = [{"factor": 0.12, "value": "imcraftprof:granja"}, {"factor": 0.05, "value": "imcraftprof:taller"},
-                {"factor": 0.04, "value": "imcraftprof:iglesia"}, {"factor": 0.05, "value": "imcraftprof:casa10"}]
+    # casas: coloniales y rústicas (lo que más se ve)
+    ("pueblo_dos_aguas", 0.12), ("pueblo_adobe_corral", 0.10), ("pueblo_una_caida", 0.08), ("pueblo_casa_cura", 0.03),
+    ("campo_adobe", 0.10), ("campo_jacal", 0.06), ("campo_casa", 0.06), ("casa_chica", 0.05),
+    # campo y oficios
+    ("pueblo_troje", 0.05), ("pueblo_caballeriza", 0.04), ("pueblo_herreria", 0.03), ("campo_tienda", 0.04), ("campo_capilla", 0.03),
+    # negocios chicos
+    ("pueblo_tortilleria", 0.04), ("pueblo_carniceria", 0.03), ("pueblo_miscelanea", 0.04), ("pueblo_cantina", 0.03),
+    ("tiendita", 0.03), ("fonda", 0.04), ("panaderia", 0.03),
+    # servicios (pocos por pueblo)
+    ("pueblo_presidencia", 0.02), ("pueblo_escuelita", 0.02), ("pueblo_centro_salud", 0.02))]
+PUEBLO_MULTI = [{"factor": 0.10, "value": "imcraftprof:granja"}, {"factor": 0.05, "value": "imcraftprof:iglesia"},
+                {"factor": 0.03, "value": "imcraftprof:taller"}, {"factor": 0.06, "value": "imcraftprof:pueblo_mercado"}]
 METRO = [{"factor": f, "value": "imcraftprof:" + k} for k, f in (
     ("departamentos", 0.30), ("oficinas", 0.24), ("banco", 0.10), ("policia", 0.10), ("hospital_chico", 0.08),
     ("armas", 0.04), ("bar", 0.08), ("farmacia", 0.08), ("libreria", 0.06), ("videoclub", 0.05), ("ferreteria", 0.06),

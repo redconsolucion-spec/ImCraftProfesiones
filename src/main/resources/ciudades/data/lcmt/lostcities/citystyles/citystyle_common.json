@@ -274,6 +274,62 @@
    {
     "factor": 0,
     "value": "imcraftprof:campo_capilla"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:pueblo_adobe_corral"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:pueblo_dos_aguas"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:pueblo_una_caida"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:pueblo_casa_cura"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:pueblo_troje"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:pueblo_caballeriza"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:pueblo_herreria"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:pueblo_tortilleria"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:pueblo_carniceria"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:pueblo_miscelanea"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:pueblo_cantina"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:pueblo_presidencia"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:pueblo_escuelita"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:pueblo_centro_salud"
    }
   ],
   "multibuildings": [
@@ -348,6 +404,10 @@
    {
     "factor": 0.02,
     "value": "imcraftprof:casa17"
+   },
+   {
+    "factor": 0,
+    "value": "imcraftprof:pueblo_mercado"
    },
    {
     "factor": 0.04,

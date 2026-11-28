@@ -1,0 +1,12 @@
+{
+ "dimx": 2,
+ "dimz": 1,
+ "buildings": [
+  [
+   "imcraftprof:pueblo_mercado00"
+  ],
+  [
+   "imcraftprof:pueblo_mercado10"
+  ]
+ ]
+}

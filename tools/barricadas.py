@@ -170,6 +170,29 @@ def t_lamina(color):
     return im
 
 
+def t_teja():
+    """Teja de barro: hileras de tejas curvas con sombra abajo, naranja con variaciones."""
+    r = random.Random(7331)
+    im = Image.new("RGBA", (16, 16))
+    px = im.load()
+    base = (196, 104, 58)
+    for y in range(16):
+        row = y // 4
+        for x in range(16):
+            k = (x + (2 if row % 2 else 0)) % 4
+            c = base
+            if k == 0:
+                c = tuple(v - 30 for v in base)          # junta entre tejas
+            elif k == 2:
+                c = tuple(min(255, v + 18) for v in base)  # lomo de la teja
+            if y % 4 == 3:
+                c = tuple(v - 45 for v in c)              # sombra de la hilera
+            if r.random() < 0.08:
+                c = (170, 82, 45)
+            px[x, y] = jitter(c, r, 5)
+    return im
+
+
 def item_icon(name, img):
     p = os.path.join(A, "textures", "item", name + ".png")
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -356,6 +379,7 @@ def main():
     item_icon("porton_malla", t_porton(False))
     for c in LAMINAS:
         T["lamina_" + c] = tex("lamina_" + c, t_lamina(c))
+    T["teja"] = tex("teja", t_teja())
 
     b = lambda n: f"{NS}:block/{n}"
     # costales
@@ -433,6 +457,15 @@ def main():
         names[n + "_escalera"] = (f"Techo de lámina {es[c]}", f"{en[c]} sheet metal roof")
         names[n + "_losa"] = (f"Lámina {es[c]} (losa)", f"{en[c]} sheet metal slab")
         metal += [n, n + "_escalera", n + "_losa"]
+    model("teja", {"parent": "minecraft:block/cube_all", "textures": {"all": b("teja")}})
+    state("teja", {"variants": {"": {"model": b("teja")}}})
+    item_model("teja")
+    stairs_assets("teja_escalera", b("teja"))
+    slab_assets("teja_losa", b("teja"), b("teja"))
+    names["teja"] = ("Teja de barro", "Clay roof tile")
+    names["teja_escalera"] = ("Techo de teja", "Clay tile roof")
+    names["teja_losa"] = ("Teja de barro (losa)", "Clay roof tile slab")
+    metal += ["teja", "teja_escalera", "teja_losa"]           # se pica con pico
     lang(names)
     # botín
     for n in names:
@@ -455,6 +488,9 @@ def main():
     dyes = {"oxidada": "minecraft:orange_dye", "roja": "minecraft:red_dye", "verde": "minecraft:green_dye", "azul": "minecraft:blue_dye"}
     for c, dye in dyes.items():
         shapeless("lamina_" + c, ["imcraftprof:lamina_galvanizada", dye], 1)
+    shaped("teja", ["BB", "BB"], {"B": "minecraft:brick"}, 2)
+    shaped("teja_escalera", ["L  ", "LL ", "LLL"], {"L": f"{NS}:teja"}, 4)
+    shaped("teja_losa", ["LLL"], {"L": f"{NS}:teja"}, 6)
     for c in LAMINAS:
         n = "lamina_" + c
         shaped(n + "_escalera", ["L  ", "LL ", "LLL"], {"L": f"{NS}:{n}"}, 4)

@@ -180,11 +180,12 @@ public final class FurniturePlacer {
     private static void fill(ServerLevel level, BlockPos pos, ResourceLocation table, RandomSource r) {
         BlockEntity be = level.getBlockEntity(pos);
         if (be == null) return;
-        if (be instanceof RandomizableContainerBlockEntity rc) {
-            rc.setLootTable(table, r.nextLong());
+        if (be instanceof RandomizableContainerBlockEntity rc && rc.getContainerSize() >= 27) {
+            rc.setLootTable(table, r.nextLong());    // grande: se llena al abrirlo (como un cofre normal)
             be.setChanged();
             return;
         }
+        // contenedores chicos (gabinetes, cajones de 6 o 9): se llenan ya, con lo que quepa (antes: "over-fill a container")
         LootTable lt = level.getServer().getLootData().getLootTable(table);
         if (lt == LootTable.EMPTY) {
             LOG.warn("Tabla de botín inexistente: {}", table);
@@ -227,8 +228,47 @@ public final class FurniturePlacer {
             level.sendBlockUpdated(pos, be.getBlockState(), be.getBlockState(), Block.UPDATE_CLIENTS);
             return;
         }
+        // Último intento: inventario guardado en NBT (cajas fuertes y similares sin capacidad de objetos)
+        if (nbtItems(be, items)) {
+            be.setChanged();
+            return;
+        }
         if (warned.add(String.valueOf(ForgeRegistries.BLOCK_ENTITY_TYPES.getKey(be.getType()))))
             LOG.warn("{} no acepta objetos; su botín ({}) no se pudo colocar", ForgeRegistries.BLOCK_ENTITY_TYPES.getKey(be.getType()), table);
+    }
+
+    /**
+     * Escribe los objetos en el NBT del bloque: lista "Items" (estilo cofre) o un compuesto con "Items" y "Size"
+     * (ItemStackHandler). Solo si el bloque ya guarda su inventario de una de esas formas.
+     */
+    private static boolean nbtItems(BlockEntity be, List<ItemStack> items) {
+        try {
+            net.minecraft.nbt.CompoundTag tag = be.saveWithoutMetadata();
+            net.minecraft.nbt.CompoundTag target = null;
+            int size = 27;
+            if (tag.contains("Items", net.minecraft.nbt.Tag.TAG_LIST)) target = tag;
+            else for (String k : tag.getAllKeys()) {
+                if (tag.get(k) instanceof net.minecraft.nbt.CompoundTag c && c.contains("Items", net.minecraft.nbt.Tag.TAG_LIST)) {
+                    target = c;
+                    if (c.contains("Size")) size = c.getInt("Size");
+                    break;
+                }
+            }
+            if (target == null || size <= 0) return false;
+            net.minecraft.nbt.ListTag list = new net.minecraft.nbt.ListTag();
+            for (int i = 0; i < Math.min(size, items.size()); i++) {
+                net.minecraft.nbt.CompoundTag it = new net.minecraft.nbt.CompoundTag();
+                it.putByte("Slot", (byte) i);
+                it.putInt("Slot", i);              // ItemStackHandler usa int; los cofres byte (getByte lee los dos)
+                items.get(i).save(it);
+                list.add(it);
+            }
+            target.put("Items", list);
+            be.load(tag);
+            return true;
+        } catch (Throwable t) {
+            return false;
+        }
     }
 
     private static boolean setItems(BlockEntity be, List<ItemStack> items) {
