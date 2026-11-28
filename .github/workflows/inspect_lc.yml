@@ -19,10 +19,10 @@ jobs:
           PY
           mkdir x && cd x && unzip -q ../lc.jar
           set +e
-          echo "===== quien usa STANDARD_PROFILES"; grep -rl "STANDARD_PROFILES" --include=*.class mcjty
-          for c in $(grep -rl "STANDARD_PROFILES\|getProfileForDimension\|LostCityProfile\.<init>" --include=*.class mcjty | head -12); do echo "## $c"; javap -c -p $c | grep -E "^  [a-z].*\(|STANDARD_PROFILES|LostCityProfile|getProfile|ldc .*String" | head -60; done
-          echo "===== LostCityProfile metodos"; javap -p mcjty/lostcities/config/LostCityProfile.class | grep -v "public [a-z.]*[A-Z_]* *[A-Z_][A-Z_0-9]*;" | head -40
-          echo "===== isCityCenter"; javap -c -p mcjty/lostcities/worldgen/lost/City.class | awk '/ isCityCenter\(/{p=1} p{print} p&&/^$/{p=0}' | grep -E "invoke|getfield|getstatic|ldc|fcmp|dcmp|if" | head -40
-          echo "===== isCityChunk / factor"; for c in mcjty/lostcities/worldgen/lost/BuildingInfo.class; do javap -c -p $c | awk '/ isCityRaw|isCity\(|static boolean isCity/{p=1;print} p{print} p&&/^$/{p=0}' | grep -E "^  [a-z]|invoke|getfield|CITY_|fcmp|dcmp" | head -60; done
-          echo "===== toml"; find . -name "*.toml" | head; 
+          echo "===== CityStyle metodos"; javap -p mcjty/lostcities/worldgen/lost/cityassets/CityStyle.class | grep -i "random\|building\|multi\|chance"
+          echo "===== BuildingSettings"; for c in $(find mcjty -name "*BuildingSettings*.class"); do echo "## $c"; javap -p $c; done
+          echo "===== profile multi"; javap -p mcjty/lostcities/config/LostCityProfile.class | grep -i "multi\|BUILDING_"
+          echo "===== BuildingInfo: donde se escoge"; javap -c -p mcjty/lostcities/worldgen/lost/BuildingInfo.class | grep -n -E "getRandomBuilding|getRandomMultiBuilding|getBuildingChance|MULTI|isMulti|initMultiBuildingSection|^  [a-z].*\(" | head -120
+          echo "===== initMultiBuildingSection"; javap -c -p mcjty/lostcities/worldgen/lost/BuildingInfo.class | awk '/ initMultiBuildingSection\(/{p=1} p{print} p&&/^$/{p=0}' | grep -E "invoke|getfield|getstatic|ldc|fcmp|dcmp|if|ireturn|areturn" | head -80
+          echo "===== constructor seleccion"; javap -c -p mcjty/lostcities/worldgen/lost/BuildingInfo.class | awk '/BuildingInfo\(mcjty.lostcities.varia.ChunkCoord, mcjty.lostcities.worldgen.IDimensionInfo\)/{p=1} p{print} p&&/^$/{p=0}' | grep -E "invoke|putfield|getfield .*Random|fcmp|ldc" | head -150
           exit 0
