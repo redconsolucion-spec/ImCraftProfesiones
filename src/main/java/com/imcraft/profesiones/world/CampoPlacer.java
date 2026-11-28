@@ -32,6 +32,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
@@ -58,26 +59,49 @@ public final class CampoPlacer {
 
     @SubscribeEvent
     public static void onTick(TickEvent.ServerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END || QUEUE.isEmpty()) return;
+        if (event.phase != TickEvent.Phase.END) return;
         ServerLevel level = event.getServer().overworld();
         WorldMap.Data d = WorldMap.data(level);
         if (!d.computed) return;                      // todavía no hay plan: esperar
-        for (int i = 0; i < 6 && !QUEUE.isEmpty(); i++) {
+        // cola de chunks recién cargados: hasta 64 por tick o 4 ms, lo que pase primero (antes 6: se quedaba atrás)
+        long until = System.nanoTime() + 4_000_000L;
+        for (int i = 0; i < 64 && !QUEUE.isEmpty() && System.nanoTime() < until; i++) {
             long[] e = QUEUE.poll();
             ChunkPos cp = new ChunkPos(e[0]);
             if (!level.hasChunk(cp.x, cp.z)) continue;
             try {
                 if (e[1] == 1 && d.half > 0 && KitConfig.settings().cerco) fence(level, d, cp);
-                for (WorldMap.Planned p : d.at(cp.x, cp.z)) {
-                    if (d.placed.contains(p.id())) continue;
-                    if (!loaded(level, p)) continue;
-                    d.placed.add(p.id());
-                    d.setDirty();
-                    place(level, p);
-                }
+                for (WorldMap.Planned p : d.at(cp.x, cp.z)) tryPlace(level, d, p);
             } catch (RuntimeException ex) {
                 LOG.warn("Error en el campo, chunk {}", cp, ex);
             }
+        }
+        // respaldo: cada 5 s, lo planeado cerca de cada jugador (por si la cola se saltó algo)
+        if (event.getServer().getTickCount() % 100 == 0) {
+            for (var pl : level.players()) {
+                for (WorldMap.Planned p : List.copyOf(d.planned)) {
+                    if (d.placed.contains(p.id())) continue;
+                    int[] sz = p.size();
+                    double dx = p.x() + sz[0] / 2.0 - pl.getX(), dz = p.z() + sz[1] / 2.0 - pl.getZ();
+                    if (dx * dx + dz * dz > 160 * 160) continue;
+                    try {
+                        tryPlace(level, d, p);
+                    } catch (RuntimeException ex) {
+                        LOG.warn("Error al poner {} en {} {}", p.type(), p.x(), p.z(), ex);
+                    }
+                }
+            }
+        }
+    }
+
+    private enum Result { PLACED, SKIP, RETRY, MOVED }
+
+    private static void tryPlace(ServerLevel level, WorldMap.Data d, WorldMap.Planned p) {
+        if (d.placed.contains(p.id()) || !d.planned.contains(p) || !loaded(level, p)) return;
+        Result res = place(level, d, p);
+        if (res == Result.PLACED || res == Result.SKIP) {
+            d.placed.add(p.id());
+            d.setDirty();
         }
     }
 
@@ -218,12 +242,12 @@ public final class CampoPlacer {
 
     // ------------------------------------------------------------------ plantillas
 
-    private static void place(ServerLevel level, WorldMap.Planned p) {
+    private static Result place(ServerLevel level, WorldMap.Data d, WorldMap.Planned p) {
         ResourceLocation id = new ResourceLocation(ImcraftProfesiones.MODID, "campo/" + p.type());
         StructureTemplate tpl = level.getStructureManager().get(id).orElse(null);
         if (tpl == null) {
             LOG.warn("Falta la plantilla {}", id);
-            return;
+            return Result.SKIP;
         }
         int[] size = p.size();
         if (p.type().equals("puesto")) {
@@ -231,24 +255,38 @@ public final class CampoPlacer {
             for (int cx = p.minChunkX(); cx <= p.maxChunkX(); cx++)
                 for (int cz = p.minChunkZ(); cz <= p.maxChunkZ(); cz++) {
                     LostCitiesCompat.Chunk c = LostCitiesCompat.chunk(level, cx, cz);
-                    if (c != null && c.city()) return;
+                    if (c != null && c.city()) {
+                        LOG.info("Puesto en {} {}: cae en ciudad, no se pone", p.x(), p.z());
+                        return Result.SKIP;
+                    }
                 }
         }
-        // suelo: mediana de alturas del área; si más de un tercio es agua, no se pone (excepto puestos)
+        // suelo: mediana de alturas de la parte SECA del área; el agua que quede debajo se rellena
         int[] hs = new int[25];
-        int water = 0;
+        int dry = 0, water = 0;
         for (int i = 0; i < 25; i++) {
             int x = p.x() + (size[0] - 1) * (i % 5) / 4, z = p.z() + (size[1] - 1) * (i / 5) / 4;
-            hs[i] = level.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z);
-            BlockPos top = new BlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) - 1, z);
+            int surf = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
+            BlockPos top = new BlockPos(x, surf - 1, z);
             if (!level.getBlockState(top).getFluidState().isEmpty()) water++;
+            else hs[dry++] = level.getHeight(Heightmap.Types.OCEAN_FLOOR, x, z);
         }
-        if (water > (p.type().equals("puesto") ? 3 : 8)) {
-            LOG.debug("{} en {} {} sobre agua: no se pone", p.type(), p.x(), p.z());
-            return;
+        boolean puesto = p.type().equals("puesto");
+        if (water > (puesto ? 3 : 12)) {                // puestos: poca agua; bases y ranchos: hasta la mitad
+            if (!puesto) {
+                int[] spot = WorldMap.dryNear(level, d, new FencePlanner(level), p, 200);
+                if (spot != null) {
+                    WorldMap.Planned n = d.move(p, spot[0], spot[1]);
+                    LOG.info("{} en {} {} cae en agua ({} de 25 puntos): se mueve a {} {}", nombre(p), p.x(), p.z(), water,
+                            n.x(), n.z());
+                    return Result.MOVED;
+                }
+            }
+            LOG.info("{} en {} {} cae en agua ({} de 25 puntos) y no hay lugar seco cerca: no se pone", nombre(p), p.x(), p.z(), water);
+            return Result.SKIP;
         }
-        Arrays.sort(hs);
-        int ground = hs[12] - 1;                       // bloque del suelo
+        Arrays.sort(hs, 0, dry);
+        int ground = hs[dry / 2] - 1;                  // bloque del suelo
         Rotation rot = switch (p.rot()) {
             case 1 -> Rotation.CLOCKWISE_90;
             case 2 -> Rotation.CLOCKWISE_180;
@@ -266,7 +304,7 @@ public final class CampoPlacer {
         for (int x = placed.minX(); x <= placed.maxX(); x++)
             for (int z = placed.minZ(); z <= placed.maxZ(); z++) {
                 BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos(x, ground - 1, z);
-                for (int k = 0; k < 8; k++) {
+                for (int k = 0; k < 24; k++) {        // hondo: también rellena charcos y orillas
                     BlockState s = level.getBlockState(q);
                     if (!s.isAir() && s.getFluidState().isEmpty() && !s.canBeReplaced()) break;
                     level.setBlock(q, Blocks.DIRT.defaultBlockState(), FLAGS);
@@ -282,7 +320,18 @@ public final class CampoPlacer {
         };
         for (int i = 0; i < zombies; i++) soldier(level, placed, r);
         if (p.type().equals("base_militar")) VehicleSpawner.military(level, placed, r);
-        LOG.debug("{} puesto en {} {} {}", p.type(), origin.getX(), origin.getY(), origin.getZ());
+        LOG.info("{} puesto en {} {} {}{}", nombre(p), origin.getX(), origin.getY(), origin.getZ(),
+                water > 0 ? " (agua rellenada en " + water + " de 25 puntos)" : "");
+        return Result.PLACED;
+    }
+
+    private static String nombre(WorldMap.Planned p) {
+        return switch (p.type()) {
+            case "base_militar" -> "Base militar";
+            case "rancho" -> "Rancho";
+            case "puesto" -> "Puesto del cerco";
+            default -> p.type();
+        };
     }
 
     /** Zombie con uniforme militar que no desaparece (cuida la base). */

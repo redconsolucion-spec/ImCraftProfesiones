@@ -311,8 +311,10 @@ public final class WorldMap {
                 d.planned.add(new Planned(id++, "puesto", x0 + 2, z0 + t, 3));            // lado oeste
             }
         }
-        // bases militares: cerca del cerco, lejos de ciudades y entre ellas
+        // bases militares: cerca del cerco, lejos de ciudades y entre ellas; nunca sobre agua
+        FencePlanner wet = new FencePlanner(level);
         List<int[]> taken = new ArrayList<>();
+        int wetRejected = 0;
         for (int b = 0; b < s.bases_militares; b++) {
             for (int tries = 0; tries < 60; tries++) {
                 int side = r.nextInt(4);
@@ -326,6 +328,10 @@ public final class WorldMap {
                     default -> { bx = x0 + in; bz = d.cz + along; rot = 1; }
                 }
                 if (!clear(level, bx, bz, 64, 64, taken)) continue;
+                if (wetShare(wet, bx, bz, 64, 64) > DRY_PLAN) {
+                    wetRejected++;
+                    continue;
+                }
                 Planned p = new Planned(id++, "base_militar", bx, bz, rot);
                 d.planned.add(p);
                 taken.add(new int[]{bx, bz, 64, 64});
@@ -339,17 +345,58 @@ public final class WorldMap {
                 for (int rz = z0 + 64; rz + 64 < z1; rz += reg) {
                     if (r.nextDouble() >= s.campo_probabilidad) continue;
                     String type = "rancho";      // los pueblos ahora son ciudades chicas con casas rurales
-                    int rot = r.nextInt(4);
-                    int[] sz = SIZES.get(type);
-                    int w = rot % 2 == 0 ? sz[0] : sz[1], dep = rot % 2 == 0 ? sz[1] : sz[0];
-                    int px = rx + r.nextInt(Math.max(1, reg - w - 16)), pz = rz + r.nextInt(Math.max(1, reg - dep - 16));
-                    if (px + w > x1 - 40 || pz + dep > z1 - 40) continue;
-                    if (!clear(level, px, pz, w, dep, taken)) continue;
-                    d.planned.add(new Planned(id++, type, px, pz, rot));
-                    taken.add(new int[]{px, pz, w, dep});
+                    for (int tries = 0; tries < 4; tries++) {     // hasta 4 lugares en la región (por agua o ciudad)
+                        int rot = r.nextInt(4);
+                        int[] sz = SIZES.get(type);
+                        int w = rot % 2 == 0 ? sz[0] : sz[1], dep = rot % 2 == 0 ? sz[1] : sz[0];
+                        int px = rx + r.nextInt(Math.max(1, reg - w - 16)), pz = rz + r.nextInt(Math.max(1, reg - dep - 16));
+                        if (px + w > x1 - 40 || pz + dep > z1 - 40) continue;
+                        if (!clear(level, px, pz, w, dep, taken)) continue;
+                        if (wetShare(wet, px, pz, w, dep) > DRY_PLAN) {
+                            wetRejected++;
+                            continue;
+                        }
+                        d.planned.add(new Planned(id++, type, px, pz, rot));
+                        taken.add(new int[]{px, pz, w, dep});
+                        break;
+                    }
                 }
         }
-        LOG.info("Mapa cerrado: {} estructuras planeadas", d.planned.size());
+        long bases = d.planned.stream().filter(p -> p.type().equals("base_militar")).count();
+        LOG.info("Mapa cerrado: {} estructuras planeadas ({} bases militares de {}); {} lugares descartados por agua",
+                d.planned.size(), bases, s.bases_militares, wetRejected);
+    }
+
+    /** Agua permitida al planear (proporción del área). */
+    static final double DRY_PLAN = 0.1;
+
+    /** Proporción de agua en el área (muestras cada 8 bloques). No necesita chunks cargados. */
+    static double wetShare(FencePlanner wet, int x, int z, int w, int dep) {
+        int n = 0, water = 0;
+        for (int i = 0; i <= w; i += 8)
+            for (int j = 0; j <= dep; j += 8) {
+                n++;
+                if (wet.water(x + Math.min(i, w - 1), z + Math.min(j, dep - 1))) water++;
+            }
+        return n == 0 ? 0 : (double) water / n;
+    }
+
+    /** Lugar seco cercano para una estructura (espiral cada 24 bloques hasta 'max'), o null. */
+    static int[] dryNear(ServerLevel level, Data d, FencePlanner wet, Planned p, int max) {
+        int[] sz = p.size();
+        List<int[]> taken = new ArrayList<>();
+        for (Planned o : d.planned)
+            if (o.id() != p.id() && !o.type().equals("puesto")) taken.add(new int[]{o.x(), o.z(), o.size()[0], o.size()[1]});
+        for (int rad = 24; rad <= max; rad += 24)
+            for (int k = 0; k < 16; k++) {
+                double a = Math.PI * 2 * k / 16;
+                int x = p.x() + (int) Math.round(Math.cos(a) * rad), z = p.z() + (int) Math.round(Math.sin(a) * rad);
+                if (!inside(d, x, z, 40) || !inside(d, x + sz[0], z + sz[1], 40)) continue;
+                if (wetShare(wet, x, z, sz[0], sz[1]) > DRY_PLAN) continue;
+                if (!clear(level, x, z, sz[0], sz[1], taken)) continue;
+                return new int[]{x, z};
+            }
+        return null;
     }
 
     /** Sin ciudad en el área (y 2 chunks alrededor) ni encima de otra estructura planeada. */
@@ -395,6 +442,18 @@ public final class WorldMap {
         }
 
         /** Estructuras que tocan este chunk. */
+        /** Cambia de lugar una estructura planeada (la vieja se quita); devuelve la nueva. */
+        public Planned move(Planned p, int x, int z) {
+            int next = 0;
+            for (Planned o : planned) next = Math.max(next, o.id() + 1);
+            Planned n = new Planned(next, p.type(), x, z, p.rot());
+            planned.remove(p);
+            planned.add(n);
+            byChunk = null;
+            setDirty();
+            return n;
+        }
+
         public List<Planned> at(int chunkX, int chunkZ) {
             if (byChunk == null) {
                 byChunk = new HashMap<>();
