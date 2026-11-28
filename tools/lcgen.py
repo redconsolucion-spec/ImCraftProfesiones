@@ -1625,7 +1625,7 @@ class Writer:
                     "allowDoors": False, "allowFillers": False, "overrideFloors": True,
                     "minfloors": n, "maxfloors": n,
                     "mincellars": 1 if s.cellar is not None else 0, "maxcellars": 1 if s.cellar is not None else 0,
-                    "preferslonely": 0.5,
+                    "preferslonely": 0.0,         # 0.5 dejaba casi todo vacío (cada vecino con edificio = 50% de quedar sin casa)
                     "palette": {"palette": pal},
                     "parts": parts,
                 }

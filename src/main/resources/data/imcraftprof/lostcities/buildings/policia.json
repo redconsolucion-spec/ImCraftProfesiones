@@ -8,7 +8,7 @@
  "maxfloors": 2,
  "mincellars": 1,
  "maxcellars": 1,
- "preferslonely": 0.5,
+ "preferslonely": 0.0,
  "palette": {
   "palette": [
    {
