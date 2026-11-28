@@ -38,7 +38,7 @@ public final class MapCommand {
                 + (d.reach > d.half ? " (hasta " + fmt(d.reach) + " donde rodea lagos)" : "")
                 + "; borde " + WorldMap.BORDER_BEHIND + " bloques detrás."), false);
         src.sendSuccess(() -> Component.literal("Ciudades dentro: " + d.cities.size() + " (y " + d.towns.size()
-                + " manchas chicas)").withStyle(ChatFormatting.YELLOW), false);
+                + " pueblos y manchas chicas)").withStyle(ChatFormatting.YELLOW), false);
         int i = 1;
         for (WorldMap.City c : d.cities) {
             int w = c.maxX() - c.minX() + 1, h = c.maxZ() - c.minZ() + 1;

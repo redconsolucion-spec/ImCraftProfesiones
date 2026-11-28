@@ -148,7 +148,7 @@ public final class KitConfig {
         /** Al crear personaje se elige dónde empezar (ciudades de Lost Cities o zonas marcadas a mano). */
         public boolean spawn_elegir_zona = true;
         /** Cuántas ciudades de inicio se ofrecen con Lost Cities. */
-        public int ciudades_inicio = 3;
+        public int ciudades_inicio = 4;
         /** Nombres para las ciudades de inicio (se reparten al azar). */
         public List<String> nombres_ciudades = new ArrayList<>(List.of(
                 "San Andrés", "Villa Hidalgo", "El Mirador", "Santa Rosa", "Valle Verde",
@@ -177,7 +177,7 @@ public final class KitConfig {
          */
         public String mapa_modo = "ciudades";
         /** Cuántas ciudades deben quedar dentro del mapa. */
-        public int mapa_ciudades = 7;
+        public int mapa_ciudades = 10;
         /** Bloques de campo entre la ciudad más lejana y el cerco. */
         public int mapa_margen = 256;
         /** Para contar entre las mapa_ciudades, una ciudad necesita al menos estos chunks (las más chicas son pueblos). */
@@ -246,6 +246,13 @@ public final class KitConfig {
         /** Que no salga el mismo edificio pegado a otro igual (en todas las ciudades). */
         public boolean edificios_sin_repetir = true;
         public int ciudad_radio_metropoli = 240;
+        /**
+         * Tamaño de cada centro por sorteo fijo (en vez del radio al azar de Lost Cities): esta parte son pueblos
+         * (radio entre ciudad_radio_min y ciudad_radio_pueblo), esta metrópolis, y el resto ciudades.
+         */
+        public boolean tamanos_por_sorteo = true;
+        public double pueblo_porcentaje = 0.4;
+        public double metropoli_porcentaje = 0.2;
         /** Que Lost Cities no genere árboles ni plantas del bioma dentro de la ciudad. */
         public boolean ciudad_evitar_follaje = true;
 
@@ -315,7 +322,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 3;
+    public static final int AJUSTES_VERSION = 4;
 
     public static final class Data {
         /** null = archivo de antes de la 3.0.0. */
@@ -383,6 +390,11 @@ public final class KitConfig {
             // 3.0.0: pueblos más grandes (radio 110-160 en vez de 64-112)
             if (a.ciudad_radio_min == 64) a.ciudad_radio_min = 110;
             if (a.ciudad_radio_pueblo == 112) a.ciudad_radio_pueblo = 160;
+        }
+        if (v < 4) {
+            // 3.1.1: 10 ciudades en el mapa y 4 opciones de inicio
+            if (a.mapa_ciudades == 7) a.mapa_ciudades = 10;
+            if (a.ciudades_inicio == 3) a.ciudades_inicio = 4;
         }
         d.version_ajustes = AJUSTES_VERSION;
         ImcraftProfesiones.LOGGER.info("[ImCraft] Ajustes actualizados a la versión {}", AJUSTES_VERSION);

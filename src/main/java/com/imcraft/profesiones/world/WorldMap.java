@@ -215,7 +215,9 @@ public final class WorldMap {
                     if (seen.contains(net.minecraft.world.level.ChunkPos.asLong(cx, cz)) || !isCity(level, cx, cz)) continue;
                     City c = blob(level, cx, cz, seen);
                     if (c == null) continue;
-                    if (c.chunks() < s.mapa_ciudad_min_chunks) {
+                    CityNames.Place pl = CityNames.near(level, c.centerX(), c.centerZ());
+                    boolean pueblo = pl != null ? pl.zone() == Zones.Zone.PUEBLO : c.chunks() < s.mapa_ciudad_min_chunks;
+                    if (pueblo || c.chunks() < s.mapa_ciudad_min_chunks) {
                         // pueblo: existe, pero no cuenta para las ciudades del mapa
                         if (Math.max(Math.abs(c.centerX() - sx), Math.abs(c.centerZ() - sz)) < Math.max(400, radius * 16))
                             d.towns.add(c);

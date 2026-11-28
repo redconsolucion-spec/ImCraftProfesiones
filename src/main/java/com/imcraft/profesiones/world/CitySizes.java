@@ -83,6 +83,33 @@ public final class CitySizes {
         });
     }
 
+    /**
+     * Radio de un centro por sorteo fijo (semilla del mundo + posición): pueblo, ciudad o metrópoli según los
+     * porcentajes de la config, y dentro de cada tipo un radio al azar de su rango. Lo usa el mixin en
+     * City.getCityRadius, así Lost Cities, la ciudad dueña de cada chunk y el mapa ven el mismo radio.
+     */
+    public static float radius(ChunkCoord coord, IDimensionInfo provider, float original) {
+        KitConfig.Ajustes s = KitConfig.settings();
+        if (!s.tamanos_por_sorteo) return original;
+        long h = priority(provider.getSeed() ^ 0x52414449L, coord.chunkX(), coord.chunkZ());
+        double u = (h >>> 11) * 0x1.0p-53;
+        double v = ((h * 0x9E3779B97F4A7C15L) >>> 11) * 0x1.0p-53;
+        int min = Math.max(16, s.ciudad_radio_min), max = Math.max(min + 40, s.ciudad_radio_max);
+        int pc = Math.max(min + 10, s.ciudad_radio_pueblo), mc = Math.max(pc + 20, s.ciudad_radio_metropoli);
+        double lo, hi;
+        if (u < s.pueblo_porcentaje) {
+            lo = min;
+            hi = pc - 10;
+        } else if (u < s.pueblo_porcentaje + s.metropoli_porcentaje) {
+            lo = mc + 5;
+            hi = max;
+        } else {
+            lo = pc + 5;
+            hi = mc - 5;
+        }
+        return (float) (lo + v * Math.max(0, hi - lo));
+    }
+
     /** Ciudad dueña de un chunk: centro (en chunks) y radio (en bloques). */
     public record Owner(int centerX, int centerZ, float radius) {}
 

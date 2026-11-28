@@ -31,6 +31,11 @@ public abstract class LostCitiesCityMixin {
         if (!CitySizes.keepCenter(coord, provider)) cir.setReturnValue(false);
     }
 
+    @Inject(method = "getCityRadius", at = @At("RETURN"), cancellable = true, remap = false, require = 0)
+    private static void imcraft$radius(ChunkCoord coord, IDimensionInfo provider, CallbackInfoReturnable<Float> cir) {
+        cir.setReturnValue(CitySizes.radius(coord, provider, cir.getReturnValueF()));
+    }
+
     @Inject(method = "getCityStyle", at = @At("RETURN"), cancellable = true, remap = false, require = 0)
     private static void imcraft$style(ChunkCoord coord, IDimensionInfo provider, LostCityProfile profile,
                                       CallbackInfoReturnable<CityStyle> cir) {
