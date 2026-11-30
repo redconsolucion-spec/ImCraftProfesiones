@@ -122,6 +122,21 @@
 - Si el usuario cambia algún plano: editar `datos.py` y correr `edificios.py`, `gen_citystyles.py` y `catalogo.py`.
 - **Sugerencias de casas descargables** (Planet Minecraft, Abfielder, Minecraft-Schematics): ya se le pasaron al usuario. Para usarlas hay que agregar a `importar.py` los formatos `.litematic` y `.schem` (ahora solo lee `.nbt`), y el `.schematic` viejo con tabla de IDs heredados. Ojo con las licencias si el modpack se publica.
 
+## 6b. Generación propia de ciudades (4.0, en curso; reemplaza a Lost Cities)
+
+Plan aprobado por fases (A plano, B calles y edificios, C reparto por tipo, D carreteras con retén/aeropuerto, E quitar Lost Cities). Referencia: el mapa de Project Zomboid (Knox Country), pero con acomodo distinto en cada semilla.
+
+- **Fase A (hecha en código, falta compilar en Actions):**
+  - `world/plano/` es Java puro (sin Minecraft): `Plano` (lugares, red de caminos, índice por chunk), `Traza` (rejilla irregular de manzanas de 2–3 chunks, orilla irregular, anillos plaza/centro/comercio/modernas/sencillas/orilla, lotes que siempre dan a la calle; pueblo lineal y caserío = calle larga) y `Nombres` (nombres estilo Knox Country: Oak Grove, Mount Greendale, Stanton Bay).
+  - Lugares por defecto: 1 metrópoli (lejos del centro), 2 ciudades, 1 suburbio, 3 pueblos, 1 pueblo lineal, 2 caseríos, en un mapa de 6000 bloques de lado, con al menos 700 bloques entre orillas y sin caer sobre agua.
+  - Red: árbol mínimo = carreteras (11 de ancho), vecindad relativa = caminos (6 de ancho); cada lugar mayor con 2 o más conexiones, curvas por desplazamiento de puntos medios + Chaikin, sin pisar otros lugares; 2 salidas al cerco (retenes, fase D).
+  - Se guarda solo `generacion` y `plano_lugares` en `imcraftprof_mapa`; el resto se recalcula igual (probado).
+  - `PlanoMundo` (lado Minecraft) y `LostCitiesCompat` responden con el plano cuando el mundo es "propia", así `Zones`, `CityNames`, avisos, botín, zombies, vehículos, árboles y spawns funcionan sin cambios. `BuildingOrienter` se salta en mundos propios.
+  - Config: `generacion_ciudades` ("auto" = propia si no está Lost Cities; "propia"; "lostcities"), `plano_lado`, `plano_separacion`, `plano_metropolis`, `plano_ciudades`, `plano_suburbios`, `plano_pueblos`, `plano_pueblos_lineales`, `plano_caserios`, `plano_salidas`. Para "propia" hay que quitar Lost Cities del modpack.
+  - Vista previa: `javac -d /tmp/pv src/main/java/com/imcraft/profesiones/world/plano/*.java tools/PlanoVista.java` y `java -cp /tmp/pv PlanoVista <semilla> salida.png [lado] [id para zoom]`.
+  - Revisado con 200 semillas: separación mínima cumplida, nada desconectado, 0 lotes sin calle, ≤0.2 s por mapa.
+- **Fase B (sigue):** pintar calles (16 de ancho por chunk: 10 de asfalto + banquetas, Saros), carreteras y caminos (puentes sobre ríos), y poner los `.nbt` del catálogo en los lotes ya girados según `Lote.rot`; el tipo del chunk pasará a ser `imcraftprof:<clave del edificio>` para que trabajo, casas de inicio y vehículos lo reconozcan.
+
 ## 7. Pendientes (en orden aproximado)
 
 - **2.14.1–2.14.2 (falta probar):** 2.14.2 quita hojas flotantes sin tronco a 6 pasos (también en parques); 2.14.3–2.14.4 quita hongos gigantes en toda la ciudad (2.14.4: borra todo bloque de hongo del chunk; antes quedaban anillos del sombrero). Ojo: en la foto del usuario la ciudad es casi toda parques con estanque (Lost Cities pone pocos edificios): falta perfil propio con más probabilidad de edificio.

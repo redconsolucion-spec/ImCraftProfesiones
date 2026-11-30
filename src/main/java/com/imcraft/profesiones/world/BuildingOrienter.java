@@ -93,6 +93,7 @@ public final class BuildingOrienter {
         if (!event.isNewChunk() || !(event.getChunk() instanceof LevelChunk)) return;
         if (!(event.getLevel() instanceof ServerLevel level) || level.dimension() != Level.OVERWORLD) return;
         if (!KitConfig.settings().orientar_edificios || !LostCitiesCompat.present()) return;
+        if (PlanoMundo.propia(level)) return;      // el plano propio pone los edificios ya girados
         if (QUEUE.size() < MAX_QUEUE) QUEUE.add(new long[]{event.getChunk().getPos().toLong(), 0});
     }
 
@@ -113,7 +114,7 @@ public final class BuildingOrienter {
 
     /** ¿Ya se giró (o no hace falta girar) el edificio de este chunk? */
     public static boolean settled(ServerLevel level, int cx, int cz) {
-        if (!KitConfig.settings().orientar_edificios) return true;
+        if (!KitConfig.settings().orientar_edificios || PlanoMundo.propia(level)) return true;
         LostCitiesCompat.Chunk info = LostCitiesCompat.chunk(level, cx, cz);
         if (info == null || !info.ours()) return true;
         Member m = member(info.type());

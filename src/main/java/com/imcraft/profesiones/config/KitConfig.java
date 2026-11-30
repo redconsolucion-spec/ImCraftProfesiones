@@ -176,6 +176,25 @@ public final class KitConfig {
          * mapa_tamano_fijo bloques de lado; "apagado": sin borde ni cerco. Se calcula una vez por mundo.
          */
         public String mapa_modo = "ciudades";
+        /**
+         * Quién hace las ciudades en mundos nuevos. "propia": el plano del mod (pueblos, ciudades y metrópoli con
+         * carreteras y caminos); "lostcities": Lost Cities; "auto": propia si Lost Cities no está instalado.
+         * Para "propia" hay que quitar Lost Cities del modpack. Se decide una vez por mundo.
+         */
+        public String generacion_ciudades = "auto";
+        /** Plano propio: lado del mapa en bloques. */
+        public int plano_lado = 6000;
+        /** Plano propio: bloques mínimos entre las orillas de dos lugares. */
+        public int plano_separacion = 700;
+        /** Plano propio: cuántos de cada tipo. */
+        public int plano_metropolis = 1;
+        public int plano_ciudades = 2;
+        public int plano_suburbios = 1;
+        public int plano_pueblos = 3;
+        public int plano_pueblos_lineales = 1;
+        public int plano_caserios = 2;
+        /** Plano propio: carreteras que salen hasta el cerco (con retén). */
+        public int plano_salidas = 2;
         /** Cuántas ciudades deben quedar dentro del mapa. */
         public int mapa_ciudades = 10;
         /** Bloques de campo entre la ciudad más lejana y el cerco. */

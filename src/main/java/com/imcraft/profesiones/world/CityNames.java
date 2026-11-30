@@ -4,7 +4,8 @@ import net.minecraft.server.level.ServerLevel;
 
 /**
  * Nombre de cada ciudad según su CENTRO de Lost Cities (el mismo que decide el radio y los edificios). Siempre sale
- * igual para el mismo mundo y el mismo centro. Nombres inventados con sabor mexicano.
+ * igual para el mismo mundo y el mismo centro. Con Lost Cities, nombres inventados con sabor mexicano; con el
+ * plano propio, el nombre que le dio el plano (estilo Knox Country).
  */
 public final class CityNames {
 
@@ -58,6 +59,10 @@ public final class CityNames {
     public static Place of(ServerLevel level, LostCitiesCompat.Chunk c) {
         if (c == null || !c.hasCenter()) return null;
         Zones.Zone zone = Zones.of(c);
+        var propio = PlanoMundo.deEstilo(level, c.style());
+        if (propio != null) {
+            return new Place(propio.nombre, zone, c.centerX(), c.centerZ(), c.radius(), c.style());
+        }
         return new Place(name(level.getSeed(), c.centerX(), c.centerZ(), zone), zone, c.centerX(), c.centerZ(), c.radius(), c.style());
     }
 

@@ -3,7 +3,7 @@ package com.imcraft.profesiones.world;
 import com.imcraft.profesiones.config.KitConfig;
 import net.minecraft.server.level.ServerLevel;
 
-/** Zona de un punto (campo, pueblo, ciudad, metrópoli) según la ciudad de Lost Cities y su radio. */
+/** Zona de un punto (campo, pueblo, ciudad, metrópoli) según el plano propio o la ciudad de Lost Cities y su radio. */
 public final class Zones {
 
     public enum Zone { CAMPO, PUEBLO, CIUDAD, METROPOLI }
@@ -18,6 +18,7 @@ public final class Zones {
     /** Zona de un chunk de Lost Cities ya consultado. */
     public static Zone of(LostCitiesCompat.Chunk c) {
         if (c == null || !c.city()) return Zone.CAMPO;
+        if (c.zone() != null) return Zone.valueOf(c.zone());
         KitConfig.Ajustes s = KitConfig.settings();
         float r = c.radius();
         if (r <= 0) return Zone.CIUDAD;

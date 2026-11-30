@@ -21,7 +21,8 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Mapa cerrado: calcula una vez por mundo el cuadro que encierra las ciudades más cercanas al spawn, pone ahí
+ * Mapa cerrado: calcula una vez por mundo el cuadro que encierra las ciudades más cercanas al spawn (o, con el
+ * plano propio, traza ahí los pueblos, ciudades y carreteras: {@link PlanoMundo}), pone ahí
  * el borde del mundo (unos bloques detrás del cerco) y planea dónde van las estructuras propias del campo:
  * puestos del cerco, bases militares, ranchos y pueblitos. Las coloca {@link CampoPlacer} al cargarse sus chunks.
  */
@@ -104,6 +105,8 @@ public final class WorldMap {
         var server = event.getServer();
         ServerLevel level = server.overworld();
         Data d = Data.get(level);
+        PlanoMundo.fijarModo(d.computed ? PlanoMundo.PROPIA.equals(d.gen)
+                : PlanoMundo.configPropia() && !"apagado".equalsIgnoreCase(KitConfig.settings().mapa_modo));
         if (d.computed) {
             applyBorder(level, d);
             return;
@@ -119,6 +122,8 @@ public final class WorldMap {
                 compute(level, tmp);
             } catch (Throwable ex) {
                 LOG.warn("No se pudo calcular el mapa cerrado; se usa el tamaño fijo", ex);
+                calculando = null;
+                PlanoMundo.fijarModo(false);
                 tmp = new Data();
                 BlockPos sp = level.getSharedSpawnPos();
                 tmp.cx = sp.getX();
@@ -126,11 +131,14 @@ public final class WorldMap {
                 tmp.half = Math.max(64, KitConfig.settings().mapa_tamano_fijo / 2);
             }
             Data done = tmp;
+            com.imcraft.profesiones.world.plano.Plano hecho = calculando;
+            calculando = null;
             long secs = (System.currentTimeMillis() - t0) / 1000;
             server.execute(() -> {
                 d.copyFrom(done);
                 d.computed = true;
                 d.setDirty();
+                if (hecho != null) PlanoMundo.recordar(level, hecho);
                 working = false;
                 applyBorder(level, d);
                 LOG.info("Mapa calculado en {} s", secs);
@@ -178,8 +186,12 @@ public final class WorldMap {
         d.cz = spawn.getZ();
         String mode = s.mapa_modo == null ? "ciudades" : s.mapa_modo.toLowerCase();
         int half;
+        boolean propia = !mode.equals("apagado") && PlanoMundo.configPropia();
         if (mode.equals("apagado")) {
             half = 0;
+        } else if (propia) {
+            half = Math.max(64, s.plano_lado / 2);
+            progress(0.05f, "trazando pueblos y carreteras");
         } else if (mode.equals("fijo") || !LostCitiesCompat.active(level)) {
             half = Math.max(64, s.mapa_tamano_fijo / 2);
         } else {
@@ -187,6 +199,8 @@ public final class WorldMap {
         }
         if (half > 0) half = Math.max(s.mapa_tamano_min / 2, Math.min(s.mapa_tamano_max / 2, half));
         d.half = half;
+        d.gen = propia ? PlanoMundo.PROPIA : PlanoMundo.LOSTCITIES;
+        if (half > 0 && propia) calculando = PlanoMundo.calcular(level, d, s);
         if (half > 0) plan(level, d, s);
     }
 
@@ -243,8 +257,19 @@ public final class WorldMap {
         return half + Math.max(0, s.mapa_margen);
     }
 
+    /** Plano propio que se está calculando (todavía no guardado en el mundo). */
+    private static volatile com.imcraft.profesiones.world.plano.Plano calculando;
+
     private static boolean isCity(ServerLevel level, int cx, int cz) {
+        var p = calculando;
+        if (p != null) return p.info(cx, cz) != null;
         return LostCitiesCompat.isCity(level, cx, cz);
+    }
+
+    /** ¿Pasa una carretera o camino del plano propio por este chunk? */
+    private static boolean road(int cx, int cz) {
+        var p = calculando;
+        return p != null && !p.caminosEn(cx, cz).isEmpty();
     }
 
     /** Rellena la mancha de ciudad desde un chunk. Null si es muy chica (menos de 12 chunks). */
@@ -406,7 +431,7 @@ public final class WorldMap {
             if (x < t[0] + t[2] + 32 && t[0] < x + w + 32 && z < t[1] + t[3] + 32 && t[1] < z + dep + 32) return false;
         for (int cx = (x >> 4) - 2; cx <= ((x + w) >> 4) + 2; cx++)
             for (int cz = (z >> 4) - 2; cz <= ((z + dep) >> 4) + 2; cz++)
-                if (isCity(level, cx, cz)) return false;
+                if (isCity(level, cx, cz) || road(cx, cz)) return false;
         return true;
     }
 
@@ -414,6 +439,11 @@ public final class WorldMap {
 
     public static final class Data extends SavedData {
         public volatile boolean computed;
+        /** Quién hizo las ciudades: "propia" (plano del mod) o "lostcities". Vacío en mundos de antes de 4.0. */
+        public String gen = "";
+        /** Plano propio: lugares {tipo, cx, cz, radio, ...} y salidas al cerco. */
+        public int[] planoFijos;
+        public int planoSalidas;
         public int cx, cz, half;
         /** Hasta dónde llega el cerco desviado (lagos rodeados por fuera): el borde lo abarca. */
         public int reach;
@@ -471,6 +501,9 @@ public final class WorldMap {
             cz = o.cz;
             half = o.half;
             reach = o.reach;
+            gen = o.gen;
+            planoFijos = o.planoFijos;
+            planoSalidas = o.planoSalidas;
             cities.clear();
             cities.addAll(o.cities);
             towns.clear();
@@ -497,6 +530,9 @@ public final class WorldMap {
             }
             for (int i : t.getIntArray("puestas")) d.placed.add(i);
             d.reach = t.getInt("alcance");
+            d.gen = t.getString("generacion");
+            if (t.contains("plano_lugares")) d.planoFijos = t.getIntArray("plano_lugares");
+            d.planoSalidas = t.getInt("plano_salidas");
             for (long k : t.getLongArray("sin_cerco")) d.skip.add(k);
             int[] ex = t.getIntArray("desvios");
             for (int i = 0; i + 2 < ex.length; i += 3) d.extra.add(new int[]{ex[i], ex[i + 1], ex[i + 2]});
@@ -530,6 +566,9 @@ public final class WorldMap {
             t.put("planeadas", l);
             t.putIntArray("puestas", placed.stream().mapToInt(Integer::intValue).toArray());
             t.putInt("alcance", reach);
+            t.putString("generacion", gen == null ? "" : gen);
+            if (planoFijos != null) t.putIntArray("plano_lugares", planoFijos);
+            t.putInt("plano_salidas", planoSalidas);
             t.putLongArray("sin_cerco", skip.stream().mapToLong(Long::longValue).toArray());
             int[] ex = new int[extra.size() * 3];
             for (int i = 0; i < extra.size(); i++) System.arraycopy(extra.get(i), 0, ex, i * 3, 3);

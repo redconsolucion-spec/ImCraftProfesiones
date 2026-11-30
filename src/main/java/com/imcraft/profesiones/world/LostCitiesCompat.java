@@ -10,8 +10,9 @@ import java.lang.reflect.Method;
 import java.util.function.Function;
 
 /**
- * Consulta a The Lost Cities (si está instalado) qué chunks son ciudad y cuáles tienen edificio.
- * Usa reflexión para no depender del mod al compilar: si algo cambia o falta, simplemente devuelve "no sé".
+ * Consulta qué chunks son ciudad y cuáles tienen edificio: al plano propio del mod ({@link PlanoMundo}) si el
+ * mundo lo usa, o a The Lost Cities (si está instalado). Lost Cities va por reflexión para no depender del mod al
+ * compilar: si algo cambia o falta, simplemente devuelve "no sé".
  */
 public final class LostCitiesCompat {
 
@@ -19,9 +20,10 @@ public final class LostCitiesCompat {
 
     /** Lo que nos interesa de un chunk. */
     /**
-     * centerX/centerZ: chunk del centro de la ciudad a la que pertenece (NONE si no se sabe); style: estilo de ciudad.
+     * centerX/centerZ: chunk del centro de la ciudad a la que pertenece (NONE si no se sabe); style: estilo de ciudad;
+     * zone: zona ya decidida por el plano propio (METROPOLI, CIUDAD, PUEBLO) o null (se saca del radio).
      */
-    public record Chunk(boolean city, int floors, int cellars, String type, float radius, int centerX, int centerZ, String style) {
+    public record Chunk(boolean city, int floors, int cellars, String type, float radius, int centerX, int centerZ, String style, String zone) {
         public static final int NONE = Integer.MIN_VALUE;
 
         public boolean hasCenter() {
@@ -51,8 +53,18 @@ public final class LostCitiesCompat {
         });
     }
 
+    /** ¿Hay quien haga ciudades? (Lost Cities instalado o plano propio) */
     public static boolean present() {
-        return ModList.get().isLoaded("lostcities");
+        return ModList.get().isLoaded("lostcities") || PlanoMundo.configPropia();
+    }
+
+    /** ¿Este mundo usa el plano propio en vez de Lost Cities? */
+    private static boolean propia(Level level) {
+        return level instanceof net.minecraft.server.level.ServerLevel sl && PlanoMundo.propia(sl);
+    }
+
+    private static com.imcraft.profesiones.world.plano.Plano plano(Level level) {
+        return level instanceof net.minecraft.server.level.ServerLevel sl ? PlanoMundo.get(sl) : null;
     }
 
     private static Object api() {
@@ -89,11 +101,16 @@ public final class LostCitiesCompat {
 
     /** ¿Este mundo genera ciudades? */
     public static boolean active(Level level) {
+        if (propia(level)) return true;
         return info(level) != null;
     }
 
     /** Solo si el chunk es de ciudad (rápido: sin buscar la ciudad dueña). Para recorrer muchos chunks. */
     public static boolean isCity(Level level, int chunkX, int chunkZ) {
+        if (propia(level)) {
+            var p = plano(level);
+            return p != null && p.info(chunkX, chunkZ) != null;
+        }
         Object info = info(level);
         if (info == null) return false;
         try {
@@ -112,6 +129,10 @@ public final class LostCitiesCompat {
 
     /** Datos de un chunk (no hace falta que esté generado). Null si no se puede saber. */
     public static Chunk chunk(Level level, int chunkX, int chunkZ) {
+        if (propia(level)) {
+            var p = plano(level);
+            return p == null ? null : PlanoMundo.chunk(p, chunkX, chunkZ);
+        }
         Object info = info(level);
         if (info == null) return null;
         try {
@@ -143,7 +164,7 @@ public final class LostCitiesCompat {
                     style = String.valueOf(n != null ? n : st);
                 }
             }
-            return new Chunk(city, floors, cellars, type == null ? "" : type.toString(), radius, cx, cz, style);
+            return new Chunk(city, floors, cellars, type == null ? "" : type.toString(), radius, cx, cz, style, null);
         } catch (java.lang.reflect.InvocationTargetException t) {
             // Lost Cities falló en ESTE chunk (p. ej. un estilo con error): se ignora solo este, la API sigue sirviendo
             chunkError(chunkX, chunkZ, t.getCause());
@@ -216,7 +237,7 @@ public final class LostCitiesCompat {
 
     /** true si Lost Cities todavía tiene pendientes (botín de cofres, antorchas...) en ese chunk. */
     public static boolean pendingTodo(net.minecraft.server.level.ServerLevel level, int cx, int cz) {
-        if (todoBroken) return false;
+        if (todoBroken || propia(level) || !ModList.get().isLoaded("lostcities")) return false;
         try {
             if (todoGet == null) {
                 Class<?> c = Class.forName("mcjty.lostcities.worldgen.GlobalTodo");
