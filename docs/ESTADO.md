@@ -79,6 +79,7 @@
   - en edificios: gasolinera, súper (carritos), taller (a veces sin motor), cochera, granja (tractor), retén (todoterreno), policía, bomberos, hospital, motel y escuela;
   - en el campo, de forma rara.
   Salen con poca gasolina, golpeados, de color gastado y sin llave. Usan las marcas de concreto amarillo de las cocheras. Los ajustes son `vehiculos_abandonados`, `vehiculos_probabilidad_calle` y `vehiculos_probabilidad_campo`.
+- **Vehículos sólidos (30-nov, 4.0.0, falta probar):** `VehicleEntity` de Vehicle Restored no sobrescribe `Entity.canBeCollidedWith` (revisado con javap en `inspect.yml`, trabajo `vehiculos`), así que todo los atravesaba. `mixin/VrColisionMixin` (`@Pseudo`, solo con `vehicle_restored`) lo pone en true, como las lanchas: no se atraviesan, se puede subir al techo, sirven de barricada contra zombies y chocan entre sí. En el jar queda como `m_5829_` (`build.yml` lo imprime). Limitación: la caja de choque es un cuadro que no gira con el auto. Probar: caminar contra un auto, subirse, que un zombie no lo cruce, manejarlo contra otro y bajarse.
 - **Arreglo de Vehicle Restored 2.0 en servidor dedicado:** el servidor tronaba con `NoSuchFieldError frontWheelRotation`, porque el mod usa campos `@OnlyIn(CLIENT)` en el servidor. Ahora un mixin solo de servidor redirige esas lecturas y escrituras. Se probó una vez y funcionó.
 - **Casa moderna importada** (`casa_moderna`, 3×3 chunks) del `.nbt` que mandó el usuario; desde 2.14.0 ya trae puertas y muebles.
 - Antes de eso:
