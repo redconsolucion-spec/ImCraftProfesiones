@@ -20,21 +20,19 @@ import java.util.concurrent.ConcurrentHashMap;
  * de un vecino (norte, sur, este u oeste) se vuelve a escoger. Lo usa mixin/LostCitiesStyleMixin sobre
  * CityStyle.getRandomBuilding (mismo estilo y mismas probabilidades de Lost Cities, solo cambia el sorteo).
  */
-@Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID)
 public final class Variety {
 
     private static final ThreadLocal<Boolean> INSIDE = ThreadLocal.withInitial(() -> false);
     private static final Map<String, String> RAW = new ConcurrentHashMap<>();
     private static volatile long seed;
 
-    @SubscribeEvent
-    public static void onAboutToStart(ServerAboutToStartEvent event) {
-        seed = event.getServer().getWorldData().worldGenOptions().seed();
+    /** Lo llama {@link LostCitiesEventos} (solo con Lost Cities instalado: esta clase usa tipos de Lost Cities). */
+    static void alIniciar(long s) {
+        seed = s;
         RAW.clear();
     }
 
-    @SubscribeEvent
-    public static void onStopped(ServerStoppedEvent event) {
+    static void alDetener() {
         RAW.clear();
     }
 

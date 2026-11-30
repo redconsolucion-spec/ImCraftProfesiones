@@ -18,7 +18,6 @@ import java.util.concurrent.ConcurrentHashMap;
  * Tamaños de ciudad: separación entre centros y estilo según el radio (lo usa mixin/LostCitiesCityMixin), y la
  * zona de cada punto está en {@link Zones}. Esta clase solo se carga si Lost Cities está instalado (la usa el mixin).
  */
-@Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID)
 public final class CitySizes {
 
     public static final String STYLE_PUEBLO = "lostcities:citystyle_imcraft_pueblo";
@@ -28,8 +27,8 @@ public final class CitySizes {
     private static final Map<Long, Boolean> RAW_CACHE = new ConcurrentHashMap<>();
     private static final Map<Long, Boolean> KEEP_CACHE = new ConcurrentHashMap<>();
 
-    @SubscribeEvent
-    public static void onStopped(ServerStoppedEvent event) {
+    /** Lo llama {@link LostCitiesEventos} (solo con Lost Cities instalado). */
+    static void alDetener() {
         RAW_CACHE.clear();
         KEEP_CACHE.clear();
         OWNER_CACHE.clear();

@@ -2,6 +2,7 @@
   "required": true,
   "minVersion": "0.8",
   "package": "com.imcraft.profesiones.mixin",
+  "plugin": "com.imcraft.profesiones.mixin.ImcraftMixinPlugin",
   "compatibilityLevel": "JAVA_17",
   "refmap": "imcraftprof.refmap.json",
   "client": [
