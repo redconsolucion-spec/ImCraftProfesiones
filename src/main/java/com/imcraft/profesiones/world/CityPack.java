@@ -36,6 +36,37 @@ public final class CityPack {
             register(event, "imcraftprof_sin_horror", "sin_horror", "ImCraft: Horror Elements solo como decoración");
     }
 
+    /**
+     * Al abrir el mundo: qué paquetes de datos quedaron activos y qué tan parejo sale el terreno (para saber si el
+     * terreno plano se aplicó; los mundos creados antes de activarlo se quedan con el terreno vanilla).
+     */
+    public static void onServerStarted(net.minecraftforge.event.server.ServerStartedEvent event) {
+        try {
+            var server = event.getServer();
+            var activos = server.getPackRepository().getSelectedIds();
+            boolean terreno = activos.contains(TERRAIN_ID);
+            ImcraftProfesiones.LOGGER.info("Paquetes de datos activos: {}", activos);
+            var level = server.overworld();
+            var gen = level.getChunkSource().getGenerator();
+            var rs = level.getChunkSource().randomState();
+            var spawn = level.getSharedSpawnPos();
+            int min = Integer.MAX_VALUE, max = Integer.MIN_VALUE;
+            for (int i = 0; i < 25; i++) {
+                int x = spawn.getX() + (i % 5 - 2) * 400, z = spawn.getZ() + (i / 5 - 2) * 400;
+                int h = gen.getBaseHeight(x, z, net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG, level, rs);
+                min = Math.min(min, h);
+                max = Math.max(max, h);
+            }
+            if (terreno && max - min <= 3)
+                ImcraftProfesiones.LOGGER.info("Terreno plano activo: superficie entre y={} y y={}", min, max);
+            else
+                ImcraftProfesiones.LOGGER.warn("TERRENO NO PLANO en este mundo (paquete {} {}; superficie entre y={} y y={}). "
+                        + "Solo aplica a mundos nuevos creados con terreno_plano = true.", TERRAIN_ID, terreno ? "activo" : "NO activo", min, max);
+        } catch (RuntimeException e) {
+            ImcraftProfesiones.LOGGER.warn("No se pudo revisar el terreno", e);
+        }
+    }
+
     private static void register(AddPackFindersEvent event, String packId, String folder, String title) {
         Path path = ModList.get().getModFileById(ImcraftProfesiones.MODID).getFile().findResource(folder);
         if (!Files.exists(path)) {

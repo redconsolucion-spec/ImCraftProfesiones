@@ -32,6 +32,7 @@ public class ImcraftProfesiones {
         modBus.addListener((net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent e) ->
                 com.imcraft.profesiones.world.LostCitiesCompat.requestApi());
         modBus.addListener(com.imcraft.profesiones.world.CityPack::onAddPackFinders);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(com.imcraft.profesiones.world.CityPack::onServerStarted);
         Network.register();
         LOGGER.info("ImCraft Profesiones cargado");
     }
