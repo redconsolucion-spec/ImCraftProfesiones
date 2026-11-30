@@ -209,17 +209,25 @@ jobs:
     steps:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 17}
-      - name: Colisiones de Vehicle Restored
+      - name: Vehicle Restored por dentro
         run: |
           mkdir -p vr && cd vr
           curl -sfL -o vr.jar "https://www.cursemaven.com/curse/maven/vehicle-restored-1791462/9637150/vehicle-restored-1791462-9637150.jar"
           unzip -q -o vr.jar
-          echo "== clases de entidades"
-          find . -name "*.class" | grep -i -E "entity" | grep -v '\$' | sort | head -80
-          # Entity: m_5829_ canBeCollidedWith, m_7337_ canCollideWith, m_6087_ isPickable, m_6094_ isPushable,
-          # m_7334_ push(Entity), m_6123_ playerTouch, m_20101_ ..., m_7313_ ..., m_6084_ isAlive
-          for c in $(find . -name "*.class" | grep -i -E "VehicleEntity|PoweredVehicle|LandVehicle|EntityVehicle|CarEntity|AbstractVehicle" | grep -v '\$' | sort); do
-            echo "===== $c"
-            javap -p "$c" | head -3
-            javap -p -c "$c" | grep -E "m_5829_|m_7337_|m_6087_|m_6094_|m_7334_|m_6123_|m_142391_|m_20334_|m_6097_|canBeCollidedWith|canCollideWith|isPickable|isPushable|collide|Collision|AABB|m_6921_|m_20191_|m_142469_|getBoundingBox" | head -60
+          E=com/mrcrayfish/vehicle/entity
+          for c in $E/VehicleEntity $E/PoweredVehicleEntity $E/LandVehicleEntity $E/VehicleProperties $E/Wheel $E/vehicle/SportsCarEntity com/mrcrayfish/vehicle/client/render/AbstractVehicleRenderer com/mrcrayfish/vehicle/client/render/EntityVehicleRenderer com/mrcrayfish/vehicle/client/render/AbstractPoweredRenderer com/mrcrayfish/vehicle/client/render/AbstractLandVehicleRenderer; do
+            echo "########## $c"; javap -p "$c.class" 2>&1 | head -150
           done
+          echo "########## cuerpos: daño, interacción, choque, render"
+          for c in $E/VehicleEntity $E/PoweredVehicleEntity $E/LandVehicleEntity; do
+            for m in m_6469_ m_6096_ m_7334_ m_8119_ m_6043_ m_20258_ onVehicleCollide m_6074_ m_6123_ m_5841_; do
+              out=$(javap -p -c "$c.class" | awk -v m="$m" '$0 ~ m"\\(" && /\\(/ {p=1} p {print} p && /^$/ {exit}' | head -90)
+              [ -n "$out" ] && echo "=== $c.$m" && echo "$out"
+            done
+          done
+          echo "########## render (cuerpo)"
+          javap -p -c com/mrcrayfish/vehicle/client/render/AbstractVehicleRenderer.class | grep -E "invoke|public|protected" | head -120
+          echo "########## modelos y assets"
+          find assets -path "*models*" | grep -i -E "sports|body|door|wheel|window" | head -40
+          ls assets/*/models 2>/dev/null | head
+          find . -name "*.class" | grep -i -E "Damage|Health|Repair|Crash|Collide|Hurt" | head -30
