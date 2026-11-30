@@ -1,6 +1,6 @@
 # ImCraft: estado del proyecto (para continuar en un chat nuevo)
 
-Última actualización: 27-nov-2026 (noche). Versión del mod: **2.14.0**.
+Última actualización: 30-nov-2026. Versión del mod en `main`: **3.3.3**. Trabajo en curso en la rama **`plano-propio`** (4.0: ciudades propias, ver §6b).
 
 > **Para Claude en el chat nuevo:** lee este archivo completo antes de hacer nada. Aquí están las reglas de trabajo del usuario, lo hecho y lo pendiente.
 
@@ -135,6 +135,8 @@ Plan aprobado por fases (A plano, B calles y edificios, C reparto por tipo, D ca
   - Config: `generacion_ciudades` ("auto" = propia si no está Lost Cities; "propia"; "lostcities"), `plano_lado`, `plano_separacion`, `plano_metropolis`, `plano_ciudades`, `plano_suburbios`, `plano_pueblos`, `plano_pueblos_lineales`, `plano_caserios`, `plano_salidas`. Para "propia" hay que quitar Lost Cities del modpack.
   - Vista previa: `javac -d /tmp/pv src/main/java/com/imcraft/profesiones/world/plano/*.java tools/PlanoVista.java` y `java -cp /tmp/pv PlanoVista <semilla> salida.png [lado] [id para zoom]`.
   - Revisado con 200 semillas: separación mínima cumplida, nada desconectado, 0 lotes sin calle, ≤0.2 s por mapa.
+- **Estructuras nuevas en el repositorio (30-nov-2026):** `structures/catalogo` (116, interiores rehechos: cascarón original + interior nuevo, fachadas con relieve, vallas, camas variadas, escaleras con llegada en escalón), `structures/emblematicos` (16: catedral 48×48, centro comercial 48×48, cine 32×16, estación de tren 64×32, estadio y estadio_cuarentena 64×64, glorieta 32×32, hotel de lujo 32×32, mercado 48×32, museo 48×32, palacio de gobierno 48×32, palacio municipal 32×16, parroquia 32×32, teatro 32×48, terminal de autobuses 48×32, torre mirador 32×32) y `structures/espacio_publico` (8: canchas, parques, plaza con kiosco, plazuela con fuente, zócalo 48×48). Todo mide múltiplos de 16. Los scripts que los generaron están en `tools/edificios2/` (ver su LEEME).
+  - Catálogo por tamaño: 90 de 16×16, 16 de 32×16, 1 de 16×32, 8 de 32×32, 1 de 48×48. Los de 64×64 (estadios) y 64×32 (estación) necesitan lotes especiales de 4×4 y 4×2 chunks (la traza hoy llega a 3×3: hay que juntar manzanas en la fase C).
 - **Fase B (sigue):** pintar calles (16 de ancho por chunk: 10 de asfalto + banquetas, Saros), carreteras y caminos (puentes sobre ríos), y poner los `.nbt` del catálogo en los lotes ya girados según `Lote.rot`; el tipo del chunk pasará a ser `imcraftprof:<clave del edificio>` para que trabajo, casas de inicio y vehículos lo reconozcan.
 
 ## 7. Pendientes (en orden aproximado)
