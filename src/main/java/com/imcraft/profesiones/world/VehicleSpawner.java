@@ -142,6 +142,7 @@ public final class VehicleSpawner {
         }
         if (info != null && info.city()) {
             if (info.building()) return true;   // edificios que no son nuestros: nada
+            if (!BuildingOrienter.settled(level, cp.x, cp.z)) return false;   // ciudad propia: calle aún sin pintar
             if (r.nextDouble() < cfg.vehiculos_probabilidad_calle) {
                 int n = r.nextFloat() < 0.2f ? 2 : 1;
                 for (int i = 0; i < n; i++) {

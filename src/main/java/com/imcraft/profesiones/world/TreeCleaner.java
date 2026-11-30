@@ -119,7 +119,8 @@ public final class TreeCleaner {
         if (info.ours() && !BuildingOrienter.settled(level, cp.x, cp.z)) return false;
         // Los hongos gigantes nunca son de diseño: se quitan en toda la ciudad, parques incluidos.
         int mushrooms = removeMushrooms(level, cp);
-        if (!info.building() && isPark(level, cp)) {
+        // en ciudades propias, "limpiar" es toda la zona del lugar (patios y orilla incluidos); con Lost Cities se respetan los parques
+        if (!info.building() && !PlanoMundo.propia(level) && isPark(level, cp)) {
             sweepFloating(level, cp);   // en parques solo se quitan hojas que quedaron flotando
             leftovers(level, cp);
             return true;
@@ -398,6 +399,16 @@ public final class TreeCleaner {
         if (level.getBlockState(under).is(Blocks.DIRT) || level.getBlockState(under).is(Blocks.ROOTED_DIRT))
             level.setBlock(under, Blocks.GRASS_BLOCK.defaultBlockState(), FLAGS);
         return true;
+    }
+
+    /** Para {@link CiudadPlacer}: ¿es tronco de árbol natural? */
+    static boolean troncoNatural(BlockState s) {
+        return isNaturalLog(s);
+    }
+
+    /** Para {@link CiudadPlacer}: quita el árbol natural de ese tronco (con sus hojas). */
+    static boolean quitarArbol(ServerLevel level, BlockPos tronco) {
+        return removeTree(level, tronco, level.getBlockState(tronco).getBlock());
     }
 
     private static boolean loaded(ServerLevel level, BlockPos p) {

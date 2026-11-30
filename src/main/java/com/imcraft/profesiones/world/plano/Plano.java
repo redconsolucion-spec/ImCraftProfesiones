@@ -44,8 +44,8 @@ public final class Plano {
     /** Qué hay en un chunk de asentamiento. */
     public enum Celda { CALLE, AVENIDA, LOTE, PATIO, PLAZA }
 
-    /** Anillo de la ciudad: decide qué tipo de edificio va en el lote. */
-    public enum Anillo { PLAZA, CENTRO, COMERCIO, MODERNAS, SENCILLAS, ORILLA }
+    /** Anillo de la ciudad: decide qué tipo de edificio va en el lote. DISPERSA = casas sueltas fuera de la rejilla. */
+    public enum Anillo { PLAZA, CENTRO, COMERCIO, MODERNAS, SENCILLAS, ORILLA, DISPERSA }
 
     public static final class Parametros {
         /** Centro del mapa y medio lado, en bloques. */
@@ -107,6 +107,8 @@ public final class Plano {
         public int eje;
         /** Puertas: {chunkX, chunkZ, dir} con dir 0 norte, 1 este, 2 sur, 3 oeste (hacia afuera). */
         public final List<int[]> puertas = new ArrayList<>();
+        /** Salidas de vereda desde la orilla: {chunkX, chunkZ, dir} (la banqueta se abre hacia ese lado). */
+        public final List<int[]> salidasVereda = new ArrayList<>();
         public int minX = Integer.MAX_VALUE, minZ = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, maxZ = Integer.MIN_VALUE;
 
         Asentamiento(int id, Tipo tipo, int cx, int cz, int radio) {
@@ -117,10 +119,15 @@ public final class Plano {
             this.radio = radio;
         }
 
-        /** Radio que ocupa de verdad (con la orilla irregular), en bloques. */
+        /** Radio que ocupa de verdad (orilla irregular y casas sueltas), en bloques. */
         public int alcance() {
-            if (tipo == Tipo.PUEBLO_LINEAL) return (radio + 2) * 16;
-            return (int) ((radio * 1.3 + 2) * 16);
+            if (tipo == Tipo.PUEBLO_LINEAL) return (radio + 2) * 16 + largoVeredas();
+            return (int) ((radio * Traza.ORILLA_MAX * Traza.SUELTA + 1) * 16) + largoVeredas();
+        }
+
+        /** Hasta dónde llegan las veredas con casas sueltas, más allá de la rejilla (en bloques). */
+        public int largoVeredas() {
+            return Math.min(200, 40 + radio * 6);
         }
 
         public int bloqueX() {
@@ -167,6 +174,8 @@ public final class Plano {
         public final int id;
         /** Carretera (ancha, une las principales) o camino normal. */
         public final boolean carretera;
+        /** Vereda de terracería de la orilla de un lugar (a = b = ese lugar). */
+        public final boolean vereda;
         public final int ancho;
         /** Asentamientos que une; -1 si termina en el cerco (salida). */
         public final int a, b;
@@ -174,9 +183,14 @@ public final class Plano {
         public final int[] xs, zs;
 
         Camino(int id, boolean carretera, int a, int b, List<double[]> pts) {
+            this(id, carretera, false, carretera ? 11 : 6, a, b, pts);
+        }
+
+        Camino(int id, boolean carretera, boolean vereda, int ancho, int a, int b, List<double[]> pts) {
             this.id = id;
             this.carretera = carretera;
-            this.ancho = carretera ? 11 : 6;
+            this.vereda = vereda;
+            this.ancho = ancho;
             this.a = a;
             this.b = b;
             xs = new int[pts.size()];
@@ -204,12 +218,15 @@ public final class Plano {
     public final List<Asentamiento> asentamientos = new ArrayList<>();
     public final List<Lote> lotes = new ArrayList<>();
     public final List<Camino> caminos = new ArrayList<>();
+    /** Veredas de terracería que salen de la orilla de cada lugar hacia las casas sueltas. */
+    public final List<Camino> veredas = new ArrayList<>();
     /** Puntos del cerco donde sale una carretera: {x, z, lado} en bloques (lado 0 norte, 1 este, 2 sur, 3 oeste). */
     public final List<int[]> salidas = new ArrayList<>();
     /** Avisos del cálculo (lo que no se pudo cumplir). */
     public final List<String> avisos = new ArrayList<>();
     private final Map<Long, Info> celdas = new HashMap<>();
     private final Map<Long, List<Camino>> caminosPorChunk = new HashMap<>();
+    private final Map<Long, List<Camino>> veredasPorChunk = new HashMap<>();
 
     public static long key(int x, int z) {
         return ((long) x << 32) ^ (z & 0xffffffffL);
@@ -230,6 +247,11 @@ public final class Plano {
     /** Caminos que pasan por este chunk (para pintarlos). */
     public List<Camino> caminosEn(int chunkX, int chunkZ) {
         return caminosPorChunk.getOrDefault(key(chunkX, chunkZ), List.of());
+    }
+
+    /** Veredas que pasan por este chunk. */
+    public List<Camino> veredasEn(int chunkX, int chunkZ) {
+        return veredasPorChunk.getOrDefault(key(chunkX, chunkZ), List.of());
     }
 
     /** ¿El bloque está sobre un camino o carretera (fuera de los asentamientos)? */
@@ -275,9 +297,17 @@ public final class Plano {
         pl.ubicar();
         int[][] aristas = pl.red();
         pl.orientarLineales(aristas);
-        for (Asentamiento a : pl.asentamientos) new Traza(pl, a, new Random(seed ^ (a.id * 0x9E3779B97F4A7C15L))).hacer();
+        List<Traza> trazas = new ArrayList<>();
+        for (Asentamiento a : pl.asentamientos) {
+            Traza t = new Traza(pl, a, new Random(seed ^ (a.id * 0x9E3779B97F4A7C15L)));
+            t.hacer();
+            trazas.add(t);
+        }
         pl.trazarCaminos(aristas);
-        pl.indexar();
+        indexar(pl.caminos, pl.caminosPorChunk);
+        // la orilla difuminada va después de las carreteras: sus casas se acomodan junto a ellas y sus veredas no las pisan
+        for (Traza t : trazas) t.difusa();
+        indexar(pl.veredas, pl.veredasPorChunk);
         return pl;
     }
 
@@ -471,9 +501,39 @@ public final class Plano {
         a.abarca(x, z);
     }
 
+    void quitar(int x, int z) {
+        celdas.remove(key(x, z));
+    }
+
     Info celdaEn(int x, int z) {
         return celdas.get(key(x, z));
     }
+
+    /** ¿Pasa una carretera o camino (con su orilla) por el chunk? */
+    boolean chunkConCamino(int x, int z) {
+        for (Camino c : caminosEn(x, z)) {
+            double d = distanciaRect(c, x * 16, z * 16, x * 16 + 15, z * 16 + 15);
+            if (d <= c.ancho / 2.0 + 2) return true;
+        }
+        return false;
+    }
+
+    /** Distancia mínima del eje del camino al rectángulo de bloques. */
+    static double distanciaRect(Camino c, int x0, int z0, int x1, int z1) {
+        double best = Double.MAX_VALUE;
+        for (int i = 0; i < c.xs.length; i++) {
+            double dx = Math.max(0, Math.max(x0 - c.xs[i], c.xs[i] - x1)), dz = Math.max(0, Math.max(z0 - c.zs[i], c.zs[i] - z1));
+            best = Math.min(best, Math.hypot(dx, dz));
+        }
+        return best;
+    }
+
+    Camino nuevaVereda(Asentamiento a, List<double[]> pts) {
+        Camino c = new Camino(veredas.size(), false, true, 4, a.id, a.id, pts);
+        veredas.add(c);
+        return c;
+    }
+
 
     Lote nuevoLote(Asentamiento a, int x, int z, int w, int h, int rot, Anillo an) {
         Lote l = new Lote(lotes.size(), a.id, x, z, w, h, rot, an);
@@ -725,6 +785,15 @@ public final class Plano {
     /** Sin pisar otros asentamientos ni su propia traza (salvo junto a su puerta) y dentro del cerco. */
     private boolean limpia(List<double[]> pts, Asentamiento a, Asentamiento b, int[] ga, int[] gb) {
         int lim = p.half - 40;
+        // sin puentes larguísimos: si cruza más de MAX_PUENTE bloques de agua seguidos (lago o mar), se busca otra ruta
+        if (p.agua != null) {
+            int seguidos = 0;
+            for (int i = 0; i < pts.size(); i += 2) {
+                double[] q = pts.get(i);
+                seguidos = p.agua.en((int) q[0], (int) q[1]) ? seguidos + 8 : 0;
+                if (seguidos > Caminos.MAX_PUENTE) return false;
+            }
+        }
         for (double[] q : pts) {
             boolean salida = b == null;
             if (!salida && (Math.abs(q[0] - p.cx) > lim || Math.abs(q[1] - p.cz) > lim)) return false;
@@ -746,14 +815,14 @@ public final class Plano {
         return true;
     }
 
-    private void indexar() {
-        for (Camino c : caminos) {
+    private static void indexar(List<Camino> lista, Map<Long, List<Camino>> porChunk) {
+        for (Camino c : lista) {
             int m = c.ancho / 2 + 1;
             for (int i = 0; i < c.xs.length; i++)
                 for (int dx = -m; dx <= m; dx += m)
                     for (int dz = -m; dz <= m; dz += m) {
                         long k = key((c.xs[i] + dx) >> 4, (c.zs[i] + dz) >> 4);
-                        List<Camino> l = caminosPorChunk.computeIfAbsent(k, x -> new ArrayList<>());
+                        List<Camino> l = porChunk.computeIfAbsent(k, x -> new ArrayList<>());
                         if (l.isEmpty() || l.get(l.size() - 1) != c) if (!l.contains(c)) l.add(c);
                     }
         }

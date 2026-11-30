@@ -114,7 +114,8 @@ public final class BuildingOrienter {
 
     /** ¿Ya se giró (o no hace falta girar) el edificio de este chunk? */
     public static boolean settled(ServerLevel level, int cx, int cz) {
-        if (!KitConfig.settings().orientar_edificios || PlanoMundo.propia(level)) return true;
+        if (PlanoMundo.propia(level)) return CiudadPlacer.listo(level, cx, cz);   // edificio puesto / calle pintada
+        if (!KitConfig.settings().orientar_edificios) return true;
         LostCitiesCompat.Chunk info = LostCitiesCompat.chunk(level, cx, cz);
         if (info == null || !info.ours()) return true;
         Member m = member(info.type());

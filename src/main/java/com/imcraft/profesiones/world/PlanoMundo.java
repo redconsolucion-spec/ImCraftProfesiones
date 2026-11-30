@@ -2,12 +2,22 @@ package com.imcraft.profesiones.world;
 
 import com.imcraft.profesiones.ImcraftProfesiones;
 import com.imcraft.profesiones.config.KitConfig;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.imcraft.profesiones.world.plano.Plano;
+import com.imcraft.profesiones.world.plano.Reparto;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.common.Mod;
+
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * El plano propio del mundo (ciudades sin Lost Cities). Se decide una vez al crear el mapa ({@link WorldMap}) y
@@ -56,6 +66,8 @@ public final class PlanoMundo {
             if (cache != null && cacheSeed == level.getSeed()) return cache;
             Plano.Parametros pr = parametros(d);
             pr.fijos = d.planoFijos;
+            // la misma prueba de agua que al crearlo: las carreteras y las casas sueltas salen iguales
+            pr.agua = new FencePlanner(level)::water;
             long t0 = System.currentTimeMillis();
             cache = Plano.generar(level.getSeed(), pr);
             cacheSeed = level.getSeed();
@@ -119,19 +131,77 @@ public final class PlanoMundo {
     public static void onStopped(ServerStoppedEvent e) {
         cache = null;
         modo = null;
+        repCache = null;
+        repPlano = null;
     }
 
     // ------------------------------------------------------------------ consultas para LostCitiesCompat
 
-    /** El chunk en el formato de siempre (como si fuera de Lost Cities). */
+    /**
+     * El chunk en el formato de siempre (como si fuera de Lost Cities). El tipo es imcraftprof:&lt;clave&gt; del
+     * edificio (en los de varios chunks, &lt;clave&gt;&lt;x&gt;&lt;z&gt; como en Lost Cities), así trabajo, casas de inicio y
+     * vehículos lo reconocen; plazas y patios no son edificio.
+     */
     static LostCitiesCompat.Chunk chunk(Plano p, int cx, int cz) {
         Plano.Info i = p.info(cx, cz);
         if (i == null) return new LostCitiesCompat.Chunk(false, 0, 0, "", 0, LostCitiesCompat.Chunk.NONE, LostCitiesCompat.Chunk.NONE, "", null);
         Plano.Asentamiento a = p.asentamiento(i.asentamiento());
-        boolean lote = i.celda() == Plano.Celda.LOTE;
-        String type = lote ? "imcraftprof:lote/" + i.anillo().name().toLowerCase() : "";
-        return new LostCitiesCompat.Chunk(true, lote ? 1 : 0, 0, type, a.radio * 16f, a.cx, a.cz,
+        String type = "";
+        int floors = 0, cellars = 0;
+        if (i.celda() == Plano.Celda.LOTE) {
+            Reparto.Pieza pz = reparto(p).en(cx, cz);
+            Reparto.Edificio e = pz == null ? null : pz.edificio();
+            if (e != null && e.ruta().startsWith("catalogo/")) {
+                type = "imcraftprof:" + e.clave() + (pz.w() * pz.h() > 1 ? "" + (cx - pz.x()) + (cz - pz.z()) : "");
+                floors = 1;
+                cellars = e.sotano() > 0 ? 1 : 0;
+            }
+        }
+        return new LostCitiesCompat.Chunk(true, floors, cellars, type, a.radio * 16f, a.cx, a.cz,
                 "plano:" + a.id + ":" + a.tipo.name().toLowerCase(), a.tipo.zona());
+    }
+
+    // ------------------------------------------------------------------ reparto de edificios
+
+    private static volatile Reparto repCache;
+    private static volatile Plano repPlano;
+    private static volatile List<Reparto.Edificio> catalogo;
+
+    /** Qué edificio va en cada lote del plano (se calcula una vez por plano). */
+    public static Reparto reparto(Plano p) {
+        Reparto r = repCache;
+        if (r != null && repPlano == p) return r;
+        synchronized (PlanoMundo.class) {
+            if (repCache != null && repPlano == p) return repCache;
+            long t0 = System.currentTimeMillis();
+            repCache = new Reparto(p, catalogo());
+            repPlano = p;
+            LOG.info("Reparto de edificios en {} ms", System.currentTimeMillis() - t0);
+            return repCache;
+        }
+    }
+
+    /** Los .nbt que se pueden poner: el catálogo (catalogo.json) y las plazas de espacio público. */
+    static List<Reparto.Edificio> catalogo() {
+        List<Reparto.Edificio> c = catalogo;
+        if (c != null) return c;
+        List<Reparto.Edificio> l = new ArrayList<>();
+        try (InputStream in = PlanoMundo.class.getResourceAsStream("/data/imcraftprof/catalogo.json")) {
+            if (in != null)
+                for (JsonElement el : JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonArray()) {
+                    JsonObject o = el.getAsJsonObject();
+                    l.add(new Reparto.Edificio("catalogo/" + o.get("clave").getAsString(), o.get("ancho").getAsInt(),
+                            o.get("fondo").getAsInt(), o.get("sotano").getAsInt()));
+                }
+        } catch (Exception e) {
+            LOG.error("No se pudo leer catalogo.json", e);
+        }
+        // tamaños de structures/espacio_publico (múltiplos de 16)
+        l.add(new Reparto.Edificio("espacio_publico/zocalo", 48, 48, 0));
+        l.add(new Reparto.Edificio("espacio_publico/plaza_kiosco", 32, 32, 0));
+        l.add(new Reparto.Edificio("espacio_publico/plazuela_fuente", 16, 16, 0));
+        catalogo = List.copyOf(l);
+        return catalogo;
     }
 
     /** Lugar del plano a partir del estilo "plano:id:tipo", o null. */

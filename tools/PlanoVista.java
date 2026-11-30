@@ -21,6 +21,7 @@ public class PlanoVista {
             case MODERNAS -> new Color(0x1D, 0x9E, 0x75);
             case SENCILLAS -> new Color(0xB4, 0xB2, 0xA9);
             case ORILLA -> new Color(0x88, 0x87, 0x80);
+            case DISPERSA -> new Color(0x5F, 0x5E, 0x5A);
         };
     }
 
@@ -66,6 +67,15 @@ public class PlanoVista {
             g.draw(path);
             g.setStroke(new BasicStroke(w, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
             g.setColor(c.carretera ? new Color(0x5F, 0x5E, 0x5A) : new Color(0xBA, 0x95, 0x5A));
+            g.draw(path);
+        }
+        // veredas de la orilla
+        for (Plano.Camino c : pl.veredas) {
+            Path2D path = new Path2D.Double();
+            path.moveTo(X.applyAsDouble(c.xs[0]), Z.applyAsDouble(c.zs[0]));
+            for (int i = 1; i < c.xs.length; i++) path.lineTo(X.applyAsDouble(c.xs[i]), Z.applyAsDouble(c.zs[i]));
+            g.setStroke(new BasicStroke((float) Math.max(1, c.ancho * esc), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+            g.setColor(new Color(0x9A, 0x7B, 0x4F));
             g.draw(path);
         }
         // chunks de los asentamientos

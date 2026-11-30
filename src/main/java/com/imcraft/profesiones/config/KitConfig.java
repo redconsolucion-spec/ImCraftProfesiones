@@ -165,7 +165,11 @@ public final class KitConfig {
         /** Girar nuestros edificios para que la entrada mire a la calle. */
         public boolean orientar_edificios = true;
 
-        /** Quitar los árboles naturales que crecen en calles y lotes de la ciudad (no toca parques ni árboles de diseño). */
+        /**
+         * Quitar los árboles naturales que crecen en calles y lotes de la ciudad (no toca árboles de diseño). Con Lost
+         * Cities respeta los parques; en ciudades propias limpia toda la zona del lugar. En false, las ciudades propias
+         * solo quitan los árboles que estorban (sobre calles, caminos y donde va un edificio).
+         */
         public boolean limpiar_arboles_ciudad = true;
 
         /** Ajustar los perfiles de Lost Cities: más edificios y menos parques. Negativo = dejar el valor de Lost Cities. */
