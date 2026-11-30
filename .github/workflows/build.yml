@@ -22,6 +22,12 @@ jobs:
           chmod +x ./gradlew
           ./gradlew build --no-daemon
 
+      - name: Revisar nombres de los mixins en el jar
+        run: |
+          j=$(ls build/libs/*.jar | grep -v sources | head -1); echo "$j"
+          mkdir -p chk && cd chk && unzip -q -o "../$j" 'com/imcraft/profesiones/mixin/*' || true
+          for c in com/imcraft/profesiones/mixin/VrColisionMixin.class; do [ -f "$c" ] && javap -p "$c"; done
+
       - name: Subir el .jar
         uses: actions/upload-artifact@v4
         with:
