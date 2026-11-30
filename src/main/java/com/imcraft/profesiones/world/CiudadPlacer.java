@@ -59,6 +59,8 @@ public final class CiudadPlacer {
     private static final int LIBRE = 6;
 
     private static final Map<Integer, Integer> NIVELES = new HashMap<>();
+    /** Altura del suelo de un mundo con terreno plano (la más común en todo el mapa); MIN_VALUE si no es plano. */
+    private static Integer plano;
     private static FencePlanner agua;
 
     @SubscribeEvent
@@ -73,6 +75,7 @@ public final class CiudadPlacer {
         QUEUE.clear();
         NIVELES.clear();
         agua = null;
+        plano = null;
         Caminos.olvidar();
     }
 
@@ -212,7 +215,8 @@ public final class CiudadPlacer {
     private static void excavar(ServerLevel level, Plano pl, ChunkPos cp) {
         int x0 = cp.getMinBlockX(), z0 = cp.getMinBlockZ();
         // superficie del agua: un bloque abajo del suelo común del chunk (un hoyo de cueva no la baja)
-        int w = sueloChunk(level, cp) - 1;
+        Integer fijo = alturaPlano(level, pl);
+        int w = (fijo != null ? fijo : sueloChunk(level, cp)) - 1;
         BlockState agua = Blocks.WATER.defaultBlockState();
         int puestos = 0;
         for (int lz = 0; lz < 16; lz++)
@@ -250,7 +254,34 @@ public final class CiudadPlacer {
     // ------------------------------------------------------------------ niveles y suelo
 
     /** Nivel de la calle de un lugar (bloque de la superficie): mediana del terreno que da el generador en su centro. */
+    /**
+     * Altura del suelo del mundo si el terreno es plano: la más común de 49 puntos repartidos por el mapa (según el
+     * generador). Así una cueva o un cañón, por grande que sea, no mueve la altura de calles, carreteras ni agua.
+     * null si el terreno no es plano (menos de 70 % de los puntos a ±1 de esa altura).
+     */
+    static Integer alturaPlano(ServerLevel level, Plano pl) {
+        if (plano != null) return plano == Integer.MIN_VALUE ? null : plano;
+        var gen = level.getChunkSource().getGenerator();
+        var rs = level.getChunkSource().randomState();
+        Map<Integer, Integer> cuenta = new HashMap<>();
+        int n = 0;
+        for (int i = 0; i < 7; i++)
+            for (int j = 0; j < 7; j++) {
+                int x = pl.p.cx + (i - 3) * pl.p.half / 4, z = pl.p.cz + (j - 3) * pl.p.half / 4;
+                int h = gen.getBaseHeight(x, z, Heightmap.Types.OCEAN_FLOOR_WG, level, rs) - 1;
+                cuenta.merge(h, 1, Integer::sum);
+                n++;
+            }
+        int moda = cuenta.entrySet().stream().max(Map.Entry.comparingByValue()).get().getKey();
+        int cerca = cuenta.getOrDefault(moda - 1, 0) + cuenta.get(moda) + cuenta.getOrDefault(moda + 1, 0);
+        plano = cerca * 10 >= n * 7 ? moda : Integer.MIN_VALUE;
+        LOG.info(plano == Integer.MIN_VALUE ? "Terreno con relieve: cada chunk usa su propio suelo" : "Terreno plano: suelo en y={}", moda);
+        return plano == Integer.MIN_VALUE ? null : plano;
+    }
+
     static int nivel(ServerLevel level, Plano pl, Plano.Asentamiento a) {
+        Integer fijo = alturaPlano(level, pl);
+        if (fijo != null) return fijo;
         return NIVELES.computeIfAbsent(a.id, id -> {
             var gen = level.getChunkSource().getGenerator();
             var rs = level.getChunkSource().randomState();
@@ -401,7 +432,8 @@ public final class CiudadPlacer {
         RandomSource r = RandomSource.create(level.getSeed() ^ cp.toLong() * 31);
         // altura de referencia: el suelo común del chunk. Hoyos chicos se rellenan; grutas hondas o anchas se cruzan
         // como puente con pilares; lo que sobresale se recorta
-        int ref = sueloChunk(level, cp);
+        Integer fijo = alturaPlano(level, pl);
+        int ref = fijo != null ? fijo : sueloChunk(level, cp);
         Caminos.Pieza[] piezas = new Caminos.Pieza[256];
         for (int lz = 0; lz < 16; lz++)
             for (int lx = 0; lx < 16; lx++) {
@@ -499,7 +531,8 @@ public final class CiudadPlacer {
 
     private static void pieza(ServerLevel level, Plano pl, Plano.Asentamiento a, Reparto.Pieza p, boolean suelta) {
         int x0 = p.x() * 16, z0 = p.z() * 16, x1 = x0 + p.w() * 16 - 1, z1 = z0 + p.h() * 16 - 1;
-        int y = suelta ? sueloLocal(level, x0, z0, x1, z1) : nivel(level, pl, a);
+        Integer fijo = alturaPlano(level, pl);
+        int y = !suelta ? nivel(level, pl, a) : fijo != null ? fijo : sueloLocal(level, x0, z0, x1, z1);
         Reparto.Edificio e = p.edificio();
         if (e == null) {
             patio(level, p.x(), p.z(), p.w(), p.h(), y);
