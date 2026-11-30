@@ -480,9 +480,8 @@ public final class CiudadPlacer {
                     BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, y, z);
                     if (q.orilla()) b = Blocks.POLISHED_ANDESITE.defaultBlockState();
                     level.setBlock(p, b, FLAGS);
-                    double half = q.camino().ancho / 2.0, lat = Math.abs(q.lateral());
-                    boolean fila = Math.floorMod((int) Math.round(q.t()), 8) == 0;
-                    if (fila && (lat < 0.5 || Math.abs(lat - (half - 1)) < 0.5))
+                    // pilares en cuadrícula fija (cada 6 en x y z): quedan parejos aunque el camino dé vuelta
+                    if (Math.floorMod(x, 6) == 0 && Math.floorMod(z, 6) == 0 && !q.orilla())
                         for (int yy = y - 1; yy > level.getMinBuildHeight() && yy > y - 64; yy--) {
                             BlockState st = level.getBlockState(p.set(x, yy, z));
                             if (!st.isAir() && st.getFluidState().isEmpty() && !st.canBeReplaced()) break;
@@ -498,7 +497,7 @@ public final class CiudadPlacer {
                 if (q.orilla()) b = Blocks.POLISHED_ANDESITE.defaultBlockState();
                 level.setBlock(p, b, FLAGS);
                 if (g[1] == 1) {
-                    if (pf.pilar(q.t()) && Math.abs(q.lateral()) < 2.5)
+                    if (Math.floorMod(x, 8) == 0 && Math.floorMod(z, 8) == 0 && !q.orilla())
                         for (int yy = y - 1; yy > level.getMinBuildHeight() && yy > y - 40; yy--) {
                             BlockState s = level.getBlockState(p.set(x, yy, z));
                             if (!s.isAir() && s.getFluidState().isEmpty() && !s.canBeReplaced()) break;
