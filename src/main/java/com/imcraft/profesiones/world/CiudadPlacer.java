@@ -211,11 +211,8 @@ public final class CiudadPlacer {
 
     private static void excavar(ServerLevel level, Plano pl, ChunkPos cp) {
         int x0 = cp.getMinBlockX(), z0 = cp.getMinBlockZ();
-        // superficie del agua: un bloque abajo del suelo (mediana del chunk, para que un hoyo de cueva no la baje)
-        int[] hs = new int[16];
-        for (int k = 0; k < 16; k++) hs[k] = suelo(level, x0 + 2 + (k % 4) * 4, z0 + 2 + (k / 4) * 4)[0];
-        Arrays.sort(hs);
-        int w = hs[8] - 1;
+        // superficie del agua: un bloque abajo del suelo común del chunk (un hoyo de cueva no la baja)
+        int w = sueloChunk(level, cp) - 1;
         BlockState agua = Blocks.WATER.defaultBlockState();
         int puestos = 0;
         for (int lz = 0; lz < 16; lz++)
@@ -267,6 +264,19 @@ public final class CiudadPlacer {
             LOG.info("{}: nivel de la calle en y={}", a.etiqueta(), n);
             return n;
         });
+    }
+
+    /** Suelo común del chunk: mediana de 16 puntos de tierra (los hoyos, grutas y el agua no la mueven). */
+    private static int sueloChunk(ServerLevel level, ChunkPos cp) {
+        int[] hs = new int[16];
+        int n = 0;
+        for (int k = 0; k < 16; k++) {
+            int[] g = suelo(level, cp.getMinBlockX() + 2 + (k % 4) * 4, cp.getMinBlockZ() + 2 + (k / 4) * 4);
+            if (g[1] == 0) hs[n++] = g[0];
+        }
+        if (n == 0) return level.getSeaLevel() + 1;
+        Arrays.sort(hs, 0, n);
+        return hs[n / 2];
     }
 
     /** Bloque de la superficie (salta troncos, hojas y plantas). {y, 1 si es agua}. */
@@ -389,6 +399,9 @@ public final class CiudadPlacer {
         int mar = level.getSeaLevel();
         int x0 = cp.getMinBlockX(), z0 = cp.getMinBlockZ();
         RandomSource r = RandomSource.create(level.getSeed() ^ cp.toLong() * 31);
+        // altura de referencia: el suelo común del chunk. Hoyos chicos se rellenan; grutas hondas o anchas se cruzan
+        // como puente con pilares; lo que sobresale se recorta
+        int ref = sueloChunk(level, cp);
         Caminos.Pieza[] piezas = new Caminos.Pieza[256];
         for (int lz = 0; lz < 16; lz++)
             for (int lx = 0; lx < 16; lx++) {
@@ -402,21 +415,50 @@ public final class CiudadPlacer {
                 Caminos.Pieza q = piezas[lz * 16 + lx];
                 if (q == null) continue;
                 int[] g = suelo(level, x, z);
+                int hoyo = g[1] == 0 ? ref - g[0] : 0;               // cuánto baja el suelo aquí (gruta, cueva, hoyo)
+                int base = g[1] == 1 ? g[0] : (Math.abs(ref - g[0]) <= 1 ? g[0] : ref);
                 if (q.camino().vereda) {
                     if (g[1] == 1) continue;                          // las veredas no cruzan agua
+                    if (hoyo > 3) {
+                        // puentecito de tablones sobre la gruta
+                        BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, ref, z);
+                        level.setBlock(p, Blocks.SPRUCE_PLANKS.defaultBlockState(), FLAGS);
+                        for (int yy = ref + 1; yy <= ref + 3; yy++)
+                            if (!level.getBlockState(p.set(x, yy, z)).isAir()) level.setBlock(p, Blocks.AIR.defaultBlockState(), FLAGS);
+                        continue;
+                    }
                     BlockState b = r.nextInt(6) == 0 ? Blocks.COARSE_DIRT.defaultBlockState() : Blocks.DIRT_PATH.defaultBlockState();
-                    columna(level, x, z, g[0], b, 3);
+                    columna(level, x, z, base, b, 3);
                     continue;
                 }
                 Caminos.Perfil pf = Caminos.perfil(pl, q.camino(), pl.aguas != null ? pl::agua : agua::water);
-                int y = pf.altura(q.t(), g[1] == 1 ? mar - 1 : g[0], mar);
+                int y = pf.altura(q.t(), g[1] == 1 ? mar - 1 : base, mar);
                 // sobre agua, el tablero queda al menos un bloque arriba de ella (con terreno plano: al ras de la orilla)
                 if (g[1] == 1) y = Math.max(y, g[0] + 1);
-                boolean puente = g[1] == 1 || y > g[0] + 1;
+                boolean gruta = g[1] == 0 && hoyo > 3;
+                boolean puente = g[1] == 1 || gruta || y > g[0] + 1 && hoyo <= 3 && y > base + 1;
                 BlockState b = BloquesCalle.suelo(q.suelo(), q.eje(), puente);
                 if (b == null) continue;
                 if (!puente) {
                     columna(level, x, z, y, b, LIBRE);
+                    continue;
+                }
+                if (gruta) {
+                    // puente sobre la gruta: tablero a la altura del camino, pilares cada 8 hasta el fondo, barandal
+                    BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos(x, y, z);
+                    if (q.orilla()) b = Blocks.POLISHED_ANDESITE.defaultBlockState();
+                    level.setBlock(p, b, FLAGS);
+                    double half = q.camino().ancho / 2.0, lat = Math.abs(q.lateral());
+                    boolean fila = Math.floorMod((int) Math.round(q.t()), 8) == 0;
+                    if (fila && (lat < 0.5 || Math.abs(lat - (half - 1)) < 0.5))
+                        for (int yy = y - 1; yy > level.getMinBuildHeight() && yy > y - 64; yy--) {
+                            BlockState st = level.getBlockState(p.set(x, yy, z));
+                            if (!st.isAir() && st.getFluidState().isEmpty() && !st.canBeReplaced()) break;
+                            level.setBlock(p, Blocks.STONE_BRICKS.defaultBlockState(), FLAGS);
+                        }
+                    for (int yy = y + 1; yy <= y + LIBRE; yy++)
+                        if (!level.getBlockState(p.set(x, yy, z)).isAir()) level.setBlock(p, Blocks.AIR.defaultBlockState(), FLAGS);
+                    if (q.orilla()) level.setBlock(p.set(x, y + 1, z), BloquesCalle.barandal(), Block.UPDATE_ALL);
                     continue;
                 }
                 // puente o rampa: tablero en y; abajo pilar (sobre agua) o terraplén (sobre tierra); barandal a los lados
