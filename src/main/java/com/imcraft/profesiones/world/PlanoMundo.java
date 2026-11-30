@@ -66,11 +66,14 @@ public final class PlanoMundo {
             if (cache != null && cacheSeed == level.getSeed()) return cache;
             Plano.Parametros pr = parametros(d);
             pr.fijos = d.planoFijos;
-            // la misma prueba de agua que al crearlo: las carreteras y las casas sueltas salen iguales
-            pr.agua = new FencePlanner(level)::water;
+            pr.rios = d.planoRios;
+            pr.lagos = d.planoLagos;
+            // la misma agua que al crearlo (ríos del mod, o la prueba del generador): todo sale igual
+            if (pr.rios + pr.lagos == 0) pr.agua = new FencePlanner(level)::water;
             long t0 = System.currentTimeMillis();
             cache = Plano.generar(level.getSeed(), pr);
             cacheSeed = level.getSeed();
+            FencePlanner.planoAgua = cache;
             LOG.info("Plano propio rehecho en {} ms: {} lugares, {} caminos, {} lotes", System.currentTimeMillis() - t0,
                     cache.asentamientos.size(), cache.caminos.size(), cache.lotes.size());
             return cache;
@@ -100,13 +103,21 @@ public final class PlanoMundo {
         p.caserios = Math.max(0, s.plano_caserios);
         p.separacion = Math.max(100, s.plano_separacion);
         p.salidas = Math.max(0, Math.min(4, s.plano_salidas));
-        FencePlanner agua = new FencePlanner(level);
-        p.agua = agua::water;
+        // con terreno plano el generador no hace agua: ríos y lagos del mod. Si no, la prueba de agua del generador.
+        if (s.terreno_plano) {
+            p.rios = Math.max(0, s.plano_rios);
+            p.lagos = Math.max(0, s.plano_lagos);
+        }
+        if (p.rios + p.lagos == 0) p.agua = new FencePlanner(level)::water;
         long t0 = System.currentTimeMillis();
         Plano pl = Plano.generar(level.getSeed(), p);
         d.gen = PROPIA;
         d.planoFijos = pl.fijos();
         d.planoSalidas = p.salidas;
+        d.planoRios = p.rios;
+        d.planoLagos = p.lagos;
+        FencePlanner.planoAgua = pl;
+        if (pl.aguas != null) LOG.info("Plano: {} ríos y {} lagos", pl.aguas.rios.size(), pl.aguas.lagos.size());
         for (String a : pl.avisos) LOG.info("Plano: {}", a);
         LOG.info("Plano propio: {} lugares, {} caminos ({} bloques), {} lotes en {} ms", pl.asentamientos.size(), pl.caminos.size(),
                 pl.caminos.stream().mapToInt(Plano.Camino::largo).sum(), pl.lotes.size(), System.currentTimeMillis() - t0);
@@ -124,6 +135,7 @@ public final class PlanoMundo {
         synchronized (PlanoMundo.class) {
             cache = p;
             cacheSeed = level.getSeed();
+            FencePlanner.planoAgua = p;
         }
     }
 
@@ -133,6 +145,7 @@ public final class PlanoMundo {
         modo = null;
         repCache = null;
         repPlano = null;
+        FencePlanner.planoAgua = null;
     }
 
     // ------------------------------------------------------------------ consultas para LostCitiesCompat

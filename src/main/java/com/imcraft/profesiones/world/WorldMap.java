@@ -444,6 +444,8 @@ public final class WorldMap {
         /** Plano propio: lugares {tipo, cx, cz, radio, ...} y salidas al cerco. */
         public int[] planoFijos;
         public int planoSalidas;
+        /** Ríos y lagos del plano propio (0 en mundos con el agua del generador). */
+        public int planoRios, planoLagos;
         public int cx, cz, half;
         /** Hasta dónde llega el cerco desviado (lagos rodeados por fuera): el borde lo abarca. */
         public int reach;
@@ -504,6 +506,8 @@ public final class WorldMap {
             gen = o.gen;
             planoFijos = o.planoFijos;
             planoSalidas = o.planoSalidas;
+            planoRios = o.planoRios;
+            planoLagos = o.planoLagos;
             cities.clear();
             cities.addAll(o.cities);
             towns.clear();
@@ -533,6 +537,8 @@ public final class WorldMap {
             d.gen = t.getString("generacion");
             if (t.contains("plano_lugares")) d.planoFijos = t.getIntArray("plano_lugares");
             d.planoSalidas = t.getInt("plano_salidas");
+            d.planoRios = t.getInt("plano_rios");
+            d.planoLagos = t.getInt("plano_lagos");
             for (long k : t.getLongArray("sin_cerco")) d.skip.add(k);
             int[] ex = t.getIntArray("desvios");
             for (int i = 0; i + 2 < ex.length; i += 3) d.extra.add(new int[]{ex[i], ex[i + 1], ex[i + 2]});
@@ -569,6 +575,8 @@ public final class WorldMap {
             t.putString("generacion", gen == null ? "" : gen);
             if (planoFijos != null) t.putIntArray("plano_lugares", planoFijos);
             t.putInt("plano_salidas", planoSalidas);
+            t.putInt("plano_rios", planoRios);
+            t.putInt("plano_lagos", planoLagos);
             t.putLongArray("sin_cerco", skip.stream().mapToLong(Long::longValue).toArray());
             int[] ex = new int[extra.size() * 3];
             for (int i = 0; i < extra.size(); i++) System.arraycopy(extra.get(i), 0, ex, i * 3, 3);

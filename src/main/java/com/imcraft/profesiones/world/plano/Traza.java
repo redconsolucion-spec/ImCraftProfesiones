@@ -590,7 +590,7 @@ final class Traza {
             int cx = ((int) Math.floor(nx)) >> 4, cz = ((int) Math.floor(nz)) >> 4;
             if (Math.abs(nx - pl.p.cx) > lim || Math.abs(nz - pl.p.cz) > lim) break;
             if (k > 1 && pl.celdaEn(cx, cz) != null) break;
-            if (pl.p.agua != null && pl.p.agua.en((int) nx, (int) nz)) break;
+            if (pl.agua((int) nx, (int) nz)) break;
             boolean camino = k > 3 && pl.chunkConCamino(cx, cz);
             x = nx;
             z = nz;
@@ -649,9 +649,10 @@ final class Traza {
             if (Plano.distanciaRect(v, cx * 16, cz * 16, cx * 16 + 15, cz * 16 + 15) < 2.5) return false;
         int lim = pl.p.half - 48;
         if (Math.abs(cx * 16 + 8 - pl.p.cx) > lim || Math.abs(cz * 16 + 8 - pl.p.cz) > lim) return false;
-        if (pl.p.agua != null)
-            for (int[] o : new int[][]{{2, 2}, {13, 2}, {2, 13}, {13, 13}, {8, 8}})
-                if (pl.p.agua.en(cx * 16 + o[0], cz * 16 + o[1])) return false;
+        for (int[] o : new int[][]{{2, 2}, {13, 2}, {2, 13}, {13, 13}, {8, 8}})
+            if (pl.agua(cx * 16 + o[0], cz * 16 + o[1])) return false;
+        // ni pegada a un río o lago
+        if (pl.aguas != null && pl.aguas.distancia(cx * 16 + 8, cz * 16 + 8) < 12) return false;
         return true;
     }
 

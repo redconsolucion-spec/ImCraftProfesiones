@@ -59,7 +59,12 @@ public final class FencePlanner {
      * ¿Hay agua aquí? Barato: densidad del terreno justo abajo y justo arriba del nivel del agua. Si las dos están
      * huecas es agua (río, lago, mar); si arriba es sólido, es tierra (aunque abajo haya una cueva).
      */
+    /** Plano propio con ríos y lagos del mod: el agua sale de ahí (el terreno plano ya no tiene agua del generador). */
+    static volatile com.imcraft.profesiones.world.plano.Plano planoAgua;
+
     boolean water(int x, int z) {
+        var pa = planoAgua;
+        if (pa != null && pa.aguas != null) return pa.aguas.en(x, z);
         long k = ((long) x << 32) ^ (z & 0xffffffffL);
         Boolean w = waterCache.get(k);
         if (w == null) {

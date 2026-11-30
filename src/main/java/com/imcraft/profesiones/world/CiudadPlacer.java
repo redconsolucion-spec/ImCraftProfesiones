@@ -112,8 +112,11 @@ public final class CiudadPlacer {
                 for (int dx = -6; dx <= 6; dx++)
                     for (int dz = -6; dz <= 6; dz++) {
                         int cx = c.x + dx, cz = c.z + dz;
-                        if (!level.hasChunk(cx, cz) || d.hechos.contains(ChunkPos.asLong(cx, cz))) continue;
-                        if (pl.info(cx, cz) != null || !pl.caminosEn(cx, cz).isEmpty() || !pl.veredasEn(cx, cz).isEmpty())
+                        if (!level.hasChunk(cx, cz)) continue;
+                        if (d.hechos.contains(ChunkPos.asLong(cx, cz)) && (pl.aguas == null || !pl.aguas.enChunk(cx, cz)
+                                || d.aguaHecha.contains(ChunkPos.asLong(cx, cz)))) continue;
+                        boolean agua = pl.aguas != null && pl.aguas.enChunk(cx, cz) && !d.aguaHecha.contains(ChunkPos.asLong(cx, cz));
+                        if (agua || pl.info(cx, cz) != null || !pl.caminosEn(cx, cz).isEmpty() || !pl.veredasEn(cx, cz).isEmpty())
                             QUEUE.add(new long[]{ChunkPos.asLong(cx, cz), 0});
                     }
             }
@@ -124,16 +127,20 @@ public final class CiudadPlacer {
     public static boolean listo(ServerLevel level, int cx, int cz) {
         Plano pl = PlanoMundo.get(level);
         if (pl == null) return false;
+        Data d = Data.get(level);
+        long k = ChunkPos.asLong(cx, cz);
+        if (pl.aguas != null && pl.aguas.enChunk(cx, cz) && !d.aguaHecha.contains(k)) return false;
         if (pl.info(cx, cz) == null && pl.caminosEn(cx, cz).isEmpty() && pl.veredasEn(cx, cz).isEmpty()) return true;
-        return Data.get(level).hechos.contains(ChunkPos.asLong(cx, cz));
+        return d.hechos.contains(k);
     }
 
     private enum Resultado { NADA, HECHO, EDIFICIO, ESPERA }
 
     private static Resultado procesar(ServerLevel level, Plano pl, Reparto rep, Data d, ChunkPos cp, boolean puedeEdificio) {
         long k = cp.toLong();
-        if (d.hechos.contains(k)) return Resultado.NADA;
         if (!level.hasChunk(cp.x, cp.z)) return Resultado.ESPERA;
+        asegurarAgua(level, cp);                          // primero ríos y lagos: los puentes los necesitan
+        if (d.hechos.contains(k)) return Resultado.NADA;
         Plano.Info i = pl.info(cp.x, cp.z);
         if (i == null) {
             if (pl.caminosEn(cp.x, cp.z).isEmpty() && pl.veredasEn(cp.x, cp.z).isEmpty()) return Resultado.NADA;
@@ -184,6 +191,63 @@ public final class CiudadPlacer {
     private static void marcar(Data d, long k) {
         d.hechos.add(k);
         d.setDirty();
+    }
+
+    // ------------------------------------------------------------------ ríos y lagos
+
+    /**
+     * Excava los ríos y lagos del plano en el chunk, si no se ha hecho (una vez por chunk). Lo llaman también el cerco,
+     * las plantillas del campo y los vehículos, para que nada quede puesto antes del agua.
+     */
+    public static void asegurarAgua(ServerLevel level, ChunkPos cp) {
+        if (!PlanoMundo.propia(level)) return;
+        Plano pl = PlanoMundo.get(level);
+        if (pl == null || pl.aguas == null || !pl.aguas.enChunk(cp.x, cp.z) || !level.hasChunk(cp.x, cp.z)) return;
+        Data d = Data.get(level);
+        if (!d.aguaHecha.add(cp.toLong())) return;
+        d.setDirty();
+        excavar(level, pl, cp);
+    }
+
+    private static void excavar(ServerLevel level, Plano pl, ChunkPos cp) {
+        int x0 = cp.getMinBlockX(), z0 = cp.getMinBlockZ();
+        // superficie del agua: un bloque abajo del suelo (mediana del chunk, para que un hoyo de cueva no la baje)
+        int[] hs = new int[16];
+        for (int k = 0; k < 16; k++) hs[k] = suelo(level, x0 + 2 + (k % 4) * 4, z0 + 2 + (k / 4) * 4)[0];
+        Arrays.sort(hs);
+        int w = hs[8] - 1;
+        BlockState agua = Blocks.WATER.defaultBlockState();
+        int puestos = 0;
+        for (int lz = 0; lz < 16; lz++)
+            for (int lx = 0; lx < 16; lx++) {
+                int x = x0 + lx, z = z0 + lz;
+                int h = pl.aguas.hondo(x, z);
+                BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+                if (h > 0) {
+                    arboles(level, x, z, x, z);
+                    // arriba del agua: aire (suelo, plantas, nieve)
+                    for (int y = w + 1; y <= w + 8; y++) if (!level.getBlockState(p.set(x, y, z)).isAir()) level.setBlock(p, Blocks.AIR.defaultBlockState(), FLAGS);
+                    for (int y = w; y > w - h; y--) level.setBlock(p.set(x, y, z), agua, FLAGS);
+                    // fondo: arena, grava o arcilla; abajo se tapan las cuevas para que el agua no se vaya
+                    int hsh = (x * 73856093 ^ z * 19349663) & 0x7fffffff;
+                    BlockState fondo = (hsh % 20 < 12 ? Blocks.SAND : hsh % 20 < 17 ? Blocks.GRAVEL : Blocks.CLAY).defaultBlockState();
+                    int yb = w - h;
+                    level.setBlock(p.set(x, yb, z), fondo, FLAGS);
+                    for (int y = yb - 1; y > yb - 8 && y > level.getMinBuildHeight(); y--) {
+                        BlockState s = level.getBlockState(p.set(x, y, z));
+                        if (s.isAir() || !s.getFluidState().isEmpty() || s.canBeReplaced()) level.setBlock(p, Blocks.STONE.defaultBlockState(), FLAGS);
+                    }
+                    puestos++;
+                } else if (pl.aguas.distancia(x, z) <= 2) {
+                    // orilla: tapar cuevas que se asomen junto al agua
+                    for (int y = w; y > w - 8; y--) {
+                        BlockState s = level.getBlockState(p.set(x, y, z));
+                        if (s.isAir() || (!s.getFluidState().isEmpty() && !s.is(Blocks.WATER)) || s.canBeReplaced())
+                            level.setBlock(p, (y == w ? Blocks.DIRT : Blocks.STONE).defaultBlockState(), FLAGS);
+                    }
+                }
+            }
+        if (puestos > 0) LOG.debug("Agua en el chunk {}: {} columnas", cp, puestos);
     }
 
     // ------------------------------------------------------------------ niveles y suelo
@@ -344,10 +408,10 @@ public final class CiudadPlacer {
                     columna(level, x, z, g[0], b, 3);
                     continue;
                 }
-                Caminos.Perfil pf = Caminos.perfil(pl, q.camino(), agua::water);
+                Caminos.Perfil pf = Caminos.perfil(pl, q.camino(), pl.aguas != null ? pl::agua : agua::water);
                 int y = pf.altura(q.t(), g[1] == 1 ? mar - 1 : g[0], mar);
-                // río angosto que no vio el perfil (se revisa cada 4 bloques): también va a la altura del tablero
-                if (g[1] == 1) y = Math.max(y, mar + Caminos.SOBRE_AGUA);
+                // sobre agua, el tablero queda al menos un bloque arriba de ella (con terreno plano: al ras de la orilla)
+                if (g[1] == 1) y = Math.max(y, g[0] + 1);
                 boolean puente = g[1] == 1 || y > g[0] + 1;
                 BlockState b = BloquesCalle.suelo(q.suelo(), q.eje(), puente);
                 if (b == null) continue;
@@ -468,6 +532,8 @@ public final class CiudadPlacer {
     public static final class Data extends SavedData {
         /** Chunks ya pintados o con su edificio puesto. */
         final Set<Long> hechos = new HashSet<>();
+        /** Chunks con sus ríos y lagos ya excavados. */
+        final Set<Long> aguaHecha = new HashSet<>();
 
         static Data get(ServerLevel level) {
             return level.getServer().overworld().getDataStorage().computeIfAbsent(Data::load, Data::new, "imcraftprof_ciudades");
@@ -476,6 +542,7 @@ public final class CiudadPlacer {
         static Data load(CompoundTag t) {
             Data d = new Data();
             for (long k : t.getLongArray("hechos")) d.hechos.add(k);
+            for (long k : t.getLongArray("agua")) d.aguaHecha.add(k);
             return d;
         }
 
@@ -485,6 +552,10 @@ public final class CiudadPlacer {
             int i = 0;
             for (long k : hechos) a[i++] = k;
             t.putLongArray("hechos", a);
+            long[] b = new long[aguaHecha.size()];
+            i = 0;
+            for (long k : aguaHecha) b[i++] = k;
+            t.putLongArray("agua", b);
             return t;
         }
     }

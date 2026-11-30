@@ -61,6 +61,8 @@ public final class Plano {
         public Agua agua;
         /** Parte del área de un lugar que puede ser agua. */
         public double aguaMax = 0.08;
+        /** Ríos y lagos que pone el mod (terreno plano: el generador ya no hace agua). 0 = ninguno. */
+        public int rios, lagos;
         /** Lugares ya decididos {tipo, cx, cz, radio} (al reabrir el mundo): no se vuelven a buscar. */
         public int[] fijos;
     }
@@ -218,6 +220,8 @@ public final class Plano {
     public final List<Asentamiento> asentamientos = new ArrayList<>();
     public final List<Lote> lotes = new ArrayList<>();
     public final List<Camino> caminos = new ArrayList<>();
+    /** Ríos y lagos del mod (null si no hay). */
+    public Aguas aguas;
     /** Veredas de terracería que salen de la orilla de cada lugar hacia las casas sueltas. */
     public final List<Camino> veredas = new ArrayList<>();
     /** Puntos del cerco donde sale una carretera: {x, z, lado} en bloques (lado 0 norte, 1 este, 2 sur, 3 oeste). */
@@ -297,6 +301,7 @@ public final class Plano {
         pl.ubicar();
         int[][] aristas = pl.red();
         pl.orientarLineales(aristas);
+        if (p.rios + p.lagos > 0) pl.aguas = new Aguas(pl, Math.max(0, p.rios), Math.max(0, p.lagos));
         List<Traza> trazas = new ArrayList<>();
         for (Asentamiento a : pl.asentamientos) {
             Traza t = new Traza(pl, a, new Random(seed ^ (a.id * 0x9E3779B97F4A7C15L)));
@@ -499,6 +504,11 @@ public final class Plano {
     void celda(Asentamiento a, int x, int z, Celda c, Anillo an, int lote) {
         celdas.put(key(x, z), new Info(a.id, c, an, lote));
         a.abarca(x, z);
+    }
+
+    /** ¿Hay agua en el bloque? (ríos y lagos del mod, o la prueba del generador si se dio) */
+    public boolean agua(int x, int z) {
+        return (aguas != null && aguas.en(x, z)) || (p.agua != null && p.agua.en(x, z));
     }
 
     void quitar(int x, int z) {
@@ -730,6 +740,10 @@ public final class Plano {
     }
 
     private List<double[]> desplazar(double[] a, double[] b, double amp, int niveles) {
+        return desplazar(a, b, amp, niveles, r);
+    }
+
+    static List<double[]> desplazar(double[] a, double[] b, double amp, int niveles, Random r) {
         List<double[]> pts = new ArrayList<>(List.of(a, b));
         double len = Math.hypot(b[0] - a[0], b[1] - a[1]);
         double m = amp * len;
@@ -749,7 +763,7 @@ public final class Plano {
         return pts;
     }
 
-    private static List<double[]> chaikin(List<double[]> pts, int veces) {
+    static List<double[]> chaikin(List<double[]> pts, int veces) {
         for (int v = 0; v < veces; v++) {
             List<double[]> o = new ArrayList<>();
             o.add(pts.get(0));
@@ -764,7 +778,7 @@ public final class Plano {
         return pts;
     }
 
-    private static List<double[]> remuestrear(List<double[]> pts, double paso) {
+    static List<double[]> remuestrear(List<double[]> pts, double paso) {
         List<double[]> o = new ArrayList<>();
         o.add(pts.get(0));
         double resto = 0;
@@ -786,11 +800,11 @@ public final class Plano {
     private boolean limpia(List<double[]> pts, Asentamiento a, Asentamiento b, int[] ga, int[] gb) {
         int lim = p.half - 40;
         // sin puentes larguísimos: si cruza más de MAX_PUENTE bloques de agua seguidos (lago o mar), se busca otra ruta
-        if (p.agua != null) {
+        if (p.agua != null || aguas != null) {
             int seguidos = 0;
             for (int i = 0; i < pts.size(); i += 2) {
                 double[] q = pts.get(i);
-                seguidos = p.agua.en((int) q[0], (int) q[1]) ? seguidos + 8 : 0;
+                seguidos = agua((int) q[0], (int) q[1]) ? seguidos + 8 : 0;
                 if (seguidos > Caminos.MAX_PUENTE) return false;
             }
         }

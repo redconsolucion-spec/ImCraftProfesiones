@@ -14,23 +14,17 @@ import java.util.regex.Pattern;
 /**
  * Vista previa de calles, caminos, puentes y edificios (herramienta de desarrollo, no va en el mod).
  * Vuelca a JSON lo que el mod pondría bloque por bloque, con las mismas clases del plano; tools/calles_vista.py lo dibuja.
- * Uso: java CallesVista semilla catalogo.json salida.json idLugar [rio]
- *   rio: pone un río de ejemplo (14 de ancho, serpenteando de oeste a este al sur del lugar) para ver puentes.
+ * Uso: java CallesVista semilla catalogo.json salida.json idLugar [rios] [lagos]   (por omisión 3 ríos y 4 lagos)
+ *   idLugar = -1: dibuja el mapa completo a escala (sin edificios) para ver ríos, lagos y carreteras.
  */
 public class CallesVista {
     public static void main(String[] a) throws Exception {
         long seed = Long.parseLong(a[0]);
         int id = Integer.parseInt(a[3]);
-        boolean rio = a.length > 4;
-        // primero sin río para saber dónde queda el lugar; luego el río pasa a un lado de su centro
-        Plano p0 = Plano.generar(seed, new Plano.Parametros());
-        Plano.Asentamiento s0 = p0.asentamiento(id);
+        // como en un mundo nuevo con terreno plano: ríos y lagos del mod
         Plano.Parametros pr = new Plano.Parametros();
-        int rz = s0.bloqueZ() + s0.alcance() + 60;
-        if (rio) {
-            pr.fijos = p0.fijos();
-            pr.agua = (x, z) -> Math.abs(z - (rz + 30 * Math.sin(x / 90.0))) < 7;
-        }
+        pr.rios = a.length > 4 ? Integer.parseInt(a[4]) : 3;
+        pr.lagos = a.length > 5 ? Integer.parseInt(a[5]) : 4;
         Plano pl = Plano.generar(seed, pr);
         Plano.Asentamiento s = pl.asentamiento(id);
         List<Reparto.Edificio> cat = new ArrayList<>();
@@ -42,7 +36,6 @@ public class CallesVista {
         Reparto rep = new Reparto(pl, cat);
         int m0 = s.largoVeredas() / 16 + 3;
         int cx0 = s.minX - m0, cz0 = s.minZ - m0, cx1 = s.maxX + m0, cz1 = s.maxZ + m0;
-        if (rio) cz1 = Math.max(cz1, (rz + 60) >> 4);
         int W = (cx1 - cx0 + 1) * 16, H = (cz1 - cz0 + 1) * 16, x0 = cx0 * 16, z0 = cz0 * 16;
         StringBuilder suelo = new StringBuilder(), puente = new StringBuilder(), celda = new StringBuilder();
         List<String> objs = new ArrayList<>(), piezas = new ArrayList<>();
@@ -58,12 +51,12 @@ public class CallesVista {
                             Caminos.Pieza q = Caminos.en(pl, x, z);
                             if (q != null) {
                                 c = (char) ('a' + q.suelo());
-                                if (pr.agua != null && pr.agua.en(x, z)) {
-                                    Caminos.Perfil pf = Caminos.perfil(pl, q.camino(), pr.agua);
+                                if (pl.agua(x, z)) {
+                                    Caminos.Perfil pf = Caminos.perfil(pl, q.camino(), pl::agua);
                                     br = q.orilla() ? '2' : '1';
                                     if (pf.pilar(q.t()) && Math.abs(q.lateral()) < 1.5) br = '3';
                                 }
-                            } else if (pr.agua != null && pr.agua.en(x, z)) c = 'W';
+                            } else if (pl.agua(x, z)) c = 'W';
                         }
                         g[z - z0][x - x0] = c;
                         b[z - z0][x - x0] = br;

@@ -29,7 +29,7 @@
     "argument1": {
      "type": "minecraft:add",
      "argument1": -0.5037500262260437,
-     "argument2": "imcraft:relieve_suave"
+     "argument2": 0.03
     },
     "argument2": {
      "type": "minecraft:cache_once",

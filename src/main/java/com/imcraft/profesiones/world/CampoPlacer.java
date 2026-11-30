@@ -70,6 +70,7 @@ public final class CampoPlacer {
             ChunkPos cp = new ChunkPos(e[0]);
             if (!level.hasChunk(cp.x, cp.z)) continue;
             try {
+                CiudadPlacer.asegurarAgua(level, cp);        // ríos y lagos del plano propio antes que el cerco
                 if (e[1] == 1 && d.half > 0 && KitConfig.settings().cerco) fence(level, d, cp);
                 for (WorldMap.Planned p : d.at(cp.x, cp.z)) tryPlace(level, d, p);
             } catch (RuntimeException ex) {
@@ -98,6 +99,8 @@ public final class CampoPlacer {
 
     private static void tryPlace(ServerLevel level, WorldMap.Data d, WorldMap.Planned p) {
         if (d.placed.contains(p.id()) || !d.planned.contains(p) || !loaded(level, p)) return;
+        for (int x = p.minChunkX(); x <= p.maxChunkX(); x++)
+            for (int z = p.minChunkZ(); z <= p.maxChunkZ(); z++) CiudadPlacer.asegurarAgua(level, new ChunkPos(x, z));
         Result res = place(level, d, p);
         if (res == Result.PLACED || res == Result.SKIP) {
             d.placed.add(p.id());
@@ -149,7 +152,8 @@ public final class CampoPlacer {
     /** Puente sobre un río: tablón al nivel del agua +1, pilotes cada 4 bloques hasta el fondo, malla con púas. */
     private static void bridgeColumn(ServerLevel level, int x, int z, boolean alongX) {
         int sea = level.getSeaLevel();
-        BlockPos deck = new BlockPos(x, sea, z);
+        // tablero justo arriba del agua (ríos del mod: al ras de la orilla; agua del generador: al nivel del mar)
+        BlockPos deck = new BlockPos(x, Math.max(sea, level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z)), z);
         BlockPos ground = groundAt(level, x, z);
         if (ground != null && ground.getY() > sea) {
             // en la orilla: cerco normal sobre tierra

@@ -199,6 +199,9 @@ public final class KitConfig {
         public int plano_caserios = 2;
         /** Plano propio: carreteras que salen hasta el cerco (con retén). */
         public int plano_salidas = 2;
+        /** Plano propio con terreno plano: ríos que cruzan el mapa y lagos (los pone el mod; el generador ya no hace agua). */
+        public int plano_rios = 3;
+        public int plano_lagos = 4;
         /** Cuántas ciudades deben quedar dentro del mapa. */
         public int mapa_ciudades = 10;
         /** Bloques de campo entre la ciudad más lejana y el cerco. */

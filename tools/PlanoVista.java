@@ -29,6 +29,8 @@ public class PlanoVista {
         long seed = Long.parseLong(args[0]);
         Plano.Parametros p = new Plano.Parametros();
         if (args.length > 2) p.half = Integer.parseInt(args[2]) / 2;
+        p.rios = 3;
+        p.lagos = 4;
         Plano pl = Plano.generar(seed, p);
         Integer zoom = args.length > 3 ? Integer.parseInt(args[3]) : null;
         double esc;
@@ -56,6 +58,25 @@ public class PlanoVista {
         final double e = esc;
         final int fx = x0, fz = z0;
         java.util.function.DoubleUnaryOperator X = v -> (v - fx) * e, Z = v -> (v - fz) * e;
+        // ríos y lagos
+        if (pl.aguas != null) {
+            g.setColor(new Color(0x37, 0x8A, 0xDD));
+            for (var rio : pl.aguas.rios)
+                for (int i = 1; i < rio.xs.length; i++) {
+                    g.setStroke(new BasicStroke((float) Math.max(2, rio.ancho[i] * esc), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
+                    g.drawLine((int) X.applyAsDouble(rio.xs[i - 1]), (int) Z.applyAsDouble(rio.zs[i - 1]), (int) X.applyAsDouble(rio.xs[i]), (int) Z.applyAsDouble(rio.zs[i]));
+                }
+            for (var l : pl.aguas.lagos) {
+                java.awt.geom.Path2D lp = new java.awt.geom.Path2D.Double();
+                for (int k = 0; k <= 64; k++) {
+                    double ang = k * Math.PI * 2 / 64, rr = 0;
+                    for (int t = 0; t < 400 && pl.aguas.en((int) (l.cx + Math.cos(ang) * t), (int) (l.cz + Math.sin(ang) * t)); t++) rr = t;
+                    double px = X.applyAsDouble(l.cx + Math.cos(ang) * rr), pz = Z.applyAsDouble(l.cz + Math.sin(ang) * rr);
+                    if (k == 0) lp.moveTo(px, pz); else lp.lineTo(px, pz);
+                }
+                g.fill(lp);
+            }
+        }
         // caminos
         for (Plano.Camino c : pl.caminos) {
             Path2D path = new Path2D.Double();

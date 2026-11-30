@@ -117,6 +117,7 @@ public final class VehicleSpawner {
     /** @return false para reintentar (el edificio aún no se gira o el chunk no está cargado). */
     private static boolean process(ServerLevel level, ChunkPos cp) {
         if (!level.hasChunk(cp.x, cp.z)) return false;
+        CiudadPlacer.asegurarAgua(level, cp);    // que ningún auto quede donde va un río
         KitConfig.Ajustes cfg = KitConfig.settings();
         RandomSource r = RandomSource.create(level.getSeed() ^ cp.toLong() * 0x9E3779B97F4A7C15L);
         LostCitiesCompat.Chunk info = LostCitiesCompat.present() ? LostCitiesCompat.chunk(level, cp.x, cp.z) : null;
