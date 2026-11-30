@@ -16,6 +16,7 @@
   },
   "mixins": [
     "LostCitiesCityMixin",
-    "LostCitiesStyleMixin"
+    "LostCitiesStyleMixin",
+    "VrColisionMixin"
   ]
 }
