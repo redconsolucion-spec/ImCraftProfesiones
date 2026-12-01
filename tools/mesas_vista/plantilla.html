@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mesas de trabajo en 3D</title>
+<style>
+ html,body{margin:0;height:100%;background:#e6eaee;font-family:system-ui,sans-serif;color:#1d2125;overflow:hidden}
+ #ui{position:absolute;top:0;left:0;right:0;padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;z-index:2}
+ h1{font-size:16px;margin:0 6px 0 0}
+ select{font-size:15px;padding:7px 8px;border-radius:6px;border:1px solid #9aa3ab;background:#fff;max-width:60vw}
+ button{border:1px solid #9aa3ab;background:#fff;border-radius:6px;padding:6px 10px;font-size:13px;cursor:pointer;min-height:34px}
+ button.on{background:#2d3a45;color:#fff;border-color:#2d3a45}
+ #suc{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #9aa3ab;border-radius:6px;padding:4px 10px}
+ #suc input{width:160px}
+ #info{position:absolute;left:12px;bottom:34px;max-width:min(520px,90vw);background:rgba(255,255,255,.92);border-radius:8px;padding:8px 12px;font-size:14px}
+ #info b{display:block;font-size:15px}
+ #estado{font-weight:600}
+ #ayuda{position:absolute;bottom:10px;left:12px;font-size:12px;color:#55606a}
+ canvas{display:block}
+</style></head><body>
+<div id="ui"><h1>Mesas de trabajo</h1>
+ <button id="ant" aria-label="Anterior">◀</button><select id="sel"></select><button id="sig" aria-label="Siguiente">▶</button>
+ <label id="suc">Suciedad <input id="s" type="range" min="0" max="100" value="0"><span id="sv">0 %</span></label>
+ <button id="giro" class="on">Girar solo</button></div>
+<div id="info"><b id="nom"></b><span id="des"></span><br><span id="estado"></span></div>
+<div id="ayuda">Arrastra para girar · rueda o pellizco para acercar · clic derecho para mover · cada cuadro del piso = 1 bloque</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const D=/*DATOS*/;
+const esc=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,0.1,800);
+const ren=new THREE.WebGLRenderer({antialias:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(innerWidth,innerHeight);ren.setClearColor(0xe6eaee);
+document.body.appendChild(ren.domElement);
+esc.add(new THREE.HemisphereLight(0xffffff,0x8a8f96,0.7));
+const sol=new THREE.DirectionalLight(0xffffff,0.55);sol.position.set(-30,50,-40);esc.add(sol);
+const sol2=new THREE.DirectionalLight(0xffffff,0.2);sol2.position.set(40,20,40);esc.add(sol2);
+const grid=new THREE.GridHelper(96,6,0x9aa3ab,0xb9c1c8);esc.add(grid);
+const sucio=new THREE.Color(0x3c3223);
+let grupo=null,actual=0;
+function armar(i,s){
+  if(grupo)esc.remove(grupo);grupo=new THREE.Group();
+  const cajas=D[i].p;let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+  for(const k of cajas)for(let j=0;j<3;j++){mn[j]=Math.min(mn[j],k.a[j]);mx[j]=Math.max(mx[j],k.b[j]);}
+  for(const k of cajas){
+    if(k.k==='sucio'&&s<50)continue;if(k.k==='roto'&&s<90)continue;
+    const w=k.b[0]-k.a[0],h=k.b[1]-k.a[1],d=k.b[2]-k.a[2];
+    const c=new THREE.Color(k.c);
+    if(k.k==='base')c.lerp(sucio,(s/100)*0.45);
+    const m=k.k==='luz'?new THREE.MeshBasicMaterial({color:c}):new THREE.MeshLambertMaterial({color:c});
+    const me=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);me.position.set(k.a[0]+w/2,k.a[1]+h/2,k.a[2]+d/2);grupo.add(me);
+  }
+  // centrado en x y z, apoyado en el piso; las mesas ocupan bloques completos
+  grupo.position.set(-Math.round((mn[0]+mx[0])/32)*16,0,-8);
+  esc.add(grupo);
+  document.getElementById('nom').textContent=D[i].t;
+  document.getElementById('des').textContent=D[i].d;
+}
+function estado(s){
+  if(s<50)return['Normal','#2e7d32'];
+  if(s<75)return['Peor calidad: a veces falla la receta','#b26a00'];
+  if(s<90)return['5 % de accidente por uso','#c62828'];
+  return['15 % de accidente y se puede romper','#8b0000'];
+}
+const sel=document.getElementById('sel'),sl=document.getElementById('s');
+D.forEach((p,i)=>{const o=document.createElement('option');o.value=i;o.textContent=p.t;sel.appendChild(o);});
+function poner(i){actual=i;sel.value=i;armar(i,+sl.value);}
+function suciedad(){const s=+sl.value;document.getElementById('sv').textContent=s+' %';const [t,c]=estado(s);
+  const e=document.getElementById('estado');e.textContent=t;e.style.color=c;armar(actual,s);}
+sel.onchange=()=>poner(+sel.value);sl.oninput=suciedad;
+const n=D.length;
+document.getElementById('ant').onclick=()=>poner((actual+n-1)%n);
+document.getElementById('sig').onclick=()=>poner((actual+1)%n);
+addEventListener('keydown',e=>{if(e.target===sl)return;if(e.key==='ArrowLeft')poner((actual+n-1)%n);if(e.key==='ArrowRight')poner((actual+1)%n);});
+cam.position.set(-40,44,-74);
+const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.target.set(0,11,0);ctl.enableDamping=true;ctl.autoRotate=true;ctl.autoRotateSpeed=1.2;ctl.minDistance=15;ctl.maxDistance=220;ctl.update();
+const giro=document.getElementById('giro');giro.onclick=()=>{ctl.autoRotate=!ctl.autoRotate;giro.classList.toggle('on',ctl.autoRotate);};
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);});
+poner(0);suciedad();
+(function loop(){requestAnimationFrame(loop);ctl.update();ren.render(esc,cam);})();
+}
+</script></body></html>
