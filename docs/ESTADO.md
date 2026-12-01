@@ -65,6 +65,13 @@
 
 ## 4. Lo hecho recientemente
 
+- **4.4.0 (30-nov), tratamiento de padecimientos (compila; falta probar en el juego):**
+  - 10 medicinas (`data/Tratamientos`, `item/MedicinaItem`), se hacen en la mesa de medicina: gotas para los ojos, gotas para los oídos, inhalador, pomada para quemaduras (manos, piel), antibióticos, carbón activado, analgésicos (espalda, cabeza, dedos), férula, complejo B (nervios) y té de tila (estrés).
+  - Clic derecho sostenido para tomarla o clic derecho sobre otro jugador para dársela. Quita 2–4 puntos (+1 cada 4 niveles de Primeros auxilios del que la da) y quita los síntomas 8–15 min (+5 %/nivel). El severo no baja: solo se alivia (los bloqueos siguen). Medio día del juego entre dosis del mismo padecimiento. Da experiencia de Primeros auxilios (10 propia, 20 a otro).
+  - Con alivio: síntomas como moderado (`Salud.efectiva`, `ClientCache.efecto`); el moodle muestra una cruz verde.
+  - Botín: medicinas, equipo de protección, limpieza y repuestos en baños, consultorios, cocinas, bodegas, cocheras, lavanderías, hospital (farmacia, locker, quirófano), ferretería, gasolinera y supermercado (`ModLoot.mas`).
+  - Ajustes versión 8 (las medicinas se agregan a la mesa de medicina).
+
 - **4.3.0 (30-nov), parte 3 + moodles (compila; falta probar en el juego):**
   - **Moodles** (`client/Moodles`, íconos con `tools/moodles.py`): un ícono por padecimiento a la derecha de la pantalla; fondo amarillo leve, naranja moderado, rojo grave y casi negro con orilla roja (late) en severo. Con el inventario o "Mi personaje" abiertos, al pasar el mouse dice qué es, qué hace y si se quita. Ajuste `mostrar_moodles`.
   - **Severo = ya no puedes** en cualquier mod (`server/BloqueoSevero`, `bloqueos_severo` en el config): bloques que ya no abres (mesas de TaCZ, mesas de Vehicle Restored, yunque, nuestras mesas...) y objetos que ya no usas (inyectores y desfibrilador de First Aid, martillo y llave de Vehicle Restored, bidón, aguja...), por ojos, manos, dedos, nervios, pulmones, intoxicación, infección y cabeza.
