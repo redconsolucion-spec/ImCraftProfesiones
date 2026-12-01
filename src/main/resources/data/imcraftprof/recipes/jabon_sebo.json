@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "imcraftprof:sebo"
+  },
+  {
+   "item": "imcraftprof:sebo"
+  },
+  {
+   "item": "imcraftprof:lejia"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:jabon",
+  "count": 6
+ }
+}

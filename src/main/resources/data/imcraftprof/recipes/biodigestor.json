@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:barrel"
+  },
+  {
+   "item": "imcraftprof:tanque_vacio"
+  },
+  {
+   "item": "imcraftprof:pieza_tubo"
+  },
+  {
+   "item": "imcraftprof:pieza_tubo"
+  },
+  {
+   "item": "minecraft:slime_ball"
+  },
+  {
+   "item": "imcraftprof:remaches"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:biodigestor"
+ }
+}

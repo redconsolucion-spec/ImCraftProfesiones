@@ -83,7 +83,9 @@ public class CarboneraBlockEntity extends BlockEntity {
             if (!p.getInventory().add(st)) p.drop(st, false);
             c -= n;
         }
-        p.displayClientMessage(Component.literal("Sacaste " + carbon + " de carbón vegetal.").withStyle(ChatFormatting.GREEN), true);
+        ItemStack ceniza = new ItemStack(com.imcraft.profesiones.item.ModItems.CENIZA.get(), Math.max(1, carbon / 8));
+        if (!p.getInventory().add(ceniza)) p.drop(ceniza, false);
+        p.displayClientMessage(Component.literal("Sacaste " + carbon + " de carbón vegetal y algo de ceniza.").withStyle(ChatFormatting.GREEN), true);
         carbon = 0;
         setChanged();
         if (level != null) level.setBlock(worldPosition, getBlockState().setValue(CarboneraBlock.ESTADO, 0).setValue(CarboneraBlock.HUMO, false), 3);

@@ -1,0 +1,25 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "imcraftprof:salitre"
+  },
+  {
+   "item": "imcraftprof:salitre"
+  },
+  {
+   "item": "imcraftprof:salitre"
+  },
+  {
+   "item": "imcraftprof:azufre"
+  },
+  {
+   "item": "minecraft:charcoal"
+  }
+ ],
+ "result": {
+  "item": "minecraft:gunpowder",
+  "count": 4
+ }
+}

@@ -68,6 +68,10 @@ public class ImcraftProfesiones {
             event.accept(ModItems.CIZALLA);
             event.accept(ModItems.SOPLETE);
             event.accept(ModItems.MANGUERA);
+            event.accept(com.imcraft.profesiones.block.ModBlocks.BIODIGESTOR_ITEM);
+            event.accept(com.imcraft.profesiones.block.ModBlocks.ALAMBIQUE_ITEM);
+            for (var x : java.util.List.of(ModItems.ETANOL, ModItems.CENIZA, ModItems.LEJIA, ModItems.SEBO, ModItems.CAL_VIVA, ModItems.CEMENTO,
+                    ModItems.SALITRE, ModItems.AZUFRE)) event.accept(x);
             event.accept(com.imcraft.profesiones.block.ModBlocks.CARBONERA_ITEM);
             ModItems.REFUERZOS.values().forEach(event::accept);
             ModItems.CHASIS.values().forEach(event::accept);

@@ -372,7 +372,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 11;
+    public static final int AJUSTES_VERSION = 12;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -517,6 +517,14 @@ public final class KitConfig {
                 }
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:fundente")) d.a_mano.add("imcraftprof:fundente");
+        }
+        if (v < 12 && d.mesas_recetas != null) {
+            // 4.12.0: química casera
+            for (var e : java.util.Map.of("banco_municion", List.of("minecraft:gunpowder", "imcraftprof:salitre"),
+                    "cocina", List.of("imcraftprof:sebo", "imcraftprof:lejia", "imcraftprof:jabon")).entrySet()) {
+                List<String> l = d.mesas_recetas.computeIfAbsent(e.getKey(), k -> new ArrayList<>());
+                for (String x : e.getValue()) if (!l.contains(x)) l.add(0, x);
+            }
         }
         if (v < 11) {
             // 4.8.0-4.9.0: herramientas de desguace, refuerzos de autos y chasis

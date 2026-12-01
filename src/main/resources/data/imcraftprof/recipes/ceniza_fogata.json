@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:campfire_cooking",
+ "category": "misc",
+ "ingredient": {
+  "tag": "minecraft:logs_that_burn"
+ },
+ "result": "imcraftprof:ceniza",
+ "experience": 0.05,
+ "cookingtime": 600
+}

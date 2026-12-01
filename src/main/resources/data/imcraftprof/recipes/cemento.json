@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "imcraftprof:cal_viva"
+  },
+  {
+   "item": "minecraft:clay_ball"
+  },
+  {
+   "item": "minecraft:gravel"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:cemento",
+  "count": 2
+ }
+}

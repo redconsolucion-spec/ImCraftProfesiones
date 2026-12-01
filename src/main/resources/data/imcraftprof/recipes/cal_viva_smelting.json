@@ -1,0 +1,10 @@
+{
+ "type": "minecraft:smelting",
+ "category": "misc",
+ "ingredient": {
+  "item": "minecraft:calcite"
+ },
+ "result": "imcraftprof:cal_viva",
+ "experience": 0.2,
+ "cookingtime": 200
+}

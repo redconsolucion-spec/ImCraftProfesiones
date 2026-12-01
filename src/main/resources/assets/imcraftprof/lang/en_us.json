@@ -349,5 +349,15 @@
  "item.imcraftprof.revista_refuerzos_1": "Revista: Reforzando tu nave I",
  "item.imcraftprof.revista_refuerzos_2": "Revista: Reforzando tu nave II",
  "block.imcraftprof.carbonera": "Carbonera",
- "item.imcraftprof.manguera": "Manguera"
+ "item.imcraftprof.manguera": "Manguera",
+ "block.imcraftprof.biodigestor": "Biodigestor",
+ "block.imcraftprof.alambique": "Alambique",
+ "item.imcraftprof.etanol": "Etanol",
+ "item.imcraftprof.ceniza": "Ceniza",
+ "item.imcraftprof.lejia": "Lejía",
+ "item.imcraftprof.sebo": "Sebo",
+ "item.imcraftprof.cal_viva": "Cal viva",
+ "item.imcraftprof.cemento": "Cemento",
+ "item.imcraftprof.salitre": "Salitre",
+ "item.imcraftprof.azufre": "Azufre"
 }

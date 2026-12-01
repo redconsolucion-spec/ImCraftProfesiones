@@ -53,6 +53,7 @@ public final class ModItems {
     public static final Map<String, RegistryObject<Item>> REFUERZOS = new LinkedHashMap<>();
     public static final Map<String, RegistryObject<Item>> CHASIS = new LinkedHashMap<>();
     public static RegistryObject<Item> CHATARRA, ALAMBRE_COBRE, DESARMADOR, CIZALLA, SOPLETE, MANGUERA;
+    public static RegistryObject<Item> ETANOL, CENIZA, LEJIA, SEBO, CAL_VIVA, CEMENTO, SALITRE, AZUFRE;
     public static RegistryObject<Item> TANQUE_VACIO, TANQUE_OXIGENO, TANQUE_ACETILENO, TANQUE_GAS, CARBURO;
 
     /** Medicinas para los padecimientos. Clave: id. */
@@ -94,6 +95,14 @@ public final class ModItems {
         CHASIS.put("chasis_minibus", ITEMS.register("chasis_minibus", () -> new ChasisItem("20 tubos + 16 placas + 56 electrodos", new Item.Properties())));
         MANGUERA = ITEMS.register("manguera", () -> new HerramientaDesarmeItem("Saca gasolina de un auto: clic derecho con un bidón en el inventario",
                 new Item.Properties().durability(40)));
+        ETANOL = ITEMS.register("etanol", () -> new EtanolItem(new Item.Properties()));
+        CENIZA = ITEMS.register("ceniza", () -> new Item(new Item.Properties()));
+        LEJIA = ITEMS.register("lejia", () -> new Item(new Item.Properties().stacksTo(16).craftRemainder(net.minecraft.world.item.Items.GLASS_BOTTLE)));
+        SEBO = ITEMS.register("sebo", () -> new Item(new Item.Properties()));
+        CAL_VIVA = ITEMS.register("cal_viva", () -> new Item(new Item.Properties()));
+        CEMENTO = ITEMS.register("cemento", () -> new Item(new Item.Properties()));
+        SALITRE = ITEMS.register("salitre", () -> new Item(new Item.Properties()));
+        AZUFRE = ITEMS.register("azufre", () -> new Item(new Item.Properties()));
         CHATARRA = ITEMS.register("chatarra", () -> new Item(new Item.Properties()));
         ALAMBRE_COBRE = ITEMS.register("alambre_cobre", () -> new Item(new Item.Properties()));
         DESARMADOR = ITEMS.register("desarmador", () -> new HerramientaDesarmeItem("Aparatos, lámparas y electrónica", new Item.Properties().durability(160)));

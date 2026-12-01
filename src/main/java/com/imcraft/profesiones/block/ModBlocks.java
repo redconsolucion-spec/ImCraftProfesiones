@@ -253,6 +253,21 @@ public final class ModBlocks {
             BLOCK_ENTITIES.register("carbonera", () -> BlockEntityType.Builder.of(
                     com.imcraft.profesiones.block.carbonera.CarboneraBlockEntity::new, CARBONERA.get()).build(null));
 
+    public static final RegistryObject<Block> BIODIGESTOR = BLOCKS.register("biodigestor",
+            () -> new com.imcraft.profesiones.block.quimica.ProcesoBlock("biodigestor", Block.box(1, 0, 1, 15, 15, 15),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).strength(2f, 4f).sound(SoundType.METAL).noOcclusion()));
+    public static final RegistryObject<Block> ALAMBIQUE = BLOCKS.register("alambique",
+            () -> new com.imcraft.profesiones.block.quimica.ProcesoBlock("alambique", Block.box(2, 0, 2, 14, 15, 14),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(2f, 4f).sound(SoundType.COPPER).noOcclusion()));
+    public static final RegistryObject<Item> BIODIGESTOR_ITEM = ModItems.ITEMS.register("biodigestor",
+            () -> new BlockItem(BIODIGESTOR.get(), new Item.Properties()));
+    public static final RegistryObject<Item> ALAMBIQUE_ITEM = ModItems.ITEMS.register("alambique",
+            () -> new BlockItem(ALAMBIQUE.get(), new Item.Properties()));
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<com.imcraft.profesiones.block.quimica.ProcesoBlockEntity>> PROCESO_BE =
+            BLOCK_ENTITIES.register("proceso", () -> BlockEntityType.Builder.of(
+                    com.imcraft.profesiones.block.quimica.ProcesoBlockEntity::new, BIODIGESTOR.get(), ALAMBIQUE.get()).build(null));
+
     public static void init() {}
 
     private ModBlocks() {}

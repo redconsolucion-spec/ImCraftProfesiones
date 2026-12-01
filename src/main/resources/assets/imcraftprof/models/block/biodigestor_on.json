@@ -1,0 +1,172 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "particle": "minecraft:block/green_terracotta",
+  "cuerpo": "minecraft:block/green_terracotta",
+  "tapa": "minecraft:block/black_concrete",
+  "tubo": "minecraft:block/iron_block",
+  "liq": "minecraft:block/brown_mushroom_block"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    1
+   ],
+   "to": [
+    15,
+    12,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cuerpo"
+    },
+    "south": {
+     "texture": "#cuerpo"
+    },
+    "east": {
+     "texture": "#cuerpo"
+    },
+    "west": {
+     "texture": "#cuerpo"
+    },
+    "down": {
+     "texture": "#cuerpo"
+    },
+    "up": {
+     "texture": "#tapa"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    12,
+    3
+   ],
+   "to": [
+    13,
+    14,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "#cuerpo"
+    },
+    "south": {
+     "texture": "#cuerpo"
+    },
+    "east": {
+     "texture": "#cuerpo"
+    },
+    "west": {
+     "texture": "#cuerpo"
+    },
+    "down": {
+     "texture": "#cuerpo"
+    },
+    "up": {
+     "texture": "#cuerpo"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    14,
+    6
+   ],
+   "to": [
+    10,
+    15,
+    10
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tapa"
+    },
+    "south": {
+     "texture": "#tapa"
+    },
+    "east": {
+     "texture": "#tapa"
+    },
+    "west": {
+     "texture": "#tapa"
+    },
+    "down": {
+     "texture": "#tapa"
+    },
+    "up": {
+     "texture": "#tapa"
+    }
+   }
+  },
+  {
+   "from": [
+    13,
+    8,
+    7
+   ],
+   "to": [
+    16,
+    10,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tubo"
+    },
+    "south": {
+     "texture": "#tubo"
+    },
+    "east": {
+     "texture": "#tubo"
+    },
+    "west": {
+     "texture": "#tubo"
+    },
+    "down": {
+     "texture": "#tubo"
+    },
+    "up": {
+     "texture": "#tubo"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    15,
+    7
+   ],
+   "to": [
+    9,
+    16,
+    9
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tubo"
+    },
+    "south": {
+     "texture": "#tubo"
+    },
+    "east": {
+     "texture": "#tubo"
+    },
+    "west": {
+     "texture": "#tubo"
+    },
+    "down": {
+     "texture": "#tubo"
+    },
+    "up": {
+     "texture": "#tubo"
+    }
+   }
+  }
+ ]
+}
