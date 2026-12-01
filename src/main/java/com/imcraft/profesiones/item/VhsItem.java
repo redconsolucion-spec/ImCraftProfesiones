@@ -33,8 +33,7 @@ public class VhsItem extends Item {
     @Override
     public InteractionResult useOn(UseOnContext ctx) {
         if (!Videos.esTele(ctx.getLevel().getBlockState(ctx.getClickedPos()))) return InteractionResult.PASS;
-        if (ctx.getPlayer() instanceof ServerPlayer p) Videos.poner(p, ctx.getClickedPos(), tema);
-        return InteractionResult.sidedSuccess(ctx.getLevel().isClientSide);
+        return InteractionResult.sidedSuccess(ctx.getLevel().isClientSide);   // lo pone Videos.onClick
     }
 
     @Override

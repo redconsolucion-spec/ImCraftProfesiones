@@ -52,6 +52,16 @@ public final class Videos {
                 .withStyle(ChatFormatting.GREEN), true);
     }
 
+    /** Antes que la tele haga lo suyo (prender, cambiar canal): con un casete en la mano, se pone el video. */
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.HIGH)
+    public static void onClick(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
+        if (!(event.getItemStack().getItem() instanceof com.imcraft.profesiones.item.VhsItem vhs)) return;
+        if (!esTele(event.getLevel().getBlockState(event.getPos()))) return;
+        event.setCanceled(true);
+        event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+        if (event.getEntity() instanceof ServerPlayer p) poner(p, event.getPos(), vhs.tema);
+    }
+
     @SubscribeEvent
     public static void onTick(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.END || !(event.player instanceof ServerPlayer p)) return;
