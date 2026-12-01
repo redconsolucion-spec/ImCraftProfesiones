@@ -268,6 +268,30 @@ public final class ModBlocks {
             BLOCK_ENTITIES.register("proceso", () -> BlockEntityType.Builder.of(
                     com.imcraft.profesiones.block.quimica.ProcesoBlockEntity::new, BIODIGESTOR.get(), ALAMBIQUE.get()).build(null));
 
+    // ------------------------------------------------------------------ energía casera (4.19.0)
+    public static final java.util.Map<com.imcraft.profesiones.block.energia.EnergiaTipo, RegistryObject<Block>> ENERGIA = new java.util.EnumMap<>(
+            com.imcraft.profesiones.block.energia.EnergiaTipo.class);
+    /** Bloques de energía, piezas (alternador, batería, celda, regulador, inversor) y kits, para la pestaña creativa. */
+    public static final java.util.List<RegistryObject<Item>> ENERGIA_ITEMS = new java.util.ArrayList<>();
+
+    static {
+        for (var t : com.imcraft.profesiones.block.energia.EnergiaTipo.values()) {
+            RegistryObject<Block> b = BLOCKS.register(t.id, () -> new com.imcraft.profesiones.block.energia.EnergiaBlock(t,
+                    BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5f, 6f).sound(SoundType.METAL).noOcclusion()));
+            ENERGIA.put(t, b);
+            ENERGIA_ITEMS.add(ModItems.ITEMS.register(t.id, () -> new BlockItem(b.get(), new Item.Properties())));
+        }
+        for (String id : new String[]{"alternador", "bateria_auto", "celda_solar", "regulador_carga", "inversor"})
+            ENERGIA_ITEMS.add(ModItems.ITEMS.register(id, () -> new Item(new Item.Properties())));
+        for (var t : com.imcraft.profesiones.block.energia.EnergiaTipo.values())
+            ENERGIA_ITEMS.add(ModItems.ITEMS.register(t.kit, () -> new Item(new Item.Properties().stacksTo(16))));
+    }
+
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<com.imcraft.profesiones.block.energia.EnergiaBlockEntity>> ENERGIA_BE =
+            BLOCK_ENTITIES.register("energia", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.energia.EnergiaBlockEntity::new,
+                    ENERGIA.values().stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
+
     public static void init() {}
 
     private ModBlocks() {}

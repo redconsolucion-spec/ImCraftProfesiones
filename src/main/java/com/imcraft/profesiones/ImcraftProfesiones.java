@@ -75,6 +75,7 @@ public class ImcraftProfesiones {
             for (var x : java.util.List.of(ModItems.ETANOL, ModItems.CENIZA, ModItems.LEJIA, ModItems.SEBO, ModItems.CAL_VIVA, ModItems.CEMENTO,
                     ModItems.SALITRE, ModItems.AZUFRE)) event.accept(x);
             event.accept(com.imcraft.profesiones.block.ModBlocks.CARBONERA_ITEM);
+            com.imcraft.profesiones.block.ModBlocks.ENERGIA_ITEMS.forEach(event::accept);
             ModItems.REFUERZOS.values().forEach(event::accept);
             ModItems.CHASIS.values().forEach(event::accept);
             for (var magazine : ModItems.MAGAZINES.values()) {
