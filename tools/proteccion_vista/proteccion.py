@@ -96,6 +96,50 @@ def bata():
 def cubrebocas():
     return caja((4.6, 16.2, 3.4), (11.4, 19, 3.9), (150, 200, 225)) + caja((3.7, 18, 3.9), (12.3, 18.5, 12.3), BLANCO)
 
+
+def casco_minero():
+    p = []
+    p += caja((3.4, 23, 3.4), (12.6, 26, 12.6), AMARILLO)          # copa
+    p += caja((5, 26, 5), (11, 26.8, 11), (214, 172, 30))           # cresta
+    p += caja((2.8, 22.6, 2.4), (13.2, 23.2, 13.6), (214, 172, 30)) # ala
+    p += caja((6.4, 23.2, 2.4), (9.6, 25.6, 3.4), (60, 62, 66))     # lámpara
+    p += caja((6.9, 23.6, 2.2), (9.1, 25.2, 2.4), (255, 246, 190))  # foco
+    p += caja((12.6, 20, 9), (13.2, 23, 9.6), NEGRO)                # cable a la batería
+    return p
+
+def gafas_soldador():
+    p = []
+    for x0 in (4.6, 8.4):                                           # dos copas redondas oscuras
+        p += caja((x0, 18.4, 2.9), (x0 + 3, 21.2, 3.7), (54, 56, 60))
+        p += caja((x0 + 0.4, 18.8, 2.8), (x0 + 2.6, 20.8, 2.9), (30, 70, 45))
+    p += caja((7.6, 19.4, 3.1), (8.4, 20.2, 3.6), (54, 56, 60))     # puente
+    p += caja((3.7, 19.3, 3.6), (12.3, 20.2, 12.3), (90, 60, 40))   # correa de cuero
+    return p
+
+def careta_esmerilar():
+    p = []
+    p += caja((3.6, 22.8, 3.6), (12.4, 23.6, 12.4), NEGRO)          # arnés
+    p += caja((3.6, 23.6, 2.4), (12.4, 24.6, 3.6), (60, 62, 66))    # visera
+    p += caja((3.6, 15, 2.4), (12.4, 23.6, 2.8), (200, 225, 235), alpha=90)  # mica transparente
+    return p
+
+def manopla():
+    return caja((-0.4, 3.4, 5.4), (4.4, 9.6, 10.6), (190, 40, 40)) + caja((-0.6, 9.2, 5.2), (4.6, 10, 10.8), (230, 230, 230))
+
+def delantal_cocina():
+    p = caja((4.4, -2, 5.3), (11.6, 12, 5.9), BLANCO)
+    p += caja((3.8, 9, 5.5), (12.2, 9.8, 10.4), (200, 204, 208))
+    p += caja((7.4, 12, 5.6), (8.6, 16.2, 6), (200, 204, 208))
+    return p
+
+def gorro_cocina():
+    return caja((4.2, 22.5, 4.2), (11.8, 26.5, 11.8), BLANCO) + caja((3.8, 22.3, 3.8), (12.2, 23.5, 12.2), (225, 228, 232))
+
+def dedal():
+    return caja((11.8, 3.6, 5.8), (13, 4.8, 7), (190, 190, 196))
+
+NITRILO, NITRILO_B = (60, 150, 90), (45, 120, 70)
+
 PANELES = [
     ('Careta de soldar (cara)', careta),
     ('Respirador (cara)', respirador),
@@ -105,6 +149,16 @@ PANELES = [
     ('Mandil de cuero (delantal)', mandil),
     ('Médico: bata, látex, cubrebocas', lambda: bata() + guantes((235, 225, 170), (215, 200, 140), 5) + cubrebocas()),
     ('Herrero completo', lambda: careta() + orejeras() + guantes() + mandil()),
+    ('Casco minero con lámpara (cabeza)', casco_minero),
+    ('Gafas de soldador oscuras (ojos)', gafas_soldador),
+    ('Careta de esmerilar (cara)', careta_esmerilar),
+    ('Guantes de nitrilo (manos)', lambda: guantes(NITRILO, NITRILO_B, 6)),
+    ('Manopla de cocina (manos)', manopla),
+    ('Dedal de costura (manos)', dedal),
+    ('Minero completo', lambda: casco_minero() + respirador() + guantes((150, 120, 70), (120, 95, 55))),
+    ('Mecánico: gafas, nitrilo, mandil', lambda: gafas() + guantes(NITRILO, NITRILO_B, 6) + mandil()),
+    ('Cocinero: gorro, manopla, delantal', lambda: gorro_cocina() + manopla() + delantal_cocina()),
+    ('Leñador: careta de malla, orejeras, guantes', lambda: careta_esmerilar() + orejeras() + guantes()),
 ]
 
 def voltear(caras):
@@ -120,7 +174,7 @@ def main(salida):
     ims = []
     for titulo, f in PANELES:
         ims.append(dibujar(voltear(jugador()), -30, encima=voltear(f()), pitch=14, esc=11, W=W, H=H, titulo=titulo))
-    out = Image.new('RGB', (W * 4, H * 2), (255, 255, 255))
+    out = Image.new('RGB', (W * 4, H * ((len(ims) + 3) // 4)), (255, 255, 255))
     for i, im in enumerate(ims): out.paste(im, ((i % 4) * W, (i // 4) * H))
     out.save(salida); print(salida, out.size)
 
