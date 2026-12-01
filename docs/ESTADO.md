@@ -65,6 +65,14 @@
 
 ## 4. Lo hecho recientemente
 
+- **4.9.0 (1-dic), refuerzos de autos fase 1 y chasis (compila; falta probar en el juego; todavía NO se dibujan en el auto):**
+  - 13 piezas (`data/Refuerzos.java`, `item/RefuerzoItem`): madera (banco de carpintero), lámina y acero (soldadura), con las cantidades realistas del §7 mediante la receta nueva `imcraftprof:con_cantidades` (`server/CantidadesRecipe`: suma lo de todas las casillas y gasta exacto; piezas de fragua con metal opcional, el acero pide piezas de acero).
+  - Lugares: ventanas, costados, defensa y extra. Autos con todo: deportivo, todoterreno, compacto, minibús; solo defensa y extra: tractor, buggy, ATV, cuatrimoto, carrito de golf. Pala en V solo minibús.
+  - Instalar (`server/RefuerzosAuto`): clic derecho al auto vacío con la pieza; madera con martillo en el inventario; lámina/acero con soplete + gas o soldadora inverter (el objeto de la mejora) + electrodos + corriente; acero pide Mecánica 3. Barra de tiempo, ruido, chispas, riesgo, XP de Mecánica; a veces queda chueco (aguanta menos). Quitar: agachado + desarmador (madera) o soplete (metal); devuelve la pieza gastada. Sin nada que quitar, muestra el estado del auto.
+  - En uso: los zombies tienen que romper las ventanas (vidrio 6 golpes sin refuerzo; se repone con 2 paneles) para alcanzar a quien va adentro; los pegados golpean costados (o la vida del auto); estacas/varillas/púas los lastiman; atropellar hace daño según velocidad × defensa y empuja (la pala avienta a los lados); sin defensa el auto pierde vida. Vida del auto por reflexión (`server/Autos`).
+  - Chasis (taller mecánico, Mecánica 10 y Herrería 10): compacto, deportivo, todoterreno, minibús. Paquete `chasis` (config `chasis_autos`) reemplaza las recetas de esos 4 en la mesa de vehículos agregando el chasis.
+  - Revistas «Reforzando tu nave» I (madera o Carpintería 3; lámina o Mecánica 3) y II (acero o Mecánica 6). Ajustes v11 migra mesas y reglas.
+  - Fase 2 pendiente: dibujar las piezas en cada auto.
 - **4.8.0 (1-dic), desguazar (compila; falta probar en el juego):**
   - Agachado + clic derecho con la herramienta sobre el bloque: barra de tiempo en la barra de acción; se corta si te mueves, cambias de herramienta o te pegan. Al terminar el bloque desaparece (lo que guardaba cae) y suelta materiales; ruido que atrae zombies, desgaste, riesgo (dedos, manos, ojos, espalda o infección) y XP.
   - Herramientas: martillo y llave de Vehicle Restored (y la llave de Refurbished); nuevas: desarmador (fragua), cizalla (fragua), soplete de corte (soldadura; gasta oxígeno y acetileno, 40 % más rápido). Nuevos: chatarra (se funde: 25 de hierro) y alambre de cobre (11 de cobre; también 1 lingote de cobre → 3).
