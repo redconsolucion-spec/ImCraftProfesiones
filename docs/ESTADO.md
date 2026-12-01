@@ -65,6 +65,11 @@
 
 ## 4. Lo hecho recientemente
 
+- **4.10.0 (1-dic), fase 2: los refuerzos se ven en el auto (compila; falta probar en el juego):**
+  - `tools/autos_vista/exportar.py` saca las piezas de las vistas aprobadas como cuadros en coordenadas del modelo de cada auto → `assets/imcraftprof/refuerzos_autos.json` (compacto, todoterreno, minibús, deportivo).
+  - `mixin/VrRenderMixin` (`@Pseudo`, cliente, solo con Vehicle Restored) llama a `client/RefuerzosRender` justo antes de `render(...)` en `setupTransformsAndRender` (marco de la carrocería; se asume que el modelo se dibuja como objeto: −0.5 y 1/16). El servidor manda `RefuerzosPacket` al cambiar piezas y al empezar a ver el auto.
+  - El deportivo es descapotable: sin ventanas; sus costados y defensa están calculados sobre `sports_car/body.json` sin las puertas ni el cofre (cosméticos), revisar en el juego.
+  - Si algo sale corrido o al revés en el juego, se ajusta en `exportar.py` (y el −0.5/escala en `RefuerzosRender`).
 - **4.9.0 (1-dic), refuerzos de autos fase 1 y chasis (compila; falta probar en el juego; todavía NO se dibujan en el auto):**
   - 13 piezas (`data/Refuerzos.java`, `item/RefuerzoItem`): madera (banco de carpintero), lámina y acero (soldadura), con las cantidades realistas del §7 mediante la receta nueva `imcraftprof:con_cantidades` (`server/CantidadesRecipe`: suma lo de todas las casillas y gasta exacto; piezas de fragua con metal opcional, el acero pide piezas de acero).
   - Lugares: ventanas, costados, defensa y extra. Autos con todo: deportivo, todoterreno, compacto, minibús; solo defensa y extra: tractor, buggy, ATV, cuatrimoto, carrito de golf. Pala en V solo minibús.
