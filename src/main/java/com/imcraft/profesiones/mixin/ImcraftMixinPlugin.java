@@ -28,7 +28,7 @@ public class ImcraftMixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (mixinClassName.contains(".LostCities")) return lostCities;
-        if (mixinClassName.contains(".VrColision")) return vehiculos;
+        if (mixinClassName.contains(".VrColision") || mixinClassName.contains(".VrRender")) return vehiculos;
         return true;
     }
 

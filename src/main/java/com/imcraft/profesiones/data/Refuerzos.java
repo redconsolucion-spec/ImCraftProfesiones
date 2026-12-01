@@ -49,7 +49,7 @@ public final class Refuerzos {
     private static final Set<String> TODO = Set.of("ventanas", "costados", "defensa", "extra");
     private static final Set<String> FRENTE = Set.of("defensa", "extra");
     public static final Map<String, Set<String>> VEHICULOS = Map.ofEntries(
-            Map.entry("sports_car", TODO), Map.entry("off_roader", TODO), Map.entry("smart_car", TODO), Map.entry("mini_bus", TODO),
+            Map.entry("sports_car", Set.of("costados", "defensa", "extra")), Map.entry("off_roader", TODO), Map.entry("smart_car", TODO), Map.entry("mini_bus", TODO),
             Map.entry("tractor", FRENTE), Map.entry("dune_buggy", FRENTE), Map.entry("atv", FRENTE), Map.entry("quad_bike", FRENTE),
             Map.entry("golf_cart", FRENTE));
 

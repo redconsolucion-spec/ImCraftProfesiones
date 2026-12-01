@@ -6,7 +6,8 @@
   "compatibilityLevel": "JAVA_17",
   "refmap": "imcraftprof.refmap.json",
   "client": [
-    "PlayerRendererMixin"
+    "PlayerRendererMixin",
+    "VrRenderMixin"
   ],
   "server": [
     "VrServerFieldsMixin"

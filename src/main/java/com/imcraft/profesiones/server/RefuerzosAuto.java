@@ -84,6 +84,35 @@ public final class RefuerzosAuto {
         t.putString("id", id);
         t.putInt("vida", vida);
         datos(auto).put(lugar, t);
+        sync(auto);
+    }
+
+    private static void quitar(Entity auto, String lugar) {
+        datos(auto).remove(lugar);
+        sync(auto);
+    }
+
+    private static com.imcraft.profesiones.network.RefuerzosPacket paquete(Entity auto) {
+        java.util.Map<String, String> m = new java.util.HashMap<>();
+        for (String l : Refuerzos.LUGARES) {
+            Refuerzos.Pieza p = pieza(auto, l);
+            if (p != null) m.put(l, p.id());
+        }
+        return new com.imcraft.profesiones.network.RefuerzosPacket(auto.getId(), m);
+    }
+
+    /** Avisa a los que ven el auto qué piezas lleva. */
+    private static void sync(Entity auto) {
+        com.imcraft.profesiones.network.Network.CHANNEL.send(
+                net.minecraftforge.network.PacketDistributor.TRACKING_ENTITY.with(() -> auto), paquete(auto));
+    }
+
+    @SubscribeEvent
+    public static void onTrack(PlayerEvent.StartTracking event) {
+        if (event.getEntity() instanceof ServerPlayer sp && Autos.es(event.getTarget())
+                && event.getTarget().getPersistentData().contains(TAG)) {
+            com.imcraft.profesiones.network.Network.sendTo(sp, paquete(event.getTarget()));
+        }
     }
 
     private static int vidrio(Entity auto) {
@@ -100,7 +129,7 @@ public final class RefuerzosAuto {
             datos(auto).getCompound(lugar).putInt("vida", v);
             return;
         }
-        datos(auto).remove(lugar);
+        quitar(auto, lugar);
         auto.level().playSound(null, auto.blockPosition(), p.nivel() == 1 ? SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR : SoundEvents.ANVIL_BREAK,
                 SoundSource.BLOCKS, 1F, 1F);
         avisar(auto, Component.literal("¡Se rompió: " + p.nombre().toLowerCase() + "!").withStyle(ChatFormatting.RED));
@@ -297,7 +326,7 @@ public final class RefuerzosAuto {
     private static void quitarListo(ServerPlayer p, Entity auto, String lugar, Refuerzos.Pieza pz) {
         if (pieza(auto, lugar) != pz) return;
         int vida = vida(auto, lugar);
-        datos(auto).remove(lugar);
+        quitar(auto, lugar);
         Item it = ForgeRegistries.ITEMS.getValue(new ResourceLocation(ImcraftProfesiones.MODID, pz.id()));
         if (it != null) {
             ItemStack st = new ItemStack(it);
