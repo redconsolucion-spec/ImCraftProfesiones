@@ -13,12 +13,14 @@
  #info{position:absolute;left:12px;bottom:34px;max-width:min(520px,90vw);background:rgba(255,255,255,.92);border-radius:8px;padding:8px 12px;font-size:14px}
  #info b{display:block;font-size:15px}
  #estado{font-weight:600}
+ #mejs label{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #9aa3ab;border-radius:6px;padding:4px 8px;font-size:13px;margin-right:4px;min-height:24px}
  #ayuda{position:absolute;bottom:10px;left:12px;font-size:12px;color:#55606a}
  canvas{display:block}
 </style></head><body>
 <div id="ui"><h1>Mesas de trabajo</h1>
  <button id="ant" aria-label="Anterior">◀</button><select id="sel"></select><button id="sig" aria-label="Siguiente">▶</button>
  <label id="suc">Suciedad <input id="s" type="range" min="0" max="100" value="0"><span id="sv">0 %</span></label>
+ <span id="mejs"></span>
  <button id="giro" class="on">Girar solo</button></div>
 <div id="info"><b id="nom"></b><span id="des"></span><br><span id="estado"></span></div>
 <div id="ayuda">Arrastra para girar · rueda o pellizco para acercar · clic derecho para mover · cada cuadro del piso = 1 bloque</div>
@@ -38,9 +40,11 @@ const sol2=new THREE.DirectionalLight(0xffffff,0.2);sol2.position.set(40,20,40);
 const grid=new THREE.GridHelper(96,6,0x9aa3ab,0xb9c1c8);esc.add(grid);
 const sucio=new THREE.Color(0x3c3223);
 let grupo=null,actual=0;
+const puestas=[true,true,true];
 function armar(i,s){
   if(grupo)esc.remove(grupo);grupo=new THREE.Group();
-  const cajas=D[i].p;let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
+  let cajas=D[i].p.filter(k=>k.q===undefined||!puestas[k.q]);
+  (D[i].mej||[]).forEach((m,j)=>{if(puestas[j])cajas=cajas.concat(m.p);});let mn=[1e9,1e9,1e9],mx=[-1e9,-1e9,-1e9];
   for(const k of cajas)for(let j=0;j<3;j++){mn[j]=Math.min(mn[j],k.a[j]);mx[j]=Math.max(mx[j],k.b[j]);}
   for(const k of cajas){
     if(k.k==='sucio'&&s<50)continue;if(k.k==='roto'&&s<90)continue;
@@ -53,6 +57,9 @@ function armar(i,s){
   // centrado en x y z, apoyado en el piso; las mesas ocupan bloques completos
   grupo.position.set(-Math.round((mn[0]+mx[0])/32)*16,0,-8);
   esc.add(grupo);
+  const mj=document.getElementById('mejs');mj.innerHTML='';
+  (D[i].mej||[]).forEach((m,j)=>{const l=document.createElement('label');const c=document.createElement('input');c.type='checkbox';c.checked=puestas[j];
+    c.onchange=()=>{puestas[j]=c.checked;armar(actual,+sl.value);};l.appendChild(c);l.appendChild(document.createTextNode(m.t));mj.appendChild(l);});
   document.getElementById('nom').textContent=D[i].t;
   document.getElementById('des').textContent=D[i].d;
 }
