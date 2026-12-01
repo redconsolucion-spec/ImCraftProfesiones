@@ -1,0 +1,64 @@
+# Herramientas (`tools/`)
+
+Una línea por script, sacada de su descripción inicial. Casi todo es Python 3 y se corre desde la raíz del repo (`python3 tools/<script>.py`). Para dibujar usan Pillow (`pip install pillow --break-system-packages`).
+
+## Reglas
+- Lo que genera recursos del mod (modelos, recetas, texturas) escribe en `src/main/resources/...`: **no correrlo sin permiso**; antes se manda vista previa.
+- Los generadores son la fuente de verdad: si cambias un recurso a mano, la próxima corrida lo pisa. Cambia el script.
+- `ids_juego.txt` e `ids_extra.txt` son exportes de IDs del juego (`/profesion exportar` y `inspect_mods.yml`).
+
+## Scripts
+| Script | Qué hace |
+|---|---|
+| `ambiente.py` | Bloques de ambientación (3.4.0): decoración para casas especiales, túneles y el edificio de bandidos. |
+| `amueblar.py` | Amuebla una casa importada (tools/importar.py) que venía vacía: busca los cuartos, pone puertas en los |
+| `autos_recursos.py` | Recursos de los refuerzos de autos y chasis: íconos, recetas con cantidades, revistas «Reforzando tu nave», |
+| `barricadas.py` | Barricadas del cerco y láminas para techos: texturas (dibujadas aquí), modelos, estados, botín, recetas, |
+| `barricadas_preview.py` | Imágenes de las barricadas, láminas y tramos del cerco (usa el render de muebles3d). |
+| `biomas.py` | Paquete de biomas limitados: nevado (taiga nevada, llanura nevada), templado (planicie, girasoles, bosque, abedules) |
+| `botin.py` | Tablas de botín propias de cada edificio (solo objetos vanilla; los de otros mods se agregan en ModLoot.java). |
+| `calles_vista.py` | Dibuja la vista previa que vuelca CallesVista.java (calles, caminos, puentes y edificios girados, vistos desde arriba). |
+| `campo.py` | Estructuras del campo (fuera de las ciudades): ranchos, pueblitos, bases militares y puestos del cerco. |
+| `carbonera_recursos.py` | Recursos de la carbonera (bloque con texturas de vanilla) y de la manguera. Uso: python3 tools/carbonera_recursos.py |
+| `casas.py` | Las 20 casas no rectangulares (planos en tools/casas20/datos.py) como edificios de Lost Cities. |
+| `catalogo.py` | Exporta todos los edificios de ImCraft como estructuras (.nbt) para el comando /imcraft catalogo. |
+| `ciudad.py` | Edificios de ciudad (3.2.0): 15 construcciones de barrio mexicano. Solo los usa el estilo de ciudad normal. |
+| `colores_bloques.py` | (sin descripción: ver el archivo) |
+| `conocimiento_recursos.py` | Íconos de libritos DIY, casetes VHS y revistas nuevas de cada tema. Uso: python3 tools/conocimiento_recursos.py |
+| `desguace_recursos.py` | Recursos del desguace: íconos y modelos de chatarra, alambre de cobre, desarmador, cizalla y soplete; recetas; idiomas. |
+| `edificios.py` | Todos los edificios de ImCraft para Lost Cities. |
+| `energia3d.py` | Fuentes de energía en 3D (cajas en píxeles; 16 = 1 bloque): panel solar, molino de viento casero, |
+| `energia_recursos.py` | Recursos de la energía casera: modelos de bloque (paleta), blockstates, objetos, recetas, botín de bloques e idiomas. |
+| `energia_piezas3d.py` | Modelos realistas (cajas) de las piezas y kits de energía; `vista` genera el visor 3D. |
+| `especiales.py` | Casas especiales (3.3.0): 12 casas (4 por tipo de lugar) y el edificio tomado por bandidos. |
+| `forja3d.py` | Moldes de la fragua y piezas chicas en 3D (cajas en píxeles, cubo 0..16). |
+| `forja_recursos.py` | Recursos de la fragua y las mejoras: texturas y modelos de piezas, moldes, escoria y atizador; recetas de moldes, |
+| `g3d_core.py` | Núcleo para ropa 3D estilo GeckoLib: cubos, pintado de texturas, empaquetado UV, |
+| `gen_3d.py` | Genera la ropa 3D (GeckoLib) de ImCraft: modelos .geo.json + texturas limpia/sucia/rota, |
+| `gen_citystyles.py` | Estilos de ciudad de Lost Cities y de Modern Tweaks con SOLO nuestros edificios. |
+| `gui_mesas.py` | Fondos de las ventanas de las mesas (con la forma de cada mesa) y del horno de la fragua. |
+| `importar.py` | Convierte una estructura guardada (.nbt de bloque de estructura) en edificio de Lost Cities. |
+| `lcgen.py` | Generador de edificios para Lost Cities a partir de planos (tools/planos.py). |
+| `lcpreview.py` | Vistas previas (isométrica + planos por piso) de los edificios generados por lcgen. |
+| `medicinas.py` | Íconos, modelos, recetas e idiomas de las medicinas (data/Tratamientos.java). |
+| `mejoras.py` | Íconos de las mejoras de las mesas (16x16). Cada mesa tiene 3 mejoras. |
+| `mejoras3d.py` | Mejoras de las mesas en 3D: cajas en píxeles (cubo 0..16), frente hacia -z. |
+| `metro.py` | Edificios de metrópoli (3.2.0, Parte 2): torres y edificios grandes. Solo los usa el estilo de metrópoli. |
+| `moodles.py` | Íconos de los moodles (padecimientos en pantalla, como en Project Zomboid): 16x16, un ícono por tipo. |
+| `muebles3d.py` | Muebles 3D propios de ImCraft: taquillas, cajas militares y de munición, anaquel metálico, cajas de cartón y |
+| `outfits2.py` | Los 13 conjuntos restantes, armados con piezas reutilizables. |
+| `planos.py` | Planos de los edificios propuestos para ImCraft (solo diseño, no se usan en el mod todavía). |
+| `pueblo.py` | Edificios de pueblo (entrega 1 de 3.0.0): 15 construcciones rurales para el estilo de pueblo de Lost Cities. |
+| `quimica_recursos.py` | Recursos de química casera: biodigestor, alambique (bloques con texturas de vanilla), etanol, ceniza, lejía, sebo, |
+| `residencial.py` | Paquete 2: casas, departamentos y comercios de barrio. |
+
+## Subcarpetas
+- `autos_vista/` (ver `autos_vista/LEEME.md`)
+- `casas20/`
+- `edificios2/` (ver `edificios2/LEEME.md`)
+- `iconos/`
+- `mesas_vista/` (ver `mesas_vista/LEEME.md`)
+- `proteccion_vista/` (ver `proteccion_vista/LEEME.md`)
+- `prueba/`
+- `ref/`
+- `terreno/`
