@@ -52,6 +52,7 @@ public final class ModItems {
     public static RegistryObject<Item> ESCORIA, ATIZADOR, CLAVOS, REMACHES, VARILLA_DELGADA, ELECTRODOS, FUNDENTE;
     public static final Map<String, RegistryObject<Item>> REFUERZOS = new LinkedHashMap<>();
     public static final Map<String, RegistryObject<Item>> CHASIS = new LinkedHashMap<>();
+    public static final Map<String, RegistryObject<Item>> DIY = new LinkedHashMap<>(), VHS = new LinkedHashMap<>();
     public static RegistryObject<Item> CHATARRA, ALAMBRE_COBRE, DESARMADOR, CIZALLA, SOPLETE, MANGUERA;
     public static RegistryObject<Item> ETANOL, CENIZA, LEJIA, SEBO, CAL_VIVA, CEMENTO, SALITRE, AZUFRE;
     public static RegistryObject<Item> TANQUE_VACIO, TANQUE_OXIGENO, TANQUE_ACETILENO, TANQUE_GAS, CARBURO;
@@ -103,6 +104,12 @@ public final class ModItems {
         CEMENTO = ITEMS.register("cemento", () -> new Item(new Item.Properties()));
         SALITRE = ITEMS.register("salitre", () -> new Item(new Item.Properties()));
         AZUFRE = ITEMS.register("azufre", () -> new Item(new Item.Properties()));
+        for (var e : com.imcraft.profesiones.data.Temas.defaults().temas.entrySet()) {
+            if (e.getValue().dificultad <= 0) continue;
+            String tema = e.getKey();
+            DIY.put(tema, ITEMS.register("diy_" + tema, () -> new LibritoItem(tema, new Item.Properties())));
+            VHS.put(tema, ITEMS.register("vhs_" + tema, () -> new VhsItem(tema, new Item.Properties())));
+        }
         CHATARRA = ITEMS.register("chatarra", () -> new Item(new Item.Properties()));
         ALAMBRE_COBRE = ITEMS.register("alambre_cobre", () -> new Item(new Item.Properties()));
         DESARMADOR = ITEMS.register("desarmador", () -> new HerramientaDesarmeItem("Aparatos, lámparas y electrónica", new Item.Properties().durability(160)));

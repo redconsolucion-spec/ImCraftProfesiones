@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class Temas {
 
-    public static final int VERSION = 1;
+    public static final int VERSION = 2;
 
     public static class Tema {
         public String nombre;
@@ -67,6 +67,8 @@ public final class Temas {
         public Map<String, Tema> temas = new LinkedHashMap<>();
         /** Objeto (o patrón con * o #tag) → tema. Gana sobre todo lo demás. */
         public Map<String, String> manual = new LinkedHashMap<>();
+        /** Recetas que antes pedían revista (reglas de imcraftprof-kits.json): revista de la regla → tema. */
+        public Map<String, String> por_revista = new LinkedHashMap<>();
         /** Mesa → tema (la mesa de trabajo no cuenta: ahí deciden las palabras). */
         public Map<String, String> mesas = new LinkedHashMap<>();
         /** Mods enteros que van antes de las palabras. */
@@ -98,18 +100,23 @@ public final class Temas {
         Data d = new Data();
         Map<String, Tema> t = d.temas;
         t.put("basico", new Tema("Supervivencia básica", "", "", 0, "", 0, List.of()));
-        t.put("huerto", new Tema("Huerto y abono", "agricultura", "", 1, "infeccion", 0.05F, GUANTES));
-        t.put("carbon", new Tema("Carbón y fuego", "tala", "", 1, "pulmones", 0.10F, l("imcraftprof:cubrebocas", "imcraftprof:respirador")));
-        t.put("carpinteria", new Tema("Carpintería", "carpinteria", "", 1, "dedos", 0.12F, GUANTES));
-        t.put("costura", new Tema("Costura", "costura", "", 1, "dedos", 0.08F, l("imcraftprof:dedal")));
-        t.put("pesca_caza", new Tema("Pesca y caza", "pesca", "punteria", 1, "dedos", 0.06F, GUANTES));
+        t.put("huerto", new Tema("Huerto y abono", "agricultura", "", 1, "infeccion", 0.05F, GUANTES, "huerto"));
+        t.put("carbon", new Tema("Carbón y fuego", "tala", "", 1, "pulmones", 0.10F, l("imcraftprof:cubrebocas", "imcraftprof:respirador"),
+                "carbon"));
+        t.put("carpinteria", new Tema("Carpintería", "carpinteria", "", 1, "dedos", 0.12F, GUANTES, "carpinteria", "refuerzos_1"));
+        t.put("costura", new Tema("Costura", "costura", "", 1, "dedos", 0.08F, l("imcraftprof:dedal"), "costura"));
+        t.put("pesca_caza", new Tema("Pesca y caza", "pesca", "punteria", 1, "dedos", 0.06F, GUANTES, "caza"));
         t.put("cocina", new Tema("Cocina", "cocina", "", 1, "manos", 0.08F, l("imcraftprof:manopla", "imcraftprof:guantes_cuero"), "cocina"));
-        t.put("albanileria", new Tema("Albañilería", "albanileria", "", 2, "espalda", 0.10F, GUANTES));
+        t.put("cocina_elaborada", new Tema("Cocina elaborada", "cocina", "", 2, "manos", 0.08F, l("imcraftprof:manopla",
+                "imcraftprof:guantes_cuero"), "cocina"));
+        t.put("albanileria", new Tema("Albañilería", "albanileria", "", 2, "espalda", 0.10F, GUANTES, "albanileria"));
         t.put("herreria", new Tema("Herrería", "herreria", "", 2, "manos", 0.15F, l("imcraftprof:guantes_cuero"), "herreria",
                 "herreria_avanzada"));
+        t.put("herreria_avanzada", new Tema("Herrería avanzada (diamante y netherita)", "herreria", "", 3, "manos", 0.15F,
+                l("imcraftprof:guantes_cuero"), "herreria_avanzada"));
         t.put("mecanica", new Tema("Mecánica", "mecanica", "", 2, "dedos", 0.12F, GUANTES, "mecanica", "refuerzos_1", "refuerzos_2"));
         t.put("quimica", new Tema("Química casera", "quimica", "", 2, "intoxicacion", 0.15F, l("imcraftprof:guantes_nitrilo",
-                "imcraftprof:cubrebocas", "imcraftprof:respirador")));
+                "imcraftprof:cubrebocas", "imcraftprof:respirador"), "quimica"));
         t.put("electronica", new Tema("Electrónica", "electronica", "", 3, "manos", 0.12F, GUANTES, "electronica"));
         t.put("medicina", new Tema("Medicina", "primeros_auxilios", "quimica", 3, "intoxicacion", 0.10F, l("imcraftprof:guantes_latex",
                 "imcraftprof:guantes_nitrilo"), "medicina"));
@@ -137,6 +144,19 @@ public final class Temas {
                 "minecraft:smoker", "minecraft:blast_furnace"))
             m.put(x, "albanileria");
         m.put("imcraftprof:revista_*", "basico");
+
+        // recetas de las reglas viejas (ya no bloquean: dan el tema)
+        d.por_revista.put("herreria", "herreria");
+        d.por_revista.put("herreria_avanzada", "herreria_avanzada");
+        d.por_revista.put("explosivos", "explosivos");
+        d.por_revista.put("electronica", "electronica");
+        d.por_revista.put("cocina", "cocina_elaborada");
+        d.por_revista.put("caza", "pesca_caza");
+        d.por_revista.put("mecanica", "mecanica");
+        d.por_revista.put("medicina", "medicina");
+        d.por_revista.put("armas", "armas");
+        d.por_revista.put("refuerzos_1", "mecanica");
+        d.por_revista.put("refuerzos_2", "mecanica");
 
         // 2) mesas
         d.mesas.put("fragua", "herreria");
@@ -195,7 +215,7 @@ public final class Temas {
         pr.put("electricista", l("electronica"));
         pr.put("ingeniero", l("electronica", "mecanica", "albanileria"));
         pr.put("obrero", l("albanileria"));
-        pr.put("chef", l("cocina"));
+        pr.put("chef", l("cocina", "cocina_elaborada"));
         pr.put("hamburguesas", l("cocina"));
         pr.put("doctor", l("medicina", "quimica"));
         pr.put("enfermero", l("medicina"));
@@ -274,6 +294,14 @@ public final class Temas {
     private static String clasificar(ItemStack st, ResourceLocation rl) {
         Data d = get();
         for (var e : d.manual.entrySet()) if (RecipeLock.matches(e.getKey(), st)) return e.getValue();
+        var reglas = com.imcraft.profesiones.config.KitConfig.get().recetas_bloqueadas;
+        if (reglas != null) {
+            for (var r : reglas) {
+                String tema = r.revista == null ? null : d.por_revista.get(r.revista);
+                if (tema == null) continue;
+                for (String pat : r.objetos) if (RecipeLock.matches(pat, st)) return tema;
+            }
+        }
         Mesas.Mesa mesa = MesaReglas.mesaPara(st);
         if (mesa != null) {
             String t = d.mesas.get(mesa.id());

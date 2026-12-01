@@ -105,6 +105,28 @@ public final class ModLoot {
         mas("lavanderia", d(P + "mejora_carrete_grande", 1), d(P + "mejora_juego_agujas", 1), d(P + "mejora_maquina_coser", 1));
         mas("edificio/hospital_quirofano", d(P + "mejora_autoclave", 1), d(P + "mejora_lampara_quirurgica", 1),
                 d(P + "mejora_bascula_precision", 1));
+        // 4.14.0: libritos DIY, videos VHS y revistas de cada tema
+        String[] temas = {"huerto", "carbon", "carpinteria", "costura", "pesca_caza", "cocina", "cocina_elaborada", "albanileria", "herreria",
+                "herreria_avanzada", "mecanica", "quimica", "electronica", "medicina", "explosivos", "armas"};
+        for (String t : temas) {
+            boolean dificil = t.equals("herreria_avanzada") || t.equals("explosivos") || t.equals("armas") || t.equals("medicina");
+            for (String tabla : new String[]{"sala", "recamara", "bodega", "cochera", "libros", "biblioteca", "oficina"})
+                mas(tabla, d(P + "diy_" + t, dificil ? 1 : 2));
+            mas("edificio/libreria", d(P + "diy_" + t, 3));
+            mas("edificio/escuela", d(P + "diy_" + t, 2), d(P + "vhs_" + t, 1));
+            mas("edificio/videoclub", d(P + "vhs_" + t, dificil ? 2 : 4));
+            mas("sala", d(P + "vhs_" + t, 1));
+            mas("recamara", d(P + "vhs_" + t, 1));
+        }
+        mas("edificio/ferreteria", d(P + "diy_carpinteria", 3), d(P + "diy_albanileria", 3), d(P + "diy_electronica", 2),
+                d(P + "revista_carpinteria", 1), d(P + "revista_albanileria", 1));
+        mas("edificio/granja", d(P + "diy_huerto", 3), d(P + "revista_huerto", 2));
+        mas("edificio/libreria", d(P + "revista_huerto", 1), d(P + "revista_carbon", 1), d(P + "revista_carpinteria", 1),
+                d(P + "revista_costura", 1), d(P + "revista_albanileria", 1), d(P + "revista_quimica", 1));
+        mas("biblioteca", d(P + "revista_quimica", 1), d(P + "revista_costura", 1), d(P + "revista_carbon", 1));
+        mas("lavanderia", d(P + "revista_costura", 1), d(P + "diy_costura", 2));
+        mas("edificio/hospital_farmacia", d(P + "revista_quimica", 1));
+        mas("cochera", d(P + "revista_carbon", 1));
         // 4.11.0: mangueras para sacar gasolina
         mas("cochera", d(P + "manguera", 2));
         mas("edificio/gasolinera", d(P + "manguera", 2));

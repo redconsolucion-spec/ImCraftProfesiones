@@ -142,7 +142,7 @@ public final class KitConfig {
         /** Al morir: se olvidan los libros leídos. */
         public boolean morir_pierde_libros = true;
         /** Activa las recetas bloqueadas ("recetas_bloqueadas"). */
-        public boolean recetas_bloqueadas_activas = true;
+        public boolean recetas_bloqueadas_activas = false;
         /** Si es true, la revista desaparece al leerla. */
         public boolean revistas_se_gastan = false;
         /** Al morir: se olvidan las revistas leídas. */
@@ -372,7 +372,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 12;
+    public static final int AJUSTES_VERSION = 13;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -517,6 +517,10 @@ public final class KitConfig {
                 }
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:fundente")) d.a_mano.add("imcraftprof:fundente");
+        }
+        if (v < 13) {
+            // 4.14.0: ya nada se bloquea del todo; las revistas dan la teoría del tema (prueba y error)
+            d.ajustes.recetas_bloqueadas_activas = false;
         }
         if (v < 12 && d.mesas_recetas != null) {
             // 4.12.0: química casera

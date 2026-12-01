@@ -359,5 +359,11 @@
  "item.imcraftprof.cal_viva": "Cal viva",
  "item.imcraftprof.cemento": "Cemento",
  "item.imcraftprof.salitre": "Salitre",
- "item.imcraftprof.azufre": "Azufre"
+ "item.imcraftprof.azufre": "Azufre",
+ "item.imcraftprof.revista_huerto": "Revista: El huerto en casa",
+ "item.imcraftprof.revista_carbon": "Revista: Fuego y carbón",
+ "item.imcraftprof.revista_carpinteria": "Revista: Carpintería práctica",
+ "item.imcraftprof.revista_costura": "Revista: Costura fácil",
+ "item.imcraftprof.revista_albanileria": "Revista: Albañilería para todos",
+ "item.imcraftprof.revista_quimica": "Revista: Química casera"
 }

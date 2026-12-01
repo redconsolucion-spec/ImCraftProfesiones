@@ -20,6 +20,12 @@ public final class Magazines {
             new Magazine("mecanica", "Mecánica automotriz", "Vagonetas, rieles y piezas de vehículos"),
             new Magazine("medicina", "Manual de medicina", "Medicinas e inyecciones de First Aid"),
             new Magazine("armas", "Revista de armas", "Mesas para fabricar armas y munición de TaCZ"),
+            new Magazine("huerto", "El huerto en casa", "Abono, composta y huerto"),
+            new Magazine("carbon", "Fuego y carbón", "Carbón vegetal, carbonera y ceniza"),
+            new Magazine("carpinteria", "Carpintería práctica", "Muebles, puertas, escaleras y barcos"),
+            new Magazine("costura", "Costura fácil", "Telas, lana, cuero y ropa"),
+            new Magazine("albanileria", "Albañilería para todos", "Ladrillo, piedra, vidrio, cal, cemento y concreto"),
+            new Magazine("quimica", "Química casera", "Jabón, lejía, salitre, alambique y pociones"),
             new Magazine("refuerzos_1", "Reforzando tu nave I", "Refuerzos improvisados para autos: madera y lámina"),
             new Magazine("refuerzos_2", "Reforzando tu nave II", "Refuerzos de acero para autos: reja, placas, tubo, púas y pala en V")
     );
