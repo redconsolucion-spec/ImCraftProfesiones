@@ -65,6 +65,12 @@
 
 ## 4. Lo hecho recientemente
 
+- **4.8.0 (1-dic), desguazar (compila; falta probar en el juego):**
+  - Agachado + clic derecho con la herramienta sobre el bloque: barra de tiempo en la barra de acción; se corta si te mueves, cambias de herramienta o te pegan. Al terminar el bloque desaparece (lo que guardaba cae) y suelta materiales; ruido que atrae zombies, desgaste, riesgo (dedos, manos, ojos, espalda o infección) y XP.
+  - Herramientas: martillo y llave de Vehicle Restored (y la llave de Refurbished); nuevas: desarmador (fragua), cizalla (fragua), soplete de corte (soldadura; gasta oxígeno y acetileno, 40 % más rápido). Nuevos: chatarra (se funde: 25 de hierro) y alambre de cobre (11 de cobre; también 1 lingote de cobre → 3).
+  - Habilidades nuevas: Mecánica (aparatos y máquinas; luego autos) y Carpintería (muebles). Más nivel = más rápido y más piezas.
+  - Tabla en `config/imcraftprof-desguace.json` (`data/Desguace.java`): grupos por palabras del id (refri, estufa, lavadora, microondas, electrónica, máquina, lámpara, baño, caja fuerte, mueble de metal, puerta/reja de metal, yunque, cama, ventana, puerta, asiento, mueble, mesa, caja) y respaldo por material (madera/metal, solo mods). Si un mueble "de madera" suena a metal, sale como metal. Se excluyen Chipped, FramedBlocks, TaCZ, Lost Cities y los nuestros. `/profesion recargar` la relee. Simulado contra `ids_juego.txt` + `ids_extra.txt`: ~3,800 bloques caen en algún grupo.
+  - Pendiente: autos (paso 3; son entidades, no bloques).
 - **4.7.0 (1-dic), corriente y gas (compila; falta probar en el juego):**
   - Soldadura: sin soldadora en el espacio 0 no suelda. Inverter = corriente (red o generador cerca) + 1 electrodo por pieza, −50 % fallas; la ventana avisa «Sin corriente». Oxiacetileno = 1 unidad de oxígeno + 1 de acetileno + 1 varilla delgada por pieza, sin corriente (15 % cordón feo). Ruido y chispas atraen zombies; 3 % de prender algo inflamable cerca.
   - Electrodos mojados (lluvia/agua, 30 % cada 2 s): 30 % de pegarse (se pierde otro y sale gastado). Se secan en horno.
