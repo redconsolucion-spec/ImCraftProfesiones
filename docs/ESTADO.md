@@ -65,6 +65,14 @@
 
 ## 4. Lo hecho recientemente
 
+- **4.2.0 (30-nov), parte 2: mesas propias (compila; falta probar en el juego):**
+  - 10 mesas (`data/Mesas`, `block/mesa/*`): mesa de trabajo, banco de carpintero (2 bloques), fragua y yunque (2), soldadura, taller mecánico (2), cocina, costura, medicina, banco de electrónica y banco de munición. Usan la ventana de crafteo de vanilla (`MesaMenu extends CraftingMenu`, con libro de recetas).
+  - Cada cosa se hace en su mesa (`mesas_recetas` en el config; la mesa de trabajo hace lo que no es de otra). A mano (inventario 2x2) solo lo de `a_mano` (tablones, palos, antorchas, tintes, limpieza y repuestos...). Aviso en la ventana: «Aquí no se hace: X. Se hace en: Y». Ajuste `mesas_activas`.
+  - La mesa de crafteo vanilla ya no se fabrica (`data/minecraft/recipes/crafting_table.json` con `forge:false`) y la que exista se cambia por la mesa de trabajo al usarla.
+  - Suciedad y desgaste por uso (peligrosas el doble; `mesas_suciedad_multiplicador`). 50 %+: hasta 30 % de que salga mal (devuelve la mitad del material) o de mala calidad (herramientas con 10–30 % de daño). 75 %+: 5 % de accidente; 90 %+: 15 % y 30 % de que se rompa. El accidente daña 1 o 2 padecimientos (grave en peligrosas, moderado en las demás; con protección baja a moderado), quema, explota o echa chispas según la mesa. Desgaste 100 = rota (no abre hasta repararla).
+  - Limpieza y repuestos (`item/LimpiezaItem`, clic derecho sostenido sobre la mesa, hace ruido): trapo (poco a cualquiera), jabón, solvente, cepillo de alambre; repuestos: hoja de sierra, ladrillo refractario, boquilla, refacciones, quemador, instrumental, cables, resortes, agujas de máquina.
+  - Modelos de bloque con 3 estados de suciedad generados con `tools/mesas_vista/recursos.py` (también blockstates, recetas, botín, íconos e idiomas).
+
 - **4.1.0 (30-nov), parte 1 de riesgos de trabajo (compila; falta probar en el juego):**
   - **Requiere Curios API** (`curios-forge-5.14.1+1.20.1.jar`) en cliente y servidor; dependencia obligatoria en `mods.toml`.
   - Padecimientos (`data/Padecimientos`, `server/Salud`): 12 tipos (ojos, pulmones, manos, oídos, intoxicación, infección, espalda, dedos, nervios, piel, cabeza, estrés); puntos → leve 1, moderado 3, grave 6, severo 10 (severo hasta morir). Bajan 1 punto cada `riesgo_dias_para_bajar` (3) días sin exponerse. Se guardan en `imcraftprof_salud` del NBT del jugador (no se copia al morir).
