@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equipo de protección en 3D</title>
+<style>
+ html,body{margin:0;height:100%;background:#e6eaee;font-family:system-ui,sans-serif;color:#1d2125;overflow:hidden}
+ #ui{position:absolute;top:0;left:0;right:0;padding:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;z-index:2}
+ h1{font-size:16px;margin:0 10px 0 0}
+ button{border:1px solid #9aa3ab;background:#fff;border-radius:6px;padding:6px 10px;font-size:13px;cursor:pointer}
+ button.on{background:#2d3a45;color:#fff;border-color:#2d3a45}
+ #ayuda{position:absolute;bottom:10px;left:12px;font-size:12px;color:#55606a}
+ canvas{display:block}
+</style></head><body>
+<div id="ui"><h1>Equipo de protección</h1><span id="botones"></span><button id="giro" class="on">Girar solo</button></div>
+<div id="ayuda">Arrastra para girar · rueda o pellizco para acercar · clic derecho para mover</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const D=/*DATOS*/;
+const esc=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,0.1,500);
+const ren=new THREE.WebGLRenderer({antialias:true});
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(innerWidth,innerHeight);ren.setClearColor(0xe6eaee);
+document.body.appendChild(ren.domElement);
+esc.add(new THREE.HemisphereLight(0xffffff,0x8a8f96,0.7));
+const sol=new THREE.DirectionalLight(0xffffff,0.55);sol.position.set(-20,40,-30);esc.add(sol);
+const sol2=new THREE.DirectionalLight(0xffffff,0.2);sol2.position.set(30,10,30);esc.add(sol2);
+const piso=new THREE.Mesh(new THREE.CircleGeometry(20,48),new THREE.MeshLambertMaterial({color:0xb9c1c8}));
+piso.rotation.x=-Math.PI/2;piso.position.y=-8.01;esc.add(piso);
+function grupo(cajas){const g=new THREE.Group();for(const k of cajas){
+  const w=k.b[0]-k.a[0],h=k.b[1]-k.a[1],d=k.b[2]-k.a[2];
+  const m=new THREE.MeshLambertMaterial({color:k.c,transparent:k.o<1,opacity:k.o,depthWrite:k.o>=1});
+  const me=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);me.position.set(k.a[0]+w/2,k.a[1]+h/2,k.a[2]+d/2);g.add(me);}
+  g.position.set(-8,0,-8);return g;}
+const raiz=new THREE.Group();esc.add(raiz);raiz.add(grupo(D.jugador));
+let equipo=null;
+const bot=document.getElementById('botones');
+D.paneles.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.t;b.onclick=()=>poner(i);bot.appendChild(b);});
+function poner(i){if(equipo)raiz.remove(equipo);equipo=grupo(D.paneles[i].p);raiz.add(equipo);
+  [...bot.children].forEach((b,j)=>b.classList.toggle('on',j===i));}
+poner(7);
+cam.position.set(-38,26,-66);
+const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.target.set(0,7,0);ctl.enableDamping=true;ctl.autoRotate=true;ctl.autoRotateSpeed=1.6;ctl.minDistance=15;ctl.maxDistance=140;ctl.update();
+const giro=document.getElementById('giro');giro.onclick=()=>{ctl.autoRotate=!ctl.autoRotate;giro.classList.toggle('on',ctl.autoRotate);};
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight);});
+(function loop(){requestAnimationFrame(loop);ctl.update();ren.render(esc,cam);})();
+</script></body></html>
