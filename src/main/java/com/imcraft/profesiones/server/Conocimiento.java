@@ -89,14 +89,33 @@ public final class Conocimiento {
         return l != null && l.contains(tema);
     }
 
+    /** Teoría de una categoría (librito DIY): 0 o 1. */
+    public static int teoriaCat(Player p, String cat) {
+        return cat == null || cat.isEmpty() ? 0 : datos(p).getCompound("cat_" + cat).getInt("t");
+    }
+
+    public static boolean aprenderCategoria(Player p, String cat, int nivel) {
+        return aprenderTeoria(p, "cat_" + cat, nivel);
+    }
+
+    /** Falla para un objeto concreto: la teoría es la mejor entre la del tema y la de su categoría (librito). */
+    public static double falla(Player p, ItemStack st) {
+        String tema = Temas.de(st);
+        return falla(p, tema, Math.max(teoria(p, tema), teoriaCat(p, Temas.categoria(st))));
+    }
+
     /** Probabilidad de que salga mal (0 = lo dominas). */
     public static double falla(Player p, String tema) {
+        return falla(p, tema, teoria(p, tema));
+    }
+
+    private static double falla(Player p, String tema, int teoriaUsada) {
         Temas.Data d = Temas.get();
         if (!d.activo || p.getAbilities().instabuild) return 0;
         Temas.Tema t = Temas.tema(tema);
         if (t.dificultad <= 0 || porProfesion(p, tema)) return 0;
         int dif = Math.min(3, t.dificultad);
-        int teo = Math.max(0, Math.min(3, teoria(p, tema)));
+        int teo = Math.max(0, Math.min(3, teoriaUsada));
         double base = d.falla_inicial.get(dif - 1).get(teo);
         double baja = d.baja_por_intento.get(dif - 1);
         int nivel = t.habilidad.isEmpty() ? 0 : SkillData.level(p, t.habilidad);
@@ -118,14 +137,14 @@ public final class Conocimiento {
         if (hecho.isEmpty()) return;
         String tema = Temas.de(hecho);
         Temas.Tema t = Temas.tema(tema);
-        double f = falla(p, tema);
+        double f = falla(p, hecho);
         // XP a la habilidad del tema (y a la segunda)
         if (!t.habilidad.isEmpty()) SkillData.addXp(p, t.habilidad, 3 + 2 * t.dificultad);
         if (!t.habilidad2.isEmpty()) SkillData.addXp(p, t.habilidad2, 2 + t.dificultad);
         if (f <= 0) return;
         sumarIntento(p, tema);
         if (p.getRandom().nextDouble() >= f) {
-            double despues = falla(p, tema);
+            double despues = falla(p, hecho);
             p.displayClientMessage(Component.literal("¡Te salió! " + nombre(tema) + (despues <= 0 ? ": ya le agarraste la onda."
                     : ": aún puede salir mal (" + Math.round(despues * 100) + " %).")).withStyle(ChatFormatting.GREEN), true);
             return;
@@ -174,10 +193,12 @@ public final class Conocimiento {
     /** Aviso para la mesa, o null si lo dominas. */
     public static String aviso(Player p, ItemStack st) {
         String tema = Temas.de(st);
-        double f = falla(p, tema);
+        double f = falla(p, st);
         if (f <= 0) return null;
-        return nombre(tema) + ": " + Math.round(f * 100) + " % de que salga mal (" + intentos(p, tema) + " intentos"
-                + (teoria(p, tema) >= 3 ? ", con revista" : "") + ").";
+        String cat = Temas.categoria(st);
+        Temas.Categoria c = cat.isEmpty() ? null : Temas.cat(cat);
+        return (c != null ? c.nombre + " (" + nombre(tema) + ")" : nombre(tema)) + ": " + Math.round(f * 100) + " % de que salga mal ("
+                + intentos(p, tema) + " intentos" + (teoria(p, tema) >= 3 ? ", con revista" : teoriaCat(p, cat) > 0 ? ", con librito" : "") + ").";
     }
 
     /** Líneas de avance por tema (para el comando y el diario). */

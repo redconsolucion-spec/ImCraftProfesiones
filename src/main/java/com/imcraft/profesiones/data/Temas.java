@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class Temas {
 
-    public static final int VERSION = 2;
+    public static final int VERSION = 3;
 
     public static class Tema {
         public String nombre;
@@ -61,6 +61,80 @@ public final class Temas {
         }
     }
 
+    /** Algo concreto dentro de un tema (lo que enseña un librito DIY). */
+    public static class Categoria {
+        public String nombre, tema;
+        public List<String> objetos = new ArrayList<>();
+
+        Categoria() {}
+
+        Categoria(String nombre, String tema, String... objetos) {
+            this.nombre = nombre;
+            this.tema = tema;
+            this.objetos = new ArrayList<>(List.of(objetos));
+        }
+    }
+
+    /** Categorías por defecto (también definen los libritos que existen). En orden: la primera que coincide gana. */
+    public static Map<String, Categoria> categoriasDefecto() {
+        Map<String, Categoria> c = new LinkedHashMap<>();
+        c.put("abono", new Categoria("Abono y composta", "huerto", "minecraft:bone_meal", "minecraft:composter", "imcraftprof:biodigestor"));
+        c.put("tintes", new Categoria("Tintes naturales", "huerto", "minecraft:*_dye"));
+        c.put("carbon_vegetal", new Categoria("Carbón vegetal", "carbon", "minecraft:charcoal", "imcraftprof:carbonera", "imcraftprof:ceniza"));
+        c.put("refuerzos_auto", new Categoria("Refuerzos para el auto", "mecanica", "imcraftprof:ventanas_*", "imcraftprof:costados_*",
+                "imcraftprof:defensa_*", "imcraftprof:estacas", "imcraftprof:varillas_oxidadas", "imcraftprof:reja_ventanas",
+                "imcraftprof:placas_acero", "imcraftprof:puas_acero", "imcraftprof:pala_v"));
+        c.put("motores", new Categoria("Motores y llantas", "mecanica", "vehicle_restored:*engine*", "vehicle_restored:*wheel*",
+                "imcraftprof:chasis_*"));
+        c.put("rieles", new Categoria("Rieles y vagonetas", "mecanica", "*:*rail*", "*:*minecart*"));
+        c.put("diamante_netherita", new Categoria("Diamante y netherita", "herreria_avanzada", "minecraft:diamond_*", "minecraft:netherite_*"));
+        c.put("armaduras", new Categoria("Armaduras de metal", "herreria", "minecraft:iron_helmet", "minecraft:iron_chestplate",
+                "minecraft:iron_leggings", "minecraft:iron_boots", "minecraft:golden_helmet", "minecraft:golden_chestplate",
+                "minecraft:golden_leggings", "minecraft:golden_boots", "minecraft:chainmail_*"));
+        c.put("herramientas_metal", new Categoria("Herramientas y armas de metal", "herreria", "minecraft:iron_*", "minecraft:golden_*",
+                "minecraft:shears", "imcraftprof:desarmador", "imcraftprof:cizalla"));
+        c.put("cubetas", new Categoria("Cubetas, calderos y cadenas", "herreria", "minecraft:bucket", "minecraft:cauldron", "minecraft:hopper",
+                "minecraft:chain", "minecraft:iron_bars", "minecraft:lantern", "minecraft:anvil"));
+        c.put("municion", new Categoria("Recarga de munición", "armas", "tacz:ammo*", "*:*bullet*", "*:*shell*", "*:*cartridge*"));
+        c.put("armas_fuego", new Categoria("Armas de fuego", "armas", "tacz:*", "marbledsarsenal:*"));
+        c.put("muebles", new Categoria("Muebles sencillos", "carpinteria", "*:*chair*", "*:*table*", "*:*stool*", "*:*bench*", "*:*shelf*",
+                "*:*drawer*", "*:*cabinet*", "*:*desk*", "*:*sofa*", "*:*couch*", "*:*bed", "*:*_bed_*", "*:*wardrobe*", "*:*nightstand*"));
+        c.put("puertas", new Categoria("Puertas, cercas y ventanas", "carpinteria", "*:*door*", "*:*window*", "*:*shutter*", "*:*gate*",
+                "*:*fence*"));
+        c.put("barcos", new Categoria("Barcos y balsas", "carpinteria", "*:*boat*", "*:*raft*"));
+        c.put("escaleras", new Categoria("Escaleras y losas", "carpinteria", "*:*stairs*", "*:*slab*", "*:*ladder*", "*:*scaffolding*"));
+        c.put("cajas", new Categoria("Cajas y barriles", "carpinteria", "*:*chest", "*:*barrel*", "*:*crate*"));
+        c.put("cuero", new Categoria("Cosas de cuero", "costura", "*:*leather*", "minecraft:saddle", "minecraft:bundle"));
+        c.put("telas", new Categoria("Telas, alfombras y cortinas", "costura", "*:*wool*", "*:*carpet*", "*:*banner*", "*:*curtain*"));
+        c.put("pesca", new Categoria("Cañas y trampas", "pesca_caza", "minecraft:fishing_rod", "*:*trap*", "*:*net"));
+        c.put("arcos", new Categoria("Arcos y flechas", "pesca_caza", "minecraft:bow", "minecraft:crossbow", "*:*arrow*"));
+        c.put("pan", new Categoria("Pan y repostería", "cocina", "minecraft:bread", "minecraft:cake", "minecraft:cookie", "minecraft:pumpkin_pie"));
+        c.put("guisos", new Categoria("Guisos y sopas", "cocina", "*:*stew*", "*:*soup*"));
+        c.put("ladrillos", new Categoria("Ladrillos", "albanileria", "*:*brick*"));
+        c.put("vidrio", new Categoria("Vidrio", "albanileria", "*:*glass*", "*:*pane*"));
+        c.put("cemento", new Categoria("Cal, cemento y concreto", "albanileria", "imcraftprof:cal_viva", "imcraftprof:cemento", "*:*concrete*"));
+        c.put("hornos", new Categoria("Hornos", "albanileria", "minecraft:furnace", "minecraft:smoker", "minecraft:blast_furnace"));
+        c.put("jabon", new Categoria("Jabón y lejía", "quimica", "imcraftprof:jabon", "imcraftprof:lejia", "imcraftprof:sebo"));
+        c.put("etanol", new Categoria("Etanol casero", "quimica", "imcraftprof:alambique", "imcraftprof:etanol"));
+        c.put("pociones", new Categoria("Pociones", "quimica", "minecraft:brewing_stand", "minecraft:fermented_spider_eye",
+                "minecraft:glistering_melon_slice", "minecraft:magma_cream", "minecraft:blaze_powder", "minecraft:golden_carrot"));
+        c.put("polvora", new Categoria("Pólvora negra", "explosivos", "minecraft:gunpowder", "imcraftprof:salitre"));
+        c.put("dinamita", new Categoria("TNT y cargas", "explosivos", "minecraft:tnt", "minecraft:tnt_minecart", "minecraft:fire_charge",
+                "minecraft:end_crystal"));
+        c.put("cohetes", new Categoria("Fuegos artificiales", "explosivos", "minecraft:firework_*"));
+        c.put("redstone", new Categoria("Circuitos sencillos", "electronica", "minecraft:lever", "minecraft:redstone_torch", "minecraft:repeater",
+                "minecraft:comparator", "minecraft:redstone_lamp", "minecraft:daylight_detector", "minecraft:note_block", "minecraft:target",
+                "minecraft:tripwire_hook", "minecraft:redstone_block", "minecraft:clock", "minecraft:compass"));
+        c.put("pistones", new Categoria("Pistones y dispensadores", "electronica", "minecraft:piston", "minecraft:sticky_piston",
+                "minecraft:observer", "minecraft:dispenser", "minecraft:dropper"));
+        c.put("vendas", new Categoria("Vendas y curitas", "medicina", "firstaid:bandage", "firstaid:plaster", "imcraftprof:ferula"));
+        c.put("medicamentos", new Categoria("Medicamentos", "medicina", "firstaid:morphine*", "firstaid:painkillers", "firstaid:adrenaline_injector",
+                "imcraftprof:gotas_*", "imcraftprof:inhalador", "imcraftprof:pomada_*", "imcraftprof:antibioticos", "imcraftprof:carbon_activado",
+                "imcraftprof:analgesicos", "imcraftprof:complejo_b", "imcraftprof:te_tila"));
+        c.put("piedra", new Categoria("Piedra labrada", "albanileria", "*:*polished*", "*:*chiseled*", "*:cut_*", "*:*stone*", "*:*wall"));
+        return c;
+    }
+
     public static class Data {
         public int version = VERSION;
         public boolean activo = true;
@@ -77,6 +151,8 @@ public final class Temas {
         public List<List<String>> palabras = new ArrayList<>();
         /** Mods que van después de las palabras (muebles, decoración). */
         public Map<String, String> mods = new LinkedHashMap<>();
+        /** Cosas concretas dentro de los temas (libritos DIY). */
+        public Map<String, Categoria> categorias = categoriasDefecto();
         /** Profesión → temas que ya domina. */
         public Map<String, List<String>> profesiones = new LinkedHashMap<>();
         /** Probabilidad de fallar al primer intento: [dificultad 1..3][teoría 0..3]. */
@@ -245,6 +321,7 @@ public final class Temas {
     public static synchronized String reload() {
         Path path = file();
         CACHE.clear();
+        CACHE_CAT.clear();
         try {
             Data d = null;
             if (Files.exists(path)) {
@@ -279,6 +356,23 @@ public final class Temas {
 
     // ------------------------------------------------------------------ clasificar
 
+    private static final Map<String, String> CACHE_CAT = new ConcurrentHashMap<>();
+
+    /** La categoría (librito) de este objeto, o "" si no tiene. */
+    public static String categoria(ItemStack st) {
+        ResourceLocation rl = ForgeRegistries.ITEMS.getKey(st.getItem());
+        if (rl == null) return "";
+        return CACHE_CAT.computeIfAbsent(rl.toString(), k -> {
+            for (var e : get().categorias.entrySet())
+                for (String pat : e.getValue().objetos) if (RecipeLock.matches(pat, st)) return e.getKey();
+            return "";
+        });
+    }
+
+    public static Categoria cat(String id) {
+        return get().categorias.get(id);
+    }
+
     /** El tema de lo que fabrica una receta. */
     public static String de(ItemStack st) {
         ResourceLocation rl = ForgeRegistries.ITEMS.getKey(st.getItem());
@@ -294,6 +388,8 @@ public final class Temas {
     private static String clasificar(ItemStack st, ResourceLocation rl) {
         Data d = get();
         for (var e : d.manual.entrySet()) if (RecipeLock.matches(e.getKey(), st)) return e.getValue();
+        String cat = categoria(st);
+        if (!cat.isEmpty() && d.categorias.get(cat) != null) return d.categorias.get(cat).tema;
         var reglas = com.imcraft.profesiones.config.KitConfig.get().recetas_bloqueadas;
         if (reglas != null) {
             for (var r : reglas) {

@@ -107,8 +107,10 @@ public final class ModItems {
         for (var e : com.imcraft.profesiones.data.Temas.defaults().temas.entrySet()) {
             if (e.getValue().dificultad <= 0) continue;
             String tema = e.getKey();
-            DIY.put(tema, ITEMS.register("diy_" + tema, () -> new LibritoItem(tema, new Item.Properties())));
             VHS.put(tema, ITEMS.register("vhs_" + tema, () -> new VhsItem(tema, new Item.Properties())));
+        }
+        for (String cat : com.imcraft.profesiones.data.Temas.categoriasDefecto().keySet()) {
+            DIY.put(cat, ITEMS.register("diy_" + cat, () -> new LibritoItem(cat, new Item.Properties())));
         }
         CHATARRA = ITEMS.register("chatarra", () -> new Item(new Item.Properties()));
         ALAMBRE_COBRE = ITEMS.register("alambre_cobre", () -> new Item(new Item.Properties()));

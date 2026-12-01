@@ -1,0 +1,38 @@
+abono|Abono y composta|huerto
+tintes|Tintes naturales|huerto
+carbon_vegetal|Carbón vegetal|carbon
+refuerzos_auto|Refuerzos para el auto|mecanica
+motores|Motores y llantas|mecanica
+rieles|Rieles y vagonetas|mecanica
+diamante_netherita|Diamante y netherita|herreria_avanzada
+armaduras|Armaduras de metal|herreria
+herramientas_metal|Herramientas y armas de metal|herreria
+cubetas|Cubetas, calderos y cadenas|herreria
+municion|Recarga de munición|armas
+armas_fuego|Armas de fuego|armas
+muebles|Muebles sencillos|carpinteria
+puertas|Puertas, cercas y ventanas|carpinteria
+barcos|Barcos y balsas|carpinteria
+escaleras|Escaleras y losas|carpinteria
+cajas|Cajas y barriles|carpinteria
+cuero|Cosas de cuero|costura
+telas|Telas, alfombras y cortinas|costura
+pesca|Cañas y trampas|pesca_caza
+arcos|Arcos y flechas|pesca_caza
+pan|Pan y repostería|cocina
+guisos|Guisos y sopas|cocina
+ladrillos|Ladrillos|albanileria
+vidrio|Vidrio|albanileria
+cemento|Cal, cemento y concreto|albanileria
+hornos|Hornos|albanileria
+jabon|Jabón y lejía|quimica
+etanol|Etanol casero|quimica
+pociones|Pociones|quimica
+polvora|Pólvora negra|explosivos
+dinamita|TNT y cargas|explosivos
+cohetes|Fuegos artificiales|explosivos
+redstone|Circuitos sencillos|electronica
+pistones|Pistones y dispensadores|electronica
+vendas|Vendas y curitas|medicina
+medicamentos|Medicamentos|medicina
+piedra|Piedra labrada|albanileria

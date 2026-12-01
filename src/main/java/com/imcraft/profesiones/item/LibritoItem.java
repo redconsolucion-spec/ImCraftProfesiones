@@ -20,25 +20,30 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-/** Librito «Hágalo usted mismo»: teoría básica de un tema (en la práctica todavía sale mal seguido). */
+/** Librito «Hágalo usted mismo»: teoría básica de una categoría concreta (en la práctica todavía sale mal seguido). */
 public class LibritoItem extends Item {
 
-    public final String tema;
+    public final String cat;
 
-    public LibritoItem(String tema, Properties props) {
+    public LibritoItem(String cat, Properties props) {
         super(props.stacksTo(1));
-        this.tema = tema;
+        this.cat = cat;
+    }
+
+    private String nombreCat() {
+        Temas.Categoria c = Temas.cat(cat);
+        return c != null ? c.nombre : cat;
     }
 
     @Override
     public Component getName(ItemStack st) {
-        return Component.literal("Hágalo usted mismo: " + Temas.tema(tema).nombre);
+        return Component.literal("Hágalo usted mismo: " + nombreCat());
     }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player p, InteractionHand hand) {
         ItemStack st = p.getItemInHand(hand);
-        if (Conocimiento.teoria(p, tema) >= 1) {
+        if (Conocimiento.teoriaCat(p, cat) >= 1) {
             if (!level.isClientSide) p.displayClientMessage(Component.literal("Ya sabes lo que dice este librito.").withStyle(ChatFormatting.YELLOW), true);
             return InteractionResultHolder.fail(st);
         }
@@ -59,9 +64,9 @@ public class LibritoItem extends Item {
 
     @Override
     public ItemStack finishUsingItem(ItemStack st, Level level, LivingEntity e) {
-        if (!level.isClientSide && e instanceof ServerPlayer p && Conocimiento.aprenderTeoria(p, tema, 1)) {
+        if (!level.isClientSide && e instanceof ServerPlayer p && Conocimiento.aprenderCategoria(p, cat, 1)) {
             level.playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.4F, 1.6F);
-            p.sendSystemMessage(Component.literal("Leíste lo básico de " + Temas.tema(tema).nombre
+            p.sendSystemMessage(Component.literal("Leíste cómo se hace: " + nombreCat()
                     + ". En la práctica todavía te va a salir mal seguido.").withStyle(ChatFormatting.GREEN));
         }
         return st;
@@ -69,7 +74,9 @@ public class LibritoItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack st, @Nullable Level level, List<Component> tip, TooltipFlag flag) {
-        tip.add(Component.literal("Teoría básica: fallas menos y aprendes más rápido").withStyle(ChatFormatting.GRAY));
+        Temas.Categoria c = Temas.cat(cat);
+        if (c != null) tip.add(Component.literal("Tema: " + Temas.tema(c.tema).nombre).withStyle(ChatFormatting.GRAY));
+        tip.add(Component.literal("Teoría básica de esto: fallas menos, pero en la práctica todavía sale mal").withStyle(ChatFormatting.GRAY));
         tip.add(Component.literal("Clic derecho sostenido para leer").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

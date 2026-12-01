@@ -35,8 +35,11 @@ def vhs(c):
 
 def main():
     for t in TEMAS:
-        gen('diy_' + t, librito(COLOR[t]))
         gen('vhs_' + t, vhs(COLOR[t]))
+    # libritos DIY por categoría (color de su tema)
+    for linea in open(os.path.join(os.path.dirname(__file__), 'categorias.txt')) if os.path.exists(os.path.join(os.path.dirname(__file__), 'categorias.txt')) else []:
+        cat, _, tema = linea.strip().split('|')
+        gen('diy_' + cat, librito(COLOR[tema]))
     tonos = {'huerto': 0.3, 'carbon': 0.0, 'carpinteria': 0.1, 'costura': 0.85, 'albanileria': 0.02, 'quimica': 0.22}
     for k, tono in tonos.items(): gen('revista_' + k, revista('revista_mecanica', tono))
     nombres = {'item.imcraftprof.revista_huerto': 'Revista: El huerto en casa', 'item.imcraftprof.revista_carbon': 'Revista: Fuego y carbón',

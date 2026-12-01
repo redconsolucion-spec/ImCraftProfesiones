@@ -118,7 +118,7 @@ public final class CommonEvents {
                             ServerPlayer sp = ctx.getSource().getPlayerOrException();
                             ItemStack st = sp.getMainHandItem();
                             String tema = com.imcraft.profesiones.data.Temas.de(st);
-                            double f = Conocimiento.falla(sp, tema);
+                            double f = Conocimiento.falla(sp, st);
                             sp.sendSystemMessage(Component.literal(st.getHoverName().getString() + " → " + Conocimiento.nombre(tema)
                                     + (f <= 0 ? " (lo dominas)" : " (" + Math.round(f * 100) + " % de que te salga mal)")));
                             return 1;
