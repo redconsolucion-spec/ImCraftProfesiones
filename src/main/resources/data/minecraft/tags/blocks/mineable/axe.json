@@ -10,6 +10,12 @@
   "imcraftprof:fajos_billetes",
   "imcraftprof:vitrina_medallas",
   "imcraftprof:esposas",
-  "imcraftprof:escudo_antimotin"
+  "imcraftprof:escudo_antimotin",
+  "imcraftprof:mesa_trabajo",
+  "imcraftprof:banco_carpintero",
+  "imcraftprof:cocina",
+  "imcraftprof:costura",
+  "imcraftprof:medicina",
+  "imcraftprof:banco_electronica"
  ]
 }

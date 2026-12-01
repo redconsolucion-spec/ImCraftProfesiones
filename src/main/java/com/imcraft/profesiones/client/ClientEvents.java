@@ -112,8 +112,8 @@ public final class ClientEvents {
         // Recuadro con el texto, arriba de la ventana (o abajo si no cabe)
         int boxW = Math.max(guiW, 240);
         List<FormattedCharSequence> lines = new ArrayList<>();
-        boolean impedido = ClientCache.lockImpedido;
-        lines.addAll(font.split(Component.literal((impedido ? "Ya no puedes fabricar: " : "No sabes fabricar: ") + ClientCache.lockName)
+        boolean impedido = !ClientCache.lockEncabezado.isEmpty();
+        lines.addAll(font.split(Component.literal((impedido ? ClientCache.lockEncabezado : "No sabes fabricar: ") + ClientCache.lockName)
                 .withStyle(ChatFormatting.GOLD), boxW - 12));
         lines.addAll(font.split(Component.literal(impedido ? ClientCache.lockRequirement
                         : "Necesitas " + ClientCache.lockRequirement + ".")

@@ -29,6 +29,10 @@
   "imcraftprof:lamina_azul_losa",
   "imcraftprof:teja",
   "imcraftprof:teja_escalera",
-  "imcraftprof:teja_losa"
+  "imcraftprof:teja_losa",
+  "imcraftprof:fragua",
+  "imcraftprof:soldadura",
+  "imcraftprof:taller_mecanico",
+  "imcraftprof:banco_municion"
  ]
 }

@@ -24,7 +24,8 @@ public final class ModItems {
             DeferredRegister.create(ForgeRegistries.ITEMS, ImcraftProfesiones.MODID);
 
     /** Trapo: se obtiene rasgando ropa; sirve para parchar y para vendas. */
-    public static final RegistryObject<Item> TRAPO = ITEMS.register("trapo", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> TRAPO = ITEMS.register("trapo",
+            () -> new LimpiezaItem(LimpiezaItem.Modo.LIMPIAR, true, new Item.Properties()));
     /** Aguja: repara ropa con trapo + hilo. */
     public static final RegistryObject<Item> AGUJA = ITEMS.register("aguja",
             () -> new NeedleItem(new Item.Properties().durability(64)));
@@ -42,10 +43,22 @@ public final class ModItems {
     /** Clave: id del objeto de ropa ("ropa_bombero_torso"). */
     public static final Map<String, RegistryObject<Item>> OUTFIT_PIECES = new LinkedHashMap<>();
 
+    /** Limpieza y repuestos de las mesas. Clave: id. */
+    public static final Map<String, RegistryObject<Item>> MANTENIMIENTO = new LinkedHashMap<>();
+
     /** Equipo de protección (Curios). Clave: id ("guantes_cuero"). */
     public static final Map<String, RegistryObject<Item>> PROTECCION = new LinkedHashMap<>();
 
     static {
+        MANTENIMIENTO.put("cepillo_alambre", ITEMS.register("cepillo_alambre",
+                () -> new LimpiezaItem(LimpiezaItem.Modo.LIMPIAR, false, new Item.Properties().durability(40))));
+        for (String id : new String[]{"jabon", "solvente"}) {
+            MANTENIMIENTO.put(id, ITEMS.register(id, () -> new LimpiezaItem(LimpiezaItem.Modo.LIMPIAR, true, new Item.Properties().stacksTo(16))));
+        }
+        for (String id : new String[]{"hoja_sierra", "ladrillo_refractario", "boquilla", "refacciones", "quemador",
+                "instrumental", "cables", "resortes", "agujas_maquina"}) {
+            MANTENIMIENTO.put(id, ITEMS.register(id, () -> new LimpiezaItem(LimpiezaItem.Modo.REPARAR, true, new Item.Properties().stacksTo(16))));
+        }
         for (com.imcraft.profesiones.data.Proteccion.Pieza pz : com.imcraft.profesiones.data.Proteccion.PIEZAS) {
             PROTECCION.put(pz.id(), ITEMS.register(pz.id(), () -> new ProteccionItem(pz, new Item.Properties())));
         }

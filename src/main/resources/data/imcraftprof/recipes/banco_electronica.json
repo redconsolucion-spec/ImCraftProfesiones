@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "RCR",
+  "IMI"
+ ],
+ "key": {
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "C": {
+   "item": "minecraft:copper_ingot"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "M": {
+   "item": "imcraftprof:mesa_trabajo"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:banco_electronica",
+  "count": 1
+ }
+}

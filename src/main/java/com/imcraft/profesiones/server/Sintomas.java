@@ -107,8 +107,12 @@ public final class Sintomas {
             sl.sendParticles(SANGRE, p.getX() + look.x * 0.5, p.getEyeY() - 0.2, p.getZ() + look.z * 0.5, 8, 0.15, 0.1, 0.15, 0.02);
         }
         p.displayClientMessage(Component.literal(sangre ? "Toses sangre." : "Te da un ataque de tos.").withStyle(ChatFormatting.GRAY), true);
-        // La tos atrae a los zombies que no tienen a quién perseguir
-        for (Zombie z : p.level().getEntitiesOfClass(Zombie.class, p.getBoundingBox().inflate(16), z -> z.isAlive() && z.getTarget() == null)) {
+        atraer(p, 16);
+    }
+
+    /** El ruido atrae a los zombies cercanos que no tienen a quién perseguir. */
+    public static void atraer(ServerPlayer p, double radio) {
+        for (Zombie z : p.level().getEntitiesOfClass(Zombie.class, p.getBoundingBox().inflate(radio), z -> z.isAlive() && z.getTarget() == null)) {
             z.getNavigation().moveTo(p, 1.0);
         }
     }

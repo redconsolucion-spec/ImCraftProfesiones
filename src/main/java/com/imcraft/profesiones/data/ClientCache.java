@@ -24,8 +24,8 @@ public final class ClientCache {
     public static volatile Stats stats = Stats.EMPTY;
     /** Etapa de cada padecimiento del jugador local (0 sano ... 4 severo). */
     public static volatile java.util.Map<String, Integer> salud = new java.util.LinkedHashMap<>();
-    /** Encabezado del aviso de receta bloqueada ("No sabes fabricar" o "Ya no puedes fabricar"). */
-    public static volatile boolean lockImpedido = false;
+    /** Encabezado del aviso de receta bloqueada; vacío = "No sabes fabricar: ". */
+    public static volatile String lockEncabezado = "";
 
     public static int salud(String id) {
         return salud.getOrDefault(id, 0);

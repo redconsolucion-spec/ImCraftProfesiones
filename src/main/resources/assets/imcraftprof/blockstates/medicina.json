@@ -1,0 +1,88 @@
+{
+ "variants": {
+  "estado=0,facing=north,lado=false": {
+   "model": "imcraftprof:block/mesas/medicina_0",
+   "y": 0
+  },
+  "estado=0,facing=north,lado=true": {
+   "model": "imcraftprof:block/mesas/vacio"
+  },
+  "estado=0,facing=east,lado=false": {
+   "model": "imcraftprof:block/mesas/medicina_0",
+   "y": 90
+  },
+  "estado=0,facing=east,lado=true": {
+   "model": "imcraftprof:block/mesas/vacio"
+  },
+  "estado=0,facing=south,lado=false": {
+   "model": "imcraftprof:block/mesas/medicina_0",
+   "y": 180
+  },
+  "estado=0,facing=south,lado=true": {
+   "model": "imcraftprof:block/mesas/vacio"
+  },
+  "estado=0,facing=west,lado=false": {
+   "model": "imcraftprof:block/mesas/medicina_0",
+   "y": 270
+  },
+  "estado=0,facing=west,lado=true": {
+   "model": "imcraftprof:block/mesas/vacio"
+  },
+  "estado=1,facing=north,lado=false": {
+   "model": "imcraftprof:block/mesas/medicina_1",
+   "y": 0
+  },
+  "estado=1,facing=north,lado=true": {
+   "model": "imcraftprof:block/mesas/vacio"
+  },
+  "estado=1,facing=east,lado=false": {
+   "model": "imcraftprof:block/mesas/medicina_1",
+   "y": 90
+  },
+  "estado=1,facing=east,lado=true": {
+   "model": "imcraftprof:block/mesas/vacio"
+  },
+  "estado=1,facing=south,lado=false": {
+   "model": "imcraftprof:block/mesas/medicina_1",
+   "y": 180
+  },
+  "estado=1,facing=south,lado=true": {
+   "model": "imcraftprof:block/mesas/vacio"
+  },
+  "estado=1,facing=west,lado=false": {
+   "model": "imcraftprof:block/mesas/medicina_1",
+   "y": 270
+  },
+  "estado=1,facing=west,lado=true": {
+   "model": "imcraftprof:block/mesas/vacio"
+  },
+  "estado=2,facing=north,lado=false": {
+   "model": "imcraftprof:block/mesas/medicina_2",
+   "y": 0
+  },
+  "estado=2,facing=north,lado=true": {
+   "model": "imcraftprof:block/mesas/vacio"
+  },
+  "estado=2,facing=east,lado=false": {
+   "model": "imcraftprof:block/mesas/medicina_2",
+   "y": 90
+  },
+  "estado=2,facing=east,lado=true": {
+   "model": "imcraftprof:block/mesas/vacio"
+  },
+  "estado=2,facing=south,lado=false": {
+   "model": "imcraftprof:block/mesas/medicina_2",
+   "y": 180
+  },
+  "estado=2,facing=south,lado=true": {
+   "model": "imcraftprof:block/mesas/vacio"
+  },
+  "estado=2,facing=west,lado=false": {
+   "model": "imcraftprof:block/mesas/medicina_2",
+   "y": 270
+  },
+  "estado=2,facing=west,lado=true": {
+   "model": "imcraftprof:block/mesas/vacio"
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "SSS",
+  "WMW"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:string"
+  },
+  "W": {
+   "item": "minecraft:white_wool"
+  },
+  "M": {
+   "item": "imcraftprof:mesa_trabajo"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:costura",
+  "count": 1
+ }
+}

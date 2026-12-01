@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "I I",
+  "PMP"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "P": {
+   "tag": "minecraft:planks"
+  },
+  "M": {
+   "item": "imcraftprof:mesa_trabajo"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:banco_carpintero",
+  "count": 1
+ }
+}

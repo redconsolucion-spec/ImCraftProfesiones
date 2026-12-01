@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:brick"
+  },
+  {
+   "item": "minecraft:brick"
+  },
+  {
+   "item": "minecraft:clay_ball"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:ladrillo_refractario",
+  "count": 2
+ }
+}

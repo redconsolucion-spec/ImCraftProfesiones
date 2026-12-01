@@ -212,6 +212,32 @@ public final class ModBlocks {
     }
 
     /** Llamar desde el constructor del mod para que se registren junto con los objetos. */
+    // ------------------------------------------------------------------ mesas de trabajo propias (data/Mesas)
+
+    public static final java.util.Map<String, RegistryObject<Block>> MESAS = new java.util.LinkedHashMap<>();
+    public static final java.util.List<RegistryObject<Item>> MESA_ITEMS = new java.util.ArrayList<>();
+
+    static {
+        for (com.imcraft.profesiones.data.Mesas.Mesa m : com.imcraft.profesiones.data.Mesas.MESAS) {
+            boolean metal = m.peligrosa() && !m.id().equals("cocina");
+            RegistryObject<Block> b = BLOCKS.register(m.id(), () -> new com.imcraft.profesiones.block.mesa.MesaBlock(m,
+                    BlockBehaviour.Properties.of().mapColor(metal ? MapColor.METAL : MapColor.WOOD)
+                            .strength(metal ? 3f : 2f, 6f).sound(metal ? SoundType.METAL : SoundType.WOOD).noOcclusion()
+                            .lightLevel(st -> m.id().equals("fragua") && !st.getValue(com.imcraft.profesiones.block.mesa.MesaBlock.LADO) ? 9 : 0)));
+            MESAS.put(m.id(), b);
+            MESA_ITEMS.add(ModItems.ITEMS.register(m.id(), () -> new BlockItem(b.get(), new Item.Properties())));
+        }
+    }
+
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<com.imcraft.profesiones.block.mesa.MesaBlockEntity>> MESA_BE =
+            BLOCK_ENTITIES.register("mesa", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.mesa.MesaBlockEntity::new,
+                    MESAS.values().stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
+
+    public static final RegistryObject<net.minecraft.world.inventory.MenuType<com.imcraft.profesiones.block.mesa.MesaMenu>> MESA_MENU =
+            MENUS.register("mesa", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(
+                    com.imcraft.profesiones.block.mesa.MesaMenu::client));
+
     public static void init() {}
 
     private ModBlocks() {}

@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "IGI",
+  "PMP"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "G": {
+   "item": "minecraft:gunpowder"
+  },
+  "P": {
+   "tag": "minecraft:planks"
+  },
+  "M": {
+   "item": "imcraftprof:mesa_trabajo"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:banco_municion",
+  "count": 1
+ }
+}

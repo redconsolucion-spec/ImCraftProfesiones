@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "ICI",
+  "RMR"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "C": {
+   "item": "minecraft:chest"
+  },
+  "R": {
+   "item": "minecraft:red_dye"
+  },
+  "M": {
+   "item": "imcraftprof:mesa_trabajo"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:taller_mecanico",
+  "count": 1
+ }
+}

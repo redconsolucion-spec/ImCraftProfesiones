@@ -130,6 +130,11 @@ public final class KitConfig {
         public double riesgo_dias_para_bajar = 3.0;
         /** Multiplica la probabilidad de lastimarse (0.5 = la mitad). */
         public double riesgo_multiplicador = 1.0;
+
+        /** Mesas propias: cada cosa se hace en su mesa ("mesas_recetas"); lo demás a mano ("a_mano") o en la mesa de trabajo. */
+        public boolean mesas_activas = true;
+        /** Multiplica lo que se ensucian y desgastan las mesas con cada uso. */
+        public double mesas_suciedad_multiplicador = 1.0;
         /** Al morir: se pierden las habilidades. */
         public boolean morir_pierde_habilidades = true;
         /** Al morir: se vuelve a elegir profesión y rasgos (como un personaje nuevo de PZ). */
@@ -363,7 +368,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 5;
+    public static final int AJUSTES_VERSION = 6;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -400,6 +405,10 @@ public final class KitConfig {
         public List<ZombieOutfit> ropa_zombies = new ArrayList<>();
         public List<RecipeRule> recetas_bloqueadas = new ArrayList<>();
         public List<RiesgoRule> riesgos_trabajo = new ArrayList<>();
+        /** Qué se hace en cada mesa (id de la mesa -> objetos). La mesa de trabajo hace lo que no es de ninguna. */
+        public Map<String, List<String>> mesas_recetas = new LinkedHashMap<>();
+        /** Lo que se hace a mano en el inventario (y en cualquier mesa). */
+        public List<String> a_mano = new ArrayList<>();
     }
 
     // ------------------------------------------------------------ carga
@@ -466,6 +475,11 @@ public final class KitConfig {
             // 4.1.0: el diario recupera 75 % sano; riesgos de trabajo
             if (a.diario_porcentaje == 1.0) a.diario_porcentaje = 0.75;
             if (d.riesgos_trabajo == null || d.riesgos_trabajo.isEmpty()) d.riesgos_trabajo = riesgosPorDefecto();
+        }
+        if (v < 6) {
+            // 4.2.0: mesas propias
+            if (d.mesas_recetas == null || d.mesas_recetas.isEmpty()) d.mesas_recetas = mesasPorDefecto();
+            if (d.a_mano == null || d.a_mano.isEmpty()) d.a_mano = new ArrayList<>(com.imcraft.profesiones.data.Mesas.A_MANO_DEFECTO);
         }
         d.version_ajustes = AJUSTES_VERSION;
         ImcraftProfesiones.LOGGER.info("[ImCraft] Ajustes actualizados a la versión {}", AJUSTES_VERSION);
@@ -692,7 +706,17 @@ public final class KitConfig {
         d.recetas_bloqueadas.add(rule("Mesas de armas de TaCZ", "armas", "punteria", 5,
                 "tacz:gun_smith_table", "tacz:workbench_a", "tacz:workbench_b", "tacz:workbench_c"));
         d.riesgos_trabajo = riesgosPorDefecto();
+        d.mesas_recetas = mesasPorDefecto();
+        d.a_mano = new ArrayList<>(com.imcraft.profesiones.data.Mesas.A_MANO_DEFECTO);
         return d;
+    }
+
+    public static Map<String, List<String>> mesasPorDefecto() {
+        Map<String, List<String>> out = new LinkedHashMap<>();
+        for (com.imcraft.profesiones.data.Mesas.Mesa m : com.imcraft.profesiones.data.Mesas.MESAS) {
+            out.put(m.id(), new ArrayList<>(m.recetas()));
+        }
+        return out;
     }
 
     // ------------------------------------------------------------ riesgos de trabajo por defecto

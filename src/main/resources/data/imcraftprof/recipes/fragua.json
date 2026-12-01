@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "BBB",
+  "BFB",
+  "III"
+ ],
+ "key": {
+  "B": {
+   "item": "minecraft:bricks"
+  },
+  "F": {
+   "item": "minecraft:furnace"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:fragua",
+  "count": 1
+ }
+}

@@ -1,0 +1,54 @@
+package com.imcraft.profesiones.server;
+
+import com.imcraft.profesiones.block.mesa.MesaMenu;
+import com.imcraft.profesiones.config.KitConfig;
+import com.imcraft.profesiones.data.Mesas;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.InventoryMenu;
+import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
+import java.util.Map;
+
+/** En qué mesa se hace cada cosa. */
+public final class MesaReglas {
+
+    public static boolean activas() {
+        return KitConfig.settings().mesas_activas;
+    }
+
+    private static List<String> recetas(Mesas.Mesa m) {
+        Map<String, List<String>> conf = KitConfig.get().mesas_recetas;
+        List<String> l = conf != null ? conf.get(m.id()) : null;
+        return l != null ? l : m.recetas();
+    }
+
+    public static boolean aMano(ItemStack stack) {
+        List<String> l = KitConfig.get().a_mano;
+        if (l == null || l.isEmpty()) l = Mesas.A_MANO_DEFECTO;
+        for (String p : l) if (RecipeLock.matches(p, stack)) return true;
+        return false;
+    }
+
+    /** La mesa donde se hace (la mesa de trabajo si no es de ninguna otra). */
+    public static Mesas.Mesa mesaPara(ItemStack stack) {
+        for (Mesas.Mesa m : Mesas.MESAS) {
+            if (m.id().equals("mesa_trabajo")) continue;
+            for (String p : recetas(m)) if (!p.equals("*") && RecipeLock.matches(p, stack)) return m;
+        }
+        return Mesas.get("mesa_trabajo");
+    }
+
+    /** null si este objeto se puede hacer en esta ventana; si no, la mesa donde se hace. */
+    @Nullable
+    public static Mesas.Mesa noAqui(AbstractContainerMenu menu, ItemStack stack) {
+        if (!activas() || stack.isEmpty() || aMano(stack)) return null;
+        Mesas.Mesa necesaria = mesaPara(stack);
+        if (menu instanceof InventoryMenu) return necesaria;
+        String aqui = menu instanceof MesaMenu mm ? mm.mesa : "mesa_trabajo";
+        return necesaria.id().equals(aqui) ? null : necesaria;
+    }
+
+    private MesaReglas() {}
+}

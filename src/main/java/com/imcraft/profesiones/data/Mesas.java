@@ -1,0 +1,155 @@
+package com.imcraft.profesiones.data;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/** Mesas de trabajo propias (parte 2 de riesgos). Sin clases de cliente. */
+public final class Mesas {
+
+    /** "a mano": lo que se hace en el crafteo 2x2 del inventario. */
+    public static final String A_MANO = "a_mano";
+
+    /** Un daño del accidente: tipo de padecimiento y qué protección lo baja un escalón. */
+    public record Golpe(String tipo, List<String> proteccion) {}
+
+    /**
+     * @param id           id del bloque ("fragua")
+     * @param nombre       nombre en español
+     * @param ancho        1 o 2 bloques
+     * @param peligrosa    las peligrosas se ensucian más rápido y sus accidentes pegan más
+     * @param limpiadores  objetos que la limpian bien (el trapo limpia poco cualquier mesa)
+     * @param repuesto     objeto que repara el desgaste
+     * @param accidente    lo que pasa
+     * @param efecto       "fuego", "explosion", "chispa" o "nada"
+     * @param golpes       padecimientos del accidente
+     * @param recetas      objetos que se hacen aquí (patrones como en recetas_bloqueadas)
+     */
+    public record Mesa(String id, String nombre, int ancho, boolean peligrosa, List<String> limpiadores, String repuesto,
+                       String accidente, String efecto, List<Golpe> golpes, List<String> recetas) {}
+
+    private static final List<String> VISTA = List.of("imcraftprof:gafas_seguridad", "imcraftprof:gafas_soldador",
+            "imcraftprof:careta_soldar", "imcraftprof:careta_esmerilar");
+    private static final List<String> GUANTES = List.of("imcraftprof:guantes_cuero", "imcraftprof:guantes_nitrilo");
+    private static final List<String> CASCO = List.of("imcraftprof:casco_minero", "#forge:armors/helmets");
+    private static final List<String> AIRE = List.of("imcraftprof:respirador", "imcraftprof:cubrebocas");
+
+    private static Golpe g(String tipo, List<String> prot) {
+        return new Golpe(tipo, prot);
+    }
+
+    private static Golpe g(String tipo, String... prot) {
+        return new Golpe(tipo, List.of(prot));
+    }
+
+    /** En este orden se busca a qué mesa pertenece cada objeto; la mesa de trabajo hace todo lo que no es de otra. */
+    public static final List<Mesa> MESAS = List.of(
+            new Mesa("taller_mecanico", "Taller mecánico", 2, true,
+                    List.of("imcraftprof:solvente"), "imcraftprof:refacciones",
+                    "¡Se prendió la gasolina derramada!", "explosion",
+                    List.of(g("piel", "imcraftprof:mandil_cuero", "imcraftprof:guantes_nitrilo"), g("oidos", "imcraftprof:orejeras"), g("cabeza", CASCO)),
+                    List.of("vehicle_restored:*_engine", "vehicle_restored:*_wheel", "vehicle_restored:jerry_can",
+                            "vehicle_restored:workstation", "vehicle_restored:advanced_workshop", "vehicle_restored:fluid_*",
+                            "vehicle_restored:fuel_*", "vehicle_restored:wrench", "vehicle_restored:hammer")),
+            new Mesa("soldadura", "Soldadura", 1, true,
+                    List.of("imcraftprof:cepillo_alambre", "imcraftprof:solvente"), "imcraftprof:boquilla",
+                    "¡Un cable pelado te dio una descarga y un flamazo!", "chispa",
+                    List.of(g("ojos", VISTA), g("manos", GUANTES), g("cabeza", CASCO)),
+                    List.of("vehicle_restored:*", "minecraft:minecart", "minecraft:*_minecart", "minecraft:rail",
+                            "minecraft:powered_rail", "minecraft:detector_rail", "minecraft:activator_rail")),
+            new Mesa("fragua", "Fragua y yunque", 2, true,
+                    List.of("imcraftprof:cepillo_alambre"), "imcraftprof:ladrillo_refractario",
+                    "¡Reventó la escoria y te salpicó metal al rojo!", "fuego",
+                    List.of(g("manos", "imcraftprof:guantes_cuero"), g("ojos", VISTA), g("piel", "imcraftprof:mandil_cuero")),
+                    List.of("minecraft:iron_pickaxe", "minecraft:iron_axe", "minecraft:iron_shovel", "minecraft:iron_hoe",
+                            "minecraft:iron_sword", "minecraft:iron_helmet", "minecraft:iron_chestplate", "minecraft:iron_leggings",
+                            "minecraft:iron_boots", "minecraft:golden_*", "minecraft:diamond_pickaxe", "minecraft:diamond_axe",
+                            "minecraft:diamond_shovel", "minecraft:diamond_hoe", "minecraft:diamond_sword", "minecraft:diamond_helmet",
+                            "minecraft:diamond_chestplate", "minecraft:diamond_leggings", "minecraft:diamond_boots",
+                            "minecraft:netherite_*", "minecraft:chainmail_*", "minecraft:anvil", "minecraft:iron_bars",
+                            "minecraft:iron_door", "minecraft:iron_trapdoor", "minecraft:chain", "minecraft:bucket",
+                            "minecraft:shears", "minecraft:cauldron", "minecraft:smithing_table", "minecraft:blast_furnace",
+                            "minecraft:lantern", "minecraft:soul_lantern", "minecraft:flint_and_steel", "mcore:steel_*",
+                            "mcore:titanium_*", "imcraftprof:careta_soldar", "imcraftprof:casco_minero", "imcraftprof:dedal")),
+            new Mesa("banco_municion", "Banco de munición", 1, true,
+                    List.of("imcraftprof:cepillo_alambre", "imcraftprof:trapo"), "imcraftprof:resortes",
+                    "¡Se detonó un cartucho en la prensa!", "explosion",
+                    List.of(g("oidos", "imcraftprof:orejeras"), g("ojos", VISTA), g("manos", "imcraftprof:guantes_cuero")),
+                    List.of("minecraft:tnt", "minecraft:tnt_minecart", "minecraft:fire_charge", "minecraft:end_crystal",
+                            "minecraft:firework_rocket", "minecraft:firework_star", "minecraft:bow", "minecraft:crossbow",
+                            "minecraft:arrow", "minecraft:spectral_arrow", "minecraft:tipped_arrow", "tacz:*")),
+            new Mesa("banco_electronica", "Banco de electrónica", 1, false,
+                    List.of("imcraftprof:solvente"), "imcraftprof:cables",
+                    "¡Corto circuito! Te saltó una chispa.", "chispa",
+                    List.of(g("manos", GUANTES), g("ojos", VISTA)),
+                    List.of("minecraft:repeater", "minecraft:comparator", "minecraft:piston", "minecraft:sticky_piston",
+                            "minecraft:observer", "minecraft:daylight_detector", "minecraft:redstone_lamp", "minecraft:dispenser",
+                            "minecraft:dropper", "minecraft:hopper", "minecraft:redstone_torch", "minecraft:target",
+                            "minecraft:lever", "minecraft:tripwire_hook", "minecraft:note_block", "minecraft:jukebox",
+                            "minecraft:clock", "minecraft:compass", "minecraft:recovery_compass", "minecraft:redstone_block",
+                            "minecraft:sculk_sensor", "minecraft:calibrated_sculk_sensor")),
+            new Mesa("cocina", "Cocina", 1, true,
+                    List.of("imcraftprof:jabon", "imcraftprof:trapo"), "imcraftprof:quemador",
+                    "¡Se prendió la grasa de la estufa!", "fuego",
+                    List.of(g("manos", "imcraftprof:manopla", "imcraftprof:guantes_cuero"), g("pulmones", AIRE),
+                            g("piel", "imcraftprof:delantal_cocina", "imcraftprof:mandil_cuero")),
+                    List.of("minecraft:cake", "minecraft:pumpkin_pie", "minecraft:cookie", "minecraft:golden_carrot",
+                            "minecraft:golden_apple", "minecraft:rabbit_stew", "minecraft:mushroom_stew", "minecraft:beetroot_soup",
+                            "minecraft:suspicious_stew", "minecraft:bread", "minecraft:honey_bottle", "minecraft:sugar",
+                            "minecraft:smoker", "minecraft:campfire", "minecraft:soul_campfire")),
+            new Mesa("costura", "Costura", 1, false,
+                    List.of("imcraftprof:trapo"), "imcraftprof:agujas_maquina",
+                    "¡Se rompió la aguja de la máquina!", "nada",
+                    List.of(g("dedos", "imcraftprof:dedal", "imcraftprof:guantes_cuero")),
+                    List.of("imcraftprof:ropa_*", "#minecraft:wool", "#minecraft:wool_carpets", "#minecraft:banners",
+                            "#minecraft:beds", "minecraft:leather_*", "minecraft:bundle", "minecraft:loom", "minecraft:painting",
+                            "minecraft:item_frame", "imcraftprof:guantes_*", "imcraftprof:mandil_cuero",
+                            "imcraftprof:delantal_cocina", "imcraftprof:bata", "imcraftprof:gorro_cocina", "imcraftprof:manopla",
+                            "imcraftprof:orejeras", "sophisticatedbackpacks:*")),
+            new Mesa("medicina", "Medicina", 1, false,
+                    List.of("imcraftprof:jabon", "imcraftprof:solvente"), "imcraftprof:instrumental",
+                    "¡Te picaste con instrumental sucio!", "nada",
+                    List.of(g("infeccion", "imcraftprof:guantes_latex"), g("intoxicacion", AIRE)),
+                    List.of("firstaid:*", "minecraft:fermented_spider_eye", "minecraft:glistering_melon_slice",
+                            "minecraft:brewing_stand", "minecraft:glass_bottle")),
+            new Mesa("banco_carpintero", "Banco de carpintero", 2, false,
+                    List.of("imcraftprof:trapo", "imcraftprof:cepillo_alambre"), "imcraftprof:hoja_sierra",
+                    "¡La tabla salió disparada de la sierra!", "nada",
+                    List.of(g("dedos", "imcraftprof:guantes_cuero"), g("ojos", VISTA)),
+                    List.of("#minecraft:wooden_stairs", "#minecraft:wooden_slabs", "#minecraft:wooden_doors",
+                            "#minecraft:wooden_trapdoors", "#minecraft:wooden_fences", "#minecraft:fence_gates",
+                            "#minecraft:signs", "#minecraft:hanging_signs", "#minecraft:boats", "minecraft:ladder",
+                            "minecraft:chest", "minecraft:trapped_chest", "minecraft:barrel", "minecraft:bookshelf",
+                            "minecraft:chiseled_bookshelf", "minecraft:lectern", "minecraft:composter", "minecraft:bowl",
+                            "minecraft:scaffolding", "minecraft:fletching_table", "minecraft:cartography_table",
+                            "minecraft:armor_stand", "imcraftprof:mesa_trabajo")),
+            new Mesa("mesa_trabajo", "Mesa de trabajo", 1, false,
+                    List.of("imcraftprof:trapo"), "imcraftprof:hoja_sierra",
+                    "¡Se te zafó el clavo y te dio en la mano!", "nada",
+                    List.of(g("manos", "imcraftprof:guantes_cuero"), g("ojos", VISTA)),
+                    List.of("*")));
+
+    /** Lo de sentido común: se hace a mano (inventario) o en cualquier mesa. */
+    public static final List<String> A_MANO_DEFECTO = List.of("#minecraft:planks", "minecraft:stick", "minecraft:torch",
+            "minecraft:soul_torch", "#minecraft:buttons", "minecraft:*_dye", "minecraft:bone_meal", "minecraft:paper",
+            "minecraft:wheat", "minecraft:*_nugget", "minecraft:crafting_table", "imcraftprof:mesa_trabajo",
+            "imcraftprof:trapo", "imcraftprof:cubrebocas", "imcraftprof:aguja", "minecraft:string", "minecraft:white_wool",
+            "minecraft:snowball", "minecraft:melon_seeds", "minecraft:pumpkin_seeds", "minecraft:book",
+            "minecraft:writable_book", "minecraft:map", "minecraft:flower_banner_pattern",
+            // limpieza y repuestos: a mano, para poder arreglar la mesa aunque sea la única
+            "imcraftprof:cepillo_alambre", "imcraftprof:jabon", "imcraftprof:solvente", "imcraftprof:hoja_sierra",
+            "imcraftprof:ladrillo_refractario", "imcraftprof:boquilla", "imcraftprof:refacciones", "imcraftprof:quemador",
+            "imcraftprof:instrumental", "imcraftprof:cables", "imcraftprof:resortes", "imcraftprof:agujas_maquina");
+
+    private static final Map<String, Mesa> BY_ID = new LinkedHashMap<>();
+
+    static {
+        for (Mesa m : MESAS) BY_ID.put(m.id(), m);
+    }
+
+    public static Mesa get(String id) {
+        return BY_ID.get(id);
+    }
+
+    private Mesas() {}
+}
