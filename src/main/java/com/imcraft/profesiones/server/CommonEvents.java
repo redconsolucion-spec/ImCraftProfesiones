@@ -109,6 +109,8 @@ public final class CommonEvents {
                         .requires(src -> src.hasPermission(2))
                         .executes(ctx -> {
                             String error = KitConfig.reload();
+                            String errDes = com.imcraft.profesiones.data.Desguace.reload();
+                            if (error == null && errDes != null) error = "desguace: " + errDes;
                             if (error != null) {
                                 ctx.getSource().sendFailure(Component.literal("Error en imcraftprof-kits.json: " + error));
                                 return 0;

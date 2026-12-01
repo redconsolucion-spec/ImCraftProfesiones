@@ -50,6 +50,7 @@ public final class ModItems {
     /** Moldes. Clave: "espada_barro", "espada_metal"... */
     public static final Map<String, RegistryObject<Item>> MOLDES = new LinkedHashMap<>();
     public static RegistryObject<Item> ESCORIA, ATIZADOR, CLAVOS, REMACHES, VARILLA_DELGADA, ELECTRODOS, FUNDENTE;
+    public static RegistryObject<Item> CHATARRA, ALAMBRE_COBRE, DESARMADOR, CIZALLA, SOPLETE;
     public static RegistryObject<Item> TANQUE_VACIO, TANQUE_OXIGENO, TANQUE_ACETILENO, TANQUE_GAS, CARBURO;
 
     /** Medicinas para los padecimientos. Clave: id. */
@@ -82,6 +83,11 @@ public final class ModItems {
         TANQUE_ACETILENO = ITEMS.register("tanque_acetileno", () -> new TanqueItem("acetileno", new Item.Properties()));
         TANQUE_GAS = ITEMS.register("tanque_gas", () -> new TanqueItem("gas", new Item.Properties()));
         CARBURO = ITEMS.register("carburo_calcio", () -> new Item(new Item.Properties()));
+        CHATARRA = ITEMS.register("chatarra", () -> new Item(new Item.Properties()));
+        ALAMBRE_COBRE = ITEMS.register("alambre_cobre", () -> new Item(new Item.Properties()));
+        DESARMADOR = ITEMS.register("desarmador", () -> new HerramientaDesarmeItem("Aparatos, lámparas y electrónica", new Item.Properties().durability(160)));
+        CIZALLA = ITEMS.register("cizalla", () -> new HerramientaDesarmeItem("Rejas, lockers, láminas y lo de metal", new Item.Properties().durability(220)));
+        SOPLETE = ITEMS.register("soplete", () -> new HerramientaDesarmeItem("Corta lo grueso: cajas fuertes, yunques, máquinas. Gasta oxígeno y acetileno", new Item.Properties().durability(300)));
         FUNDENTE = ITEMS.register("fundente", () -> new Item(new Item.Properties()));
         ATIZADOR = ITEMS.register("atizador", () -> new LimpiezaItem(LimpiezaItem.Modo.LIMPIAR, false, new Item.Properties().durability(64)));
         for (com.imcraft.profesiones.data.Tratamientos.Medicina m : com.imcraft.profesiones.data.Tratamientos.MEDICINAS) {

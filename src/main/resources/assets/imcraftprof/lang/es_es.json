@@ -323,5 +323,10 @@
  "item.imcraftprof.tanque_oxigeno": "Tanque de oxígeno",
  "item.imcraftprof.tanque_acetileno": "Tanque de acetileno",
  "item.imcraftprof.tanque_gas": "Tanque de gas LP",
- "item.imcraftprof.carburo_calcio": "Carburo de calcio"
+ "item.imcraftprof.carburo_calcio": "Carburo de calcio",
+ "item.imcraftprof.chatarra": "Chatarra",
+ "item.imcraftprof.alambre_cobre": "Alambre de cobre",
+ "item.imcraftprof.desarmador": "Desarmador",
+ "item.imcraftprof.cizalla": "Cizalla",
+ "item.imcraftprof.soplete": "Soplete de corte"
 }

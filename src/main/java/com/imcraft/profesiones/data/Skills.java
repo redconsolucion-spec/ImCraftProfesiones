@@ -57,6 +57,10 @@ public final class Skills {
             new Skill("costura", "Costura", "Rasgar y parchar ropa", "+6% reparación al parchar",
                     (s, l) -> s.repair += 0.06 * l),
             new Skill("herreria", "Herrería", "Fundir, vaciar y ensamblar en la fragua", "Mejor calidad al forjar",
+                    (s, l) -> { }),
+            new Skill("mecanica", "Mecánica", "Desarmar aparatos y máquinas (luego, autos)", "+5% de sacar una pieza más al desarmar",
+                    (s, l) -> { }),
+            new Skill("carpinteria", "Carpintería", "Desarmar muebles de madera", "+5% de sacar una pieza más al desarmar",
                     (s, l) -> { })
     );
 

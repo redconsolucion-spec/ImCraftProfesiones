@@ -43,6 +43,8 @@ public final class Fragua {
         mat("minecraft:iron_block", "hierro", 900, 4.5F);
         mat("minecraft:iron_bars", "hierro", 4, 0.1F);
         mat("minecraft:chain", "hierro", 11, 0.2F);
+        mat("imcraftprof:chatarra", "hierro", 25, 1.5F);
+        mat("imcraftprof:alambre_cobre", "cobre", 11, 0.2F);
         mat("mcore:steel_ingot", "acero", 100, 0.5F);
         mat("mcore:steel_nugget", "acero", 11, 0.1F);
         mat("mcore:steel_scrap", "acero", 50, 1.5F);
