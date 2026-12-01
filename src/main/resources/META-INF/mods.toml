@@ -30,6 +30,14 @@ description='''${mod_description}'''
     ordering="AFTER"
     side="BOTH"
 
+# Equipo de protección en espacios propios (5.14.1+1.20.1 o más nueva)
+[[dependencies.${mod_id}]]
+    modId="curios"
+    mandatory=true
+    versionRange="[5.10,)"
+    ordering="AFTER"
+    side="BOTH"
+
 # Cargamos después de Lost Cities y Modern Tweaks para que nuestros edificios entren a sus ciudades.
 [[dependencies.${mod_id}]]
     modId="lostcities"

@@ -90,6 +90,21 @@ public final class CommonEvents {
                 .executes(ctx -> info(ctx.getSource()))
                 .then(Commands.literal("elegir")
                         .executes(ctx -> choose(ctx.getSource())))
+                .then(Commands.literal("salud")
+                        .executes(ctx -> salud(ctx.getSource()))
+                        .then(Commands.literal("poner")
+                                .requires(src -> src.hasPermission(2))
+                                .then(Commands.argument("tipo", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                                com.imcraft.profesiones.data.Padecimientos.TIPOS.stream().map(t -> t.id()), b))
+                                        .then(Commands.argument("puntos", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 30))
+                                                .executes(ctx -> ponerSalud(ctx.getSource(), List.of(ctx.getSource().getPlayerOrException()),
+                                                        com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "tipo"),
+                                                        com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "puntos")))
+                                                .then(Commands.argument("jugadores", EntityArgument.players())
+                                                        .executes(ctx -> ponerSalud(ctx.getSource(), EntityArgument.getPlayers(ctx, "jugadores"),
+                                                                com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "tipo"),
+                                                                com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "puntos"))))))))
                 .then(Commands.literal("recargar")
                         .requires(src -> src.hasPermission(2))
                         .executes(ctx -> {
@@ -141,6 +156,34 @@ public final class CommonEvents {
         ServerPlayer p = src.getPlayerOrException();
         src.sendSuccess(() -> PlayerData.describe(p), false);
         return 1;
+    }
+
+    private static int salud(CommandSourceStack src) throws CommandSyntaxException {
+        ServerPlayer p = src.getPlayerOrException();
+        var msg = Component.literal("Padecimientos:").withStyle(ChatFormatting.GOLD);
+        boolean alguno = false;
+        for (var t : com.imcraft.profesiones.data.Padecimientos.TIPOS) {
+            int e = Salud.etapa(p, t.id());
+            int pts = Salud.puntos(p, t.id());
+            if (e == 0 && pts == 0) continue;
+            alguno = true;
+            ChatFormatting c = e >= 4 ? ChatFormatting.DARK_RED : e == 3 ? ChatFormatting.RED : e == 2 ? ChatFormatting.GOLD : ChatFormatting.YELLOW;
+            msg.append(Component.literal("\n  " + t.nombre() + ": " + com.imcraft.profesiones.data.Padecimientos.etapaNombre(e)
+                    + " (" + pts + " pts)").withStyle(c));
+        }
+        if (!alguno) msg.append(Component.literal(" estás sano.").withStyle(ChatFormatting.GREEN));
+        src.sendSuccess(() -> msg, false);
+        return 1;
+    }
+
+    private static int ponerSalud(CommandSourceStack src, Collection<ServerPlayer> players, String tipo, int puntos) {
+        if (com.imcraft.profesiones.data.Padecimientos.get(tipo) == null) {
+            src.sendFailure(Component.literal("Tipo desconocido: " + tipo));
+            return 0;
+        }
+        for (ServerPlayer p : players) Salud.fijar(p, tipo, puntos);
+        src.sendSuccess(() -> Component.literal(tipo + " = " + puntos + " puntos para " + players.size() + " jugador(es)."), true);
+        return players.size();
     }
 
     private static int choose(CommandSourceStack src) throws CommandSyntaxException {

@@ -1,0 +1,10 @@
+{
+  "order": 200,
+  "size": 1,
+  "icon": "imcraftprof:slot/imc_cabeza",
+  "add_cosmetic": false,
+  "render_toggle": false,
+  "validators": [
+    "curios:tag"
+  ]
+}

@@ -1,0 +1,198 @@
+{
+ "textures": {
+  "p": "imcraftprof:item/proteccion/paleta",
+  "particle": "imcraftprof:item/proteccion/paleta"
+ },
+ "render_type": "minecraft:cutout",
+ "elements": [
+  {
+   "from": [
+    7.4,
+    7.4,
+    7.4
+   ],
+   "to": [
+    8.6,
+    8.6,
+    8.6
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      15.25,
+      1.25,
+      15.75,
+      1.75
+     ],
+     "texture": "#p"
+    },
+    "south": {
+     "uv": [
+      15.25,
+      1.25,
+      15.75,
+      1.75
+     ],
+     "texture": "#p"
+    },
+    "east": {
+     "uv": [
+      15.25,
+      1.25,
+      15.75,
+      1.75
+     ],
+     "texture": "#p"
+    },
+    "west": {
+     "uv": [
+      15.25,
+      1.25,
+      15.75,
+      1.75
+     ],
+     "texture": "#p"
+    },
+    "up": {
+     "uv": [
+      15.25,
+      1.25,
+      15.75,
+      1.75
+     ],
+     "texture": "#p"
+    },
+    "down": {
+     "uv": [
+      15.25,
+      1.25,
+      15.75,
+      1.75
+     ],
+     "texture": "#p"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    20,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.4,
+    1.4,
+    1.4
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    2,
+    0
+   ],
+   "scale": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1.1199999999999999,
+    1.1199999999999999,
+    1.1199999999999999
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.77,
+    0.77,
+    0.77
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.77,
+    0.77,
+    0.77
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.84,
+    0.84,
+    0.84
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.84,
+    0.84,
+    0.84
+   ]
+  }
+ }
+}

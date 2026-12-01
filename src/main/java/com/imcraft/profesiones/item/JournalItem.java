@@ -1,8 +1,10 @@
 package com.imcraft.profesiones.item;
 
 import com.imcraft.profesiones.config.KitConfig;
+import com.imcraft.profesiones.data.Padecimientos;
 import com.imcraft.profesiones.data.Skills;
 import com.imcraft.profesiones.server.PlayerData;
+import com.imcraft.profesiones.server.Salud;
 import com.imcraft.profesiones.server.SkillData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
@@ -90,15 +92,46 @@ public class JournalItem extends Item {
         return stack;
     }
 
-    /** Anota en el diario lo mejor entre lo ya anotado y lo actual. */
+    /** Porcentaje que se recupera de lo anotado ahora, según cómo estás. */
+    private static double porcentajeAlEscribir(ServerPlayer player) {
+        KitConfig.Ajustes set = KitConfig.settings();
+        String peor = Salud.peorParaEscribir(player);
+        if (peor == null) return clamp(set.diario_porcentaje);
+        return clamp(Salud.severo(player, peor) ? set.diario_severo : set.diario_grave);
+    }
+
+    private static double clamp(double v) {
+        return Math.max(0, Math.min(1, v));
+    }
+
+    /** Diarios de antes de la 4.1: todo lo anotado se recupera al porcentaje de sano. */
+    private static CompoundTag recuperable(CompoundTag d) {
+        if (!d.contains("Recup")) {
+            CompoundTag skills = d.getCompound("Skills");
+            CompoundTag rec = new CompoundTag();
+            double pct = clamp(KitConfig.settings().diario_porcentaje);
+            for (String k : skills.getAllKeys()) rec.putDouble(k, skills.getDouble(k) * pct);
+            d.put("Recup", rec);
+        }
+        return d.getCompound("Recup");
+    }
+
+    /**
+     * Anota lo nuevo. Lo que ganaste desde la última vez se guarda al porcentaje de cómo estás ahora (sano 75 %,
+     * grave 40 %, severo 25 %); lo anotado antes no cambia, salvo que el padecimiento estropee hojas.
+     */
     private static void write(ItemStack stack, ServerPlayer player) {
         CompoundTag d = data(stack);
         d.putUUID("Owner", player.getUUID());
         d.putString("OwnerName", player.getGameProfile().getName());
         CompoundTag skills = d.getCompound("Skills");
+        CompoundTag rec = recuperable(d);
+        double pct = porcentajeAlEscribir(player);
         int improved = 0;
         for (var e : SkillData.xpMap(player).entrySet()) {
-            if (e.getValue() > skills.getDouble(e.getKey())) {
+            double old = skills.getDouble(e.getKey());
+            if (e.getValue() > old) {
+                rec.putDouble(e.getKey(), rec.getDouble(e.getKey()) + (e.getValue() - old) * pct);
                 skills.putDouble(e.getKey(), e.getValue());
                 improved++;
             }
@@ -114,13 +147,51 @@ public class JournalItem extends Item {
             if (!mags.contains(StringTag.valueOf(m))) mags.add(StringTag.valueOf(m));
         }
         d.put("Revistas", mags);
+
+        // Escribir enfermo: las hojas quedan mal y algunos padecimientos estropean hojas viejas
+        String peor = Salud.peorParaEscribir(player);
+        if (peor != null && improved > 0) {
+            Padecimientos.Tipo t = Padecimientos.get(peor);
+            ListTag marcas = d.getList("Marcas", Tag.TAG_STRING);
+            if (!marcas.contains(StringTag.valueOf(peor))) marcas.add(StringTag.valueOf(peor));
+            d.put("Marcas", marcas);
+            player.displayClientMessage(Component.literal("Escribes con " + t.nombre().toLowerCase() + ": " + t.diario()
+                    + ". Solo se va a entender el " + Math.round(pct * 100) + " %.").withStyle(ChatFormatting.GOLD), true);
+        } else {
+            player.displayClientMessage(Component.literal(improved > 0
+                    ? "Anotaste tu progreso en el diario."
+                    : "Tu diario ya estaba al día.").withStyle(ChatFormatting.GREEN), true);
+        }
+        estropear(player, rec);
         player.level().playSound(null, player.blockPosition(), SoundEvents.VILLAGER_WORK_CARTOGRAPHER, SoundSource.PLAYERS, 0.8F, 1.0F);
-        player.displayClientMessage(Component.literal(improved > 0
-                ? "Anotaste tu progreso en el diario."
-                : "Tu diario ya estaba al día.").withStyle(ChatFormatting.GREEN), true);
     }
 
-    /** Recupera lo anotado (según "diario_porcentaje" del config). */
+    /** Hojas viejas que se echan a perder: probabilidad (grave, severo) y cuánto se pierde de una habilidad. */
+    private static void estropear(ServerPlayer player, CompoundTag rec) {
+        estropear(player, rec, "manos", 0.15, 0.30, 0.10, "Te desesperas y arrancas una hoja buena.");
+        estropear(player, rec, "dedos", 0.15, 0.30, 0.10, "Se te resbala la pluma y rompes una hoja.");
+        estropear(player, rec, "ojos", 0.15, 0.30, 0.05, "Escribiste encima de lo anterior y lo tachaste.");
+        estropear(player, rec, "pulmones", 0.10, 0.25, 0.05, "Te da tos y manchas de sangre hojas viejas.");
+        estropear(player, rec, "intoxicacion", 0.10, 0.20, 0.10, "Te dan náuseas y vomitas sobre el diario.");
+    }
+
+    private static void estropear(ServerPlayer player, CompoundTag rec, String tipo, double probGrave, double probSevero,
+                                  double perdida, String mensaje) {
+        int e = Salud.etapa(player, tipo);
+        if (e < Padecimientos.GRAVE) return;
+        double prob = e >= Padecimientos.SEVERO ? probSevero : probGrave;
+        if (player.getRandom().nextDouble() >= prob) return;
+        java.util.List<String> con = new java.util.ArrayList<>();
+        for (String k : rec.getAllKeys()) if (rec.getDouble(k) > 0) con.add(k);
+        if (con.isEmpty()) return;
+        String k = con.get(player.getRandom().nextInt(con.size()));
+        rec.putDouble(k, rec.getDouble(k) * (1 - perdida));
+        Skills.Skill s = Skills.get(k);
+        player.sendSystemMessage(Component.literal(mensaje + " Perdiste parte de lo anotado de "
+                + (s != null ? s.name() : k) + ".").withStyle(ChatFormatting.RED));
+    }
+
+    /** Recupera lo anotado, cada parte a su porcentaje. */
     private static void read(ItemStack stack, ServerPlayer player) {
         CompoundTag d = stack.getTagElement("imcraft_diario");
         if (d == null) {
@@ -132,12 +203,11 @@ public class JournalItem extends Item {
             player.displayClientMessage(Component.literal("Primero elige tu profesión.").withStyle(ChatFormatting.YELLOW), true);
             return;
         }
-        double pct = Math.max(0, Math.min(1, KitConfig.settings().diario_porcentaje));
         Map<String, Double> xp = new HashMap<>(SkillData.xpMap(player));
-        CompoundTag skills = d.getCompound("Skills");
+        CompoundTag rec = recuperable(d);
         int recovered = 0;
-        for (String key : skills.getAllKeys()) {
-            double target = skills.getDouble(key) * pct;
+        for (String key : rec.getAllKeys()) {
+            double target = rec.getDouble(key);
             if (target > xp.getOrDefault(key, 0.0)) {
                 xp.put(key, target);
                 recovered++;
@@ -152,9 +222,27 @@ public class JournalItem extends Item {
         PlayerData.applyAttributes(player);
         PlayerData.sync(player);
         player.level().playSound(null, player.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6F, 1.2F);
+        String marcas = marcas(d);
+        if (!marcas.isEmpty()) {
+            player.sendSystemMessage(Component.literal("Muchas páginas tienen " + marcas + "; apenas entiendes una parte.")
+                    .withStyle(ChatFormatting.GRAY));
+        }
         player.displayClientMessage(Component.literal(recovered + books > 0
                 ? "Recuperaste tu progreso: " + recovered + " habilidades y " + books + " libros/revistas."
                 : "No hay nada nuevo que recuperar.").withStyle(ChatFormatting.GREEN), true);
+    }
+
+    /** "hojas manchadas de sangre y renglones chuecos". */
+    private static String marcas(CompoundTag d) {
+        ListTag l = d.getList("Marcas", Tag.TAG_STRING);
+        java.util.List<String> textos = new java.util.ArrayList<>();
+        for (int i = 0; i < l.size(); i++) {
+            Padecimientos.Tipo t = Padecimientos.get(l.getString(i));
+            if (t != null && !t.diario().isEmpty() && !textos.contains(t.diario())) textos.add(t.diario());
+        }
+        if (textos.isEmpty()) return "";
+        if (textos.size() == 1) return textos.get(0);
+        return String.join(", ", textos.subList(0, textos.size() - 1)) + " y " + textos.get(textos.size() - 1);
     }
 
     @Override
@@ -168,9 +256,14 @@ public class JournalItem extends Item {
             for (var skill : Skills.SKILLS) {
                 if (skills.contains(skill.id())) {
                     int lvl = Skills.level(skills.getDouble(skill.id()));
-                    if (lvl > 0) tooltip.add(Component.literal("  " + skill.name() + ": nivel " + lvl).withStyle(ChatFormatting.GRAY));
+                    CompoundTag rec = d.getCompound("Recup");
+                    int recLvl = d.contains("Recup") ? Skills.level(rec.getDouble(skill.id())) : -1;
+                    if (lvl > 0) tooltip.add(Component.literal("  " + skill.name() + ": nivel " + lvl
+                            + (recLvl >= 0 ? " (se entiende hasta el " + recLvl + ")" : "")).withStyle(ChatFormatting.GRAY));
                 }
             }
+            String m = marcas(d);
+            if (!m.isEmpty()) tooltip.add(Component.literal("  Tiene " + m).withStyle(ChatFormatting.DARK_RED));
             tooltip.add(Component.literal("  Libros anotados: " + d.getList("Books", Tag.TAG_STRING).size()).withStyle(ChatFormatting.GRAY));
             tooltip.add(Component.literal("  Revistas anotadas: " + d.getList("Revistas", Tag.TAG_STRING).size()).withStyle(ChatFormatting.GRAY));
         }

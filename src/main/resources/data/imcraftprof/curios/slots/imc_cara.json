@@ -1,0 +1,10 @@
+{
+  "order": 201,
+  "size": 1,
+  "icon": "imcraftprof:slot/imc_cara",
+  "add_cosmetic": false,
+  "render_toggle": false,
+  "validators": [
+    "curios:tag"
+  ]
+}

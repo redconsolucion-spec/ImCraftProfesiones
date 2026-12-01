@@ -115,8 +115,21 @@ public final class KitConfig {
         public boolean libros_se_gastan = false;
         /** Activa los bloqueos por nivel (minerales, armas, cosechas, pesca). */
         public boolean bloqueos_por_nivel = true;
-        /** Parte de la experiencia anotada que recupera el diario (1.0 = toda). */
-        public double diario_porcentaje = 1.0;
+        /** Parte de la experiencia anotada que recupera el diario si la escribiste sano (1.0 = toda). */
+        public double diario_porcentaje = 0.75;
+        /** Lo mismo si la escribiste con un padecimiento grave (manos, vista, tos, intoxicación...). */
+        public double diario_grave = 0.40;
+        /** Lo mismo si la escribiste con un padecimiento severo. */
+        public double diario_severo = 0.25;
+
+        /** Riesgos de trabajo: fabricar sin protección puede lastimarte ("riesgos_trabajo"). */
+        public boolean riesgos_activos = true;
+        /** Riesgos al picar, talar, caer, explosiones y sustos (además de fabricar). */
+        public boolean riesgos_actividades = true;
+        /** Días del juego sin exponerte para que un padecimiento baje 1 punto (el severo no se quita). */
+        public double riesgo_dias_para_bajar = 3.0;
+        /** Multiplica la probabilidad de lastimarse (0.5 = la mitad). */
+        public double riesgo_multiplicador = 1.0;
         /** Al morir: se pierden las habilidades. */
         public boolean morir_pierde_habilidades = true;
         /** Al morir: se vuelve a elegir profesión y rasgos (como un personaje nuevo de PZ). */
@@ -350,7 +363,31 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 4;
+    public static final int AJUSTES_VERSION = 5;
+
+    /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
+    public static final class Dano {
+        /** ojos, pulmones, manos, oidos, intoxicacion, infeccion, espalda, dedos, nervios, piel, cabeza, estres. */
+        public String tipo = "";
+        /** Probabilidad por cada vez que fabricas (0 a 1), sin protección y con la habilidad en 0. */
+        public double probabilidad = 0.1;
+        /** Puntos que suma al contador (leve 1, moderado 3, grave 6, severo 10). */
+        public int puntos = 1;
+        /** Objetos que lo evitan (basta uno puesto, en Curios o en la armadura). Acepta * y #tag. Vacío: no hay protección. */
+        public List<String> proteccion = new ArrayList<>();
+    }
+
+    /** Riesgos al fabricar un grupo de objetos. */
+    public static final class RiesgoRule {
+        public String nombre = "";
+        /** Objetos resultantes (igual que en recetas_bloqueadas). */
+        public List<String> objetos = new ArrayList<>();
+        /** Habilidad que baja la probabilidad (cada nivel -7 %, hasta -70 %). */
+        public String habilidad = "";
+        public List<Dano> danos = new ArrayList<>();
+        /** Con alguno de estos padecimientos en severo ya no puedes fabricarlo. */
+        public List<String> impide_severo = new ArrayList<>();
+    }
 
     public static final class Data {
         /** null = archivo de antes de la 3.0.0. */
@@ -362,6 +399,7 @@ public final class KitConfig {
         public Map<String, Kit> profesiones = new LinkedHashMap<>();
         public List<ZombieOutfit> ropa_zombies = new ArrayList<>();
         public List<RecipeRule> recetas_bloqueadas = new ArrayList<>();
+        public List<RiesgoRule> riesgos_trabajo = new ArrayList<>();
     }
 
     // ------------------------------------------------------------ carga
@@ -423,6 +461,11 @@ public final class KitConfig {
             // 3.1.1: 10 ciudades en el mapa y 4 opciones de inicio
             if (a.mapa_ciudades == 7) a.mapa_ciudades = 10;
             if (a.ciudades_inicio == 3) a.ciudades_inicio = 4;
+        }
+        if (v < 5) {
+            // 4.1.0: el diario recupera 75 % sano; riesgos de trabajo
+            if (a.diario_porcentaje == 1.0) a.diario_porcentaje = 0.75;
+            if (d.riesgos_trabajo == null || d.riesgos_trabajo.isEmpty()) d.riesgos_trabajo = riesgosPorDefecto();
         }
         d.version_ajustes = AJUSTES_VERSION;
         ImcraftProfesiones.LOGGER.info("[ImCraft] Ajustes actualizados a la versión {}", AJUSTES_VERSION);
@@ -648,6 +691,119 @@ public final class KitConfig {
                 "firstaid:adrenaline_injector", "firstaid:defibrillator"));
         d.recetas_bloqueadas.add(rule("Mesas de armas de TaCZ", "armas", "punteria", 5,
                 "tacz:gun_smith_table", "tacz:workbench_a", "tacz:workbench_b", "tacz:workbench_c"));
+        d.riesgos_trabajo = riesgosPorDefecto();
+        return d;
+    }
+
+    // ------------------------------------------------------------ riesgos de trabajo por defecto
+
+    private static final String[] VISTA = {"imcraftprof:gafas_seguridad", "imcraftprof:gafas_soldador",
+            "imcraftprof:careta_soldar", "imcraftprof:careta_esmerilar"};
+    private static final String[] AIRE = {"imcraftprof:respirador", "imcraftprof:cubrebocas"};
+
+    public static List<RiesgoRule> riesgosPorDefecto() {
+        List<RiesgoRule> out = new ArrayList<>();
+        RiesgoRule r;
+        r = riesgo("Herrería: hierro y acero", "mineria", List.of("ojos", "manos"),
+                "minecraft:iron_pickaxe", "minecraft:iron_axe", "minecraft:iron_shovel", "minecraft:iron_hoe",
+                "minecraft:iron_sword", "minecraft:iron_helmet", "minecraft:iron_chestplate", "minecraft:iron_leggings",
+                "minecraft:iron_boots", "minecraft:anvil", "minecraft:iron_bars", "minecraft:iron_door", "minecraft:chain",
+                "minecraft:bucket", "minecraft:shears", "mcore:steel_*");
+        r.danos.add(dano("manos", 0.15, 1, "imcraftprof:guantes_cuero"));
+        r.danos.add(dano("ojos", 0.08, 1, VISTA));
+        r.danos.add(dano("piel", 0.06, 1, "imcraftprof:mandil_cuero"));
+        r.danos.add(dano("pulmones", 0.05, 1, AIRE));
+        out.add(r);
+        r = riesgo("Herrería: diamante, netherita y titanio", "mineria", List.of("ojos", "manos", "nervios"),
+                "minecraft:diamond_*", "minecraft:netherite_*", "mcore:titanium_*");
+        r.danos.add(dano("manos", 0.20, 2, "imcraftprof:guantes_cuero"));
+        r.danos.add(dano("ojos", 0.12, 1, VISTA));
+        r.danos.add(dano("piel", 0.08, 1, "imcraftprof:mandil_cuero"));
+        r.danos.add(dano("pulmones", 0.06, 1, AIRE));
+        out.add(r);
+        r = riesgo("Explosivos", "", List.of("manos", "dedos", "nervios", "ojos"),
+                "minecraft:tnt", "minecraft:tnt_minecart", "minecraft:fire_charge", "minecraft:end_crystal", "minecraft:firework_rocket");
+        r.danos.add(dano("oidos", 0.20, 2, "imcraftprof:orejeras"));
+        r.danos.add(dano("ojos", 0.10, 1, VISTA));
+        r.danos.add(dano("manos", 0.10, 1, "imcraftprof:guantes_cuero", "imcraftprof:guantes_nitrilo"));
+        r.danos.add(dano("intoxicacion", 0.06, 1, "imcraftprof:respirador"));
+        r.danos.add(dano("cabeza", 0.03, 2));
+        out.add(r);
+        r = riesgo("Electrónica y soldadura de estaño", "", List.of("ojos", "nervios"),
+                "minecraft:repeater", "minecraft:comparator", "minecraft:piston", "minecraft:sticky_piston",
+                "minecraft:observer", "minecraft:daylight_detector", "minecraft:redstone_lamp", "minecraft:dispenser",
+                "minecraft:dropper", "minecraft:hopper", "minecraft:redstone_torch", "minecraft:target");
+        r.danos.add(dano("ojos", 0.06, 1, VISTA));
+        r.danos.add(dano("nervios", 0.06, 1, "imcraftprof:respirador"));
+        r.danos.add(dano("manos", 0.05, 1, "imcraftprof:guantes_cuero", "imcraftprof:guantes_nitrilo"));
+        out.add(r);
+        r = riesgo("Cocina", "cocina", List.of("intoxicacion", "infeccion"),
+                "minecraft:cake", "minecraft:pumpkin_pie", "minecraft:cookie", "minecraft:golden_carrot",
+                "minecraft:golden_apple", "minecraft:rabbit_stew", "minecraft:mushroom_stew", "minecraft:beetroot_soup",
+                "minecraft:bread", "minecraft:cooked_*", "minecraft:baked_potato", "minecraft:dried_kelp");
+        r.danos.add(dano("manos", 0.08, 1, "imcraftprof:manopla", "imcraftprof:guantes_cuero"));
+        r.danos.add(dano("piel", 0.04, 1, "imcraftprof:delantal_cocina", "imcraftprof:mandil_cuero"));
+        r.danos.add(dano("dedos", 0.03, 1, "imcraftprof:guantes_cuero"));
+        out.add(r);
+        r = riesgo("Ballestas, arcos y flechas", "punteria", List.of("dedos"),
+                "minecraft:crossbow", "minecraft:bow", "minecraft:spectral_arrow", "minecraft:arrow");
+        r.danos.add(dano("dedos", 0.06, 1, "imcraftprof:guantes_cuero"));
+        r.danos.add(dano("ojos", 0.03, 1, "imcraftprof:gafas_seguridad", "imcraftprof:careta_esmerilar"));
+        out.add(r);
+        r = riesgo("Mecánica: vehículos, gasolina y piezas", "", List.of("manos", "dedos"),
+                "minecraft:minecart", "minecraft:powered_rail", "minecraft:detector_rail", "minecraft:activator_rail",
+                "vehicle_restored:*");
+        r.danos.add(dano("intoxicacion", 0.08, 1, "imcraftprof:respirador"));
+        r.danos.add(dano("piel", 0.08, 1, "imcraftprof:guantes_nitrilo"));
+        r.danos.add(dano("dedos", 0.06, 1, "imcraftprof:guantes_cuero", "imcraftprof:guantes_nitrilo"));
+        r.danos.add(dano("espalda", 0.03, 1));
+        out.add(r);
+        r = riesgo("Medicina", "primeros_auxilios", List.of("infeccion", "nervios", "ojos"),
+                "firstaid:*", "minecraft:potion", "minecraft:splash_potion", "minecraft:fermented_spider_eye");
+        r.danos.add(dano("infeccion", 0.08, 1, "imcraftprof:guantes_latex"));
+        r.danos.add(dano("infeccion", 0.04, 1, "imcraftprof:bata", "imcraftprof:cubrebocas"));
+        r.danos.add(dano("intoxicacion", 0.05, 1, "imcraftprof:cubrebocas", "imcraftprof:respirador"));
+        out.add(r);
+        r = riesgo("Armas: mesas y piezas de TaCZ", "punteria", List.of("ojos", "dedos", "nervios"),
+                "tacz:*");
+        r.danos.add(dano("dedos", 0.06, 1, "imcraftprof:guantes_cuero"));
+        r.danos.add(dano("ojos", 0.06, 1, VISTA));
+        r.danos.add(dano("oidos", 0.03, 1, "imcraftprof:orejeras"));
+        r.danos.add(dano("nervios", 0.03, 1, "imcraftprof:respirador"));
+        out.add(r);
+        r = riesgo("Carpintería", "tala", List.of(),
+                "minecraft:*_door", "minecraft:*_trapdoor", "minecraft:*_fence", "minecraft:*_fence_gate",
+                "minecraft:chest", "minecraft:barrel", "minecraft:crafting_table", "minecraft:*_sign", "minecraft:ladder");
+        r.danos.add(dano("dedos", 0.03, 1, "imcraftprof:guantes_cuero"));
+        r.danos.add(dano("ojos", 0.02, 1, "imcraftprof:gafas_seguridad", "imcraftprof:careta_esmerilar"));
+        out.add(r);
+        r = riesgo("Fundir metales (horno)", "mineria", List.of(),
+                "minecraft:iron_ingot", "minecraft:gold_ingot", "minecraft:copper_ingot", "minecraft:netherite_scrap");
+        r.danos.add(dano("pulmones", 0.04, 1, AIRE));
+        r.danos.add(dano("manos", 0.04, 1, "imcraftprof:guantes_cuero", "imcraftprof:manopla"));
+        out.add(r);
+        r = riesgo("Costura (ropa del mod)", "costura", List.of("dedos", "ojos"),
+                "imcraftprof:ropa_*");
+        r.danos.add(dano("dedos", 0.08, 1, "imcraftprof:dedal"));
+        out.add(r);
+        return out;
+    }
+
+    private static RiesgoRule riesgo(String nombre, String habilidad, List<String> impide, String... objetos) {
+        RiesgoRule r = new RiesgoRule();
+        r.nombre = nombre;
+        r.habilidad = habilidad;
+        r.impide_severo.addAll(impide);
+        r.objetos.addAll(List.of(objetos));
+        return r;
+    }
+
+    private static Dano dano(String tipo, double prob, int puntos, String... proteccion) {
+        Dano d = new Dano();
+        d.tipo = tipo;
+        d.probabilidad = prob;
+        d.puntos = puntos;
+        d.proteccion.addAll(List.of(proteccion));
         return d;
     }
 

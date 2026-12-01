@@ -42,7 +42,13 @@ public final class ModItems {
     /** Clave: id del objeto de ropa ("ropa_bombero_torso"). */
     public static final Map<String, RegistryObject<Item>> OUTFIT_PIECES = new LinkedHashMap<>();
 
+    /** Equipo de protección (Curios). Clave: id ("guantes_cuero"). */
+    public static final Map<String, RegistryObject<Item>> PROTECCION = new LinkedHashMap<>();
+
     static {
+        for (com.imcraft.profesiones.data.Proteccion.Pieza pz : com.imcraft.profesiones.data.Proteccion.PIEZAS) {
+            PROTECCION.put(pz.id(), ITEMS.register(pz.id(), () -> new ProteccionItem(pz, new Item.Properties())));
+        }
         for (Book b : Books.all()) {
             Rarity rarity = b.volume <= 2 ? Rarity.COMMON : b.volume == 3 ? Rarity.UNCOMMON : b.volume == 4 ? Rarity.RARE : Rarity.EPIC;
             BOOKS.put(b.id, ITEMS.register("libro_" + b.id,

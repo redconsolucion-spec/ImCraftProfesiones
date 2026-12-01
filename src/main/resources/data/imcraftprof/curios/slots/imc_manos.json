@@ -1,0 +1,10 @@
+{
+  "order": 204,
+  "size": 2,
+  "icon": "imcraftprof:slot/imc_manos",
+  "add_cosmetic": false,
+  "render_toggle": false,
+  "validators": [
+    "curios:tag"
+  ]
+}

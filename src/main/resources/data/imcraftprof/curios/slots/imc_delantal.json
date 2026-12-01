@@ -1,0 +1,10 @@
+{
+  "order": 205,
+  "size": 1,
+  "icon": "imcraftprof:slot/imc_delantal",
+  "add_cosmetic": false,
+  "render_toggle": false,
+  "validators": [
+    "curios:tag"
+  ]
+}

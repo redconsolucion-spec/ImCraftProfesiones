@@ -65,6 +65,12 @@ public class NeedleItem extends Item {
     private static String problem(Player player, InteractionHand hand) {
         if (target(player, hand) == null) return "No tienes ropa dañada (en la otra mano o puesta).";
         if (player.getAbilities().instabuild) return null;
+        int sev = com.imcraft.profesiones.data.Padecimientos.SEVERO;
+        if (com.imcraft.profesiones.server.SaludEvents.etapa(player, "manos") >= sev
+                || com.imcraft.profesiones.server.SaludEvents.etapa(player, "dedos") >= sev
+                || com.imcraft.profesiones.server.SaludEvents.etapa(player, "ojos") >= sev) {
+            return "Con tus manos y tu vista así ya no puedes coser.";
+        }
         if (find(player, ModItems.TRAPO.get()).isEmpty()) return "Necesitas un trapo para el parche.";
         if (find(player, Items.STRING).isEmpty()) return "Necesitas hilo.";
         return null;
@@ -115,6 +121,12 @@ public class NeedleItem extends Item {
         stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
         if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
             com.imcraft.profesiones.server.SkillData.addXp(sp, "costura", 10);
+            // Coser sin dedal: te picas los dedos
+            if (com.imcraft.profesiones.server.Riesgos.activos()) {
+                com.imcraft.profesiones.server.Riesgos.tirar(sp, "dedos",
+                        0.08 * com.imcraft.profesiones.server.Riesgos.factorHabilidad(sp, "costura"), 1,
+                        java.util.List.of("imcraftprof:dedal"), "coser");
+            }
         }
 
         level.playSound(null, player.blockPosition(), SoundEvents.ARMOR_EQUIP_LEATHER, SoundSource.PLAYERS, 1.0F, 1.2F);

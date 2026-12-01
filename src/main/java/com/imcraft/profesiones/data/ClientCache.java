@@ -22,6 +22,15 @@ public final class ClientCache {
     public static volatile long lockUntil = 0;
     public static volatile com.imcraft.profesiones.network.DeathInfoPacket death = null;
     public static volatile Stats stats = Stats.EMPTY;
+    /** Etapa de cada padecimiento del jugador local (0 sano ... 4 severo). */
+    public static volatile java.util.Map<String, Integer> salud = new java.util.LinkedHashMap<>();
+    /** Encabezado del aviso de receta bloqueada ("No sabes fabricar" o "Ya no puedes fabricar"). */
+    public static volatile boolean lockImpedido = false;
+
+    public static int salud(String id) {
+        return salud.getOrDefault(id, 0);
+    }
+
     /** El servidor pidió abrir la pantalla de selección. */
     public static volatile boolean pendingOpen = false;
     /** Zonas de inicio que mandó el servidor junto con la orden de abrir la pantalla. */
@@ -44,6 +53,7 @@ public final class ClientCache {
         magazines = new ArrayList<>();
         stats = Stats.EMPTY;
         pendingOpen = false;
+        salud = new java.util.LinkedHashMap<>();
     }
 
     private ClientCache() {}

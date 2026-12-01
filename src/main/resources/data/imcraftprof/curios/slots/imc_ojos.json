@@ -1,0 +1,10 @@
+{
+  "order": 202,
+  "size": 1,
+  "icon": "imcraftprof:slot/imc_ojos",
+  "add_cosmetic": false,
+  "render_toggle": false,
+  "validators": [
+    "curios:tag"
+  ]
+}

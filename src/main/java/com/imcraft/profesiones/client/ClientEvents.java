@@ -64,6 +64,11 @@ public final class ClientEvents {
         lines.add(Component.literal("Zombies eliminados: " + info.zombies).withStyle(ChatFormatting.WHITE));
         if (!info.profession.isEmpty())
             lines.add(Component.literal("Eras " + info.profession).withStyle(ChatFormatting.GOLD));
+        if (!info.salud.isEmpty()) {
+            for (FormattedCharSequence l : font.split(Component.literal("Padecimientos: " + info.salud).withStyle(ChatFormatting.RED), 300)) {
+                lines.add(Component.literal(toPlain(l)).withStyle(ChatFormatting.RED));
+            }
+        }
         int boxW = 0;
         for (Component c : lines) boxW = Math.max(boxW, font.width(c));
         boxW += 20;
@@ -107,9 +112,11 @@ public final class ClientEvents {
         // Recuadro con el texto, arriba de la ventana (o abajo si no cabe)
         int boxW = Math.max(guiW, 240);
         List<FormattedCharSequence> lines = new ArrayList<>();
-        lines.addAll(font.split(Component.literal("No sabes fabricar: " + ClientCache.lockName)
+        boolean impedido = ClientCache.lockImpedido;
+        lines.addAll(font.split(Component.literal((impedido ? "Ya no puedes fabricar: " : "No sabes fabricar: ") + ClientCache.lockName)
                 .withStyle(ChatFormatting.GOLD), boxW - 12));
-        lines.addAll(font.split(Component.literal("Necesitas " + ClientCache.lockRequirement + ".")
+        lines.addAll(font.split(Component.literal(impedido ? ClientCache.lockRequirement
+                        : "Necesitas " + ClientCache.lockRequirement + ".")
                 .withStyle(ChatFormatting.WHITE), boxW - 12));
         int boxH = lines.size() * 10 + 8;
         int bx = left + guiW / 2 - boxW / 2;
@@ -124,6 +131,15 @@ public final class ClientEvents {
             g.drawString(font, lines.get(i), bx + 6, by + 5 + i * 10, 0xFFFFFFFF);
         }
         g.pose().popPose();
+    }
+
+    private static String toPlain(FormattedCharSequence seq) {
+        StringBuilder sb = new StringBuilder();
+        seq.accept((i, style, cp) -> {
+            sb.appendCodePoint(cp);
+            return true;
+        });
+        return sb.toString();
     }
 
     @SubscribeEvent

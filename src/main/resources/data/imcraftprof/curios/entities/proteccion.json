@@ -1,0 +1,13 @@
+{
+  "entities": [
+    "player"
+  ],
+  "slots": [
+    "imc_cabeza",
+    "imc_cara",
+    "imc_ojos",
+    "imc_oidos",
+    "imc_manos",
+    "imc_delantal"
+  ]
+}

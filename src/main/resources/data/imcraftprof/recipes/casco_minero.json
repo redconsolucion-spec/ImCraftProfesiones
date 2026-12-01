@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    " T ",
+    "YIY",
+    "I I"
+  ],
+  "key": {
+    "T": {
+      "item": "minecraft:torch"
+    },
+    "Y": {
+      "item": "minecraft:yellow_dye"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "item": "imcraftprof:casco_minero",
+    "count": 1
+  }
+}

@@ -142,6 +142,22 @@ public class CharacterScreen extends Screen {
             }
         }
 
+        MutableComponent salud = Component.literal("Salud: ").withStyle(ChatFormatting.GRAY);
+        boolean enfermo = false;
+        for (var t : com.imcraft.profesiones.data.Padecimientos.TIPOS) {
+            int e = ClientCache.salud(t.id());
+            if (e < com.imcraft.profesiones.data.Padecimientos.LEVE) continue;
+            if (enfermo) salud.append(Component.literal(", ").withStyle(ChatFormatting.GRAY));
+            ChatFormatting c = e >= 4 ? ChatFormatting.DARK_RED : e == 3 ? ChatFormatting.RED : e == 2 ? ChatFormatting.GOLD : ChatFormatting.YELLOW;
+            salud.append(Component.literal(t.nombre() + " (" + com.imcraft.profesiones.data.Padecimientos.etapaNombre(e) + ")").withStyle(c));
+            enfermo = true;
+        }
+        if (!enfermo) salud.append(Component.literal("sano").withStyle(ChatFormatting.GREEN));
+        for (FormattedCharSequence line : this.font.split(salud, w)) {
+            g.drawString(this.font, line, x, y, 0xFFFFFFFF);
+            y += 10;
+        }
+
         y += 4;
         int colW = (w - 8) / 2;
         int statsX = x + colW + 8;

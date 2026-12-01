@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "minecraft:red_wool"
+    },
+    {
+      "item": "imcraftprof:trapo"
+    },
+    {
+      "item": "imcraftprof:trapo"
+    }
+  ],
+  "result": {
+    "item": "imcraftprof:manopla",
+    "count": 1
+  }
+}

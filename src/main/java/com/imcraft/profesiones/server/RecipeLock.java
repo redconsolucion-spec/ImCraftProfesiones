@@ -128,7 +128,9 @@ public final class RecipeLock {
         if (stack.isEmpty()) return;
 
         KitConfig.RecipeRule rule = blocking(player, stack);
-        if (rule == null) return;
+        com.imcraft.profesiones.data.Padecimientos.Tipo impide = rule == null ? Riesgos.impide(player, stack) : null;
+        if (rule == null && impide == null) return;
+        String nombre = rule != null ? rule.nombre : Riesgos.regla(stack).nombre;
         result.setItem(0, ItemStack.EMPTY);
         menu.broadcastChanges();
 
@@ -137,7 +139,9 @@ public final class RecipeLock {
         Long last = LAST_HINT.get(player.getUUID());
         if (last == null || now - last >= 10) {
             LAST_HINT.put(player.getUUID(), now);
-            Network.sendTo(player, new LockHintPacket(rule.nombre, requirementText(rule)));
+            Network.sendTo(player, rule != null
+                    ? new LockHintPacket(nombre, requirementText(rule))
+                    : new LockHintPacket(nombre, impide.nombre() + " (severo): " + impide.severo(), true));
         }
     }
 
