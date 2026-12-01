@@ -209,25 +209,24 @@ jobs:
     steps:
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: 17}
-      - name: Vehicle Restored por dentro
+      - name: Recetas y modelos de Vehicle Restored
         run: |
           mkdir -p vr && cd vr
           curl -sfL -o vr.jar "https://www.cursemaven.com/curse/maven/vehicle-restored-1791462/9637150/vehicle-restored-1791462-9637150.jar"
           unzip -q -o vr.jar
-          E=com/mrcrayfish/vehicle/entity
-          for c in $E/VehicleEntity $E/PoweredVehicleEntity $E/LandVehicleEntity $E/VehicleProperties $E/Wheel $E/vehicle/SportsCarEntity com/mrcrayfish/vehicle/client/render/AbstractVehicleRenderer com/mrcrayfish/vehicle/client/render/EntityVehicleRenderer com/mrcrayfish/vehicle/client/render/AbstractPoweredRenderer com/mrcrayfish/vehicle/client/render/AbstractLandVehicleRenderer; do
-            echo "########## $c"; javap -p "$c.class" 2>&1 | head -150
-          done
-          echo "########## cuerpos: daño, interacción, choque, render"
-          for c in $E/VehicleEntity $E/PoweredVehicleEntity $E/LandVehicleEntity; do
-            for m in m_6469_ m_6096_ m_7334_ m_8119_ m_6043_ m_20258_ onVehicleCollide m_6074_ m_6123_ m_5841_; do
-              out=$(javap -p -c "$c.class" | awk -v m="$m" '$0 ~ m"\\(" && /\\(/ {p=1} p {print} p && /^$/ {exit}' | head -90)
-              [ -n "$out" ] && echo "=== $c.$m" && echo "$out"
-            done
-          done
-          echo "########## render (cuerpo)"
-          javap -p -c com/mrcrayfish/vehicle/client/render/AbstractVehicleRenderer.class | grep -E "invoke|public|protected" | head -120
-          echo "########## modelos y assets"
-          find assets -path "*models*" | grep -i -E "sports|body|door|wheel|window" | head -40
-          ls assets/*/models 2>/dev/null | head
-          find . -name "*.class" | grep -i -E "Damage|Health|Repair|Crash|Collide|Hurt" | head -30
+          echo "########## namespaces"; ls data assets
+          echo "########## recetas (archivos)"
+          find data -path "*recipe*" | sed 's|.*/recipes/||' | sort | head -200
+          echo "########## tipos de receta"
+          grep -rhoE '"type" *: *"[^"]+"' data/*/recipes 2>/dev/null | sort | uniq -c
+          echo "########## ejemplo de receta de vehículo"
+          for f in $(grep -rlE 'sports_car|off_roader' data/*/recipes 2>/dev/null | head -3); do echo "--- $f"; cat "$f"; echo; done
+          echo "########## clases de receta"
+          find . -name "*.class" | grep -i -E "recipe|workstation" | grep -v '\$' | head -30
+          javap -p com/mrcrayfish/vehicle/crafting/WorkstationRecipe.class 2>/dev/null | head -30
+          javap -p com/mrcrayfish/vehicle/crafting/WorkstationRecipes.class 2>/dev/null | head -30
+          echo "########## modelos de autos"
+          find assets -path "*models*" | grep -i -E "sports_car|off_roader|smart_car|mini_bus" | head -40
+          tar czf modelos.tgz $(find assets -path "*models*" | grep -i -E "sports_car|off_roader|smart_car|mini_bus|wheel" ) $(find assets -path "*textures*" | grep -i -E "vehicle|entity" | head -200) 2>/dev/null
+          ls -la modelos.tgz
+          echo "BASE64INICIO"; base64 -w 0 modelos.tgz; echo; echo "BASE64FIN"
