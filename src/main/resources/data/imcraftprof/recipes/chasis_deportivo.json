@@ -1,0 +1,22 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "tubo",
+   "metal": "acero",
+   "count": 10
+  },
+  {
+   "pieza": "placa",
+   "metal": "acero",
+   "count": 8
+  },
+  {
+   "item": "imcraftprof:electrodos",
+   "count": 32
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:chasis_deportivo"
+ }
+}

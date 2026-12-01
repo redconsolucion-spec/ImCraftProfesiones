@@ -1,0 +1,22 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "tubo",
+   "metal": "acero",
+   "count": 8
+  },
+  {
+   "pieza": "placa",
+   "metal": "acero",
+   "count": 6
+  },
+  {
+   "item": "imcraftprof:electrodos",
+   "count": 24
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:chasis_compacto"
+ }
+}

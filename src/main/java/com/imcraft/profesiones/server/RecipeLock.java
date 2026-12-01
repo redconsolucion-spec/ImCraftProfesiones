@@ -136,6 +136,12 @@ public final class RecipeLock {
             var be = com.imcraft.profesiones.block.mesa.MesaBlock.datos(player.level(), mm.pos);
             if (be != null) soldar = Soldar.problema(player, be, stack);
         }
+        if (otraMesa == null && rule == null && impide == null && soldar == null && stack.getItem() instanceof com.imcraft.profesiones.item.ChasisItem
+                && !player.getAbilities().instabuild
+                && (SkillData.level(player, "mecanica") < 10 || SkillData.level(player, "herreria") < 10)) {
+            soldar = "necesitas Mecánica 10 y Herrería 10 (tienes " + SkillData.level(player, "mecanica") + " y "
+                    + SkillData.level(player, "herreria") + ").";
+        }
         if (otraMesa == null && rule == null && impide == null && soldar == null) return;
         String nombre = otraMesa != null || soldar != null ? stack.getHoverName().getString()
                 : rule != null ? rule.nombre : Riesgos.regla(stack).nombre;
@@ -148,7 +154,8 @@ public final class RecipeLock {
         if (last == null || now - last >= 10) {
             LAST_HINT.put(player.getUUID(), now);
             if (soldar != null) {
-                Network.sendTo(player, new LockHintPacket(stack.getHoverName().getString(), soldar, "No puedes soldar: "));
+                Network.sendTo(player, new LockHintPacket(stack.getHoverName().getString(), soldar,
+                        stack.getItem() instanceof com.imcraft.profesiones.item.ChasisItem ? "Todavía no: " : "No puedes soldar: "));
             } else Network.sendTo(player, otraMesa != null
                     ? new LockHintPacket(nombre, "Se hace en: " + otraMesa.nombre() + ".", "Aquí no se hace: ")
                     : rule != null

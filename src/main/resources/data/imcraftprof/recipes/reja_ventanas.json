@@ -1,0 +1,22 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "varilla",
+   "metal": "acero",
+   "count": 12
+  },
+  {
+   "pieza": "tubo",
+   "metal": "acero",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:electrodos",
+   "count": 8
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:reja_ventanas"
+ }
+}

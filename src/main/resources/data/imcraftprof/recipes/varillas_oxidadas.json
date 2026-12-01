@@ -1,0 +1,20 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "varilla",
+   "count": 8
+  },
+  {
+   "pieza": "placa",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:remaches",
+   "count": 12
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:varillas_oxidadas"
+ }
+}

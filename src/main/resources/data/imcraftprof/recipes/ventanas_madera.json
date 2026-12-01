@@ -1,0 +1,20 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "tag": "minecraft:planks",
+   "count": 6
+  },
+  {
+   "item": "minecraft:stick",
+   "count": 4
+  },
+  {
+   "item": "imcraftprof:clavos",
+   "count": 24
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:ventanas_madera"
+ }
+}

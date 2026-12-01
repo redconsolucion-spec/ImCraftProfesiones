@@ -1,0 +1,16 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "count": 8
+  },
+  {
+   "item": "imcraftprof:remaches",
+   "count": 48
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:costados_lamina"
+ }
+}

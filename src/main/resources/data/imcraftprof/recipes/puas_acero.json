@@ -1,0 +1,22 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "pua",
+   "metal": "acero",
+   "count": 12
+  },
+  {
+   "pieza": "placa",
+   "metal": "acero",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:electrodos",
+   "count": 6
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:puas_acero"
+ }
+}

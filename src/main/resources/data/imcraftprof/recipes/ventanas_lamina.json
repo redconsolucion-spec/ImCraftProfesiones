@@ -1,0 +1,20 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "count": 4
+  },
+  {
+   "pieza": "varilla",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:remaches",
+   "count": 24
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:ventanas_lamina"
+ }
+}

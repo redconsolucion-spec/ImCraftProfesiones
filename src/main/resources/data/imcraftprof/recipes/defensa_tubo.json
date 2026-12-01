@@ -1,0 +1,26 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "tubo",
+   "metal": "acero",
+   "count": 4
+  },
+  {
+   "pieza": "placa",
+   "metal": "acero",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:remaches",
+   "count": 8
+  },
+  {
+   "item": "imcraftprof:electrodos",
+   "count": 8
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:defensa_tubo"
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "type": "vehicle_restored:workstation",
+ "vehicle": "vehicle_restored:sports_car",
+ "materials": [
+  {
+   "item": "imcraftprof:chasis_deportivo",
+   "count": 1
+  },
+  {
+   "tag": "forge:ingots/iron",
+   "count": 128
+  },
+  {
+   "item": "minecraft:black_wool",
+   "count": 8
+  },
+  {
+   "tag": "forge:glass_panes",
+   "count": 8
+  },
+  {
+   "item": "minecraft:redstone",
+   "count": 16
+  },
+  {
+   "item": "vehicle_restored:panel",
+   "count": 28
+  }
+ ]
+}

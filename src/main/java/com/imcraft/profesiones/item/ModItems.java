@@ -50,6 +50,8 @@ public final class ModItems {
     /** Moldes. Clave: "espada_barro", "espada_metal"... */
     public static final Map<String, RegistryObject<Item>> MOLDES = new LinkedHashMap<>();
     public static RegistryObject<Item> ESCORIA, ATIZADOR, CLAVOS, REMACHES, VARILLA_DELGADA, ELECTRODOS, FUNDENTE;
+    public static final Map<String, RegistryObject<Item>> REFUERZOS = new LinkedHashMap<>();
+    public static final Map<String, RegistryObject<Item>> CHASIS = new LinkedHashMap<>();
     public static RegistryObject<Item> CHATARRA, ALAMBRE_COBRE, DESARMADOR, CIZALLA, SOPLETE;
     public static RegistryObject<Item> TANQUE_VACIO, TANQUE_OXIGENO, TANQUE_ACETILENO, TANQUE_GAS, CARBURO;
 
@@ -83,6 +85,13 @@ public final class ModItems {
         TANQUE_ACETILENO = ITEMS.register("tanque_acetileno", () -> new TanqueItem("acetileno", new Item.Properties()));
         TANQUE_GAS = ITEMS.register("tanque_gas", () -> new TanqueItem("gas", new Item.Properties()));
         CARBURO = ITEMS.register("carburo_calcio", () -> new Item(new Item.Properties()));
+        for (com.imcraft.profesiones.data.Refuerzos.Pieza pz : com.imcraft.profesiones.data.Refuerzos.PIEZAS.values()) {
+            REFUERZOS.put(pz.id(), ITEMS.register(pz.id(), () -> new RefuerzoItem(pz, new Item.Properties())));
+        }
+        CHASIS.put("chasis_compacto", ITEMS.register("chasis_compacto", () -> new ChasisItem("8 tubos + 6 placas + 24 electrodos", new Item.Properties())));
+        CHASIS.put("chasis_deportivo", ITEMS.register("chasis_deportivo", () -> new ChasisItem("10 tubos + 8 placas + 32 electrodos", new Item.Properties())));
+        CHASIS.put("chasis_todoterreno", ITEMS.register("chasis_todoterreno", () -> new ChasisItem("14 tubos + 10 placas + 40 electrodos", new Item.Properties())));
+        CHASIS.put("chasis_minibus", ITEMS.register("chasis_minibus", () -> new ChasisItem("20 tubos + 16 placas + 56 electrodos", new Item.Properties())));
         CHATARRA = ITEMS.register("chatarra", () -> new Item(new Item.Properties()));
         ALAMBRE_COBRE = ITEMS.register("alambre_cobre", () -> new Item(new Item.Properties()));
         DESARMADOR = ITEMS.register("desarmador", () -> new HerramientaDesarmeItem("Aparatos, lámparas y electrónica", new Item.Properties().durability(160)));

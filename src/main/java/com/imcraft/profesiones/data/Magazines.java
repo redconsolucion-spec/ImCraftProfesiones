@@ -19,7 +19,9 @@ public final class Magazines {
             new Magazine("caza", "Revista de caza", "Ballestas y flechas especiales"),
             new Magazine("mecanica", "Mecánica automotriz", "Vagonetas, rieles y piezas de vehículos"),
             new Magazine("medicina", "Manual de medicina", "Medicinas e inyecciones de First Aid"),
-            new Magazine("armas", "Revista de armas", "Mesas para fabricar armas y munición de TaCZ")
+            new Magazine("armas", "Revista de armas", "Mesas para fabricar armas y munición de TaCZ"),
+            new Magazine("refuerzos_1", "Reforzando tu nave I", "Refuerzos improvisados para autos: madera y lámina"),
+            new Magazine("refuerzos_2", "Reforzando tu nave II", "Refuerzos de acero para autos: reja, placas, tubo, púas y pala en V")
     );
 
     public static Magazine get(String id) {

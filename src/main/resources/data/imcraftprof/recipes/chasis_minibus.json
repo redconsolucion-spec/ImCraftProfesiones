@@ -1,0 +1,22 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "tubo",
+   "metal": "acero",
+   "count": 20
+  },
+  {
+   "pieza": "placa",
+   "metal": "acero",
+   "count": 16
+  },
+  {
+   "item": "imcraftprof:electrodos",
+   "count": 56
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:chasis_minibus"
+ }
+}

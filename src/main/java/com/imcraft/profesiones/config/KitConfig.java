@@ -246,6 +246,8 @@ public final class KitConfig {
         public int base_zombies = 8;
         /** Terreno plano (ríos, mar, árboles y cuevas) en mundos nuevos. Requiere reiniciar el juego. */
         public boolean terreno_plano = true;
+        /** Los autos grandes de Vehicle Restored piden un chasis (Mecánica 10 y Herrería 10) en la mesa de vehículos. */
+        public boolean chasis_autos = true;
         /** Sin océanos (todo tierra; ríos y lagos sí). Mundos nuevos; requiere reiniciar el juego. */
         public boolean terreno_sin_mar = true;
         /**
@@ -370,7 +372,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 10;
+    public static final int AJUSTES_VERSION = 11;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -515,6 +517,25 @@ public final class KitConfig {
                 }
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:fundente")) d.a_mano.add("imcraftprof:fundente");
+        }
+        if (v < 11) {
+            // 4.8.0-4.9.0: herramientas de desguace, refuerzos de autos y chasis
+            if (d.mesas_recetas != null) {
+                java.util.function.BiConsumer<String, List<String>> poner = (mesa, pats) -> {
+                    List<String> l = d.mesas_recetas.computeIfAbsent(mesa, k -> new ArrayList<>());
+                    for (int i = pats.size() - 1; i >= 0; i--) if (!l.contains(pats.get(i))) l.add(0, pats.get(i));
+                };
+                poner.accept("fragua", List.of("imcraftprof:desarmador", "imcraftprof:cizalla"));
+                poner.accept("soldadura", List.of("imcraftprof:soplete", "imcraftprof:ventanas_lamina", "imcraftprof:costados_lamina",
+                        "imcraftprof:defensa_lamina", "imcraftprof:varillas_oxidadas", "imcraftprof:reja_ventanas", "imcraftprof:placas_acero",
+                        "imcraftprof:defensa_tubo", "imcraftprof:puas_acero", "imcraftprof:pala_v"));
+                poner.accept("banco_carpintero", List.of("imcraftprof:ventanas_madera", "imcraftprof:costados_madera",
+                        "imcraftprof:defensa_vigas", "imcraftprof:estacas"));
+                poner.accept("taller_mecanico", List.of("imcraftprof:chasis_*"));
+            }
+            if (d.recetas_bloqueadas != null && d.recetas_bloqueadas.stream().noneMatch(r -> "refuerzos_1".equals(r.revista))) {
+                d.recetas_bloqueadas.addAll(reglasRefuerzos());
+            }
         }
         if (v < 9) {
             // 4.5.0: moldes de metal en la soldadura
@@ -726,6 +747,7 @@ public final class KitConfig {
         for (ZombieOutfit z : d.ropa_zombies) if (z.tipo.isEmpty()) z.tipo = "uniforme";
 
         // Recetas bloqueadas (como las revistas de PZ)
+        d.recetas_bloqueadas.addAll(reglasRefuerzos());
         d.recetas_bloqueadas.add(rule("Herramientas, armas y armadura de hierro", "herreria", "mineria", 3,
                 "minecraft:iron_pickaxe", "minecraft:iron_axe", "minecraft:iron_shovel", "minecraft:iron_hoe",
                 "minecraft:iron_sword", "minecraft:iron_helmet", "minecraft:iron_chestplate",
@@ -919,6 +941,17 @@ public final class KitConfig {
     private static void know(Map<String, Kit> p, String profession, String... magazines) {
         Kit k = p.get(profession);
         if (k != null) k.revistas.addAll(List.of(magazines));
+    }
+
+    /** Refuerzos de autos: revista «Reforzando tu nave» o la habilidad. */
+    private static List<RecipeRule> reglasRefuerzos() {
+        return List.of(
+                rule("Refuerzos de madera para autos", "refuerzos_1", "carpinteria", 3, "imcraftprof:ventanas_madera",
+                        "imcraftprof:costados_madera", "imcraftprof:defensa_vigas", "imcraftprof:estacas"),
+                rule("Refuerzos de lámina para autos", "refuerzos_1", "mecanica", 3, "imcraftprof:ventanas_lamina",
+                        "imcraftprof:costados_lamina", "imcraftprof:defensa_lamina", "imcraftprof:varillas_oxidadas"),
+                rule("Refuerzos de acero para autos", "refuerzos_2", "mecanica", 6, "imcraftprof:reja_ventanas",
+                        "imcraftprof:placas_acero", "imcraftprof:defensa_tubo", "imcraftprof:puas_acero", "imcraftprof:pala_v"));
     }
 
     private static RecipeRule rule(String name, String magazine, String skill, int level, String... items) {

@@ -1,0 +1,30 @@
+{
+ "type": "vehicle_restored:workstation",
+ "vehicle": "vehicle_restored:mini_bus",
+ "materials": [
+  {
+   "item": "imcraftprof:chasis_minibus",
+   "count": 1
+  },
+  {
+   "tag": "forge:ingots/iron",
+   "count": 128
+  },
+  {
+   "item": "minecraft:gray_wool",
+   "count": 5
+  },
+  {
+   "tag": "forge:glass_panes",
+   "count": 9
+  },
+  {
+   "item": "minecraft:redstone",
+   "count": 12
+  },
+  {
+   "item": "vehicle_restored:panel",
+   "count": 16
+  }
+ ]
+}

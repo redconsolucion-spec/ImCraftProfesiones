@@ -1,0 +1,24 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "minecraft:stick",
+   "count": 12
+  },
+  {
+   "tag": "minecraft:planks",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:clavos",
+   "count": 16
+  },
+  {
+   "item": "minecraft:string",
+   "count": 4
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:estacas"
+ }
+}

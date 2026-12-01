@@ -27,6 +27,7 @@ public class ImcraftProfesiones {
         com.imcraft.profesiones.block.ModBlocks.BLOCK_ENTITIES.register(modBus);
         com.imcraft.profesiones.block.ModBlocks.MENUS.register(modBus);
         ModItems.ITEMS.register(modBus);
+        com.imcraft.profesiones.server.CantidadesRecipe.SERIALIZER.getId(); // registra "con_cantidades"
         com.imcraft.profesiones.server.EnsambleRecipe.SERIALIZERS.register(modBus);
         com.imcraft.profesiones.server.ZoneLoot.SERIALIZERS.register(modBus);
         modBus.addListener(this::addToCreativeTabs);
@@ -66,6 +67,8 @@ public class ImcraftProfesiones {
             event.accept(ModItems.DESARMADOR);
             event.accept(ModItems.CIZALLA);
             event.accept(ModItems.SOPLETE);
+            ModItems.REFUERZOS.values().forEach(event::accept);
+            ModItems.CHASIS.values().forEach(event::accept);
             for (var magazine : ModItems.MAGAZINES.values()) {
                 event.accept(magazine);
             }

@@ -1,0 +1,21 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "metal": "acero",
+   "count": 8
+  },
+  {
+   "item": "imcraftprof:remaches",
+   "count": 32
+  },
+  {
+   "item": "imcraftprof:electrodos",
+   "count": 4
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:placas_acero"
+ }
+}

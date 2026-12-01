@@ -1,0 +1,22 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "tubo",
+   "metal": "acero",
+   "count": 14
+  },
+  {
+   "pieza": "placa",
+   "metal": "acero",
+   "count": 10
+  },
+  {
+   "item": "imcraftprof:electrodos",
+   "count": 40
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:chasis_todoterreno"
+ }
+}
