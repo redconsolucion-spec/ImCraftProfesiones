@@ -9,6 +9,7 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -105,11 +106,31 @@ public final class CommonEvents {
                                                         .executes(ctx -> ponerSalud(ctx.getSource(), EntityArgument.getPlayers(ctx, "jugadores"),
                                                                 com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "tipo"),
                                                                 com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "puntos"))))))))
+                .then(Commands.literal("temas")
+                        .executes(ctx -> {
+                            ServerPlayer sp = ctx.getSource().getPlayerOrException();
+                            sp.sendSystemMessage(Component.literal("Lo que sabes hacer:").withStyle(ChatFormatting.GOLD));
+                            for (String s : Conocimiento.resumen(sp)) sp.sendSystemMessage(Component.literal(" · " + s));
+                            return 1;
+                        }))
+                .then(Commands.literal("tema")
+                        .executes(ctx -> {
+                            ServerPlayer sp = ctx.getSource().getPlayerOrException();
+                            ItemStack st = sp.getMainHandItem();
+                            String tema = com.imcraft.profesiones.data.Temas.de(st);
+                            double f = Conocimiento.falla(sp, tema);
+                            sp.sendSystemMessage(Component.literal(st.getHoverName().getString() + " → " + Conocimiento.nombre(tema)
+                                    + (f <= 0 ? " (lo dominas)" : " (" + Math.round(f * 100) + " % de que te salga mal)")));
+                            return 1;
+                        }))
                 .then(Commands.literal("recargar")
                         .requires(src -> src.hasPermission(2))
                         .executes(ctx -> {
                             String error = KitConfig.reload();
                             String errDes = com.imcraft.profesiones.data.Desguace.reload();
+                            String errTem = com.imcraft.profesiones.data.Temas.reload();
+                            if (errDes == null && errTem != null) errDes = errTem;
+                            com.imcraft.profesiones.server.Conocimiento.reporte(ctx.getSource().getServer());
                             if (error == null && errDes != null) error = "desguace: " + errDes;
                             if (error != null) {
                                 ctx.getSource().sendFailure(Component.literal("Error en imcraftprof-kits.json: " + error));

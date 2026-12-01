@@ -60,7 +60,13 @@ public final class Skills {
                     (s, l) -> { }),
             new Skill("mecanica", "Mecánica", "Desarmar aparatos y máquinas (luego, autos)", "+5% de sacar una pieza más al desarmar",
                     (s, l) -> { }),
-            new Skill("carpinteria", "Carpintería", "Desarmar muebles de madera", "+5% de sacar una pieza más al desarmar",
+            new Skill("carpinteria", "Carpintería", "Hacer y desarmar muebles de madera", "+5% de sacar una pieza más al desarmar",
+                    (s, l) -> { }),
+            new Skill("albanileria", "Albañilería", "Hacer bloques de construcción: ladrillo, piedra, vidrio, concreto",
+                    "Aprendes más rápido a construir", (s, l) -> { }),
+            new Skill("electronica", "Electrónica", "Hacer mecanismos; fabricar y reparar generadores", "Aprendes más rápido la electrónica",
+                    (s, l) -> { }),
+            new Skill("quimica", "Química", "Preparar pociones, químicos y medicamentos", "Aprendes más rápido la química",
                     (s, l) -> { })
     );
 

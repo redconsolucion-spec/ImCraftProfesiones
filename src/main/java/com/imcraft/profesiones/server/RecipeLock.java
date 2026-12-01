@@ -142,7 +142,19 @@ public final class RecipeLock {
             soldar = "necesitas Mecánica 10 y Herrería 10 (tienes " + SkillData.level(player, "mecanica") + " y "
                     + SkillData.level(player, "herreria") + ").";
         }
-        if (otraMesa == null && rule == null && impide == null && soldar == null) return;
+        if (otraMesa == null && rule == null && impide == null && soldar == null) {
+            // No está bloqueada, pero si no sabes bien el tema, avisa (sin quitar el resultado)
+            String aviso = Conocimiento.aviso(player, stack);
+            if (aviso != null) {
+                long now = player.level().getGameTime();
+                Long last = LAST_HINT.get(player.getUUID());
+                if (last == null || now - last >= 10) {
+                    LAST_HINT.put(player.getUUID(), now);
+                    Network.sendTo(player, new LockHintPacket(stack.getHoverName().getString(), aviso, "Sin saber bien: "));
+                }
+            }
+            return;
+        }
         String nombre = otraMesa != null || soldar != null ? stack.getHoverName().getString()
                 : rule != null ? rule.nombre : Riesgos.regla(stack).nombre;
         result.setItem(0, ItemStack.EMPTY);

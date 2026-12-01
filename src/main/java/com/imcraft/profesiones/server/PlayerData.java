@@ -169,6 +169,7 @@ public final class PlayerData {
         CompoundTag t = tag(p);
         if (set.morir_pierde_libros) t.remove("books");
         if (set.morir_pierde_recetas) t.remove("revistas");
+        if (set.morir_pierde_recetas || set.morir_elige_profesion) t.remove("temas");
         if (set.morir_elige_profesion) {
             t.putBoolean("chosen", false);
             t.putString("profession", "");
