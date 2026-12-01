@@ -40,9 +40,11 @@ def lerp(c, t):
     return tuple(round(c[i] + (SUCIO[i] - c[i]) * t) for i in range(3))
 
 
-def cajas(fun, estado):
+def cajas(fun, estado, q='todas'):
+    """q='todas': todo; None: solo lo que no reemplaza ninguna mejora; 0/1/2: solo lo que quita esa mejora."""
     out = []
     for b in fun():
+        if q != 'todas' and b.get('q') != q: continue
         k = b['k']
         if k == 'sucio' and estado < 1: continue
         if k == 'roto' and estado < 2: continue
@@ -60,6 +62,10 @@ def main():
         for e in range(3):
             for a, b, c, luz in cajas(funs[i], e):
                 todas.setdefault(c, len(todas))
+    from mejoras_en_mesa import COLOCACION, cajas as _cm
+    for i in IDS:
+        for j in range(3):
+            for b in _cm(i, j): todas.setdefault(hexrgb(b['c']), len(todas))
     assert len(todas) <= 256, len(todas)
     pal = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
     for c, n in todas.items(): pal.putpixel((n % 16, n // 16), (*c, 255))
@@ -67,32 +73,54 @@ def main():
     pal.save(os.path.join(A, 'textures', 'block', 'mesas', 'paleta.png'))
     TEX = 'imcraftprof:block/mesas/paleta'
 
+    from mejoras_en_mesa import cajas as cajas_mejora
+
+    def elementos(lista):
+        elems = []
+        for a, b, c, luz in lista:
+            n = todas[c]
+            u, v = n % 16, n // 16
+            fr = [round(max(-16, min(32, t)), 3) for t in a]
+            to = [round(max(-16, min(32, t)), 3) for t in b]
+            for k in range(3):
+                if to[k] - fr[k] < 0.01: to[k] = fr[k] + 0.01
+            cara = {'uv': [u + 0.25, v + 0.25, u + 0.75, v + 0.75], 'texture': '#p'}
+            if luz: cara['forge_data'] = {'block_light': 15, 'sky_light': 15}
+            el = {'from': fr, 'to': to, 'faces': {f: dict(cara) for f in ('north', 'south', 'east', 'west', 'up', 'down')}}
+            if luz: el['shade'] = False
+            elems.append(el)
+        return elems
+
+    def modelo(nombre, lista):
+        w(os.path.join(A, 'models', 'block', 'mesas', nombre + '.json'),
+          {'textures': {'p': TEX, 'particle': TEX}, 'ambientocclusion': False, 'elements': elementos(lista)})
+
+    def mej(i_mesa, j):
+        return [(b['a'], b['b'], hexrgb(b['c']), b['k'] == 'luz') for b in cajas_mejora(i_mesa, j)]
+
     for i in IDS:
+        partes = []
         for e in range(3):
-            elems = []
-            for a, b, c, luz in cajas(funs[i], e):
-                n = todas[c]
-                u, v = n % 16, n // 16
-                fr = [round(max(-16, min(32, t)), 3) for t in a]
-                to = [round(max(-16, min(32, t)), 3) for t in b]
-                for k in range(3):
-                    if to[k] - fr[k] < 0.01: to[k] = fr[k] + 0.01
-                cara = {'uv': [u + 0.25, v + 0.25, u + 0.75, v + 0.75], 'texture': '#p'}
-                if luz: cara['forge_data'] = {'block_light': 15, 'sky_light': 15}
-                el = {'from': fr, 'to': to, 'faces': {f: dict(cara) for f in ('north', 'south', 'east', 'west', 'up', 'down')}}
-                if luz: el['shade'] = False
-                elems.append(el)
-            w(os.path.join(A, 'models', 'block', 'mesas', f'{i}_{e}.json'),
-              {'textures': {'p': TEX, 'particle': TEX}, 'ambientocclusion': False, 'elements': elems})
-        # blockstate
-        var = {}
-        for e in range(3):
-            for f, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
-                var[f'estado={e},facing={f},lado=false'] = {'model': f'imcraftprof:block/mesas/{i}_{e}', 'y': y}
-                var[f'estado={e},facing={f},lado=true'] = {'model': 'imcraftprof:block/mesas/vacio'}
-        w(os.path.join(A, 'blockstates', f'{i}.json'), {'variants': var})
+            modelo(f'{i}_{e}', cajas(funs[i], e, None))
+            for q in range(3):
+                l = cajas(funs[i], e, q)
+                if l: modelo(f'{i}_{e}_sin{q}', l)
+        modelo(f'{i}_item', cajas(funs[i], 0))
+        for j in range(3): modelo(f'{i}_m{j}', mej(i, j))
+        # blockstate por partes: la mesa, lo que quitan las mejoras (si no están) y las mejoras puestas
+        for f, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
+            for e in range(3):
+                partes.append({'when': {'facing': f, 'lado': 'false', 'estado': str(e)}, 'apply': {'model': f'imcraftprof:block/mesas/{i}_{e}', 'y': y}})
+                for q in range(3):
+                    if cajas(funs[i], e, q):
+                        partes.append({'when': {'facing': f, 'lado': 'false', 'estado': str(e), f'm{q}': 'false'},
+                                       'apply': {'model': f'imcraftprof:block/mesas/{i}_{e}_sin{q}', 'y': y}})
+            for j in range(3):
+                partes.append({'when': {'facing': f, 'lado': 'false', f'm{j}': 'true'}, 'apply': {'model': f'imcraftprof:block/mesas/{i}_m{j}', 'y': y}})
+        partes.append({'when': {'lado': 'true'}, 'apply': {'model': 'imcraftprof:block/mesas/vacio'}})
+        w(os.path.join(A, 'blockstates', f'{i}.json'), {'multipart': partes})
         s = 0.625 / ANCHO.get(i, 1)
-        w(os.path.join(A, 'models', 'item', f'{i}.json'), {'parent': f'imcraftprof:block/mesas/{i}_0', 'display': {
+        w(os.path.join(A, 'models', 'item', f'{i}.json'), {'parent': f'imcraftprof:block/mesas/{i}_item', 'display': {
             'gui': {'rotation': [30, 225, 0], 'translation': [0, -1, 0] if ANCHO.get(i, 1) == 1 else [-2, -1, 0], 'scale': [s, s, s]},
             'ground': {'rotation': [0, 0, 0], 'translation': [0, 3, 0], 'scale': [0.25, 0.25, 0.25]},
             'fixed': {'rotation': [0, 0, 0], 'translation': [0, 0, 0], 'scale': [s * 0.8] * 3},

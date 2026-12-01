@@ -370,7 +370,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 8;
+    public static final int AJUSTES_VERSION = 9;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -497,6 +497,13 @@ public final class KitConfig {
         if (v < 7) {
             // 4.3.0: severo = ya no puedes (también en otros mods)
             if (d.bloqueos_severo == null || d.bloqueos_severo.isEmpty()) d.bloqueos_severo = bloqueosPorDefecto();
+        }
+        if (v < 9) {
+            // 4.5.0: moldes de metal en la soldadura
+            if (d.mesas_recetas != null) {
+                List<String> sol = d.mesas_recetas.computeIfAbsent("soldadura", k -> new ArrayList<>());
+                if (!sol.contains("imcraftprof:molde_*_metal")) sol.add(0, "imcraftprof:molde_*_metal");
+            }
         }
         if (v < 8) {
             // 4.4.0: las medicinas nuevas se hacen en la mesa de medicina

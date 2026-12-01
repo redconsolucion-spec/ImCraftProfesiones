@@ -1,5 +1,5 @@
 {
- "parent": "imcraftprof:block/mesas/costura_0",
+ "parent": "imcraftprof:block/mesas/costura_item",
  "display": {
   "gui": {
    "rotation": [

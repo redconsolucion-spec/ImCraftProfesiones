@@ -41,6 +41,8 @@ public class MesaBlock extends HorizontalDirectionalBlock implements EntityBlock
 
     public static final BooleanProperty LADO = BooleanProperty.create("lado");
     public static final IntegerProperty ESTADO = IntegerProperty.create("estado", 0, 2);
+    /** Mejoras instaladas (se ven en el modelo). */
+    public static final BooleanProperty M0 = BooleanProperty.create("m0"), M1 = BooleanProperty.create("m1"), M2 = BooleanProperty.create("m2");
     private static final VoxelShape FORMA = Block.box(0, 0, 0, 16, 16, 16);
 
     public final Mesas.Mesa mesa;
@@ -48,12 +50,13 @@ public class MesaBlock extends HorizontalDirectionalBlock implements EntityBlock
     public MesaBlock(Mesas.Mesa mesa, Properties props) {
         super(props);
         this.mesa = mesa;
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LADO, false).setValue(ESTADO, 0));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LADO, false).setValue(ESTADO, 0)
+                .setValue(M0, false).setValue(M1, false).setValue(M2, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-        b.add(FACING, LADO, ESTADO);
+        b.add(FACING, LADO, ESTADO, M0, M1, M2);
     }
 
     /** Dirección de la otra mitad vista desde esta. */
@@ -113,6 +116,22 @@ public class MesaBlock extends HorizontalDirectionalBlock implements EntityBlock
     }
 
     @Nullable
+    @Override
+    public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level, BlockState st,
+            net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        if (level.isClientSide || st.getValue(LADO)) return null;
+        return type == com.imcraft.profesiones.block.ModBlocks.MESA_BE.get()
+                ? (l, p, s, be) -> MesaBlockEntity.tick(l, p, s, (MesaBlockEntity) be) : null;
+    }
+
+    @Override
+    @SuppressWarnings("deprecation")
+    public void onRemove(BlockState st, Level level, BlockPos pos, BlockState nuevo, boolean moving) {
+        if (!st.is(nuevo.getBlock()) && level.getBlockEntity(pos) instanceof MesaBlockEntity be) be.soltar();
+        super.onRemove(st, level, pos, nuevo, moving);
+    }
+
+    @Nullable
     public static MesaBlockEntity datos(Level level, BlockPos pos) {
         BlockState st = level.getBlockState(pos);
         if (!(st.getBlock() instanceof MesaBlock)) return null;
@@ -133,14 +152,24 @@ public class MesaBlock extends HorizontalDirectionalBlock implements EntityBlock
                     + LimpiezaItem.nombre(mesa.repuesto()) + ".").withStyle(ChatFormatting.RED), true);
             return InteractionResult.CONSUME;
         }
-        BlockPos main = principal(st, pos);
-        Component titulo = Component.literal(mesa.nombre() + " · suciedad " + Math.round(be.suciedad) + " % · desgaste "
-                + Math.round(be.desgaste) + " %");
-        NetworkHooks.openScreen(sp, new SimpleMenuProvider((id, inv, p) -> new MesaMenu(id, inv, mesa.id(), main), titulo),
-                buf -> {
-                    buf.writeBlockPos(main);
-                    buf.writeUtf(mesa.id());
-                });
+        // La fragua: la mitad del horno abre el horno; la del yunque, el ensamble
+        abrir(sp, principal(st, pos), mesa, mesa.id().equals("fragua") && !st.getValue(LADO));
         return InteractionResult.CONSUME;
+    }
+
+    /** Abre la ventana de la mesa (horno = la del horno de la fragua). */
+    public static void abrir(ServerPlayer sp, BlockPos main, Mesas.Mesa mesa, boolean horno) {
+        if (!(sp.level().getBlockEntity(main) instanceof MesaBlockEntity be)) return;
+        Component titulo = Component.literal(mesa.id().equals("fragua") ? (horno ? "Fragua" : "Yunque") : mesa.nombre());
+        if (horno) {
+            NetworkHooks.openScreen(sp, new SimpleMenuProvider((id, inv, p) -> new FraguaMenu(id, inv, be), titulo),
+                    buf -> buf.writeBlockPos(main));
+        } else {
+            NetworkHooks.openScreen(sp, new SimpleMenuProvider((id, inv, p) -> new MesaMenu(id, inv, mesa.id(), main, be), titulo),
+                    buf -> {
+                        buf.writeBlockPos(main);
+                        buf.writeUtf(mesa.id());
+                    });
+        }
     }
 }

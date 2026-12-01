@@ -1,42 +1,301 @@
 package com.imcraft.profesiones.block.mesa;
 
 import com.imcraft.profesiones.block.ModBlocks;
+import com.imcraft.profesiones.data.Fragua;
+import com.imcraft.profesiones.data.MejorasMesa;
+import com.imcraft.profesiones.data.Mesas;
+import com.imcraft.profesiones.item.LimpiezaItem;
+import com.imcraft.profesiones.item.MejoraItem;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.ForgeHooks;
+import net.minecraftforge.registries.ForgeRegistries;
 
-/** Suciedad y desgaste de una mesa (0 a 100). Con desgaste 100 la mesa está rota. */
+/**
+ * Datos de una mesa: suciedad y desgaste (0 a 100; desgaste 100 = rota), 3 mejoras y un espacio de limpieza.
+ * La fragua además guarda su horno: metal, combustible, molde, pieza, temperatura y crisol.
+ */
 public class MesaBlockEntity extends BlockEntity {
 
     public float suciedad = 0, desgaste = 0;
 
+    /** 0-2 mejoras, 3 limpieza (o atizador en la fragua). */
+    public final SimpleContainer extras = new SimpleContainer(4) {
+        @Override
+        public void setChanged() {
+            super.setChanged();
+            MesaBlockEntity.this.setChanged();
+            actualizarMejoras();
+        }
+    };
+
+    // ---- fragua
+    /** 0-2 metal, 3 combustible, 4 molde, 5 pieza. */
+    public final SimpleContainer horno = new SimpleContainer(6) {
+        @Override
+        public void setChanged() {
+            super.setChanged();
+            MesaBlockEntity.this.setChanged();
+        }
+    };
+    public int temperatura = Fragua.TEMP_AMBIENTE, quema = 0, quemaMax = 0;
+    public String metal = "";
+    public int fundido = 0;
+    public final int[] progreso = new int[3];
+
+    /** Lo que ve la ventana: suciedad x10, desgaste x10, temperatura, quema, quemaMax, fundido, metal (índice), progreso. */
+    public final ContainerData datos = new ContainerData() {
+        @Override
+        public int get(int i) {
+            return switch (i) {
+                case 0 -> Math.round(suciedad * 10);
+                case 1 -> Math.round(desgaste * 10);
+                case 2 -> temperatura;
+                case 3 -> quema;
+                case 4 -> quemaMax;
+                case 5 -> fundido;
+                case 6 -> indiceMetal(metal);
+                case 7 -> Math.max(progreso[0], Math.max(progreso[1], progreso[2]));
+                default -> 0;
+            };
+        }
+
+        @Override
+        public void set(int i, int v) {
+        }
+
+        @Override
+        public int getCount() {
+            return 8;
+        }
+    };
+
+    public static int indiceMetal(String m) {
+        int i = 1;
+        for (String k : Fragua.METALES.keySet()) {
+            if (k.equals(m)) return i;
+            i++;
+        }
+        return 0;
+    }
+
+    public static String metalDe(int indice) {
+        int i = 1;
+        for (String k : Fragua.METALES.keySet()) {
+            if (i == indice) return k;
+            i++;
+        }
+        return "";
+    }
+
     public MesaBlockEntity(BlockPos pos, BlockState st) {
         super(ModBlocks.MESA_BE.get(), pos, st);
+    }
+
+    public Mesas.Mesa mesa() {
+        return getBlockState().getBlock() instanceof MesaBlock mb ? mb.mesa : Mesas.get("mesa_trabajo");
     }
 
     public boolean rota() {
         return desgaste >= 100;
     }
 
+    /** ¿Tiene instalada la mejora del espacio i? */
+    public boolean tiene(int i) {
+        return extras.getItem(i).getItem() instanceof MejoraItem;
+    }
+
+    public boolean tieneEspecial(String especial) {
+        for (int i = 0; i < 3; i++) {
+            if (extras.getItem(i).getItem() instanceof MejoraItem mi && mi.mejora.especial().equals(especial)) return true;
+        }
+        return false;
+    }
+
+    /** Multiplica los efectos de las mejoras instaladas: "accidentes", "fallas", "suciedad", "desgaste". */
+    public double mult(String que) {
+        double v = 1;
+        for (int i = 0; i < 3; i++) {
+            if (!(extras.getItem(i).getItem() instanceof MejoraItem mi)) continue;
+            MejorasMesa.Mejora m = mi.mejora;
+            v *= switch (que) {
+                case "accidentes" -> m.accidentes();
+                case "fallas" -> m.fallas();
+                case "suciedad" -> m.suciedad();
+                case "desgaste" -> m.desgaste();
+                default -> 1;
+            };
+        }
+        return v;
+    }
+
+    public double rinde() {
+        double r = 0;
+        for (int i = 0; i < 3; i++) if (extras.getItem(i).getItem() instanceof MejoraItem mi) r += mi.mejora.rinde();
+        return r;
+    }
+
+    public java.util.Set<String> exentos() {
+        java.util.Set<String> s = new java.util.HashSet<>();
+        for (int i = 0; i < 3; i++) if (extras.getItem(i).getItem() instanceof MejoraItem mi) s.addAll(mi.mejora.exentos());
+        return s;
+    }
+
     public void cambiar(float dSuciedad, float dDesgaste) {
         suciedad = Math.max(0, Math.min(100, suciedad + dSuciedad));
         desgaste = Math.max(0, Math.min(100, desgaste + dDesgaste));
         setChanged();
-        if (level != null && !level.isClientSide) {
-            BlockState st = getBlockState();
-            int e = rota() || suciedad >= 90 ? 2 : suciedad >= 50 ? 1 : 0;
-            if (st.hasProperty(MesaBlock.ESTADO) && st.getValue(MesaBlock.ESTADO) != e) {
-                level.setBlock(worldPosition, st.setValue(MesaBlock.ESTADO, e), 3);
-            }
+        actualizarEstado();
+    }
+
+    private void actualizarEstado() {
+        if (level == null || level.isClientSide) return;
+        BlockState st = getBlockState();
+        int e = rota() || suciedad >= 90 ? 2 : suciedad >= 50 ? 1 : 0;
+        if (st.hasProperty(MesaBlock.ESTADO) && st.getValue(MesaBlock.ESTADO) != e) {
+            level.setBlock(worldPosition, st.setValue(MesaBlock.ESTADO, e), 3);
         }
     }
+
+    /** Las mejoras puestas se ven en el modelo de la mesa (propiedades m0, m1, m2). */
+    private void actualizarMejoras() {
+        if (level == null || level.isClientSide) return;
+        BlockState st = getBlockState();
+        if (!st.hasProperty(MesaBlock.M0)) return;
+        BlockState n = st.setValue(MesaBlock.M0, tiene(0)).setValue(MesaBlock.M1, tiene(1)).setValue(MesaBlock.M2, tiene(2));
+        if (n != st) level.setBlock(worldPosition, n, 3);
+    }
+
+    // ------------------------------------------------------------ cada tick (servidor)
+
+    public static void tick(Level level, BlockPos pos, BlockState st, MesaBlockEntity be) {
+        if (level.isClientSide) return;
+        long t = level.getGameTime() + pos.asLong();
+        if (t % 40 == 0) be.limpiar();
+        if (be.mesa().id().equals("fragua")) be.hornear();
+    }
+
+    /** El espacio de limpieza gasta una unidad cada 2 s mientras haya algo que limpiar o reparar. */
+    private void limpiar() {
+        ItemStack st = extras.getItem(3);
+        if (!(st.getItem() instanceof LimpiezaItem li)) return;
+        Mesas.Mesa m = mesa();
+        ResourceLocation rl = ForgeRegistries.ITEMS.getKey(st.getItem());
+        String id = rl == null ? "" : rl.toString();
+        if (li.modo == LimpiezaItem.Modo.LIMPIAR) {
+            if (suciedad < 1) return;
+            float cuanto = m.limpiadores().contains(id) ? (id.equals("imcraftprof:trapo") ? 20 : 40) : (id.equals("imcraftprof:trapo") ? 12 : 0);
+            if (cuanto <= 0) return;
+            float antes = suciedad;
+            cambiar(-cuanto, 0);
+            // El atizador saca la escoria de la fragua como objeto
+            if (id.equals("imcraftprof:atizador") && level != null) {
+                int n = Math.max(1, Math.round((antes - suciedad) / 10F));
+                net.minecraft.world.Containers.dropItemStack(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1.1,
+                        worldPosition.getZ() + 0.5, new ItemStack(com.imcraft.profesiones.item.ModItems.ESCORIA.get(), n));
+            }
+        } else {
+            if (desgaste < 1 || !m.repuesto().equals(id)) return;
+            cambiar(0, -60);
+        }
+        if (st.isDamageableItem()) {
+            if (st.getDamageValue() + 1 >= st.getMaxDamage()) extras.setItem(3, ItemStack.EMPTY);
+            else st.setDamageValue(st.getDamageValue() + 1);
+        } else {
+            st.shrink(1);
+        }
+        extras.setChanged();
+        if (level != null) {
+            level.playSound(null, worldPosition, li.modo == LimpiezaItem.Modo.LIMPIAR ? SoundEvents.BRUSH_GENERIC : SoundEvents.ANVIL_USE,
+                    SoundSource.BLOCKS, 0.7F, 1.0F);
+        }
+    }
+
+    /** Horno de la fragua: combustible, temperatura y fundir el metal. */
+    private void hornear() {
+        boolean fuelle = tiene(1) && extras.getItem(1).getItem() instanceof MejoraItem mi && mi.mejora.id().equals("fuelle");
+        int max = tieneEspecial("netherita") ? Fragua.TEMP_MAX_CRISOL : Fragua.TEMP_MAX;
+        boolean hayMetal = !horno.getItem(0).isEmpty() || !horno.getItem(1).isEmpty() || !horno.getItem(2).isEmpty();
+        if (quema <= 0 && hayMetal && fundido < Fragua.CAPACIDAD) {
+            ItemStack fuel = horno.getItem(3);
+            int burn = fuel.isEmpty() ? 0 : ForgeHooks.getBurnTime(fuel, null);
+            if (burn > 0) {
+                quema = quemaMax = burn / 2;
+                ItemStack resto = fuel.getCraftingRemainingItem();
+                fuel.shrink(1);
+                if (fuel.isEmpty() && !resto.isEmpty()) horno.setItem(3, resto);
+                horno.setChanged();
+            }
+        }
+        if (quema > 0) {
+            quema--;
+            temperatura = Math.min(max, temperatura + (fuelle ? 4 : 2));
+        } else if (temperatura > Fragua.TEMP_AMBIENTE) {
+            temperatura = Math.max(Fragua.TEMP_AMBIENTE, temperatura - 3);
+        }
+        for (int i = 0; i < 3; i++) {
+            ItemStack in = horno.getItem(i);
+            Fragua.Material mat = material(in);
+            if (mat == null) {
+                progreso[i] = 0;
+                continue;
+            }
+            Fragua.Metal m = Fragua.METALES.get(mat.metal());
+            boolean mismo = metal.isEmpty() || fundido <= 0 || metal.equals(mat.metal());
+            boolean puede = m != null && temperatura >= m.fusion() && mismo && fundido + mat.cantidad() <= Fragua.CAPACIDAD
+                    && (!mat.metal().equals("netherita") || tieneEspecial("netherita"));
+            if (!puede) {
+                progreso[i] = Math.max(0, progreso[i] - 1);
+                continue;
+            }
+            if (++progreso[i] >= 60) {
+                progreso[i] = 0;
+                in.shrink(1);
+                horno.setChanged();
+                if (fundido <= 0) metal = mat.metal();
+                fundido += mat.cantidad();
+                cambiar((float) (mat.escoria() * mult("suciedad") * com.imcraft.profesiones.config.KitConfig.settings().mesas_suciedad_multiplicador), 0.05F);
+            }
+        }
+        if (fundido <= 0) {
+            fundido = 0;
+            metal = "";
+        }
+        if (level != null && quema > 0 && level.getGameTime() % 80 == 0) {
+            level.playSound(null, worldPosition, SoundEvents.BLASTFURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 0.8F, 1.0F);
+        }
+    }
+
+    public static Fragua.Material material(ItemStack st) {
+        if (st.isEmpty()) return null;
+        ResourceLocation rl = ForgeRegistries.ITEMS.getKey(st.getItem());
+        return rl == null ? null : Fragua.MATERIALES.get(rl.toString());
+    }
+
+    // ------------------------------------------------------------ guardar
 
     @Override
     protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         tag.putFloat("suciedad", suciedad);
         tag.putFloat("desgaste", desgaste);
+        tag.put("extras", guardar(extras));
+        tag.put("horno", guardar(horno));
+        tag.putInt("temp", temperatura);
+        tag.putInt("quema", quema);
+        tag.putInt("quemaMax", quemaMax);
+        tag.putString("metal", metal);
+        tag.putInt("fundido", fundido);
     }
 
     @Override
@@ -44,5 +303,33 @@ public class MesaBlockEntity extends BlockEntity {
         super.load(tag);
         suciedad = tag.getFloat("suciedad");
         desgaste = tag.getFloat("desgaste");
+        cargar(extras, tag.getCompound("extras"));
+        cargar(horno, tag.getCompound("horno"));
+        temperatura = tag.contains("temp") ? tag.getInt("temp") : Fragua.TEMP_AMBIENTE;
+        quema = tag.getInt("quema");
+        quemaMax = tag.getInt("quemaMax");
+        metal = tag.getString("metal");
+        fundido = tag.getInt("fundido");
+    }
+
+    private CompoundTag guardar(SimpleContainer c) {
+        NonNullList<ItemStack> l = NonNullList.withSize(c.getContainerSize(), ItemStack.EMPTY);
+        for (int i = 0; i < l.size(); i++) l.set(i, c.getItem(i));
+        CompoundTag t = new CompoundTag();
+        net.minecraft.world.ContainerHelper.saveAllItems(t, l);
+        return t;
+    }
+
+    private void cargar(SimpleContainer c, CompoundTag t) {
+        NonNullList<ItemStack> l = NonNullList.withSize(c.getContainerSize(), ItemStack.EMPTY);
+        net.minecraft.world.ContainerHelper.loadAllItems(t, l);
+        for (int i = 0; i < l.size(); i++) c.setItem(i, l.get(i));
+    }
+
+    /** Al romper la mesa suelta lo que tenga adentro. */
+    public void soltar() {
+        if (level == null) return;
+        net.minecraft.world.Containers.dropContents(level, worldPosition, extras);
+        net.minecraft.world.Containers.dropContents(level, worldPosition, horno);
     }
 }

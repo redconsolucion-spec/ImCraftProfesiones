@@ -1,5 +1,5 @@
 {
- "parent": "imcraftprof:block/mesas/fragua_0",
+ "parent": "imcraftprof:block/mesas/fragua_item",
  "display": {
   "gui": {
    "rotation": [

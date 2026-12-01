@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:iron_block"
+  },
+  {
+   "item": "minecraft:iron_block"
+  },
+  {
+   "item": "minecraft:green_dye"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:mejora_pared_antiexplosion"
+ }
+}

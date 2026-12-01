@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "imcraftprof:hoja_sierra"
+  },
+  {
+   "item": "minecraft:redstone_block"
+  },
+  {
+   "item": "minecraft:iron_ingot"
+  },
+  {
+   "item": "minecraft:blue_dye"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:mejora_sierra_electrica"
+ }
+}

@@ -1,88 +1,564 @@
 {
- "variants": {
-  "estado=0,facing=north,lado=false": {
-   "model": "imcraftprof:block/mesas/costura_0",
-   "y": 0
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "estado": "0"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_0",
+    "y": 0
+   }
   },
-  "estado=0,facing=north,lado=true": {
-   "model": "imcraftprof:block/mesas/vacio"
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "estado": "0",
+    "m1": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_0_sin1",
+    "y": 0
+   }
   },
-  "estado=0,facing=east,lado=false": {
-   "model": "imcraftprof:block/mesas/costura_0",
-   "y": 90
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "estado": "0",
+    "m2": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_0_sin2",
+    "y": 0
+   }
   },
-  "estado=0,facing=east,lado=true": {
-   "model": "imcraftprof:block/mesas/vacio"
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_1",
+    "y": 0
+   }
   },
-  "estado=0,facing=south,lado=false": {
-   "model": "imcraftprof:block/mesas/costura_0",
-   "y": 180
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "estado": "1",
+    "m1": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_1_sin1",
+    "y": 0
+   }
   },
-  "estado=0,facing=south,lado=true": {
-   "model": "imcraftprof:block/mesas/vacio"
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "estado": "1",
+    "m2": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_1_sin2",
+    "y": 0
+   }
   },
-  "estado=0,facing=west,lado=false": {
-   "model": "imcraftprof:block/mesas/costura_0",
-   "y": 270
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_2",
+    "y": 0
+   }
   },
-  "estado=0,facing=west,lado=true": {
-   "model": "imcraftprof:block/mesas/vacio"
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "estado": "2",
+    "m1": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_2_sin1",
+    "y": 0
+   }
   },
-  "estado=1,facing=north,lado=false": {
-   "model": "imcraftprof:block/mesas/costura_1",
-   "y": 0
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "estado": "2",
+    "m2": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_2_sin2",
+    "y": 0
+   }
   },
-  "estado=1,facing=north,lado=true": {
-   "model": "imcraftprof:block/mesas/vacio"
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "m0": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_m0",
+    "y": 0
+   }
   },
-  "estado=1,facing=east,lado=false": {
-   "model": "imcraftprof:block/mesas/costura_1",
-   "y": 90
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "m1": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_m1",
+    "y": 0
+   }
   },
-  "estado=1,facing=east,lado=true": {
-   "model": "imcraftprof:block/mesas/vacio"
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "m2": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_m2",
+    "y": 0
+   }
   },
-  "estado=1,facing=south,lado=false": {
-   "model": "imcraftprof:block/mesas/costura_1",
-   "y": 180
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "estado": "0"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_0",
+    "y": 90
+   }
   },
-  "estado=1,facing=south,lado=true": {
-   "model": "imcraftprof:block/mesas/vacio"
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "estado": "0",
+    "m1": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_0_sin1",
+    "y": 90
+   }
   },
-  "estado=1,facing=west,lado=false": {
-   "model": "imcraftprof:block/mesas/costura_1",
-   "y": 270
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "estado": "0",
+    "m2": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_0_sin2",
+    "y": 90
+   }
   },
-  "estado=1,facing=west,lado=true": {
-   "model": "imcraftprof:block/mesas/vacio"
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_1",
+    "y": 90
+   }
   },
-  "estado=2,facing=north,lado=false": {
-   "model": "imcraftprof:block/mesas/costura_2",
-   "y": 0
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "estado": "1",
+    "m1": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_1_sin1",
+    "y": 90
+   }
   },
-  "estado=2,facing=north,lado=true": {
-   "model": "imcraftprof:block/mesas/vacio"
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "estado": "1",
+    "m2": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_1_sin2",
+    "y": 90
+   }
   },
-  "estado=2,facing=east,lado=false": {
-   "model": "imcraftprof:block/mesas/costura_2",
-   "y": 90
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_2",
+    "y": 90
+   }
   },
-  "estado=2,facing=east,lado=true": {
-   "model": "imcraftprof:block/mesas/vacio"
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "estado": "2",
+    "m1": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_2_sin1",
+    "y": 90
+   }
   },
-  "estado=2,facing=south,lado=false": {
-   "model": "imcraftprof:block/mesas/costura_2",
-   "y": 180
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "estado": "2",
+    "m2": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_2_sin2",
+    "y": 90
+   }
   },
-  "estado=2,facing=south,lado=true": {
-   "model": "imcraftprof:block/mesas/vacio"
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "m0": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_m0",
+    "y": 90
+   }
   },
-  "estado=2,facing=west,lado=false": {
-   "model": "imcraftprof:block/mesas/costura_2",
-   "y": 270
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "m1": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_m1",
+    "y": 90
+   }
   },
-  "estado=2,facing=west,lado=true": {
-   "model": "imcraftprof:block/mesas/vacio"
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "m2": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_m2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "estado": "0"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "estado": "0",
+    "m1": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_0_sin1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "estado": "0",
+    "m2": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_0_sin2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "estado": "1",
+    "m1": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_1_sin1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "estado": "1",
+    "m2": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_1_sin2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "estado": "2",
+    "m1": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_2_sin1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "estado": "2",
+    "m2": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_2_sin2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "m0": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_m0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "m1": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_m1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "m2": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_m2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "estado": "0"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "estado": "0",
+    "m1": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_0_sin1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "estado": "0",
+    "m2": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_0_sin2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "estado": "1",
+    "m1": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_1_sin1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "estado": "1",
+    "m2": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_1_sin2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "estado": "2",
+    "m1": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_2_sin1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "estado": "2",
+    "m2": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_2_sin2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "m0": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_m0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "m1": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_m1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "m2": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/costura_m2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "lado": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/vacio"
+   }
   }
- }
+ ]
 }

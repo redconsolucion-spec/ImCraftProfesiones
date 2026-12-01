@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "C C",
+  "CCC"
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:clay_ball"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:molde_lingote_barro"
+ }
+}

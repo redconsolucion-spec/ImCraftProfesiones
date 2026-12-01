@@ -1,5 +1,5 @@
 {
- "parent": "imcraftprof:block/mesas/banco_electronica_0",
+ "parent": "imcraftprof:block/mesas/banco_electronica_item",
  "display": {
   "gui": {
    "rotation": [

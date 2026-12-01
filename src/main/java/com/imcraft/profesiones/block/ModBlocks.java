@@ -238,6 +238,10 @@ public final class ModBlocks {
             MENUS.register("mesa", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(
                     com.imcraft.profesiones.block.mesa.MesaMenu::client));
 
+    public static final RegistryObject<net.minecraft.world.inventory.MenuType<com.imcraft.profesiones.block.mesa.FraguaMenu>> FRAGUA_MENU =
+            MENUS.register("fragua", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(
+                    com.imcraft.profesiones.block.mesa.FraguaMenu::client));
+
     public static void init() {}
 
     private ModBlocks() {}

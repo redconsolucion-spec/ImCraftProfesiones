@@ -27,6 +27,7 @@ public class ImcraftProfesiones {
         com.imcraft.profesiones.block.ModBlocks.BLOCK_ENTITIES.register(modBus);
         com.imcraft.profesiones.block.ModBlocks.MENUS.register(modBus);
         ModItems.ITEMS.register(modBus);
+        com.imcraft.profesiones.server.EnsambleRecipe.SERIALIZERS.register(modBus);
         com.imcraft.profesiones.server.ZoneLoot.SERIALIZERS.register(modBus);
         modBus.addListener(this::addToCreativeTabs);
         modBus.addListener((net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent e) ->
@@ -45,6 +46,11 @@ public class ImcraftProfesiones {
             for (var pieza : ModItems.PROTECCION.values()) event.accept(pieza);
             for (var it : ModItems.MANTENIMIENTO.values()) event.accept(it);
             for (var it : ModItems.MEDICINAS.values()) event.accept(it);
+            for (var it : ModItems.MEJORAS.values()) event.accept(it);
+            for (var it : ModItems.MOLDES.values()) event.accept(it);
+            for (var it : ModItems.PIEZAS.values()) event.accept(it);
+            event.accept(ModItems.ATIZADOR);
+            event.accept(ModItems.ESCORIA);
             for (var magazine : ModItems.MAGAZINES.values()) {
                 event.accept(magazine);
             }

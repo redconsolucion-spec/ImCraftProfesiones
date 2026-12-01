@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "imcraftprof:ladrillo_refractario"
+  },
+  {
+   "item": "imcraftprof:ladrillo_refractario"
+  },
+  {
+   "item": "imcraftprof:ladrillo_refractario"
+  },
+  {
+   "item": "minecraft:magma_cream"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:mejora_crisol"
+ }
+}

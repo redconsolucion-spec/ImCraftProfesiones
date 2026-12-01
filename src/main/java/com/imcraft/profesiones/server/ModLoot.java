@@ -91,7 +91,21 @@ public final class ModLoot {
                 d(P + "mandil_cuero", 1), d(P + "cepillo_alambre", 2), d(P + "hoja_sierra", 1), d(P + "cables", 2),
                 d(P + "boquilla", 1), d(P + "resortes", 1), d(P + "dedal", 1));
         mas("edificio/gasolinera", d(P + "guantes_nitrilo", 2), d(P + "solvente", 2), d(P + "carbon_activado", 1));
-        mas("edificio/supermercado", d(P + "jabon", 3), d(P + "te_tila", 2), d(P + "analgesicos", 2), d(P + "complejo_b", 1));
+        mas("edificio/supermercado", d(P + "jabon", 3), d(P + "te_tila", 2), d(P + "analgesicos", 2), d(P + "complejo_b", 1),
+                d(P + "mejora_olla_expres", 1), d(P + "mejora_extintor_cocina", 1));
+        // 4.5.0: mejoras de mesas (raras) y moldes
+        mas("edificio/ferreteria", d(P + "mejora_tornillo_banco", 1), d(P + "mejora_juego_herramientas", 1),
+                d(P + "mejora_lampara_trabajo", 1), d(P + "mejora_guarda_sierra", 1), d(P + "mejora_sierra_electrica", 1),
+                d(P + "mejora_mesa_sujecion", 1), d(P + "mejora_multimetro", 1), d(P + "mejora_lupa_luz", 1),
+                d(P + "molde_espada_metal", 1), d(P + "molde_hacha_metal", 1), d(P + "molde_lingote_metal", 1), d(P + "atizador", 1));
+        mas("bodega", d(P + "mejora_fuelle", 1), d(P + "mejora_extractor_aserrin", 1), d(P + "molde_pico_barro", 1), d(P + "molde_placa_barro", 1));
+        mas("cochera", d(P + "mejora_gato_hidraulico", 1), d(P + "mejora_compresor", 1), d(P + "mejora_extintor", 1),
+                d(P + "mejora_soldadora_inversora", 1));
+        mas("cocina", d(P + "mejora_campana_cocina", 1));
+        mas("lavanderia", d(P + "mejora_carrete_grande", 1), d(P + "mejora_juego_agujas", 1), d(P + "mejora_maquina_coser", 1));
+        mas("edificio/hospital_quirofano", d(P + "mejora_autoclave", 1), d(P + "mejora_lampara_quirurgica", 1),
+                d(P + "mejora_bascula_precision", 1));
+        mas("edificio/policia_armeria", d(P + "mejora_bascula_polvora", 1), d(P + "mejora_prensa_progresiva", 1));
     }
 
     private static void add(String table, int empty, Drop... drops) {

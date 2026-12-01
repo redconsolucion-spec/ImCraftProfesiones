@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "building",
+ "ingredients": [
+  {
+   "item": "imcraftprof:escoria"
+  },
+  {
+   "item": "imcraftprof:escoria"
+  },
+  {
+   "item": "imcraftprof:escoria"
+  },
+  {
+   "item": "imcraftprof:escoria"
+  }
+ ],
+ "result": {
+  "item": "minecraft:gravel"
+ }
+}

@@ -62,7 +62,18 @@ public final class Riesgos {
         KitConfig.RiesgoRule r = regla(result);
         if (r == null || r.danos == null) return;
         double factor = factorHabilidad(p, r.habilidad);
-        for (KitConfig.Dano d : r.danos) tirar(p, d.tipo, d.probabilidad * factor, d.puntos, d.proteccion, r.nombre);
+        java.util.Set<String> exentos = java.util.Set.of();
+        if (p.containerMenu instanceof com.imcraft.profesiones.block.mesa.MesaMenu mm) {
+            var be = com.imcraft.profesiones.block.mesa.MesaBlock.datos(p.level(), mm.pos);
+            if (be != null) exentos = be.exentos();
+        } else if (p.containerMenu instanceof com.imcraft.profesiones.block.mesa.FraguaMenu fm) {
+            var be = com.imcraft.profesiones.block.mesa.MesaBlock.datos(p.level(), fm.pos);
+            if (be != null) exentos = be.exentos();
+        }
+        for (KitConfig.Dano d : r.danos) {
+            if (exentos.contains(d.tipo)) continue;
+            tirar(p, d.tipo, d.probabilidad * factor, d.puntos, d.proteccion, r.nombre);
+        }
     }
 
     /** Cada nivel de la habilidad baja 7 % la probabilidad, hasta -70 %: sin protección siempre hay riesgo. */

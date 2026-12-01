@@ -1,5 +1,5 @@
 {
- "parent": "imcraftprof:block/mesas/medicina_0",
+ "parent": "imcraftprof:block/mesas/medicina_item",
  "display": {
   "gui": {
    "rotation": [

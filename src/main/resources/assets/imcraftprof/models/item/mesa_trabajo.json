@@ -1,5 +1,5 @@
 {
- "parent": "imcraftprof:block/mesas/mesa_trabajo_0",
+ "parent": "imcraftprof:block/mesas/mesa_trabajo_item",
  "display": {
   "gui": {
    "rotation": [

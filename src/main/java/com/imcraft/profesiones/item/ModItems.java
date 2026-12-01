@@ -43,6 +43,14 @@ public final class ModItems {
     /** Clave: id del objeto de ropa ("ropa_bombero_torso"). */
     public static final Map<String, RegistryObject<Item>> OUTFIT_PIECES = new LinkedHashMap<>();
 
+    /** Mejoras de las mesas. Clave: id de la mejora ("crisol"). */
+    public static final Map<String, RegistryObject<Item>> MEJORAS = new LinkedHashMap<>();
+    /** Piezas de la fragua. Clave: forma ("espada"). */
+    public static final Map<String, RegistryObject<Item>> PIEZAS = new LinkedHashMap<>();
+    /** Moldes. Clave: "espada_barro", "espada_metal"... */
+    public static final Map<String, RegistryObject<Item>> MOLDES = new LinkedHashMap<>();
+    public static RegistryObject<Item> ESCORIA, ATIZADOR;
+
     /** Medicinas para los padecimientos. Clave: id. */
     public static final Map<String, RegistryObject<Item>> MEDICINAS = new LinkedHashMap<>();
 
@@ -53,6 +61,16 @@ public final class ModItems {
     public static final Map<String, RegistryObject<Item>> PROTECCION = new LinkedHashMap<>();
 
     static {
+        for (com.imcraft.profesiones.data.MejorasMesa.Mejora mj : com.imcraft.profesiones.data.MejorasMesa.TODAS) {
+            MEJORAS.put(mj.id(), ITEMS.register(mj.itemId(), () -> new MejoraItem(mj, new Item.Properties())));
+        }
+        for (String forma : com.imcraft.profesiones.data.Fragua.FORMAS.keySet()) {
+            if (!forma.equals("lingote")) PIEZAS.put(forma, ITEMS.register("pieza_" + forma, () -> new PiezaItem(forma, new Item.Properties())));
+            MOLDES.put(forma + "_barro", ITEMS.register("molde_" + forma + "_barro", () -> new MoldeItem(forma, false, new Item.Properties())));
+            MOLDES.put(forma + "_metal", ITEMS.register("molde_" + forma + "_metal", () -> new MoldeItem(forma, true, new Item.Properties())));
+        }
+        ESCORIA = ITEMS.register("escoria", () -> new Item(new Item.Properties()));
+        ATIZADOR = ITEMS.register("atizador", () -> new LimpiezaItem(LimpiezaItem.Modo.LIMPIAR, false, new Item.Properties().durability(64)));
         for (com.imcraft.profesiones.data.Tratamientos.Medicina m : com.imcraft.profesiones.data.Tratamientos.MEDICINAS) {
             MEDICINAS.put(m.id(), ITEMS.register(m.id(), () -> new MedicinaItem(m, new Item.Properties().stacksTo(16))));
         }

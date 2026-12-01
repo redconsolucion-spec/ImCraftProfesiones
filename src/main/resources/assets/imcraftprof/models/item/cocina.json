@@ -1,5 +1,5 @@
 {
- "parent": "imcraftprof:block/mesas/cocina_0",
+ "parent": "imcraftprof:block/mesas/cocina_item",
  "display": {
   "gui": {
    "rotation": [

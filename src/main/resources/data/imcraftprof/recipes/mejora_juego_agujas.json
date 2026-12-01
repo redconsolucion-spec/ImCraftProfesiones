@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "imcraftprof:agujas_maquina"
+  },
+  {
+   "item": "imcraftprof:agujas_maquina"
+  },
+  {
+   "item": "minecraft:red_wool"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:mejora_juego_agujas"
+ }
+}

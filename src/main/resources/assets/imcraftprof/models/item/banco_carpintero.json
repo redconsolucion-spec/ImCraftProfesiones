@@ -1,5 +1,5 @@
 {
- "parent": "imcraftprof:block/mesas/banco_carpintero_0",
+ "parent": "imcraftprof:block/mesas/banco_carpintero_item",
  "display": {
   "gui": {
    "rotation": [

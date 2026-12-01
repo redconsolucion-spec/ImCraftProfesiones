@@ -1,0 +1,77 @@
+{
+ "textures": {
+  "p": "imcraftprof:block/mesas/paleta",
+  "particle": "imcraftprof:block/mesas/paleta"
+ },
+ "ambientocclusion": false,
+ "elements": [
+  {
+   "from": [
+    13,
+    13,
+    2
+   ],
+   "to": [
+    15,
+    14.5,
+    4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3.25,
+      5.25,
+      3.75,
+      5.75
+     ],
+     "texture": "#p"
+    },
+    "south": {
+     "uv": [
+      3.25,
+      5.25,
+      3.75,
+      5.75
+     ],
+     "texture": "#p"
+    },
+    "east": {
+     "uv": [
+      3.25,
+      5.25,
+      3.75,
+      5.75
+     ],
+     "texture": "#p"
+    },
+    "west": {
+     "uv": [
+      3.25,
+      5.25,
+      3.75,
+      5.75
+     ],
+     "texture": "#p"
+    },
+    "up": {
+     "uv": [
+      3.25,
+      5.25,
+      3.75,
+      5.75
+     ],
+     "texture": "#p"
+    },
+    "down": {
+     "uv": [
+      3.25,
+      5.25,
+      3.75,
+      5.75
+     ],
+     "texture": "#p"
+    }
+   }
+  }
+ ]
+}

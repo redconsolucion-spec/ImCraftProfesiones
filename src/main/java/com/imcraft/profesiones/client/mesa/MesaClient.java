@@ -3,7 +3,6 @@ package com.imcraft.profesiones.client.mesa;
 import com.imcraft.profesiones.ImcraftProfesiones;
 import com.imcraft.profesiones.block.ModBlocks;
 import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.client.gui.screens.inventory.CraftingScreen;
 import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -16,7 +15,22 @@ public final class MesaClient {
 
     @SubscribeEvent
     public static void onSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> MenuScreens.<CraftingMenu, CraftingScreen>register(ModBlocks.MESA_MENU.get(), CraftingScreen::new));
+        event.enqueueWork(() -> {
+            MenuScreens.<CraftingMenu, MesaScreen>register(ModBlocks.MESA_MENU.get(), MesaScreen::new);
+            MenuScreens.register(ModBlocks.FRAGUA_MENU.get(), FraguaScreen::new);
+        });
+    }
+
+    /** Las piezas de la fragua se pintan del color de su metal. */
+    @SubscribeEvent
+    public static void onColores(net.minecraftforge.client.event.RegisterColorHandlersEvent.Item event) {
+        for (var it : com.imcraft.profesiones.item.ModItems.PIEZAS.values()) {
+            event.register((stack, capa) -> {
+                if (capa != 0) return -1;
+                var m = com.imcraft.profesiones.data.Fragua.METALES.get(com.imcraft.profesiones.item.PiezaItem.metal(stack));
+                return m == null ? -1 : 0xFF000000 | m.color();
+            }, it.get());
+        }
     }
 
     private MesaClient() {}

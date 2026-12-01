@@ -1,5 +1,5 @@
 {
- "parent": "imcraftprof:block/mesas/soldadura_0",
+ "parent": "imcraftprof:block/mesas/soldadura_item",
  "display": {
   "gui": {
    "rotation": [

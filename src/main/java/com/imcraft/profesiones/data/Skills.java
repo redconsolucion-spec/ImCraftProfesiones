@@ -55,7 +55,9 @@ public final class Skills {
             new Skill("atletismo", "Atletismo", "Correr", "+1% velocidad de movimiento",
                     (s, l) -> s.moveSpeed += 0.01 * l),
             new Skill("costura", "Costura", "Rasgar y parchar ropa", "+6% reparación al parchar",
-                    (s, l) -> s.repair += 0.06 * l)
+                    (s, l) -> s.repair += 0.06 * l),
+            new Skill("herreria", "Herrería", "Fundir, vaciar y ensamblar en la fragua", "Mejor calidad al forjar",
+                    (s, l) -> { })
     );
 
     private static final Map<String, Skill> BY_ID = new LinkedHashMap<>();
@@ -77,12 +79,12 @@ public final class Skills {
         start("bombero", "tala", 1, "atletismo", 1, "combate", 1);
         start("policia", "punteria", 3);
         start("guardabosques", "tala", 2, "pesca", 1);
-        start("obrero", "mineria", 2, "combate", 1);
+        start("obrero", "mineria", 2, "combate", 1, "herreria", 1);
         start("guardia", "atletismo", 2);
         start("carpintero", "tala", 2);
         start("ladron", "atletismo", 2);
         start("chef", "cocina", 3);
-        start("reparador", "mineria", 1, "costura", 1, "combate", 1);
+        start("reparador", "mineria", 1, "costura", 1, "combate", 1, "herreria", 1);
         start("granjero", "agricultura", 3);
         start("pescador", "pesca", 3);
         start("doctor", "primeros_auxilios", 3);
@@ -93,8 +95,8 @@ public final class Skills {
         start("hamburguesas", "cocina", 2);
         start("electricista", "mineria", 1);
         start("ingeniero", "mineria", 1);
-        start("herrero", "mineria", 3);
-        start("mecanico", "mineria", 1, "costura", 1);
+        start("herrero", "mineria", 3, "herreria", 3);
+        start("mecanico", "mineria", 1, "costura", 1, "herreria", 1);
     }
 
     /**

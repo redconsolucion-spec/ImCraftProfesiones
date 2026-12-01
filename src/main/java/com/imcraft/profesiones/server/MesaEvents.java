@@ -55,15 +55,22 @@ public final class MesaEvents {
         MesaBlockEntity be = MesaBlock.datos(p.level(), menu.pos);
         Mesas.Mesa m = Mesas.get(menu.mesa);
         if (be == null || m == null) return;
-        ItemStack hecho = event.getCrafting();
+        usar(p, be, m, event.getCrafting(), menu);
+        if (m.id().equals("fragua")) SkillData.addXp(p, "herreria", 6);
+    }
+
+    /**
+     * Uso de una mesa: falla o mala calidad si está sucia, accidente si está muy sucia, y se ensucia y gasta.
+     * hecho puede ser vacío (vaciar en la fragua: la calidad ya se calculó aparte). menu: para devolver material, o null.
+     */
+    public static void usar(ServerPlayer p, MesaBlockEntity be, Mesas.Mesa m, ItemStack hecho, @org.jetbrains.annotations.Nullable MesaMenu menu) {
         float s = be.suciedad;
         RandomHolder r = new RandomHolder(p);
 
         // 1) Mesa sucia (50 % o más): a veces sale mal
         if (s >= 50 && !hecho.isEmpty()) {
-            double falla = (s - 50) / 50.0 * 0.30;      // 0 % a 30 %
-            if (r.next() < falla) {
-                // Te devuelve más o menos la mitad del material (lo demás se pierde al consumirse)
+            double falla = (s - 50) / 50.0 * 0.30 * be.mult("fallas");
+            if (r.next() < falla && menu != null) {
                 for (int i = 1; i <= 9 && i < menu.slots.size(); i++) {
                     ItemStack in = menu.getSlot(i).getItem();
                     if (!in.isEmpty() && r.next() < 0.5) ItemHandlerHelper.giveItemToPlayer(p, in.copyWithCount(1));
@@ -71,23 +78,29 @@ public final class MesaEvents {
                 hecho.setCount(0);
                 p.displayClientMessage(Component.literal("La mesa está tan sucia que te salió mal. Recuperaste parte del material.")
                         .withStyle(ChatFormatting.GOLD), true);
-            } else if (hecho.isDamageableItem() && r.next() < 0.5) {
+            } else if (hecho.isDamageableItem() && r.next() < 0.5 * be.mult("fallas")) {
                 int dano = (int) (hecho.getMaxDamage() * (0.1 + r.next() * 0.2));
-                hecho.setDamageValue(Math.min(hecho.getMaxDamage() - 1, dano));
+                hecho.setDamageValue(Math.min(hecho.getMaxDamage() - 1, Math.max(hecho.getDamageValue(), dano)));
                 p.displayClientMessage(Component.literal("Salió de mala calidad por la mesa sucia.").withStyle(ChatFormatting.GOLD), true);
             }
+        }
+        // Mejoras que rinden más
+        if (!hecho.isEmpty() && hecho.isStackable() && hecho.getCount() < hecho.getMaxStackSize() && r.next() < be.rinde()) {
+            hecho.grow(1);
+            p.displayClientMessage(Component.literal("¡Te rindió una de más!").withStyle(ChatFormatting.GREEN), true);
         }
 
         // 2) Accidente (75 % o más)
         if (s >= 75 && Riesgos.activos()) {
-            double prob = s >= 90 ? 0.15 : 0.05;
+            double prob = (s >= 90 ? 0.15 : 0.05) * be.mult("accidentes");
             if (r.next() < prob * Math.max(0, KitConfig.settings().riesgo_multiplicador)) accidente(p, m, be, s >= 90);
         }
 
         // 3) Se ensucia y se gasta
         double mult = Math.max(0, KitConfig.settings().mesas_suciedad_multiplicador);
-        float suc = (float) ((m.peligrosa() ? 2.0 : 1.0) * (0.75 + r.next() * 0.5) * mult);
-        float des = (float) ((m.peligrosa() ? 0.6 : 0.3) * mult);
+        float suc = (float) ((m.peligrosa() ? 2.0 : 1.0) * (0.75 + r.next() * 0.5) * mult * be.mult("suciedad"));
+        float des = (float) ((m.peligrosa() ? 0.6 : 0.3) * mult * be.mult("desgaste"));
+        if (m.id().equals("fragua")) suc *= 0.3F;   // en la fragua la escoria sale al fundir
         int antes = s >= 90 ? 3 : s >= 75 ? 2 : s >= 50 ? 1 : 0;
         be.cambiar(suc, des);
         int ahora = be.suciedad >= 90 ? 3 : be.suciedad >= 75 ? 2 : be.suciedad >= 50 ? 1 : 0;
@@ -109,7 +122,7 @@ public final class MesaEvents {
     }
 
     /** Accidente en la mesa: daña uno o varios sentidos; con la protección baja un escalón (de grave a moderado). */
-    private static void accidente(ServerPlayer p, Mesas.Mesa m, MesaBlockEntity be, boolean muySucia) {
+    static void accidente(ServerPlayer p, Mesas.Mesa m, MesaBlockEntity be, boolean muySucia) {
         ServerLevel lvl = p.serverLevel();
         var c = be.getBlockPos().getCenter();
         switch (m.efecto()) {
