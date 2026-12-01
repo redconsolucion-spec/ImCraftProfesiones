@@ -19,7 +19,7 @@ G = {
  'trigo': [".....kk.....","....kyyk....","...kykkyk...","....kyyk....","...kykkyk...","....kyyk....","...kykkyk...","....kyyk....",".....kn.....",".....kn.....",".....kn.....",".....kk....."],
  'pez': ["............","............","...kkkkk....","..kuuuuuk.kk",".kuuwkuuukuk","kuuuuuuuuuuk","kuuuuuuuuuuk",".kuuuuuuukuk","..kuuuuuk.kk","...kkkkk....","............","............"],
  'sarten': ["............","..kkkkkk....",".kGGGGGGk...","kGGGGGGGGk..","kGGGGGGGGkkk","kGGGGGGGkbbk","kGGGGGGGkkkk",".kGGGGGGk...","..kkkkkk....","............","............","............"],
- 'cruz': ["............","....kkkk....","....kwwk....","....kwwk....",".kkkkwwkkkk.",".kwwwwwwwwk.",".kwwwwwwwwk.",".kkkkwwkkkk.","....kwwk....","....kwwk....","....kkkk....","............"],
+ 'cruz': ["............","....kkkk....","....krrk....","....krrk....",".kkkkrrkkkk.",".krrrrrrrrk.",".krrrrrrrrk.",".kkkkrrkkkk.","....krrk....","....krrk....","....kkkk....","............"],
  'zapato': ["............","............","..kkkk......","..kuuuk.....","..kuwuk.....","..kuuuukk...","..kuuuuuukk.",".kuuuuuuuuuk","kkkkkkkkkkkk","kwwwwwwwwwwk","kkkkkkkkkkkk","............"],
  'carrete': ["..kkkkkkkk..","..kbbbbbbk..","...kppppk...","...kppppk...","...kppppk...","...kppppk...","...kppppk...","...kppppk...","...kppppk..k","..kbbbbbbkk.","..kkkkkkkk..","............"],
  'planta': ["............","...kk..kk...","..knnkknnk..","..knnnnnnk..","...kknnkk...",".....kn.....",".....kn.....","...kkkkkk...","..kbbbbbbk..","...kbbbbk...","...kbbbbk...","....kkkk...."],

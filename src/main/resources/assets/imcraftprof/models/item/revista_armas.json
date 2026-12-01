@@ -1,6 +1,215 @@
 {
- "parent": "minecraft:item/generated",
  "textures": {
-  "layer0": "imcraftprof:item/revista_armas"
- }
+  "t": "imcraftprof:item/revista_armas",
+  "particle": "imcraftprof:item/revista_armas"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    1,
+    7.5
+   ],
+   "to": [
+    13,
+    15,
+    8.5
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      0,
+      0,
+      10,
+      14
+     ],
+     "texture": "#t"
+    },
+    "north": {
+     "uv": [
+      0,
+      14,
+      10,
+      16
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      10,
+      0,
+      11,
+      14
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      11,
+      0,
+      12,
+      14
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      10,
+      0,
+      15,
+      1
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      10,
+      0,
+      15,
+      1
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    15,
+    25,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    2,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  "head": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    13,
+    7
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    10,
+    -30,
+    0
+   ],
+   "translation": [
+    0,
+    2,
+    1
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    10,
+    30,
+    0
+   ],
+   "translation": [
+    0,
+    2,
+    1
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    -20,
+    5
+   ],
+   "translation": [
+    1,
+    3,
+    0
+   ],
+   "scale": [
+    0.6,
+    0.6,
+    0.6
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    20,
+    -5
+   ],
+   "translation": [
+    1,
+    3,
+    0
+   ],
+   "scale": [
+    0.6,
+    0.6,
+    0.6
+   ]
+  }
+ },
+ "gui_light": "front"
 }
