@@ -1,0 +1,25 @@
+name: Inspeccionar Vehicle Restored (clases)
+on:
+  workflow_dispatch:
+    inputs:
+      clases:
+        description: "Patrones de clases (grep -E)"
+        required: true
+        default: "entity/(VehicleEntity|PoweredVehicleEntity|LandVehicleEntity)\\.class"
+jobs:
+  vr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - name: javap
+        env:
+          CLASES: ${{ inputs.clases }}
+        run: |
+          mkdir -p vr && cd vr
+          curl -sfL -o vr.jar "https://www.cursemaven.com/curse/maven/vehicle-restored-1791462/9637150/vehicle-restored-1791462-9637150.jar"
+          unzip -q -o vr.jar
+          echo "##### clases de entidad"; find com -name "*.class" | grep -i "/entity/" | grep -v '\$' | head -80
+          for c in $(find com -name "*.class" | grep -E "$CLASES"); do echo "##### $c"; javap -p "$c"; done
+          echo "##### tipos de entidad"; grep -rhoE 'vehicle_restored:[a-z_]+' data/vehicle_restored/tags 2>/dev/null | sort -u | head -60
+          ls data/vehicle_restored/tags/entity_types 2>/dev/null
