@@ -44,7 +44,7 @@ public class MesaScreen extends CraftingScreen {
     }
 
     @Override
-    protected void containerTick() {
+    public void containerTick() {
         super.containerTick();
         // El libro de recetas mueve la ventana: el botón de la fragua la sigue
         for (var w : children()) {
