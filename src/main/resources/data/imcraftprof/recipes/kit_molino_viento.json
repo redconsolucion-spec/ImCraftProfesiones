@@ -1,0 +1,35 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "metal": "acero",
+   "count": 6
+  },
+  {
+   "pieza": "tubo",
+   "metal": "acero",
+   "count": 10
+  },
+  {
+   "pieza": "varilla",
+   "metal": "acero",
+   "count": 4
+  },
+  {
+   "item": "vehicle_restored:iron_small_engine",
+   "count": 1
+  },
+  {
+   "item": "vehicle_restored:circuit_board",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:electrodos",
+   "count": 16
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:kit_molino_viento"
+ }
+}

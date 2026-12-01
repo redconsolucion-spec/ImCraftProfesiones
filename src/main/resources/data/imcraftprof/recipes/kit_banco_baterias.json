@@ -1,0 +1,29 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "imcraftprof:bateria_auto",
+   "count": 6
+  },
+  {
+   "item": "imcraftprof:inversor",
+   "count": 1
+  },
+  {
+   "pieza": "placa",
+   "metal": "acero",
+   "count": 6
+  },
+  {
+   "item": "vehicle_restored:circuit_board",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 16
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:kit_banco_baterias"
+ }
+}

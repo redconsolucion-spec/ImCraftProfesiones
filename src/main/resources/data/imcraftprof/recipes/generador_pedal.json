@@ -1,0 +1,32 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "imcraftprof:alternador",
+   "count": 1
+  },
+  {
+   "pieza": "tubo",
+   "count": 6
+  },
+  {
+   "item": "vehicle_restored:standard_wheel",
+   "count": 2
+  },
+  {
+   "tag": "minecraft:planks",
+   "count": 6
+  },
+  {
+   "item": "marbledsarsenal:rubber",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 4
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:generador_pedal"
+ }
+}

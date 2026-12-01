@@ -1,0 +1,32 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "imcraftprof:alternador",
+   "count": 1
+  },
+  {
+   "pieza": "placa",
+   "count": 4
+  },
+  {
+   "pieza": "tubo",
+   "count": 12
+  },
+  {
+   "pieza": "varilla",
+   "count": 4
+  },
+  {
+   "item": "imcraftprof:remaches",
+   "count": 24
+  },
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 8
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:molino_viento"
+ }
+}

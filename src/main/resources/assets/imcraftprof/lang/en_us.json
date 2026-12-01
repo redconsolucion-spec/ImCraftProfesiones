@@ -395,5 +395,18 @@
  "item.imcraftprof.libro_quimica_2": "Libro: Química Vol. II",
  "item.imcraftprof.libro_quimica_3": "Libro: Química Vol. III",
  "item.imcraftprof.libro_quimica_4": "Libro: Química Vol. IV",
- "item.imcraftprof.libro_quimica_5": "Libro: Química Vol. V"
+ "item.imcraftprof.libro_quimica_5": "Libro: Química Vol. V",
+ "block.imcraftprof.panel_solar": "Panel solar",
+ "block.imcraftprof.molino_viento": "Molino de viento casero",
+ "block.imcraftprof.generador_pedal": "Generador de pedal",
+ "block.imcraftprof.banco_baterias": "Banco de baterías",
+ "item.imcraftprof.alternador": "Alternador",
+ "item.imcraftprof.bateria_auto": "Batería de auto",
+ "item.imcraftprof.celda_solar": "Celda solar",
+ "item.imcraftprof.regulador_carga": "Regulador de carga",
+ "item.imcraftprof.inversor": "Inversor",
+ "item.imcraftprof.kit_panel_solar": "Kit: paneles con seguidor solar",
+ "item.imcraftprof.kit_molino_viento": "Kit: molino de 3 palas con freno",
+ "item.imcraftprof.kit_generador_pedal": "Kit: bici con volante de inercia",
+ "item.imcraftprof.kit_banco_baterias": "Kit: baterías de ciclo profundo con inversor"
 }

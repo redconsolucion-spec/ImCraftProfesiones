@@ -5,6 +5,7 @@ PAL = {'k': (25, 25, 28), 'w': (245, 245, 240), 'g': (160, 160, 165), 'G': (90, 
        'm': (140, 70, 170), 'h': (255, 255, 255)}
 
 G = {
+ 'panel_sol': ["y..y........",".yy.........","yyyy...kkkkk",".yy...kuuuuk","y..y.kuUuUk.","....kuuuuuk.","...kuUuUuk..","..kuuuuuk...","..kkkkkkk...",".....kk.....","....kggk....","...kkkkkk..."],
  'yunque': ["............","............","kkkkkkkkkk..","kssssssssskk",".kssssssssk.","..kGGGGGGk..","...kGGGGk...","...kGGGGk...","..kGGGGGGk..",".kkkkkkkkkk.",".kGGGGGGGGk.",".kkkkkkkkkk."],
  'llave': ["...kk..kk...","..ksk..ksk..","..kssksssk..","...kssssk...","....kssk....","....kssk....","....kssk....","....kssk....","...kssssk...","..kssksssk..","..ksk..ksk..","...kk..kk..."],
  'serrucho': ["............","kkk.........","kbbk........","kbbbkkkkkkk.","kbbksssssssk","kbbkssssssk.",".kkkssssssk.","...kksssssk.","...k.k.k.kk.","............","............","............"],
@@ -77,7 +78,7 @@ CATEGORIA = {'abono': 'hueso', 'tintes': 'flor', 'carbon_vegetal': 'carbon', 're
              'cuero': 'bota', 'telas': 'tela', 'pesca': 'cana', 'arcos': 'arco', 'pan': 'pan', 'guisos': 'tazon', 'ladrillos': 'ladrillos',
              'vidrio': 'vidrio', 'cemento': 'cemento', 'hornos': 'horno', 'jabon': 'jabon', 'etanol': 'botella', 'pociones': 'pocion',
              'polvora': 'polvora', 'dinamita': 'dinamita', 'cohetes': 'cohete', 'redstone': 'palanca', 'pistones': 'piston', 'vendas': 'venda',
-             'medicamentos': 'pastilla', 'piedra': 'piedra'}
+             'medicamentos': 'pastilla', 'piedra': 'piedra', 'energia': 'panel_sol'}
 
 
 def pegar(im, nombre, x, y):

@@ -1,0 +1,20 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "vehicle_restored:circuit_board",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 4
+  },
+  {
+   "pieza": "placa",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:regulador_carga"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "imcraftprof:celda_solar",
+   "count": 6
+  },
+  {
+   "pieza": "placa",
+   "count": 2
+  },
+  {
+   "pieza": "tubo",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:remaches",
+   "count": 8
+  },
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 4
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:panel_solar"
+ }
+}

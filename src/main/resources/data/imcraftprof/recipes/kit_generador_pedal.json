@@ -1,0 +1,30 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "metal": "acero",
+   "count": 8
+  },
+  {
+   "pieza": "tubo",
+   "metal": "acero",
+   "count": 4
+  },
+  {
+   "item": "imcraftprof:bateria_auto",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:regulador_carga",
+   "count": 1
+  },
+  {
+   "item": "vehicle_restored:circuit_board",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:kit_generador_pedal"
+ }
+}

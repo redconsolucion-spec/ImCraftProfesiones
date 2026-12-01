@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:glass_pane"
+  },
+  {
+   "item": "imcraftprof:alambre_cobre"
+  },
+  {
+   "item": "imcraftprof:alambre_cobre"
+  },
+  {
+   "item": "minecraft:redstone"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:celda_solar"
+ }
+}

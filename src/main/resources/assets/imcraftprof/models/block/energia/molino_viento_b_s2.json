@@ -1,0 +1,8 @@
+{
+ "textures": {
+  "p": "imcraftprof:block/energia/paleta",
+  "particle": "imcraftprof:block/energia/paleta"
+ },
+ "ambientocclusion": false,
+ "elements": []
+}

@@ -1,0 +1,68 @@
+{
+ "variants": {
+  "activo=false,facing=north,mejorado=false": {
+   "model": "imcraftprof:block/energia/panel_solar_b",
+   "y": 0
+  },
+  "activo=true,facing=north,mejorado=false": {
+   "model": "imcraftprof:block/energia/panel_solar_b",
+   "y": 0
+  },
+  "activo=false,facing=north,mejorado=true": {
+   "model": "imcraftprof:block/energia/panel_solar_m",
+   "y": 0
+  },
+  "activo=true,facing=north,mejorado=true": {
+   "model": "imcraftprof:block/energia/panel_solar_m",
+   "y": 0
+  },
+  "activo=false,facing=east,mejorado=false": {
+   "model": "imcraftprof:block/energia/panel_solar_b",
+   "y": 90
+  },
+  "activo=true,facing=east,mejorado=false": {
+   "model": "imcraftprof:block/energia/panel_solar_b",
+   "y": 90
+  },
+  "activo=false,facing=east,mejorado=true": {
+   "model": "imcraftprof:block/energia/panel_solar_m",
+   "y": 90
+  },
+  "activo=true,facing=east,mejorado=true": {
+   "model": "imcraftprof:block/energia/panel_solar_m",
+   "y": 90
+  },
+  "activo=false,facing=south,mejorado=false": {
+   "model": "imcraftprof:block/energia/panel_solar_b",
+   "y": 180
+  },
+  "activo=true,facing=south,mejorado=false": {
+   "model": "imcraftprof:block/energia/panel_solar_b",
+   "y": 180
+  },
+  "activo=false,facing=south,mejorado=true": {
+   "model": "imcraftprof:block/energia/panel_solar_m",
+   "y": 180
+  },
+  "activo=true,facing=south,mejorado=true": {
+   "model": "imcraftprof:block/energia/panel_solar_m",
+   "y": 180
+  },
+  "activo=false,facing=west,mejorado=false": {
+   "model": "imcraftprof:block/energia/panel_solar_b",
+   "y": 270
+  },
+  "activo=true,facing=west,mejorado=false": {
+   "model": "imcraftprof:block/energia/panel_solar_b",
+   "y": 270
+  },
+  "activo=false,facing=west,mejorado=true": {
+   "model": "imcraftprof:block/energia/panel_solar_m",
+   "y": 270
+  },
+  "activo=true,facing=west,mejorado=true": {
+   "model": "imcraftprof:block/energia/panel_solar_m",
+   "y": 270
+  }
+ }
+}

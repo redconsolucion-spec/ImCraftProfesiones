@@ -1,0 +1,28 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "imcraftprof:bateria_auto",
+   "count": 4
+  },
+  {
+   "item": "imcraftprof:regulador_carga",
+   "count": 1
+  },
+  {
+   "pieza": "tubo",
+   "count": 4
+  },
+  {
+   "pieza": "placa",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 6
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:banco_baterias"
+ }
+}

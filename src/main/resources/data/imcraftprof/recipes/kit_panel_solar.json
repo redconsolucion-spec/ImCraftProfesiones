@@ -1,0 +1,34 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "imcraftprof:celda_solar",
+   "count": 18
+  },
+  {
+   "pieza": "placa",
+   "metal": "acero",
+   "count": 6
+  },
+  {
+   "pieza": "tubo",
+   "metal": "acero",
+   "count": 4
+  },
+  {
+   "item": "vehicle_restored:servo_motor",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:regulador_carga",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 12
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:kit_panel_solar"
+ }
+}
