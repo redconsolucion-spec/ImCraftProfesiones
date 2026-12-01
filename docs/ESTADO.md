@@ -65,6 +65,10 @@
 
 ## 4. Lo hecho recientemente
 
+- **4.11.0 (1-dic), paso 4 (compila; falta probar en el juego):**
+  - Sacar gasolina: clic derecho al auto con la manguera y un bidón (jerry can de Vehicle Restored) con espacio en el inventario; 8 s; pasa la gasolina del auto (`getCurrentFuel`, se asume mB) al bidón como `vehicle_restored:fuelium` (fluido supuesto; confirmar en juego), se pierde 5 %; 15 % de intoxicación (menos con Mecánica). Manguera: 2 hules de Marbled's + hilo, o 4 algas secas + bola de slime; botín en cocheras, gasolineras y ferreterías.
+  - Desarmar auto completo: agachado + clic con soplete cuando ya no le quedan refuerzos de metal; pide confirmar con otro clic, Mecánica 2, oxígeno y acetileno (gasta 1 de cada uno cada 3 s), 30 s. Devuelve los refuerzos y suelta placas, tubos, varillas, chatarra, alambre, remaches, panel, a veces circuito y servomotor, vidrio, hule, llantas según el auto, a veces motor y tanque vacío (más en autos grandes). Se pierde lo que traiga adentro (`DesguaceAuto`).
+  - Carbonera (`block/carbonera`): 5 tierra + 2 tierra gruesa + 2 palos. Se le meten hasta 64 troncos, se prende con encendedor, ≈8 s por tronco, sale 1–2 de carbón por tronco; la lluvia la apaga mientras dure; echa humo de fogata que se ve de lejos. Rompiéndola prendida se pierde todo.
 - **4.10.0 (1-dic), fase 2: los refuerzos se ven en el auto (compila; falta probar en el juego):**
   - `tools/autos_vista/exportar.py` saca las piezas de las vistas aprobadas como cuadros en coordenadas del modelo de cada auto → `assets/imcraftprof/refuerzos_autos.json` (compacto, todoterreno, minibús, deportivo).
   - `mixin/VrRenderMixin` (`@Pseudo`, cliente, solo con Vehicle Restored) llama a `client/RefuerzosRender` justo antes de `render(...)` en `setupTransformsAndRender` (marco de la carrocería; se asume que el modelo se dibuja como objeto: −0.5 y 1/16). El servidor manda `RefuerzosPacket` al cambiar piezas y al empezar a ver el auto.
