@@ -18,6 +18,16 @@ COLOCACION = {
 }
 
 
+# Soportes para lo que va colgado (que no flote): (mesa, espacio) -> cajas en píxeles de la mesa
+SOPORTES = {
+    ('soldadura', 1): [((7.5, 13, 10.6), (8.5, 23.5, 11.6), (60, 62, 66))],
+    ('banco_electronica', 2): [((6, 13, 9.1), (7, 22, 10.1), (40, 40, 44))],
+    ('cocina', 0): [((7.5, 15, 11.4), (8.5, 25, 12.4), (200, 200, 204))],
+    ('fragua', 2): [((7, 27, 11.5), (9, 28, 13.2), (50, 46, 44)), ((4, 27, 11.5), (5, 28, 13.2), (50, 46, 44)),
+                    ((11, 27, 11.5), (12, 28, 13.2), (50, 46, 44))],
+}
+
+
 def cajas(mesa, i):
     """Cajas de la mejora i ya puestas en la mesa."""
     mid, esc, (dx, dy, dz) = COLOCACION[mesa][i]
@@ -26,4 +36,6 @@ def cajas(mesa, i):
         a = [b['a'][0] * esc + dx, b['a'][1] * esc + dy, b['a'][2] * esc + dz]
         c = [b['b'][0] * esc + dx, b['b'][1] * esc + dy, b['b'][2] * esc + dz]
         out.append({'a': [round(v, 3) for v in a], 'b': [round(v, 3) for v in c], 'c': b['c'], 'k': b['k'], 'm': i})
+    for a, c, col in SOPORTES.get((mesa, i), []):
+        out.append({'a': list(a), 'b': list(c), 'c': '#%02x%02x%02x' % col, 'k': 'base', 'm': i})
     return out
