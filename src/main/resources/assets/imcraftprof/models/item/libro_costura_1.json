@@ -1,7 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "imcraftprof:item/libro_costura",
-    "layer1": "imcraftprof:item/vol_1"
-  }
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "imcraftprof:item/libro_costura_1"
+ }
 }

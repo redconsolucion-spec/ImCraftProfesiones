@@ -1,7 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "imcraftprof:item/libro_cocina",
-    "layer1": "imcraftprof:item/vol_3"
-  }
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "imcraftprof:item/libro_cocina_3"
+ }
 }

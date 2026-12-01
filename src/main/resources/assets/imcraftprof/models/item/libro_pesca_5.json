@@ -1,7 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "imcraftprof:item/libro_pesca",
-    "layer1": "imcraftprof:item/vol_5"
-  }
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "imcraftprof:item/libro_pesca_5"
+ }
 }

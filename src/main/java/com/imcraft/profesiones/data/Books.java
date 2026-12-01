@@ -36,7 +36,13 @@ public final class Books {
             new Skill("cocina", "Cocina", "-2% hambre", "", b -> b.hunger(-0.02)),
             new Skill("primeros_auxilios", "Primeros auxilios", "+4% curación", "", b -> b.healing(0.04)),
             new Skill("atletismo", "Atletismo", "+1% velocidad", "", b -> b.speed(0.01)),
-            new Skill("costura", "Costura", "+5% reparación al parchar", "", b -> b.repair(0.05))
+            new Skill("costura", "Costura", "+5% reparación al parchar", "", b -> b.repair(0.05)),
+            new Skill("herreria", "Herrería", "Aprendes más rápido a forjar", "", b -> { }),
+            new Skill("mecanica", "Mecánica", "Aprendes más rápido la mecánica", "", b -> { }),
+            new Skill("carpinteria", "Carpintería", "Aprendes más rápido la carpintería", "", b -> { }),
+            new Skill("albanileria", "Albañilería", "Aprendes más rápido a construir", "", b -> { }),
+            new Skill("electronica", "Electrónica", "Aprendes más rápido la electrónica", "", b -> { }),
+            new Skill("quimica", "Química", "Aprendes más rápido la química", "", b -> { })
     );
 
     private static final Map<String, Book> ALL = new LinkedHashMap<>();
