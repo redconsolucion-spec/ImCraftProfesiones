@@ -2,11 +2,9 @@ package com.imcraft.profesiones.client.mesa;
 
 import com.imcraft.profesiones.ImcraftProfesiones;
 import com.imcraft.profesiones.block.ModBlocks;
-import com.imcraft.profesiones.block.mesa.MesaMenu;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.inventory.CraftingScreen;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -18,8 +16,7 @@ public final class MesaClient {
 
     @SubscribeEvent
     public static void onSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> MenuScreens.<MesaMenu, CraftingScreen>register(ModBlocks.MESA_MENU.get(),
-                (MesaMenu m, Inventory inv, Component title) -> new CraftingScreen(m, inv, title)));
+        event.enqueueWork(() -> MenuScreens.<CraftingMenu, CraftingScreen>register(ModBlocks.MESA_MENU.get(), CraftingScreen::new));
     }
 
     private MesaClient() {}
