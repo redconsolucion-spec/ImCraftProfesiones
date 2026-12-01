@@ -215,5 +215,6 @@ jobs:
           curl -sfL -o vr.jar "https://www.cursemaven.com/curse/maven/vehicle-restored-1791462/9637150/vehicle-restored-1791462-9637150.jar"
           unzip -q -o vr.jar
           echo "##### clases de entidad"; find com -name "*.class" | grep -i "/entity/" | grep -v '\$' | head -80
-          for c in $(find com -name "*.class" | grep -E "entity/(VehicleEntity|PoweredVehicleEntity|LandVehicleEntity)\.class"); do echo "##### $c"; javap -p "$c"; done
+          for f in $(find data -path "*recipes*" | grep -E "(smart_car|sports_car|off_roader|mini_bus)"); do echo "##### $f"; cat "$f"; echo; done
+          for c in $(find com -name "*.class" | grep -E "entity/(EntityJack|PoweredVehicleEntity)\.class"); do echo "##### $c"; javap -p "$c" | grep -iE "speed|engine|controll|class|public float|public double"; done
           echo "##### tags"; find data -path "*tags*" | head -30
