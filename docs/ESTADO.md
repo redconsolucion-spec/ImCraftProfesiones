@@ -65,6 +65,12 @@
 
 ## 4. Lo hecho recientemente
 
+- **4.3.0 (30-nov), parte 3 + moodles (compila; falta probar en el juego):**
+  - **Moodles** (`client/Moodles`, íconos con `tools/moodles.py`): un ícono por padecimiento a la derecha de la pantalla; fondo amarillo leve, naranja moderado, rojo grave y casi negro con orilla roja (late) en severo. Con el inventario o "Mi personaje" abiertos, al pasar el mouse dice qué es, qué hace y si se quita. Ajuste `mostrar_moodles`.
+  - **Severo = ya no puedes** en cualquier mod (`server/BloqueoSevero`, `bloqueos_severo` en el config): bloques que ya no abres (mesas de TaCZ, mesas de Vehicle Restored, yunque, nuestras mesas...) y objetos que ya no usas (inyectores y desfibrilador de First Aid, martillo y llave de Vehicle Restored, bidón, aguja...), por ojos, manos, dedos, nervios, pulmones, intoxicación, infección y cabeza.
+  - Vista severa: la mira tiembla al apuntar con arco, ballesta o armas de TaCZ. Pulmones severos: tras 3 s corriendo te quedas sin aire 5 s; picar piedra a la mitad de velocidad.
+  - Ajustes versión 7 (agrega `bloqueos_severo`).
+
 - **4.2.0 (30-nov), parte 2: mesas propias (compila; falta probar en el juego):**
   - 10 mesas (`data/Mesas`, `block/mesa/*`): mesa de trabajo, banco de carpintero (2 bloques), fragua y yunque (2), soldadura, taller mecánico (2), cocina, costura, medicina, banco de electrónica y banco de munición. Usan la ventana de crafteo de vanilla (`MesaMenu extends CraftingMenu`, con libro de recetas).
   - Cada cosa se hace en su mesa (`mesas_recetas` en el config; la mesa de trabajo hace lo que no es de otra). A mano (inventario 2x2) solo lo de `a_mano` (tablones, palos, antorchas, tintes, limpieza y repuestos...). Aviso en la ventana: «Aquí no se hace: X. Se hace en: Y». Ajuste `mesas_activas`.
