@@ -52,9 +52,17 @@ public class EtanolItem extends Item {
     @Override
     public ItemStack finishUsingItem(ItemStack st, Level lvl, LivingEntity e) {
         if (e instanceof ServerPlayer sp) {
-            sp.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 400));
-            sp.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 0));
-            Riesgos.tirar(sp, "intoxicacion", 0.35, 1, List.of(), "etanol");
+            boolean malo = st.getTag() != null && st.getTag().getBoolean("malo");
+            sp.addEffect(new MobEffectInstance(MobEffects.CONFUSION, malo ? 900 : 400));
+            if (malo) {
+                sp.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 300));
+                sp.addEffect(new MobEffectInstance(MobEffects.POISON, 200, 1));
+                Riesgos.tirar(sp, "intoxicacion", 1.0, 2, List.of(), "etanol malo");
+                Riesgos.tirar(sp, "ojos", 0.5, 1, List.of(), "metanol");
+            } else {
+                sp.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 0));
+                Riesgos.tirar(sp, "intoxicacion", 0.35, 1, List.of(), "etanol");
+            }
         }
         if (e instanceof Player p && !p.getAbilities().instabuild) {
             st.shrink(1);
@@ -63,6 +71,11 @@ public class EtanolItem extends Item {
             if (!p.getInventory().add(b)) p.drop(b, false);
         }
         return st;
+    }
+
+    @Override
+    public Component getName(ItemStack st) {
+        return st.getTag() != null && st.getTag().getBoolean("malo") ? Component.literal("Etanol turbio") : super.getName(st);
     }
 
     @Override

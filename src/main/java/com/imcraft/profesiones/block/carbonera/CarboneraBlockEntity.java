@@ -21,7 +21,9 @@ public class CarboneraBlockEntity extends BlockEntity {
     /** Tiempo por tronco (ticks): 64 troncos ≈ 8.5 min. */
     public static final int TICKS_TRONCO = 160;
 
-    public int lena = 0, carbon = 0, progreso = 0;
+    public int lena = 0, carbon = 0, progreso = 0, ceniza = 0;
+    /** Probabilidad de que cada tronco salga ceniza (lo que sabía quien la prendió). */
+    public float falla = 0;
 
     public CarboneraBlockEntity(BlockPos pos, BlockState st) {
         super(ModBlocks.CARBONERA_BE.get(), pos, st);
@@ -36,8 +38,16 @@ public class CarboneraBlockEntity extends BlockEntity {
         level.setBlock(worldPosition, st.setValue(CarboneraBlock.ESTADO, e), 3);
     }
 
-    void prender() {
+    void prender(Player p) {
         progreso = 0;
+        falla = 0;
+        if (p instanceof net.minecraft.server.level.ServerPlayer sp) {
+            double f = com.imcraft.profesiones.server.Conocimiento.falla(sp, new ItemStack(Items.CHARCOAL));
+            com.imcraft.profesiones.server.Conocimiento.intento(sp, "carbon", f);
+            falla = (float) f;
+            if (f > 0) sp.displayClientMessage(Component.literal("No sabes bien cómo: mucho se puede hacer ceniza (" + Math.round(f * 100) + " %).")
+                    .withStyle(ChatFormatting.GOLD), false);
+        }
         setChanged();
         if (level != null) level.setBlock(worldPosition, getBlockState().setValue(CarboneraBlock.ESTADO, 2).setValue(CarboneraBlock.HUMO, true), 3);
     }
@@ -65,9 +75,13 @@ public class CarboneraBlockEntity extends BlockEntity {
         if (be.progreso % 100 == 0) be.setChanged();
         if (be.progreso < be.lena * TICKS_TRONCO) return;
         // 1 a 2 de carbón por tronco (más que el horno, que gasta combustible)
-        int c = 0;
-        for (int i = 0; i < be.lena; i++) c += lvl.random.nextFloat() < 0.5F ? 2 : 1;
+        int c = 0, ce = 0;
+        for (int i = 0; i < be.lena; i++) {
+            if (lvl.random.nextFloat() < be.falla) ce += 1 + lvl.random.nextInt(2);
+            else c += lvl.random.nextFloat() < 0.5F ? 2 : 1;
+        }
         be.carbon = c;
+        be.ceniza = ce;
         be.lena = 0;
         be.progreso = 0;
         be.setChanged();
@@ -83,9 +97,15 @@ public class CarboneraBlockEntity extends BlockEntity {
             if (!p.getInventory().add(st)) p.drop(st, false);
             c -= n;
         }
-        ItemStack ceniza = new ItemStack(com.imcraft.profesiones.item.ModItems.CENIZA.get(), Math.max(1, carbon / 8));
-        if (!p.getInventory().add(ceniza)) p.drop(ceniza, false);
-        p.displayClientMessage(Component.literal("Sacaste " + carbon + " de carbón vegetal y algo de ceniza.").withStyle(ChatFormatting.GREEN), true);
+        int cz = Math.max(1, carbon / 8) + ceniza;
+        while (cz > 0) {
+            ItemStack ceni = new ItemStack(com.imcraft.profesiones.item.ModItems.CENIZA.get(), Math.min(64, cz));
+            if (!p.getInventory().add(ceni)) p.drop(ceni, false);
+            cz -= 64;
+        }
+        p.displayClientMessage(Component.literal("Sacaste " + carbon + " de carbón vegetal" + (ceniza > 0 ? " y mucha ceniza (" + ceniza
+                + "): no salió todo bien." : " y algo de ceniza.")).withStyle(ceniza > carbon ? ChatFormatting.GOLD : ChatFormatting.GREEN), true);
+        ceniza = 0;
         carbon = 0;
         setChanged();
         if (level != null) level.setBlock(worldPosition, getBlockState().setValue(CarboneraBlock.ESTADO, 0).setValue(CarboneraBlock.HUMO, false), 3);
@@ -107,6 +127,8 @@ public class CarboneraBlockEntity extends BlockEntity {
         t.putInt("lena", lena);
         t.putInt("carbon", carbon);
         t.putInt("progreso", progreso);
+        t.putInt("ceniza", ceniza);
+        t.putFloat("falla", falla);
     }
 
     @Override
@@ -115,5 +137,7 @@ public class CarboneraBlockEntity extends BlockEntity {
         lena = t.getInt("lena");
         carbon = t.getInt("carbon");
         progreso = t.getInt("progreso");
+        ceniza = t.getInt("ceniza");
+        falla = t.getFloat("falla");
     }
 }

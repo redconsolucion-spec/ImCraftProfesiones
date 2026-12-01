@@ -74,6 +74,11 @@ public class ProcesoBlockEntity extends BlockEntity {
                 etanol--;
                 if (!crea) mano.shrink(1);
                 ItemStack et = new ItemStack(ModItems.ETANOL.get());
+                if (p instanceof net.minecraft.server.level.ServerPlayer sp
+                        && com.imcraft.profesiones.server.Conocimiento.intento(sp, "quimica", com.imcraft.profesiones.server.Conocimiento.falla(sp, et))) {
+                    et.getOrCreateTag().putBoolean("malo", true);
+                    msg(p, "Este salió malo (con metanol): mejor no te lo tomes.");
+                }
                 if (!p.getInventory().add(et)) p.drop(et, false);
                 level.playSound(null, worldPosition, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1F, 1F);
                 setChanged();
@@ -92,6 +97,14 @@ public class ProcesoBlockEntity extends BlockEntity {
             if (n <= 0) { msg(p, "Ya está lleno de desechos."); return; }
             materia += n * Math.max(1, Math.round(valor * 4));
             if (!crea) mano.shrink(n);
+            if (p instanceof net.minecraft.server.level.ServerPlayer sp && com.imcraft.profesiones.server.Conocimiento.intento(sp, "huerto",
+                    com.imcraft.profesiones.server.Conocimiento.falla(sp, new ItemStack(Items.BONE_MEAL))) && sp.getRandom().nextFloat() < 0.4F) {
+                materia /= 2;
+                level.playSound(null, worldPosition, SoundEvents.SLIME_SQUISH, SoundSource.BLOCKS, 1F, 0.6F);
+                setChanged();
+                msg(p, "Le echaste algo mal y se agrió la mitad (no sabes bien cómo funciona).");
+                return;
+            }
             level.playSound(null, worldPosition, SoundEvents.COMPOSTER_FILL, SoundSource.BLOCKS, 1F, 0.8F);
             setChanged();
             msg(p, "Desechos: " + materia + " de " + MAX_MATERIA + " · gas: " + gas + " · abono: " + abono);

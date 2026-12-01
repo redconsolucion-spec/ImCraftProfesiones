@@ -70,6 +70,20 @@ public final class Forja {
             PiezaItem pieza = (PiezaItem) ModItems.PIEZAS.get(mi.forma).get();
             salida = PiezaItem.crear(pieza, be.metal, calidad, p.level().getGameTime() + CALIENTE, Fragua.PIEZA.getOrDefault(mi.forma, 1));
         }
+        // Conocimiento: sin saber, el colado sale mal (pieza mala o se riega y queda escoria)
+        String temaF = be.metal.equals("netherita") || be.metal.equals("diamante") ? "herreria_avanzada" : "herreria";
+        if (Conocimiento.intento(p, temaF, -1)) {
+            if (salida.getItem() instanceof PiezaItem pi && p.getRandom().nextBoolean()) {
+                salida = PiezaItem.crear(pi, be.metal, 1, p.level().getGameTime() + CALIENTE, salida.getCount());
+                p.displayClientMessage(Component.literal("Salió con burbujas y grietas: pieza mala (no sabes bien cómo colar).")
+                        .withStyle(ChatFormatting.GOLD), true);
+            } else {
+                salida = new ItemStack(ModItems.ESCORIA.get(), 1 + p.getRandom().nextInt(2));
+                p.displayClientMessage(Component.literal("Se te regó el metal: solo quedó escoria (no sabes bien cómo colar).")
+                        .withStyle(ChatFormatting.RED), true);
+                Riesgos.tirar(p, "manos", 0.25, 1, java.util.List.of("imcraftprof:guantes_cuero"), "metal regado");
+            }
+        }
         be.fundido -= costo;
         if (be.fundido <= 0) {
             be.fundido = 0;

@@ -113,6 +113,21 @@ public final class CommonEvents {
                             for (String s : Conocimiento.resumen(sp)) sp.sendSystemMessage(Component.literal(" · " + s));
                             return 1;
                         }))
+                .then(Commands.literal("ensenar")
+                        .then(Commands.argument("alumno", EntityArgument.player())
+                                .then(Commands.argument("tema", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(
+                                                com.imcraft.profesiones.data.Temas.get().temas.keySet().stream().filter(t -> !t.equals("basico")), b))
+                                        .executes(ctx -> {
+                                            ServerPlayer m = ctx.getSource().getPlayerOrException();
+                                            String err = Conocimiento.ensenar(m, EntityArgument.getPlayer(ctx, "alumno"),
+                                                    com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "tema"));
+                                            if (err != null) {
+                                                ctx.getSource().sendFailure(Component.literal(err));
+                                                return 0;
+                                            }
+                                            return 1;
+                                        }))))
                 .then(Commands.literal("tema")
                         .executes(ctx -> {
                             ServerPlayer sp = ctx.getSource().getPlayerOrException();

@@ -84,6 +84,113 @@ public final class Conocimiento {
         guardar(p, d);
     }
 
+    /** Cuenta un intento (procesos: horno, carbonera, fragua...). */
+    public static void practicar(Player p, String tema) {
+        if (falla(p, tema) > 0) sumarIntento(p, tema);
+    }
+
+    /**
+     * Un proceso de un tema: ¿sale mal? Cuenta el intento, da XP y deja que otros aprendan viendo.
+     * f: la falla ya calculada (para usar la de un objeto concreto); &lt;0 = calcular la del tema.
+     */
+    public static boolean intento(ServerPlayer p, String tema, double f) {
+        if (f < 0) f = falla(p, tema);
+        Temas.Tema t = Temas.tema(tema);
+        if (!t.habilidad.isEmpty()) SkillData.addXp(p, t.habilidad, 2 + t.dificultad);
+        observar(p, tema);
+        if (f <= 0) return false;
+        sumarIntento(p, tema);
+        return p.getRandom().nextDouble() < f;
+    }
+
+    // ------------------------------------------------------------------ aprender viendo
+
+    private static final java.util.Map<java.util.UUID, Long> AVISO_VER = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Los que están cerca (6 bloques), mirando y sin pared en medio, ganan "vistas" del tema; 5 vistas = teoría 1. */
+    public static void observar(ServerPlayer actor, String tema) {
+        Temas.Tema t = Temas.tema(tema);
+        if (t.dificultad <= 0) return;
+        boolean sabe = falla(actor, tema) <= 0;
+        for (ServerPlayer o : actor.serverLevel().players()) {
+            if (o == actor || o.isSpectator() || o.distanceToSqr(actor) > 36) continue;
+            var hacia = actor.getEyePosition().subtract(o.getEyePosition()).normalize();
+            if (o.getLookAngle().dot(hacia) < 0.6 || !o.hasLineOfSight(actor)) continue;
+            if (teoria(o, tema) >= 1 || falla(o, tema) <= 0) continue;
+            CompoundTag d = datos(o);
+            CompoundTag tt = d.getCompound(tema);
+            int vistas = tt.getInt("v") + (sabe ? 2 : 1);
+            tt.putInt("v", vistas);
+            d.put(tema, tt);
+            guardar(o, d);
+            if (vistas >= 10) {
+                aprenderTeoria(o, tema, 1);
+                o.sendSystemMessage(Component.literal("Viendo a " + actor.getName().getString() + " aprendiste lo básico de " + t.nombre + ".")
+                        .withStyle(ChatFormatting.GREEN));
+            } else {
+                long ahora = o.level().getGameTime();
+                Long antes = AVISO_VER.get(o.getUUID());
+                if (antes == null || ahora - antes > 200) {
+                    AVISO_VER.put(o.getUUID(), ahora);
+                    o.displayClientMessage(Component.literal("Miras cómo trabaja " + actor.getName().getString() + ": aprendes algo de "
+                            + t.nombre + (sabe ? "" : " (aunque tampoco sabe mucho)") + ".").withStyle(ChatFormatting.AQUA), true);
+                }
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ enseñar a propósito
+
+    /** Enseñar un tema que dominas a otro (a 4 bloques). Una vez por día de juego por tema y alumno. */
+    public static String ensenar(ServerPlayer maestro, ServerPlayer alumno, String tema) {
+        Temas.Tema t = Temas.get().temas.get(tema);
+        if (t == null || t.dificultad <= 0) return "Ese tema no existe.";
+        if (maestro == alumno) return "No te puedes enseñar a ti mismo.";
+        if (falla(maestro, tema) > 0) return "Todavía no dominas " + t.nombre + ": no lo puedes enseñar.";
+        if (maestro.distanceToSqr(alumno) > 16) return alumno.getName().getString() + " está muy lejos (4 bloques máximo).";
+        if (teoria(alumno, tema) >= 1 || falla(alumno, tema) <= 0) return alumno.getName().getString() + " ya sabe eso.";
+        long dia = maestro.level().getDayTime() / 24000L;
+        CompoundTag d = datos(alumno);
+        CompoundTag tt = d.getCompound(tema);
+        if (tt.getLong("dia_ensenado") == dia + 1) return "Hoy ya le enseñaste eso. Mañana.";
+        tt.putLong("dia_ensenado", dia + 1);
+        d.put(tema, tt);
+        guardar(alumno, d);
+        ENSENANDO.put(alumno.getUUID(), new Clase(maestro.getUUID(), tema, new int[]{0}));
+        maestro.sendSystemMessage(Component.literal("Le enseñas " + t.nombre + " a " + alumno.getName().getString()
+                + ". Quédense juntos 10 segundos.").withStyle(ChatFormatting.GREEN));
+        alumno.sendSystemMessage(Component.literal(maestro.getName().getString() + " te está enseñando " + t.nombre
+                + ". Quédate cerca 10 segundos.").withStyle(ChatFormatting.GREEN));
+        return null;
+    }
+
+    private record Clase(java.util.UUID maestro, String tema, int[] t) {}
+
+    private static final java.util.Map<java.util.UUID, Clase> ENSENANDO = new java.util.concurrent.ConcurrentHashMap<>();
+
+    @SubscribeEvent
+    public static void onTick(net.minecraftforge.event.TickEvent.PlayerTickEvent event) {
+        if (event.phase != net.minecraftforge.event.TickEvent.Phase.END || !(event.player instanceof ServerPlayer al)) return;
+        Clase c = ENSENANDO.get(al.getUUID());
+        if (c == null) return;
+        ServerPlayer m = al.server.getPlayerList().getPlayer(c.maestro());
+        if (m == null || m.distanceToSqr(al) > 25) {
+            ENSENANDO.remove(al.getUUID());
+            al.displayClientMessage(Component.literal("Se separaron: se cortó la clase.").withStyle(ChatFormatting.GRAY), true);
+            return;
+        }
+        if (++c.t()[0] % 20 == 0) al.displayClientMessage(Component.literal("Aprendiendo " + nombre(c.tema()) + ": "
+                + (c.t()[0] * 100 / 200) + " %").withStyle(ChatFormatting.AQUA), true);
+        if (c.t()[0] < 200) return;
+        ENSENANDO.remove(al.getUUID());
+        aprenderTeoria(al, c.tema(), 1);
+        sumarIntento(al, c.tema());
+        al.sendSystemMessage(Component.literal(m.getName().getString() + " te enseñó lo básico de " + nombre(c.tema())
+                + ". Ahora a practicar.").withStyle(ChatFormatting.GREEN));
+        m.sendSystemMessage(Component.literal("Terminaste de enseñarle a " + al.getName().getString() + ".").withStyle(ChatFormatting.GRAY));
+        SkillData.addXp(m, Temas.tema(c.tema()).habilidad.isEmpty() ? "atletismo" : Temas.tema(c.tema()).habilidad, 10);
+    }
+
     public static boolean porProfesion(Player p, String tema) {
         List<String> l = Temas.get().profesiones.get(PlayerData.profession(p));
         return l != null && l.contains(tema);
@@ -141,6 +248,7 @@ public final class Conocimiento {
         // XP a la habilidad del tema (y a la segunda)
         if (!t.habilidad.isEmpty()) SkillData.addXp(p, t.habilidad, 3 + 2 * t.dificultad);
         if (!t.habilidad2.isEmpty()) SkillData.addXp(p, t.habilidad2, 2 + t.dificultad);
+        observar(p, tema);
         if (f <= 0) return;
         sumarIntento(p, tema);
         if (p.getRandom().nextDouble() >= f) {
@@ -180,6 +288,29 @@ public final class Conocimiento {
             p.level().explode(null, p.getX(), p.getY() + 0.5, p.getZ(), 1.2F, false, net.minecraft.world.level.Level.ExplosionInteraction.NONE);
             Sintomas.atraer(p, 32);
         }
+    }
+
+    /** Horno, ahumador o alto horno: sin saber, parte de lo que sale se echa a perder (el carbón vegetal sale como ceniza). */
+    @SubscribeEvent
+    public static void onSmelted(PlayerEvent.ItemSmeltedEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer p)) return;
+        ItemStack st = event.getSmelting();
+        if (st.isEmpty()) return;
+        String tema = Temas.de(st);
+        double f = falla(p, st);
+        Temas.Tema t = Temas.tema(tema);
+        if (!t.habilidad.isEmpty()) SkillData.addXp(p, t.habilidad, 1 + t.dificultad);
+        observar(p, tema);
+        if (f <= 0) return;
+        sumarIntento(p, tema);
+        int malos = 0;
+        for (int i = 0; i < st.getCount(); i++) if (p.getRandom().nextDouble() < f) malos++;
+        if (malos == 0) return;
+        boolean carbon = st.is(net.minecraft.world.item.Items.CHARCOAL);
+        st.shrink(malos);
+        if (carbon) ItemHandlerHelper.giveItemToPlayer(p, new ItemStack(com.imcraft.profesiones.item.ModItems.CENIZA.get(), malos));
+        p.displayClientMessage(Component.literal((carbon ? "Se te hizo ceniza " : "Se te echó a perder ") + malos + " (no sabes bien: "
+                + nombre(tema) + ").").withStyle(ChatFormatting.GOLD), true);
     }
 
     /** Química: preparar pociones cuenta. */

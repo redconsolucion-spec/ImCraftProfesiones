@@ -98,7 +98,7 @@ public class CarboneraBlock extends BaseEntityBlock {
             return InteractionResult.CONSUME;
         }
         if ((mano.is(Items.FLINT_AND_STEEL) || mano.is(Items.FIRE_CHARGE)) && estado == 1) {
-            be.prender();
+            be.prender(p);
             if (mano.is(Items.FIRE_CHARGE)) {
                 if (!p.getAbilities().instabuild) mano.shrink(1);
             } else mano.hurtAndBreak(1, p, x -> x.broadcastBreakEvent(hand));

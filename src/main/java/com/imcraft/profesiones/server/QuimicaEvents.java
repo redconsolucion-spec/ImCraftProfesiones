@@ -25,5 +25,30 @@ public final class QuimicaEvents {
         if (prob > 0 && lvl.random.nextFloat() < prob) Block.popResource(lvl, event.getPos(), new ItemStack(ModItems.AZUFRE.get()));
     }
 
+    /** Compostador de vanilla: sin saber, a veces se agria la composta; sacar el abono cuenta como práctica. */
+    @SubscribeEvent
+    public static void onComposta(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
+        if (!(event.getEntity() instanceof net.minecraft.server.level.ServerPlayer p)) return;
+        var lvl = event.getLevel();
+        var st = lvl.getBlockState(event.getPos());
+        if (!st.is(Blocks.COMPOSTER)) return;
+        int nivel = st.getValue(net.minecraft.world.level.block.ComposterBlock.LEVEL);
+        double f = Conocimiento.falla(p, new ItemStack(net.minecraft.world.item.Items.BONE_MEAL));
+        if (nivel == 8) {
+            Conocimiento.intento(p, "huerto", f);
+            return;
+        }
+        ItemStack mano = event.getItemStack();
+        if (f <= 0 || nivel == 0 || net.minecraft.world.level.block.ComposterBlock.COMPOSTABLES.getFloat(mano.getItem()) <= 0) return;
+        if (p.getRandom().nextDouble() < f * 0.15) {
+            lvl.setBlock(event.getPos(), st.setValue(net.minecraft.world.level.block.ComposterBlock.LEVEL, 0), 3);
+            lvl.playSound(null, event.getPos(), net.minecraft.sounds.SoundEvents.SLIME_SQUISH, net.minecraft.sounds.SoundSource.BLOCKS, 1F, 0.6F);
+            Conocimiento.practicar(p, "huerto");
+            p.displayClientMessage(net.minecraft.network.chat.Component.literal("Se agrió la composta: le echaste de más (no sabes bien cómo).")
+                    .withStyle(net.minecraft.ChatFormatting.GOLD), true);
+            event.setCanceled(true);
+        }
+    }
+
     private QuimicaEvents() {}
 }
