@@ -65,6 +65,13 @@
 
 ## 4. Lo hecho recientemente
 
+- **4.7.0 (1-dic), corriente y gas (compila; falta probar en el juego):**
+  - Soldadura: sin soldadora en el espacio 0 no suelda. Inverter = corriente (red o generador cerca) + 1 electrodo por pieza, −50 % fallas; la ventana avisa «Sin corriente». Oxiacetileno = 1 unidad de oxígeno + 1 de acetileno + 1 varilla delgada por pieza, sin corriente (15 % cordón feo). Ruido y chispas atraen zombies; 3 % de prender algo inflamable cerca.
+  - Electrodos mojados (lluvia/agua, 30 % cada 2 s): 30 % de pegarse (se pierde otro y sale gastado). Se secan en horno.
+  - Tanques de 32 unidades (oxígeno, acetileno, gas). Acetileno = tanque vacío + carburo + cubeta de agua. Carburo = calcita + carbón en la fragua con crisol a ≥1800 °C.
+  - Fragua: quemador de gas (alternativa del espacio 1) acepta tanque de gas como combustible, −50 % escoria. Las mejoras alternativas se ven distintas en la mesa (m=2).
+  - Botín: tanques y electrodos en ferretería, cochera, bodega, cocina, hospital, gasolinera.
+  - Pendiente: cocina de gas va con «piezas intercambiables».
 - **4.6.0 (1-dic), todo el metal por la fragua (compila; falta probar en el juego):**
   - Moldes nuevos (barro y metal, en 3D con `tools/forja3d.py`): clavos (24 por 25 de metal), remaches (16/25), varilla delgada (8/25), pepitas (9/100), varilla (4 piezas/100), tubo (1/100), eslabones (cadena/100), púas (4/100). Piezas al rojo: hojas y cabezas, placa, varilla, tubo, púa (se templan; llevan metal y calidad). Objetos directos: clavos, remaches, varilla delgada, cadena, pepitas y lingote (`Fragua.SIMPLE`, con los metales permitidos).
   - Yunque por forma (`EnsambleRecipe.FORMAS`, también al espejo): armaduras con placas (casco PPP/P P, peto, pantalón, botas), cubeta (3 placas), caldero (7), puerta de hierro (6), trampilla (4), tolva (5 + cofre), yunque (3 bloques + 4 placas), linterna (4 pepitas + antorcha + placa), 16 barrotes (6 varillas), 16 rieles (6 varillas + palo). Lo vanilla solo con hierro o acero.
