@@ -51,6 +51,8 @@ public class MesaBlockEntity extends BlockEntity {
     public int temperatura = Fragua.TEMP_AMBIENTE, quema = 0, quemaMax = 0;
     public String metal = "";
     public int fundido = 0;
+    /** Carbón mezclado con el hierro fundido (para volverlo acero). */
+    public int carbono = 0;
     public final int[] progreso = new int[3];
 
     /** Lo que ve la ventana: suciedad x10, desgaste x10, temperatura, quema, quemaMax, fundido, metal (índice), progreso. */
@@ -250,6 +252,27 @@ public class MesaBlockEntity extends BlockEntity {
                 progreso[i] = 0;
                 continue;
             }
+            if (mat.metal().equals("carbono")) {
+                // Solo con hierro fundido y bien caliente
+                boolean puedeC = metal.equals("hierro") && fundido > 0 && temperatura >= Fragua.TEMP_ACERO;
+                if (!puedeC) {
+                    progreso[i] = Math.max(0, progreso[i] - 1);
+                    continue;
+                }
+                if (++progreso[i] >= 60) {
+                    progreso[i] = 0;
+                    in.shrink(1);
+                    horno.setChanged();
+                    carbono += mat.cantidad();
+                    cambiar((float) (mat.escoria() * mult("suciedad")), 0.05F);
+                    if (carbono >= fundido) {
+                        metal = "acero";
+                        carbono = 0;
+                        if (level != null) level.playSound(null, worldPosition, SoundEvents.BLAZE_SHOOT, SoundSource.BLOCKS, 0.6F, 0.7F);
+                    }
+                }
+                continue;
+            }
             Fragua.Metal m = Fragua.METALES.get(mat.metal());
             boolean mismo = metal.isEmpty() || fundido <= 0 || metal.equals(mat.metal());
             boolean puede = m != null && temperatura >= m.fusion() && mismo && fundido + mat.cantidad() <= Fragua.CAPACIDAD
@@ -270,6 +293,7 @@ public class MesaBlockEntity extends BlockEntity {
         if (fundido <= 0) {
             fundido = 0;
             metal = "";
+            carbono = 0;
         }
         if (level != null && quema > 0 && level.getGameTime() % 80 == 0) {
             level.playSound(null, worldPosition, SoundEvents.BLASTFURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 0.8F, 1.0F);
@@ -296,6 +320,7 @@ public class MesaBlockEntity extends BlockEntity {
         tag.putInt("quemaMax", quemaMax);
         tag.putString("metal", metal);
         tag.putInt("fundido", fundido);
+        tag.putInt("carbono", carbono);
     }
 
     @Override
@@ -310,6 +335,7 @@ public class MesaBlockEntity extends BlockEntity {
         quemaMax = tag.getInt("quemaMax");
         metal = tag.getString("metal");
         fundido = tag.getInt("fundido");
+        carbono = tag.getInt("carbono");
     }
 
     private CompoundTag guardar(SimpleContainer c) {

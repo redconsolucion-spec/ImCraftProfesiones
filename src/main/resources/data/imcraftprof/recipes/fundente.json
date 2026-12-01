@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:calcite"
+  },
+  {
+   "item": "minecraft:clay_ball"
+  },
+  {
+   "item": "minecraft:coal"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:fundente",
+  "count": 2
+ }
+}

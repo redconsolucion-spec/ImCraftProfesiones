@@ -1,0 +1,37 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "imcraftprof:varilla_delgada"
+  },
+  {
+   "item": "imcraftprof:varilla_delgada"
+  },
+  {
+   "item": "imcraftprof:varilla_delgada"
+  },
+  {
+   "item": "imcraftprof:varilla_delgada"
+  },
+  {
+   "item": "imcraftprof:varilla_delgada"
+  },
+  {
+   "item": "imcraftprof:varilla_delgada"
+  },
+  {
+   "item": "imcraftprof:varilla_delgada"
+  },
+  {
+   "item": "imcraftprof:varilla_delgada"
+  },
+  {
+   "item": "imcraftprof:fundente"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:electrodos",
+  "count": 8
+ }
+}

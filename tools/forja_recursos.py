@@ -37,6 +37,15 @@ def forma(f, col=(235, 235, 235, 255), sombra=(170, 170, 170, 255)):
         g.polygon([(3, 3), (13, 3), (13, 6), (6, 6), (6, 9), (3, 9)], fill=col, outline=sombra)
     elif f == 'placa':
         g.rectangle((2, 3, 13, 12), fill=col, outline=sombra); g.line((3, 5, 12, 5), fill=sombra); g.point([(3, 4), (12, 4), (3, 11), (12, 11)], fill=sombra)
+    elif f == 'varilla':
+        for x in (3, 6, 9, 12): g.line((x, 1, x - 1, 14), fill=col)
+        g.line((2, 5, 13, 5), fill=sombra); g.line((2, 10, 13, 10), fill=sombra)
+    elif f == 'tubo':
+        g.rectangle((3, 2, 12, 13), fill=col, outline=sombra); g.rectangle((5, 2, 10, 4), fill=(60, 60, 60, 255))
+        g.line((4, 5, 4, 12), fill=sombra)
+    elif f == 'pua':
+        g.line((2, 8, 14, 8), fill=col, width=2); g.line((8, 2, 8, 14), fill=col, width=2)
+        g.line((4, 4, 12, 12), fill=sombra); g.line((12, 4, 4, 12), fill=sombra)
     elif f == 'lingote':
         g.polygon([(1, 11), (4, 6), (15, 6), (12, 11)], fill=col, outline=sombra); g.line((4, 6, 2, 10), fill=sombra)
     return im
@@ -71,11 +80,17 @@ def gen(id, im):
     w(os.path.join(A, 'models', 'item', id + '.json'), {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'imcraftprof:item/{id}'}})
 
 
-FORMAS = ['espada', 'hacha', 'pico', 'pala', 'azada', 'placa', 'lingote']
+FORMAS = ['espada', 'hacha', 'pico', 'pala', 'azada', 'placa', 'lingote', 'clavos', 'remaches', 'varilla_delgada', 'pepitas',
+          'varilla', 'tubo', 'eslabones', 'pua']
+PIEZA = {'espada', 'hacha', 'pico', 'pala', 'azada', 'placa', 'varilla', 'tubo', 'pua'}
 NOMBRE_FORMA = {'espada': 'hoja de espada', 'hacha': 'cabeza de hacha', 'pico': 'cabeza de pico', 'pala': 'cabeza de pala',
-                'azada': 'cabeza de azada', 'placa': 'placa', 'lingote': 'lingote'}
+                'azada': 'cabeza de azada', 'placa': 'placa', 'lingote': 'lingote', 'clavos': 'clavos', 'remaches': 'remaches',
+                'varilla_delgada': 'varilla delgada', 'pepitas': 'pepitas', 'varilla': 'varillas', 'tubo': 'tubo',
+                'eslabones': 'cadena', 'pua': 'púas'}
 PATRON_BARRO = {'espada': ['C', 'C', 'S'], 'hacha': ['CC', 'CS', ' S'], 'pico': ['CCC', ' S ', ' S '], 'pala': ['C', 'S', 'S'],
-                'azada': ['CC', ' S', ' S'], 'placa': ['CCC', 'CCC'], 'lingote': ['C C', 'CCC']}
+                'azada': ['CC', ' S', ' S'], 'placa': ['CCC', 'CCC'], 'lingote': ['C C', 'CCC'],
+                'clavos': ['CSC'], 'remaches': ['SCS'], 'varilla_delgada': ['C', 'C', 'C'], 'pepitas': ['CC', 'SS'],
+                'varilla': ['CSC', 'CSC'], 'tubo': ['CCC', 'S S', 'CCC'], 'eslabones': ['SCS', 'CSC'], 'pua': ['C C', ' S ', 'C C']}
 
 PL, II, CU, IN = '#minecraft:planks', 'minecraft:iron_ingot', 'minecraft:copper_ingot', 'minecraft:iron_nugget'
 RECETA_MEJORA = {
@@ -119,7 +134,7 @@ def ing(i):
 def main():
     os.makedirs(os.path.join(A, 'textures', 'item'), exist_ok=True)
     for f in FORMAS:
-        if f != 'lingote': gen('pieza_' + f, forma(f))
+        if f in PIEZA: gen('pieza_' + f, forma(f))
         gen(f'molde_{f}_barro', molde(f, False)); gen(f'molde_{f}_metal', molde(f, True))
         w(os.path.join(R, f'molde_{f}_barro.json'), {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': PATRON_BARRO[f],
             'key': {'C': {'item': 'minecraft:clay_ball'}, 'S': {'item': 'minecraft:stick'}}, 'result': {'item': f'imcraftprof:molde_{f}_barro'}})
@@ -130,6 +145,12 @@ def main():
         'ingredients': [{'item': II}, {'item': II}, {'item': 'minecraft:stick'}, {'item': IN}], 'result': {'item': 'imcraftprof:atizador'}})
     w(os.path.join(R, 'grava_de_escoria.json'), {'type': 'minecraft:crafting_shapeless', 'category': 'building',
         'ingredients': [{'item': 'imcraftprof:escoria'}] * 4, 'result': {'item': 'minecraft:gravel'}})
+    w(os.path.join(R, 'fundente.json'), {'type': 'minecraft:crafting_shapeless', 'category': 'misc',
+        'ingredients': [{'item': 'minecraft:calcite'}, {'item': 'minecraft:clay_ball'}, {'item': 'minecraft:coal'}],
+        'result': {'item': 'imcraftprof:fundente', 'count': 2}})
+    w(os.path.join(R, 'electrodos.json'), {'type': 'minecraft:crafting_shapeless', 'category': 'misc',
+        'ingredients': [{'item': 'imcraftprof:varilla_delgada'}] * 8 + [{'item': 'imcraftprof:fundente'}],
+        'result': {'item': 'imcraftprof:electrodos', 'count': 8}})
     # recetas de las mejoras (sin repetir combinaciones)
     vistos = set()
     for mid, ings in RECETA_MEJORA.items():
@@ -145,16 +166,23 @@ def main():
         for p in piezas:
             w(os.path.join(V, f'{metal}_{p}.json'), {'conditions': [{'type': 'forge:false'}], 'type': 'minecraft:crafting_shapeless',
                 'ingredients': [{'item': 'minecraft:stick'}], 'result': {'item': f'minecraft:{metal}_{p}'}})
+    # todo lo de metal se forja: barrotes, cadena, cubeta, caldero, puertas, rieles, tolva, yunque, linterna, lingote<->pepitas
+    for r in ('iron_bars', 'chain', 'bucket', 'cauldron', 'iron_door', 'iron_trapdoor', 'rail', 'hopper', 'anvil', 'lantern',
+              'iron_nugget', 'iron_ingot_from_nuggets', 'gold_nugget', 'gold_ingot_from_nuggets'):
+        w(os.path.join(V, r + '.json'), {'conditions': [{'type': 'forge:false'}], 'type': 'minecraft:crafting_shapeless',
+            'ingredients': [{'item': 'minecraft:stick'}], 'result': {'item': 'minecraft:stick'}})
     for p in piezas:
         w(os.path.join(V, f'netherite_{p}_smithing.json'), {'conditions': [{'type': 'forge:false'}], 'type': 'minecraft:crafting_shapeless',
             'ingredients': [{'item': 'minecraft:stick'}], 'result': {'item': f'minecraft:netherite_{p}'}})
     # idiomas
     nombres = {}
     for f in FORMAS:
-        if f != 'lingote': nombres['pieza_' + f] = NOMBRE_FORMA[f].capitalize()
+        if f in PIEZA: nombres['pieza_' + f] = NOMBRE_FORMA[f].capitalize()
         nombres[f'molde_{f}_barro'] = f'Molde de {NOMBRE_FORMA[f]} (barro)'
         nombres[f'molde_{f}_metal'] = f'Molde de {NOMBRE_FORMA[f]} (metal)'
     nombres['escoria'] = 'Escoria'; nombres['atizador'] = 'Atizador'
+    nombres.update({'clavos': 'Clavos', 'remaches': 'Remaches', 'varilla_delgada': 'Varilla delgada', 'electrodos': 'Electrodos',
+                    'fundente': 'Fundente'})
     for mesa, mej in MEJORAS.items():
         for mid, nom, _ in mej: nombres['mejora_' + mid] = nom
     for lf in ('en_us', 'es_es', 'es_mx'):

@@ -45,18 +45,30 @@ public final class Forja {
             return;
         }
         ItemStack salida;
-        if (mi.forma.equals("lingote")) {
-            Item lingote = ForgeRegistries.ITEMS.getValue(ResourceLocation.tryParse(Fragua.LINGOTE.getOrDefault(be.metal, "minecraft:iron_ingot")));
-            salida = new ItemStack(lingote == null || lingote == Items.AIR ? Items.IRON_INGOT : lingote);
+        Fragua.Simple simple = Fragua.SIMPLE.get(mi.forma);
+        if (simple != null) {
+            if (!simple.metales().contains(be.metal)) {
+                p.displayClientMessage(Component.literal("Con " + metal.nombre().toLowerCase() + " no se hacen "
+                        + Fragua.NOMBRE_FORMA.get(mi.forma) + ".").withStyle(ChatFormatting.YELLOW), true);
+                return;
+            }
+            String id = simple.item();
+            if (mi.forma.equals("lingote")) id = Fragua.LINGOTE.getOrDefault(be.metal, "minecraft:iron_ingot");
+            else if (mi.forma.equals("pepitas")) id = Fragua.PEPITA.getOrDefault(be.metal, "minecraft:iron_nugget");
+            Item it = ForgeRegistries.ITEMS.getValue(ResourceLocation.tryParse(id));
+            if (it == null || it == Items.AIR) it = mi.forma.equals("pepitas") ? Items.IRON_NUGGET : Items.IRON_INGOT;
+            salida = new ItemStack(it, simple.cantidad());
         } else {
-            if (Fragua.PREFIJO.getOrDefault(be.metal, "").isEmpty()) {
-                p.displayClientMessage(Component.literal(metal.nombre() + ": solo se vacía en lingotes.").withStyle(ChatFormatting.YELLOW), true);
+            boolean herramienta = Fragua.HERRAMIENTA.containsKey(mi.forma);
+            if (herramienta && Fragua.PREFIJO.getOrDefault(be.metal, "").isEmpty()) {
+                p.displayClientMessage(Component.literal("Con " + metal.nombre().toLowerCase() + " no se hacen herramientas.")
+                        .withStyle(ChatFormatting.YELLOW), true);
                 return;
             }
             int calidad = Fragua.calidad(be.suciedad, SkillData.level(p, "herreria"), p.getRandom().nextDouble());
             if (be.mult("fallas") < 1 && calidad < 4 && p.getRandom().nextDouble() < 0.25) calidad++;
             PiezaItem pieza = (PiezaItem) ModItems.PIEZAS.get(mi.forma).get();
-            salida = PiezaItem.crear(pieza, be.metal, calidad, p.level().getGameTime() + CALIENTE);
+            salida = PiezaItem.crear(pieza, be.metal, calidad, p.level().getGameTime() + CALIENTE, Fragua.PIEZA.getOrDefault(mi.forma, 1));
         }
         be.fundido -= costo;
         if (be.fundido <= 0) {

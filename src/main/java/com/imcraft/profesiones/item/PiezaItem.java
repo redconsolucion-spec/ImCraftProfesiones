@@ -41,7 +41,7 @@ public class PiezaItem extends Item {
     public static final String TAG = "imcraft_pieza";
 
     public PiezaItem(String forma, Properties props) {
-        super(props.stacksTo(forma.equals("placa") ? 16 : 1));
+        super(props.stacksTo(com.imcraft.profesiones.data.Fragua.HERRAMIENTA.containsKey(forma) ? 1 : 16));
         this.forma = forma;
     }
 
@@ -65,7 +65,11 @@ public class PiezaItem extends Item {
     }
 
     public static ItemStack crear(PiezaItem item, String metal, int calidad, long calienteHasta) {
-        ItemStack st = new ItemStack(item);
+        return crear(item, metal, calidad, calienteHasta, 1);
+    }
+
+    public static ItemStack crear(PiezaItem item, String metal, int calidad, long calienteHasta, int cantidad) {
+        ItemStack st = new ItemStack(item, cantidad);
         CompoundTag t = datos(st);
         t.putString("metal", metal);
         t.putInt("calidad", calidad);
@@ -151,7 +155,12 @@ public class PiezaItem extends Item {
         if (level != null && caliente(st, level)) tooltip.add(Component.literal("¡Al rojo vivo! Témplala en agua").withStyle(ChatFormatting.RED));
         else if (t != null && t.getBoolean("templada")) tooltip.add(Component.literal("Templada").withStyle(ChatFormatting.AQUA));
         else if (t != null && t.getBoolean("fragil")) tooltip.add(Component.literal("Frágil: se enfrió sin templar").withStyle(ChatFormatting.GOLD));
-        tooltip.add(Component.literal(forma.equals("placa") ? "Armaduras: 5 casco, 8 peto, 7 pantalón, 4 botas (en el yunque)"
-                : "Ensámblala en el yunque con 1 o 2 palos (y cuero, hilo o trapo para amarrar)").withStyle(ChatFormatting.DARK_GRAY));
+        String uso = switch (forma) {
+            case "placa" -> "Yunque: armaduras, cubeta, caldero, puerta, trampilla, tolva, yunque, linterna";
+            case "varilla" -> "Yunque: 6 = 16 barrotes; 6 + palo = 16 rieles. Para refuerzos de autos";
+            case "tubo", "pua" -> "Para refuerzos de autos y el chasis";
+            default -> "Ensámblala en el yunque con 1 o 2 palos (y cuero, hilo o trapo para amarrar)";
+        };
+        tooltip.add(Component.literal(uso).withStyle(ChatFormatting.DARK_GRAY));
     }
 }

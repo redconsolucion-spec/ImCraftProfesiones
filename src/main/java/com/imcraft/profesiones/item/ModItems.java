@@ -49,7 +49,7 @@ public final class ModItems {
     public static final Map<String, RegistryObject<Item>> PIEZAS = new LinkedHashMap<>();
     /** Moldes. Clave: "espada_barro", "espada_metal"... */
     public static final Map<String, RegistryObject<Item>> MOLDES = new LinkedHashMap<>();
-    public static RegistryObject<Item> ESCORIA, ATIZADOR;
+    public static RegistryObject<Item> ESCORIA, ATIZADOR, CLAVOS, REMACHES, VARILLA_DELGADA, ELECTRODOS, FUNDENTE;
 
     /** Medicinas para los padecimientos. Clave: id. */
     public static final Map<String, RegistryObject<Item>> MEDICINAS = new LinkedHashMap<>();
@@ -65,11 +65,18 @@ public final class ModItems {
             MEJORAS.put(mj.id(), ITEMS.register(mj.itemId(), () -> new MejoraItem(mj, new Item.Properties())));
         }
         for (String forma : com.imcraft.profesiones.data.Fragua.FORMAS.keySet()) {
-            if (!forma.equals("lingote")) PIEZAS.put(forma, ITEMS.register("pieza_" + forma, () -> new PiezaItem(forma, new Item.Properties())));
+            if (com.imcraft.profesiones.data.Fragua.PIEZA.containsKey(forma)) {
+                PIEZAS.put(forma, ITEMS.register("pieza_" + forma, () -> new PiezaItem(forma, new Item.Properties())));
+            }
             MOLDES.put(forma + "_barro", ITEMS.register("molde_" + forma + "_barro", () -> new MoldeItem(forma, false, new Item.Properties())));
             MOLDES.put(forma + "_metal", ITEMS.register("molde_" + forma + "_metal", () -> new MoldeItem(forma, true, new Item.Properties())));
         }
         ESCORIA = ITEMS.register("escoria", () -> new Item(new Item.Properties()));
+        CLAVOS = ITEMS.register("clavos", () -> new Item(new Item.Properties()));
+        REMACHES = ITEMS.register("remaches", () -> new Item(new Item.Properties()));
+        VARILLA_DELGADA = ITEMS.register("varilla_delgada", () -> new Item(new Item.Properties()));
+        ELECTRODOS = ITEMS.register("electrodos", () -> new Item(new Item.Properties()));
+        FUNDENTE = ITEMS.register("fundente", () -> new Item(new Item.Properties()));
         ATIZADOR = ITEMS.register("atizador", () -> new LimpiezaItem(LimpiezaItem.Modo.LIMPIAR, false, new Item.Properties().durability(64)));
         for (com.imcraft.profesiones.data.Tratamientos.Medicina m : com.imcraft.profesiones.data.Tratamientos.MEDICINAS) {
             MEDICINAS.put(m.id(), ITEMS.register(m.id(), () -> new MedicinaItem(m, new Item.Properties().stacksTo(16))));

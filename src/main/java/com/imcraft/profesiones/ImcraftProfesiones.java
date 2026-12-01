@@ -51,6 +51,11 @@ public class ImcraftProfesiones {
             for (var it : ModItems.PIEZAS.values()) event.accept(it);
             event.accept(ModItems.ATIZADOR);
             event.accept(ModItems.ESCORIA);
+            event.accept(ModItems.CLAVOS);
+            event.accept(ModItems.REMACHES);
+            event.accept(ModItems.VARILLA_DELGADA);
+            event.accept(ModItems.ELECTRODOS);
+            event.accept(ModItems.FUNDENTE);
             for (var magazine : ModItems.MAGAZINES.values()) {
                 event.accept(magazine);
             }

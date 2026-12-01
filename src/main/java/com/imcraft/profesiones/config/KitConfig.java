@@ -370,7 +370,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 9;
+    public static final int AJUSTES_VERSION = 10;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -497,6 +497,24 @@ public final class KitConfig {
         if (v < 7) {
             // 4.3.0: severo = ya no puedes (también en otros mods)
             if (d.bloqueos_severo == null || d.bloqueos_severo.isEmpty()) d.bloqueos_severo = bloqueosPorDefecto();
+        }
+        if (v < 10) {
+            // 4.6.0: todo el metal por la fragua (rieles y tolvas en el yunque, electrodos en la soldadura)
+            if (d.mesas_recetas != null) {
+                List<String> sol = d.mesas_recetas.get("soldadura");
+                if (sol != null) {
+                    sol.remove("minecraft:rail");
+                    if (!sol.contains("imcraftprof:electrodos")) sol.add(0, "imcraftprof:electrodos");
+                }
+                List<String> el = d.mesas_recetas.get("banco_electronica");
+                if (el != null) el.remove("minecraft:hopper");
+                List<String> fr = d.mesas_recetas.get("fragua");
+                if (fr != null) {
+                    if (!fr.contains("minecraft:rail")) fr.add("minecraft:rail");
+                    if (!fr.contains("minecraft:hopper")) fr.add("minecraft:hopper");
+                }
+            }
+            if (d.a_mano != null && !d.a_mano.contains("imcraftprof:fundente")) d.a_mano.add("imcraftprof:fundente");
         }
         if (v < 9) {
             // 4.5.0: moldes de metal en la soldadura

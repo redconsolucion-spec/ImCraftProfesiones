@@ -55,7 +55,7 @@ public final class Mesas {
                     List.of("imcraftprof:cepillo_alambre", "imcraftprof:solvente"), "imcraftprof:boquilla",
                     "¡Un cable pelado te dio una descarga y un flamazo!", "chispa",
                     List.of(g("ojos", VISTA), g("manos", GUANTES), g("cabeza", CASCO)),
-                    List.of("vehicle_restored:*", "imcraftprof:molde_*_metal", "minecraft:minecart", "minecraft:*_minecart", "minecraft:rail",
+                    List.of("vehicle_restored:*", "imcraftprof:molde_*_metal", "imcraftprof:electrodos", "minecraft:minecart", "minecraft:*_minecart",
                             "minecraft:powered_rail", "minecraft:detector_rail", "minecraft:activator_rail")),
             new Mesa("fragua", "Fragua y yunque", 2, true,
                     List.of("imcraftprof:atizador", "imcraftprof:cepillo_alambre"), "imcraftprof:ladrillo_refractario",
@@ -70,7 +70,8 @@ public final class Mesas {
                             "minecraft:iron_door", "minecraft:iron_trapdoor", "minecraft:chain", "minecraft:bucket",
                             "minecraft:shears", "minecraft:cauldron", "minecraft:smithing_table", "minecraft:blast_furnace",
                             "minecraft:lantern", "minecraft:soul_lantern", "minecraft:flint_and_steel", "mcore:steel_*",
-                            "mcore:titanium_*", "imcraftprof:careta_soldar", "imcraftprof:casco_minero", "imcraftprof:dedal")),
+                            "mcore:titanium_*", "imcraftprof:careta_soldar", "imcraftprof:casco_minero", "imcraftprof:dedal",
+                            "minecraft:rail", "minecraft:hopper")),
             new Mesa("banco_municion", "Banco de munición", 1, true,
                     List.of("imcraftprof:cepillo_alambre", "imcraftprof:trapo"), "imcraftprof:resortes",
                     "¡Se detonó un cartucho en la prensa!", "explosion",
@@ -84,7 +85,7 @@ public final class Mesas {
                     List.of(g("manos", GUANTES), g("ojos", VISTA)),
                     List.of("minecraft:repeater", "minecraft:comparator", "minecraft:piston", "minecraft:sticky_piston",
                             "minecraft:observer", "minecraft:daylight_detector", "minecraft:redstone_lamp", "minecraft:dispenser",
-                            "minecraft:dropper", "minecraft:hopper", "minecraft:redstone_torch", "minecraft:target",
+                            "minecraft:dropper", "minecraft:redstone_torch", "minecraft:target",
                             "minecraft:lever", "minecraft:tripwire_hook", "minecraft:note_block", "minecraft:jukebox",
                             "minecraft:clock", "minecraft:compass", "minecraft:recovery_compass", "minecraft:redstone_block",
                             "minecraft:sculk_sensor", "minecraft:calibrated_sculk_sensor")),
@@ -141,7 +142,8 @@ public final class Mesas {
             // limpieza y repuestos: a mano, para poder arreglar la mesa aunque sea la única
             "imcraftprof:cepillo_alambre", "imcraftprof:jabon", "imcraftprof:solvente", "imcraftprof:hoja_sierra",
             "imcraftprof:ladrillo_refractario", "imcraftprof:boquilla", "imcraftprof:refacciones", "imcraftprof:quemador",
-            "imcraftprof:instrumental", "imcraftprof:cables", "imcraftprof:resortes", "imcraftprof:agujas_maquina");
+            "imcraftprof:instrumental", "imcraftprof:cables", "imcraftprof:resortes", "imcraftprof:agujas_maquina",
+            "imcraftprof:fundente");
 
     private static final Map<String, Mesa> BY_ID = new LinkedHashMap<>();
 

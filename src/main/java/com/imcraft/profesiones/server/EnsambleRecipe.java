@@ -49,7 +49,7 @@ public class EnsambleRecipe extends CustomRecipe {
     /** Resultado o EMPTY. */
     private static ItemStack resolver(CraftingContainer inv) {
         ItemStack pieza = ItemStack.EMPTY;
-        int palos = 0, placas = 0, diamantes = 0, otros = 0;
+        int palos = 0, placas = 0, diamantes = 0, otros = 0, extrasForma = 0;
         String metalPlacas = null;
         int sumaCalidad = 0;
         ItemStack amarre = ItemStack.EMPTY, base = ItemStack.EMPTY;
@@ -58,10 +58,9 @@ public class EnsambleRecipe extends CustomRecipe {
             ItemStack st = inv.getItem(i);
             if (st.isEmpty()) continue;
             if (st.getItem() instanceof PiezaItem pi) {
-                if (pi.forma.equals("placa")) {
-                    String m = PiezaItem.metal(st);
-                    if (metalPlacas != null && !metalPlacas.equals(m)) return ItemStack.EMPTY;
-                    metalPlacas = m;
+                if (!Fragua.HERRAMIENTA.containsKey(pi.forma)) {
+                    // placas, varillas, tubos y púas: van por forma
+                    metalPlacas = PiezaItem.metal(st);
                     placas++;
                     sumaCalidad += PiezaItem.calidad(st);
                 } else {
@@ -77,6 +76,9 @@ public class EnsambleRecipe extends CustomRecipe {
                 amarre = st;
             } else if (st.is(Items.DIAMOND)) {
                 diamantes++;
+            } else if (st.is(Items.IRON_BLOCK) || st.is(Items.CHEST) || st.is(Items.TORCH) || st.is(Items.IRON_NUGGET)) {
+                // partes de recetas por forma (yunque, tolva, linterna)
+                extrasForma++;
             } else if (esDeHierro(st)) {
                 if (!base.isEmpty()) return ItemStack.EMPTY;
                 base = st;
@@ -88,7 +90,7 @@ public class EnsambleRecipe extends CustomRecipe {
 
         // Incrustar diamantes
         if (!base.isEmpty()) {
-            if (!pieza.isEmpty() || placas > 0 || palos > 0 || !amarre.isEmpty()) return ItemStack.EMPTY;
+            if (!pieza.isEmpty() || placas > 0 || palos > 0 || !amarre.isEmpty() || extrasForma > 0) return ItemStack.EMPTY;
             ResourceLocation rl = ForgeRegistries.ITEMS.getKey(base.getItem());
             String tipo = rl.getPath().substring("iron_".length());
             Integer n = Fragua.DIAMANTES.get(tipo);
@@ -105,19 +107,12 @@ public class EnsambleRecipe extends CustomRecipe {
         }
         if (diamantes > 0) return ItemStack.EMPTY;
 
-        // Armadura de placas
-        if (placas > 0) {
-            if (!pieza.isEmpty() || palos > 0 || !amarre.isEmpty()) return ItemStack.EMPTY;
-            String parte = Fragua.ARMADURA.get(placas);
-            String pre = Fragua.PREFIJO.getOrDefault(metalPlacas, "");
-            if (parte == null || pre.isEmpty()) return ItemStack.EMPTY;
-            Item it = item(pre + parte);
-            if (it == null && metalPlacas.equals("acero")) it = item("minecraft:iron_" + parte);
-            if (it == null) return ItemStack.EMPTY;
-            ItemStack out = new ItemStack(it);
-            aplicarCalidad(out, Math.round(sumaCalidad / (float) placas));
-            return out;
+        // Placas, varillas y bloques: por forma (como en la mesa)
+        if (placas > 0 || hayVarillaOBloque(inv)) {
+            if (!pieza.isEmpty()) return ItemStack.EMPTY;
+            return porForma(inv);
         }
+        if (extrasForma > 0) return ItemStack.EMPTY;
 
         // Herramienta
         if (pieza.isEmpty() || palos < 1 || palos > 2) return ItemStack.EMPTY;
@@ -138,6 +133,108 @@ public class EnsambleRecipe extends CustomRecipe {
         ItemStack out = new ItemStack(it);
         aplicarCalidad(out, Math.max(0, Math.min(4, cal)));
         return out;
+    }
+
+    private static boolean esVarilla(ItemStack st) {
+        return st.getItem() instanceof PiezaItem pi && pi.forma.equals("varilla");
+    }
+
+    private static boolean hayVarillaOBloque(CraftingContainer inv) {
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack st = inv.getItem(i);
+            if (esVarilla(st) || st.is(Items.IRON_BLOCK)) return true;
+        }
+        return false;
+    }
+
+    /** Recetas del yunque por forma: P placa, V varilla, C cofre, S palo, T antorcha, B bloque de hierro, N pepita. */
+    private record Forma(String[] patron, String resultado, int cantidad, boolean armadura) {}
+
+    private static final java.util.List<Forma> FORMAS = java.util.List.of(
+            new Forma(new String[]{"PPP", "P P"}, "helmet", 1, true),
+            new Forma(new String[]{"P P", "PPP", "PPP"}, "chestplate", 1, true),
+            new Forma(new String[]{"PPP", "P P", "P P"}, "leggings", 1, true),
+            new Forma(new String[]{"P P", "P P"}, "boots", 1, true),
+            new Forma(new String[]{"P P", " P "}, "minecraft:bucket", 1, false),
+            new Forma(new String[]{"P P", "P P", "PPP"}, "minecraft:cauldron", 1, false),
+            new Forma(new String[]{"PP", "PP", "PP"}, "minecraft:iron_door", 1, false),
+            new Forma(new String[]{"PP", "PP"}, "minecraft:iron_trapdoor", 1, false),
+            new Forma(new String[]{"P P", "PCP", " P "}, "minecraft:hopper", 1, false),
+            new Forma(new String[]{"BBB", " P ", "PPP"}, "minecraft:anvil", 1, false),
+            new Forma(new String[]{"N N", "NTN", " P "}, "minecraft:lantern", 1, false),
+            new Forma(new String[]{"VVV", "VVV"}, "minecraft:iron_bars", 16, false),
+            new Forma(new String[]{"V V", "VSV", "V V"}, "minecraft:rail", 16, false));
+
+    private static boolean es(char c, ItemStack st) {
+        return switch (c) {
+            case ' ' -> st.isEmpty();
+            case 'P' -> st.getItem() instanceof PiezaItem pi && pi.forma.equals("placa");
+            case 'V' -> esVarilla(st);
+            case 'C' -> st.is(Items.CHEST);
+            case 'S' -> st.is(Items.STICK);
+            case 'T' -> st.is(Items.TORCH);
+            case 'B' -> st.is(Items.IRON_BLOCK);
+            case 'N' -> st.is(Items.IRON_NUGGET);
+            default -> false;
+        };
+    }
+
+    /** ¿El contenido de la mesa tiene esta forma (en cualquier lugar, también al espejo)? */
+    private static boolean coincide(CraftingContainer inv, String[] pat) {
+        int w = inv.getWidth(), h = inv.getHeight(), pw = pat[0].length(), ph = pat.length;
+        for (int espejo = 0; espejo < 2; espejo++) {
+            for (int ox = 0; ox + pw <= w; ox++) {
+                for (int oy = 0; oy + ph <= h; oy++) {
+                    boolean ok = true;
+                    for (int y = 0; y < h && ok; y++) {
+                        for (int x = 0; x < w && ok; x++) {
+                            ItemStack st = inv.getItem(x + y * w);
+                            int px = x - ox, py = y - oy;
+                            char c = ' ';
+                            if (px >= 0 && px < pw && py >= 0 && py < ph) c = pat[py].charAt(espejo == 1 ? pw - 1 - px : px);
+                            ok = es(c, st);
+                        }
+                    }
+                    if (ok) return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private static ItemStack porForma(CraftingContainer inv) {
+        // Todas las placas y varillas del mismo metal, y piezas frías
+        String metal = null;
+        int suma = 0, n = 0;
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack st = inv.getItem(i);
+            if (!(st.getItem() instanceof PiezaItem)) continue;
+            String m = PiezaItem.metal(st);
+            if (metal != null && !metal.equals(m)) return ItemStack.EMPTY;
+            metal = m;
+            suma += PiezaItem.calidad(st);
+            n++;
+        }
+        for (Forma f : FORMAS) {
+            if (!coincide(inv, f.patron())) continue;
+            String id;
+            if (f.armadura()) {
+                String pre = Fragua.PREFIJO.getOrDefault(metal == null ? "hierro" : metal, "");
+                if (pre.isEmpty()) return ItemStack.EMPTY;
+                id = pre + f.resultado();
+                if (item(id) == null && "acero".equals(metal)) id = "minecraft:iron_" + f.resultado();
+            } else {
+                // Lo de vanilla se hace con hierro o acero
+                if (metal != null && !metal.equals("hierro") && !metal.equals("acero")) return ItemStack.EMPTY;
+                id = f.resultado();
+            }
+            Item it = item(id);
+            if (it == null) return ItemStack.EMPTY;
+            ItemStack out = new ItemStack(it, f.cantidad());
+            if (f.armadura() && n > 0) aplicarCalidad(out, Math.round(suma / (float) n));
+            return out;
+        }
+        return ItemStack.EMPTY;
     }
 
     private static boolean esDeHierro(ItemStack st) {

@@ -116,7 +116,9 @@ public class FraguaMenu extends AbstractContainerMenu {
             if (!moveItemStackTo(st, INV, INV + 36, true)) return ItemStack.EMPTY;
         } else {
             boolean ok;
-            if (MesaBlockEntity.material(st) != null) ok = moveItemStackTo(st, METAL, METAL + 3, false);
+            var mat = MesaBlockEntity.material(st);
+            if (mat != null && mat.metal().equals("carbono")) ok = moveItemStackTo(st, COMB, COMB + 1, false) || moveItemStackTo(st, METAL, METAL + 3, false);
+            else if (mat != null) ok = moveItemStackTo(st, METAL, METAL + 3, false);
             else if (st.getItem() instanceof MoldeItem) ok = moveItemStackTo(st, MOLDE, MOLDE + 1, false);
             else if (st.getItem() instanceof MejoraItem) ok = moveItemStackTo(st, MEJ, MEJ + 3, false);
             else if (st.getItem() instanceof LimpiezaItem) ok = moveItemStackTo(st, ATIZ, ATIZ + 1, false);

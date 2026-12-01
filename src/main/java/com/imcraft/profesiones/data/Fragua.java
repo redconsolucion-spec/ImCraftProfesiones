@@ -53,7 +53,13 @@ public final class Fragua {
         mat("minecraft:copper_ingot", "cobre", 100, 0.4F);
         mat("minecraft:netherite_scrap", "netherita", 25, 1.0F);
         mat("minecraft:netherite_ingot", "netherita", 100, 0.5F);
+        // Carbón en el crisol con hierro fundido: lo vuelve acero (1 carbón por cada 2 lingotes)
+        mat("minecraft:coal", "carbono", 200, 0.3F);
+        mat("minecraft:charcoal", "carbono", 200, 0.4F);
     }
+
+    /** Temperatura para que el carbón se mezcle con el hierro (acero). */
+    public static final int TEMP_ACERO = 1400;
 
     /** Formas de molde y cuánto metal llevan. */
     public static final Map<String, Integer> FORMAS = new LinkedHashMap<>();
@@ -66,10 +72,48 @@ public final class Fragua {
         FORMAS.put("azada", 200);
         FORMAS.put("placa", 100);
         FORMAS.put("lingote", 100);
+        FORMAS.put("clavos", 25);
+        FORMAS.put("remaches", 25);
+        FORMAS.put("varilla_delgada", 25);
+        FORMAS.put("pepitas", 100);
+        FORMAS.put("varilla", 100);
+        FORMAS.put("tubo", 100);
+        FORMAS.put("eslabones", 100);
+        FORMAS.put("pua", 100);
     }
 
-    public static final Map<String, String> NOMBRE_FORMA = Map.of("espada", "hoja de espada", "hacha", "cabeza de hacha",
-            "pico", "cabeza de pico", "pala", "cabeza de pala", "azada", "cabeza de azada", "placa", "placa", "lingote", "lingote");
+    /** Formas que salen como pieza al rojo vivo (se templan y van al yunque), con cuántas salen. */
+    public static final Map<String, Integer> PIEZA = new LinkedHashMap<>();
+
+    static {
+        for (String f : List.of("espada", "hacha", "pico", "pala", "azada")) PIEZA.put(f, 1);
+        PIEZA.put("placa", 1);
+        PIEZA.put("varilla", 4);
+        PIEZA.put("tubo", 1);
+        PIEZA.put("pua", 4);
+    }
+
+    /** Formas que salen como objeto ya listo: id (o "" = depende del metal) y cantidad. */
+    public record Simple(String item, int cantidad, List<String> metales) {}
+
+    public static final Map<String, Simple> SIMPLE = Map.of(
+            "clavos", new Simple("imcraftprof:clavos", 24, List.of("hierro", "acero")),
+            "remaches", new Simple("imcraftprof:remaches", 16, List.of("hierro", "acero", "cobre")),
+            "varilla_delgada", new Simple("imcraftprof:varilla_delgada", 8, List.of("hierro", "acero")),
+            "eslabones", new Simple("minecraft:chain", 1, List.of("hierro", "acero")),
+            "pepitas", new Simple("", 9, List.of("hierro", "acero", "oro")),
+            "lingote", new Simple("", 1, List.of("hierro", "acero", "oro", "cobre", "netherita")));
+
+    /** Pepitas por metal. */
+    public static final Map<String, String> PEPITA = Map.of("hierro", "minecraft:iron_nugget", "acero", "mcore:steel_nugget",
+            "oro", "minecraft:gold_nugget");
+
+    public static final Map<String, String> NOMBRE_FORMA = Map.ofEntries(Map.entry("espada", "hoja de espada"),
+            Map.entry("hacha", "cabeza de hacha"), Map.entry("pico", "cabeza de pico"), Map.entry("pala", "cabeza de pala"),
+            Map.entry("azada", "cabeza de azada"), Map.entry("placa", "placa"), Map.entry("lingote", "lingote"),
+            Map.entry("clavos", "clavos"), Map.entry("remaches", "remaches"), Map.entry("varilla_delgada", "varilla delgada"),
+            Map.entry("pepitas", "pepitas"), Map.entry("varilla", "varilla"), Map.entry("tubo", "tubo"),
+            Map.entry("eslabones", "cadena"), Map.entry("pua", "púa"));
 
     /** Lingote que sale de cada metal. */
     public static final Map<String, String> LINGOTE = Map.of("hierro", "minecraft:iron_ingot", "acero", "mcore:steel_ingot",
