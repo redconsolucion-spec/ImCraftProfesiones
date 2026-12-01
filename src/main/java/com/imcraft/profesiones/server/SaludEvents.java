@@ -91,6 +91,7 @@ public final class SaludEvents {
     @SubscribeEvent
     public static void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         Riesgos.forget(event.getEntity().getUUID());
+        BloqueoSevero.forget(event.getEntity().getUUID());
         SUSTO.remove(event.getEntity().getUUID());
     }
 
@@ -180,6 +181,12 @@ public final class SaludEvents {
         int manos = etapa(event.getEntity(), "manos");
         if (manos == Padecimientos.GRAVE) event.setNewSpeed(event.getNewSpeed() * 0.85F);
         else if (manos >= Padecimientos.SEVERO) event.setNewSpeed(event.getNewSpeed() * 0.7F);
+        // Pulmones severos: picar piedra te deja sin aire
+        BlockState st = event.getState();
+        if (etapa(event.getEntity(), "pulmones") >= Padecimientos.SEVERO
+                && (st.is(BlockTags.BASE_STONE_OVERWORLD) || st.is(Tags.Blocks.ORES) || st.is(Tags.Blocks.STONE))) {
+            event.setNewSpeed(event.getNewSpeed() * 0.5F);
+        }
     }
 
     /** Manos severas: a veces se te cae lo que traes en la mano al golpear. */

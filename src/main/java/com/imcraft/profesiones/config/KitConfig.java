@@ -309,6 +309,8 @@ public final class KitConfig {
 
         /** Reloj en pantalla: "Día 3 · 14:20". */
         public boolean mostrar_dia = true;
+        /** Moodles: íconos de los padecimientos a la derecha de la pantalla (como en PZ). */
+        public boolean mostrar_moodles = true;
 
         /** Se va el agua y la luz a los pocos días, como en PZ (necesita Refurbished Furniture). */
         public boolean corte_servicios = true;
@@ -368,7 +370,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 6;
+    public static final int AJUSTES_VERSION = 7;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -380,6 +382,15 @@ public final class KitConfig {
         public int puntos = 1;
         /** Objetos que lo evitan (basta uno puesto, en Curios o en la armadura). Acepta * y #tag. Vacío: no hay protección. */
         public List<String> proteccion = new ArrayList<>();
+    }
+
+    /** Con este padecimiento en severo ya no puedes usar estos bloques ni estos objetos (de cualquier mod). */
+    public static final class BloqueoSevero {
+        public String tipo = "";
+        /** Bloques que ya no puedes abrir o usar (clic derecho). Acepta * ("tacz:*"). */
+        public List<String> bloques = new ArrayList<>();
+        /** Objetos que ya no puedes usar (clic derecho en el aire, en un bloque o en una entidad). Acepta * y #tag. */
+        public List<String> objetos = new ArrayList<>();
     }
 
     /** Riesgos al fabricar un grupo de objetos. */
@@ -409,6 +420,8 @@ public final class KitConfig {
         public Map<String, List<String>> mesas_recetas = new LinkedHashMap<>();
         /** Lo que se hace a mano en el inventario (y en cualquier mesa). */
         public List<String> a_mano = new ArrayList<>();
+        /** Lo que ya no puedes usar con un padecimiento severo (TaCZ, Vehicle Restored, First Aid, mesas...). */
+        public List<BloqueoSevero> bloqueos_severo = new ArrayList<>();
     }
 
     // ------------------------------------------------------------ carga
@@ -480,6 +493,10 @@ public final class KitConfig {
             // 4.2.0: mesas propias
             if (d.mesas_recetas == null || d.mesas_recetas.isEmpty()) d.mesas_recetas = mesasPorDefecto();
             if (d.a_mano == null || d.a_mano.isEmpty()) d.a_mano = new ArrayList<>(com.imcraft.profesiones.data.Mesas.A_MANO_DEFECTO);
+        }
+        if (v < 7) {
+            // 4.3.0: severo = ya no puedes (también en otros mods)
+            if (d.bloqueos_severo == null || d.bloqueos_severo.isEmpty()) d.bloqueos_severo = bloqueosPorDefecto();
         }
         d.version_ajustes = AJUSTES_VERSION;
         ImcraftProfesiones.LOGGER.info("[ImCraft] Ajustes actualizados a la versión {}", AJUSTES_VERSION);
@@ -708,7 +725,43 @@ public final class KitConfig {
         d.riesgos_trabajo = riesgosPorDefecto();
         d.mesas_recetas = mesasPorDefecto();
         d.a_mano = new ArrayList<>(com.imcraft.profesiones.data.Mesas.A_MANO_DEFECTO);
+        d.bloqueos_severo = bloqueosPorDefecto();
         return d;
+    }
+
+    public static List<BloqueoSevero> bloqueosPorDefecto() {
+        List<BloqueoSevero> out = new ArrayList<>();
+        out.add(bloqueo("ojos",
+                List.of("tacz:*", "vehicle_restored:workstation", "vehicle_restored:advanced_workshop", "imcraftprof:soldadura",
+                        "imcraftprof:banco_electronica", "imcraftprof:banco_municion", "minecraft:enchanting_table",
+                        "minecraft:cartography_table"),
+                List.of("firstaid:morphine_injector", "firstaid:adrenaline_injector", "firstaid:defibrillator", "minecraft:spyglass")));
+        out.add(bloqueo("manos",
+                List.of("tacz:*", "vehicle_restored:workstation", "vehicle_restored:advanced_workshop", "imcraftprof:fragua",
+                        "imcraftprof:soldadura", "imcraftprof:banco_electronica", "imcraftprof:costura", "minecraft:anvil",
+                        "minecraft:chipped_anvil", "minecraft:damaged_anvil", "minecraft:smithing_table", "minecraft:grindstone"),
+                List.of("firstaid:morphine_injector", "firstaid:adrenaline_injector", "firstaid:defibrillator",
+                        "vehicle_restored:hammer", "vehicle_restored:wrench", "imcraftprof:aguja")));
+        out.add(bloqueo("dedos",
+                List.of("tacz:*", "imcraftprof:costura", "imcraftprof:banco_municion", "imcraftprof:banco_electronica"),
+                List.of("vehicle_restored:wrench", "imcraftprof:aguja")));
+        out.add(bloqueo("nervios",
+                List.of("tacz:*", "imcraftprof:banco_electronica", "imcraftprof:banco_municion", "imcraftprof:medicina"),
+                List.of("firstaid:morphine_injector", "firstaid:adrenaline_injector", "firstaid:defibrillator")));
+        out.add(bloqueo("pulmones", List.of("imcraftprof:fragua", "imcraftprof:soldadura", "minecraft:blast_furnace"), List.of()));
+        out.add(bloqueo("intoxicacion", List.of("imcraftprof:cocina", "imcraftprof:taller_mecanico", "minecraft:brewing_stand"),
+                List.of("vehicle_restored:jerry_can")));
+        out.add(bloqueo("infeccion", List.of("imcraftprof:medicina", "imcraftprof:cocina"), List.of()));
+        out.add(bloqueo("cabeza", List.of("imcraftprof:banco_municion", "minecraft:enchanting_table"), List.of()));
+        return out;
+    }
+
+    private static BloqueoSevero bloqueo(String tipo, List<String> bloques, List<String> objetos) {
+        BloqueoSevero b = new BloqueoSevero();
+        b.tipo = tipo;
+        b.bloques.addAll(bloques);
+        b.objetos.addAll(objetos);
+        return b;
     }
 
     public static Map<String, List<String>> mesasPorDefecto() {

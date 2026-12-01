@@ -64,16 +64,53 @@ public final class SaludClient {
         if (event.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.isPaused() || mc.screen != null) return;
+        pulmonesSinAire(mc);
         int nervios = ClientCache.salud("nervios");
-        if (nervios < Padecimientos.GRAVE) return;
+        boolean vistaSevera = ClientCache.salud("ojos") >= Padecimientos.SEVERO && armaADistancia(mc.player.getMainHandItem());
+        if (nervios < Padecimientos.GRAVE && !vistaSevera) return;
         boolean apuntando = mc.player.isUsingItem() || mc.options.keyUse.isDown();
         if (!apuntando) return;
-        float fuerza = nervios == Padecimientos.GRAVE ? 0.18F : 0.55F;
+        float fuerza = nervios >= Padecimientos.SEVERO ? 0.55F : nervios == Padecimientos.GRAVE ? 0.18F : 0F;
+        if (vistaSevera) fuerza = Math.max(fuerza, 0.45F);
         // Camina al azar y regresa poco a poco al centro
         tiembleYaw = tiembleYaw * 0.6F + (RNG.nextFloat() - 0.5F) * fuerza;
         tiemblePitch = tiemblePitch * 0.6F + (RNG.nextFloat() - 0.5F) * fuerza;
         mc.player.setYRot(mc.player.getYRot() + tiembleYaw);
         mc.player.setXRot(Math.max(-90F, Math.min(90F, mc.player.getXRot() + tiemblePitch)));
+    }
+
+    /** Arco, ballesta o arma de TaCZ. */
+    private static boolean armaADistancia(net.minecraft.world.item.ItemStack st) {
+        if (st.getItem() instanceof net.minecraft.world.item.ProjectileWeaponItem) return true;
+        var id = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(st.getItem());
+        return id != null && id.getNamespace().equals("tacz");
+    }
+
+    private static int corriendo = 0, sinAire = 0;
+
+    /** Pulmones severos: después de 3 s corriendo te quedas sin aire 5 s. */
+    private static void pulmonesSinAire(Minecraft mc) {
+        if (ClientCache.salud("pulmones") < Padecimientos.SEVERO) {
+            corriendo = 0;
+            sinAire = 0;
+            return;
+        }
+        if (sinAire > 0) {
+            sinAire--;
+            mc.player.setSprinting(false);
+            mc.options.keySprint.setDown(false);
+            return;
+        }
+        if (mc.player.isSprinting()) {
+            if (++corriendo > 60) {
+                corriendo = 0;
+                sinAire = 100;
+                mc.player.displayClientMessage(net.minecraft.network.chat.Component.literal("Te quedas sin aire.")
+                        .withStyle(net.minecraft.ChatFormatting.RED), true);
+            }
+        } else if (corriendo > 0) {
+            corriendo--;
+        }
     }
 
     // ------------------------------------------------------------ oídos: se oye más bajo
