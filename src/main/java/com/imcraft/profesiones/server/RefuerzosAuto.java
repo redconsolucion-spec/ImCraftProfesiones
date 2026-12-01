@@ -155,12 +155,23 @@ public final class RefuerzosAuto {
         boolean poner = mano.getItem() instanceof RefuerzoItem;
         boolean vidrio = mano.is(Items.GLASS_PANE) && vidrio(auto) < Refuerzos.VIDRIO && pieza(auto, "ventanas") == null
                 && Refuerzos.VEHICULOS.getOrDefault(Autos.tipo(auto), Set.of()).contains("ventanas");
-        if (!quitar && !poner && !vidrio) return;
+        boolean sifon = mano.is(ModItems.MANGUERA.get());
+        if (!quitar && !poner && !vidrio && !sifon) return;
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
         if (TRABAJOS.containsKey(p.getUUID())) return;
+        if (sifon) {
+            String falta = DesguaceAuto.faltaSifon(p, auto);
+            if (falta != null) {
+                p.displayClientMessage(Component.literal(falta).withStyle(ChatFormatting.GOLD), true);
+                return;
+            }
+            int total = Math.max(60, (int) (8 * 20 * (1 - SkillData.level(p, "mecanica") * 0.04)));
+            TRABAJOS.put(p.getUUID(), new Trabajo(auto.getUUID(), false, "sifon", null, total, p.position(), mano.getItem(), new int[]{0}));
+            return;
+        }
         Set<String> lugares = Refuerzos.VEHICULOS.getOrDefault(Autos.tipo(auto), Set.of());
-        if (lugares.isEmpty()) {
+        if (lugares.isEmpty() && !(quitar && mano.is(ModItems.SOPLETE.get()))) {
             p.displayClientMessage(Component.literal("A este vehículo no se le pueden poner refuerzos.").withStyle(ChatFormatting.GRAY), true);
             return;
         }
@@ -213,6 +224,17 @@ public final class RefuerzosAuto {
             }
             int total = Math.max(40, (int) (6 * 20 * (1 - meca * 0.04)));
             TRABAJOS.put(p.getUUID(), new Trabajo(auto.getUUID(), true, l, pz.id(), total, p.position(), mano.getItem(), new int[]{0}));
+            return;
+        }
+        if (soplete) {
+            // Sin refuerzos de metal: desarmar el auto completo (hay que confirmar con otro clic)
+            String falta = DesguaceAuto.confirmar(p, auto);
+            if (falta != null) {
+                if (!falta.isEmpty()) p.displayClientMessage(Component.literal(falta).withStyle(ChatFormatting.GOLD), true);
+                return;
+            }
+            int total = Math.max(200, (int) (30 * 20 * (1 - meca * 0.04)));
+            TRABAJOS.put(p.getUUID(), new Trabajo(auto.getUUID(), true, "desguace", null, total, p.position(), mano.getItem(), new int[]{0}));
             return;
         }
         estado(p, auto);
@@ -275,24 +297,48 @@ public final class RefuerzosAuto {
         }
         int hecho = ++t.hecho[0];
         ServerLevel lvl = p.serverLevel();
-        Refuerzos.Pieza pz = Refuerzos.PIEZAS.get(t.id);
-        boolean metal = pz != null && pz.nivel() > 1;
+        Refuerzos.Pieza pz = t.id == null ? null : Refuerzos.PIEZAS.get(t.id);
+        boolean metal = (pz != null && pz.nivel() > 1) || t.lugar.equals("desguace");
+        if (t.lugar.equals("sifon")) metal = false;
         if (hecho % 8 == 0) {
             p.swing(InteractionHand.MAIN_HAND, true);
             lvl.playSound(null, auto.blockPosition(), metal ? SoundEvents.FIRE_AMBIENT : SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.9F,
                     0.8F + p.getRandom().nextFloat() * 0.4F);
             if (metal) lvl.sendParticles(ParticleTypes.ELECTRIC_SPARK, auto.getX(), auto.getY() + 0.8, auto.getZ(), 12, 0.6, 0.3, 0.6, 0.1);
         }
-        if (hecho % 40 == 0) Sintomas.atraer(p, metal ? 20 : 16);
+        if (hecho % 40 == 0 && !t.lugar.equals("sifon")) Sintomas.atraer(p, metal ? 20 : 16);
+        if (t.lugar.equals("desguace") && hecho % 60 == 0) {
+            if (!DesguaceAuto.hayGas(p.getInventory()) && !p.getAbilities().instabuild) {
+                TRABAJOS.remove(p.getUUID());
+                p.displayClientMessage(Component.literal("Se acabó el gas del soplete.").withStyle(ChatFormatting.GOLD), true);
+                return;
+            }
+            gastarGas(p.getInventory());
+        }
         if (hecho % 5 == 0) {
             int pct = Math.min(100, hecho * 100 / t.total);
-            p.displayClientMessage(Component.literal((t.quitar ? "Quitando " : "Instalando ") + (pz == null ? "" : pz.nombre().toLowerCase()) + "  ")
+            String que = t.lugar.equals("sifon") ? "Sacando gasolina" : t.lugar.equals("desguace") ? "Desarmando el auto"
+                    : (t.quitar ? "Quitando " : "Instalando ") + (pz == null ? "" : pz.nombre().toLowerCase());
+            p.displayClientMessage(Component.literal(que + "  ")
                     .append(Component.literal("■".repeat(pct / 10)).withStyle(ChatFormatting.GREEN))
                     .append(Component.literal("■".repeat(10 - pct / 10)).withStyle(ChatFormatting.DARK_GRAY))
                     .append(Component.literal("  " + pct + " %")), true);
         }
         if (hecho < t.total) return;
         TRABAJOS.remove(p.getUUID());
+        if (t.lugar.equals("sifon")) {
+            DesguaceAuto.sifon(p, auto);
+            return;
+        }
+        if (t.lugar.equals("desguace")) {
+            // devuelve los refuerzos que tenga y luego lo desarma
+            for (String l : Refuerzos.LUGARES) {
+                Refuerzos.Pieza x = pieza(auto, l);
+                if (x != null) quitarListo(p, auto, l, x);
+            }
+            DesguaceAuto.desarmar(p, auto);
+            return;
+        }
         if (pz == null) return;
         if (t.quitar) quitarListo(p, auto, t.lugar, pz);
         else ponerListo(p, auto, pz);

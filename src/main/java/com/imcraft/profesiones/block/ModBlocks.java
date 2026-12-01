@@ -242,6 +242,17 @@ public final class ModBlocks {
             MENUS.register("fragua", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(
                     com.imcraft.profesiones.block.mesa.FraguaMenu::client));
 
+    public static final RegistryObject<Block> CARBONERA = BLOCKS.register("carbonera",
+            () -> new com.imcraft.profesiones.block.carbonera.CarboneraBlock(BlockBehaviour.Properties.of().mapColor(MapColor.DIRT)
+                    .strength(0.8f).sound(SoundType.GRAVEL).noOcclusion()
+                    .lightLevel(st -> st.getValue(com.imcraft.profesiones.block.carbonera.CarboneraBlock.ESTADO) == 2 ? 4 : 0)));
+    public static final RegistryObject<Item> CARBONERA_ITEM = ModItems.ITEMS.register("carbonera",
+            () -> new BlockItem(CARBONERA.get(), new Item.Properties()));
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<com.imcraft.profesiones.block.carbonera.CarboneraBlockEntity>> CARBONERA_BE =
+            BLOCK_ENTITIES.register("carbonera", () -> BlockEntityType.Builder.of(
+                    com.imcraft.profesiones.block.carbonera.CarboneraBlockEntity::new, CARBONERA.get()).build(null));
+
     public static void init() {}
 
     private ModBlocks() {}

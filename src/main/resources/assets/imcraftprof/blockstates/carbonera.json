@@ -1,0 +1,28 @@
+{
+ "variants": {
+  "estado=0,humo=true": {
+   "model": "imcraftprof:block/carbonera_0"
+  },
+  "estado=0,humo=false": {
+   "model": "imcraftprof:block/carbonera_0"
+  },
+  "estado=1,humo=true": {
+   "model": "imcraftprof:block/carbonera_1"
+  },
+  "estado=1,humo=false": {
+   "model": "imcraftprof:block/carbonera_1"
+  },
+  "estado=2,humo=true": {
+   "model": "imcraftprof:block/carbonera_2"
+  },
+  "estado=2,humo=false": {
+   "model": "imcraftprof:block/carbonera_2"
+  },
+  "estado=3,humo=true": {
+   "model": "imcraftprof:block/carbonera_3"
+  },
+  "estado=3,humo=false": {
+   "model": "imcraftprof:block/carbonera_3"
+  }
+ }
+}

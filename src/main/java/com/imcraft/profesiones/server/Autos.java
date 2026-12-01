@@ -13,6 +13,8 @@ public final class Autos {
     private static boolean listo = false;
     @Nullable private static Class<?> VEHICULO;
     @Nullable private static Method GET_HEALTH, SET_HEALTH, GET_MAX_HEALTH;
+    @Nullable private static Class<?> MOTORIZADO;
+    @Nullable private static Method GET_FUEL, SET_FUEL;
 
     private static void preparar() {
         if (listo) return;
@@ -22,6 +24,9 @@ public final class Autos {
             GET_HEALTH = VEHICULO.getMethod("getHealth");
             SET_HEALTH = VEHICULO.getMethod("setHealth", float.class);
             GET_MAX_HEALTH = VEHICULO.getMethod("getMaxHealth");
+            MOTORIZADO = Class.forName("com.mrcrayfish.vehicle.entity.PoweredVehicleEntity");
+            GET_FUEL = MOTORIZADO.getMethod("getCurrentFuel");
+            SET_FUEL = MOTORIZADO.getMethod("setCurrentFuel", float.class);
         } catch (Throwable t) {
             VEHICULO = null;
         }
@@ -51,6 +56,24 @@ public final class Autos {
             return GET_MAX_HEALTH == null ? 0 : (float) GET_MAX_HEALTH.invoke(e);
         } catch (Throwable t) {
             return 0;
+        }
+    }
+
+    /** Gasolina que trae (mB), o -1 si no usa. */
+    public static float gasolina(Entity e) {
+        preparar();
+        if (MOTORIZADO == null || !MOTORIZADO.isInstance(e) || GET_FUEL == null) return -1;
+        try {
+            return (float) GET_FUEL.invoke(e);
+        } catch (Throwable t) {
+            return -1;
+        }
+    }
+
+    public static void ponerGasolina(Entity e, float mb) {
+        try {
+            if (SET_FUEL != null && MOTORIZADO != null && MOTORIZADO.isInstance(e)) SET_FUEL.invoke(e, Math.max(0, mb));
+        } catch (Throwable ignored) {
         }
     }
 

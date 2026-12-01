@@ -67,6 +67,8 @@ public class ImcraftProfesiones {
             event.accept(ModItems.DESARMADOR);
             event.accept(ModItems.CIZALLA);
             event.accept(ModItems.SOPLETE);
+            event.accept(ModItems.MANGUERA);
+            event.accept(com.imcraft.profesiones.block.ModBlocks.CARBONERA_ITEM);
             ModItems.REFUERZOS.values().forEach(event::accept);
             ModItems.CHASIS.values().forEach(event::accept);
             for (var magazine : ModItems.MAGAZINES.values()) {

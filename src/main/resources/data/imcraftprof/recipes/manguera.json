@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "marbledsarsenal:rubber"
+  },
+  {
+   "item": "marbledsarsenal:rubber"
+  },
+  {
+   "item": "minecraft:string"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:manguera"
+ }
+}

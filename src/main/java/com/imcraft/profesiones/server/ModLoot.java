@@ -105,6 +105,10 @@ public final class ModLoot {
         mas("lavanderia", d(P + "mejora_carrete_grande", 1), d(P + "mejora_juego_agujas", 1), d(P + "mejora_maquina_coser", 1));
         mas("edificio/hospital_quirofano", d(P + "mejora_autoclave", 1), d(P + "mejora_lampara_quirurgica", 1),
                 d(P + "mejora_bascula_precision", 1));
+        // 4.11.0: mangueras para sacar gasolina
+        mas("cochera", d(P + "manguera", 2));
+        mas("edificio/gasolinera", d(P + "manguera", 2));
+        mas("edificio/ferreteria", d(P + "manguera", 1));
         // 4.9.0: revistas de refuerzos
         mas("edificio/ferreteria", d(P + "revista_refuerzos_1", 1));
         mas("cochera", d(P + "revista_refuerzos_1", 2), d(P + "revista_refuerzos_2", 1));

@@ -23,6 +23,6 @@ public class HerramientaDesarmeItem extends Item {
     @Override
     public void appendHoverText(ItemStack st, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.literal(para).withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.literal("Agachado + clic derecho para desarmar").withStyle(ChatFormatting.DARK_GRAY));
+        if (!para.startsWith("Saca")) tooltip.add(Component.literal("Agachado + clic derecho para desarmar").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

@@ -1,0 +1,141 @@
+{
+ "parent": "minecraft:block/block",
+ "ambientocclusion": false,
+ "textures": {
+  "particle": "minecraft:block/coarse_dirt",
+  "tierra": "minecraft:block/coarse_dirt",
+  "lena": "minecraft:block/oak_log_top",
+  "brasa": "minecraft:block/magma",
+  "carbon": "minecraft:block/coal_block"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    6,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tierra"
+    },
+    "south": {
+     "texture": "#tierra"
+    },
+    "east": {
+     "texture": "#tierra"
+    },
+    "west": {
+     "texture": "#tierra"
+    },
+    "down": {
+     "texture": "#tierra"
+    },
+    "up": {
+     "texture": "#tierra"
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    6,
+    2
+   ],
+   "to": [
+    14,
+    10,
+    14
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tierra"
+    },
+    "south": {
+     "texture": "#tierra"
+    },
+    "east": {
+     "texture": "#tierra"
+    },
+    "west": {
+     "texture": "#tierra"
+    },
+    "down": {
+     "texture": "#tierra"
+    },
+    "up": {
+     "texture": "#tierra"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    10,
+    5
+   ],
+   "to": [
+    11,
+    13,
+    11
+   ],
+   "faces": {
+    "north": {
+     "texture": "#tierra"
+    },
+    "south": {
+     "texture": "#tierra"
+    },
+    "east": {
+     "texture": "#tierra"
+    },
+    "west": {
+     "texture": "#tierra"
+    },
+    "down": {
+     "texture": "#tierra"
+    },
+    "up": {
+     "texture": "#brasa"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    1,
+    -0.2
+   ],
+   "to": [
+    10,
+    4,
+    0.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "#lena"
+    },
+    "south": {
+     "texture": "#lena"
+    },
+    "east": {
+     "texture": "#lena"
+    },
+    "west": {
+     "texture": "#lena"
+    },
+    "down": {
+     "texture": "#lena"
+    },
+    "up": {
+     "texture": "#lena"
+    }
+   }
+  }
+ ]
+}
