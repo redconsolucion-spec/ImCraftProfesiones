@@ -12,7 +12,7 @@ Mod de Minecraft **Forge 1.20.1** (paquete `com.imcraft.profesiones`, modid `imc
 ## Reglas del usuario (resumen; las completas están en ESTADO.md §1)
 - **No codear sin permiso** ("dale", "ok", "sí", "avanza" lo dan; "no codees" o "solo responde" = solo contestar).
 - **No usar el servidor de prueba** (`prueba.yml`). Se compila con `build.yml` y el usuario prueba en el juego.
-- **Vista previa de cualquier gráfico** (íconos, texturas, modelos) antes de meterlo al mod.
+- **Gráficos y modelos 3D solo cuando el usuario los pide, y directo al mod, sin vista previa ni visor** (gasta tokens). Solo hacer vista previa si la pide expresamente.
 - Español de México, respuestas cortas y claras. Si algo no es seguro, verificarlo o decirlo.
 - Entregas chicas que compilen; planes antes de proyectos grandes.
 
@@ -24,4 +24,4 @@ Mod de Minecraft **Forge 1.20.1** (paquete `com.imcraft.profesiones`, modid `imc
 ## Ahorrar tokens
 - Una tarea por chat. Al cerrar, dejar anotado el relevo en ESTADO.md.
 - Leer solo los archivos necesarios; no revisar todo el repo.
-- No generar visores ni capturas que no cambien nada.
+- No generar visores, capturas ni vistas previas salvo que el usuario las pida.
