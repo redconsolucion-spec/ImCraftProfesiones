@@ -99,12 +99,10 @@ def main():
             'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.375 / ANCHO.get(i, 1)] * 3},
             'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 0, 0], 'scale': [0.4 / ANCHO.get(i, 1)] * 3},
             'firstperson_lefthand': {'rotation': [0, 225, 0], 'translation': [0, 0, 0], 'scale': [0.4 / ANCHO.get(i, 1)] * 3}}})
-        # botín: solo la mitad principal suelta la mesa
+        # botín: la mitad que rompes suelta la mesa (la otra mitad se quita sola, sin soltar nada)
         w(os.path.join(D, 'imcraftprof', 'loot_tables', 'blocks', f'{i}.json'), {
             'type': 'minecraft:block', 'pools': [{'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': f'imcraftprof:{i}'}],
-                                                  'conditions': [{'condition': 'minecraft:survives_explosion'},
-                                                                 {'condition': 'minecraft:block_state_property', 'block': f'imcraftprof:{i}',
-                                                                  'properties': {'lado': 'false'}}]}]})
+                                                  'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
     w(os.path.join(A, 'models', 'block', 'mesas', 'vacio.json'), {'textures': {'particle': TEX}, 'elements': []})
 
     # herramientas para romperlas más rápido
