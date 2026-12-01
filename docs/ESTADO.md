@@ -65,6 +65,14 @@
 
 ## 4. Lo hecho recientemente
 
+- **4.6.0 (1-dic), todo el metal por la fragua (compila; falta probar en el juego):**
+  - Moldes nuevos (barro y metal, en 3D con `tools/forja3d.py`): clavos (24 por 25 de metal), remaches (16/25), varilla delgada (8/25), pepitas (9/100), varilla (4 piezas/100), tubo (1/100), eslabones (cadena/100), púas (4/100). Piezas al rojo: hojas y cabezas, placa, varilla, tubo, púa (se templan; llevan metal y calidad). Objetos directos: clavos, remaches, varilla delgada, cadena, pepitas y lingote (`Fragua.SIMPLE`, con los metales permitidos).
+  - Yunque por forma (`EnsambleRecipe.FORMAS`, también al espejo): armaduras con placas (casco PPP/P P, peto, pantalón, botas), cubeta (3 placas), caldero (7), puerta de hierro (6), trampilla (4), tolva (5 + cofre), yunque (3 bloques + 4 placas), linterna (4 pepitas + antorcha + placa), 16 barrotes (6 varillas), 16 rieles (6 varillas + palo). Lo vanilla solo con hierro o acero.
+  - Se quitan las recetas vanilla de barrotes, cadena, cubeta, caldero, puerta y trampilla de hierro, rieles, tolva, yunque, linterna, y lingote↔pepitas de hierro y oro.
+  - **Acero en el crisol**: carbón o carbón vegetal en un espacio de metal, con hierro fundido a 1400 °C o más; 1 carbón por cada 2 lingotes y el hierro se vuelve acero.
+  - Electrodos: fundente (calcita + arcilla + carbón → 2, a mano) + 8 varillas delgadas → 8 electrodos en la soldadura. (Lo de mojarse va con la soldadura, paso 2.)
+  - Rieles y tolva pasan a la fragua; electrodos a la soldadura. Ajustes versión 10.
+
 - **4.5.0 (30-nov), mesas completas (compila; falta probar en el juego):**
   - **Ventanas con forma** (`client/mesa/MesaScreen` sobre `CraftingScreen`, con libro de recetas; fondos de `tools/gui_mesas.py`): tablón con patas y pizarra (trabajo, carpintero, costura), lámina con remaches (soldadura, taller), esmalte blanco (cocina, medicina), tarjeta verde (electrónica), caja militar (munición), fierro (yunque). Panel a la derecha: barras de suciedad y desgaste, aviso de estado, 3 espacios de mejoras con la silueta de la que falta (y su nombre al pasar el mouse) y un espacio de limpieza que gasta una unidad cada 2 s (trapo, jabón, solvente, cepillo, atizador o repuesto).
   - **Mejoras** (`data/MejorasMesa`, `item/MejoraItem`, modelos 3D de `tools/mejoras3d.py`): 3 por mesa, cada una en su espacio; multiplican accidentes, fallas, suciedad o desgaste, o rinden 1 más (20 %); campanas y extractores evitan padecimientos (pulmones, nervios, infección...); el crisol funde netherita; la máquina de coser marca «nivel alto» (para mochilas, aún no existen). **Se ven sobre la mesa** (blockstate por partes `m0`/`m1`/`m2`; algunas reemplazan piezas de la mesa: `q` en `tools/mesas_vista/mesas.py`, colocación en `mejoras_en_mesa.py`). Recetas en la mesa de trabajo y botín raro en ferretería, bodega, cochera, cocina, lavandería, quirófano y armería.
