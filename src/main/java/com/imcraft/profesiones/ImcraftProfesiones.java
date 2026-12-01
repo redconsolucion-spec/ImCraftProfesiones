@@ -44,6 +44,7 @@ public class ImcraftProfesiones {
             event.accept(ModItems.AGUJA);
             for (var pieza : ModItems.PROTECCION.values()) event.accept(pieza);
             for (var it : ModItems.MANTENIMIENTO.values()) event.accept(it);
+            for (var it : ModItems.MEDICINAS.values()) event.accept(it);
             for (var magazine : ModItems.MAGAZINES.values()) {
                 event.accept(magazine);
             }

@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:red_mushroom"
+  },
+  {
+   "item": "minecraft:brown_mushroom"
+  },
+  {
+   "item": "minecraft:paper"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:antibioticos",
+  "count": 2
+ }
+}

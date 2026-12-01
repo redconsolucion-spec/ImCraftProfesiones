@@ -56,6 +56,12 @@ public final class SaludEvents {
         return Salud.etapa(p, id);
     }
 
+    /** Etapa para los síntomas (con alivio por medicina, a lo más moderado). */
+    public static int efecto(Player p, String id) {
+        if (p.level().isClientSide) return ClientCache.efecto(id);
+        return Salud.efectiva(p, id);
+    }
+
     private static boolean actividades() {
         KitConfig.Ajustes a = KitConfig.settings();
         return a.riesgos_activos && a.riesgos_actividades;
@@ -171,19 +177,19 @@ public final class SaludEvents {
     @SubscribeEvent
     public static void onHeal(LivingHealEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
-        int piel = Salud.etapa(p, "piel");
+        int piel = Salud.efectiva(p, "piel");
         if (piel == Padecimientos.GRAVE) event.setAmount(event.getAmount() * 0.75F);
         else if (piel >= Padecimientos.SEVERO) event.setAmount(event.getAmount() * 0.5F);
     }
 
     @SubscribeEvent
     public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
-        int manos = etapa(event.getEntity(), "manos");
+        int manos = efecto(event.getEntity(), "manos");
         if (manos == Padecimientos.GRAVE) event.setNewSpeed(event.getNewSpeed() * 0.85F);
         else if (manos >= Padecimientos.SEVERO) event.setNewSpeed(event.getNewSpeed() * 0.7F);
         // Pulmones severos: picar piedra te deja sin aire
         BlockState st = event.getState();
-        if (etapa(event.getEntity(), "pulmones") >= Padecimientos.SEVERO
+        if (efecto(event.getEntity(), "pulmones") >= Padecimientos.SEVERO
                 && (st.is(BlockTags.BASE_STONE_OVERWORLD) || st.is(Tags.Blocks.ORES) || st.is(Tags.Blocks.STONE))) {
             event.setNewSpeed(event.getNewSpeed() * 0.5F);
         }
@@ -193,7 +199,7 @@ public final class SaludEvents {
     @SubscribeEvent
     public static void onAttack(AttackEntityEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
-        if (Salud.severo(p, "manos") && p.getRandom().nextFloat() < 0.04F) {
+        if (Salud.efectiva(p, "manos") >= Padecimientos.SEVERO && p.getRandom().nextFloat() < 0.04F) {
             ItemStack held = p.getMainHandItem();
             if (!held.isEmpty()) {
                 p.drop(held.copy(), true);

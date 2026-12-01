@@ -31,6 +31,15 @@ public final class ClientCache {
         return salud.getOrDefault(id, 0);
     }
 
+    /** Padecimientos con alivio por medicina (sin síntomas por un rato). */
+    public static volatile java.util.Set<String> alivios = new java.util.HashSet<>();
+
+    /** Etapa para los síntomas: con alivio, a lo más moderado. */
+    public static int efecto(String id) {
+        int e = salud(id);
+        return alivios.contains(id) ? Math.min(e, 2) : e;
+    }
+
     /** El servidor pidió abrir la pantalla de selección. */
     public static volatile boolean pendingOpen = false;
     /** Zonas de inicio que mandó el servidor junto con la orden de abrir la pantalla. */
@@ -54,6 +63,7 @@ public final class ClientCache {
         stats = Stats.EMPTY;
         pendingOpen = false;
         salud = new java.util.LinkedHashMap<>();
+        alivios = new java.util.HashSet<>();
     }
 
     private ClientCache() {}

@@ -57,9 +57,48 @@ public final class ModLoot {
     private static final Map<String, List<Drop>> EXTRA = new HashMap<>();
     private static final Map<String, Integer> EMPTY = new HashMap<>();
 
+    /** Agrega objetos a una tabla (si no existía, con 6 de "nada"). */
+    private static void mas(String table, Drop... drops) {
+        String id = table.contains("/") ? ImcraftProfesiones.MODID + ":" + table : ImcraftProfesiones.MODID + ":casa/" + table;
+        List<Drop> l = new java.util.ArrayList<>(EXTRA.getOrDefault(id, List.of()));
+        l.addAll(List.of(drops));
+        EXTRA.put(id, l);
+        EMPTY.putIfAbsent(id, 6);
+    }
+
+    static {
+        // 4.4.0: medicinas, equipo de protección y limpieza
+        mas("bano", d(P + "gotas_ojos", 2), d(P + "analgesicos", 2), d(P + "pomada_quemaduras", 1), d(P + "jabon", 2));
+        mas("consultorio", d(P + "gotas_ojos", 2), d(P + "gotas_oidos", 2), d(P + "inhalador", 2), d(P + "antibioticos", 2),
+                d(P + "pomada_quemaduras", 2), d(P + "analgesicos", 2), d(P + "ferula", 1), d(P + "complejo_b", 1),
+                d(P + "guantes_latex", 2), d(P + "cubrebocas", 2), d(P + "bata", 1));
+        mas("cocina", d(P + "manopla", 1), d(P + "delantal_cocina", 1), d(P + "jabon", 2), d(P + "te_tila", 1),
+                d(P + "carbon_activado", 1));
+        mas("bodega", d(P + "guantes_cuero", 2), d(P + "gafas_seguridad", 1), d(P + "cepillo_alambre", 1),
+                d(P + "respirador", 1), d(P + "solvente", 1));
+        mas("cochera", d(P + "guantes_nitrilo", 2), d(P + "gafas_seguridad", 1), d(P + "solvente", 2), d(P + "refacciones", 1),
+                d(P + "orejeras", 1));
+        mas("lavanderia", d(P + "jabon", 3), d(P + "trapo", 2, 1, 3));
+        mas("edificio/hospital", d(P + "antibioticos", 2), d(P + "inhalador", 2), d(P + "gotas_ojos", 2), d(P + "ferula", 2),
+                d(P + "instrumental", 1), d(P + "guantes_latex", 2));
+        mas("edificio/hospital_farmacia", d(P + "gotas_ojos", 3), d(P + "gotas_oidos", 3), d(P + "inhalador", 3),
+                d(P + "antibioticos", 3), d(P + "carbon_activado", 3), d(P + "analgesicos", 4), d(P + "complejo_b", 3),
+                d(P + "pomada_quemaduras", 3), d(P + "te_tila", 2));
+        mas("edificio/hospital_locker", d(P + "bata", 2), d(P + "guantes_latex", 3), d(P + "cubrebocas", 3));
+        mas("edificio/hospital_quirofano", d(P + "instrumental", 3), d(P + "guantes_latex", 2), d(P + "ferula", 2));
+        mas("edificio/ferreteria", d(P + "guantes_cuero", 3), d(P + "gafas_seguridad", 3), d(P + "orejeras", 2),
+                d(P + "respirador", 2), d(P + "careta_soldar", 1), d(P + "careta_esmerilar", 1), d(P + "casco_minero", 1),
+                d(P + "mandil_cuero", 1), d(P + "cepillo_alambre", 2), d(P + "hoja_sierra", 1), d(P + "cables", 2),
+                d(P + "boquilla", 1), d(P + "resortes", 1), d(P + "dedal", 1));
+        mas("edificio/gasolinera", d(P + "guantes_nitrilo", 2), d(P + "solvente", 2), d(P + "carbon_activado", 1));
+        mas("edificio/supermercado", d(P + "jabon", 3), d(P + "te_tila", 2), d(P + "analgesicos", 2), d(P + "complejo_b", 1));
+    }
+
     private static void add(String table, int empty, Drop... drops) {
         String id = table.contains("/") ? ImcraftProfesiones.MODID + ":" + table : ImcraftProfesiones.MODID + ":casa/" + table;
-        EXTRA.put(id, List.of(drops));
+        List<Drop> l = new java.util.ArrayList<>(List.of(drops));
+        l.addAll(EXTRA.getOrDefault(id, List.of()));
+        EXTRA.put(id, l);
         EMPTY.put(id, empty);
     }
 

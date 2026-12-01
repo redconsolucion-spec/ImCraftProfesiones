@@ -229,5 +229,15 @@
  "item.imcraftprof.instrumental": "Instrumental médico",
  "item.imcraftprof.cables": "Cables",
  "item.imcraftprof.resortes": "Resortes",
- "item.imcraftprof.agujas_maquina": "Agujas de máquina"
+ "item.imcraftprof.agujas_maquina": "Agujas de máquina",
+ "item.imcraftprof.gotas_ojos": "Gotas para los ojos",
+ "item.imcraftprof.gotas_oidos": "Gotas para los oídos",
+ "item.imcraftprof.inhalador": "Inhalador",
+ "item.imcraftprof.pomada_quemaduras": "Pomada para quemaduras",
+ "item.imcraftprof.antibioticos": "Antibióticos",
+ "item.imcraftprof.carbon_activado": "Carbón activado",
+ "item.imcraftprof.analgesicos": "Analgésicos",
+ "item.imcraftprof.ferula": "Férula",
+ "item.imcraftprof.complejo_b": "Complejo B",
+ "item.imcraftprof.te_tila": "Té de tila"
 }

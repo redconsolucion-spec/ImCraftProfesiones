@@ -32,7 +32,7 @@ public final class SaludClient {
 
     @SubscribeEvent
     public static void onRenderGui(RenderGuiEvent.Pre event) {
-        int ojos = ClientCache.salud("ojos");
+        int ojos = ClientCache.efecto("ojos");
         if (ojos < Padecimientos.MODERADO) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.options.hideGui) return;
@@ -65,8 +65,8 @@ public final class SaludClient {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.isPaused() || mc.screen != null) return;
         pulmonesSinAire(mc);
-        int nervios = ClientCache.salud("nervios");
-        boolean vistaSevera = ClientCache.salud("ojos") >= Padecimientos.SEVERO && armaADistancia(mc.player.getMainHandItem());
+        int nervios = ClientCache.efecto("nervios");
+        boolean vistaSevera = ClientCache.efecto("ojos") >= Padecimientos.SEVERO && armaADistancia(mc.player.getMainHandItem());
         if (nervios < Padecimientos.GRAVE && !vistaSevera) return;
         boolean apuntando = mc.player.isUsingItem() || mc.options.keyUse.isDown();
         if (!apuntando) return;
@@ -90,7 +90,7 @@ public final class SaludClient {
 
     /** Pulmones severos: después de 3 s corriendo te quedas sin aire 5 s. */
     private static void pulmonesSinAire(Minecraft mc) {
-        if (ClientCache.salud("pulmones") < Padecimientos.SEVERO) {
+        if (ClientCache.efecto("pulmones") < Padecimientos.SEVERO) {
             corriendo = 0;
             sinAire = 0;
             return;
@@ -119,7 +119,7 @@ public final class SaludClient {
     public static void onSound(PlaySoundEvent event) {
         SoundInstance s = event.getSound();
         if (s == null || s instanceof TickableSoundInstance || s instanceof Bajito) return;
-        int oidos = ClientCache.salud("oidos");
+        int oidos = ClientCache.efecto("oidos");
         if (oidos < Padecimientos.MODERADO) return;
         if (s.getSource() == SoundSource.MUSIC || s.getSource() == SoundSource.RECORDS || s.getSource() == SoundSource.MASTER) return;
         float f = oidos == Padecimientos.MODERADO ? 0.75F : oidos == Padecimientos.GRAVE ? 0.45F : 0.15F;

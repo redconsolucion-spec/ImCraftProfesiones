@@ -59,6 +59,42 @@ public final class Salud {
         return etapa(p, id) >= Padecimientos.SEVERO;
     }
 
+    /** ¿Tiene alivio por medicina ahora? */
+    public static boolean alivio(Player p, String id) {
+        return root(p).getCompound(id).getLong("alv") > p.level().getGameTime();
+    }
+
+    /** Etapa para los síntomas: con alivio, a lo más moderado (los bloqueos del severo siguen). */
+    public static int efectiva(Player p, String id) {
+        int e = etapa(p, id);
+        return alivio(p, id) ? Math.min(e, Padecimientos.MODERADO) : e;
+    }
+
+    /** Última vez que se trató este padecimiento (para no repetir la dosis). */
+    public static long ultimoTrato(Player p, String id) {
+        return root(p).getCompound(id).getLong("trat");
+    }
+
+    /** Medicina: quita puntos (el severo no baja) y da alivio por unos minutos. */
+    public static void tratar(ServerPlayer p, String id, int puntos, long alivioTicks) {
+        Padecimientos.Tipo info = Padecimientos.get(id);
+        if (info == null) return;
+        int antes = etapa(p, id);
+        CompoundTag t = tipo(p, id);
+        long ahora = p.level().getGameTime();
+        if (!t.getBoolean("sev")) t.putInt("p", Math.max(0, t.getInt("p") - puntos));
+        t.putLong("trat", ahora);
+        t.putLong("alv", ahora + alivioTicks);
+        t.putBoolean("alvOn", true);
+        int despues = etapa(p, id);
+        if (despues < antes) {
+            p.sendSystemMessage(Component.literal(info.nombre() + ": mejoraste (" + Padecimientos.etapaNombre(despues) + ").")
+                    .withStyle(ChatFormatting.GREEN));
+        }
+        aplicar(p);
+        sync(p);
+    }
+
     /** Etapas de todos los tipos (para el cliente y el diario). */
     public static Map<String, Integer> etapas(Player p) {
         Map<String, Integer> out = new LinkedHashMap<>();
@@ -134,6 +170,15 @@ public final class Salud {
         boolean cambio = false;
         for (String id : r.getAllKeys()) {
             CompoundTag t = r.getCompound(id);
+            if (t.getBoolean("alvOn") && t.getLong("alv") <= ahora) {
+                t.putBoolean("alvOn", false);
+                Padecimientos.Tipo info = Padecimientos.get(id);
+                if (info != null && etapa(p, id) >= Padecimientos.GRAVE) {
+                    p.displayClientMessage(Component.literal(info.nombre() + ": se acabó el efecto de la medicina.")
+                            .withStyle(ChatFormatting.GOLD), true);
+                }
+                cambio = true;
+            }
             int pts = t.getInt("p");
             if (pts <= 0) continue;
             long ult = t.getLong("ult");
@@ -161,8 +206,8 @@ public final class Salud {
     /** Efectos permanentes: vida máxima, velocidad y velocidad de ataque. */
     public static void aplicar(ServerPlayer p) {
         double vida = 0, vel = 0, atq = 0;
-        int intox = etapa(p, "intoxicacion"), infec = etapa(p, "infeccion"), espalda = etapa(p, "espalda");
-        int manos = etapa(p, "manos"), dedos = etapa(p, "dedos");
+        int intox = efectiva(p, "intoxicacion"), infec = efectiva(p, "infeccion"), espalda = efectiva(p, "espalda");
+        int manos = efectiva(p, "manos"), dedos = efectiva(p, "dedos");
         if (intox >= Padecimientos.SEVERO) vida -= 4;
         if (infec >= Padecimientos.SEVERO) vida -= 4;
         if (espalda == Padecimientos.GRAVE) vel -= 0.05;
@@ -185,7 +230,9 @@ public final class Salud {
     }
 
     public static void sync(ServerPlayer p) {
-        Network.sendTo(p, new SaludPacket(etapas(p)));
+        java.util.Set<String> alivios = new java.util.HashSet<>();
+        for (Padecimientos.Tipo t : Padecimientos.TIPOS) if (alivio(p, t.id())) alivios.add(t.id());
+        Network.sendTo(p, new SaludPacket(etapas(p), alivios));
     }
 
     /** Lista para el comando y la pantalla de muerte: "Vista dañada (grave)". */

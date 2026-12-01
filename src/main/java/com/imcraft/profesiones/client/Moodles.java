@@ -67,6 +67,11 @@ public final class Moodles {
             g.fill(x, y, x + 1, y + TAM, borde);
             g.fill(x + TAM - 1, y, x + TAM, y + TAM, borde);
             g.blit(icono(tipo.id()), x + 2, y + 2, 0, 0, 16, 16, 16, 16);
+            if (ClientCache.alivios.contains(tipo.id())) {
+                // cruz verde: aliviado con medicina
+                g.fill(x + TAM - 7, y + TAM - 5, x + TAM - 2, y + TAM - 4, 0xFF3CDC50);
+                g.fill(x + TAM - 5, y + TAM - 7, x + TAM - 4, y + TAM - 2, 0xFF3CDC50);
+            }
             if (mx >= x && mx < x + TAM && my >= y && my < y + TAM) bajo = tipo;
             y += SEP;
         }
@@ -114,7 +119,11 @@ public final class Moodles {
                 default -> bajo.severo();
             };
             lineas.addAll(mc.font.split(Component.literal(que).withStyle(ChatFormatting.GRAY), 200));
-            lineas.add(Component.literal(e >= Padecimientos.SEVERO ? "Ya no se quita." : "Baja con el tiempo si no te expones.")
+            if (ClientCache.alivios.contains(bajo.id())) {
+                lineas.add(Component.literal("Aliviado con medicina: sin síntomas un rato.").withStyle(ChatFormatting.GREEN).getVisualOrderText());
+            }
+            lineas.add(Component.literal(e >= Padecimientos.SEVERO ? "Ya no se quita (la medicina solo alivia)."
+                            : "Baja con el tiempo si no te expones, o con medicina.")
                     .withStyle(e >= Padecimientos.SEVERO ? ChatFormatting.DARK_RED : ChatFormatting.DARK_GREEN).getVisualOrderText());
             g.pose().pushPose();
             g.pose().translate(0, 0, 500);

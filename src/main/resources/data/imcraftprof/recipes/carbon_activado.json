@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:charcoal"
+  },
+  {
+   "item": "minecraft:charcoal"
+  },
+  {
+   "item": "minecraft:glass_bottle"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:carbon_activado",
+  "count": 2
+ }
+}

@@ -370,7 +370,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 7;
+    public static final int AJUSTES_VERSION = 8;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -497,6 +497,13 @@ public final class KitConfig {
         if (v < 7) {
             // 4.3.0: severo = ya no puedes (también en otros mods)
             if (d.bloqueos_severo == null || d.bloqueos_severo.isEmpty()) d.bloqueos_severo = bloqueosPorDefecto();
+        }
+        if (v < 8) {
+            // 4.4.0: las medicinas nuevas se hacen en la mesa de medicina
+            if (d.mesas_recetas != null) {
+                List<String> med = d.mesas_recetas.computeIfAbsent("medicina", k -> new ArrayList<>());
+                for (String pat : com.imcraft.profesiones.data.Mesas.get("medicina").recetas()) if (!med.contains(pat)) med.add(pat);
+            }
         }
         d.version_ajustes = AJUSTES_VERSION;
         ImcraftProfesiones.LOGGER.info("[ImCraft] Ajustes actualizados a la versión {}", AJUSTES_VERSION);

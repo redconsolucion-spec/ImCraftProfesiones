@@ -31,12 +31,12 @@ public final class Sintomas {
     /** Se llama una vez por segundo por jugador. */
     public static void segundo(ServerPlayer p) {
         RandomSource r = p.getRandom();
-        int pulmones = Salud.etapa(p, "pulmones");
-        int intox = Salud.etapa(p, "intoxicacion");
-        int infec = Salud.etapa(p, "infeccion");
-        int cabeza = Salud.etapa(p, "cabeza");
-        int piel = Salud.etapa(p, "piel");
-        int estres = Salud.etapa(p, "estres");
+        int pulmones = Salud.efectiva(p, "pulmones");
+        int intox = Salud.efectiva(p, "intoxicacion");
+        int infec = Salud.efectiva(p, "infeccion");
+        int cabeza = Salud.efectiva(p, "cabeza");
+        int piel = Salud.efectiva(p, "piel");
+        int estres = Salud.efectiva(p, "estres");
 
         // Tos: moderado cada ~5 min, grave ~2 min, severo ~45 s (con sangre)
         if (pulmones >= Padecimientos.MODERADO) {
@@ -119,11 +119,11 @@ public final class Sintomas {
 
     /** Al despertar: estrés grave descansa mal; cabeza severa olvida parte de lo aprendido. */
     public static void despertar(ServerPlayer p) {
-        if (Salud.etapa(p, "estres") >= Padecimientos.GRAVE) {
+        if (Salud.efectiva(p, "estres") >= Padecimientos.GRAVE) {
             p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 2400, 0, false, false, true));
             p.displayClientMessage(Component.literal("Dormiste mal: pesadillas toda la noche.").withStyle(ChatFormatting.GRAY), true);
         }
-        if (Salud.severo(p, "cabeza")) {
+        if (Salud.efectiva(p, "cabeza") >= Padecimientos.SEVERO) {
             Map<String, Double> xp = new HashMap<>(SkillData.xpMap(p));
             List<String> con = xp.entrySet().stream().filter(e -> e.getValue() > 0).map(Map.Entry::getKey).toList();
             if (!con.isEmpty()) {

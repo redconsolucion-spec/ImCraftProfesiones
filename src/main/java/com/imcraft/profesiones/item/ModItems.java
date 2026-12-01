@@ -43,6 +43,9 @@ public final class ModItems {
     /** Clave: id del objeto de ropa ("ropa_bombero_torso"). */
     public static final Map<String, RegistryObject<Item>> OUTFIT_PIECES = new LinkedHashMap<>();
 
+    /** Medicinas para los padecimientos. Clave: id. */
+    public static final Map<String, RegistryObject<Item>> MEDICINAS = new LinkedHashMap<>();
+
     /** Limpieza y repuestos de las mesas. Clave: id. */
     public static final Map<String, RegistryObject<Item>> MANTENIMIENTO = new LinkedHashMap<>();
 
@@ -50,6 +53,9 @@ public final class ModItems {
     public static final Map<String, RegistryObject<Item>> PROTECCION = new LinkedHashMap<>();
 
     static {
+        for (com.imcraft.profesiones.data.Tratamientos.Medicina m : com.imcraft.profesiones.data.Tratamientos.MEDICINAS) {
+            MEDICINAS.put(m.id(), ITEMS.register(m.id(), () -> new MedicinaItem(m, new Item.Properties().stacksTo(16))));
+        }
         MANTENIMIENTO.put("cepillo_alambre", ITEMS.register("cepillo_alambre",
                 () -> new LimpiezaItem(LimpiezaItem.Modo.LIMPIAR, false, new Item.Properties().durability(40))));
         for (String id : new String[]{"jabon", "solvente"}) {
