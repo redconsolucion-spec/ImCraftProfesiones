@@ -28,7 +28,7 @@ Una línea por script, sacada de su descripción inicial. Casi todo es Python 3 
 | `desguace_recursos.py` | Recursos del desguace: íconos y modelos de chatarra, alambre de cobre, desarmador, cizalla y soplete; recetas; idiomas. |
 | `edificios.py` | Todos los edificios de ImCraft para Lost Cities. |
 | `energia3d.py` | Fuentes de energía en 3D (cajas en píxeles; 16 = 1 bloque): panel solar, molino de viento casero, |
-| `energia_recursos.py` | Recursos de la energía casera: modelos de bloque (paleta), blockstates, objetos, recetas, botín de bloques e idiomas. |
+| `energia_recursos.py` | Recursos de la energía casera: modelos de bloque (paleta), blockstates, objetos (piezas y kits en 3D desde `energia_piezas3d.py`), recetas, botín de bloques e idiomas. |
 | `energia_piezas3d.py` | Modelos realistas (cajas) de las piezas y kits de energía; `vista` genera el visor 3D. |
 | `especiales.py` | Casas especiales (3.3.0): 12 casas (4 por tipo de lugar) y el edificio tomado por bandidos. |
 | `forja3d.py` | Moldes de la fragua y piezas chicas en 3D (cajas en píxeles, cubo 0..16). |

@@ -5,6 +5,7 @@ import json, os, sys
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import energia3d as E
+import energia_piezas3d as P3
 from forja_recursos import w, L, gen, N
 
 RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources')
@@ -17,6 +18,19 @@ HUB = {'b': (8, 52, 2.6), 'm': (8, 83, 1.9)}
 MODELOS = {('panel_solar', 'b'): E.panel, ('panel_solar', 'm'): E.panel_mejorado, ('molino_viento', 'b'): E.molino,
            ('molino_viento', 'm'): E.molino_mejorado, ('generador_pedal', 'b'): E.pedal, ('generador_pedal', 'm'): E.pedal_mejorado,
            ('banco_baterias', 'b'): E.baterias, ('banco_baterias', 'm'): E.baterias_mejorado}
+
+PIEZAS3D = {'bateria_auto': P3.bateria, 'alternador': P3.alternador, 'celda_solar': P3.celda, 'regulador_carga': P3.regulador,
+            'inversor': P3.inversor, 'kit_panel_solar': P3.kit_panel, 'kit_molino_viento': P3.kit_molino,
+            'kit_generador_pedal': P3.kit_pedal, 'kit_banco_baterias': P3.kit_baterias}
+# como un bloque de vanilla (misma vista de inventario que los bloques de energía: 30, 225)
+ITEM_DISPLAY = {'gui': {'rotation': [30, 225, 0], 'translation': [0, 0, 0], 'scale': [0.625, 0.625, 0.625]},
+                'ground': {'rotation': [0, 0, 0], 'translation': [0, 3, 0], 'scale': [0.25, 0.25, 0.25]},
+                'fixed': {'rotation': [0, 0, 0], 'translation': [0, 0, 0], 'scale': [0.5, 0.5, 0.5]},
+                'head': {'rotation': [0, 0, 0], 'translation': [0, 0, 0], 'scale': [1, 1, 1]},
+                'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.375, 0.375, 0.375]},
+                'thirdperson_lefthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.375, 0.375, 0.375]},
+                'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 0, 0], 'scale': [0.4, 0.4, 0.4]},
+                'firstperson_lefthand': {'rotation': [0, 225, 0], 'translation': [0, 0, 0], 'scale': [0.4, 0.4, 0.4]}}
 
 
 def hexrgb(h):
@@ -39,6 +53,9 @@ def main():
     cajas = {k: f() for k, f in MODELOS.items()}
     for l in cajas.values():
         for c in l: todas.setdefault(hexrgb(c['c']), len(todas))
+    piezas = {k: f() for k, f in PIEZAS3D.items()}
+    for l in piezas.values():
+        for c in l: todas.setdefault(hexrgb(c['c']), len(todas))
     assert len(todas) <= 256, len(todas)
     pal = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
     for c, n in todas.items(): pal.putpixel((n % 16, n // 16), (*c, 255))
@@ -53,9 +70,12 @@ def main():
             for k in range(3):
                 if to[k] - fr[k] < 0.01: to[k] = fr[k] + 0.01
             cara = {'uv': [u + 0.25, v + 0.25, u + 0.75, v + 0.75], 'texture': '#p'}
-            if c['k'] == 'luz': cara['forge_data'] = {'block_light': 15, 'sky_light': 15}
+            if c.get('k') == 'luz': cara['forge_data'] = {'block_light': 15, 'sky_light': 15}
             el = {'from': fr, 'to': to, 'faces': {f: dict(cara) for f in ('north', 'south', 'east', 'west', 'up', 'down')}}
-            if c['k'] == 'luz': el['shade'] = False
+            if c.get('k') == 'luz': el['shade'] = False
+            if c.get('r'):
+                ax, ang, org = c['r']
+                el['rotation'] = {'origin': [round(t, 3) for t in org], 'axis': ax, 'angle': ang}
             els.append(el)
         return els
 
@@ -72,8 +92,8 @@ def main():
            'firstperson_lefthand': {'rotation': [0, 225, 0], 'translation': [0, 0, 0], 'scale': [0.3, 0.3, 0.3]}}
     for (bid, nv), l in cajas.items():
         if bid == 'molino_viento':
-            fijo = [c for c in l if c['k'] != 'aspa']
-            aspas = [c for c in l if c['k'] == 'aspa']
+            fijo = [c for c in l if c.get('k') != 'aspa']
+            aspas = [c for c in l if c.get('k') == 'aspa']
             modelo(f'{bid}_{nv}', recortar(fijo, -16, 32), GUI)
             modelo(f'{bid}_{nv}_s1', recortar(fijo, 32, 80, 48))
             modelo(f'{bid}_{nv}_s2', recortar(fijo, 80, 128, 96))
@@ -126,6 +146,11 @@ def main():
     gen('kit_molino_viento', kit((235, 235, 232, 255), lambda g: [g.line((7, 9, 7, 12), fill=(80, 80, 80, 255)), g.line((5, 11, 10, 11), fill=(80, 80, 80, 255))]))
     gen('kit_generador_pedal', kit((40, 90, 160, 255), lambda g: g.ellipse((5, 9, 10, 12), outline=(230, 230, 230, 255))))
     gen('kit_banco_baterias', kit((40, 60, 120, 255), lambda g: [g.rectangle((5, 9, 10, 12), fill=(30, 30, 30, 255)), g.point([(6, 8), (9, 8)], fill=(200, 40, 36, 255))]))
+
+    # modelos 3D realistas de piezas y kits (tools/energia_piezas3d.py); reemplazan los íconos 2D (quedan de respaldo)
+    for iid, l in piezas.items():
+        w(os.path.join(A, 'models', 'item', iid + '.json'), {'textures': {'p': TEX, 'particle': TEX}, 'gui_light': 'side',
+            'elements': elementos(l), 'display': ITEM_DISPLAY})
 
     # recetas con cantidades
     PL = {'tag': 'minecraft:planks'}
