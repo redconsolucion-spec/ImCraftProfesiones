@@ -46,14 +46,14 @@ public class FraguaMenu extends AbstractContainerMenu {
             addSlot(new Slot(horno, i, 22 + i * 20, 46) {
                 @Override
                 public boolean mayPlace(ItemStack st) {
-                    return MesaBlockEntity.material(st) != null;
+                    return MesaBlockEntity.material(st) != null || st.is(net.minecraft.world.item.Items.CALCITE);
                 }
             });
         }
         addSlot(new Slot(horno, 3, 22, 86) {
             @Override
             public boolean mayPlace(ItemStack st) {
-                return ForgeHooks.getBurnTime(st, null) > 0;
+                return ForgeHooks.getBurnTime(st, null) > 0 || st.getItem() instanceof com.imcraft.profesiones.item.TanqueItem;
             }
         });
         addSlot(new Slot(horno, 4, 164, 46) {
@@ -97,7 +97,7 @@ public class FraguaMenu extends AbstractContainerMenu {
 
     public static FraguaMenu client(int id, Inventory inv, FriendlyByteBuf buf) {
         BlockPos pos = buf.readBlockPos();
-        return new FraguaMenu(id, inv, pos, ContainerLevelAccess.NULL, new SimpleContainer(6), new SimpleContainer(4), new SimpleContainerData(8));
+        return new FraguaMenu(id, inv, pos, ContainerLevelAccess.NULL, new SimpleContainer(6), new SimpleContainer(4), new SimpleContainerData(9));
     }
 
     @Override

@@ -42,7 +42,9 @@ public class MesaBlock extends HorizontalDirectionalBlock implements EntityBlock
     public static final BooleanProperty LADO = BooleanProperty.create("lado");
     public static final IntegerProperty ESTADO = IntegerProperty.create("estado", 0, 2);
     /** Mejoras instaladas (se ven en el modelo). */
-    public static final BooleanProperty M0 = BooleanProperty.create("m0"), M1 = BooleanProperty.create("m1"), M2 = BooleanProperty.create("m2");
+    /** 0 vacío, 1 la mejora principal, 2 su versión alternativa. */
+    public static final IntegerProperty M0 = IntegerProperty.create("m0", 0, 2), M1 = IntegerProperty.create("m1", 0, 2),
+            M2 = IntegerProperty.create("m2", 0, 2);
     private static final VoxelShape FORMA = Block.box(0, 0, 0, 16, 16, 16);
 
     public final Mesas.Mesa mesa;
@@ -51,7 +53,7 @@ public class MesaBlock extends HorizontalDirectionalBlock implements EntityBlock
         super(props);
         this.mesa = mesa;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(LADO, false).setValue(ESTADO, 0)
-                .setValue(M0, false).setValue(M1, false).setValue(M2, false));
+                .setValue(M0, 0).setValue(M1, 0).setValue(M2, 0));
     }
 
     @Override

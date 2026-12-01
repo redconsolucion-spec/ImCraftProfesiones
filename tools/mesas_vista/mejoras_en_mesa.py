@@ -18,6 +18,12 @@ COLOCACION = {
 }
 
 
+# Versiones alternativas de un espacio: (mesa, espacio) -> (id, escala, desplazamiento). Se ven con m<i>=2.
+ALTERNATIVAS = {
+    ('soldadura', 0): ('equipo_oxiacetileno', 0.42, (9, 4, 4.5)),
+    ('fragua', 1): ('quemador_gas', 0.50, (-8, 4, 4)),
+}
+
 # Soportes para lo que va colgado (que no flote): (mesa, espacio) -> cajas en píxeles de la mesa
 SOPORTES = {
     ('soldadura', 1): [((7.5, 13, 10.6), (8.5, 23.5, 11.6), (60, 62, 66))],
@@ -28,14 +34,14 @@ SOPORTES = {
 }
 
 
-def cajas(mesa, i):
-    """Cajas de la mejora i ya puestas en la mesa."""
-    mid, esc, (dx, dy, dz) = COLOCACION[mesa][i]
+def cajas(mesa, i, alternativa=False):
+    """Cajas de la mejora i ya puestas en la mesa (o de su versión alternativa)."""
+    mid, esc, (dx, dy, dz) = ALTERNATIVAS[(mesa, i)] if alternativa else COLOCACION[mesa][i]
     out = []
     for b in FORMAS[mid]():
         a = [b['a'][0] * esc + dx, b['a'][1] * esc + dy, b['a'][2] * esc + dz]
         c = [b['b'][0] * esc + dx, b['b'][1] * esc + dy, b['b'][2] * esc + dz]
         out.append({'a': [round(v, 3) for v in a], 'b': [round(v, 3) for v in c], 'c': b['c'], 'k': b['k'], 'm': i})
-    for a, c, col in SOPORTES.get((mesa, i), []):
+    for a, c, col in ([] if alternativa else SOPORTES.get((mesa, i), [])):
         out.append({'a': list(a), 'b': list(c), 'c': '#%02x%02x%02x' % col, 'k': 'base', 'm': i})
     return out

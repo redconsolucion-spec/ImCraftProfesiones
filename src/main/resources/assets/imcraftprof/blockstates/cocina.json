@@ -16,7 +16,7 @@
     "facing": "north",
     "lado": "false",
     "estado": "0",
-    "m2": "false"
+    "m2": "0"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_0_sin2",
@@ -39,7 +39,7 @@
     "facing": "north",
     "lado": "false",
     "estado": "1",
-    "m2": "false"
+    "m2": "0"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_1_sin2",
@@ -62,7 +62,7 @@
     "facing": "north",
     "lado": "false",
     "estado": "2",
-    "m2": "false"
+    "m2": "0"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_2_sin2",
@@ -73,7 +73,7 @@
    "when": {
     "facing": "north",
     "lado": "false",
-    "m0": "true"
+    "m0": "1"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_m0",
@@ -84,7 +84,7 @@
    "when": {
     "facing": "north",
     "lado": "false",
-    "m1": "true"
+    "m1": "1"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_m1",
@@ -95,7 +95,7 @@
    "when": {
     "facing": "north",
     "lado": "false",
-    "m2": "true"
+    "m2": "1"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_m2",
@@ -118,7 +118,7 @@
     "facing": "east",
     "lado": "false",
     "estado": "0",
-    "m2": "false"
+    "m2": "0"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_0_sin2",
@@ -141,7 +141,7 @@
     "facing": "east",
     "lado": "false",
     "estado": "1",
-    "m2": "false"
+    "m2": "0"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_1_sin2",
@@ -164,7 +164,7 @@
     "facing": "east",
     "lado": "false",
     "estado": "2",
-    "m2": "false"
+    "m2": "0"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_2_sin2",
@@ -175,7 +175,7 @@
    "when": {
     "facing": "east",
     "lado": "false",
-    "m0": "true"
+    "m0": "1"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_m0",
@@ -186,7 +186,7 @@
    "when": {
     "facing": "east",
     "lado": "false",
-    "m1": "true"
+    "m1": "1"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_m1",
@@ -197,7 +197,7 @@
    "when": {
     "facing": "east",
     "lado": "false",
-    "m2": "true"
+    "m2": "1"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_m2",
@@ -220,7 +220,7 @@
     "facing": "south",
     "lado": "false",
     "estado": "0",
-    "m2": "false"
+    "m2": "0"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_0_sin2",
@@ -243,7 +243,7 @@
     "facing": "south",
     "lado": "false",
     "estado": "1",
-    "m2": "false"
+    "m2": "0"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_1_sin2",
@@ -266,7 +266,7 @@
     "facing": "south",
     "lado": "false",
     "estado": "2",
-    "m2": "false"
+    "m2": "0"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_2_sin2",
@@ -277,7 +277,7 @@
    "when": {
     "facing": "south",
     "lado": "false",
-    "m0": "true"
+    "m0": "1"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_m0",
@@ -288,7 +288,7 @@
    "when": {
     "facing": "south",
     "lado": "false",
-    "m1": "true"
+    "m1": "1"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_m1",
@@ -299,7 +299,7 @@
    "when": {
     "facing": "south",
     "lado": "false",
-    "m2": "true"
+    "m2": "1"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_m2",
@@ -322,7 +322,7 @@
     "facing": "west",
     "lado": "false",
     "estado": "0",
-    "m2": "false"
+    "m2": "0"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_0_sin2",
@@ -345,7 +345,7 @@
     "facing": "west",
     "lado": "false",
     "estado": "1",
-    "m2": "false"
+    "m2": "0"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_1_sin2",
@@ -368,7 +368,7 @@
     "facing": "west",
     "lado": "false",
     "estado": "2",
-    "m2": "false"
+    "m2": "0"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_2_sin2",
@@ -379,7 +379,7 @@
    "when": {
     "facing": "west",
     "lado": "false",
-    "m0": "true"
+    "m0": "1"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_m0",
@@ -390,7 +390,7 @@
    "when": {
     "facing": "west",
     "lado": "false",
-    "m1": "true"
+    "m1": "1"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_m1",
@@ -401,7 +401,7 @@
    "when": {
     "facing": "west",
     "lado": "false",
-    "m2": "true"
+    "m2": "1"
    },
    "apply": {
     "model": "imcraftprof:block/mesas/cocina_m2",

@@ -265,6 +265,27 @@ def _():
     return im
 
 
+@ic('equipo_oxiacetileno')
+def _():
+    im, g = L()
+    g.rounded_rectangle((2, 3, 6, 15), 2, fill=(60, 130, 70, 255), outline=N)     # oxígeno (verde)
+    g.rounded_rectangle((8, 3, 12, 15), 2, fill=(170, 40, 36, 255), outline=N)    # acetileno (rojo)
+    g.rectangle((3, 1, 5, 3), fill=FE_O); g.rectangle((9, 1, 11, 3), fill=FE_O)
+    g.line((5, 2, 14, 6), fill=NEGRO); g.line((14, 6, 15, 8), fill=AMAR)
+    return im
+
+
+@ic('quemador_gas')
+def _():
+    im, g = L()
+    g.rounded_rectangle((1, 6, 7, 15), 2, fill=(220, 220, 220, 255), outline=N)    # tanque LP
+    g.rectangle((3, 4, 5, 6), fill=FE_O)
+    g.line((5, 5, 11, 9), fill=NEGRO)
+    g.rectangle((9, 9, 15, 12), fill=FE_O, outline=N)
+    g.polygon([(10, 9), (12, 4), (14, 9)], fill=(80, 140, 255, 255))
+    return im
+
+
 # mesa -> (id de mejora, nombre, efecto)
 MEJORAS = {
     'Mesa de trabajo': [('tornillo_banco', 'Tornillo de banco', '−50 % accidentes'), ('juego_herramientas', 'Juego de herramientas', '−40 % desgaste'),
@@ -273,7 +294,7 @@ MEJORAS = {
                             ('sierra_electrica', 'Sierra eléctrica', '20 %: rinde 1 más')],
     'Fragua y yunque': [('crisol', 'Crisol de alta temperatura', 'Netherita'), ('fuelle', 'Fuelle mecánico', '−40 % desgaste'),
                         ('campana', 'Campana extractora', '−40 % escoria y humo')],
-    'Soldadura': [('soldadora_inversora', 'Soldadora inversora', '−50 % fallas'), ('extractor_humo', 'Extractor de humo', '−40 % suciedad'),
+    'Soldadura': [('soldadora_inversora', 'Soldadora inverter', '−50 % fallas'), ('extractor_humo', 'Extractor de humo', '−40 % suciedad'),
                   ('mesa_sujecion', 'Mesa de sujeción', '−50 % accidentes')],
     'Taller mecánico': [('gato_hidraulico', 'Gato hidráulico', '−40 % desgaste'), ('compresor', 'Compresor', '−50 % fallas'),
                         ('extintor', 'Extintor', '−70 % fuego')],
@@ -287,6 +308,13 @@ MEJORAS = {
                              ('extractor_humo_elec', 'Extractor de humo', '−40 % suciedad')],
     'Banco de munición': [('pared_antiexplosion', 'Pared antiexplosión', '−70 % accidentes'), ('bascula_polvora', 'Báscula de pólvora', '−50 % fallas'),
                           ('prensa_progresiva', 'Prensa progresiva', '20 %: rinde 1 más')],
+}
+
+
+# Versiones alternativas de un espacio (mismo espacio que la de MEJORAS con ese índice)
+ALT_MEJORAS = {
+    'Soldadura': [(0, 'equipo_oxiacetileno', 'Equipo de oxiacetileno', 'Suelda sin corriente, gasta gas')],
+    'Fragua y yunque': [(1, 'quemador_gas', 'Quemador de gas', 'Calienta con gas LP, −50 % escoria')],
 }
 
 
@@ -313,6 +341,9 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     for mesa, mej in MEJORAS.items():
         for mid, _, _ in mej:
+            ICONOS[mid]().save(os.path.join(OUT, 'mejora_' + mid + '.png'))
+    for mesa, alts in ALT_MEJORAS.items():
+        for _, mid, _, _ in alts:
             ICONOS[mid]().save(os.path.join(OUT, 'mejora_' + mid + '.png'))
     if '--hoja' in sys.argv: hoja(sys.argv[sys.argv.index('--hoja') + 1])
     print(sum(len(m) for m in MEJORAS.values()), 'mejoras')

@@ -4,7 +4,7 @@ Uso: python3 tools/forja_recursos.py"""
 import json, os, sys
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from mejoras import MEJORAS
+from mejoras import MEJORAS, ALT_MEJORAS
 
 RES = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources')
 A = os.path.join(RES, 'assets', 'imcraftprof')
@@ -75,6 +75,21 @@ def atizador():
     return im
 
 
+def tanque_ico(col):
+    im, g = L()
+    g.rounded_rectangle((4, 3, 11, 15), 3, fill=col, outline=N)
+    g.rectangle((6, 0, 9, 3), fill=(110, 114, 120, 255), outline=N)
+    g.line((5, 6, 10, 6), fill=tuple(max(0, c - 40) for c in col[:3]) + (255,))
+    return im
+
+
+def carburo():
+    im, g = L()
+    for x, y in ((3, 8), (7, 5), (10, 9), (6, 11)):
+        g.polygon([(x, y), (x + 3, y - 2), (x + 5, y + 1), (x + 2, y + 3)], fill=(120, 120, 140, 255), outline=N)
+    return im
+
+
 def gen(id, im):
     im.save(os.path.join(A, 'textures', 'item', id + '.png'))
     w(os.path.join(A, 'models', 'item', id + '.json'), {'parent': 'minecraft:item/generated', 'textures': {'layer0': f'imcraftprof:item/{id}'}})
@@ -104,6 +119,8 @@ RECETA_MEJORA = {
     'fuelle': ['minecraft:leather', 'minecraft:leather', PL, II],
     'campana': [II, II, II, 'minecraft:hopper'],
     'soldadora_inversora': ['imcraftprof:cables', CU, II, 'minecraft:redstone_block'],
+    'equipo_oxiacetileno': ['imcraftprof:tanque_vacio', 'imcraftprof:tanque_vacio', 'imcraftprof:boquilla', 'minecraft:string', II],
+    'quemador_gas': ['imcraftprof:quemador', 'imcraftprof:boquilla', II, 'minecraft:string'],
     'extractor_humo': [II, II, 'minecraft:hopper', 'minecraft:redstone', CU],
     'mesa_sujecion': [II, II, II, 'imcraftprof:resortes'],
     'gato_hidraulico': ['minecraft:iron_block', 'imcraftprof:resortes', 'minecraft:red_dye'],
@@ -141,10 +158,18 @@ def main():
         w(os.path.join(R, f'molde_{f}_metal.json'), {'type': 'minecraft:crafting_shapeless', 'category': 'misc',
             'ingredients': [{'item': f'imcraftprof:molde_{f}_barro'}] + [{'item': II}] * 4, 'result': {'item': f'imcraftprof:molde_{f}_metal'}})
     gen('escoria', escoria()); gen('atizador', atizador())
+    gen('tanque_vacio', tanque_ico((150, 150, 156, 255))); gen('tanque_oxigeno', tanque_ico((60, 130, 70, 255)))
+    gen('tanque_acetileno', tanque_ico((170, 40, 36, 255))); gen('tanque_gas', tanque_ico((225, 225, 225, 255)))
+    gen('carburo_calcio', carburo())
     w(os.path.join(R, 'atizador.json'), {'type': 'minecraft:crafting_shapeless', 'category': 'equipment',
         'ingredients': [{'item': II}, {'item': II}, {'item': 'minecraft:stick'}, {'item': IN}], 'result': {'item': 'imcraftprof:atizador'}})
     w(os.path.join(R, 'grava_de_escoria.json'), {'type': 'minecraft:crafting_shapeless', 'category': 'building',
         'ingredients': [{'item': 'imcraftprof:escoria'}] * 4, 'result': {'item': 'minecraft:gravel'}})
+    w(os.path.join(R, 'tanque_acetileno.json'), {'type': 'minecraft:crafting_shapeless', 'category': 'misc',
+        'ingredients': [{'item': 'imcraftprof:tanque_vacio'}, {'item': 'imcraftprof:carburo_calcio'}, {'item': 'minecraft:water_bucket'}],
+        'result': {'item': 'imcraftprof:tanque_acetileno'}})
+    w(os.path.join(RES, 'data', 'imcraftprof', 'recipes', 'secar_electrodos.json'), {'type': 'minecraft:smelting', 'category': 'misc',
+        'ingredient': {'item': 'imcraftprof:electrodos'}, 'result': 'imcraftprof:electrodos', 'experience': 0, 'cookingtime': 100})
     w(os.path.join(R, 'fundente.json'), {'type': 'minecraft:crafting_shapeless', 'category': 'misc',
         'ingredients': [{'item': 'minecraft:calcite'}, {'item': 'minecraft:clay_ball'}, {'item': 'minecraft:coal'}],
         'result': {'item': 'imcraftprof:fundente', 'count': 2}})
@@ -185,6 +210,10 @@ def main():
                     'fundente': 'Fundente'})
     for mesa, mej in MEJORAS.items():
         for mid, nom, _ in mej: nombres['mejora_' + mid] = nom
+    for mesa, alts in ALT_MEJORAS.items():
+        for _, mid, nom, _ in alts: nombres['mejora_' + mid] = nom
+    nombres.update({'tanque_vacio': 'Tanque vacío', 'tanque_oxigeno': 'Tanque de oxígeno', 'tanque_acetileno': 'Tanque de acetileno',
+                    'tanque_gas': 'Tanque de gas LP', 'carburo_calcio': 'Carburo de calcio'})
     for lf in ('en_us', 'es_es', 'es_mx'):
         p = os.path.join(A, 'lang', lf + '.json')
         d = json.load(open(p, encoding='utf-8'))

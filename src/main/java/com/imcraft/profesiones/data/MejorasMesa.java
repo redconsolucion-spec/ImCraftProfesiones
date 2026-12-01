@@ -42,7 +42,7 @@ public final class MejorasMesa {
         m("fragua", 0, "crisol", "Crisol de alta temperatura", "Funde netherita", 1, 1, 1, 1, 0, no, "netherita");
         m("fragua", 1, "fuelle", "Fuelle mecánico", "−40 % desgaste, calienta más rápido", 1, 1, 1, 0.6, 0, no, "");
         m("fragua", 2, "campana", "Campana extractora", "−40 % escoria, sin humo en los pulmones", 1, 1, 0.6, 1, 0, List.of("pulmones"), "");
-        m("soldadura", 0, "soldadora_inversora", "Soldadora inversora", "−50 % fallas", 1, 0.5, 1, 1, 0, no, "");
+        m("soldadura", 0, "soldadora_inversora", "Soldadora inverter", "−50 % fallas; necesita corriente y electrodos", 1, 0.5, 1, 1, 0, no, "electrica");
         m("soldadura", 1, "extractor_humo", "Extractor de humo", "−40 % suciedad, sin humo", 1, 1, 0.6, 1, 0, List.of("pulmones", "nervios"), "");
         m("soldadura", 2, "mesa_sujecion", "Mesa de sujeción", "−50 % accidentes", 0.5, 1, 1, 1, 0, no, "");
         m("taller_mecanico", 0, "gato_hidraulico", "Gato hidráulico", "−40 % desgaste", 1, 1, 1, 0.6, 0, List.of("espalda"), "");
@@ -63,13 +63,23 @@ public final class MejorasMesa {
         m("banco_municion", 0, "pared_antiexplosion", "Pared antiexplosión", "−70 % accidentes", 0.3, 1, 1, 1, 0, no, "");
         m("banco_municion", 1, "bascula_polvora", "Báscula de pólvora", "−50 % fallas", 1, 0.5, 1, 1, 0, no, "");
         m("banco_municion", 2, "prensa_progresiva", "Prensa progresiva", "20 % de que rinda 1 más", 1, 1, 1, 1, 0.2, no, "");
+        // Versiones alternativas (mismo espacio que la principal)
+        m("soldadura", 0, "equipo_oxiacetileno", "Equipo de oxiacetileno", "Suelda sin corriente: gasta oxígeno, acetileno y varilla de aporte",
+                1, 1, 1, 1, 0, no, "gas");
+        m("fragua", 1, "quemador_gas", "Quemador de gas", "Calienta con gas LP: −50 % escoria", 1, 1, 0.5, 1, 0, no, "gas_lp");
     }
 
     public static Mejora get(String id) {
         return BY_ID.get(id);
     }
 
-    /** La mejora del espacio i de esta mesa. */
+    /** ¿Es la versión principal de su espacio (la que se ve con m=1) o una alternativa (m=2)? */
+    public static boolean principal(Mejora x) {
+        Mejora p = de(x.mesa(), x.espacio());
+        return p != null && p.id().equals(x.id());
+    }
+
+    /** La mejora (principal) del espacio i de esta mesa. */
     public static Mejora de(String mesa, int espacio) {
         for (Mejora x : TODAS) if (x.mesa().equals(mesa) && x.espacio() == espacio) return x;
         return null;

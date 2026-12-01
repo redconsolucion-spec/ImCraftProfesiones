@@ -85,9 +85,9 @@ public class MesaScreen extends CraftingScreen {
         barra(g, px, 34, "Suciedad", menu.suciedad(), 0xFFD27A1E);
         barra(g, px, 54, "Desgaste", menu.desgaste(), 0xFFB02A2A);
         float s = menu.suciedad();
-        String aviso = menu.desgaste() >= 100 ? "Rota: repárala" : s >= 90 ? "¡Peligro! 15 %" : s >= 75 ? "Accidente 5 %"
+        String aviso = menu.energia() == 2 ? "Sin corriente" : menu.desgaste() >= 100 ? "Rota: repárala" : s >= 90 ? "¡Peligro! 15 %" : s >= 75 ? "Accidente 5 %"
                 : s >= 50 ? "Puede fallar" : "En buen estado";
-        int col = menu.desgaste() >= 100 || s >= 75 ? 0xFFFF6A5A : s >= 50 ? 0xFFFFC060 : 0xFF9AE09A;
+        int col = menu.energia() == 2 || menu.desgaste() >= 100 || s >= 75 ? 0xFFFF6A5A : s >= 50 ? 0xFFFFC060 : 0xFF9AE09A;
         g.drawString(font, aviso, px, 74, col, false);
         g.drawString(font, "Mejoras", px, 87, 0xFFF0F0E8, false);
         g.drawString(font, "Limpiar", px + 22, MesaMenu.LIMPIEZA_Y + 5, 0xFFF0F0E8, false);

@@ -105,6 +105,14 @@ public final class ModLoot {
         mas("lavanderia", d(P + "mejora_carrete_grande", 1), d(P + "mejora_juego_agujas", 1), d(P + "mejora_maquina_coser", 1));
         mas("edificio/hospital_quirofano", d(P + "mejora_autoclave", 1), d(P + "mejora_lampara_quirurgica", 1),
                 d(P + "mejora_bascula_precision", 1));
+        // 4.7.0: gases y electrodos
+        mas("edificio/ferreteria", d(P + "electrodos", 2, 4, 12), d(P + "tanque_oxigeno", 1), d(P + "tanque_acetileno", 1),
+                d(P + "tanque_gas", 1), d(P + "mejora_equipo_oxiacetileno", 1));
+        mas("cochera", d(P + "electrodos", 2, 4, 8), d(P + "tanque_acetileno", 1), d(P + "tanque_gas", 1));
+        mas("bodega", d(P + "electrodos", 1, 2, 6), d(P + "tanque_vacio", 1));
+        mas("cocina", d(P + "tanque_gas", 2));
+        mas("edificio/hospital", d(P + "tanque_oxigeno", 2));
+        mas("edificio/gasolinera", d(P + "tanque_gas", 3), d(P + "mejora_quemador_gas", 1));
         mas("edificio/policia_armeria", d(P + "mejora_bascula_polvora", 1), d(P + "mejora_prensa_progresiva", 1));
     }
 

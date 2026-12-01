@@ -66,6 +66,9 @@ def main():
     for i in IDS:
         for j in range(3):
             for b in _cm(i, j): todas.setdefault(hexrgb(b['c']), len(todas))
+    from mejoras_en_mesa import ALTERNATIVAS as _alt
+    for (i, j) in _alt:
+        for b in _cm(i, j, True): todas.setdefault(hexrgb(b['c']), len(todas))
     assert len(todas) <= 256, len(todas)
     pal = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
     for c, n in todas.items(): pal.putpixel((n % 16, n // 16), (*c, 255))
@@ -73,7 +76,7 @@ def main():
     pal.save(os.path.join(A, 'textures', 'block', 'mesas', 'paleta.png'))
     TEX = 'imcraftprof:block/mesas/paleta'
 
-    from mejoras_en_mesa import cajas as cajas_mejora
+    from mejoras_en_mesa import cajas as cajas_mejora, ALTERNATIVAS
 
     def elementos(lista):
         elems = []
@@ -106,17 +109,22 @@ def main():
                 l = cajas(funs[i], e, q)
                 if l: modelo(f'{i}_{e}_sin{q}', l)
         modelo(f'{i}_item', cajas(funs[i], 0))
-        for j in range(3): modelo(f'{i}_m{j}', mej(i, j))
+        for j in range(3):
+            modelo(f'{i}_m{j}', mej(i, j))
+            if (i, j) in ALTERNATIVAS:
+                modelo(f'{i}_m{j}b', [(b['a'], b['b'], hexrgb(b['c']), b['k'] == 'luz') for b in cajas_mejora(i, j, True)])
         # blockstate por partes: la mesa, lo que quitan las mejoras (si no están) y las mejoras puestas
         for f, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
             for e in range(3):
                 partes.append({'when': {'facing': f, 'lado': 'false', 'estado': str(e)}, 'apply': {'model': f'imcraftprof:block/mesas/{i}_{e}', 'y': y}})
                 for q in range(3):
                     if cajas(funs[i], e, q):
-                        partes.append({'when': {'facing': f, 'lado': 'false', 'estado': str(e), f'm{q}': 'false'},
+                        partes.append({'when': {'facing': f, 'lado': 'false', 'estado': str(e), f'm{q}': '0'},
                                        'apply': {'model': f'imcraftprof:block/mesas/{i}_{e}_sin{q}', 'y': y}})
             for j in range(3):
-                partes.append({'when': {'facing': f, 'lado': 'false', f'm{j}': 'true'}, 'apply': {'model': f'imcraftprof:block/mesas/{i}_m{j}', 'y': y}})
+                partes.append({'when': {'facing': f, 'lado': 'false', f'm{j}': '1'}, 'apply': {'model': f'imcraftprof:block/mesas/{i}_m{j}', 'y': y}})
+                if (i, j) in ALTERNATIVAS:
+                    partes.append({'when': {'facing': f, 'lado': 'false', f'm{j}': '2'}, 'apply': {'model': f'imcraftprof:block/mesas/{i}_m{j}b', 'y': y}})
         partes.append({'when': {'lado': 'true'}, 'apply': {'model': 'imcraftprof:block/mesas/vacio'}})
         w(os.path.join(A, 'blockstates', f'{i}.json'), {'multipart': partes})
         s = 0.625 / ANCHO.get(i, 1)

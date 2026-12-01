@@ -69,7 +69,7 @@ public class MesaMenu extends CraftingMenu {
     public static MesaMenu client(int id, Inventory inv, FriendlyByteBuf buf) {
         BlockPos pos = buf.readBlockPos();
         String mesa = buf.readUtf();
-        return new MesaMenu(id, inv, mesa, pos, ContainerLevelAccess.NULL, new SimpleContainer(4), new SimpleContainerData(8));
+        return new MesaMenu(id, inv, mesa, pos, ContainerLevelAccess.NULL, new SimpleContainer(4), new SimpleContainerData(9));
     }
 
     public float suciedad() {
@@ -78,6 +78,11 @@ public class MesaMenu extends CraftingMenu {
 
     public float desgaste() {
         return datos.get(1) / 10F;
+    }
+
+    /** 0 no aplica, 1 con corriente, 2 sin corriente. */
+    public int energia() {
+        return datos.get(8);
     }
 
     @Override

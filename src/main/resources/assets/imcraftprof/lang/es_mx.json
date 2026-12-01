@@ -271,7 +271,7 @@
  "item.imcraftprof.mejora_crisol": "Crisol de alta temperatura",
  "item.imcraftprof.mejora_fuelle": "Fuelle mecánico",
  "item.imcraftprof.mejora_campana": "Campana extractora",
- "item.imcraftprof.mejora_soldadora_inversora": "Soldadora inversora",
+ "item.imcraftprof.mejora_soldadora_inversora": "Soldadora inverter",
  "item.imcraftprof.mejora_extractor_humo": "Extractor de humo",
  "item.imcraftprof.mejora_mesa_sujecion": "Mesa de sujeción",
  "item.imcraftprof.mejora_gato_hidraulico": "Gato hidráulico",
@@ -316,5 +316,12 @@
  "item.imcraftprof.remaches": "Remaches",
  "item.imcraftprof.varilla_delgada": "Varilla delgada",
  "item.imcraftprof.electrodos": "Electrodos",
- "item.imcraftprof.fundente": "Fundente"
+ "item.imcraftprof.fundente": "Fundente",
+ "item.imcraftprof.mejora_equipo_oxiacetileno": "Equipo de oxiacetileno",
+ "item.imcraftprof.mejora_quemador_gas": "Quemador de gas",
+ "item.imcraftprof.tanque_vacio": "Tanque vacío",
+ "item.imcraftprof.tanque_oxigeno": "Tanque de oxígeno",
+ "item.imcraftprof.tanque_acetileno": "Tanque de acetileno",
+ "item.imcraftprof.tanque_gas": "Tanque de gas LP",
+ "item.imcraftprof.carburo_calcio": "Carburo de calcio"
 }

@@ -56,6 +56,11 @@ public class ImcraftProfesiones {
             event.accept(ModItems.VARILLA_DELGADA);
             event.accept(ModItems.ELECTRODOS);
             event.accept(ModItems.FUNDENTE);
+            event.accept(ModItems.TANQUE_VACIO);
+            event.accept(ModItems.TANQUE_OXIGENO);
+            event.accept(ModItems.TANQUE_ACETILENO);
+            event.accept(ModItems.TANQUE_GAS);
+            event.accept(ModItems.CARBURO);
             for (var magazine : ModItems.MAGAZINES.values()) {
                 event.accept(magazine);
             }

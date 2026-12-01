@@ -50,6 +50,7 @@ public final class ModItems {
     /** Moldes. Clave: "espada_barro", "espada_metal"... */
     public static final Map<String, RegistryObject<Item>> MOLDES = new LinkedHashMap<>();
     public static RegistryObject<Item> ESCORIA, ATIZADOR, CLAVOS, REMACHES, VARILLA_DELGADA, ELECTRODOS, FUNDENTE;
+    public static RegistryObject<Item> TANQUE_VACIO, TANQUE_OXIGENO, TANQUE_ACETILENO, TANQUE_GAS, CARBURO;
 
     /** Medicinas para los padecimientos. Clave: id. */
     public static final Map<String, RegistryObject<Item>> MEDICINAS = new LinkedHashMap<>();
@@ -75,7 +76,12 @@ public final class ModItems {
         CLAVOS = ITEMS.register("clavos", () -> new Item(new Item.Properties()));
         REMACHES = ITEMS.register("remaches", () -> new Item(new Item.Properties()));
         VARILLA_DELGADA = ITEMS.register("varilla_delgada", () -> new Item(new Item.Properties()));
-        ELECTRODOS = ITEMS.register("electrodos", () -> new Item(new Item.Properties()));
+        ELECTRODOS = ITEMS.register("electrodos", () -> new ElectrodoItem(new Item.Properties()));
+        TANQUE_VACIO = ITEMS.register("tanque_vacio", () -> new Item(new Item.Properties().stacksTo(4)));
+        TANQUE_OXIGENO = ITEMS.register("tanque_oxigeno", () -> new TanqueItem("oxigeno", new Item.Properties()));
+        TANQUE_ACETILENO = ITEMS.register("tanque_acetileno", () -> new TanqueItem("acetileno", new Item.Properties()));
+        TANQUE_GAS = ITEMS.register("tanque_gas", () -> new TanqueItem("gas", new Item.Properties()));
+        CARBURO = ITEMS.register("carburo_calcio", () -> new Item(new Item.Properties()));
         FUNDENTE = ITEMS.register("fundente", () -> new Item(new Item.Properties()));
         ATIZADOR = ITEMS.register("atizador", () -> new LimpiezaItem(LimpiezaItem.Modo.LIMPIAR, false, new Item.Properties().durability(64)));
         for (com.imcraft.profesiones.data.Tratamientos.Medicina m : com.imcraft.profesiones.data.Tratamientos.MEDICINAS) {

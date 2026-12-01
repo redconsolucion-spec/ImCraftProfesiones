@@ -306,11 +306,35 @@ def prensa_progresiva():
     return m
 
 
+def tanque(x, z, col, alto=13):
+    return [B((x, 0, z), (x + 4, alto, z + 4), col), B((x + 0.5, alto, z + 0.5), (x + 3.5, alto + 1, z + 3.5), oscuro(col)),
+            B((x + 1.3, alto + 1, z + 1.3), (x + 2.7, alto + 2.5, z + 2.7), FE_O), B((x + 0.8, alto + 2.5, z + 1.6), (x + 3.2, alto + 3, z + 2.4), NEGRO),
+            B((x - 0.1, 4, z - 0.1), (x + 4.1, 4.6, z + 4.1), oscuro(col, 0.8))]
+
+
+def equipo_oxiacetileno():
+    m = [B((1, 0, 3), (13, 1, 13), FE_O), B((1, 1, 12), (13, 9, 13), FE_O)]                 # carrito
+    m += tanque(2, 5, (60, 130, 70)) + tanque(8, 5, (170, 40, 36))
+    m += [B((0, 0, 4), (1, 2, 6), NEGRO), B((0, 0, 10), (1, 2, 12), NEGRO)]                 # ruedas
+    m += [B((4, 15.5, 6.6), (12, 16, 7.4), NEGRO), B((12, 13, 6.6), (12.6, 16, 7.4), NEGRO),
+          B((12.6, 13, 6.4), (15, 13.6, 7.6), FE_C), B((15, 13.1, 6.7), (15.6, 13.5, 7.3), AMAR, 'luz')]   # mangueras y soplete
+    return m
+
+
+def quemador_gas():
+    m = tanque(1, 6, (220, 220, 220), 11)
+    m += [B((5, 10.5, 7.6), (10, 11, 8.4), NEGRO), B((9.6, 2, 7.6), (10.4, 11, 8.4), NEGRO)]        # manguera
+    m += caja_con_bordes((8, 0, 5), (15, 3, 11), FE_O)
+    m += [B((9, 3, 6), (14, 3.3, 10), NEGRO)] + [B((9.5 + i * 1.2, 3.3, 7.5), (10.1 + i * 1.2, 4.4, 8.5), (90, 150, 255), 'luz') for i in range(4)]
+    m += perilla(11.5, 1.5, 5)
+    return m
+
+
 FORMAS = {
     'tornillo_banco': tornillo_banco, 'juego_herramientas': juego_herramientas, 'lampara_trabajo': lampara,
     'guarda_sierra': guarda_sierra, 'extractor_aserrin': lambda: extractor((200, 180, 120)), 'sierra_electrica': sierra_electrica,
     'crisol': crisol, 'fuelle': fuelle, 'campana': lambda: extractor((70, 64, 60), (50, 46, 44)),
-    'soldadora_inversora': soldadora_inversora, 'extractor_humo': extractor, 'mesa_sujecion': mesa_sujecion,
+    'soldadora_inversora': soldadora_inversora, 'equipo_oxiacetileno': equipo_oxiacetileno, 'quemador_gas': quemador_gas, 'extractor_humo': extractor, 'mesa_sujecion': mesa_sujecion,
     'gato_hidraulico': gato_hidraulico, 'compresor': compresor, 'extintor': extintor,
     'campana_cocina': lambda: extractor(BLANCO, FE_C), 'extintor_cocina': extintor, 'olla_expres': olla_expres,
     'juego_agujas': juego_agujas, 'carrete_grande': carrete_grande, 'maquina_coser': maquina_coser,

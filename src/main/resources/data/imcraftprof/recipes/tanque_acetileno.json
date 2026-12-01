@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "imcraftprof:tanque_vacio"
+  },
+  {
+   "item": "imcraftprof:carburo_calcio"
+  },
+  {
+   "item": "minecraft:water_bucket"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:tanque_acetileno"
+ }
+}

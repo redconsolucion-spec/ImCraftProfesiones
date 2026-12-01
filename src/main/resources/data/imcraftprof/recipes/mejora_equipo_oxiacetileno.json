@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "imcraftprof:tanque_vacio"
+  },
+  {
+   "item": "imcraftprof:tanque_vacio"
+  },
+  {
+   "item": "imcraftprof:boquilla"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:iron_ingot"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:mejora_equipo_oxiacetileno"
+ }
+}

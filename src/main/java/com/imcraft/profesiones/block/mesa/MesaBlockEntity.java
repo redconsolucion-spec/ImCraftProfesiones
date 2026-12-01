@@ -54,6 +54,8 @@ public class MesaBlockEntity extends BlockEntity {
     /** Carbón mezclado con el hierro fundido (para volverlo acero). */
     public int carbono = 0;
     public final int[] progreso = new int[3];
+    /** Para la ventana: 0 no aplica, 1 con corriente, 2 sin corriente (soldadura con inverter). */
+    public int energia = 0;
 
     /** Lo que ve la ventana: suciedad x10, desgaste x10, temperatura, quema, quemaMax, fundido, metal (índice), progreso. */
     public final ContainerData datos = new ContainerData() {
@@ -68,6 +70,7 @@ public class MesaBlockEntity extends BlockEntity {
                 case 5 -> fundido;
                 case 6 -> indiceMetal(metal);
                 case 7 -> Math.max(progreso[0], Math.max(progreso[1], progreso[2]));
+                case 8 -> energia;
                 default -> 0;
             };
         }
@@ -78,7 +81,7 @@ public class MesaBlockEntity extends BlockEntity {
 
         @Override
         public int getCount() {
-            return 8;
+            return 9;
         }
     };
 
@@ -115,6 +118,12 @@ public class MesaBlockEntity extends BlockEntity {
     /** ¿Tiene instalada la mejora del espacio i? */
     public boolean tiene(int i) {
         return extras.getItem(i).getItem() instanceof MejoraItem;
+    }
+
+    /** 0 vacío, 1 principal, 2 alternativa (para el modelo). */
+    private int vista(int i) {
+        if (!(extras.getItem(i).getItem() instanceof MejoraItem mi)) return 0;
+        return MejorasMesa.principal(mi.mejora) ? 1 : 2;
     }
 
     public boolean tieneEspecial(String especial) {
@@ -174,7 +183,7 @@ public class MesaBlockEntity extends BlockEntity {
         if (level == null || level.isClientSide) return;
         BlockState st = getBlockState();
         if (!st.hasProperty(MesaBlock.M0)) return;
-        BlockState n = st.setValue(MesaBlock.M0, tiene(0)).setValue(MesaBlock.M1, tiene(1)).setValue(MesaBlock.M2, tiene(2));
+        BlockState n = st.setValue(MesaBlock.M0, vista(0)).setValue(MesaBlock.M1, vista(1)).setValue(MesaBlock.M2, vista(2));
         if (n != st) level.setBlock(worldPosition, n, 3);
     }
 
@@ -184,6 +193,9 @@ public class MesaBlockEntity extends BlockEntity {
         if (level.isClientSide) return;
         long t = level.getGameTime() + pos.asLong();
         if (t % 40 == 0) be.limpiar();
+        if (t % 20 == 0 && level instanceof net.minecraft.server.level.ServerLevel sl) {
+            be.energia = be.tieneEspecial("electrica") ? (com.imcraft.profesiones.server.Energia.hay(sl, pos) ? 1 : 2) : 0;
+        }
         if (be.mesa().id().equals("fragua")) be.hornear();
     }
 
@@ -228,6 +240,14 @@ public class MesaBlockEntity extends BlockEntity {
         boolean fuelle = tiene(1) && extras.getItem(1).getItem() instanceof MejoraItem mi && mi.mejora.id().equals("fuelle");
         int max = tieneEspecial("netherita") ? Fragua.TEMP_MAX_CRISOL : Fragua.TEMP_MAX;
         boolean hayMetal = !horno.getItem(0).isEmpty() || !horno.getItem(1).isEmpty() || !horno.getItem(2).isEmpty();
+        if (quema <= 0 && hayMetal && fundido < Fragua.CAPACIDAD && tieneEspecial("gas_lp")
+                && horno.getItem(3).getItem() instanceof com.imcraft.profesiones.item.TanqueItem ti && ti.gas.equals("gas")) {
+            // Quemador de gas: cada unidad del tanque da 10 s de fuego
+            ItemStack tq = horno.getItem(3);
+            horno.setItem(3, com.imcraft.profesiones.item.TanqueItem.gastar(tq, 1));
+            quema = quemaMax = 200;
+            fuelle = true;
+        }
         if (quema <= 0 && hayMetal && fundido < Fragua.CAPACIDAD) {
             ItemStack fuel = horno.getItem(3);
             int burn = fuel.isEmpty() ? 0 : ForgeHooks.getBurnTime(fuel, null);
@@ -239,6 +259,7 @@ public class MesaBlockEntity extends BlockEntity {
                 horno.setChanged();
             }
         }
+        carburo();
         if (quema > 0) {
             quema--;
             temperatura = Math.min(max, temperatura + (fuelle ? 4 : 2));
@@ -297,6 +318,32 @@ public class MesaBlockEntity extends BlockEntity {
         }
         if (level != null && quema > 0 && level.getGameTime() % 80 == 0) {
             level.playSound(null, worldPosition, SoundEvents.BLASTFURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 0.8F, 1.0F);
+        }
+    }
+
+    private int progresoCarburo = 0;
+
+    /** Calcita + carbón en los espacios de metal, con el crisol y a 1800 °C o más: carburo de calcio (para el acetileno). */
+    private void carburo() {
+        int cal = -1, car = -1;
+        for (int i = 0; i < 3; i++) {
+            ItemStack st = horno.getItem(i);
+            if (st.is(net.minecraft.world.item.Items.CALCITE)) cal = i;
+            else if (st.is(net.minecraft.world.item.Items.COAL) || st.is(net.minecraft.world.item.Items.CHARCOAL)) car = i;
+        }
+        ItemStack sal = horno.getItem(5);
+        boolean salida = sal.isEmpty() || (sal.is(com.imcraft.profesiones.item.ModItems.CARBURO.get()) && sal.getCount() < 16);
+        if (cal < 0 || car < 0 || !tieneEspecial("netherita") || temperatura < 1800 || !salida || fundido > 0) {
+            progresoCarburo = 0;
+            return;
+        }
+        if (++progresoCarburo >= 100) {
+            progresoCarburo = 0;
+            horno.getItem(cal).shrink(1);
+            horno.getItem(car).shrink(1);
+            if (sal.isEmpty()) horno.setItem(5, new ItemStack(com.imcraft.profesiones.item.ModItems.CARBURO.get()));
+            else sal.grow(1);
+            horno.setChanged();
         }
     }
 

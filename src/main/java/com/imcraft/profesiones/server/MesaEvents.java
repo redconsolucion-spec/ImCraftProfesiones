@@ -55,6 +55,7 @@ public final class MesaEvents {
         MesaBlockEntity be = MesaBlock.datos(p.level(), menu.pos);
         Mesas.Mesa m = Mesas.get(menu.mesa);
         if (be == null || m == null) return;
+        if (m.id().equals("soldadura")) Soldar.gastar(p, be, event.getCrafting());
         usar(p, be, m, event.getCrafting(), menu);
         if (m.id().equals("fragua")) SkillData.addXp(p, "herreria", 6);
     }

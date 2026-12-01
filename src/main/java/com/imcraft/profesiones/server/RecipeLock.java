@@ -130,8 +130,15 @@ public final class RecipeLock {
         com.imcraft.profesiones.data.Mesas.Mesa otraMesa = MesaReglas.noAqui(menu, stack);
         KitConfig.RecipeRule rule = otraMesa == null ? blocking(player, stack) : null;
         com.imcraft.profesiones.data.Padecimientos.Tipo impide = otraMesa == null && rule == null ? Riesgos.impide(player, stack) : null;
-        if (otraMesa == null && rule == null && impide == null) return;
-        String nombre = otraMesa != null ? stack.getHoverName().getString() : rule != null ? rule.nombre : Riesgos.regla(stack).nombre;
+        String soldar = null;
+        if (otraMesa == null && rule == null && impide == null && menu instanceof com.imcraft.profesiones.block.mesa.MesaMenu mm
+                && mm.mesa.equals("soldadura")) {
+            var be = com.imcraft.profesiones.block.mesa.MesaBlock.datos(player.level(), mm.pos);
+            if (be != null) soldar = Soldar.problema(player, be, stack);
+        }
+        if (otraMesa == null && rule == null && impide == null && soldar == null) return;
+        String nombre = otraMesa != null || soldar != null ? stack.getHoverName().getString()
+                : rule != null ? rule.nombre : Riesgos.regla(stack).nombre;
         result.setItem(0, ItemStack.EMPTY);
         menu.broadcastChanges();
 
@@ -140,7 +147,9 @@ public final class RecipeLock {
         Long last = LAST_HINT.get(player.getUUID());
         if (last == null || now - last >= 10) {
             LAST_HINT.put(player.getUUID(), now);
-            Network.sendTo(player, otraMesa != null
+            if (soldar != null) {
+                Network.sendTo(player, new LockHintPacket(stack.getHoverName().getString(), soldar, "No puedes soldar: "));
+            } else Network.sendTo(player, otraMesa != null
                     ? new LockHintPacket(nombre, "Se hace en: " + otraMesa.nombre() + ".", "Aquí no se hace: ")
                     : rule != null
                     ? new LockHintPacket(nombre, requirementText(rule))
