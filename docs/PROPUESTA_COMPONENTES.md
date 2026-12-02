@@ -258,6 +258,14 @@ Al fabricar, además de la calidad (defectuosa a excelente, el «qué tan bien h
   - Buena: ×1.25 a las probabilidades.
   - Excelente: ×1.5.
 - **Aplica a** lo que tiene durabilidad o se equipa y lo hace el jugador con su oficio: herramientas, armas, armaduras, arcos, ballestas, escudos, cañas y ropa de Costura. No aplica a comida, bloques ni materiales.
+- **La rareza no tapa los malos materiales** (usuario, 2-dic). Un arma épica hecha con partes mal hechas sigue sufriendo sus defectos:
+  - Los castigos de los componentes (§2) se aplican completos, y además encima de las propiedades de la rareza. Ejemplo: épica con −35 % de desgaste pero mango improvisado (×1.4) da desgaste ×0.91, no ×0.65.
+  - Cada componente mal hecho debilita las propiedades de la rareza un 25 % (mínimo 25 % de su fuerza). Cuentan como mal hechos:
+    - Hoja frágil, defectuosa o mala.
+    - Mango improvisado o de calidad mala.
+    - Amarre de trapo, o amarre zafado.
+  - Una hoja frágil se puede partir aunque el arma sea épica. Al partirse, la rareza se pierde con ella.
+  - La descripción lo avisa: «Épica — materiales deficientes (propiedades al 50 %)».
 - **Se suma con la maestría** (§6): los encantamientos son aparte de las propiedades.
 - **Anuncio:** épico y legendario se anuncian en el chat («<nombre> forjó una espada épica»).
 - **Técnico:**
