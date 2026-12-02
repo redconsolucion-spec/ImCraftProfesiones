@@ -241,16 +241,17 @@ Al fabricar, además de la calidad (defectuosa a excelente, el «qué tan bien h
 - Nunca se parte ni se zafa.
 - Da luz en la mano.
 
-**Probabilidad por nivel de la habilidad del oficio:**
+**Probabilidad por nivel de la habilidad del oficio** (usuario, 2-dic: del 0 al 2 todo sale común; de ahí en adelante, probabilidad baja):
 
 | Nivel | Poco común | Raro | Épico |
 |---|---|---|---|
-| 0-3 | 5 % | 0.5 % | 0 % |
-| 4-6 | 10 % | 2 % | 0.2 % |
-| 7-8 | 15 % | 5 % | 1 % |
-| 9 | 20 % | 8 % | 2 % |
-| 10 | 25 % | 12 % | 4 % |
-| Leyenda | 30 % | 15 % | 6 % (+ legendario si la bautiza) |
+| 0-2 | 0 % | 0 % | 0 % |
+| 3-4 | 3 % | 0.3 % | 0 % |
+| 5-6 | 5 % | 1 % | 0.1 % |
+| 7-8 | 8 % | 2 % | 0.4 % |
+| 9 | 10 % | 3 % | 0.8 % |
+| 10 | 12 % | 4 % | 1.2 % |
+| Leyenda | 15 % | 5 % | 2 % (+ legendario si la bautiza) |
 
 - La **calidad** influye:
   - Defectuosa o mala: nunca pasa de poco común.
