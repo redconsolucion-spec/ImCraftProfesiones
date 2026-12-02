@@ -28,6 +28,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class Videos {
 
     public static final int DURA = 600;
+    /** Unidades de corriente cada 2 s de video. */
+    public static final int GASTO = 2;
 
     private record Video(BlockPos tele, String tema, int[] t) {}
 
@@ -42,8 +44,8 @@ public final class Videos {
     }
 
     public static void poner(ServerPlayer p, BlockPos tele, String tema) {
-        if (!Energia.hay(p.serverLevel(), tele)) {
-            p.displayClientMessage(Component.literal("La tele no tiene corriente: red o un generador encendido cerca.")
+        if (!Energia.hay(p.serverLevel(), tele, GASTO)) {
+            p.displayClientMessage(Component.literal("La tele no tiene corriente: red, generador o baterías/fuente casera a 12 bloques.")
                     .withStyle(ChatFormatting.GOLD), true);
             return;
         }
@@ -75,7 +77,7 @@ public final class Videos {
         }
         int t = ++v.t[0];
         if (t % 40 == 0) {
-            if (!Energia.hay(lvl, v.tele)) {
+            if (!Energia.gastar(lvl, v.tele, GASTO)) {
                 VIENDO.remove(p.getUUID());
                 p.displayClientMessage(Component.literal("Se fue la luz: se cortó el video.").withStyle(ChatFormatting.RED), true);
                 return;

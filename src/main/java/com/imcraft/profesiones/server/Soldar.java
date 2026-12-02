@@ -30,6 +30,9 @@ public final class Soldar {
         return "";
     }
 
+    /** Unidades de corriente por soldadura con la inverter. */
+    public static final int GASTO_INVERTER = 5;
+
     /** Lo que no necesita soldar aunque se haga en esta mesa. */
     private static boolean sinSoldar(ItemStack result) {
         return result.is(ModItems.ELECTRODOS.get());
@@ -41,7 +44,7 @@ public final class Soldar {
         if (sinSoldar(result) || p.getAbilities().instabuild) return null;
         String t = tipo(be);
         if (t.equals("electrica")) {
-            if (!Energia.hay(p.serverLevel(), be.getBlockPos())) return "Sin corriente: luz de la red o un generador encendido cerca.";
+            if (!Energia.hay(p.serverLevel(), be.getBlockPos(), GASTO_INVERTER)) return "Sin corriente: red, generador o baterías/fuente casera a 12 bloques.";
             if (buscar(p.getInventory(), ModItems.ELECTRODOS.get(), false) < 0) return "Te faltan electrodos.";
             return null;
         }
@@ -61,6 +64,7 @@ public final class Soldar {
         String t = tipo(be);
         boolean malCordon = false;
         if (t.equals("electrica")) {
+            Energia.gastar(p.serverLevel(), be.getBlockPos(), GASTO_INVERTER);
             int i = buscar(inv, ModItems.ELECTRODOS.get(), true);
             if (i < 0) i = buscar(inv, ModItems.ELECTRODOS.get(), false);
             if (i >= 0) {

@@ -59,6 +59,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class RefuerzosAuto {
 
     private static final String TAG = "imcraft_refuerzos";
+    /** Unidades de corriente por cada refuerzo soldado con la inverter. */
+    private static final int GASTO_SOLDADORA = 10;
 
     // ------------------------------------------------------------------ datos en el auto
 
@@ -252,7 +254,7 @@ public final class RefuerzosAuto {
         if (tiene(inv, "imcraftprof:soplete") && hayGas(inv)) return null;
         if (tiene(inv, "imcraftprof:mejora_soldadora_inversora")) {
             if (!tiene(inv, "imcraftprof:electrodos")) return "Te faltan electrodos para la soldadora.";
-            if (!Energia.hay(p.serverLevel(), auto.blockPosition())) return "Sin corriente para la soldadora: red o generador cerca.";
+            if (!Energia.hay(p.serverLevel(), auto.blockPosition(), GASTO_SOLDADORA)) return "Sin corriente para la soldadora: red, generador o baterías/fuente casera a 12 bloques.";
             return null;
         }
         return "Necesitas un soplete con oxígeno y acetileno, o la soldadora inverter con electrodos.";
@@ -408,7 +410,8 @@ public final class RefuerzosAuto {
             Soldar.ruidoYChispas(p, p.blockPosition(), true);
             return;
         }
-        // soldadora inverter: electrodos
+        // soldadora inverter: corriente y electrodos
+        Energia.gastar(p.serverLevel(), p.blockPosition(), GASTO_SOLDADORA);
         for (int k = 0; k < nivel * 2; k++) {
             int e = buscar(inv, "imcraftprof:electrodos");
             if (e >= 0) inv.getItem(e).shrink(1);
