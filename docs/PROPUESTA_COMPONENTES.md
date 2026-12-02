@@ -1,19 +1,13 @@
-# PROPUESTA: herramientas y armas por componentes (serie 4.21)
+# PROPUESTA: herramientas y armas por componentes (serie 4.21) — solo lo pendiente
 
-Estado: **aprobada en general por el usuario** (2-dic-2026, «me parece bien»), pero no hay nada codeado. Lectura de las preguntas del §6: piedra sí, armas nuevas (B) sí, tendón y cuerda de fibra sí, números de arranque bien; el afilado queda opcional al final. Si el usuario dice otra cosa, corregir aquí. Los números son de arranque y se ajustan probando.
+Aprobada por el usuario (2-dic-2026). Lo ya hecho (4.21.0 a 4.21.4: componentes, tallado, maestría, rareza, nombres, ligado al alma y humor) se quitó de aquí; la versión completa original, con todas las tablas y decisiones, está en `docs/archivo/PROPUESTA_COMPONENTES_2dic.md` y el detalle de lo hecho en `docs/HISTORIAL.md` §4. Los números de lo hecho viven en el código (`Componentes`, `Rareza`, `Alma`).
 
-## Idea
+**Decisiones vigentes:** piedra sí; armas nuevas (B) sí; tendón y cuerda de fibra sí (objetos nuevos); el afilado es opcional al final; el tallado va dentro de Carpintería; lo improvisado funciona pero peor que lo bien hecho; todo lo emocional (humor, temperamentos) es oculto al jugador.
 
-Hoy, la herramienta de metal se arma en el ensamble con una pieza forjada, 1 o 2 palos y un amarre opcional. Solo sale una **calidad** general (defectuosa a excelente), que cambia el daño o la armadura y la durabilidad inicial.
-
-La propuesta: que cada objeto **recuerde de qué está hecho** y que **cada componente cambie algo distinto**. Lo improvisado debe funcionar, pero peor que lo bien hecho. Lo bien hecho pide oficio: herrería para la hoja, carpintería y tallado para el mango, costura para el forro.
-
-Decisiones ya habladas:
-- **No se abre rama nueva.** El tallado va dentro de **Carpintería** (habilidad que ya existe), con una **categoría de conocimiento nueva «Tallado»** (tema carpintería) y su librito DIY.
-- Se incluyen las **herramientas de madera**: cabeza y mango tallados. La receta vanilla se desactiva, como ya pasó con las de metal.
-- La **piedra** quedó como pregunta abierta. Aquí se propone incluirla.
-
----
+## Entregas (estado)
+- ~~1 componentes de metal~~ (4.21.0) · ~~2 tallado~~ (4.21.1) · ~~maestría y rareza~~ (4.21.2) · ~~ligado al alma~~ (4.21.3) · ~~humor de las ligadas~~ (4.21.4)
+- **Siguen:** temperamentos (§8b; plan en ESTADO §6) → Leyenda (§7) → 3 madera y piedra (cabezas talladas y labradas; desactivar recetas vanilla) → 4 modelos 3D (mangos, cabezas, herramientas armadas con override `imcraftprof:mango` 0 vanilla / 1 improvisado / 2 tallado / 3 forrado; ~90 modelos) → 5 armas nuevas (B) → 6 arcos, ballestas, flechas (C) y escudos (D) → 7 armaduras con forro y correas (E), caña, tijeras, encendedor (F) → 8 opcional: afilado y desarmar en el taller.
+- **Pendiente de la rareza:** legendario (solo obras bautizadas por una leyenda o temperamentos que despiertan: 3 propiedades mayores + 1 rasgo único), propiedades de arcos (tensión y precisión) y «menos cansancio» en armaduras. Componentes pendientes: mango de hueso (desgaste ×0.9, no se pudre), cuerda de fibra (de pasto o caña; amarre que a veces se zafa; ya contemplada en `Componentes.zafa`), cabeza de piedra labrada (+1 calidad frente al pedernal desbastado).
 
 ## 1. Qué entra bajo esta lógica
 
@@ -67,56 +61,6 @@ Armas de fuego de TaCZ (tienen su propio sistema), tridente (no se fabrica) y ro
 
 ---
 
-## 2. Componentes y qué cambian
-
-### Mango
-| Mango | Velocidad de ataque | Desgaste | Notas |
-|---|---|---|---|
-| Improvisado (2 palos + amarre) | −10 % | ×1.4 (se gasta 40 % más rápido) | 1/200 por uso de «se zafa»: −20 % de velocidad hasta re-amarrarlo |
-| Tallado | normal | ×1.0 | la calidad del mango ajusta el desgaste (±15 %) |
-| Tallado y forrado (cuero) | +5 % | ×0.8 | también menos retroceso en las manos (cansa menos) |
-| Hueso (opcional, nuevo) | normal | ×0.9 | no se pudre ni se moja |
-
-### Madera del mango o de la cabeza (tallado)
-| Madera | Efecto |
-|---|---|
-| Roble | base |
-| Abedul | +5 % velocidad, desgaste ×1.1 (ligera) |
-| Abeto | desgaste ×0.9 (resistente) |
-| Roble oscuro | +0.5 daño, −5 % velocidad (pesada) |
-| Acacia | desgaste ×0.85 (dura) |
-| Jungla y mangle | base, aguantan la humedad |
-| Cerezo | base (se ve bonita) |
-| Bambú | +10 % velocidad, desgaste ×1.3 (ligero y frágil) |
-
-### Amarre
-| Amarre | Efecto |
-|---|---|
-| Cuero | firme: no se zafa; +1 calidad (como hoy) |
-| Alambre de cobre o acero | firme, pero −5 % velocidad (incómodo) |
-| Hilo | normal |
-| Cuerda de fibra (nuevo, de pasto o caña) | normal; se zafa a veces |
-| Trapo | se zafa seguido |
-| Nada (solo con mango tallado y ajustado) | sin efecto; con palos no se puede |
-
-### Cabeza u hoja
-| Rasgo | Efecto |
-|---|---|
-| Calidad (0-4) | daño −1.5 a +1.5 (como hoy) y velocidad de minado −20 % a +20 % (nuevo) |
-| Templada | normal |
-| Frágil (se enfrió sin templar) | −1 calidad y 1/300 por golpe de partirse: la herramienta se rompe y suelta el mango |
-| Material | el de vanilla de cada metal o madera; la piedra labrada sale +1 calidad frente al pedernal desbastado |
-| Afilado (opcional) | el daño baja con el uso hasta −1 y se recupera en la piedra de afilar (molino o piedra a mano) |
-
-### Resumen de en qué afecta cada cosa
-- **Daño:** hoja (calidad y material) + madera pesada + afilado.
-- **Velocidad de ataque:** mango + madera + amarre.
-- **Velocidad de minado:** calidad de la hoja.
-- **Desgaste:** mango × madera × calidad del mango.
-- **Rarezas:** frágil se parte; un amarre malo se zafa.
-
----
-
 ## 3. Arreglar y desarmar (lo que le da vida)
 - **Re-amarrar:** clic con el amarre en la mano y la herramienta en la otra; quita el «se zafó».
 - **Cambiar mango:** en el ensamble, herramienta + mango nuevo = misma hoja con mango nuevo (el viejo se pierde).
@@ -124,60 +68,6 @@ Armas de fuego de TaCZ (tienen su propio sistema), tridente (no se fabrica) y ro
 - **Afilar** (si se aprueba el afilado).
 
 ---
-
-## 4. Cómo se haría (técnico)
-- NBT `imcraft_comp` en el objeto resultante: `hoja {mat, cal, temple}`, `mango {tipo, madera, cal}`, `amarre {tipo, zafado}`. Se queda con `imcraft_calidad` para no romper lo que ya hay.
-- **Daño y velocidad de ataque:** `ItemAttributeModifierEvent` (ya se usa en `CalidadEvents`).
-- **Velocidad de minado:** `PlayerEvent.BreakSpeed`.
-- **Desgaste:** mixin en `ItemStack.hurt`. Con un multiplicador >1 a veces gasta 1 de más; con <1, a veces no gasta. La barra de vanilla refleja el resultado.
-- **Partirse o zafarse:** al golpear o minar (`LivingHurtEvent` / `BlockEvent.BreakEvent`).
-- **Alcance de la lanza:** atributo `forge:entity_reach`.
-- **Descripción:** lista de componentes y sus efectos.
-- **Recetas:** `EnsambleRecipe` reconoce mango tallado o forrado, cabezas de madera y piedra, y madera.
-  - Tallado en la mesa del carpintero, con intento de conocimiento de la categoría «Tallado».
-  - Desactivar las recetas vanilla de herramientas de madera y piedra.
-- **Modelos 3D:** overrides con predicado `imcraftprof:mango` (0 = vanilla, sin datos; 1 improvisado; 2 tallado; 3 forrado) en los modelos de ítem de cada herramienta.
-  - Así una espada de botín se ve igual que en vanilla.
-  - Mangos y cabezas sueltos también en 3D.
-  - Son 5 herramientas × 6 materiales × 3 mangos = 90 modelos generados.
-
-## 5. Entregas sugeridas (chicas, que compilen)
-1. **Componentes y efectos de metal:** NBT, descripción, daño y velocidad, minado, mixin de desgaste, frágil que se parte, amarres que se zafan. El mango improvisado es el de hoy.
-2. **Tallado:** categoría «Tallado» + librito; mango corto, mango largo y forrado; maderas; ensamble con mango tallado; re-amarrar y cambiar mango.
-3. **Madera y piedra:** cabezas talladas y labradas; desactivar las recetas vanilla.
-4. **Modelos 3D:** mangos, cabezas y herramientas armadas según su mango.
-5. **Armas nuevas (B):** garrote, lanza, machete, cuchillo y mazo.
-6. **Arcos, ballestas y flechas (C)** y **escudos (D)**.
-(La maestría del §6 entra justo después de la entrega 1, y la Leyenda del §7 después de la maestría.)
-7. **Armaduras con forro y correas (E)**; caña, tijeras y encendedor (F).
-8. **Opcional:** afilado y desarmar en el taller.
-
-## 6. Maestría: encantamientos propios del oficio (idea del usuario, 2-dic)
-Para darle uso a los encantamientos: el que domina su oficio hace objetos que a veces salen encantados.
-- **Nivel 9** de la habilidad del oficio: probabilidad de que salga con **1 encantamiento** propio del objeto (propuesta: 35 %).
-- **Nivel 10 (maestro):** **seguro 1 encantamiento** y 25 % de un segundo.
-- **Qué habilidad cuenta:** la de quien arma o fabrica el objeto.
-  - Herrería: hojas, herramientas y armaduras de metal.
-  - Carpintería: madera, arcos, ballestas, escudos y cañas.
-  - Costura: ropa y armaduras de cuero.
-- **Solo encantamientos que le tocan al objeto y no de tesoro:**
-  - Espada: filo, golpe barredor, saqueo, castigo, perdición de artrópodos.
-  - Herramientas: eficiencia, irrompibilidad, fortuna o toque de seda (uno de los dos).
-  - Armadura: protección (y sus variantes), espinas; las botas también caída de pluma.
-  - Arco: poder, empuje, llama.
-  - Ballesta: carga rápida, perforación, multidisparo.
-  - Caña: suerte marina, atracción.
-  - Escudo: irrompibilidad.
-  - Nunca reparación, maldiciones ni encantamientos de tesoro.
-- **Nivel del encantamiento según la calidad del objeto:**
-  - Defectuosa o mala: nunca sale encantado.
-  - Normal: nivel I.
-  - Buena: I-II.
-  - Excelente: II-III.
-  - Nunca pasa del máximo de vanilla.
-- **Choque con la calidad:** hoy buena/excelente ya dan Irrompibilidad I/II. La maestría suma o sube ese nivel; no lo duplica.
-- **Dónde se aplica:** en el resultado del ensamble y de las mesas del mod (con `ItemCraftedEvent` como respaldo para lo vanilla que quede). La descripción dice «Hecho por un maestro: <nombre>».
-- **Entrega:** después de la 1 (componentes), porque usa la misma calidad y el mismo punto del ensamble.
 
 ## 7. Nivel secreto 11: Leyenda (idea del usuario, 2-dic)
 Hoy las habilidades llegan al 10 y el diario (`JournalItem`) solo lo puede usar su dueño para recuperar lo anotado después de morir.
@@ -211,111 +101,9 @@ Hoy las habilidades llegan al 10 y el diario (`JournalItem`) solo lo puede usar 
   - El nombre sale dorado: «Colmillo de Ceniza — obra de <leyenda>».
   - Esos objetos pueden ser **legendarios** (ver §8).
 
-## 8. Rareza de los objetos (idea del usuario, 2-dic)
-Al fabricar, además de la calidad (defectuosa a excelente, el «qué tan bien hecho») se tira una **rareza**: qué tan especial salió. Cada rareza **da mucha más experiencia** que lo normal.
-
-| Rareza | Color del nombre | Qué trae | Experiencia del oficio |
-|---|---|---|---|
-| Común | blanco | nada extra | ×1 (la de hoy) |
-| Poco común | verde | 1 propiedad menor | ×3 |
-| Raro | azul | 2 propiedades | ×8 |
-| Épico | morado | 3 propiedades, una mayor | ×20 |
-| Legendario | dorado | solo obras bautizadas por una leyenda: 3 propiedades mayores + 1 rasgo único | ×50 |
-
-**Propiedades** (según el tipo de objeto; menor / mayor):
-- Daño: +0.5 / +1.5.
-- Velocidad de ataque: +5 % / +12 %.
-- Desgaste: −15 % / −35 %.
-- Velocidad de minado: +10 % / +25 %.
-- Botín o fortuna: +5 % / +15 % de un extra.
-- Armadura: +0.5 / +1.
-- Resistencia a empuje.
-- Velocidad al caminar (botas).
-- Menos cansancio (armaduras).
-- Arcos: tensión y precisión.
-
-**Rasgo único (legendario)**, uno al azar de una lista corta, por ejemplo:
-- Se repara sola muy despacio.
-- Prende fuego a los zombis.
-- Cura un poco al matar.
-- Nunca se parte ni se zafa.
-- Da luz en la mano.
-
-**Probabilidad por nivel de la habilidad del oficio** (usuario, 2-dic: del 0 al 2 todo sale común; de ahí en adelante, probabilidad baja):
-
-| Nivel | Poco común | Raro | Épico |
-|---|---|---|---|
-| 0-2 | 0 % | 0 % | 0 % |
-| 3-4 | 3 % | 0.3 % | 0 % |
-| 5-6 | 5 % | 1 % | 0.1 % |
-| 7-8 | 8 % | 2 % | 0.4 % |
-| 9 | 10 % | 3 % | 0.8 % |
-| 10 | 12 % | 4 % | 1.2 % |
-| Leyenda | 15 % | 5 % | 2 % (+ legendario si la bautiza) |
-
-- La **calidad** influye:
-  - Defectuosa o mala: nunca pasa de poco común.
-  - Buena: ×1.25 a las probabilidades.
-  - Excelente: ×1.5.
-- **Aplica a** lo que tiene durabilidad o se equipa y lo hace el jugador con su oficio: herramientas, armas, armaduras, arcos, ballestas, escudos, cañas y ropa de Costura. No aplica a comida, bloques ni materiales.
-- **Nombre automático** (usuario, 2-dic). Desde poco común, el objeto sale con nombre propio según sus características. Solo los **legendarios** los bautiza su creador (la leyenda).
-  - **Poco común:** tipo + adjetivo de su propiedad. Ej.: «Espada Afilada», «Pico Veloz», «Peto Firme».
-  - **Raro:** tipo + adjetivo de la propiedad más fuerte + material o madera. Ej.: «Hacha Incansable de Abeto», «Espada Feroz de Acero».
-  - **Épico:** nombre propio armado de raíces según su propiedad mayor + epíteto de la segunda. Ej.: «Quiebrahuesos, la Feroz», «Rompemontes, el Incansable», «Vientoligero, el Certero».
-  - **Diccionario (propiedad → adjetivo / raíz):**
-    - Daño → Feroz / Quiebra-, Muerde-.
-    - Velocidad de ataque → Veloz / Viento-, Relámpago.
-    - Desgaste → Incansable / Eterna, Roca-.
-    - Minado → Rompemontes / Muerde-piedra.
-    - Botín → Afortunada / Buena-estrella.
-    - Armadura → Firme / Muralla.
-    - Empuje → Inamovible / Ancla.
-    - Arcos → Certero / Ojo-de-halcón.
-  - **Nombres chistosos y burlones, solo para las malas** (usuario, 2-dic). Las bien hechas llevan nombre serio, siempre. Cuenta como mala si tiene materiales deficientes (hoja frágil, defectuosa o mala; mango improvisado o malo; amarre de trapo o zafado) o si su calidad final es defectuosa o mala.
-    - El epíteto o el adjetivo se vuelve burla del defecto. Ej.:
-      - «Quiebrahuesos, la Pegada con Trapo».
-      - «Rompemontes, el Que Truena».
-      - «Espada Feroz de Acero (y Palitos)».
-      - «Hacha Incansable, la Chimuela».
-      - «Pico Flojito».
-      - «Espada Mantequilla».
-      - «Peto Firme… Más o Menos».
-    - Si se arregla (cambiar mango, re-amarrar) y deja de ser mala, recupera su nombre serio.
-  - **Ligada al alma** (usuario, 2-dic). La propiedad hace que el objeto **no se pierda al morir**: reaparece contigo en tu inventario.
-    - **Caso de burla:** una mala con poco daño (bajo la base) pero mucha dureza (desgaste ≤ ×0.7) sale ligada al alma.
-      - Su nombre sale de una lista burlona de «los que nunca te abandonan». Ej.: «Filo de Mantequilla, la que nunca te abandona», «Pico Chicloso, el que no se despega», «Hacha Lapa, la pegajosa».
-      - **No es fijo:** el jugador lo puede renombrar (yunque o mesa) y el ligado se queda.
-    - **Caso bueno:** es uno de los rasgos únicos posibles de un **legendario**, y una propiedad muy rara de un épico (5 % de los épicos).
-    - **Si la tiras** (usuario, 2-dic):
-      - **Al minuto** regresa sola a tu inventario.
-      - Si el inventario está lleno, **tira otra cosa al piso** para hacerse lugar (la última ranura ocupada que no sea otra ligada).
-      - Solo aplica a las de burla; las buenas ligadas no se regresan solas. Se puede apagar en el config.
-    - **Al morir y renacer** (usuario, 2-dic): aparece en tu inventario con el mensaje:
-      > «<nombre del objeto> te reconoció como descendiente de <su creador> y se quedará contigo para la eternidad.»
-      - Decidido: <su creador> es **quien la forjó**, como el «Descendiente de Pagma» de *Overgeared*. El nombre queda fijo en la historia del objeto aunque cambie de dueño. Si el creador eres tú mismo, dice «de tu vida pasada».
-    - Se puede guardar en cofres. Si otro la agarra y muere, regresa a su dueño (se guarda el UUID del dueño).
-    - Técnico:
-      - Al morir (`LivingDropsEvent`) se sacan de los drops y se guardan en el SavedData; se devuelven en `PlayerEvent.Clone` o al reaparecer.
-      - Compatible con la regla `keepInventory`.
-    - Humor ligero y de cotorreo, sin groserías ni ofensas. Las listas van en un JSON editable (`data/imcraftprof/nombres_rareza.json`) para que el usuario agregue los suyos.
-  - El género del adjetivo concuerda con el objeto: la espada, el hacha (femeninas), el pico (masculino).
-  - El nombre se guarda en el NBT (`imcraft_rareza.nombre`). Se muestra en el color de la rareza, con el tipo debajo (ej.: «Quiebrahuesos, la Feroz» / Espada de acero épica). En el yunque se puede renombrar como siempre, pero la firma y el color no se pierden.
-- **La rareza no tapa los malos materiales** (usuario, 2-dic). Un arma épica hecha con partes mal hechas sigue sufriendo sus defectos:
-  - Los castigos de los componentes (§2) se aplican completos, y además encima de las propiedades de la rareza. Ejemplo: épica con −35 % de desgaste pero mango improvisado (×1.4) da desgaste ×0.91, no ×0.65.
-  - Cada componente mal hecho debilita las propiedades de la rareza un 25 % (mínimo 25 % de su fuerza). Cuentan como mal hechos:
-    - Hoja frágil, defectuosa o mala.
-    - Mango improvisado o de calidad mala.
-    - Amarre de trapo, o amarre zafado.
-  - Una hoja frágil se puede partir aunque el arma sea épica. Al partirse, la rareza se pierde con ella.
-  - La descripción lo avisa: «Épica — materiales deficientes (propiedades al 50 %)».
-- **Se suma con la maestría** (§6): los encantamientos son aparte de las propiedades.
-- **Anuncio:** épico y legendario se anuncian en el chat («<nombre> forjó una espada épica»).
-- **Técnico:**
-  - NBT `imcraft_rareza {nivel, props[]}`.
-  - Las propiedades se aplican con los mismos eventos de §4 (atributos, BreakSpeed y el mixin de desgaste).
-  - El color del nombre se da con `Item.getRarity` (no aplica a vanilla) o con el nombre personalizado y su estilo.
-  - Experiencia: multiplicar el `addXp` del oficio en el punto donde se fabrica.
-- **Entrega:** junto con la maestría (comparten el punto del ensamble y las mesas).
+## 8. Rareza: lo que falta
+- **Legendario** (dorado, ×50 de experiencia): obras bautizadas por una leyenda (§7) o temperamentos que despiertan (§8b). 3 propiedades mayores + 1 rasgo único: se repara sola muy despacio, prende fuego a los zombis, cura al matar, nunca se parte ni se zafa, visión nocturna en la mano (en vez de luz). Nombre propio dado por la leyenda; anuncio.
+- Ligada al alma como rasgo posible del legendario (las reglas de lo ligado ya existen en `Alma`).
 
 ## 8b. Temperamentos de las épicas (usuario, 2-dic; aprobado en diseño, falta codear)
 - **30 %** de las épicas nace con un temperamento al azar (aparte del ligado al alma de burla y del 5 % ligado de las épicas).
@@ -334,8 +122,3 @@ Al fabricar, además de la calidad (defectuosa a excelente, el «qué tan bien h
 - **Nostalgia:** extraña el bioma donde se hizo; ahí rinde más; lejos suspira y rinde menos; de vuelta se pone feliz un rato.
 - **Lealtad:** con amigos cerca más daño y menos desgaste; si un amigo muere a tu lado gana bono permanente contra lo que lo mató.
 
-## 9. Preguntas para el usuario
-- ¿Se incluye la **piedra**? (se propone que sí)
-- ¿Se agregan las **armas nuevas** (B) y el **afilado**, o solo lo que ya existe?
-- ¿El **tendón** y la **cuerda de fibra** como objetos nuevos?
-- ¿Los números de las tablas están bien de arranque?

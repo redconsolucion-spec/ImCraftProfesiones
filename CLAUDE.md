@@ -7,6 +7,7 @@ Mod de Minecraft **Forge 1.20.1** (paquete `com.imcraft.profesiones`, modid `imc
 2. Lee `docs/ESTADO.md` completo (es corto: reglas, decisiones, dónde está cada cosa, lo último y próximos pasos).
 3. **No leas `docs/HISTORIAL.md` entero** (es el archivo grande). Búscalo con `grep -n` por versión o palabra clave y lee solo ese tramo.
 4. Herramientas y generadores: `tools/LEEME.md`.
+   `docs/archivo/` son respaldos de versiones viejas de los documentos: no leerlos salvo que haga falta algo de ahí.
 5. Dile al usuario en pocas líneas qué entendiste y qué harás primero, y **espera su "dale"**.
 
 ## Reglas del usuario (resumen; las completas están en ESTADO.md §1)
