@@ -186,8 +186,8 @@ Hoy las habilidades llegan al 10 y el diario (`JournalItem`) solo lo puede usar 
 - **Solo 1 en el servidor puede tenerlo** (decisión del usuario).
   - **Es 1 por habilidad** (confirmado por el usuario): una leyenda de herrería, otra de carpintería, etc.
   - Se guarda en un SavedData del servidor: quién es la leyenda, de qué y si vive.
-  - Mientras la leyenda vive, nadie más pasa del 10; la experiencia extra se acumula, pero no sube.
-  - Propuesta: al morir la leyenda, el lugar queda libre. Desde ahí el nivel 11 ya es visible para todos (ya se reveló) y el primero que junte la experiencia lo toma.
+  - **Al nombrarse una leyenda, el progreso hacia el 11 de los demás jugadores en esa habilidad se pone en 0 y se congela** (decisión del usuario, 2-dic). Siguen ganando experiencia normal hasta el 10, pero no avanzan nada hacia la leyenda mientras ella viva. (Lectura: lo que se congela es la experiencia por encima del 10, no toda su habilidad; confirmar.)
+  - Propuesta: al morir la leyenda, el lugar queda libre. Desde ahí el nivel 11 ya es visible para todos (ya se reveló) y todos arrancan de 0 hacia el 11 y el primero que junte la experiencia lo toma.
 - **Al llegar:**
   - Anuncio a todo el servidor: «<nombre> es una leyenda de la <habilidad>».
   - Título junto a su nombre (chat y lista de jugadores): «Leyenda de la herrería».
