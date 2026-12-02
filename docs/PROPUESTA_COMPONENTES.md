@@ -207,7 +207,7 @@ Hoy las habilidades llegan al 10 y el diario (`JournalItem`) solo lo puede usar 
   - Los títulos van en `PlayerData` y se muestran con `PlayerEvent.NameFormat` / `TabListNameFormat`.
 - **Entrega:** después de la maestría (§6).
 
-- **Bautizar obras** (idea del usuario, 2-dic, inspirada en *Overgeared*): la leyenda puede ponerle nombre propio a lo que hace (una vez por objeto, en la mesa o con un comando).
+- **Bautizar obras** (idea del usuario, 2-dic, inspirada en *Overgeared*): solo lo **legendario** lo bautiza su creador (lo demás lleva nombre automático, §8); la leyenda le pone nombre propio (una vez por objeto, en la mesa o con un comando).
   - El nombre sale dorado: «Colmillo de Ceniza — obra de <leyenda>».
   - Esos objetos pueden ser **legendarios** (ver §8).
 
@@ -258,6 +258,21 @@ Al fabricar, además de la calidad (defectuosa a excelente, el «qué tan bien h
   - Buena: ×1.25 a las probabilidades.
   - Excelente: ×1.5.
 - **Aplica a** lo que tiene durabilidad o se equipa y lo hace el jugador con su oficio: herramientas, armas, armaduras, arcos, ballestas, escudos, cañas y ropa de Costura. No aplica a comida, bloques ni materiales.
+- **Nombre automático** (usuario, 2-dic). Desde poco común, el objeto sale con nombre propio según sus características. Solo los **legendarios** los bautiza su creador (la leyenda).
+  - **Poco común:** tipo + adjetivo de su propiedad. Ej.: «Espada Afilada», «Pico Veloz», «Peto Firme».
+  - **Raro:** tipo + adjetivo de la propiedad más fuerte + material o madera. Ej.: «Hacha Incansable de Abeto», «Espada Feroz de Acero».
+  - **Épico:** nombre propio armado de raíces según su propiedad mayor + epíteto de la segunda. Ej.: «Quiebrahuesos, la Feroz», «Rompemontes, el Incansable», «Vientoligero, el Certero».
+  - **Diccionario (propiedad → adjetivo / raíz):**
+    - Daño → Feroz / Quiebra-, Muerde-.
+    - Velocidad de ataque → Veloz / Viento-, Relámpago.
+    - Desgaste → Incansable / Eterna, Roca-.
+    - Minado → Rompemontes / Muerde-piedra.
+    - Botín → Afortunada / Buena-estrella.
+    - Armadura → Firme / Muralla.
+    - Empuje → Inamovible / Ancla.
+    - Arcos → Certero / Ojo-de-halcón.
+  - El género del adjetivo concuerda con el objeto: la espada, el hacha (femeninas), el pico (masculino).
+  - El nombre se guarda en el NBT (`imcraft_rareza.nombre`). Se muestra en el color de la rareza, con el tipo debajo (ej.: «Quiebrahuesos, la Feroz» / Espada de acero épica). En el yunque se puede renombrar como siempre, pero la firma y el color no se pierden.
 - **La rareza no tapa los malos materiales** (usuario, 2-dic). Un arma épica hecha con partes mal hechas sigue sufriendo sus defectos:
   - Los castigos de los componentes (§2) se aplican completos, y además encima de las propiedades de la rareza. Ejemplo: épica con −35 % de desgaste pero mango improvisado (×1.4) da desgaste ×0.91, no ×0.65.
   - Cada componente mal hecho debilita las propiedades de la rareza un 25 % (mínimo 25 % de su fuerza). Cuentan como mal hechos:
