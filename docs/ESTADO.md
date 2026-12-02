@@ -92,7 +92,7 @@
 Fases A (plano) y B (calles, caminos, ríos, lagos, reparto por lote, `CiudadPlacer`) **hechas y compiladas; faltan probar en el juego**. Pendientes: **C** (reparto por tipo, emblemáticos y estadios en lotes 4×4, casas especiales `esp_*`, letreros), **D** (carreteras con retén/aeropuerto), **E** (quitar Lost Cities). Detalle completo, configuración y vistas previas: `docs/HISTORIAL.md` §6b.
 
 ## 6. Próximos pasos
-1. Java de la 4.19.0 energía casera: sigue la entrega 4 (`MolinoRenderer`, ajustes v14, drops del desguace y compilar 4.19.0) (ver arriba) y compilar con `build.yml`.
+1. Que el usuario pruebe la 4.19.0 en el juego (modelos de piezas y kits, molino girando, producción, pedal, baterías, kit, reparación) y ajustar lo que pida.
 2. Que el usuario pruebe en el juego lo marcado "falta probar" (4.0 A/B, 4.1 a 4.18; detalle en HISTORIAL §4 y §7).
 3. Fases C, D y E de las ciudades propias.
 4. Que el usuario corra `/profesion exportar` cuando pueda (IDs de Saros, Handcrafted, Another Furniture, Macaw's, Chipped y FramedBlocks).
