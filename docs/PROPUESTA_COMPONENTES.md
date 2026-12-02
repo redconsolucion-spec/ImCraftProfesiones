@@ -1,0 +1,158 @@
+# PROPUESTA: herramientas y armas por componentes (serie 4.21)
+
+Estado: **propuesta, falta aprobación del usuario** (2-dic-2026). No hay nada codeado. Los números son de arranque y se ajustan probando.
+
+## Idea
+
+Hoy, la herramienta de metal se arma en el ensamble con una pieza forjada, 1 o 2 palos y un amarre opcional. Solo sale una **calidad** general (defectuosa a excelente), que cambia el daño o la armadura y la durabilidad inicial.
+
+La propuesta: que cada objeto **recuerde de qué está hecho** y que **cada componente cambie algo distinto**. Lo improvisado debe funcionar, pero peor que lo bien hecho. Lo bien hecho pide oficio: herrería para la hoja, carpintería y tallado para el mango, costura para el forro.
+
+Decisiones ya habladas:
+- **No se abre rama nueva.** El tallado va dentro de **Carpintería** (habilidad que ya existe), con una **categoría de conocimiento nueva «Tallado»** (tema carpintería) y su librito DIY.
+- Se incluyen las **herramientas de madera**: cabeza y mango tallados. La receta vanilla se desactiva, como ya pasó con las de metal.
+- La **piedra** quedó como pregunta abierta. Aquí se propone incluirla.
+
+---
+
+## 1. Qué entra bajo esta lógica
+
+### A. Herramientas y espadas (núcleo, lo primero)
+Espada, hacha, pico, pala y azada de **madera, piedra, hierro, acero, oro y netherita**.
+- **Cabeza/hoja:**
+  - Madera: tallada en la mesa del carpintero.
+  - Piedra: labrada (Albañilería, categoría «Piedra labrada»), o pedernal desbastado para una versión primitiva.
+  - Metal: forjada en la fragua (ya existe).
+- **Mango:** improvisado (palos), tallado o tallado y forrado.
+- **Amarre:** cuero, hilo, trapo, cuerda de fibra o alambre.
+- **Diamante y netherita:** siguen como mejora encima de la de hierro (ya existe) y conservan los componentes.
+
+### B. Armas improvisadas y de oficio (nuevas, estilo Project Zomboid)
+- **Garrote / macana:** mango largo tallado o un tronco desbastado. Opcional: clavos o púas (más daño, se gasta más rápido).
+- **Lanza:** mango largo + punta (estaca afilada, pedernal, cuchillo amarrado o punta forjada). Más alcance (+0.5 bloques) y menos velocidad.
+- **Machete / cuchillo:** hoja forjada nueva (formas de molde `machete` y `cuchillo`) + mango corto. El cuchillo sirve para destazar (más carne y cuero) y para tallar.
+- **Martillo de guerra / mazo:** cabeza forjada + mango largo. Mucho daño, lento.
+
+### C. Arcos, ballestas y flechas
+- **Arco:**
+  - Duela tallada; la madera cambia la tensión.
+  - Cuerda: hilo, tendón (nuevo, se saca al destazar) o cuerda de fibra.
+  - Efecto: tensión (daño y velocidad de la flecha), tiempo para cargar y durabilidad.
+- **Ballesta:** culata tallada + arco de acero (placa o varilla forjada) + mecanismo (piezas de metal) + cuerda.
+- **Flechas:**
+  - Punta: pedernal, pepita de hierro o punta forjada de acero.
+  - Astil: palo tallado o palo crudo.
+  - Plumas: con o sin plumas.
+  - Efecto: daño, precisión (dispersión) y probabilidad de recuperarla.
+
+### D. Escudos
+- Tablas talladas + borde o refuerzo (placa forjada) + correa (cuero o trapo).
+- Efecto: durabilidad al bloquear y tiempo para volver a cubrirse tras un hachazo.
+
+### E. Armaduras (ya tienen calidad por placas)
+- **Placas:** calidad promedio, como hoy.
+- **Forro** (nuevo, de Costura): sin forro, tela acolchada, lana o cuero.
+  - Sin forro: menos dureza y cansa más.
+  - Acolchado: más dureza.
+  - Cuero: más durabilidad.
+- **Correas:** cuero, hilo o trapo. Si se aflojan, la pieza da menos armadura hasta reajustarlas.
+
+### F. Otras herramientas con mango
+- **Caña de pescar:** vara tallada + hilo + anzuelo (pieza forjada chica). Afecta la rapidez de la picada y la durabilidad.
+- **Tijeras, encendedor (pedernal y acero), cuchillo de destazar:** piezas forjadas + mango.
+- **Opcional:** las herramientas propias del mod (atizador, desarmador, cizalla...) con mango tallado o improvisado. Bajo impacto; dejarlo al final.
+
+### Fuera
+Armas de fuego de TaCZ (tienen su propio sistema), tridente (no se fabrica) y ropa.
+
+---
+
+## 2. Componentes y qué cambian
+
+### Mango
+| Mango | Velocidad de ataque | Desgaste | Notas |
+|---|---|---|---|
+| Improvisado (2 palos + amarre) | −10 % | ×1.4 (se gasta 40 % más rápido) | 1/200 por uso de «se zafa»: −20 % de velocidad hasta re-amarrarlo |
+| Tallado | normal | ×1.0 | la calidad del mango ajusta el desgaste (±15 %) |
+| Tallado y forrado (cuero) | +5 % | ×0.8 | también menos retroceso en las manos (cansa menos) |
+| Hueso (opcional, nuevo) | normal | ×0.9 | no se pudre ni se moja |
+
+### Madera del mango o de la cabeza (tallado)
+| Madera | Efecto |
+|---|---|
+| Roble | base |
+| Abedul | +5 % velocidad, desgaste ×1.1 (ligera) |
+| Abeto | desgaste ×0.9 (resistente) |
+| Roble oscuro | +0.5 daño, −5 % velocidad (pesada) |
+| Acacia | desgaste ×0.85 (dura) |
+| Jungla y mangle | base, aguantan la humedad |
+| Cerezo | base (se ve bonita) |
+| Bambú | +10 % velocidad, desgaste ×1.3 (ligero y frágil) |
+
+### Amarre
+| Amarre | Efecto |
+|---|---|
+| Cuero | firme: no se zafa; +1 calidad (como hoy) |
+| Alambre de cobre o acero | firme, pero −5 % velocidad (incómodo) |
+| Hilo | normal |
+| Cuerda de fibra (nuevo, de pasto o caña) | normal; se zafa a veces |
+| Trapo | se zafa seguido |
+| Nada (solo con mango tallado y ajustado) | sin efecto; con palos no se puede |
+
+### Cabeza u hoja
+| Rasgo | Efecto |
+|---|---|
+| Calidad (0-4) | daño −1.5 a +1.5 (como hoy) y velocidad de minado −20 % a +20 % (nuevo) |
+| Templada | normal |
+| Frágil (se enfrió sin templar) | −1 calidad y 1/300 por golpe de partirse: la herramienta se rompe y suelta el mango |
+| Material | el de vanilla de cada metal o madera; la piedra labrada sale +1 calidad frente al pedernal desbastado |
+| Afilado (opcional) | el daño baja con el uso hasta −1 y se recupera en la piedra de afilar (molino o piedra a mano) |
+
+### Resumen de en qué afecta cada cosa
+- **Daño:** hoja (calidad y material) + madera pesada + afilado.
+- **Velocidad de ataque:** mango + madera + amarre.
+- **Velocidad de minado:** calidad de la hoja.
+- **Desgaste:** mango × madera × calidad del mango.
+- **Rarezas:** frágil se parte; un amarre malo se zafa.
+
+---
+
+## 3. Arreglar y desarmar (lo que le da vida)
+- **Re-amarrar:** clic con el amarre en la mano y la herramienta en la otra; quita el «se zafó».
+- **Cambiar mango:** en el ensamble, herramienta + mango nuevo = misma hoja con mango nuevo (el viejo se pierde).
+- **Desarmar:** en la mesa de taller. Recuperas la hoja gastada (se puede refundir) y, si estaba bien, el mango.
+- **Afilar** (si se aprueba el afilado).
+
+---
+
+## 4. Cómo se haría (técnico)
+- NBT `imcraft_comp` en el objeto resultante: `hoja {mat, cal, temple}`, `mango {tipo, madera, cal}`, `amarre {tipo, zafado}`. Se queda con `imcraft_calidad` para no romper lo que ya hay.
+- **Daño y velocidad de ataque:** `ItemAttributeModifierEvent` (ya se usa en `CalidadEvents`).
+- **Velocidad de minado:** `PlayerEvent.BreakSpeed`.
+- **Desgaste:** mixin en `ItemStack.hurt`. Con un multiplicador >1 a veces gasta 1 de más; con <1, a veces no gasta. La barra de vanilla refleja el resultado.
+- **Partirse o zafarse:** al golpear o minar (`LivingHurtEvent` / `BlockEvent.BreakEvent`).
+- **Alcance de la lanza:** atributo `forge:entity_reach`.
+- **Descripción:** lista de componentes y sus efectos.
+- **Recetas:** `EnsambleRecipe` reconoce mango tallado o forrado, cabezas de madera y piedra, y madera.
+  - Tallado en la mesa del carpintero, con intento de conocimiento de la categoría «Tallado».
+  - Desactivar las recetas vanilla de herramientas de madera y piedra.
+- **Modelos 3D:** overrides con predicado `imcraftprof:mango` (0 = vanilla, sin datos; 1 improvisado; 2 tallado; 3 forrado) en los modelos de ítem de cada herramienta.
+  - Así una espada de botín se ve igual que en vanilla.
+  - Mangos y cabezas sueltos también en 3D.
+  - Son 5 herramientas × 6 materiales × 3 mangos = 90 modelos generados.
+
+## 5. Entregas sugeridas (chicas, que compilen)
+1. **Componentes y efectos de metal:** NBT, descripción, daño y velocidad, minado, mixin de desgaste, frágil que se parte, amarres que se zafan. El mango improvisado es el de hoy.
+2. **Tallado:** categoría «Tallado» + librito; mango corto, mango largo y forrado; maderas; ensamble con mango tallado; re-amarrar y cambiar mango.
+3. **Madera y piedra:** cabezas talladas y labradas; desactivar las recetas vanilla.
+4. **Modelos 3D:** mangos, cabezas y herramientas armadas según su mango.
+5. **Armas nuevas (B):** garrote, lanza, machete, cuchillo y mazo.
+6. **Arcos, ballestas y flechas (C)** y **escudos (D)**.
+7. **Armaduras con forro y correas (E)**; caña, tijeras y encendedor (F).
+8. **Opcional:** afilado y desarmar en el taller.
+
+## 6. Preguntas para el usuario
+- ¿Se incluye la **piedra**? (se propone que sí)
+- ¿Se agregan las **armas nuevas** (B) y el **afilado**, o solo lo que ya existe?
+- ¿El **tendón** y la **cuerda de fibra** como objetos nuevos?
+- ¿Los números de las tablas están bien de arranque?

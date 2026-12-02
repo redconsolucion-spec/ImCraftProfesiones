@@ -117,7 +117,8 @@
 Fases A (plano) y B (calles, caminos, ríos, lagos, reparto por lote, `CiudadPlacer`) **hechas y compiladas; faltan probar en el juego**. Pendientes: **C** (reparto por tipo, emblemáticos y estadios en lotes 4×4, casas especiales `esp_*`, letreros), **D** (carreteras con retén/aeropuerto), **E** (quitar Lost Cities). Detalle completo, configuración y vistas previas: `docs/HISTORIAL.md` §6b.
 
 ## 6. Próximos pasos
-0. Que el usuario pruebe la serie 4.20 en el juego (colocar con agachado + clic derecho; ver §4) y ajustar modelos o tamaños que pida.
+0. **Propuesta 4.21 (herramientas y armas por componentes: hoja, mango tallado/improvisado, amarre; tallado dentro de Carpintería; madera y piedra incluidas): `docs/PROPUESTA_COMPONENTES.md`. Falta que el usuario la apruebe y conteste las preguntas del §6 de ese archivo; no hay nada codeado.**
+0b. Que el usuario pruebe la serie 4.20 en el juego (colocar con agachado + clic derecho; ver §4) y ajustar modelos o tamaños que pida.
 1. Que el usuario pruebe la 4.19.0 en el juego (modelos de piezas y kits, molino girando, producción, pedal, baterías, kit, reparación) y ajustar lo que pida.
 2. Que el usuario pruebe en el juego lo marcado "falta probar" (4.0 A/B, 4.1 a 4.18; detalle en HISTORIAL §4 y §7).
 3. Fases C, D y E de las ciudades propias.
