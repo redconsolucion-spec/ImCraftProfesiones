@@ -77,3 +77,5 @@ if __name__ == '__main__':
     # desarmador, cizalla y soplete usan modelos 3D (tools/herramientas3d.py)
     import herramientas3d
     herramientas3d.main()
+    import materiales3d   # materiales y química en 3D (4.20.4): no dejar los 2D
+    materiales3d.main()

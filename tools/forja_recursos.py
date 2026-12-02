@@ -233,3 +233,5 @@ if __name__ == '__main__':
     herramientas3d.main()
     import medicina3d   # instrumental médico (y las medicinas) en 3D
     medicina3d.main()
+    import materiales3d   # materiales y química en 3D (4.20.4): no dejar los 2D
+    materiales3d.main()

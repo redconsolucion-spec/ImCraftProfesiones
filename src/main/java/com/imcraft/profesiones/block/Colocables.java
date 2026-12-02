@@ -25,7 +25,10 @@ public final class Colocables {
             "boquilla",
             // medicinas (4.20.3, modelos de tools/medicina3d.py)
             "analgesicos", "antibioticos", "complejo_b", "carbon_activado", "ferula", "gotas_oidos", "gotas_ojos",
-            "inhalador", "pomada_quemaduras", "te_tila");
+            "inhalador", "pomada_quemaduras", "te_tila",
+            // materiales y química (4.20.4, modelos de tools/materiales3d.py): polvos, pedacería, envases y piezas
+            "azufre", "cal_viva", "salitre", "ceniza", "carburo_calcio", "escoria", "chatarra",
+            "etanol", "lejia", "solvente", "resortes", "refacciones");
 
     /** Lo más que cabe en un montón de este objeto (su pila, hasta 64). */
     public static int maxMonton(ItemStack st) {
@@ -76,7 +79,18 @@ public final class Colocables {
             java.util.Map.entry("hoja_sierra", new Spec(Tipo.PILA, 0.75F, true, 0.6F, 7.7F, false)),
             java.util.Map.entry("quemador", new Spec(Tipo.PILA, 0.7F, false, 3F, 0F, false)),
             java.util.Map.entry("instrumental", new Spec(Tipo.PILA, 0.8F, false, 0.9F, 0F, false)),
-            java.util.Map.entry("agujas_maquina", new Spec(Tipo.PILA, 0.6F, false, 0.85F, 0F, true)));
+            java.util.Map.entry("agujas_maquina", new Spec(Tipo.PILA, 0.6F, false, 0.85F, 0F, true)),
+            // materiales en pila (4.20.4, modelos de tools/materiales3d.py)
+            java.util.Map.entry("placas_acero", new Spec(Tipo.PILA, 0.9F, false, 1.1F, 0F, false)),
+            java.util.Map.entry("varillas_oxidadas", new Spec(Tipo.PILA, 1F, false, 1.5F, 0F, false)),
+            java.util.Map.entry("ladrillo_refractario", new Spec(Tipo.PILA, 0.7F, false, 2.65F, 0F, false)),
+            java.util.Map.entry("cemento", new Spec(Tipo.PILA, 0.9F, false, 3.9F, 0F, true)),
+            java.util.Map.entry("alambre_cobre", new Spec(Tipo.PILA, 0.7F, false, 2.4F, 0F, false)),
+            java.util.Map.entry("cables", new Spec(Tipo.PILA, 0.7F, false, 1.8F, 0F, false)),
+            java.util.Map.entry("manguera", new Spec(Tipo.PILA, 0.8F, false, 1.8F, 0F, false)),
+            java.util.Map.entry("jabon", new Spec(Tipo.PILA, 0.6F, false, 2.25F, 0F, false)),
+            java.util.Map.entry("sebo", new Spec(Tipo.PILA, 0.6F, false, 3.4F, 0F, false)),
+            java.util.Map.entry("trapo", new Spec(Tipo.PILA, 0.7F, false, 1.4F, 0F, true)));
     private static final Spec MOLDE = new Spec(Tipo.PILA, 0.8F, false, 3.2F, 0F, false);
     private static final Spec MONTON = new Spec(Tipo.MONTON, 1F, false, 4F, 0F, false);
     private static final Spec CELDA = new Spec(Tipo.PILA, 0.8F, false, 1.3F, 0F, false);
