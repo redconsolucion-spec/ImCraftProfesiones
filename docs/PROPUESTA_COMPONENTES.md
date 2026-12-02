@@ -105,7 +105,8 @@ Hoy las habilidades llegan al 10 y el diario (`JournalItem`) solo lo puede usar 
 - **Legendario** (dorado, ×50 de experiencia): obras bautizadas por una leyenda (§7) o temperamentos que despiertan (§8b). 3 propiedades mayores + 1 rasgo único: se repara sola muy despacio, prende fuego a los zombis, cura al matar, nunca se parte ni se zafa, visión nocturna en la mano (en vez de luz). Nombre propio dado por la leyenda; anuncio.
 - Ligada al alma como rasgo posible del legendario (las reglas de lo ligado ya existen en `Alma`).
 
-## 8b. Temperamentos de las épicas (usuario, 2-dic; aprobado en diseño, falta codear)
+## 8b. Temperamentos de las épicas (usuario, 2-dic; base y Promesa hechas en 4.21.5, el resto falta)
+- **Nombres (usuario, 2-dic):** estilo RPG (referencia: Hasturian Era / Simply Swords): nombre inventado + descripción en español, sin adjetivos con género («Vael'thira, Eco del Alba»); al despertar «<Nombre>, <descripción>» dorado («Vael'thira, Promesa Cumplida»). Todos en `nombres_rareza.json` → `temperamentos`.
 - **30 %** de las épicas nace con un temperamento al azar (aparte del ligado al alma de burla y del 5 % ligado de las épicas).
 - **Solo puede existir 1 objeto de cada temperamento en el servidor** (registro en SavedData). Aplica a **cualquier objeto usable** (armas, herramientas, armaduras, arcos, escudos, cañas); cada temperamento se adapta al tipo.
 - **Todo es oculto:** nada en la descripción (salvo la línea de la habilidad de la Codicia). Solo se nota por cómo se porta y por mensajes sueltos. Se afinan los números después.

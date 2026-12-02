@@ -1,8 +1,8 @@
 # ImCraft: estado del proyecto (para continuar en un chat nuevo)
 
-Última actualización: 2-dic-2026 (16:45). Versión en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **4.21.4** (compila; falta probar en el juego, igual que 4.20.x y 4.19.x).
+Última actualización: 2-dic-2026 (17:15). Versión en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **4.21.5** (compila; falta probar en el juego, igual que el resto de 4.21.x, 4.20.x y 4.19.x).
 
-> **Para Claude en el chat nuevo:** lee ESTADO completo (corto) y `CLAUDE.md`. El detalle de todo lo hecho (versiones 2.x a 4.21.4, rutas y generadores, pendientes viejos, datos técnicos) está en `docs/HISTORIAL.md`: **no lo leas entero**, búscalo con `grep -n` por versión o palabra clave (§3b = dónde está cada cosa en detalle; §4 = cada versión; §6b ciudades; §7 pendientes viejos; §8 datos técnicos). La serie 4.21 se diseña en `docs/PROPUESTA_COMPONENTES.md` (solo lo pendiente; la versión completa original está en `docs/archivo/`). Herramientas: `tools/LEEME.md`.
+> **Para Claude en el chat nuevo:** lee ESTADO completo (corto) y `CLAUDE.md`. El detalle de todo lo hecho (versiones 2.x a 4.21.5, rutas y generadores, pendientes viejos, datos técnicos) está en `docs/HISTORIAL.md`: **no lo leas entero**, búscalo con `grep -n` por versión o palabra clave (§3b = dónde está cada cosa en detalle; §4 = cada versión; §6b ciudades; §7 pendientes viejos; §8 datos técnicos). La serie 4.21 se diseña en `docs/PROPUESTA_COMPONENTES.md` (solo lo pendiente; la versión completa original está en `docs/archivo/`). Herramientas: `tools/LEEME.md`.
 
 ---
 
@@ -37,7 +37,7 @@
 - **Repo:** `redconsolucion-spec/ImCraftProfesiones`. Paquete `com.imcraft.profesiones`, modid `imcraftprof`. Compilar: `gh workflow run build.yml --ref plano-propio` (luego `gh run watch`). `prueba.yml` **no se usa**. `gh api` REST (GraphQL da 403).
 - **Generadores Python** en `tools/` (edificios, casas, muebles 3D, recursos de ítems y modelos 3D por familia: `herramientas3d.py`, `medicina3d.py`, `materiales3d.py`, `refuerzos3d.py`, `piezas3d.py`, `energia_recursos.py`, `conocimiento_recursos.py` + `categorias.txt`).
 - **Java clave:** `config/KitConfig` (ajustes, `AJUSTES_VERSION` = 15), `data/Temas` (temas y categorías/libritos, `VERSION` = 6), `data/Mesas` (qué se hace en cada mesa), `server/Conocimiento` (intentos, fallas, XP al fabricar), `server/SkillData`, `world/*` (ciudades, servicios, muebles).
-- **Serie 4.21 (componentes):** `server/Componentes` (NBT `imcraft_comp`, efectos, re-amarrar, descripción), `server/EnsambleRecipe` (yunque: pieza + palos/mango + amarre, cambiar mango, incrustar), `server/TalladoRecipe` + `item/MangoItem`, `server/Rareza` (maestría, rareza, nombres; `data/imcraftprof/nombres_rareza.json`), `server/Alma` (ligado al alma, humor, maldiciones), `server/CalidadEvents` (arma toda la descripción), mixins `ItemStackDesgasteMixin` (desgaste) e `ItemFabricadoMixin` (al fabricar: arreglos de ligadas, calidad del mango, maestría/rareza).
+- **Serie 4.21 (componentes):** `server/Componentes` (NBT `imcraft_comp`, efectos, re-amarrar, descripción), `server/EnsambleRecipe` (yunque: pieza + palos/mango + amarre, cambiar mango, incrustar), `server/TalladoRecipe` + `item/MangoItem`, `server/Rareza` (maestría, rareza, nombres; `data/imcraftprof/nombres_rareza.json`), `server/Alma` (ligado al alma, humor, maldiciones), `server/Temperamentos` (temperamentos de las épicas, Promesa, rasgos del legendario; mixin `ItemStackTemperamentoMixin`; `item/RestosItem`; tecla R `HabilidadPacket`), `server/CalidadEvents` (arma toda la descripción), mixins `ItemStackDesgasteMixin` (desgaste) e `ItemFabricadoMixin` (al fabricar: arreglos de ligadas, calidad del mango, maestría/rareza).
 - **Colocables (4.20):** `block/Colocables` (lista por id: GRANDE, PILA, MONTON), `ObjetoPuestoBlock` + renderer.
 - **Energía (4.19):** `block/energia/*`, `server/Energia`.
 - **IDs del modpack:** el usuario exporta `imcraftprof_ids.txt`; pedirlo si hace falta.
@@ -45,6 +45,7 @@
 ## 4. Lo hecho recientemente (resumen; cada versión completa en HISTORIAL §4)
 
 Todo compila; **nada de esto se ha probado en el juego**.
+- **4.21.5** temperamentos de las épicas (base: 30 %, 1 por servidor, tecla R) y la **Promesa** (+5 daño oculto, vida oculta que crece 0.5 % cada 10 min, tristeza y consuelo, despierta legendaria con rasgo; si se rompe deja «Restos de <nombre>», 13 ítems con gráfico). Nombres estilo RPG en `nombres_rareza.json`.
 - **4.21.4** ligadas de burla con humor oculto (0-100): regresan y maldicen si las regalas, guardas, quemas o destruyes; se resisten a arreglos según su humor (3er intento = Berrinche). Nada sale en la descripción.
 - **4.21.3** ligado al alma: burla (mala, poco daño, muy dura; nombre de «los que nunca te abandonan») y 5 % de las épicas. No se pierde al morir; mensaje de «descendiente de <creador>».
 - **4.21.2** maestría (nivel 9-10: encantamientos propios) y rareza (común a épico; propiedades; experiencia ×3/×8/×20; anuncio; nombres serios y de burla editables). Incrustar diamante conserva todo.
@@ -58,8 +59,8 @@ Fases A (plano) y B (calles, caminos, ríos, lagos, reparto por lote, `CiudadPla
 
 ## 6. Pendientes, en orden de importancia
 
-1. **Pruebas en el juego (el usuario).** Lo más importante: hay mucho sin probar y los errores se acumulan. Orden: 4.21.x (ensamble, mangos, rareza, ligadas) → 4.20.x (colocables, modelos 3D) → 4.19.x (energía, fragua, carreteras) → lo viejo marcado «falta probar» (HISTORIAL §7, ciudades 4.0 A/B y 4.1-4.18). Ajustar lo que pida.
-2. **Temperamentos de las épicas** (diseño aprobado: `PROPUESTA_COMPONENTES.md` §8b; los números los manda la línea «Plazos endurecidos»). Plan de entregas (falta «dale»): **4.21.5** base (30 % de las épicas, 1 por servidor en SavedData; se libera si el objeto se rompe/destruye y queda ocupado para siempre si despierta; tecla de habilidad R configurable con paquete al servidor) + **Promesa** completa; **4.21.6** Codicia; **4.21.7** Celos, Cobardía, Rencor y Vanidad; **4.21.8** Sed de sangre, Pereza, Nostalgia y Lealtad. Rasgos únicos del legendario: se repara sola despacio, prende fuego a los zombis, cura al matar, nunca se parte ni se zafa, visión nocturna en la mano.
+1. **Pruebas en el juego (el usuario).** Lo más importante: hay mucho sin probar y los errores se acumulan. Orden: 4.21.x (ensamble, mangos, rareza, ligadas, Promesa: `/give` no sirve, hay que fabricar épicas) → 4.20.x (colocables, modelos 3D) → 4.19.x (energía, fragua, carreteras) → lo viejo marcado «falta probar» (HISTORIAL §7, ciudades 4.0 A/B y 4.1-4.18). Ajustar lo que pida.
+2. **Temperamentos de las épicas** (diseño aprobado: `PROPUESTA_COMPONENTES.md` §8b; los números los manda la línea «Plazos endurecidos»). **4.21.5 hecha** (base + Promesa). Siguen: **4.21.6** Codicia (usa la tecla R ya hecha; `Temperamentos.habilidad`, agregar a `HECHOS`); **4.21.7** Celos, Cobardía, Rencor y Vanidad; **4.21.8** Sed de sangre, Pereza, Nostalgia y Lealtad. Los nombres de los 10 ya están en `nombres_rareza.json`. Rasgos del legendario ya hechos en `Temperamentos` (sirven para los que despierten).
 3. **Leyenda** (propuesta §7): nivel 11 secreto, 1 por habilidad, títulos, diario de la leyenda, bautizar obras y rareza legendaria.
 4. **Madera y piedra** (entrega 3): cabezas talladas y labradas; desactivar recetas vanilla de herramientas de madera y piedra.
 5. **Modelos 3D** de mangos, cabezas y herramientas según su mango (entrega 4; solo cuando el usuario los pida).
