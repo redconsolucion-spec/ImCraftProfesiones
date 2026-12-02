@@ -23,13 +23,24 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraftforge.registries.ForgeRegistries;
+import com.imcraft.profesiones.block.ModBlocks;
+import com.imcraft.profesiones.item.ModItems;
+import com.imcraft.profesiones.server.Conocimiento;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Panel solar, molino de viento, generador de pedal y banco de baterías (4.19.0, entrega 1: registro, estado y
- * posiciones por mundo). La producción, el desgaste, el kit y la reparación llegan en las siguientes entregas.
+ * Panel solar, molino de viento, generador de pedal y banco de baterías (4.19.0). Clic con mano vacía = estado
+ * (en el pedal: pedalear; agachado = estado). Alambre de cobre = reparar. Kit = mejorar.
  */
 public class EnergiaBlock extends BaseEntityBlock {
 
@@ -102,11 +113,78 @@ public class EnergiaBlock extends BaseEntityBlock {
 
     @Override
     public InteractionResult use(BlockState st, Level lvl, BlockPos pos, Player p, InteractionHand hand, BlockHitResult hit) {
-        if (!p.getItemInHand(hand).isEmpty()) return InteractionResult.PASS;
+        ItemStack mano = p.getItemInHand(hand);
+        boolean alambre = mano.is(ModItems.ALAMBRE_COBRE.get());
+        String kit = kitDe(mano);
+        if (!mano.isEmpty() && !alambre && kit == null) return InteractionResult.PASS;
         if (lvl.isClientSide) return InteractionResult.SUCCESS;
-        if (lvl.getBlockEntity(pos) instanceof EnergiaBlockEntity be)
-            p.displayClientMessage(Component.literal(be.estadoTexto()).withStyle(ChatFormatting.GRAY), true);
+        if (!(lvl.getBlockEntity(pos) instanceof EnergiaBlockEntity be) || !(p instanceof ServerPlayer sp)) return InteractionResult.CONSUME;
+        if (alambre) reparar(sp, be, mano);
+        else if (kit != null) instalar(sp, be, st, mano, kit);
+        else if (tipo == EnergiaTipo.GENERADOR_PEDAL && !p.isShiftKeyDown())
+            msg(sp, be.pedalear(sp) + " " + be.estadoTexto(), ChatFormatting.GRAY);
+        else msg(sp, be.estadoTexto(), ChatFormatting.GRAY);
         return InteractionResult.CONSUME;
+    }
+
+    /** Alambre de cobre: quita 25 % de desgaste. Es un intento de electrónica: si falla, se va el alambre y da toque. */
+    private static void reparar(ServerPlayer p, EnergiaBlockEntity be, ItemStack mano) {
+        if (be.desgaste <= 0) {
+            msg(p, "No le hace falta reparación.", ChatFormatting.GRAY);
+            return;
+        }
+        if (!p.getAbilities().instabuild) mano.shrink(1);
+        if (Conocimiento.intento(p, "electronica", -1)) {
+            EnergiaBlockEntity.toque(p, be.getBlockPos());
+            msg(p, "Se te cruzaron los cables: toque eléctrico y se echó a perder el alambre.", ChatFormatting.RED);
+            return;
+        }
+        be.desgaste = Math.max(0, be.desgaste - 25);
+        be.setChanged();
+        p.serverLevel().playSound(null, be.getBlockPos(), SoundEvents.COPPER_PLACE, SoundSource.BLOCKS, 1F, 1.2F);
+        msg(p, "Reparado. Desgaste: " + be.desgaste + " %.", ChatFormatting.GREEN);
+    }
+
+    /** Kit: convierte el básico en mejorado. Intento de electrónica: si falla, se quema parte del cableado (+20 % desgaste) y da toque; el kit no se pierde. */
+    private void instalar(ServerPlayer p, EnergiaBlockEntity be, BlockState st, ItemStack mano, String kit) {
+        if (!kit.equals(tipo.kit)) {
+            msg(p, "Ese kit no es para " + tipo.nombre.toLowerCase() + ".", ChatFormatting.GOLD);
+            return;
+        }
+        if (st.getValue(MEJORADO)) {
+            msg(p, "Ya está mejorado.", ChatFormatting.GRAY);
+            return;
+        }
+        if (Conocimiento.intento(p, "electronica", -1)) {
+            EnergiaBlockEntity.toque(p, be.getBlockPos());
+            be.desgaste = Math.min(100, be.desgaste + 20);
+            be.setChanged();
+            msg(p, "Conectaste mal: se quemó parte del cableado (desgaste " + be.desgaste + " %). Inténtalo otra vez.", ChatFormatting.RED);
+            return;
+        }
+        if (!p.getAbilities().instabuild) mano.shrink(1);
+        p.serverLevel().setBlock(be.getBlockPos(), st.setValue(MEJORADO, true), 3);
+        p.serverLevel().playSound(null, be.getBlockPos(), SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 1F, 1F);
+        msg(p, "Instalaste el kit: " + tipo.nombre + " mejorado.", ChatFormatting.GREEN);
+    }
+
+    @Nullable
+    private static String kitDe(ItemStack st) {
+        if (st.isEmpty()) return null;
+        ResourceLocation rl = ForgeRegistries.ITEMS.getKey(st.getItem());
+        if (rl == null || !rl.getNamespace().equals("imcraftprof")) return null;
+        for (EnergiaTipo t : EnergiaTipo.values()) if (t.kit.equals(rl.getPath())) return t.kit;
+        return null;
+    }
+
+    private static void msg(ServerPlayer p, String s, ChatFormatting c) {
+        p.displayClientMessage(Component.literal(s).withStyle(c), true);
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level lvl, BlockState st, BlockEntityType<T> type) {
+        return lvl.isClientSide ? null : createTickerHelper(type, ModBlocks.ENERGIA_BE.get(), EnergiaBlockEntity::tick);
     }
 
     static EnergiaBlock de(BlockState st) {
