@@ -282,10 +282,18 @@ Al fabricar, además de la calidad (defectuosa a excelente, el «qué tan bien h
       - «Peto Firme… Más o Menos».
     - Si se arregla (cambiar mango, re-amarrar) y deja de ser mala, recupera su nombre serio.
   - **Ligada al alma** (usuario, 2-dic). La propiedad hace que el objeto **no se pierda al morir**: reaparece contigo en tu inventario.
-    - **Caso de burla:** una mala con poco daño (bajo la base) pero mucha dureza (desgaste ≤ ×0.7) sale ligada al alma y con nombre fijo: **«Filo de Mantequilla, la que nunca te abandona»**. La versión pico: «Pico de Mantequilla, el que nunca te abandona».
+    - **Caso de burla:** una mala con poco daño (bajo la base) pero mucha dureza (desgaste ≤ ×0.7) sale ligada al alma.
+      - Su nombre sale de una lista burlona de «los que nunca te abandonan». Ej.: «Filo de Mantequilla, la que nunca te abandona», «Pico Chicloso, el que no se despega», «Hacha Lapa, la pegajosa».
+      - **No es fijo:** el jugador lo puede renombrar (yunque o mesa) y el ligado se queda.
     - **Caso bueno:** es uno de los rasgos únicos posibles de un **legendario**, y una propiedad muy rara de un épico (5 % de los épicos).
-    - Opcional de broma, solo para la de mantequilla: si la tiras, a los 5 minutos regresa sola a tu inventario. («Ya sabes que yo nunca te abandono».) Se puede desactivar en el config.
-    - Se puede guardar en cofres, pero si otro la agarra y muere, regresa a su dueño original (se guarda el UUID del dueño).
+    - **Si la tiras** (usuario, 2-dic):
+      - **Al minuto** regresa sola a tu inventario.
+      - Si el inventario está lleno, **tira otra cosa al piso** para hacerse lugar (la última ranura ocupada que no sea otra ligada).
+      - Solo aplica a las de burla; las buenas ligadas no se regresan solas. Se puede apagar en el config.
+    - **Al morir y renacer** (usuario, 2-dic): aparece en tu inventario con el mensaje:
+      > «<nombre del objeto> te reconoció como descendiente de <su dueño anterior> y se quedará contigo para la eternidad.»
+      - <dueño anterior> es quien la tenía antes de morir. Si eres tú mismo, dice «de tu vida pasada». Confirmar con el usuario si prefiere el nombre del **creador**.
+    - Se puede guardar en cofres. Si otro la agarra y muere, regresa a su dueño (se guarda el UUID del dueño).
     - Técnico:
       - Al morir (`LivingDropsEvent`) se sacan de los drops y se guardan en el SavedData; se devuelven en `PlayerEvent.Clone` o al reaparecer.
       - Compatible con la regla `keepInventory`.
