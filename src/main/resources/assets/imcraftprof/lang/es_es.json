@@ -408,5 +408,6 @@
  "item.imcraftprof.kit_panel_solar": "Kit: paneles con seguidor solar",
  "item.imcraftprof.kit_molino_viento": "Kit: molino de 3 palas con freno",
  "item.imcraftprof.kit_generador_pedal": "Kit: bici con volante de inercia",
- "item.imcraftprof.kit_banco_baterias": "Kit: baterías de ciclo profundo con inversor"
+ "item.imcraftprof.kit_banco_baterias": "Kit: baterías de ciclo profundo con inversor",
+ "block.imcraftprof.pieza_puesta": "Pieza de fragua"
 }

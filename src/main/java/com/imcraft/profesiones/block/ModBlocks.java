@@ -292,6 +292,15 @@ public final class ModBlocks {
             BLOCK_ENTITIES.register("energia", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.energia.EnergiaBlockEntity::new,
                     ENERGIA.values().stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
 
+    // ------------------------------------------------------------------ pieza de fragua puesta (4.19.2)
+    public static final RegistryObject<Block> PIEZA_PUESTA = BLOCKS.register("pieza_puesta", () -> new PiezaPuestaBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(0.2f).sound(SoundType.METAL).noOcclusion().noCollission()
+                    .noLootTable().lightLevel(st -> st.getValue(PiezaPuestaBlock.ROJO) ? 7 : 0)));
+
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<PiezaPuestaBlockEntity>> PIEZA_PUESTA_BE =
+            BLOCK_ENTITIES.register("pieza_puesta", () -> BlockEntityType.Builder.of(PiezaPuestaBlockEntity::new, PIEZA_PUESTA.get()).build(null));
+
     public static void init() {}
 
     private ModBlocks() {}

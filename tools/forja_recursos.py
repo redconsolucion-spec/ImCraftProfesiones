@@ -225,3 +225,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+    # las piezas usan modelos 3D (tools/piezas3d.py): rehacerlos para no dejar los 2D
+    import piezas3d
+    piezas3d.main()

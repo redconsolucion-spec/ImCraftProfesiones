@@ -21,16 +21,21 @@ public final class MesaClient {
         });
     }
 
-    /** Las piezas de la fragua se pintan del color de su metal. */
+    /** Las piezas de la fragua se pintan según su estado: al rojo, frágil (casi negra) o del color de su metal. */
     @SubscribeEvent
     public static void onColores(net.minecraftforge.client.event.RegisterColorHandlersEvent.Item event) {
         for (var it : com.imcraft.profesiones.item.ModItems.PIEZAS.values()) {
             event.register((stack, capa) -> {
                 if (capa != 0) return -1;
-                var m = com.imcraft.profesiones.data.Fragua.METALES.get(com.imcraft.profesiones.item.PiezaItem.metal(stack));
-                return m == null ? -1 : 0xFF000000 | m.color();
+                var lvl = net.minecraft.client.Minecraft.getInstance().level;
+                return 0xFF000000 | com.imcraft.profesiones.item.PiezaItem.color(stack, lvl == null ? 0 : lvl.getGameTime());
             }, it.get());
         }
+    }
+
+    @SubscribeEvent
+    public static void onRenderers(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(ModBlocks.PIEZA_PUESTA_BE.get(), PiezaPuestaRenderer::new);
     }
 
     private MesaClient() {}

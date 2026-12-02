@@ -1,6 +1,6 @@
 # ImCraft: estado del proyecto (para continuar en un chat nuevo)
 
-Última actualización: 1-dic-2026 (21:10). Versión del mod en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **4.19.1** (arreglos de la fragua sobre la 4.19.0 energía casera; falta probar en el juego).
+Última actualización: 1-dic-2026 (21:35). Versión del mod en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **4.19.2** (piezas de fragua 3D y colocables; antes 4.19.1 arreglos de fragua y 4.19.0 energía casera; falta probar en el juego).
 
 > **Para Claude en el chat nuevo:** lee ESTE archivo completo (es corto) y `CLAUDE.md`. El historial íntegro (versiones 2.x a 4.18, pendientes viejos, datos técnicos) está en `docs/HISTORIAL.md`: **no lo leas entero**, búscalo con `grep -n` por versión o palabra clave. Las referencias a §4, §5, §6b, §7 y §8 apuntan a ese archivo. Herramientas: `tools/LEEME.md`.
 
@@ -69,6 +69,11 @@
 
 ## 4. Lo hecho recientemente (solo lo último; el resto en HISTORIAL.md §4)
 
+- **4.19.2 (1-dic), piezas de la fragua (pedido del usuario):**
+  - Enfriado lento: la pieza sigue al rojo 3 min (`PiezaItem.ENFRIA`, NBT `enfria`), quema en la mano sin guantes de cuero; templar solo en los primeros 30 s (`caliente`, `Forja.CALIENTE`). Pasados los 30 s sin templar queda frágil aunque siga roja (`revisarTemple`). Templar apaga el rojo de golpe.
+  - Color por estado (`PiezaItem.color`, tinte de `MesaClient`): al rojo de rojo anaranjado brillante a rojo oscuro y al final se funde con el color frío; frágil = color del metal casi negro; templada o normal = color del metal (hierro como la espada de hierro).
+  - Modelos 3D de las 9 piezas en grises con tintindex 0: `tools/piezas3d.py` (paleta `textures/item/pieza3d_paleta.png`); `forja_recursos.py` lo llama al final para no pisarlos con los 2D. La hoja de espada va en diagonal (rotación de elementos −45° en Z). Si se ven mal en el inventario: ajustar `DISPLAY['gui']` o las cajas en ese archivo.
+  - Se pueden colocar: agachado + clic derecho en la cara de arriba de un bloque sólido → bloque `pieza_puesta` (`PiezaPuestaBlock` + BE + `client/mesa/PiezaPuestaRenderer`, acostada, girada según el jugador, brilla al rojo y da luz 7). Clic con mano vacía la levanta (al rojo sin guantes de cuero: 2 de daño). Se sigue enfriando y se vuelve frágil igual. Para templar hay que levantarla.
 - **4.19.1 (1-dic), arreglos de la fragua y mesas (reportados por el usuario):**
   - La fragua dejaba de prender combustible con el crisol lleno o sin metal en las casillas → el metal se enfriaba y no se podía vaciar (con el crisol lleno se quedaba trabada). Ahora prende también si hay metal en el crisol (`MesaBlockEntity.hornear`, carbón y gas).
   - Si el metal del crisol baja de su fusión queda `solido`; al volver a fundirlo suma `RECALENTAR_ESCORIA` = 10 de escoria (suciedad × mejora). `Forja.vaciar` avisa «se solidificó…».
