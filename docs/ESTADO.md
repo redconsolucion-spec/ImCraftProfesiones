@@ -1,6 +1,6 @@
 # ImCraft: estado del proyecto (para continuar en un chat nuevo)
 
-Última actualización: 2-dic-2026 (07:10). Versión del mod en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **4.19.3** (carreteras sin escalones y sin nieve/restos flotando; antes 4.19.2 piezas de fragua 3D y colocables, 4.19.1 arreglos de fragua y 4.19.0 energía casera; falta probar en el juego).
+Última actualización: 2-dic-2026 (07:50). Versión del mod en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **4.20.0** (objetos colocables como decoración, entrega 1 de 6; antes 4.19.3 carreteras sin escalones y sin nieve/restos flotando; antes 4.19.2 piezas de fragua 3D y colocables, 4.19.1 arreglos de fragua y 4.19.0 energía casera; falta probar en el juego).
 
 > **Para Claude en el chat nuevo:** lee ESTE archivo completo (es corto) y `CLAUDE.md`. El historial íntegro (versiones 2.x a 4.18, pendientes viejos, datos técnicos) está en `docs/HISTORIAL.md`: **no lo leas entero**, búscalo con `grep -n` por versión o palabra clave. Las referencias a §4, §5, §6b, §7 y §8 apuntan a ese archivo. Herramientas: `tools/LEEME.md`.
 
@@ -70,6 +70,12 @@
 
 ## 4. Lo hecho recientemente (solo lo último; el resto en HISTORIAL.md §4)
 
+- **4.20 (2-dic), OBJETOS COLOCABLES Y TODO A 3D REALISTA (plan aprobado por el usuario; las pruebas de 4.19.x quedan pendientes):**
+  - Revisión: de 568 modelos de ítem, 254 ya eran 3D, 55 son bloques y 258 seguían en 2D: 192 de ropa (se queda con ícono plano; puesta ya es 3D GeckoLib) y **66 ítems** sin 3D: herramientas (atizador, cepillo_alambre, cizalla, desarmador, pala_v, soplete, boquilla, quemador, hoja_sierra, aguja, agujas_maquina, estacas), tanques (acetileno, gas, oxigeno, vacio), medicina (analgesicos, antibioticos, complejo_b, ferula, gotas_oidos, gotas_ojos, inhalador, instrumental, pomada_quemaduras, te_tila), materiales/química (azufre, cal_viva, carbon_activado, carburo_calcio, cemento, ceniza, escoria, etanol, jabon, ladrillo_refractario, lejia, salitre, sebo, solvente, alambre_cobre, cables, manguera, placas_acero, resortes, refacciones, chatarra, varillas_oxidadas, trapo), refuerzos/barricadas (chasis ×4, costados_lamina/madera, defensa_lamina/tubo/vigas, malla_ciclonica, malla_puas, porton_malla, puas_acero, reja_ventanas, ventanas_lamina/madera) y diario.
+  - Decisión del usuario: **3D realista**; los ítems chicos se colocan como **montoncitos 3D** de decoración que crecen con cada clic (3 tamaños). No se colocan: ropa/protección, mejoras, (la medicina sí, en montoncito).
+  - Entregas: ~~1) bloque genérico + ítems ya 3D~~ (hecho, 4.20.0); 2) montoncitos de clavos, remaches, electrodos, fundente, varilla_delgada; 3) herramientas y tanques a 3D (colocables; tanques de pie); 4) medicina a 3D (montoncito); 5) materiales a 3D (polvos/pedacería en montoncito; placas, varillas, ladrillos y costales en pila); 6) refuerzos/barricadas y diario a 3D.
+  - **4.20.0 (entrega 1; falta probar en el juego):** bloque `objeto_puesto` (`ObjetoPuestoBlock` + BE + `client/mesa/ObjetoPuestoRenderer`). Agachado + clic derecho en la cara de arriba de un bloque sólido (evento `RightClickBlock` en `ObjetoPuestoBlock.onClick`) con un ítem de `block/Colocables` (lista por id: tipo, escala, acostar, grosor, base). GRANDE (alternador, batería, inversor, regulador, kits): uno por bloque, asentado, frente (−z del modelo) hacia el jugador, con colisión. PILA (libros, revistas, VHS, libritos DIY, moldes, celda solar): hasta 6 encima en el mismo bloque, con giro al azar ±12°; libros/revistas/VHS se acuestan con portada arriba. Clic con mano vacía levanta el de arriba; romperlo suelta todo. Se dibuja con el modelo de ítem con `ItemDisplayContext.NONE`. Si algo sale de lado, al revés o flotando: ajustar en `Colocables` (escala/grosor/base) o los giros en `ObjetoPuestoRenderer` (`180 − giro` grandes, `XP −90` acostados).
+
 - **4.19.3 (2-dic), carreteras (reportado por el usuario; falta probar en el juego):**
   - Escalones: en terreno plano la carretera y las veredas van SIEMPRE a la altura fija del mundo (`alturaPlano`, la misma de calles, lotes y agua; ~y=67-68). Antes seguían el suelo si difería ±1. Hoyos ≤3 se rellenan (tierra/piedra), >3 puente con pilares (veredas: tablones); lomitas se recortan. Con terreno con relieve sigue como antes. (`CiudadPlacer.caminos`)
   - Basura de árboles: `TreeCleaner.removeTree` ahora quita nieve, lianas, cacao, musgo, etc. pegados a hojas/troncos quitados. Tras poner un camino, `TreeCleaner.limpiarCamino` corre `sweepFloating` + `leftovers` en ese chunk y deja el chunk y sus 8 vecinos para un repaso a los 15 s (`REPASO_CAMINO`). `sweepFloating` cuenta las columnas de chunks sin cargar como tronco (no mocha árboles del borde).
@@ -106,6 +112,7 @@
 Fases A (plano) y B (calles, caminos, ríos, lagos, reparto por lote, `CiudadPlacer`) **hechas y compiladas; faltan probar en el juego**. Pendientes: **C** (reparto por tipo, emblemáticos y estadios en lotes 4×4, casas especiales `esp_*`, letreros), **D** (carreteras con retén/aeropuerto), **E** (quitar Lost Cities). Detalle completo, configuración y vistas previas: `docs/HISTORIAL.md` §6b.
 
 ## 6. Próximos pasos
+0. Seguir con la entrega 2 de 4.20 (montoncitos; ver §4).
 1. Que el usuario pruebe la 4.19.0 en el juego (modelos de piezas y kits, molino girando, producción, pedal, baterías, kit, reparación) y ajustar lo que pida.
 2. Que el usuario pruebe en el juego lo marcado "falta probar" (4.0 A/B, 4.1 a 4.18; detalle en HISTORIAL §4 y §7).
 3. Fases C, D y E de las ciudades propias.

@@ -301,6 +301,15 @@ public final class ModBlocks {
     public static final RegistryObject<BlockEntityType<PiezaPuestaBlockEntity>> PIEZA_PUESTA_BE =
             BLOCK_ENTITIES.register("pieza_puesta", () -> BlockEntityType.Builder.of(PiezaPuestaBlockEntity::new, PIEZA_PUESTA.get()).build(null));
 
+    // ------------------------------------------------------------------ objetos puestos como decoración (4.20.0)
+    public static final RegistryObject<Block> OBJETO_PUESTO = BLOCKS.register("objeto_puesto", () -> new ObjetoPuestoBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(0.2f).sound(SoundType.WOOD).noOcclusion()
+                    .dynamicShape().noLootTable()));
+
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<ObjetoPuestoBlockEntity>> OBJETO_PUESTO_BE =
+            BLOCK_ENTITIES.register("objeto_puesto", () -> BlockEntityType.Builder.of(ObjetoPuestoBlockEntity::new, OBJETO_PUESTO.get()).build(null));
+
     public static void init() {}
 
     private ModBlocks() {}

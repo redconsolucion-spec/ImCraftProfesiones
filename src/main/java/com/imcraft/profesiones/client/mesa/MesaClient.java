@@ -36,6 +36,7 @@ public final class MesaClient {
     @SubscribeEvent
     public static void onRenderers(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlocks.PIEZA_PUESTA_BE.get(), PiezaPuestaRenderer::new);
+        event.registerBlockEntityRenderer(ModBlocks.OBJETO_PUESTO_BE.get(), ObjetoPuestoRenderer::new);
     }
 
     private MesaClient() {}
