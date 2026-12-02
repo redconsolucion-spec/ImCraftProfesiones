@@ -53,6 +53,7 @@ public final class ModItems {
     public static final Map<String, RegistryObject<Item>> REFUERZOS = new LinkedHashMap<>();
     public static final Map<String, RegistryObject<Item>> CHASIS = new LinkedHashMap<>();
     public static final Map<String, RegistryObject<Item>> DIY = new LinkedHashMap<>(), VHS = new LinkedHashMap<>();
+    public static RegistryObject<Item> MANGO_CORTO, MANGO_LARGO, MANGO_FORRADO;
     public static RegistryObject<Item> CHATARRA, ALAMBRE_COBRE, DESARMADOR, CIZALLA, SOPLETE, MANGUERA;
     public static RegistryObject<Item> ETANOL, CENIZA, LEJIA, SEBO, CAL_VIVA, CEMENTO, SALITRE, AZUFRE;
     public static RegistryObject<Item> TANQUE_VACIO, TANQUE_OXIGENO, TANQUE_ACETILENO, TANQUE_GAS, CARBURO;
@@ -112,6 +113,9 @@ public final class ModItems {
         for (String cat : com.imcraft.profesiones.data.Temas.categoriasDefecto().keySet()) {
             DIY.put(cat, ITEMS.register("diy_" + cat, () -> new LibritoItem(cat, new Item.Properties())));
         }
+        MANGO_CORTO = ITEMS.register("mango_corto", () -> new MangoItem("corto", new Item.Properties()));
+        MANGO_LARGO = ITEMS.register("mango_largo", () -> new MangoItem("largo", new Item.Properties().stacksTo(16)));
+        MANGO_FORRADO = ITEMS.register("mango_forrado", () -> new MangoItem("forrado", new Item.Properties()));
         CHATARRA = ITEMS.register("chatarra", () -> new Item(new Item.Properties()));
         ALAMBRE_COBRE = ITEMS.register("alambre_cobre", () -> new Item(new Item.Properties()));
         DESARMADOR = ITEMS.register("desarmador", () -> new HerramientaDesarmeItem("Aparatos, lámparas y electrónica", new Item.Properties().durability(160)));

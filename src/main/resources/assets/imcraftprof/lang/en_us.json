@@ -410,5 +410,9 @@
  "item.imcraftprof.kit_generador_pedal": "Kit: bici con volante de inercia",
  "item.imcraftprof.kit_banco_baterias": "Kit: baterías de ciclo profundo con inversor",
  "block.imcraftprof.pieza_puesta": "Forged part",
- "block.imcraftprof.objeto_puesto": "Placed object"
+ "block.imcraftprof.objeto_puesto": "Placed object",
+ "item.imcraftprof.mango_corto": "Carved short handle",
+ "item.imcraftprof.mango_largo": "Carved long handle",
+ "item.imcraftprof.mango_forrado": "Wrapped carved handle",
+ "item.imcraftprof.diy_tallado": "DIY: Carving"
 }

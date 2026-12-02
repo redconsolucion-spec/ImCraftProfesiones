@@ -34,6 +34,8 @@ public class EnsambleRecipe extends CustomRecipe {
             DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, ImcraftProfesiones.MODID);
     public static final RegistryObject<RecipeSerializer<EnsambleRecipe>> SERIALIZER =
             SERIALIZERS.register("ensamble", () -> new SimpleCraftingRecipeSerializer<>(EnsambleRecipe::new));
+    public static final RegistryObject<RecipeSerializer<TalladoRecipe>> TALLADO =
+            SERIALIZERS.register("tallado", () -> new SimpleCraftingRecipeSerializer<>(TalladoRecipe::new));
 
     public static final String CALIDAD = "imcraft_calidad";
 
@@ -52,7 +54,7 @@ public class EnsambleRecipe extends CustomRecipe {
         int palos = 0, placas = 0, diamantes = 0, otros = 0, extrasForma = 0;
         String metalPlacas = null;
         int sumaCalidad = 0;
-        ItemStack amarre = ItemStack.EMPTY, base = ItemStack.EMPTY;
+        ItemStack amarre = ItemStack.EMPTY, base = ItemStack.EMPTY, mango = ItemStack.EMPTY, herrCambio = ItemStack.EMPTY;
         boolean caliente = false;
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack st = inv.getItem(i);
@@ -69,6 +71,9 @@ public class EnsambleRecipe extends CustomRecipe {
                 }
                 CompoundTag t = st.getTagElement(PiezaItem.TAG);
                 if (t != null && t.getLong("caliente") > 0) caliente = true;
+            } else if (st.getItem() instanceof com.imcraft.profesiones.item.MangoItem) {
+                if (!mango.isEmpty()) return ItemStack.EMPTY;
+                mango = st;
             } else if (st.is(Items.STICK)) {
                 palos++;
             } else if (Componentes.amarreDe(st) != null) {
@@ -82,11 +87,23 @@ public class EnsambleRecipe extends CustomRecipe {
             } else if (esDeHierro(st)) {
                 if (!base.isEmpty()) return ItemStack.EMPTY;
                 base = st;
+            } else if (esHerramientaMetal(st)) {
+                if (!herrCambio.isEmpty()) return ItemStack.EMPTY;
+                herrCambio = st;
             } else {
                 otros++;
             }
         }
         if (otros > 0 || caliente) return ItemStack.EMPTY;
+
+        // Cambiar mango: herramienta de metal + mango tallado (+ amarre)
+        if (!mango.isEmpty() && pieza.isEmpty()) {
+            ItemStack herr = !base.isEmpty() ? base : herrCambio;
+            if (herr.isEmpty() || !esHerramientaMetal(herr) || (!base.isEmpty() && !herrCambio.isEmpty()) || placas > 0 || palos > 0 || diamantes > 0 || extrasForma > 0)
+                return ItemStack.EMPTY;
+            return cambiarMango(herr, mango, amarre);
+        }
+        if (!herrCambio.isEmpty()) return ItemStack.EMPTY;
 
         // Incrustar diamantes
         if (!base.isEmpty()) {
@@ -116,8 +133,10 @@ public class EnsambleRecipe extends CustomRecipe {
         }
         if (extrasForma > 0) return ItemStack.EMPTY;
 
-        // Herramienta
-        if (pieza.isEmpty() || palos < 1 || palos > 2) return ItemStack.EMPTY;
+        // Herramienta: pieza + 1-2 palos o 1 mango tallado/forrado
+        if (pieza.isEmpty()) return ItemStack.EMPTY;
+        com.imcraft.profesiones.item.MangoItem mi = mango.getItem() instanceof com.imcraft.profesiones.item.MangoItem m ? m : null;
+        if (mi != null ? (palos > 0 || mi.tipo.equals("largo")) : (palos < 1 || palos > 2)) return ItemStack.EMPTY;
         PiezaItem pi = (PiezaItem) pieza.getItem();
         String herr = Fragua.HERRAMIENTA.get(pi.forma);
         String metal = PiezaItem.metal(pieza);
@@ -133,10 +152,69 @@ public class EnsambleRecipe extends CustomRecipe {
         else if (t != null && t.getBoolean("fragil")) { temple = "fragil"; cal -= 1; }
         int calHoja = cal;
         if (amarre.is(Items.LEATHER)) cal += 1;
-        else if (amarre.isEmpty()) cal -= 1;
+        else if (amarre.isEmpty() && mi == null) cal -= 1;
         ItemStack out = new ItemStack(it);
         aplicarCalidad(out, Math.max(0, Math.min(4, cal)));
-        Componentes.escribir(out, metal, calHoja, temple, palos, Componentes.amarreDe(amarre));
+        if (mi == null) Componentes.escribir(out, metal, calHoja, temple, palos, Componentes.amarreDe(amarre));
+        else Componentes.escribir(out, metal, calHoja, temple, mi.tipoComp(), com.imcraft.profesiones.item.MangoItem.madera(mango),
+                Math.max(0, com.imcraft.profesiones.item.MangoItem.calidad(mango)), 0, Componentes.amarreDe(amarre));
+        return out;
+    }
+
+    /** ¿Esta mesa es un cambio de mango (herramienta + mango)? No cuenta como fabricar: no hay intento ni accidente. */
+    public static boolean esCambioMango(net.minecraft.world.Container inv) {
+        boolean m = false, h = false;
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack st = inv.getItem(i);
+            if (st.getItem() instanceof com.imcraft.profesiones.item.MangoItem) m = true;
+            else if (!st.isEmpty() && esHerramientaMetal(st)) h = true;
+        }
+        return m && h;
+    }
+
+    private static final java.util.List<String> TIPOS = java.util.List.of("sword", "axe", "pickaxe", "shovel", "hoe");
+
+    /** Herramienta o espada de metal (hierro, oro, acero, diamante, netherita) o cualquiera que ya tenga componentes. */
+    static boolean esHerramientaMetal(ItemStack st) {
+        if (st.getTagElement(Componentes.TAG) != null) return true;
+        ResourceLocation rl = ForgeRegistries.ITEMS.getKey(st.getItem());
+        if (rl == null) return false;
+        String p = rl.getPath();
+        int i = p.lastIndexOf('_');
+        if (i < 0 || !TIPOS.contains(p.substring(i + 1))) return false;
+        String pre = rl.getNamespace() + ":" + p.substring(0, i + 1);
+        return pre.equals("minecraft:diamond_") || Fragua.PREFIJO.containsValue(pre);
+    }
+
+    /** Metal de la hoja según el objeto (el diamante va sobre hierro). */
+    private static String metalDe(ItemStack st) {
+        ResourceLocation rl = ForgeRegistries.ITEMS.getKey(st.getItem());
+        String s = rl == null ? "" : rl.toString();
+        for (var e : Fragua.PREFIJO.entrySet()) if (!e.getValue().isEmpty() && s.startsWith(e.getValue())) return e.getKey();
+        return "hierro";
+    }
+
+    /** Misma hoja con mango nuevo (el viejo se pierde). Conserva desgaste, encantamientos y nombre. */
+    private static ItemStack cambiarMango(ItemStack herr, ItemStack mango, ItemStack amarre) {
+        com.imcraft.profesiones.item.MangoItem mi = (com.imcraft.profesiones.item.MangoItem) mango.getItem();
+        if (mi.tipo.equals("largo")) return ItemStack.EMPTY;
+        ItemStack out = herr.copyWithCount(1);
+        net.minecraft.nbt.CompoundTag c = out.getTagElement(Componentes.TAG);
+        String metal, temple;
+        int calHoja;
+        if (c != null) {
+            metal = c.getCompound("hoja").getString("mat");
+            calHoja = c.getCompound("hoja").getInt("cal");
+            temple = c.getCompound("hoja").getString("temple");
+        } else {
+            metal = metalDe(herr);
+            calHoja = out.getTag() != null && out.getTag().contains(CALIDAD) ? out.getTag().getInt(CALIDAD) : 2;
+            temple = "normal";
+        }
+        Componentes.escribir(out, metal, calHoja, temple, mi.tipoComp(), com.imcraft.profesiones.item.MangoItem.madera(mango),
+                Math.max(0, com.imcraft.profesiones.item.MangoItem.calidad(mango)), 0, Componentes.amarreDe(amarre));
+        int cal = calHoja + (amarre.is(Items.LEATHER) ? 1 : 0);
+        out.getOrCreateTag().putInt(CALIDAD, Math.max(0, Math.min(4, cal)));
         return out;
     }
 

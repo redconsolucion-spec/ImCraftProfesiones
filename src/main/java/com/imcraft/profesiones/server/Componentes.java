@@ -44,6 +44,28 @@ public final class Componentes {
     /** 1 de cada N golpes o bloques minados una hoja frágil se parte. */
     public static final int PARTIR = 300;
     private static final UUID VELOCIDAD = UUID.fromString("6f1b6c2e-3a41-4c55-9d1e-0a1b2c3d4e41");
+    private static final UUID DANO = UUID.fromString("6f1b6c2e-3a41-4c55-9d1e-0a1b2c3d4e42");
+
+    /** Madera de un mango tallado: velocidad de ataque (fracción), multiplicador de desgaste y daño extra. */
+    public record Madera(String nombre, double vel, double desg, double dano, String efecto) {}
+
+    private static final java.util.Map<String, Madera> MADERAS = java.util.Map.ofEntries(
+            java.util.Map.entry("roble", new Madera("roble", 0, 1, 0, "")),
+            java.util.Map.entry("abedul", new Madera("abedul", 0.05, 1.1, 0, "Ligera: ataque +5 %, desgaste ×1.1")),
+            java.util.Map.entry("abeto", new Madera("abeto", 0, 0.9, 0, "Resistente: desgaste ×0.9")),
+            java.util.Map.entry("roble_oscuro", new Madera("roble oscuro", -0.05, 1, 0.5, "Pesada: daño +0.5, ataque −5 %")),
+            java.util.Map.entry("acacia", new Madera("acacia", 0, 0.85, 0, "Dura: desgaste ×0.85")),
+            java.util.Map.entry("jungla", new Madera("jungla", 0, 1, 0, "Aguanta la humedad")),
+            java.util.Map.entry("mangle", new Madera("mangle", 0, 1, 0, "Aguanta la humedad")),
+            java.util.Map.entry("cerezo", new Madera("cerezo", 0, 1, 0, "Se ve bonita")),
+            java.util.Map.entry("bambu", new Madera("bambú", 0.10, 1.3, 0, "Ligero y frágil: ataque +10 %, desgaste ×1.3")),
+            java.util.Map.entry("carmesi", new Madera("carmesí", 0, 1, 0, "")),
+            java.util.Map.entry("distorsionada", new Madera("madera distorsionada", 0, 1, 0, "")),
+            java.util.Map.entry("otra", new Madera("madera", 0, 1, 0, "")));
+
+    public static Madera madera(String id) {
+        return MADERAS.getOrDefault(id == null ? "" : id, MADERAS.get("roble"));
+    }
 
     // ---------- datos ----------
 
@@ -61,8 +83,14 @@ public final class Componentes {
         return st.isEmpty() ? null : st.getTagElement(TAG);
     }
 
-    /** Escribe los componentes de una herramienta recién ensamblada (mango improvisado de palos). */
+    /** Escribe los componentes de una herramienta recién ensamblada con mango improvisado de palos. */
     public static void escribir(ItemStack out, String metal, int calHoja, String temple, int palos, String amarre) {
+        escribir(out, metal, calHoja, temple, "improvisado", "", 2, palos, amarre);
+    }
+
+    /** Escribe los componentes de una herramienta (mango: improvisado, tallado o forrado). */
+    public static void escribir(ItemStack out, String metal, int calHoja, String temple, String mangoTipo, String madera,
+                                int calMango, int palos, String amarre) {
         CompoundTag c = new CompoundTag();
         CompoundTag h = new CompoundTag();
         h.putString("mat", metal);
@@ -70,9 +98,9 @@ public final class Componentes {
         h.putString("temple", temple);
         c.put("hoja", h);
         CompoundTag m = new CompoundTag();
-        m.putString("tipo", "improvisado");
-        m.putString("madera", "");
-        m.putInt("cal", 2);
+        m.putString("tipo", mangoTipo);
+        m.putString("madera", madera);
+        m.putInt("cal", Math.max(0, Math.min(4, calMango)));
         m.putInt("palos", palos);
         c.put("mango", m);
         CompoundTag a = new CompoundTag();
@@ -85,6 +113,8 @@ public final class Componentes {
     private static String mango(CompoundTag c) { return c.getCompound("mango").getString("tipo"); }
     private static String amarre(CompoundTag c) { return c.getCompound("amarre").getString("tipo"); }
     private static boolean zafado(CompoundTag c) { return c.getCompound("amarre").getBoolean("zafado"); }
+    private static boolean tallado(CompoundTag c) { return !"improvisado".equals(mango(c)) && !mango(c).isEmpty(); }
+    private static Madera maderaDe(CompoundTag c) { return tallado(c) ? madera(c.getCompound("mango").getString("madera")) : MADERAS.get("roble"); }
     private static boolean fragil(CompoundTag c) { return "fragil".equals(c.getCompound("hoja").getString("temple")); }
 
     // ---------- efectos ----------
@@ -96,6 +126,7 @@ public final class Componentes {
             case "forrado" -> 0.05;
             default -> 0;
         };
+        v += maderaDe(c).vel();
         if ("alambre".equals(amarre(c))) v -= 0.05;
         if (zafado(c)) v -= 0.20;
         return v;
@@ -112,6 +143,7 @@ public final class Componentes {
         if (!"improvisado".equals(mango(c))) {
             int cm = c.getCompound("mango").getInt("cal");
             d *= 1 - (cm - 2) * 0.075; // calidad del mango: ±15 %
+            d *= maderaDe(c).desg();
         }
         return d;
     }
@@ -128,7 +160,7 @@ public final class Componentes {
             case "hilo" -> 200;
             case "fibra" -> 120;
             case "trapo" -> 50;
-            default -> 40; // sin amarre
+            default -> tallado(c) ? 0 : 40; // sin amarre: con palos se zafa seguido; tallado y ajustado no
         };
         if (n > 0 && !"improvisado".equals(mango(c))) n *= 3;
         return n;
@@ -156,6 +188,9 @@ public final class Componentes {
         if (st.getItem() instanceof ArmorItem) return;
         CompoundTag c = datos(st);
         if (c == null) return;
+        double dano = maderaDe(c).dano();
+        if (dano != 0) e.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(DANO, "imcraft_comp", dano,
+                AttributeModifier.Operation.ADDITION));
         double v = velocidad(c);
         if (v != 0) e.addModifier(Attributes.ATTACK_SPEED, new AttributeModifier(VELOCIDAD, "imcraft_comp", v,
                 AttributeModifier.Operation.MULTIPLY_TOTAL));
@@ -227,6 +262,18 @@ public final class Componentes {
         p.displayClientMessage(Component.literal("Re-amarraste la herramienta."), true);
     }
 
+    /** Al tallar un mango: su calidad sale de la habilidad de carpintería (nivel 0 → mala, 3 → normal, 6 → buena, 9 → excelente) ± suerte. */
+    @SubscribeEvent
+    public static void onCrafted(PlayerEvent.ItemCraftedEvent e) {
+        ItemStack st = e.getCrafting();
+        if (st.isEmpty() || !(st.getItem() instanceof com.imcraft.profesiones.item.MangoItem)) return;
+        if (com.imcraft.profesiones.item.MangoItem.calidad(st) >= 0) return;
+        int nivel = e.getEntity() instanceof ServerPlayer sp ? SkillData.level(sp, "carpinteria") : 0;
+        int r = e.getEntity().getRandom().nextInt(10);
+        int cal = 1 + nivel / 3 + (r < 2 ? -1 : r >= 8 ? 1 : 0);
+        com.imcraft.profesiones.item.MangoItem.poner(st, com.imcraft.profesiones.item.MangoItem.madera(st), cal);
+    }
+
     // ---------- descripción ----------
 
     private static String pct(double v) {
@@ -251,14 +298,15 @@ public final class Componentes {
         String mt = mango(c);
         String mango = switch (mt) {
             case "improvisado" -> "Mango improvisado (" + Math.max(1, c.getCompound("mango").getInt("palos")) + " palos)";
-            case "tallado" -> "Mango tallado";
-            case "forrado" -> "Mango tallado y forrado";
+            case "tallado" -> "Mango tallado de " + maderaDe(c).nombre() + " (" + Fragua.CALIDAD[Math.max(0, Math.min(4, c.getCompound("mango").getInt("cal")))] + ")";
+            case "forrado" -> "Mango forrado de " + maderaDe(c).nombre() + " (" + Fragua.CALIDAD[Math.max(0, Math.min(4, c.getCompound("mango").getInt("cal")))] + ")";
             case "hueso" -> "Mango de hueso";
             default -> "Mango: " + mt;
         };
-        double vm = switch (mt) { case "improvisado" -> -0.10; case "forrado" -> 0.05; default -> 0; };
+        double vm = switch (mt) { case "improvisado" -> -0.10; case "forrado" -> 0.05; default -> 0; } + maderaDe(c).vel();
+        double dm = maderaDe(c).dano();
         double d = desgaste(c);
-        mango += ":" + (vm != 0 ? " ataque " + pct(vm) + "," : "") + " desgaste ×" + String.format(java.util.Locale.ROOT, "%.2f", d).replaceAll("0+$", "").replaceAll("\\.$", "");
+        mango += ":" + (dm != 0 ? " daño +" + dm + "," : "") + (Math.abs(vm) > 1e-9 ? " ataque " + pct(vm) + "," : "") + " desgaste ×" + String.format(java.util.Locale.ROOT, "%.2f", d).replaceAll("0+$", "").replaceAll("\\.$", "");
         out.add(Component.literal(mango).withStyle(ChatFormatting.GRAY));
 
         String at = amarre(c);
@@ -268,7 +316,7 @@ public final class Componentes {
             case "hilo" -> "Amarre de hilo";
             case "fibra" -> "Amarre de cuerda de fibra (a veces se zafa)";
             case "trapo" -> "Amarre de trapo (se zafa seguido)";
-            default -> "Sin amarre (se zafa seguido)";
+            default -> tallado(c) ? "Sin amarre (mango ajustado)" : "Sin amarre (se zafa seguido)";
         };
         out.add(Component.literal(amarre).withStyle(ChatFormatting.GRAY));
         if (zafado(c)) out.add(Component.literal("¡Amarre zafado! Ataque −20 %. Re-amárrala: amarre en una mano, ella en la otra y clic derecho.")

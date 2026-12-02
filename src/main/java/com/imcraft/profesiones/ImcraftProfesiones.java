@@ -64,6 +64,9 @@ public class ImcraftProfesiones {
             event.accept(ModItems.CARBURO);
             event.accept(ModItems.CHATARRA);
             event.accept(ModItems.ALAMBRE_COBRE);
+            event.accept(ModItems.MANGO_CORTO);
+            event.accept(ModItems.MANGO_LARGO);
+            event.accept(ModItems.MANGO_FORRADO);
             event.accept(ModItems.DESARMADOR);
             event.accept(ModItems.CIZALLA);
             event.accept(ModItems.SOPLETE);

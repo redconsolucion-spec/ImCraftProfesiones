@@ -410,5 +410,9 @@
  "item.imcraftprof.kit_generador_pedal": "Kit: bici con volante de inercia",
  "item.imcraftprof.kit_banco_baterias": "Kit: baterías de ciclo profundo con inversor",
  "block.imcraftprof.pieza_puesta": "Pieza de fragua",
- "block.imcraftprof.objeto_puesto": "Objeto puesto"
+ "block.imcraftprof.objeto_puesto": "Objeto puesto",
+ "item.imcraftprof.mango_corto": "Mango corto tallado",
+ "item.imcraftprof.mango_largo": "Mango largo tallado",
+ "item.imcraftprof.mango_forrado": "Mango tallado y forrado",
+ "item.imcraftprof.diy_tallado": "Hágalo usted mismo: Tallado"
 }

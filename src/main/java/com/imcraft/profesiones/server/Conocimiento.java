@@ -242,6 +242,7 @@ public final class Conocimiento {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
         ItemStack hecho = event.getCrafting();
         if (hecho.isEmpty()) return;
+        if (EnsambleRecipe.esCambioMango(event.getInventory())) return;
         String tema = Temas.de(hecho);
         Temas.Tema t = Temas.tema(tema);
         double f = falla(p, hecho);

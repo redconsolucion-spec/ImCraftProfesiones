@@ -115,14 +115,14 @@ public final class ModLoot {
             mas("sala", d(P + "vhs_" + t, 1));
             mas("recamara", d(P + "vhs_" + t, 1));
         }
-        String[] cats = {"abono", "tintes", "carbon_vegetal", "refuerzos_auto", "motores", "rieles", "diamante_netherita", "armaduras", "herramientas_metal", "cubetas", "municion", "armas_fuego", "muebles", "puertas", "barcos", "escaleras", "cajas", "cuero", "telas", "pesca", "arcos", "pan", "guisos", "ladrillos", "vidrio", "cemento", "hornos", "jabon", "etanol", "pociones", "polvora", "dinamita", "cohetes", "redstone", "pistones", "vendas", "medicamentos", "piedra"};
+        String[] cats = {"abono", "tintes", "carbon_vegetal", "refuerzos_auto", "motores", "rieles", "diamante_netherita", "armaduras", "herramientas_metal", "cubetas", "municion", "armas_fuego", "tallado", "muebles", "puertas", "barcos", "escaleras", "cajas", "cuero", "telas", "pesca", "arcos", "pan", "guisos", "ladrillos", "vidrio", "cemento", "hornos", "jabon", "etanol", "pociones", "polvora", "dinamita", "cohetes", "redstone", "pistones", "vendas", "medicamentos", "piedra"};
         for (String c : cats) {
             for (String tabla : new String[]{"sala", "recamara", "bodega", "cochera", "libros", "biblioteca", "oficina"})
                 mas(tabla, d(P + "diy_" + c, 1));
             mas("edificio/libreria", d(P + "diy_" + c, 2));
             mas("edificio/escuela", d(P + "diy_" + c, 1));
         }
-        mas("edificio/ferreteria", d(P + "diy_muebles", 3), d(P + "diy_puertas", 3), d(P + "diy_cemento", 3), d(P + "diy_ladrillos", 2),
+        mas("edificio/ferreteria", d(P + "diy_tallado", 2), d(P + "diy_muebles", 3), d(P + "diy_puertas", 3), d(P + "diy_cemento", 3), d(P + "diy_ladrillos", 2),
                 d(P + "diy_redstone", 2), d(P + "diy_herramientas_metal", 2), d(P + "revista_carpinteria", 1), d(P + "revista_albanileria", 1));
         mas("edificio/granja", d(P + "diy_abono", 3), d(P + "diy_tintes", 2), d(P + "revista_huerto", 2));
         mas("edificio/libreria", d(P + "revista_huerto", 1), d(P + "revista_carbon", 1), d(P + "revista_carpinteria", 1),

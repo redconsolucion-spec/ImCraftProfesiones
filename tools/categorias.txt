@@ -10,6 +10,7 @@ herramientas_metal|Herramientas y armas de metal|herreria
 cubetas|Cubetas, calderos y cadenas|herreria
 municion|Recarga de munición|armas
 armas_fuego|Armas de fuego|armas
+tallado|Tallado|carpinteria
 muebles|Muebles sencillos|carpinteria
 puertas|Puertas, cercas y ventanas|carpinteria
 barcos|Barcos y balsas|carpinteria
