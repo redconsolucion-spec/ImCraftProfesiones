@@ -181,8 +181,13 @@ Para darle uso a los encantamientos: el que domina su oficio hace objetos que a 
 
 ## 7. Nivel secreto 11: Leyenda (idea del usuario, 2-dic)
 Hoy las habilidades llegan al 10 y el diario (`JournalItem`) solo lo puede usar su dueño para recuperar lo anotado después de morir.
-- **Nivel 11 «Leyenda»** en cada habilidad. Está oculto: en el menú el nivel 10 se ve como el tope, o el 11 aparece como «???». Se revela al alcanzarlo.
+- **Nivel 11 «Leyenda»: totalmente invisible** hasta que alguien lo obtiene (decisión del usuario, 2-dic). Antes de eso, el 10 se ve como el tope.
   - Experiencia propuesta: lo mismo que costó del 1 al 10 (muy difícil).
+- **Solo 1 en el servidor puede tenerlo** (decisión del usuario).
+  - Pendiente de confirmar si es 1 por habilidad (una leyenda de herrería, otra de carpintería...) o 1 en total.
+  - Se guarda en un SavedData del servidor: quién es la leyenda, de qué y si vive.
+  - Mientras la leyenda vive, nadie más pasa del 10; la experiencia extra se acumula, pero no sube.
+  - Propuesta: al morir la leyenda, el lugar queda libre. Desde ahí el nivel 11 ya es visible para todos (ya se reveló) y el primero que junte la experiencia lo toma.
 - **Al llegar:**
   - Anuncio a todo el servidor: «<nombre> es una leyenda de la <habilidad>».
   - Título junto a su nombre (chat y lista de jugadores): «Leyenda de la herrería».
