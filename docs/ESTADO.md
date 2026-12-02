@@ -1,8 +1,8 @@
 # ImCraft: estado del proyecto (para continuar en un chat nuevo)
 
-Última actualización: 2-dic-2026 (17:15). Versión en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **4.21.5** (compila; falta probar en el juego, igual que el resto de 4.21.x, 4.20.x y 4.19.x).
+Última actualización: 2-dic-2026 (17:40). Versión en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **4.21.6** (compila; falta probar en el juego, igual que el resto de 4.21.x, 4.20.x y 4.19.x).
 
-> **Para Claude en el chat nuevo:** lee ESTADO completo (corto) y `CLAUDE.md`. El detalle de todo lo hecho (versiones 2.x a 4.21.5, rutas y generadores, pendientes viejos, datos técnicos) está en `docs/HISTORIAL.md`: **no lo leas entero**, búscalo con `grep -n` por versión o palabra clave (§3b = dónde está cada cosa en detalle; §4 = cada versión; §6b ciudades; §7 pendientes viejos; §8 datos técnicos). La serie 4.21 se diseña en `docs/PROPUESTA_COMPONENTES.md` (solo lo pendiente; la versión completa original está en `docs/archivo/`). Herramientas: `tools/LEEME.md`.
+> **Para Claude en el chat nuevo:** lee ESTADO completo (corto) y `CLAUDE.md`. El detalle de todo lo hecho (versiones 2.x a 4.21.6, rutas y generadores, pendientes viejos, datos técnicos) está en `docs/HISTORIAL.md`: **no lo leas entero**, búscalo con `grep -n` por versión o palabra clave (§3b = dónde está cada cosa en detalle; §4 = cada versión; §6b ciudades; §7 pendientes viejos; §8 datos técnicos). La serie 4.21 se diseña en `docs/PROPUESTA_COMPONENTES.md` (solo lo pendiente; la versión completa original está en `docs/archivo/`). Herramientas: `tools/LEEME.md`.
 
 ---
 
@@ -45,6 +45,7 @@
 ## 4. Lo hecho recientemente (resumen; cada versión completa en HISTORIAL §4)
 
 Todo compila; **nada de esto se ha probado en el juego**.
+- **4.21.6** la **Codicia** (+4 daño oculto, 10 000 de vida; tecla R «Generosidad» cura por su vida; a 100 de codicia oculta se revela, se liga al alma y te quita vida y comida cada 30 s; se redime con 20 h sin golpear con ella).
 - **4.21.5** temperamentos de las épicas (base: 30 %, 1 por servidor, tecla R) y la **Promesa** (+5 daño oculto, vida oculta que crece 0.5 % cada 10 min, tristeza y consuelo, despierta legendaria con rasgo; si se rompe deja «Restos de <nombre>», 13 ítems con gráfico). Nombres estilo RPG en `nombres_rareza.json`.
 - **4.21.4** ligadas de burla con humor oculto (0-100): regresan y maldicen si las regalas, guardas, quemas o destruyes; se resisten a arreglos según su humor (3er intento = Berrinche). Nada sale en la descripción.
 - **4.21.3** ligado al alma: burla (mala, poco daño, muy dura; nombre de «los que nunca te abandonan») y 5 % de las épicas. No se pierde al morir; mensaje de «descendiente de <creador>».
@@ -59,8 +60,8 @@ Fases A (plano) y B (calles, caminos, ríos, lagos, reparto por lote, `CiudadPla
 
 ## 6. Pendientes, en orden de importancia
 
-1. **Pruebas en el juego (el usuario).** Lo más importante: hay mucho sin probar y los errores se acumulan. Orden: 4.21.x (ensamble, mangos, rareza, ligadas, Promesa: `/give` no sirve, hay que fabricar épicas) → 4.20.x (colocables, modelos 3D) → 4.19.x (energía, fragua, carreteras) → lo viejo marcado «falta probar» (HISTORIAL §7, ciudades 4.0 A/B y 4.1-4.18). Ajustar lo que pida.
-2. **Temperamentos de las épicas** (diseño aprobado: `PROPUESTA_COMPONENTES.md` §8b; los números los manda la línea «Plazos endurecidos»). **4.21.5 hecha** (base + Promesa). Siguen: **4.21.6** Codicia (usa la tecla R ya hecha; `Temperamentos.habilidad`, agregar a `HECHOS`); **4.21.7** Celos, Cobardía, Rencor y Vanidad; **4.21.8** Sed de sangre, Pereza, Nostalgia y Lealtad. Los nombres de los 10 ya están en `nombres_rareza.json`. Rasgos del legendario ya hechos en `Temperamentos` (sirven para los que despierten).
+1. **Pruebas en el juego (el usuario).** Lo más importante: hay mucho sin probar y los errores se acumulan. Orden: 4.21.x (ensamble, mangos, rareza, ligadas, Promesa y Codicia: `/give` no sirve, hay que fabricar épicas) → 4.20.x (colocables, modelos 3D) → 4.19.x (energía, fragua, carreteras) → lo viejo marcado «falta probar» (HISTORIAL §7, ciudades 4.0 A/B y 4.1-4.18). Ajustar lo que pida.
+2. **Temperamentos de las épicas** (diseño aprobado: `PROPUESTA_COMPONENTES.md` §8b; los números los manda la línea «Plazos endurecidos»). **4.21.5** (base + Promesa) y **4.21.6** (Codicia) hechas. Siguen: **4.21.7** Celos, Cobardía, Rencor y Vanidad; **4.21.8** Sed de sangre, Pereza, Nostalgia y Lealtad. Los nombres de los 10 ya están en `nombres_rareza.json`. Rasgos del legendario ya hechos en `Temperamentos` (sirven para los que despierten).
 3. **Leyenda** (propuesta §7): nivel 11 secreto, 1 por habilidad, títulos, diario de la leyenda, bautizar obras y rareza legendaria.
 4. **Madera y piedra** (entrega 3): cabezas talladas y labradas; desactivar recetas vanilla de herramientas de madera y piedra.
 5. **Modelos 3D** de mangos, cabezas y herramientas según su mango (entrega 4; solo cuando el usuario los pida).
