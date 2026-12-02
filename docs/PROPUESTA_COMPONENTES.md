@@ -184,7 +184,7 @@ Hoy las habilidades llegan al 10 y el diario (`JournalItem`) solo lo puede usar 
 - **Nivel 11 «Leyenda»: totalmente invisible** hasta que alguien lo obtiene (decisión del usuario, 2-dic). Antes de eso, el 10 se ve como el tope.
   - Experiencia propuesta: lo mismo que costó del 1 al 10 (muy difícil).
 - **Solo 1 en el servidor puede tenerlo** (decisión del usuario).
-  - Pendiente de confirmar si es 1 por habilidad (una leyenda de herrería, otra de carpintería...) o 1 en total.
+  - **Es 1 por habilidad** (confirmado por el usuario): una leyenda de herrería, otra de carpintería, etc.
   - Se guarda en un SavedData del servidor: quién es la leyenda, de qué y si vive.
   - Mientras la leyenda vive, nadie más pasa del 10; la experiencia extra se acumula, pero no sube.
   - Propuesta: al morir la leyenda, el lugar queda libre. Desde ahí el nivel 11 ya es visible para todos (ya se reveló) y el primero que junte la experiencia lo toma.
@@ -195,7 +195,7 @@ Hoy las habilidades llegan al 10 y el diario (`JournalItem`) solo lo puede usar 
   - Siempre 2 encantamientos propios del objeto, con +1 nivel (sin pasar el máximo de vanilla).
   - Lo que hace nunca sale peor que «buena».
   - Descripción: «Obra de la leyenda <nombre>».
-- **Al morir:** pierde el nivel 11 y el título. **El diario no lo recupera por nada.** Solo recupera hasta el 10, como hoy.
+- **Al morir:** pierde el nivel 11 y el título. **El diario no lo recupera por nada.** Del resto devuelve lo de siempre: **solo un porcentaje** de lo anotado (`diario_porcentaje`, o menos si escribió enfermo o herido: `diario_grave` / `diario_severo`), nunca el 100 %, y como máximo hasta el nivel 10.
 - **El diario de una leyenda** es la excepción a «solo su dueño». Cualquiera lo puede leer.
   - El lector **no** recibe la experiencia de la leyenda.
   - A cambio gana un **título**: «Discípulo de <leyenda>» si la leyenda vive, o «Sucesor de <leyenda>» si ya murió. Propuesta: el título de sucesor es **único**; solo el primero que lo lea tras la muerte lo obtiene y los demás quedan como discípulos.
