@@ -129,6 +129,9 @@ public final class DesguaceAuto {
         soltar(p, auto, llanta, p.getRandom().nextInt(chico ? 3 : 5));
         if (p.getRandom().nextFloat() < 0.25F + meca * 0.03F) soltar(p, auto, motor, 1);
         if (p.getRandom().nextFloat() < 0.3F) soltar(p, auto, "imcraftprof:tanque_vacio", 1);
+        // 4.19.0: piezas para la energía casera (las bicis y carritos no traen)
+        if (!chico && p.getRandom().nextFloat() < 0.85F) soltar(p, auto, "imcraftprof:alternador", 1);
+        if (!chico && p.getRandom().nextFloat() < 0.60F) soltar(p, auto, "imcraftprof:bateria_auto", 1);
 
         auto.level().playSound(null, auto.blockPosition(), SoundEvents.ANVIL_DESTROY, SoundSource.BLOCKS, 1F, 0.7F);
         auto.discard();

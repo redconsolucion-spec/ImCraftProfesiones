@@ -372,7 +372,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 13;
+    public static final int AJUSTES_VERSION = 14;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -517,6 +517,18 @@ public final class KitConfig {
                 }
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:fundente")) d.a_mano.add("imcraftprof:fundente");
+        }
+        if (v < 14 && d.mesas_recetas != null) {
+            // 4.19.0: energía casera
+            for (var e : java.util.Map.of(
+                    "taller_mecanico", List.of("imcraftprof:generador_pedal"),
+                    "soldadura", List.of("imcraftprof:molino_viento", "imcraftprof:kit_molino_viento"),
+                    "banco_electronica", List.of("imcraftprof:panel_solar", "imcraftprof:banco_baterias", "imcraftprof:celda_solar",
+                            "imcraftprof:regulador_carga", "imcraftprof:inversor", "imcraftprof:kit_panel_solar",
+                            "imcraftprof:kit_banco_baterias", "imcraftprof:kit_generador_pedal")).entrySet()) {
+                List<String> l = d.mesas_recetas.computeIfAbsent(e.getKey(), k -> new ArrayList<>());
+                for (String x : e.getValue()) if (!l.contains(x)) l.add(0, x);
+            }
         }
         if (v < 13) {
             // 4.14.0: ya nada se bloquea del todo; las revistas dan la teoría del tema (prueba y error)

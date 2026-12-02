@@ -6,7 +6,32 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "imcraftprof:banco_baterias"
+     "name": "imcraftprof:banco_baterias",
+     "functions": [
+      {
+       "function": "minecraft:copy_state",
+       "block": "imcraftprof:banco_baterias",
+       "properties": [
+        "mejorado"
+       ]
+      },
+      {
+       "function": "minecraft:copy_nbt",
+       "source": "block_entity",
+       "ops": [
+        {
+         "source": "carga",
+         "target": "BlockEntityTag.carga",
+         "op": "replace"
+        },
+        {
+         "source": "desgaste",
+         "target": "BlockEntityTag.desgaste",
+         "op": "replace"
+        }
+       ]
+      }
+     ]
     }
    ],
    "conditions": [

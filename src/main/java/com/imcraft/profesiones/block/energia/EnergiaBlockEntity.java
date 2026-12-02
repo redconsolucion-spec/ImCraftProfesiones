@@ -15,6 +15,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -36,6 +37,9 @@ public class EnergiaBlockEntity extends BlockEntity {
     /** Pedal: hasta qué tick produce, y hasta cuándo debe seguir el jugador pedaleando. */
     public long pedalHasta = 0, pedalPersonaHasta = 0;
     public UUID pedalero;
+    /** Solo en el cliente: giro de las aspas del molino (MolinoRenderer). */
+    public float anguloAspas, ultimoPtAspas;
+    public long ultimoTickAspas;
 
     public EnergiaBlockEntity(BlockPos pos, BlockState st) {
         super(ModBlocks.ENERGIA_BE.get(), pos, st);
@@ -213,6 +217,13 @@ public class EnergiaBlockEntity extends BlockEntity {
         if (tipo() == EnergiaTipo.MOLINO_VIENTO && level instanceof ServerLevel sl)
             s.append(". Viento: ").append(sl.isThundering() ? "tormenta" : Math.round(viento(sl, worldPosition) * 100) + " %");
         return s.append(". Desgaste: ").append(desgaste).append(" %.").toString();
+    }
+
+    /** El molino mide ~8 bloques de alto y las aspas salen ~1 bloque a los lados: caja grande para que no desaparezca. */
+    @Override
+    public AABB getRenderBoundingBox() {
+        if (tipo() == EnergiaTipo.MOLINO_VIENTO) return new AABB(worldPosition).inflate(1.5, 0, 1.5).expandTowards(0, 8, 0);
+        return super.getRenderBoundingBox();
     }
 
     @Override

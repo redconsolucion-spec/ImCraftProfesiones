@@ -6,7 +6,32 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "imcraftprof:molino_viento"
+     "name": "imcraftprof:molino_viento",
+     "functions": [
+      {
+       "function": "minecraft:copy_state",
+       "block": "imcraftprof:molino_viento",
+       "properties": [
+        "mejorado"
+       ]
+      },
+      {
+       "function": "minecraft:copy_nbt",
+       "source": "block_entity",
+       "ops": [
+        {
+         "source": "carga",
+         "target": "BlockEntityTag.carga",
+         "op": "replace"
+        },
+        {
+         "source": "desgaste",
+         "target": "BlockEntityTag.desgaste",
+         "op": "replace"
+        }
+       ]
+      }
+     ]
     }
    ],
    "conditions": [

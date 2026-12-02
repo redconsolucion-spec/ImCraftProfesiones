@@ -1,3 +1,11 @@
 {
- "parent": "imcraftprof:block/energia/molino_viento_b"
+ "parent": "imcraftprof:block/energia/molino_viento_b",
+ "overrides": [
+  {
+   "predicate": {
+    "imcraftprof:mejorado": 1
+   },
+   "model": "imcraftprof:block/energia/molino_viento_m"
+  }
+ ]
 }

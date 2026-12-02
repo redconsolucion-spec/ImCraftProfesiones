@@ -6,7 +6,32 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "imcraftprof:panel_solar"
+     "name": "imcraftprof:panel_solar",
+     "functions": [
+      {
+       "function": "minecraft:copy_state",
+       "block": "imcraftprof:panel_solar",
+       "properties": [
+        "mejorado"
+       ]
+      },
+      {
+       "function": "minecraft:copy_nbt",
+       "source": "block_entity",
+       "ops": [
+        {
+         "source": "carga",
+         "target": "BlockEntityTag.carga",
+         "op": "replace"
+        },
+        {
+         "source": "desgaste",
+         "target": "BlockEntityTag.desgaste",
+         "op": "replace"
+        }
+       ]
+      }
+     ]
     }
    ],
    "conditions": [

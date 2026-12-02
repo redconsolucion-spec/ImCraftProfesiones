@@ -150,6 +150,11 @@ public final class ModLoot {
         mas("edificio/hospital", d(P + "tanque_oxigeno", 2));
         mas("edificio/gasolinera", d(P + "tanque_gas", 3), d(P + "mejora_quemador_gas", 1));
         mas("edificio/policia_armeria", d(P + "mejora_bascula_polvora", 1), d(P + "mejora_prensa_progresiva", 1));
+        // 4.19.0: energía casera
+        mas("cochera", d(P + "alternador", 1), d(P + "bateria_auto", 2), d(P + "diy_energia", 1));
+        mas("edificio/gasolinera", d(P + "alternador", 1), d(P + "bateria_auto", 3));
+        mas("edificio/ferreteria", d(P + "diy_energia", 2), d(P + "regulador_carga", 1));
+        mas("bodega", d(P + "bateria_auto", 1), d(P + "diy_energia", 1));
     }
 
     private static void add(String table, int empty, Drop... drops) {

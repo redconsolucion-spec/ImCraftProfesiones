@@ -1,3 +1,11 @@
 {
- "parent": "imcraftprof:block/energia/generador_pedal_b"
+ "parent": "imcraftprof:block/energia/generador_pedal_b",
+ "overrides": [
+  {
+   "predicate": {
+    "imcraftprof:mejorado": 1
+   },
+   "model": "imcraftprof:block/energia/generador_pedal_m"
+  }
+ ]
 }

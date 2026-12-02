@@ -13,6 +13,13 @@ A = os.path.join(RES, 'assets', 'imcraftprof')
 D = os.path.join(RES, 'data', 'imcraftprof')
 R = os.path.join(D, 'recipes')
 TEX = 'imcraftprof:block/energia/paleta'
+# al romper el bloque, el objeto guarda si está mejorado, la carga y el desgaste
+def copiar(bid):
+    return [{'function': 'minecraft:copy_state', 'block': 'imcraftprof:' + bid, 'properties': ['mejorado']},
+          {'function': 'minecraft:copy_nbt', 'source': 'block_entity',
+           'ops': [{'source': 'carga', 'target': 'BlockEntityTag.carga', 'op': 'replace'},
+                   {'source': 'desgaste', 'target': 'BlockEntityTag.desgaste', 'op': 'replace'}]}]
+
 HUB = {'b': (8, 52, 2.6), 'm': (8, 83, 1.9)}
 
 MODELOS = {('panel_solar', 'b'): E.panel, ('panel_solar', 'm'): E.panel_mejorado, ('molino_viento', 'b'): E.molino,
@@ -109,9 +116,11 @@ def main():
                 for act in ('false', 'true'):
                     vs[f'activo={act},facing={fc},mejorado={val}'] = {'model': f'imcraftprof:block/energia/{bid}_{nv}', 'y': rot}
         w(os.path.join(A, 'blockstates', bid + '.json'), {'variants': vs})
-        w(os.path.join(A, 'models', 'item', bid + '.json'), {'parent': f'imcraftprof:block/energia/{bid}_b'})
+        w(os.path.join(A, 'models', 'item', bid + '.json'), {'parent': f'imcraftprof:block/energia/{bid}_b',
+            'overrides': [{'predicate': {'imcraftprof:mejorado': 1}, 'model': f'imcraftprof:block/energia/{bid}_m'}]})
         w(os.path.join(D, 'loot_tables', 'blocks', bid + '.json'), {'type': 'minecraft:block', 'pools': [{'rolls': 1,
-            'entries': [{'type': 'minecraft:item', 'name': 'imcraftprof:' + bid}], 'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
+            'entries': [{'type': 'minecraft:item', 'name': 'imcraftprof:' + bid, 'functions': copiar(bid)}],
+            'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
 
     # íconos 2D de piezas y kits
     def alternador():
