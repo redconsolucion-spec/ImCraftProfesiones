@@ -271,6 +271,19 @@ Al fabricar, además de la calidad (defectuosa a excelente, el «qué tan bien h
     - Armadura → Firme / Muralla.
     - Empuje → Inamovible / Ancla.
     - Arcos → Certero / Ojo-de-halcón.
+  - **Nombres chistosos y burlones** (usuario, 2-dic). Toman en cuenta también sus defectos y rarezas:
+    - **Materiales deficientes** (frágil, improvisado, trapo, zafado): el epíteto se vuelve burla. Ej.:
+      - «Quiebrahuesos, la Pegada con Trapo».
+      - «Rompemontes, el Que Truena».
+      - «Espada Feroz de Acero (y Palitos)».
+      - «Hacha Incansable, la Chimuela».
+    - **Combinaciones raras:**
+      - Mucha velocidad y poco daño: «el Abanico», «la Mosca».
+      - Poco desgaste y daño bajo: «la Terca», «el Eterno Inútil».
+      - Botín alto: «la Suertuda».
+      - Minado alto en una espada: «la Que Quería Ser Pico».
+    - **Al azar (15 % de los nombrados):** una variante chistosa aunque esté bien hecha. Ej.: «Pico Flojito», «Espada Mantequilla», «Quiebrahuesos, la Cosquillas», «Rompemontes, el Ya Merito», «Peto Firme… Más o Menos».
+    - Humor ligero y de cotorreo, sin groserías ni ofensas. Las listas van en un JSON editable (`data/imcraftprof/nombres_rareza.json`) para que el usuario agregue los suyos.
   - El género del adjetivo concuerda con el objeto: la espada, el hacha (femeninas), el pico (masculino).
   - El nombre se guarda en el NBT (`imcraft_rareza.nombre`). Se muestra en el color de la rareza, con el tipo debajo (ej.: «Quiebrahuesos, la Feroz» / Espada de acero épica). En el yunque se puede renombrar como siempre, pero la firma y el color no se pierden.
 - **La rareza no tapa los malos materiales** (usuario, 2-dic). Un arma épica hecha con partes mal hechas sigue sufriendo sus defectos:
