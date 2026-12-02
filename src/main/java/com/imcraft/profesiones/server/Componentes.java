@@ -148,7 +148,11 @@ public final class Componentes {
         return d;
     }
 
-    /** Multiplicador de velocidad de minado según la calidad de la hoja (−20 % a +20 %). */
+    public static double danoMadera(CompoundTag c) {
+        return maderaDe(c).dano();
+    }
+
+        /** Multiplicador de velocidad de minado según la calidad de la hoja (−20 % a +20 %). */
     public static double minado(CompoundTag c) {
         return 1 + (c.getCompound("hoja").getInt("cal") - 2) * 0.10;
     }

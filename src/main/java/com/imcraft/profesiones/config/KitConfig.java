@@ -117,6 +117,8 @@ public final class KitConfig {
         public boolean bloqueos_por_nivel = true;
         /** Parte de la experiencia anotada que recupera el diario si la escribiste sano (1.0 = toda). */
         public double diario_porcentaje = 0.75;
+        /** 4.21: una herramienta de burla ligada al alma que tiras regresa sola a tu inventario al minuto. */
+        public boolean alma_regresa_sola = true;
         /** Lo mismo si la escribiste con un padecimiento grave (manos, vista, tos, intoxicación...). */
         public double diario_grave = 0.40;
         /** Lo mismo si la escribiste con un padecimiento severo. */

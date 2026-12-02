@@ -155,6 +155,12 @@ public final class Rareza {
         }
 
         // Rareza
+        rareza(st, p, t, tema, nivel, cal, r);
+        Alma.alFabricarBurla(st, p);
+    }
+
+    private static void rareza(ItemStack st, ServerPlayer p, Temas.Tema t, String tema, int nivel, int cal, RandomSource r) {
+        CompoundTag tag = st.getOrCreateTag();
         double[] pr = PROB[nivel];
         double mult = cal >= 4 ? 1.5 : cal == 3 ? 1.25 : 1;
         double x = r.nextDouble();
@@ -187,6 +193,7 @@ public final class Rareza {
                 p.displayClientMessage(Component.literal("¡Te salió " + NOMBRE[niv].toLowerCase() + "! «" + st.getHoverName().getString()
                         + "» (experiencia ×" + XP[niv] + ")").withStyle(COLOR[niv]), false);
                 if (niv >= 3 && p.getServer() != null) {
+                    Alma.alFabricarEpico(st, p);
                     String verbo = switch (tema) {
                         case "herreria", "herreria_avanzada" -> "forjó";
                         case "carpinteria" -> "talló";
@@ -198,6 +205,15 @@ public final class Rareza {
                 }
             }
         }
+    }
+
+    /** Daño neto de calidad + madera + rareza (negativo = bajo la base). */
+    public static double danoNeto(ItemStack st) {
+        int cal = CalidadEvents.calidad(st);
+        double d = cal == 0 ? -1.5 : cal == 1 ? -0.75 : cal == 3 ? 0.75 : cal == 4 ? 1.5 : 0;
+        CompoundTag c = st.getTagElement(Componentes.TAG);
+        if (c != null) d += Componentes.danoMadera(c);
+        return d + valor(st, "dano");
     }
 
     /** Pone o sube un encantamiento (la maestría suma a la Irrompibilidad de la calidad; no la duplica). */
@@ -399,6 +415,36 @@ public final class Rareza {
 
     private static String cap(String s) {
         return s.isEmpty() ? s : Character.toUpperCase(s.charAt(0)) + s.substring(1);
+    }
+
+    /** Tipo y género del objeto según el diccionario. */
+    private static String[] tipoGenero(ItemStack st) {
+        JsonObject o = nombres();
+        String clave = tipoClave(st);
+        if (o.has("tipos") && o.getAsJsonObject("tipos").has(clave)) {
+            JsonArray a = o.getAsJsonObject("tipos").getAsJsonArray(clave);
+            return new String[]{a.get(0).getAsString(), a.get(1).getAsString()};
+        }
+        return new String[]{st.getItem().getDescription().getString(), "m"};
+    }
+
+    /** Ligada al alma de burla: nombre de la lista «los que nunca te abandonan» (fijo: no cambia al arreglarla). */
+    public static void ponerNombreAlma(ItemStack st, RandomSource r) {
+        String[] tg = tipoGenero(st);
+        String n = tg[0] + " Lapa";
+        JsonObject o = nombres();
+        if (o.has("alma")) {
+            JsonObject a = o.getAsJsonObject("alma");
+            JsonElement el = a.has(tg[1]) ? a.get(tg[1]) : a.get(tg[1].substring(0, 1));
+            n = elegir(el, r, tg[0] + " Lapa");
+        }
+        n = n.replace("{tipo}", tg[0]);
+        CompoundTag rz = st.getTagElement(TAG);
+        if (rz != null) {
+            rz.putString("serio", n);
+            rz.putString("burla", n);
+        }
+        st.setHoverName(nombre(n, nivel(st)));
     }
 
     /** Arma el nombre serio y el de burla y pone el que toca. */

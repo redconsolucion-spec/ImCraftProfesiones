@@ -36,5 +36,10 @@
     "trapo": {"m": ["Pegado con Trapo", "Amarrado con Fe", "Que Se Zafa"], "f": ["Pegada con Trapo", "Amarrada con Fe", "Que Se Zafa"], "mp": ["Pegados con Trapo"], "fp": ["Pegadas con Trapo"]},
     "calidad": {"m": ["Flojito", "Mantequilla", "Firme… Más o Menos", "de Plastilina"], "f": ["Flojita", "Mantequilla", "Firme… Más o Menos", "de Plastilina"], "mp": ["Flojitos", "Mantequilla"], "fp": ["Flojitas", "Mantequilla"]}
   },
-  "palitos": "(y Palitos)"
+  "palitos": "(y Palitos)",
+  "alma": {
+    "m": ["{tipo} de Mantequilla, el que nunca te abandona", "{tipo} Chicloso, el que no se despega", "{tipo} Lapa, el pegajoso", "{tipo} Fiel, el que siempre vuelve", "{tipo} Perrito, el que te sigue a todos lados"],
+    "f": ["Filo de Mantequilla, la que nunca te abandona", "{tipo} Chiclosa, la que no se despega", "{tipo} Lapa, la pegajosa", "{tipo} Fiel, la que siempre vuelve", "{tipo} Suegra, la que nunca se va"],
+    "fp": ["{tipo} de Mantequilla, las que nunca te abandonan", "{tipo} Chiclosas, las que no se despegan", "{tipo} Lapa, las pegajosas"]
+  }
 }
