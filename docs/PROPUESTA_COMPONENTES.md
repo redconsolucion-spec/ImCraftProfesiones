@@ -281,6 +281,14 @@ Al fabricar, además de la calidad (defectuosa a excelente, el «qué tan bien h
       - «Espada Mantequilla».
       - «Peto Firme… Más o Menos».
     - Si se arregla (cambiar mango, re-amarrar) y deja de ser mala, recupera su nombre serio.
+  - **Ligada al alma** (usuario, 2-dic). La propiedad hace que el objeto **no se pierda al morir**: reaparece contigo en tu inventario.
+    - **Caso de burla:** una mala con poco daño (bajo la base) pero mucha dureza (desgaste ≤ ×0.7) sale ligada al alma y con nombre fijo: **«Filo de Mantequilla, la que nunca te abandona»**. La versión pico: «Pico de Mantequilla, el que nunca te abandona».
+    - **Caso bueno:** es uno de los rasgos únicos posibles de un **legendario**, y una propiedad muy rara de un épico (5 % de los épicos).
+    - Opcional de broma, solo para la de mantequilla: si la tiras, a los 5 minutos regresa sola a tu inventario. («Ya sabes que yo nunca te abandono».) Se puede desactivar en el config.
+    - Se puede guardar en cofres, pero si otro la agarra y muere, regresa a su dueño original (se guarda el UUID del dueño).
+    - Técnico:
+      - Al morir (`LivingDropsEvent`) se sacan de los drops y se guardan en el SavedData; se devuelven en `PlayerEvent.Clone` o al reaparecer.
+      - Compatible con la regla `keepInventory`.
     - Humor ligero y de cotorreo, sin groserías ni ofensas. Las listas van en un JSON editable (`data/imcraftprof/nombres_rareza.json`) para que el usuario agregue los suyos.
   - El género del adjetivo concuerda con el objeto: la espada, el hacha (femeninas), el pico (masculino).
   - El nombre se guarda en el NBT (`imcraft_rareza.nombre`). Se muestra en el color de la rareza, con el tipo debajo (ej.: «Quiebrahuesos, la Feroz» / Espada de acero épica). En el yunque se puede renombrar como siempre, pero la firma y el color no se pierden.
