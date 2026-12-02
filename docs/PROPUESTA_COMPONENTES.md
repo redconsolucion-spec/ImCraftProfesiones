@@ -207,7 +207,66 @@ Hoy las habilidades llegan al 10 y el diario (`JournalItem`) solo lo puede usar 
   - Los títulos van en `PlayerData` y se muestran con `PlayerEvent.NameFormat` / `TabListNameFormat`.
 - **Entrega:** después de la maestría (§6).
 
-## 8. Preguntas para el usuario
+- **Bautizar obras** (idea del usuario, 2-dic, inspirada en *Overgeared*): la leyenda puede ponerle nombre propio a lo que hace (una vez por objeto, en la mesa o con un comando).
+  - El nombre sale dorado: «Colmillo de Ceniza — obra de <leyenda>».
+  - Esos objetos pueden ser **legendarios** (ver §8).
+
+## 8. Rareza de los objetos (idea del usuario, 2-dic)
+Al fabricar, además de la calidad (defectuosa a excelente, el «qué tan bien hecho») se tira una **rareza**: qué tan especial salió. Cada rareza **da mucha más experiencia** que lo normal.
+
+| Rareza | Color del nombre | Qué trae | Experiencia del oficio |
+|---|---|---|---|
+| Común | blanco | nada extra | ×1 (la de hoy) |
+| Poco común | verde | 1 propiedad menor | ×3 |
+| Raro | azul | 2 propiedades | ×8 |
+| Épico | morado | 3 propiedades, una mayor | ×20 |
+| Legendario | dorado | solo obras bautizadas por una leyenda: 3 propiedades mayores + 1 rasgo único | ×50 |
+
+**Propiedades** (según el tipo de objeto; menor / mayor):
+- Daño: +0.5 / +1.5.
+- Velocidad de ataque: +5 % / +12 %.
+- Desgaste: −15 % / −35 %.
+- Velocidad de minado: +10 % / +25 %.
+- Botín o fortuna: +5 % / +15 % de un extra.
+- Armadura: +0.5 / +1.
+- Resistencia a empuje.
+- Velocidad al caminar (botas).
+- Menos cansancio (armaduras).
+- Arcos: tensión y precisión.
+
+**Rasgo único (legendario)**, uno al azar de una lista corta, por ejemplo:
+- Se repara sola muy despacio.
+- Prende fuego a los zombis.
+- Cura un poco al matar.
+- Nunca se parte ni se zafa.
+- Da luz en la mano.
+
+**Probabilidad por nivel de la habilidad del oficio:**
+
+| Nivel | Poco común | Raro | Épico |
+|---|---|---|---|
+| 0-3 | 5 % | 0.5 % | 0 % |
+| 4-6 | 10 % | 2 % | 0.2 % |
+| 7-8 | 15 % | 5 % | 1 % |
+| 9 | 20 % | 8 % | 2 % |
+| 10 | 25 % | 12 % | 4 % |
+| Leyenda | 30 % | 15 % | 6 % (+ legendario si la bautiza) |
+
+- La **calidad** influye:
+  - Defectuosa o mala: nunca pasa de poco común.
+  - Buena: ×1.25 a las probabilidades.
+  - Excelente: ×1.5.
+- **Aplica a** lo que tiene durabilidad o se equipa y lo hace el jugador con su oficio: herramientas, armas, armaduras, arcos, ballestas, escudos, cañas y ropa de Costura. No aplica a comida, bloques ni materiales.
+- **Se suma con la maestría** (§6): los encantamientos son aparte de las propiedades.
+- **Anuncio:** épico y legendario se anuncian en el chat («<nombre> forjó una espada épica»).
+- **Técnico:**
+  - NBT `imcraft_rareza {nivel, props[]}`.
+  - Las propiedades se aplican con los mismos eventos de §4 (atributos, BreakSpeed y el mixin de desgaste).
+  - El color del nombre se da con `Item.getRarity` (no aplica a vanilla) o con el nombre personalizado y su estilo.
+  - Experiencia: multiplicar el `addXp` del oficio en el punto donde se fabrica.
+- **Entrega:** junto con la maestría (comparten el punto del ensamble y las mesas).
+
+## 9. Preguntas para el usuario
 - ¿Se incluye la **piedra**? (se propone que sí)
 - ¿Se agregan las **armas nuevas** (B) y el **afilado**, o solo lo que ya existe?
 - ¿El **tendón** y la **cuerda de fibra** como objetos nuevos?
