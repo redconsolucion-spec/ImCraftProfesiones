@@ -61,6 +61,17 @@ import java.util.*;
  * cada 30 s encima te quita 1 corazón y 1 de comida (nunca de medio corazón para abajo) y lo suma a su vida; la tecla ya no hace
  * nada. Redención: 20 h encima sin golpear con ella → despierta legendaria («<Nombre>, Corazón Redimido»; ligada buena).
  *
+ * 4.21.7 (solo objetos de mano, no armaduras):
+ *  - Celos: traicionarla = usar otra herramienta o arma teniéndola encima. Fiel: +0.5 daño por hora seguida encima (máx. +4);
+ *    muy engañada (10+) la otra se gasta al doble. 20 h encima sin traicionarla → despierta («<Nombre>, Lazo Eterno»).
+ *  - Cobardía: de noche, en cuevas hondas o con poca vida tiembla (−25 % velocidad de ataque, 4 % de resbalarse al pegar).
+ *    25 jefes o mobs grandes con ella → Valiente (ya no tiembla, +30 % contra ellos). Ya Valiente, matar al Wither o al Dragón
+ *    → despierta («<Nombre>, Corazón de León»).
+ *  - Rencor: recuerda qué te mató (traiéndola encima); +50 % contra ese tipo. 2 h encima sin vengarte → se amarga (−30 % contra
+ *    lo demás) hasta vengarte. 25 venganzas → despierta («<Nombre>, Juicio Final»).
+ *  - Vanidad: impecable (>80 % de durabilidad) y con jugadores a 16 bloques: +20 % velocidad de ataque y de minado. Gastada
+ *    (<50 %): no pica tierra, grava, lodo ni barro, y pega −25 %. No despierta.
+ *
  * NBT del objeto "imcraft_temple" {t, id, nombre, desc, vida, max, rasgo, despierto, revelada, ren}.
  */
 @Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID)
@@ -71,7 +82,9 @@ public final class Temperamentos {
     public static final List<String> TODOS = List.of("promesa", "codicia", "celos", "cobardia", "rencor", "vanidad",
             "sed_sangre", "pereza", "nostalgia", "lealtad");
     /** Los que ya están hechos (los demás llegan en 4.21.6-4.21.8). */
-    public static final Set<String> HECHOS = Set.of("promesa", "codicia");
+    public static final Set<String> HECHOS = Set.of("promesa", "codicia", "celos", "cobardia", "rencor", "vanidad");
+    /** Los que solo nacen en objetos de mano (no en armaduras). */
+    public static final Set<String> SOLO_MANO = Set.of("celos", "cobardia", "rencor", "vanidad", "sed_sangre", "pereza");
     public static final List<String> RASGOS = List.of("renacer", "brasa", "sangre_viva", "inquebrantable", "ojos_buho");
 
     private static final double PROB = 0.30;
@@ -83,6 +96,9 @@ public final class Temperamentos {
     private static final int RENACER = 600;             // 1 punto cada 30 s
     private static final int CODICIA_VIDA = 10000, CODICIA_COSTO = 40, CODICIA_REVELA = 100;
     private static final int DOS_MIN = 2400, MEDIO_MIN = 600, VEINTE_HORAS = 1440000;
+    private static final int UNA_HORA = 72000, MEDIA_HORA = 36000;
+    private static final int CELOS_ENGANO = 10, COBARDIA_VALIENTE = 25, RENCOR_DESPIERTA = 25, RENCOR_AMARGA = 2 * UNA_HORA;
+    private static final UUID VELOCIDAD = UUID.fromString("6f1b6c2e-3a41-4c55-9d1e-0a1b2c3d4e61");
 
     // ------------------------------------------------------------------ datos del objeto
 
@@ -187,7 +203,9 @@ public final class Temperamentos {
         if (r.nextDouble() >= PROB) return;
         Data d = Data.get(p.getServer());
         List<String> libres = new ArrayList<>();
-        for (String t : TODOS) if (HECHOS.contains(t) && !d.lugares.containsKey(t)) libres.add(t);
+        boolean armadura = st.getItem() instanceof ArmorItem;
+        for (String t : TODOS)
+            if (HECHOS.contains(t) && !d.lugares.containsKey(t) && !(armadura && SOLO_MANO.contains(t))) libres.add(t);
         if (libres.isEmpty()) return;
         String t = libres.get(r.nextInt(libres.size()));
 
@@ -399,6 +417,7 @@ public final class Temperamentos {
                     if (despierto(st)) rasgosEnInventario(p, st, puesto);
                 }
             }
+            velocidad(p);
         }
 
         for (Map.Entry<String, CompoundTag> en : d.lugares.entrySet()) {
@@ -411,6 +430,8 @@ public final class Temperamentos {
                     else promesaFuera(s, d, l);
                 }
                 case "codicia" -> codicia(s, d, l, h);
+                case "celos" -> celos(s, d, l, h);
+                case "rencor" -> rencor(d, l, h);
                 default -> {}
             }
         }
@@ -554,6 +575,269 @@ public final class Temperamentos {
         Alma.ligarBurla(st, p);
         p.sendSystemMessage(Component.literal("Ya no das. Ahora solo tomas.").withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC));
         p.level().playSound(null, p.blockPosition(), SoundEvents.WITHER_AMBIENT, SoundSource.PLAYERS, 0.6f, 0.6f);
+    }
+
+    // ------------------------------------------------------------------ 4.21.7: Celos, Cobardía, Rencor, Vanidad
+
+    private static CompoundTag lugar(MinecraftServer s, ItemStack st) {
+        return s == null || temple(st) == null ? null : Data.get(s).de(id(st));
+    }
+
+    private static String nombreCorto(ItemStack st) {
+        CompoundTag t = temple(st);
+        return t == null ? st.getHoverName().getString() : t.getString("nombre");
+    }
+
+    /** El primero de un temperamento que trae encima (inventario, armadura u otra mano). */
+    private static ItemStack buscar(Player p, String tp) {
+        Inventory inv = p.getInventory();
+        for (List<ItemStack> l : List.of(inv.items, inv.armor, inv.offhand))
+            for (ItemStack st : l) if (tp.equals(tipo(st))) return st;
+        return ItemStack.EMPTY;
+    }
+
+    // ---- Celos
+
+    private static void celos(MinecraftServer s, Data d, CompoundTag l, Hallado h) {
+        if (h == null) return;
+        int fiel = l.getInt("fiel") + REVISAR;
+        l.putInt("fiel", fiel);
+        int sin = l.getInt("sin_engano") + REVISAR;
+        if (sin >= MEDIA_HORA) {
+            sin = 0;
+            l.putInt("engano", Math.max(0, l.getInt("engano") - 1));
+        }
+        l.putInt("sin_engano", sin);
+        d.setDirty();
+        if (fiel >= VEINTE_HORAS) despertar(s, h.p(), h.st(), d);
+    }
+
+    private static final String[] CELOSA = {
+            "Sientes una mirada fría a tus espaldas.",
+            "Algo en tu mochila se removió, molesto.",
+            "Por un instante, tu inventario pesa más de la cuenta.",
+            "Juras que oíste un chasquido de lengua."};
+
+    /** Usó otra herramienta o arma teniéndola encima. */
+    private static void traicion(ServerPlayer p, ItemStack otra) {
+        if (otra.isEmpty() || !otra.isDamageableItem() || otra.getItem() instanceof ArmorItem || "celos".equals(tipo(otra))) return;
+        ItemStack celosa = buscar(p, "celos");
+        if (celosa.isEmpty() || despierto(celosa)) return;
+        CompoundTag l = lugar(p.getServer(), celosa);
+        if (l == null) return;
+        l.putInt("fiel", 0);
+        l.putInt("sin_engano", 0);
+        int eng = l.getInt("engano") + 1;
+        l.putInt("engano", eng);
+        Data.get(p.getServer()).setDirty();
+        if (eng >= CELOS_ENGANO) otra.hurtAndBreak(1, p, x -> x.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+        if (p.getRandom().nextInt(6) == 0)
+            p.displayClientMessage(Component.literal(CELOSA[p.getRandom().nextInt(CELOSA.length)])
+                    .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), true);
+    }
+
+    @SubscribeEvent
+    public static void onBreak(net.minecraftforge.event.level.BlockEvent.BreakEvent e) {
+        if (e.getPlayer() instanceof ServerPlayer p && !p.isCreative()) traicion(p, p.getMainHandItem());
+    }
+
+    // ---- Cobardía
+
+    private static boolean grande(LivingEntity le) {
+        return le.getType().is(net.minecraftforge.common.Tags.EntityTypes.BOSSES)
+                || (le instanceof net.minecraft.world.entity.monster.Enemy && (le.getMaxHealth() >= 60 || le.getBbWidth() >= 1.3f));
+    }
+
+    private static boolean tiembla(ServerPlayer p, ItemStack st) {
+        if (!"cobardia".equals(tipo(st)) || despierto(st)) return false;
+        CompoundTag l = lugar(p.getServer(), st);
+        if (l != null && l.getBoolean("valiente")) return false;
+        boolean noche = p.level().dimensionType().hasSkyLight() && p.level().isNight();
+        boolean cueva = p.getY() < 0 && !p.level().canSeeSky(p.blockPosition());
+        return noche || cueva || p.getHealth() < p.getMaxHealth() * 0.3f;
+    }
+
+    private static final Set<UUID> TEMBLANDO = new HashSet<>();
+
+    // ---- Vanidad (sin registro: también la calcula el cliente para el minado)
+
+    private static double vidaRestante(ItemStack st) {
+        return st.getMaxDamage() <= 0 ? 1 : 1 - st.getDamageValue() / (double) st.getMaxDamage();
+    }
+
+    private static boolean luce(Player p, ItemStack st) {
+        if (!"vanidad".equals(tipo(st)) || vidaRestante(st) <= 0.8) return false;
+        return p.level().getEntitiesOfClass(Player.class, p.getBoundingBox().inflate(16), o -> o != p && !o.isSpectator()).size() > 0;
+    }
+
+    private static boolean avergonzada(ItemStack st) {
+        return "vanidad".equals(tipo(st)) && vidaRestante(st) < 0.5;
+    }
+
+    private static boolean sucio(net.minecraft.world.level.block.state.BlockState b) {
+        return b.is(net.minecraft.tags.BlockTags.DIRT) || b.is(net.minecraft.world.level.block.Blocks.GRAVEL)
+                || b.is(net.minecraft.world.level.block.Blocks.CLAY) || b.is(net.minecraft.world.level.block.Blocks.MUD)
+                || b.is(net.minecraft.world.level.block.Blocks.SOUL_SOIL);
+    }
+
+    private static final Map<UUID, Long> AVISO = new HashMap<>();
+
+    @SubscribeEvent
+    public static void onBreakSpeed(net.minecraftforge.event.entity.player.PlayerEvent.BreakSpeed e) {
+        Player p = e.getEntity();
+        ItemStack st = p.getMainHandItem();
+        if (!"vanidad".equals(tipo(st))) return;
+        if (avergonzada(st) && sucio(e.getState())) {
+            e.setNewSpeed(0f);
+            if (p instanceof ServerPlayer sp) {
+                long t = sp.serverLevel().getGameTime();
+                if (t - AVISO.getOrDefault(sp.getUUID(), -1000L) > 100) {
+                    AVISO.put(sp.getUUID(), t);
+                    sp.displayClientMessage(Component.literal("«" + nombreCorto(st) + "» se niega a ensuciarse.")
+                            .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.ITALIC), true);
+                }
+            }
+        } else if (luce(p, st)) {
+            e.setNewSpeed(e.getNewSpeed() * 1.2f);
+        }
+    }
+
+    // ---- velocidad de ataque (modificador del jugador, para que no salga en la descripción)
+
+    private static void velocidad(ServerPlayer p) {
+        var at = p.getAttribute(Attributes.ATTACK_SPEED);
+        if (at == null) return;
+        ItemStack st = p.getMainHandItem();
+        double m = 0;
+        boolean t = tiembla(p, st);
+        if (t) m = -0.25;
+        else if (luce(p, st)) m = 0.2;
+        if (t && TEMBLANDO.add(p.getUUID()))
+            p.displayClientMessage(Component.literal("«" + nombreCorto(st) + "» tiembla en tu mano.")
+                    .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), true);
+        if (!t) TEMBLANDO.remove(p.getUUID());
+        AttributeModifier ya = at.getModifier(VELOCIDAD);
+        if (ya != null && ya.getAmount() == m) return;
+        if (ya != null) at.removeModifier(VELOCIDAD);
+        if (m != 0) at.addTransientModifier(new AttributeModifier(VELOCIDAD, "imcraft_temple", m, AttributeModifier.Operation.MULTIPLY_TOTAL));
+    }
+
+    @SubscribeEvent
+    public static void onEquipo(net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent e) {
+        if (e.getSlot() == EquipmentSlot.MAINHAND && e.getEntity() instanceof ServerPlayer p) velocidad(p);
+    }
+
+    // ---- Rencor
+
+    private static void rencor(Data d, CompoundTag l, Hallado h) {
+        if (h == null || !l.contains("enemigo") || l.getBoolean("amarga")) return;
+        int sin = l.getInt("sin") + REVISAR;
+        l.putInt("sin", sin);
+        d.setDirty();
+        if (sin >= RENCOR_AMARGA) {
+            l.putBoolean("amarga", true);
+            h.p().displayClientMessage(Component.literal("«" + nombreCorto(h.st()) + "» se siente pesada en tu mano.")
+                    .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), true);
+        }
+    }
+
+    private static String tipoDe(Entity e) {
+        var k = net.minecraftforge.registries.ForgeRegistries.ENTITY_TYPES.getKey(e.getType());
+        return k == null ? "" : k.toString();
+    }
+
+    // ---- golpes y muertes
+
+    @SubscribeEvent(priority = EventPriority.LOW)
+    public static void onHurt4(LivingHurtEvent e) {
+        LivingEntity victima = e.getEntity();
+        MinecraftServer s = victima.getServer();
+        if (s == null || !(e.getSource().getEntity() instanceof ServerPlayer p)) return;
+        ItemStack st = p.getMainHandItem();
+        boolean directo = e.getSource().getDirectEntity() == p;
+        if (directo) traicion(p, st);
+        String tp = tipo(st);
+        if (tp.isEmpty()) return;
+        CompoundTag l = lugar(s, st);
+        float a = e.getAmount();
+        switch (tp) {
+            case "celos" -> {
+                if (l != null) a += (float) Math.min(4.0, l.getInt("fiel") / (double) UNA_HORA * 0.5);
+            }
+            case "cobardia" -> {
+                if (l != null && l.getBoolean("valiente") && grande(victima)) a *= 1.3f;
+                if (directo && tiembla(p, st) && p.getRandom().nextInt(25) == 0) {
+                    ItemStack c = st.copy();
+                    p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                    p.drop(c, true);
+                    p.displayClientMessage(Component.literal("«" + nombreCorto(c) + "» se te resbaló de las manos.")
+                            .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), true);
+                }
+            }
+            case "rencor" -> {
+                if (l != null && l.contains("enemigo")) {
+                    if (tipoDe(victima).equals(l.getString("enemigo"))) a *= 1.5f;
+                    else if (l.getBoolean("amarga") && !despierto(st)) a *= 0.7f;
+                }
+            }
+            case "vanidad" -> {
+                if (avergonzada(st)) a *= 0.75f;
+            }
+            default -> {}
+        }
+        if (a != e.getAmount()) e.setAmount(a);
+    }
+
+    @SubscribeEvent
+    public static void onDeath4(LivingDeathEvent e) {
+        LivingEntity muerto = e.getEntity();
+        MinecraftServer s = muerto.getServer();
+        if (s == null) return;
+        // Rencor: recuerda qué te mató
+        if (muerto instanceof ServerPlayer vic && e.getSource().getEntity() instanceof LivingEntity asesino && asesino != vic) {
+            ItemStack r = buscar(vic, "rencor");
+            CompoundTag l = r.isEmpty() ? null : lugar(s, r);
+            if (l != null) {
+                l.putString("enemigo", tipoDe(asesino));
+                l.putInt("sin", 0);
+                l.putBoolean("amarga", false);
+                Data.get(s).setDirty();
+            }
+        }
+        if (!(e.getSource().getEntity() instanceof ServerPlayer p)) return;
+        ItemStack st = p.getMainHandItem();
+        CompoundTag l = lugar(s, st);
+        if (l == null) return;
+        Data d = Data.get(s);
+        switch (tipo(st)) {
+            case "cobardia" -> {
+                if (despierto(st)) return;
+                if (l.getBoolean("valiente")) {
+                    if (muerto instanceof net.minecraft.world.entity.boss.wither.WitherBoss
+                            || muerto instanceof net.minecraft.world.entity.boss.enderdragon.EnderDragon) despertar(s, p, st, d);
+                } else if (grande(muerto)) {
+                    int n = l.getInt("jefes") + 1;
+                    l.putInt("jefes", n);
+                    if (n >= COBARDIA_VALIENTE) {
+                        l.putBoolean("valiente", true);
+                        p.displayClientMessage(Component.literal("Ya no tiemblo.").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), false);
+                    }
+                    d.setDirty();
+                }
+            }
+            case "rencor" -> {
+                if (despierto(st) || !l.contains("enemigo") || !tipoDe(muerto).equals(l.getString("enemigo"))) return;
+                int n = l.getInt("venganzas") + 1;
+                l.putInt("venganzas", n);
+                l.putInt("sin", 0);
+                l.putBoolean("amarga", false);
+                d.setDirty();
+                p.displayClientMessage(Component.literal("«" + nombreCorto(st) + "» parece satisfecha.")
+                        .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), true);
+                if (n >= RENCOR_DESPIERTA) despertar(s, p, st, d);
+            }
+            default -> {}
+        }
     }
 
     // ------------------------------------------------------------------ rasgos del legendario
