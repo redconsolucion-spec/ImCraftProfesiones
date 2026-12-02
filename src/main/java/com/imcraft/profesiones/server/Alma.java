@@ -112,6 +112,28 @@ public final class Alma {
         if (burla) a.putInt("humor", 60);
     }
 
+    /** Codicia revelada (4.21.6): queda ligada al alma de quien la trae, con las reglas de las de burla. */
+    static void ligarBurla(ItemStack st, ServerPlayer p) {
+        if (!ligada(st)) {
+            ligar(st, p, true);
+            return;
+        }
+        CompoundTag a = alma(st);
+        a.putUUID("dueno", p.getUUID());
+        a.putBoolean("burla", true);
+        if (!a.contains("humor")) a.putInt("humor", 60);
+    }
+
+    /** Codicia redimida: sigue ligada, pero ya como buena (sin humor ni maldiciones). */
+    static void redimir(ItemStack st) {
+        CompoundTag a = alma(st);
+        if (a == null) return;
+        a.putBoolean("burla", false);
+        a.remove("humor");
+        a.remove("fuera");
+        a.remove("insist");
+    }
+
     /** Al fabricar: caso de burla (sin aviso: es sorpresa). */
     static void alFabricarBurla(ItemStack st, ServerPlayer p) {
         if (ligada(st) || st.getItem() instanceof ArmorItem) return;

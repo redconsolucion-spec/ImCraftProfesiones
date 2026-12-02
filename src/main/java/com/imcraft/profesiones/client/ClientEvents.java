@@ -25,6 +25,15 @@ import java.util.List;
 @Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID, value = Dist.CLIENT)
 public final class ClientEvents {
 
+    /** Codicia (4.21.6): la única línea visible de un temperamento, con la tecla que tenga configurada. */
+    @SubscribeEvent
+    public static void onTooltip(net.minecraftforge.event.entity.player.ItemTooltipEvent e) {
+        if (!com.imcraft.profesiones.server.Temperamentos.codiciaViva(e.getItemStack())) return;
+        String tecla = KeyBindings.HABILIDAD.getTranslatedKeyMessage().getString();
+        e.getToolTip().add(Math.min(1, e.getToolTip().size()), Component.literal("Habilidad (" + tecla
+                + "): Generosidad. Te sana a costa de su propia vida.").withStyle(ChatFormatting.GOLD));
+    }
+
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;

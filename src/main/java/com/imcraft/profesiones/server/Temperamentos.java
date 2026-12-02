@@ -55,7 +55,13 @@ import java.util.*;
  * Rota = «Restos de <nombre>». Tristeza: 10 min fuera del inventario de su portador (conectado) → sollozos, sin poder ni
  * crecimiento. Consuelo: 3 h seguidas encima.
  *
- * NBT del objeto "imcraft_temple" {t, id, nombre, desc, vida, max, rasgo, despierto, ren}.
+ * Codicia (4.21.6): +4 daño oculto y 10 000 de vida oculta; no se repara. Habilidad (R) «Generosidad»: cura 3 corazones y
+ * 3 de comida (con saturación) por 40 de su vida, sin espera. Codicia oculta: +1 por uso (+3 si ya tenías >80 % de vida o la
+ * comida llena), −1 cada 2 min. A 100 se revela («<Nombre>, Hambre de Oro», rojo oscuro), se liga al alma (reglas de burla) y
+ * cada 30 s encima te quita 1 corazón y 1 de comida (nunca de medio corazón para abajo) y lo suma a su vida; la tecla ya no hace
+ * nada. Redención: 20 h encima sin golpear con ella → despierta legendaria («<Nombre>, Corazón Redimido»; ligada buena).
+ *
+ * NBT del objeto "imcraft_temple" {t, id, nombre, desc, vida, max, rasgo, despierto, revelada, ren}.
  */
 @Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID)
 public final class Temperamentos {
@@ -65,7 +71,7 @@ public final class Temperamentos {
     public static final List<String> TODOS = List.of("promesa", "codicia", "celos", "cobardia", "rencor", "vanidad",
             "sed_sangre", "pereza", "nostalgia", "lealtad");
     /** Los que ya están hechos (los demás llegan en 4.21.6-4.21.8). */
-    public static final Set<String> HECHOS = Set.of("promesa");
+    public static final Set<String> HECHOS = Set.of("promesa", "codicia");
     public static final List<String> RASGOS = List.of("renacer", "brasa", "sangre_viva", "inquebrantable", "ojos_buho");
 
     private static final double PROB = 0.30;
@@ -75,6 +81,8 @@ public final class Temperamentos {
     private static final double CRECE = 0.005;          // 0.5 % del máximo cada 10 min
     private static final int USOS_INICIALES = 5;
     private static final int RENACER = 600;             // 1 punto cada 30 s
+    private static final int CODICIA_VIDA = 10000, CODICIA_COSTO = 40, CODICIA_REVELA = 100;
+    private static final int DOS_MIN = 2400, MEDIO_MIN = 600, VEINTE_HORAS = 1440000;
 
     // ------------------------------------------------------------------ datos del objeto
 
@@ -96,6 +104,17 @@ public final class Temperamentos {
     public static boolean promesaViva(ItemStack st) {
         CompoundTag t = temple(st);
         return t != null && "promesa".equals(t.getString("t")) && !t.getBoolean("despierto");
+    }
+
+    /** Codicia que todavía no despierta. */
+    public static boolean codiciaViva(ItemStack st) {
+        CompoundTag t = temple(st);
+        return t != null && "codicia".equals(t.getString("t")) && !t.getBoolean("despierto");
+    }
+
+    /** Lleva la vida oculta (Promesa o Codicia sin despertar): no se repara con nada. */
+    public static boolean vidaOculta(ItemStack st) {
+        return promesaViva(st) || codiciaViva(st);
     }
 
     private static UUID id(ItemStack st) {
@@ -184,6 +203,10 @@ public final class Temperamentos {
             tg.putInt("max", vidaMaxima(st));
             tg.putInt("vida", USOS_INICIALES);
             barra(st);
+        } else if (t.equals("codicia")) {
+            tg.putInt("max", CODICIA_VIDA);
+            tg.putInt("vida", CODICIA_VIDA);
+            barra(st);
         }
         Rareza.ponerNombreFijo(st, nom[1].isEmpty() ? nom[0] : nom[0] + ", " + nom[1]);
 
@@ -260,7 +283,7 @@ public final class Temperamentos {
      * van en su máximo) y devuelve si se rompe. null = no es Promesa (sigue lo normal).
      */
     public static Boolean alGastar(ItemStack st, int cantidad, ServerPlayer p) {
-        if (!promesaViva(st)) return null;
+        if (!vidaOculta(st)) return null;
         if (cantidad <= 0) return false;
         CompoundTag t = temple(st);
         int vida = t.getInt("vida") - 1;
@@ -279,6 +302,9 @@ public final class Temperamentos {
         CompoundTag t = temple(st);
         if (t == null || t.getBoolean("despierto")) return;
         if (p != null && p.getServer() != null) Data.get(p.getServer()).liberar(id(st));
+        if (p != null && "codicia".equals(t.getString("t")))
+            p.displayClientMessage(Component.literal("«" + t.getString("nombre") + "» se consumió hasta no dejar nada.")
+                    .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC), false);
         if (!"promesa".equals(t.getString("t")) || p == null) return;
         ItemStack restos = restos(st);
         ItemHandlerHelper.giveItemToPlayer(p, restos);
@@ -335,6 +361,10 @@ public final class Temperamentos {
         }
         d.setDirty();
         Rareza.hacerLegendaria(st, p.getRandom());
+        if (tp.equals("codicia")) {
+            t.remove("revelada");
+            Alma.redimir(st);
+        }
         String nombre = t.getString("nombre") + ", " + texto(tp, "despierta", "Despierta");
         Rareza.ponerNombreFijo(st, nombre);
         st.setDamageValue(0);
@@ -373,10 +403,16 @@ public final class Temperamentos {
 
         for (Map.Entry<String, CompoundTag> en : d.lugares.entrySet()) {
             CompoundTag l = en.getValue();
-            if (!"vivo".equals(l.getString("estado")) || !"promesa".equals(en.getKey())) continue;
+            if (!"vivo".equals(l.getString("estado"))) continue;
             Hallado h = hallados.get(l.getUUID("id"));
-            if (h != null) promesaEncima(s, d, l, h);
-            else promesaFuera(s, d, l);
+            switch (en.getKey()) {
+                case "promesa" -> {
+                    if (h != null) promesaEncima(s, d, l, h);
+                    else promesaFuera(s, d, l);
+                }
+                case "codicia" -> codicia(s, d, l, h);
+                default -> {}
+            }
         }
     }
 
@@ -425,6 +461,101 @@ public final class Temperamentos {
         d.setDirty();
     }
 
+    // ------------------------------------------------------------------ Codicia
+
+    private static void codicia(MinecraftServer s, Data d, CompoundTag l, Hallado h) {
+        // la codicia baja 1 cada 2 min (siempre)
+        int baja = l.getInt("baja") + REVISAR;
+        if (baja >= DOS_MIN) {
+            baja -= DOS_MIN;
+            if (l.getInt("codicia") > 0 && !l.getBoolean("revelada")) l.putInt("codicia", l.getInt("codicia") - 1);
+        }
+        l.putInt("baja", baja);
+        d.setDirty();
+        if (h == null) return;
+        ItemStack st = h.st();
+        ServerPlayer p = h.p();
+        l.putUUID("portador", p.getUUID());
+        CompoundTag t = temple(st);
+        if (!t.getBoolean("revelada")) {
+            barra(st);
+            return;
+        }
+        // revelada: reclama lo suyo cada 30 s
+        int dr = l.getInt("drena") + REVISAR;
+        if (dr >= MEDIO_MIN) {
+            dr -= MEDIO_MIN;
+            boolean tomo = false;
+            if (p.getHealth() > 1f) {
+                p.setHealth(Math.max(1f, p.getHealth() - 2f));
+                tomo = true;
+            }
+            var fd = p.getFoodData();
+            if (fd.getFoodLevel() > 0) {
+                fd.setFoodLevel(Math.max(0, fd.getFoodLevel() - 2));
+                tomo = true;
+            }
+            if (tomo) {
+                t.putInt("vida", Math.min(t.getInt("max"), t.getInt("vida") + CODICIA_COSTO));
+                p.displayClientMessage(Component.literal("Alguien está reclamando lo que le pertenece.")
+                        .withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC), true);
+            }
+        }
+        l.putInt("drena", dr);
+        // redención: 20 h encima sin golpear con ella (golpear reinicia, en onHurt)
+        int rd = l.getInt("redime") + REVISAR;
+        l.putInt("redime", rd);
+        if (rd >= VEINTE_HORAS) {
+            l.putInt("redime", 0);
+            despertar(s, p, st, d);
+            return;
+        }
+        barra(st);
+    }
+
+    /** Generosidad: cura por su propia vida; suma codicia; a 100 se revela. */
+    private static void generosidad(ServerPlayer p, ItemStack st) {
+        MinecraftServer s = p.getServer();
+        CompoundTag t = temple(st);
+        if (s == null || t == null) return;
+        if (t.getBoolean("revelada")) {
+            p.displayClientMessage(Component.literal("No te escucha.").withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC), true);
+            return;
+        }
+        Data d = Data.get(s);
+        CompoundTag l = d.de(id(st));
+        boolean sobrado = p.getHealth() > p.getMaxHealth() * 0.8f || !p.getFoodData().needsFood();
+        p.heal(6f);
+        p.getFoodData().eat(6, 0.6f);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 1f, 1.4f);
+        int vida = t.getInt("vida") - CODICIA_COSTO;
+        if (vida <= 0) {
+            t.putInt("vida", 0);
+            romper(st, p);
+            st.shrink(1);
+            return;
+        }
+        t.putInt("vida", vida);
+        barra(st);
+        if (l == null) return;
+        int c = l.getInt("codicia") + (sobrado ? 3 : 1);
+        l.putInt("codicia", c);
+        d.setDirty();
+        if (c >= CODICIA_REVELA) revelar(p, st, l);
+    }
+
+    private static void revelar(ServerPlayer p, ItemStack st, CompoundTag l) {
+        CompoundTag t = temple(st);
+        t.putBoolean("revelada", true);
+        l.putBoolean("revelada", true);
+        l.putInt("redime", 0);
+        l.putInt("drena", 0);
+        Rareza.ponerNombreFijo(st, t.getString("nombre") + ", " + texto("codicia", "revelada", "Hambre de Oro"), ChatFormatting.DARK_RED);
+        Alma.ligarBurla(st, p);
+        p.sendSystemMessage(Component.literal("Ya no das. Ahora solo tomas.").withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC));
+        p.level().playSound(null, p.blockPosition(), SoundEvents.WITHER_AMBIENT, SoundSource.PLAYERS, 0.6f, 0.6f);
+    }
+
     // ------------------------------------------------------------------ rasgos del legendario
 
     /** ¿Lo trae puesto o en la mano (armadura puesta; lo demás en la mano)? */
@@ -470,6 +601,11 @@ public final class Temperamentos {
             ItemStack st = p.getMainHandItem();
             if ("promesa".equals(tipo(st)) && !(st.getItem() instanceof ArmorItem) && (despierto(st) || !triste(s, st)))
                 e.setAmount(e.getAmount() + 5);
+            if ("codicia".equals(tipo(st)) && !(st.getItem() instanceof ArmorItem)) {
+                e.setAmount(e.getAmount() + 4);
+                CompoundTag l = codiciaViva(st) ? Data.get(s).de(id(st)) : null;
+                if (l != null && l.getBoolean("revelada")) l.putInt("redime", 0); // golpear con ella reinicia la redención
+            }
             if (rasgo(st).equals("brasa") && victima.getMobType() == MobType.UNDEAD) victima.setSecondsOnFire(5);
         }
         // la Promesa puesta (armadura): −15 % por pieza; Brasa prende al no muerto que te pegue
@@ -500,7 +636,7 @@ public final class Temperamentos {
 
     @SubscribeEvent
     public static void onAnvil(AnvilUpdateEvent e) {
-        if (promesaViva(e.getLeft()) && !e.getRight().isEmpty()) e.setCanceled(true);
+        if (vidaOculta(e.getLeft()) && !e.getRight().isEmpty()) e.setCanceled(true);
     }
 
     @SubscribeEvent
@@ -516,9 +652,15 @@ public final class Temperamentos {
 
     // ------------------------------------------------------------------ habilidad (tecla R)
 
-    /** El jugador apretó la tecla de habilidad. Ningún temperamento la usa todavía (la Codicia, en 4.21.6). */
+    /** El jugador apretó la tecla de habilidad: usa la del objeto en la mano (por ahora solo la Codicia). */
     public static void habilidad(ServerPlayer p) {
-        // a propósito vacío por ahora
+        if (!p.isAlive()) return;
+        for (ItemStack st : List.of(p.getMainHandItem(), p.getOffhandItem())) {
+            if (codiciaViva(st)) {
+                generosidad(p, st);
+                return;
+            }
+        }
     }
 
     private Temperamentos() {}

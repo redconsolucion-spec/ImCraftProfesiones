@@ -439,12 +439,16 @@ public final class Rareza {
 
     /** Nombre fijo (temperamentos): el mismo para serio y burla, con el color de su rareza. */
     public static void ponerNombreFijo(ItemStack st, String n) {
+        ponerNombreFijo(st, n, COLOR[nivel(st)]);
+    }
+
+    public static void ponerNombreFijo(ItemStack st, String n, ChatFormatting color) {
         CompoundTag rz = st.getTagElement(TAG);
         if (rz != null) {
             rz.putString("serio", n);
             rz.putString("burla", n);
         }
-        st.setHoverName(nombre(n, nivel(st)));
+        st.setHoverName(Component.literal(n).withStyle(s -> s.withColor(color).withItalic(false)));
     }
 
     /** Legendaria (temperamento que despierta): 3 propiedades mayores. */
