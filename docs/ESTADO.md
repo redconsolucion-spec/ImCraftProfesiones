@@ -18,6 +18,7 @@
 - **Gráficos y modelos 3D (íconos, texturas, modelos):** solo se hacen cuando el usuario los pide, y se meten **directo al mod, SIN vista previa ni visor** (gasta muchos tokens). El usuario los ve en el juego y pide cambios. Solo se genera vista previa si el usuario la pide expresamente. (Cambia la regla anterior, 1-dic 17:32.)
 - **Rama de trabajo: `plano-propio`. Nunca `main`.** Compilar siempre con el workflow `build.yml`.
 - **Relevo entre cuentas/chats:** todo lo decidido o hecho debe quedar en este archivo y en el repo (push) antes de cerrar. Lo que solo vive en un chat o en un contenedor se pierde.
+- **Al final de cada entrega, decirle al usuario que ya quedó todo guardado en ESTADO.md (con commit y push)**, para que no tenga que preguntar (2-dic).
 - **Ahorrar tokens:** una tarea por chat; leer solo lo necesario (este archivo es corto; el historial se busca con `grep`); entregas chicas que compilen; sin visores ni vistas previas salvo que el usuario las pida.
 
 ## 2. Decisiones tomadas
