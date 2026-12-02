@@ -291,8 +291,8 @@ Al fabricar, además de la calidad (defectuosa a excelente, el «qué tan bien h
       - Si el inventario está lleno, **tira otra cosa al piso** para hacerse lugar (la última ranura ocupada que no sea otra ligada).
       - Solo aplica a las de burla; las buenas ligadas no se regresan solas. Se puede apagar en el config.
     - **Al morir y renacer** (usuario, 2-dic): aparece en tu inventario con el mensaje:
-      > «<nombre del objeto> te reconoció como descendiente de <su dueño anterior> y se quedará contigo para la eternidad.»
-      - <dueño anterior> es quien la tenía antes de morir. Si eres tú mismo, dice «de tu vida pasada». Confirmar con el usuario si prefiere el nombre del **creador**.
+      > «<nombre del objeto> te reconoció como descendiente de <su creador> y se quedará contigo para la eternidad.»
+      - Decidido: <su creador> es **quien la forjó**, como el «Descendiente de Pagma» de *Overgeared*. El nombre queda fijo en la historia del objeto aunque cambie de dueño. Si el creador eres tú mismo, dice «de tu vida pasada».
     - Se puede guardar en cofres. Si otro la agarra y muere, regresa a su dueño (se guarda el UUID del dueño).
     - Técnico:
       - Al morir (`LivingDropsEvent`) se sacan de los drops y se guardan en el SavedData; se devuelven en `PlayerEvent.Clone` o al reaparecer.
