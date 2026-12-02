@@ -1,0 +1,40 @@
+{
+  "_comentario": "Nombres automáticos de la rareza (4.21). Se puede editar con un datapack (data/imcraftprof/nombres_rareza.json). Géneros: m, f, mp (masculino plural), fp (femenino plural). Propiedades: dano, velocidad, desgaste, minado, botin, armadura, empuje, caminar. Defectos de burla: fragil, improvisado, trapo, calidad.",
+  "tipos": {
+    "sword": ["Espada", "f"], "axe": ["Hacha", "f"], "pickaxe": ["Pico", "m"], "shovel": ["Pala", "f"], "hoe": ["Azada", "f"],
+    "helmet": ["Casco", "m"], "chestplate": ["Peto", "m"], "leggings": ["Pantalón", "m"], "boots": ["Botas", "fp"],
+    "bow": ["Arco", "m"], "crossbow": ["Ballesta", "f"], "shield": ["Escudo", "m"], "fishing_rod": ["Caña", "f"]
+  },
+  "materiales": {
+    "hierro": "Hierro", "acero": "Acero", "oro": "Oro", "netherita": "Netherita", "diamante": "Diamante", "cobre": "Cobre",
+    "cuero": "Cuero", "malla": "Malla", "madera": "Madera", "piedra": "Piedra"
+  },
+  "articulos": {"m": "el", "f": "la", "mp": "los", "fp": "las"},
+  "adjetivos": {
+    "dano": {"m": ["Feroz", "Afilado"], "f": ["Feroz", "Afilada"], "mp": ["Feroces", "Afilados"], "fp": ["Feroces", "Afiladas"]},
+    "velocidad": {"m": ["Veloz", "Ligero"], "f": ["Veloz", "Ligera"], "mp": ["Veloces", "Ligeros"], "fp": ["Veloces", "Ligeras"]},
+    "desgaste": {"m": ["Incansable", "Eterno"], "f": ["Incansable", "Eterna"], "mp": ["Incansables", "Eternos"], "fp": ["Incansables", "Eternas"]},
+    "minado": {"m": ["Rompemontes", "Certero"], "f": ["Rompemontes", "Certera"], "mp": ["Rompemontes"], "fp": ["Rompemontes"]},
+    "botin": {"m": ["Afortunado"], "f": ["Afortunada"], "mp": ["Afortunados"], "fp": ["Afortunadas"]},
+    "armadura": {"m": ["Firme", "Sólido"], "f": ["Firme", "Sólida"], "mp": ["Firmes", "Sólidos"], "fp": ["Firmes", "Sólidas"]},
+    "empuje": {"m": ["Inamovible"], "f": ["Inamovible"], "mp": ["Inamovibles"], "fp": ["Inamovibles"]},
+    "caminar": {"m": ["Andariego", "Ligero"], "f": ["Andariega", "Ligera"], "mp": ["Andariegos", "Ligeros"], "fp": ["Andariegas", "Ligeras"]}
+  },
+  "raices": {
+    "dano": ["Quiebrahuesos", "Muerdehierro", "Rajacráneos", "Colmillo de Ceniza"],
+    "velocidad": ["Vientoligero", "Relámpago", "Zumbido", "Parpadeo"],
+    "desgaste": ["Rocaeterna", "Siempreviva", "Aguantalotodo", "Corazón de Roble"],
+    "minado": ["Rompemontes", "Muerdepiedra", "Tragavetas", "Abrecuevas"],
+    "botin": ["Buenaestrella", "Manosuelta", "Trébol"],
+    "armadura": ["Muralla", "Bastión", "Caparazón"],
+    "empuje": ["Ancla", "Raíz de Roble", "Peñasco"],
+    "caminar": ["Pies de Viento", "Correcaminos", "Paso Largo"]
+  },
+  "burlas": {
+    "fragil": {"m": ["Que Truena", "Quebradizo", "de Cristal"], "f": ["Que Truena", "Quebradiza", "de Cristal"], "mp": ["Que Truenan", "Quebradizos"], "fp": ["Que Truenan", "Quebradizas"]},
+    "improvisado": {"m": ["Chimuelo", "de Palitos", "Bailarín"], "f": ["Chimuela", "de Palitos", "Bailarina"], "mp": ["Chimuelos", "de Palitos"], "fp": ["Chimuelas", "de Palitos"]},
+    "trapo": {"m": ["Pegado con Trapo", "Amarrado con Fe", "Que Se Zafa"], "f": ["Pegada con Trapo", "Amarrada con Fe", "Que Se Zafa"], "mp": ["Pegados con Trapo"], "fp": ["Pegadas con Trapo"]},
+    "calidad": {"m": ["Flojito", "Mantequilla", "Firme… Más o Menos", "de Plastilina"], "f": ["Flojita", "Mantequilla", "Firme… Más o Menos", "de Plastilina"], "mp": ["Flojitos", "Mantequilla"], "fp": ["Flojitas", "Mantequilla"]}
+  },
+  "palitos": "(y Palitos)"
+}

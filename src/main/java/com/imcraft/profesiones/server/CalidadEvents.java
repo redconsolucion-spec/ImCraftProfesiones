@@ -47,13 +47,22 @@ public final class CalidadEvents {
 
     @SubscribeEvent
     public static void onTooltip(ItemTooltipEvent e) {
-        int c = calidad(e.getItemStack());
-        if (c < 0) return;
-        java.util.List<Component> extra = new java.util.ArrayList<>();
-        Componentes.descripcion(e.getItemStack(), extra);
-        e.getToolTip().addAll(Math.min(1, e.getToolTip().size()), extra);
-        int cc = Math.max(0, Math.min(4, c));
-        e.getToolTip().add(1, Component.literal("Calidad: " + Fragua.CALIDAD[cc]).withStyle(s -> s.withColor(Fragua.COLOR_CALIDAD[cc])));
+        ItemStack st = e.getItemStack();
+        int c = calidad(st);
+        java.util.List<Component> arriba = new java.util.ArrayList<>(), abajo = new java.util.ArrayList<>();
+        Rareza.descripcion(st, arriba, abajo);
+        java.util.List<Component> todo = new java.util.ArrayList<>(arriba);
+        if (c >= 0) {
+            int cc = Math.max(0, Math.min(4, c));
+            todo.add(Component.literal("Calidad: " + Fragua.CALIDAD[cc]).withStyle(s -> s.withColor(Fragua.COLOR_CALIDAD[cc])));
+        }
+        Componentes.descripcion(st, todo);
+        todo.addAll(abajo);
+        if (todo.isEmpty()) return;
+        var tip = e.getToolTip();
+        tip.addAll(Math.min(1, tip.size()), todo);
+        net.minecraft.ChatFormatting col = Rareza.color(st);
+        if (col != null && !tip.isEmpty()) tip.set(0, tip.get(0).copy().withStyle(col));
     }
 
     private CalidadEvents() {}

@@ -170,8 +170,7 @@ public final class Componentes {
     public static int ajustarDesgaste(ItemStack st, int cantidad) {
         if (cantidad <= 0) return cantidad;
         CompoundTag c = datos(st);
-        if (c == null) return cantidad;
-        double m = desgaste(c);
+        double m = (c == null ? 1.0 : desgaste(c)) * Rareza.desgaste(st);
         if (m == 1.0) return cantidad;
         double v = cantidad * m;
         int n = (int) Math.floor(v);
@@ -233,6 +232,7 @@ public final class Componentes {
         int n = zafa(c);
         if (!zafado(c) && n > 0 && r.nextInt(n) == 0) {
             c.getCompound("amarre").putBoolean("zafado", true);
+            Rareza.actualizarNombre(st);
             p.level().playSound(null, p.blockPosition(), SoundEvents.LEASH_KNOT_BREAK, SoundSource.PLAYERS, 0.8f, 1.2f);
             p.displayClientMessage(Component.literal("Se zafó el amarre: la herramienta baila en el mango. Re-amárrala.")
                     .withStyle(ChatFormatting.GOLD), true);
@@ -257,19 +257,21 @@ public final class Componentes {
         CompoundTag a = c.getCompound("amarre");
         a.putString("tipo", amarreDe(amarreSt));
         a.putBoolean("zafado", false);
+        Rareza.actualizarNombre(herr);
         if (!p.isCreative()) amarreSt.shrink(1);
         p.level().playSound(null, p.blockPosition(), SoundEvents.LEASH_KNOT_PLACE, SoundSource.PLAYERS, 0.8f, 1f);
         p.displayClientMessage(Component.literal("Re-amarraste la herramienta."), true);
     }
 
-    /** Al tallar un mango: su calidad sale de la habilidad de carpintería (nivel 0 → mala, 3 → normal, 6 → buena, 9 → excelente) ± suerte. */
-    @SubscribeEvent
-    public static void onCrafted(PlayerEvent.ItemCraftedEvent e) {
-        ItemStack st = e.getCrafting();
+    /**
+     * Al tallar un mango (lo llama el mixin de Item.onCraftedBy): su calidad sale de la habilidad de carpintería
+     * (nivel 0 → mala, 3 → normal, 6 → buena, 9 → excelente) ± suerte.
+     */
+    public static void alFabricar(ItemStack st, ServerPlayer p) {
         if (st.isEmpty() || !(st.getItem() instanceof com.imcraft.profesiones.item.MangoItem)) return;
         if (com.imcraft.profesiones.item.MangoItem.calidad(st) >= 0) return;
-        int nivel = e.getEntity() instanceof ServerPlayer sp ? SkillData.level(sp, "carpinteria") : 0;
-        int r = e.getEntity().getRandom().nextInt(10);
+        int nivel = SkillData.level(p, "carpinteria");
+        int r = p.getRandom().nextInt(10);
         int cal = 1 + nivel / 3 + (r < 2 ? -1 : r >= 8 ? 1 : 0);
         com.imcraft.profesiones.item.MangoItem.poner(st, com.imcraft.profesiones.item.MangoItem.madera(st), cal);
     }

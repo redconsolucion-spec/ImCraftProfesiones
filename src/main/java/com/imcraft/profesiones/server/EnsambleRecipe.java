@@ -114,10 +114,13 @@ public class EnsambleRecipe extends CustomRecipe {
             Item dia = item("minecraft:diamond_" + tipo);
             if (n == null || dia == null || diamantes != n) return ItemStack.EMPTY;
             ItemStack out = new ItemStack(dia);
-            int cal = base.getTag() != null && base.getTag().contains(CALIDAD) ? base.getTag().getInt(CALIDAD) : 2;
-            aplicarCalidad(out, cal);
-            CompoundTag comp = base.getTagElement(Componentes.TAG);
-            if (comp != null) out.getOrCreateTag().put(Componentes.TAG, comp.copy());
+            if (base.getTag() != null && base.getTag().contains(CALIDAD)) {
+                // conserva todo: calidad, componentes, rareza, encantamientos y nombre
+                out.setTag(base.getTag().copy());
+                out.setDamageValue(0);
+            } else {
+                aplicarCalidad(out, 2);
+            }
             if (base.isDamageableItem() && base.getMaxDamage() > 0) {
                 double usado = base.getDamageValue() / (double) base.getMaxDamage();
                 out.setDamageValue(Math.max(out.getDamageValue(), (int) (usado * out.getMaxDamage())));
@@ -215,6 +218,8 @@ public class EnsambleRecipe extends CustomRecipe {
                 Math.max(0, com.imcraft.profesiones.item.MangoItem.calidad(mango)), 0, Componentes.amarreDe(amarre));
         int cal = calHoja + (amarre.is(Items.LEATHER) ? 1 : 0);
         out.getOrCreateTag().putInt(CALIDAD, Math.max(0, Math.min(4, cal)));
+        out.getOrCreateTag().putBoolean(Rareza.TIRADA, true);
+        Rareza.actualizarNombre(out);
         return out;
     }
 
