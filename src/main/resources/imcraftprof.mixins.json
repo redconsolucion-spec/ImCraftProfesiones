@@ -18,6 +18,7 @@
   "mixins": [
     "LostCitiesCityMixin",
     "LostCitiesStyleMixin",
-    "VrColisionMixin"
+    "VrColisionMixin",
+    "ItemStackDesgasteMixin"
   ]
 }

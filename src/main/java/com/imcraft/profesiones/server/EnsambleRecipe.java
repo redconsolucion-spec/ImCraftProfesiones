@@ -23,7 +23,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 /**
  * Yunque de la fragua:
- *  - Ensamble: una pieza fría + 1 o 2 palos (+ cuero, hilo o trapo para amarrar) = herramienta del metal de la pieza.
+ *  - Ensamble: una pieza fría + 1 o 2 palos (+ cuero, hilo, trapo o alambre de cobre para amarrar) = herramienta del metal de la pieza.
  *  - Armadura: placas del mismo metal (5 casco, 8 peto, 7 pantalón, 4 botas).
  *  - Incrustar: herramienta o armadura de hierro + diamantes = la de diamante (conserva la calidad).
  * La calidad (0-4) queda en el NBT "imcraft_calidad" y cambia daño, armadura y durabilidad.
@@ -71,7 +71,7 @@ public class EnsambleRecipe extends CustomRecipe {
                 if (t != null && t.getLong("caliente") > 0) caliente = true;
             } else if (st.is(Items.STICK)) {
                 palos++;
-            } else if (st.is(Items.LEATHER) || st.is(Items.STRING) || st.is(com.imcraft.profesiones.item.ModItems.TRAPO.get())) {
+            } else if (Componentes.amarreDe(st) != null) {
                 if (!amarre.isEmpty()) return ItemStack.EMPTY;
                 amarre = st;
             } else if (st.is(Items.DIAMOND)) {
@@ -99,6 +99,8 @@ public class EnsambleRecipe extends CustomRecipe {
             ItemStack out = new ItemStack(dia);
             int cal = base.getTag() != null && base.getTag().contains(CALIDAD) ? base.getTag().getInt(CALIDAD) : 2;
             aplicarCalidad(out, cal);
+            CompoundTag comp = base.getTagElement(Componentes.TAG);
+            if (comp != null) out.getOrCreateTag().put(Componentes.TAG, comp.copy());
             if (base.isDamageableItem() && base.getMaxDamage() > 0) {
                 double usado = base.getDamageValue() / (double) base.getMaxDamage();
                 out.setDamageValue(Math.max(out.getDamageValue(), (int) (usado * out.getMaxDamage())));
@@ -126,12 +128,15 @@ public class EnsambleRecipe extends CustomRecipe {
         if (it == null) return ItemStack.EMPTY;
         int cal = PiezaItem.calidad(pieza);
         CompoundTag t = pieza.getTagElement(PiezaItem.TAG);
-        if (t != null && t.getBoolean("templada")) cal += 0;
-        else if (t != null && t.getBoolean("fragil")) cal -= 1;
+        String temple = "normal";
+        if (t != null && t.getBoolean("templada")) temple = "templada";
+        else if (t != null && t.getBoolean("fragil")) { temple = "fragil"; cal -= 1; }
+        int calHoja = cal;
         if (amarre.is(Items.LEATHER)) cal += 1;
         else if (amarre.isEmpty()) cal -= 1;
         ItemStack out = new ItemStack(it);
         aplicarCalidad(out, Math.max(0, Math.min(4, cal)));
+        Componentes.escribir(out, metal, calHoja, temple, palos, Componentes.amarreDe(amarre));
         return out;
     }
 

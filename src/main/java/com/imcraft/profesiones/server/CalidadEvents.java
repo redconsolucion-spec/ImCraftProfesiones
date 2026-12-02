@@ -49,6 +49,9 @@ public final class CalidadEvents {
     public static void onTooltip(ItemTooltipEvent e) {
         int c = calidad(e.getItemStack());
         if (c < 0) return;
+        java.util.List<Component> extra = new java.util.ArrayList<>();
+        Componentes.descripcion(e.getItemStack(), extra);
+        e.getToolTip().addAll(Math.min(1, e.getToolTip().size()), extra);
         int cc = Math.max(0, Math.min(4, c));
         e.getToolTip().add(1, Component.literal("Calidad: " + Fragua.CALIDAD[cc]).withStyle(s -> s.withColor(Fragua.COLOR_CALIDAD[cc])));
     }

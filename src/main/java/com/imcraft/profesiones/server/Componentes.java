@@ -1,0 +1,279 @@
+package com.imcraft.profesiones.server;
+
+import com.imcraft.profesiones.ImcraftProfesiones;
+import com.imcraft.profesiones.data.Fragua;
+import com.imcraft.profesiones.item.ModItems;
+import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.SwordItem;
+import net.minecraftforge.event.ItemAttributeModifierEvent;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.level.BlockEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.items.ItemHandlerHelper;
+
+import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
+
+/**
+ * Herramientas por componentes (4.21, entrega 1). El objeto recuerda de qué está hecho en el NBT "imcraft_comp":
+ * hoja {mat, cal, temple}, mango {tipo, madera, cal, palos}, amarre {tipo, zafado}.
+ * Lo que no tiene estos datos (botín, vanilla) queda igual que en vanilla.
+ */
+@Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID)
+public final class Componentes {
+
+    public static final String TAG = "imcraft_comp";
+    /** 1 de cada N golpes o bloques minados una hoja frágil se parte. */
+    public static final int PARTIR = 300;
+    private static final UUID VELOCIDAD = UUID.fromString("6f1b6c2e-3a41-4c55-9d1e-0a1b2c3d4e41");
+
+    // ---------- datos ----------
+
+    /** Tipo de amarre de un objeto, o null si no sirve para amarrar. */
+    public static String amarreDe(ItemStack st) {
+        if (st.isEmpty()) return null;
+        if (st.is(Items.LEATHER)) return "cuero";
+        if (st.is(Items.STRING)) return "hilo";
+        if (st.is(ModItems.TRAPO.get())) return "trapo";
+        if (ModItems.ALAMBRE_COBRE != null && st.is(ModItems.ALAMBRE_COBRE.get())) return "alambre";
+        return null;
+    }
+
+    public static CompoundTag datos(ItemStack st) {
+        return st.isEmpty() ? null : st.getTagElement(TAG);
+    }
+
+    /** Escribe los componentes de una herramienta recién ensamblada (mango improvisado de palos). */
+    public static void escribir(ItemStack out, String metal, int calHoja, String temple, int palos, String amarre) {
+        CompoundTag c = new CompoundTag();
+        CompoundTag h = new CompoundTag();
+        h.putString("mat", metal);
+        h.putInt("cal", Math.max(0, Math.min(4, calHoja)));
+        h.putString("temple", temple);
+        c.put("hoja", h);
+        CompoundTag m = new CompoundTag();
+        m.putString("tipo", "improvisado");
+        m.putString("madera", "");
+        m.putInt("cal", 2);
+        m.putInt("palos", palos);
+        c.put("mango", m);
+        CompoundTag a = new CompoundTag();
+        a.putString("tipo", amarre == null ? "nada" : amarre);
+        a.putBoolean("zafado", false);
+        c.put("amarre", a);
+        out.getOrCreateTag().put(TAG, c);
+    }
+
+    private static String mango(CompoundTag c) { return c.getCompound("mango").getString("tipo"); }
+    private static String amarre(CompoundTag c) { return c.getCompound("amarre").getString("tipo"); }
+    private static boolean zafado(CompoundTag c) { return c.getCompound("amarre").getBoolean("zafado"); }
+    private static boolean fragil(CompoundTag c) { return "fragil".equals(c.getCompound("hoja").getString("temple")); }
+
+    // ---------- efectos ----------
+
+    /** Cambio de la velocidad de ataque (fracción: −0.10 = −10 %). */
+    public static double velocidad(CompoundTag c) {
+        double v = switch (mango(c)) {
+            case "improvisado" -> -0.10;
+            case "forrado" -> 0.05;
+            default -> 0;
+        };
+        if ("alambre".equals(amarre(c))) v -= 0.05;
+        if (zafado(c)) v -= 0.20;
+        return v;
+    }
+
+    /** Multiplicador de desgaste (1.4 = se gasta 40 % más rápido). */
+    public static double desgaste(CompoundTag c) {
+        double d = switch (mango(c)) {
+            case "improvisado" -> 1.4;
+            case "forrado" -> 0.8;
+            case "hueso" -> 0.9;
+            default -> 1.0;
+        };
+        if (!"improvisado".equals(mango(c))) {
+            int cm = c.getCompound("mango").getInt("cal");
+            d *= 1 - (cm - 2) * 0.075; // calidad del mango: ±15 %
+        }
+        return d;
+    }
+
+    /** Multiplicador de velocidad de minado según la calidad de la hoja (−20 % a +20 %). */
+    public static double minado(CompoundTag c) {
+        return 1 + (c.getCompound("hoja").getInt("cal") - 2) * 0.10;
+    }
+
+    /** 1 de cada N usos se zafa el amarre (0 = nunca). */
+    public static int zafa(CompoundTag c) {
+        int n = switch (amarre(c)) {
+            case "cuero", "alambre" -> 0;
+            case "hilo" -> 200;
+            case "fibra" -> 120;
+            case "trapo" -> 50;
+            default -> 40; // sin amarre
+        };
+        if (n > 0 && !"improvisado".equals(mango(c))) n *= 3;
+        return n;
+    }
+
+    /** Lo llama el mixin de ItemStack.hurt: con >1 a veces gasta 1 de más; con <1 a veces no gasta. */
+    public static int ajustarDesgaste(ItemStack st, int cantidad) {
+        if (cantidad <= 0) return cantidad;
+        CompoundTag c = datos(st);
+        if (c == null) return cantidad;
+        double m = desgaste(c);
+        if (m == 1.0) return cantidad;
+        double v = cantidad * m;
+        int n = (int) Math.floor(v);
+        if (ThreadLocalRandom.current().nextDouble() < v - n) n++;
+        return n;
+    }
+
+    // ---------- eventos ----------
+
+    @SubscribeEvent
+    public static void onModifiers(ItemAttributeModifierEvent e) {
+        if (e.getSlotType() != EquipmentSlot.MAINHAND) return;
+        ItemStack st = e.getItemStack();
+        if (st.getItem() instanceof ArmorItem) return;
+        CompoundTag c = datos(st);
+        if (c == null) return;
+        double v = velocidad(c);
+        if (v != 0) e.addModifier(Attributes.ATTACK_SPEED, new AttributeModifier(VELOCIDAD, "imcraft_comp", v,
+                AttributeModifier.Operation.MULTIPLY_TOTAL));
+    }
+
+    @SubscribeEvent
+    public static void onBreakSpeed(PlayerEvent.BreakSpeed e) {
+        ItemStack st = e.getEntity().getMainHandItem();
+        CompoundTag c = datos(st);
+        if (c == null || st.getDestroySpeed(e.getState()) <= 1f) return;
+        e.setNewSpeed((float) (e.getNewSpeed() * minado(c)));
+    }
+
+    @SubscribeEvent
+    public static void onBreak(BlockEvent.BreakEvent e) {
+        if (e.getPlayer() instanceof ServerPlayer p && !p.isCreative()) usar(p);
+    }
+
+    @SubscribeEvent
+    public static void onHurt(LivingHurtEvent e) {
+        if (e.getSource().getEntity() instanceof ServerPlayer p && e.getSource().getDirectEntity() == p && !p.isCreative()) usar(p);
+    }
+
+    /** Cada golpe o bloque minado: la hoja frágil se puede partir y el amarre se puede zafar. */
+    private static void usar(ServerPlayer p) {
+        ItemStack st = p.getMainHandItem();
+        CompoundTag c = datos(st);
+        if (c == null) return;
+        ThreadLocalRandom r = ThreadLocalRandom.current();
+        if (fragil(c) && r.nextInt(PARTIR) == 0) {
+            int palos = Math.max(1, c.getCompound("mango").getInt("palos"));
+            p.broadcastBreakEvent(EquipmentSlot.MAINHAND);
+            p.level().playSound(null, p.blockPosition(), SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 1f, 0.8f);
+            st.shrink(1);
+            if ("improvisado".equals(mango(c))) ItemHandlerHelper.giveItemToPlayer(p, new ItemStack(Items.STICK, palos));
+            p.displayClientMessage(Component.literal("¡La hoja frágil se partió! Te quedaste con el mango.")
+                    .withStyle(ChatFormatting.RED), true);
+            return;
+        }
+        int n = zafa(c);
+        if (!zafado(c) && n > 0 && r.nextInt(n) == 0) {
+            c.getCompound("amarre").putBoolean("zafado", true);
+            p.level().playSound(null, p.blockPosition(), SoundEvents.LEASH_KNOT_BREAK, SoundSource.PLAYERS, 0.8f, 1.2f);
+            p.displayClientMessage(Component.literal("Se zafó el amarre: la herramienta baila en el mango. Re-amárrala.")
+                    .withStyle(ChatFormatting.GOLD), true);
+        }
+    }
+
+    /** Re-amarrar: amarre en una mano y la herramienta zafada en la otra, clic derecho. */
+    @SubscribeEvent
+    public static void onUse(PlayerInteractEvent.RightClickItem e) {
+        Player p = e.getEntity();
+        ItemStack esta = e.getItemStack();
+        ItemStack otra = p.getItemInHand(e.getHand() == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND);
+        ItemStack amarreSt, herr;
+        if (amarreDe(esta) != null && datos(otra) != null) { amarreSt = esta; herr = otra; }
+        else if (amarreDe(otra) != null && datos(esta) != null) { amarreSt = otra; herr = esta; }
+        else return;
+        CompoundTag c = datos(herr);
+        if (!zafado(c)) return;
+        e.setCanceled(true);
+        e.setCancellationResult(InteractionResult.SUCCESS);
+        if (p.level().isClientSide) return;
+        CompoundTag a = c.getCompound("amarre");
+        a.putString("tipo", amarreDe(amarreSt));
+        a.putBoolean("zafado", false);
+        if (!p.isCreative()) amarreSt.shrink(1);
+        p.level().playSound(null, p.blockPosition(), SoundEvents.LEASH_KNOT_PLACE, SoundSource.PLAYERS, 0.8f, 1f);
+        p.displayClientMessage(Component.literal("Re-amarraste la herramienta."), true);
+    }
+
+    // ---------- descripción ----------
+
+    private static String pct(double v) {
+        long n = Math.round(v * 100);
+        return (n > 0 ? "+" : "−") + Math.abs(n) + " %";
+    }
+
+    /** Líneas de la descripción (las agrega CalidadEvents después de la calidad). */
+    public static void descripcion(ItemStack st, List<Component> out) {
+        CompoundTag c = datos(st);
+        if (c == null) return;
+        CompoundTag h = c.getCompound("hoja");
+        Fragua.Metal met = Fragua.METALES.get(h.getString("mat"));
+        int ch = Math.max(0, Math.min(4, h.getInt("cal")));
+        String temple = h.getString("temple");
+        String hoja = "Hoja: " + (met == null ? h.getString("mat") : met.nombre()) + ", " + Fragua.CALIDAD[ch]
+                + ("templada".equals(temple) ? ", templada" : "");
+        if (!(st.getItem() instanceof SwordItem) && ch != 2) hoja += " (minado " + pct((ch - 2) * 0.10) + ")";
+        out.add(Component.literal(hoja).withStyle(ChatFormatting.GRAY));
+        if (fragil(c)) out.add(Component.literal("  Frágil: se puede partir al usarla").withStyle(ChatFormatting.RED));
+
+        String mt = mango(c);
+        String mango = switch (mt) {
+            case "improvisado" -> "Mango improvisado (" + Math.max(1, c.getCompound("mango").getInt("palos")) + " palos)";
+            case "tallado" -> "Mango tallado";
+            case "forrado" -> "Mango tallado y forrado";
+            case "hueso" -> "Mango de hueso";
+            default -> "Mango: " + mt;
+        };
+        double vm = switch (mt) { case "improvisado" -> -0.10; case "forrado" -> 0.05; default -> 0; };
+        double d = desgaste(c);
+        mango += ":" + (vm != 0 ? " ataque " + pct(vm) + "," : "") + " desgaste ×" + String.format(java.util.Locale.ROOT, "%.2f", d).replaceAll("0+$", "").replaceAll("\\.$", "");
+        out.add(Component.literal(mango).withStyle(ChatFormatting.GRAY));
+
+        String at = amarre(c);
+        String amarre = switch (at) {
+            case "cuero" -> "Amarre de cuero (firme)";
+            case "alambre" -> "Amarre de alambre (firme, ataque −5 %)";
+            case "hilo" -> "Amarre de hilo";
+            case "fibra" -> "Amarre de cuerda de fibra (a veces se zafa)";
+            case "trapo" -> "Amarre de trapo (se zafa seguido)";
+            default -> "Sin amarre (se zafa seguido)";
+        };
+        out.add(Component.literal(amarre).withStyle(ChatFormatting.GRAY));
+        if (zafado(c)) out.add(Component.literal("¡Amarre zafado! Ataque −20 %. Re-amárrala: amarre en una mano, ella en la otra y clic derecho.")
+                .withStyle(ChatFormatting.GOLD));
+    }
+
+    private Componentes() {}
+}
