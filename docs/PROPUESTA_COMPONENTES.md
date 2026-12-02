@@ -148,7 +148,7 @@ Armas de fuego de TaCZ (tienen su propio sistema), tridente (no se fabrica) y ro
 4. **Modelos 3D:** mangos, cabezas y herramientas armadas según su mango.
 5. **Armas nuevas (B):** garrote, lanza, machete, cuchillo y mazo.
 6. **Arcos, ballestas y flechas (C)** y **escudos (D)**.
-(La maestría del §6 entra justo después de la entrega 1.)
+(La maestría del §6 entra justo después de la entrega 1, y la Leyenda del §7 después de la maestría.)
 7. **Armaduras con forro y correas (E)**; caña, tijeras y encendedor (F).
 8. **Opcional:** afilado y desarmar en el taller.
 
@@ -179,7 +179,30 @@ Para darle uso a los encantamientos: el que domina su oficio hace objetos que a 
 - **Dónde se aplica:** en el resultado del ensamble y de las mesas del mod (con `ItemCraftedEvent` como respaldo para lo vanilla que quede). La descripción dice «Hecho por un maestro: <nombre>».
 - **Entrega:** después de la 1 (componentes), porque usa la misma calidad y el mismo punto del ensamble.
 
-## 7. Preguntas para el usuario
+## 7. Nivel secreto 11: Leyenda (idea del usuario, 2-dic)
+Hoy las habilidades llegan al 10 y el diario (`JournalItem`) solo lo puede usar su dueño para recuperar lo anotado después de morir.
+- **Nivel 11 «Leyenda»** en cada habilidad. Está oculto: en el menú el nivel 10 se ve como el tope, o el 11 aparece como «???». Se revela al alcanzarlo.
+  - Experiencia propuesta: lo mismo que costó del 1 al 10 (muy difícil).
+- **Al llegar:**
+  - Anuncio a todo el servidor: «<nombre> es una leyenda de la <habilidad>».
+  - Título junto a su nombre (chat y lista de jugadores): «Leyenda de la herrería».
+- **Qué da** (sobre la maestría del §6):
+  - Siempre 2 encantamientos propios del objeto, con +1 nivel (sin pasar el máximo de vanilla).
+  - Lo que hace nunca sale peor que «buena».
+  - Descripción: «Obra de la leyenda <nombre>».
+- **Al morir:** pierde el nivel 11 y el título. **El diario no lo recupera por nada.** Solo recupera hasta el 10, como hoy.
+- **El diario de una leyenda** es la excepción a «solo su dueño». Cualquiera lo puede leer.
+  - El lector **no** recibe la experiencia de la leyenda.
+  - A cambio gana un **título**: «Discípulo de <leyenda>» si la leyenda vive, o «Sucesor de <leyenda>» si ya murió. Propuesta: el título de sucesor es **único**; solo el primero que lo lea tras la muerte lo obtiene y los demás quedan como discípulos.
+  - Ventaja propuesta del título: +10 % de experiencia en esa habilidad, permanente (sucesor: +20 %).
+  - Cada jugador lo puede ganar una vez por diario.
+- **Técnico:**
+  - `Skills.MAX_LEVEL` queda en 10 para todo lo demás; el 11 aparte (`SkillData` con bandera `leyenda`).
+  - El diario guarda `Leyenda {habilidad, vivo}`.
+  - Los títulos van en `PlayerData` y se muestran con `PlayerEvent.NameFormat` / `TabListNameFormat`.
+- **Entrega:** después de la maestría (§6).
+
+## 8. Preguntas para el usuario
 - ¿Se incluye la **piedra**? (se propone que sí)
 - ¿Se agregan las **armas nuevas** (B) y el **afilado**, o solo lo que ya existe?
 - ¿El **tendón** y la **cuerda de fibra** como objetos nuevos?
