@@ -182,11 +182,11 @@ Para darle uso a los encantamientos: el que domina su oficio hace objetos que a 
 ## 7. Nivel secreto 11: Leyenda (idea del usuario, 2-dic)
 Hoy las habilidades llegan al 10 y el diario (`JournalItem`) solo lo puede usar su dueño para recuperar lo anotado después de morir.
 - **Nivel 11 «Leyenda»: totalmente invisible** hasta que alguien lo obtiene (decisión del usuario, 2-dic). Antes de eso, el 10 se ve como el tope.
-  - Experiencia propuesta: lo mismo que costó del 1 al 10 (muy difícil).
+  - Experiencia propuesta: lo mismo que costó del 0 al 10 = **17 000** por encima del 10 (suma de `Skills.DEFAULT_XP_PER_LEVEL`; total 34 000). Configurable (`experiencia_leyenda`). Referencia: forjar una pieza da 15 de herrería, así que son unas 1 100 piezas.
 - **Solo 1 en el servidor puede tenerlo** (decisión del usuario).
   - **Es 1 por habilidad** (confirmado por el usuario): una leyenda de herrería, otra de carpintería, etc.
   - Se guarda en un SavedData del servidor: quién es la leyenda, de qué y si vive.
-  - **Al nombrarse una leyenda, el progreso hacia el 11 de los demás jugadores en esa habilidad se pone en 0 y se congela** (decisión del usuario, 2-dic). Siguen ganando experiencia normal hasta el 10, pero no avanzan nada hacia la leyenda mientras ella viva. (Lectura: lo que se congela es la experiencia por encima del 10, no toda su habilidad; confirmar.)
+  - **Al nombrarse una leyenda, el progreso hacia el 11 de los demás jugadores en esa habilidad se pone en 0 y se congela** (decisión del usuario, 2-dic). Siguen ganando experiencia normal hasta el 10, pero no avanzan nada hacia la leyenda mientras ella viva. Lo que se congela es solo la experiencia por encima del 10, no toda su habilidad (confirmado).
   - Propuesta: al morir la leyenda, el lugar queda libre. Desde ahí el nivel 11 ya es visible para todos (ya se reveló) y todos arrancan de 0 hacia el 11 y el primero que junte la experiencia lo toma.
 - **Al llegar:**
   - Anuncio a todo el servidor: «<nombre> es una leyenda de la <habilidad>».
