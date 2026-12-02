@@ -182,7 +182,7 @@ Para darle uso a los encantamientos: el que domina su oficio hace objetos que a 
 ## 7. Nivel secreto 11: Leyenda (idea del usuario, 2-dic)
 Hoy las habilidades llegan al 10 y el diario (`JournalItem`) solo lo puede usar su dueño para recuperar lo anotado después de morir.
 - **Nivel 11 «Leyenda»: totalmente invisible** hasta que alguien lo obtiene (decisión del usuario, 2-dic). Antes de eso, el 10 se ve como el tope.
-  - Experiencia: **lo que cuesta subir del nivel 1 al 7 = 7 150** por encima del 10 (decisión del usuario, 2-dic; suma de `Skills.DEFAULT_XP_PER_LEVEL[1..6]`). Configurable (`experiencia_leyenda`). Referencia: forjar una pieza da 15 de herrería, así que son unas 480 piezas.
+  - Experiencia: **7 350** por encima del 10 (decisión del usuario, 2-dic: lo que cuesta subir del 0 al 7, suma de `Skills.DEFAULT_XP_PER_LEVEL[0..6]`). Configurable (`experiencia_leyenda`). Referencia: forjar una pieza da 15 de herrería, así que son unas 490 piezas.
 - **Solo 1 en el servidor puede tenerlo** (decisión del usuario).
   - **Es 1 por habilidad** (confirmado por el usuario): una leyenda de herrería, otra de carpintería, etc.
   - Se guarda en un SavedData del servidor: quién es la leyenda, de qué y si vive.
