@@ -43,7 +43,7 @@ public class ObjetoPuestoRenderer implements BlockEntityRenderer<ObjetoPuestoBlo
             ps.translate(0.5, y, 0.5);
             if (s.acostar()) {
                 ps.mulPose(Axis.YP.rotationDegrees(-o.giro()));
-                ps.translate(0, s.alto() / 2F, 0);
+                ps.translate(0, e * (8F - s.base()) / 16F, 0);
                 ps.mulPose(Axis.XP.rotationDegrees(-90));
             } else {
                 ps.mulPose(Axis.YP.rotationDegrees(180F - o.giro()));

@@ -228,3 +228,6 @@ if __name__ == '__main__':
     # las piezas usan modelos 3D (tools/piezas3d.py): rehacerlos para no dejar los 2D
     import piezas3d
     piezas3d.main()
+    # herramientas y tanques usan modelos 3D (tools/herramientas3d.py)
+    import herramientas3d
+    herramientas3d.main()

@@ -59,6 +59,9 @@ public final class Desarmar {
         BlockPos pos = event.getPos();
         BlockState st = p.level().getBlockState(pos);
         Desguace.Grupo g = Desguace.de(st);
+        // cizalla, desarmador o soplete agachado sobre algo que no se desarma: se deja puesto (ObjetoPuestoBlock)
+        if (g == null && com.imcraft.profesiones.block.Colocables.de(mano) != null
+                && (event.getFace() == net.minecraft.core.Direction.UP || st.is(com.imcraft.profesiones.block.ModBlocks.OBJETO_PUESTO.get()))) return;
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.SUCCESS);
         if (g == null) {

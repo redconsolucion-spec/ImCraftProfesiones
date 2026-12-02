@@ -34,7 +34,7 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Objetos puestos en el mundo como decoración (4.20.0): agachado + clic derecho en la cara de arriba de un bloque sólido
  * con un objeto de {@link Colocables}. Los de tipo PILA se apilan en el mismo bloque (clic agachado sobre la pila).
- * Los de tipo MONTON crecen de {@link Colocables#POR_CLIC} en {@link Colocables#POR_CLIC}. Clic con la mano vacía
+ * Los de tipo MONTON crecen de {@link Colocables#porClic} en {@link Colocables#porClic}. Clic con la mano vacía
  * levanta el de arriba (un montón se levanta completo). Se dibujan con su modelo 3D (ObjetoPuestoRenderer).
  */
 @Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID)
@@ -53,6 +53,9 @@ public class ObjetoPuestoBlock extends BaseEntityBlock {
         if (s == null) return;
         Level lvl = e.getLevel();
         BlockPos clic = e.getPos();
+        // agachado con trapo, atizador, cepillo o repuestos sobre una mesa propia: se limpia o repara, no se pone
+        if (mano.getItem() instanceof com.imcraft.profesiones.item.LimpiezaItem
+                && lvl.getBlockState(clic).getBlock() instanceof com.imcraft.profesiones.block.mesa.MesaBlock) return;
         BlockPos pos;
         if (lvl.getBlockState(clic).is(ModBlocks.OBJETO_PUESTO.get())) pos = clic;
         else {
@@ -68,7 +71,7 @@ public class ObjetoPuestoBlock extends BaseEntityBlock {
 
         float giro = p.getDirection().getOpposite().toYRot();
         if (s.tipo() == Colocables.Tipo.PILA) giro += (lvl.random.nextFloat() - 0.5F) * 24F;
-        int n = s.tipo() == Colocables.Tipo.MONTON ? Math.min(Colocables.POR_CLIC, mano.getCount()) : 1;
+        int n = s.tipo() == Colocables.Tipo.MONTON ? Math.min(Colocables.porClic(mano), mano.getCount()) : 1;
         ObjetoPuestoBlockEntity be;
         if (lvl.getBlockEntity(pos) instanceof ObjetoPuestoBlockEntity ya) {
             if (!ya.cabe(s, mano)) {

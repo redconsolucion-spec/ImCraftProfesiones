@@ -74,3 +74,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+    # desarmador, cizalla y soplete usan modelos 3D (tools/herramientas3d.py)
+    import herramientas3d
+    herramientas3d.main()
