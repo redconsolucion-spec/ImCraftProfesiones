@@ -22,7 +22,10 @@ public final class Colocables {
 
     /** Piezas que se ponen en montoncito (deben tener sus 3 modelos en models/item/monton/). */
     public static final java.util.List<String> MONTONES = java.util.List.of("clavos", "remaches", "electrodos", "fundente", "varilla_delgada",
-            "boquilla");
+            "boquilla",
+            // medicinas (4.20.3, modelos de tools/medicina3d.py)
+            "analgesicos", "antibioticos", "complejo_b", "carbon_activado", "ferula", "gotas_oidos", "gotas_ojos",
+            "inhalador", "pomada_quemaduras", "te_tila");
 
     /** Lo más que cabe en un montón de este objeto (su pila, hasta 64). */
     public static int maxMonton(ItemStack st) {
@@ -72,6 +75,7 @@ public final class Colocables {
             java.util.Map.entry("aguja", new Spec(Tipo.PILA, 0.45F, true, 0.4F, 7.8F, false)),
             java.util.Map.entry("hoja_sierra", new Spec(Tipo.PILA, 0.75F, true, 0.6F, 7.7F, false)),
             java.util.Map.entry("quemador", new Spec(Tipo.PILA, 0.7F, false, 3F, 0F, false)),
+            java.util.Map.entry("instrumental", new Spec(Tipo.PILA, 0.8F, false, 0.9F, 0F, false)),
             java.util.Map.entry("agujas_maquina", new Spec(Tipo.PILA, 0.6F, false, 0.85F, 0F, true)));
     private static final Spec MOLDE = new Spec(Tipo.PILA, 0.8F, false, 3.2F, 0F, false);
     private static final Spec MONTON = new Spec(Tipo.MONTON, 1F, false, 4F, 0F, false);

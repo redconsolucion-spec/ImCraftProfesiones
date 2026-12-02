@@ -231,3 +231,5 @@ if __name__ == '__main__':
     # herramientas y tanques usan modelos 3D (tools/herramientas3d.py)
     import herramientas3d
     herramientas3d.main()
+    import medicina3d   # instrumental médico (y las medicinas) en 3D
+    medicina3d.main()

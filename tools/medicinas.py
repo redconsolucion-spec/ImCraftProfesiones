@@ -129,3 +129,6 @@ def main():
 
 if __name__ == '__main__':
     main()
+    # las medicinas usan modelos 3D (tools/medicina3d.py)
+    import medicina3d
+    medicina3d.main()
