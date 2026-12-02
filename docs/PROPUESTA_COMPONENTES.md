@@ -317,6 +317,21 @@ Al fabricar, además de la calidad (defectuosa a excelente, el «qué tan bien h
   - Experiencia: multiplicar el `addXp` del oficio en el punto donde se fabrica.
 - **Entrega:** junto con la maestría (comparten el punto del ensamble y las mesas).
 
+## 8b. Temperamentos de las épicas (usuario, 2-dic; aprobado en diseño, falta codear)
+- **30 %** de las épicas nace con un temperamento al azar (aparte del ligado al alma de burla y del 5 % ligado de las épicas).
+- **Solo puede existir 1 objeto de cada temperamento en el servidor** (registro en SavedData). Aplica a **cualquier objeto usable** (armas, herramientas, armaduras, arcos, escudos, cañas); cada temperamento se adapta al tipo.
+- **Todo es oculto:** nada en la descripción (salvo la línea de la habilidad de la Codicia). Solo se nota por cómo se porta y por mensajes sueltos. Se afinan los números después.
+- **Promesa:** +5 daño (propiedad mayor). Nace con **5 usos**; su vida máxima = durabilidad del metal ÷ desgaste total (componentes × rareza) × (Irrompibilidad + 1) (ej.: épica de hierro perfecta ≈ 1 990). La barra de durabilidad es la única pista. Gana **1 % de su máximo cada 10 min** en el inventario. No se repara con nada. Al llenarse **despierta legendaria** (rasgo único, nombre dorado, anuncio). Si se rompe quedan **«Restos de <nombre>»**: *Parte de «<nombre>», quien tenía potencial de convertirse en una espada legendaria. Pudo haber sido: daño X · N usos · rasgo: Y* (el rasgo se tira en secreto al nacer). Los restos **no se reparan con nada, ni una Leyenda** (arrepentimiento). **Tristeza oculta:** más de 1 día de juego (20 min) fuera del inventario (cofre, mochila, ender, piso) → mensajes sueltos de sollozos («Escuchaste un sollozo a lo lejos…»); no se gasta pero no libera su poder ni gana vida; la descripción no cambia. **Consuelo oculto:** traerla encima 1 hora de juego seguida.
+- **Codicia:** épica de daño considerable y **10 000 de vida**; no se repara. **Habilidad con tecla propia** (R por omisión, configurable; descripción: «Habilidad (R): Generosidad. Te sana a costa de su propia vida.»): cura **3 corazones + 3 de comida** (con saturación), cuesta **40 de vida**, **sin cooldown** (la idea es que el jugador abuse). Contador oculto de codicia: +1 por uso, +3 si ya tenía >80 % de vida o comida llena; baja 1 cada 2 min. A **100 se revela**: nombre «<Nombre> de la Codicia» (rojo oscuro), mensaje «Ya no das. Ahora solo tomas.», se **liga al alma** (reglas de las de burla); **cada 30 s** en el inventario quita **1 corazón y 1 de comida** con el mensaje «Alguien está reclamando lo que le pertenece.» y eso se suma a su vida; golpear no roba; la tecla ya no hace nada («No te escucha.»). Propuesta: no mata (se detiene en medio corazón). Salida oculta propuesta: traerla 3 días de juego sin golpear con ella → se suelta del alma y queda épica normal sin habilidad.
+- **Celos:** cuenta cuando usas otra arma/herramienta teniéndola encima; fiel = gana daño poco a poco; engañada mucho = la otra se desgasta al doble.
+- **Cobardía:** de noche, en cuevas hondas o con tu vida baja tiembla (menos velocidad, a veces se resbala de la mano); 10 jefes o mobs grandes con ella → **Valiente** (más daño contra jefes, permanente).
+- **Rencor:** recuerda qué tipo de mob te mató; más daño contra él; si no te vengas en 3 días de juego se amarga (pega menos) hasta vengarte.
+- **Vanidad:** impecable (>80 % durabilidad) y con jugadores cerca = más velocidad; gastada se avergüenza: no pica «cosas sucias» (tierra, grava, lodo) y pega menos.
+- **Sed de sangre:** necesita matar cada día de juego; crece con cada muerte; sin matar susurra «tengo sed…» y luego muerde (vida al sacarla); si mata demasiado a veces golpea sola animales cercanos.
+- **Pereza:** a veces se toma un descanso de 5 s (más seguido si la usas sin parar); cuando trabaja, al triple.
+- **Nostalgia:** extraña el bioma donde se hizo; ahí rinde más; lejos suspira y rinde menos; de vuelta se pone feliz un rato.
+- **Lealtad:** con amigos cerca más daño y menos desgaste; si un amigo muere a tu lado gana bono permanente contra lo que lo mató.
+
 ## 9. Preguntas para el usuario
 - ¿Se incluye la **piedra**? (se propone que sí)
 - ¿Se agregan las **armas nuevas** (B) y el **afilado**, o solo lo que ya existe?
