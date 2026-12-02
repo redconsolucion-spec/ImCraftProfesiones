@@ -31,6 +31,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraftforge.event.AnvilUpdateEvent;
 import net.minecraftforge.event.TickEvent;
@@ -71,8 +72,18 @@ import java.util.*;
  *    lo demás) hasta vengarte. 25 venganzas → despierta («<Nombre>, Juicio Final»).
  *  - Vanidad: impecable (>80 % de durabilidad) y con jugadores a 16 bloques: +20 % velocidad de ataque y de minado. Gastada
  *    (<50 %): no pica tierra, grava, lodo ni barro, y pega −25 %. No despierta.
+ * 4.21.8:
+ *  - Sed de sangre: +0.05 daño por muerte (máx. +4). Un día de juego (20 min encima) sin matar → susurra «Tengo sed…»; dos →
+ *    muerde al sacarla (1 corazón). 20+ muertes recientes (−1 cada 2 min) → a veces golpea sola a un animal cercano. No despierta.
+ *  - Pereza: cuando trabaja, pica al triple y pega +50 %; a veces se toma 5 s de descanso (no pica, pega al 25 %), más seguido
+ *    si la usas sin parar. No despierta.
+ *  - Nostalgia: recuerda el bioma donde nació. Ahí rinde +20 % (daño y minado); lejos −15 % y suspira; de vuelta tras 10 min
+ *    fuera se pone feliz 10 min (+35 %). Armadura: −10 % / +10 % / −20 % de daño recibido. No despierta.
+ *  - Lealtad: con otro jugador a 16 bloques, +20 % de daño (armadura: −15 % recibido) y 30 % de no gastarse. Si un jugador
+ *    muere cerca de quien la trae, +25 % permanente contra lo que lo mató. 300 muertes con alguien cerca → despierta
+ *    («<Nombre>, Alma Compañera»).
  *
- * NBT del objeto "imcraft_temple" {t, id, nombre, desc, vida, max, rasgo, despierto, revelada, ren}.
+ * NBT del objeto "imcraft_temple" {t, id, nombre, desc, vida, max, rasgo, despierto, revelada, ren, bioma, feliz, descanso, cansa}.
  */
 @Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID)
 public final class Temperamentos {
@@ -82,7 +93,7 @@ public final class Temperamentos {
     public static final List<String> TODOS = List.of("promesa", "codicia", "celos", "cobardia", "rencor", "vanidad",
             "sed_sangre", "pereza", "nostalgia", "lealtad");
     /** Los que ya están hechos (los demás llegan en 4.21.6-4.21.8). */
-    public static final Set<String> HECHOS = Set.of("promesa", "codicia", "celos", "cobardia", "rencor", "vanidad");
+    public static final Set<String> HECHOS = Set.copyOf(TODOS);
     /** Los que solo nacen en objetos de mano (no en armaduras). */
     public static final Set<String> SOLO_MANO = Set.of("celos", "cobardia", "rencor", "vanidad", "sed_sangre", "pereza");
     public static final List<String> RASGOS = List.of("renacer", "brasa", "sangre_viva", "inquebrantable", "ojos_buho");
@@ -98,6 +109,7 @@ public final class Temperamentos {
     private static final int DOS_MIN = 2400, MEDIO_MIN = 600, VEINTE_HORAS = 1440000;
     private static final int UNA_HORA = 72000, MEDIA_HORA = 36000;
     private static final int CELOS_ENGANO = 10, COBARDIA_VALIENTE = 25, RENCOR_DESPIERTA = 25, RENCOR_AMARGA = 2 * UNA_HORA;
+    private static final int DIA = 24000, LEALTAD_DESPIERTA = 300;
     private static final UUID VELOCIDAD = UUID.fromString("6f1b6c2e-3a41-4c55-9d1e-0a1b2c3d4e61");
 
     // ------------------------------------------------------------------ datos del objeto
@@ -221,6 +233,8 @@ public final class Temperamentos {
             tg.putInt("max", vidaMaxima(st));
             tg.putInt("vida", USOS_INICIALES);
             barra(st);
+        } else if (t.equals("nostalgia")) {
+            tg.putString("bioma", bioma(p));
         } else if (t.equals("codicia")) {
             tg.putInt("max", CODICIA_VIDA);
             tg.putInt("vida", CODICIA_VIDA);
@@ -301,6 +315,8 @@ public final class Temperamentos {
      * van en su máximo) y devuelve si se rompe. null = no es Promesa (sigue lo normal).
      */
     public static Boolean alGastar(ItemStack st, int cantidad, ServerPlayer p) {
+        if ("lealtad".equals(tipo(st)) && cantidad > 0 && p != null && amigos(p)
+                && p.getRandom().nextFloat() < 0.3f) return false; // con amigos cerca se gasta menos
         if (!vidaOculta(st)) return null;
         if (cantidad <= 0) return false;
         CompoundTag t = temple(st);
@@ -415,6 +431,8 @@ public final class Temperamentos {
                     boolean puesto = lista == inv.armor || lista == inv.offhand || (lista == inv.items && i == inv.selected);
                     hallados.putIfAbsent(id, new Hallado(p, st, puesto));
                     if (despierto(st)) rasgosEnInventario(p, st, puesto);
+                    CompoundTag tt = temple(st);
+                    if ("pereza".equals(tt.getString("t")) && tt.getInt("cansa") > 0) tt.putInt("cansa", Math.max(0, tt.getInt("cansa") - 3));
                 }
             }
             velocidad(p);
@@ -432,6 +450,8 @@ public final class Temperamentos {
                 case "codicia" -> codicia(s, d, l, h);
                 case "celos" -> celos(s, d, l, h);
                 case "rencor" -> rencor(d, l, h);
+                case "sed_sangre" -> sed(d, l, h);
+                case "nostalgia" -> nostalgia(d, l, h);
                 default -> {}
             }
         }
@@ -638,7 +658,10 @@ public final class Temperamentos {
 
     @SubscribeEvent
     public static void onBreak(net.minecraftforge.event.level.BlockEvent.BreakEvent e) {
-        if (e.getPlayer() instanceof ServerPlayer p && !p.isCreative()) traicion(p, p.getMainHandItem());
+        if (e.getPlayer() instanceof ServerPlayer p && !p.isCreative()) {
+            traicion(p, p.getMainHandItem());
+            perezaUso(p, p.getMainHandItem());
+        }
     }
 
     // ---- Cobardía
@@ -724,7 +747,17 @@ public final class Temperamentos {
 
     @SubscribeEvent
     public static void onEquipo(net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent e) {
-        if (e.getSlot() == EquipmentSlot.MAINHAND && e.getEntity() instanceof ServerPlayer p) velocidad(p);
+        if (e.getSlot() != EquipmentSlot.MAINHAND || !(e.getEntity() instanceof ServerPlayer p)) return;
+        velocidad(p);
+        ItemStack st = e.getTo();
+        if ("sed_sangre".equals(tipo(st))) {
+            CompoundTag l = lugar(p.getServer(), st);
+            if (l != null && l.getBoolean("muerde")) {
+                p.hurt(p.damageSources().magic(), 2f);
+                p.displayClientMessage(Component.literal("«" + nombreCorto(st) + "» te mordió.")
+                        .withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC), true);
+            }
+        }
     }
 
     // ---- Rencor
@@ -746,13 +779,125 @@ public final class Temperamentos {
         return k == null ? "" : k.toString();
     }
 
+    // ---- 4.21.8: Sed de sangre
+
+    private static void sed(Data d, CompoundTag l, Hallado h) {
+        int baja = l.getInt("baja") + REVISAR;
+        if (baja >= DOS_MIN) {
+            baja -= DOS_MIN;
+            if (l.getInt("recientes") > 0) l.putInt("recientes", l.getInt("recientes") - 1);
+        }
+        l.putInt("baja", baja);
+        d.setDirty();
+        if (h == null) return;
+        ServerPlayer p = h.p();
+        int sin = l.getInt("sin") + REVISAR;
+        l.putInt("sin", sin);
+        if (sin >= 2 * DIA) l.putBoolean("muerde", true);
+        if (sin >= DIA && p.getRandom().nextInt(24) == 0)
+            p.displayClientMessage(Component.literal("Tengo sed…").withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC), true);
+        // mató demasiado: a veces golpea sola a un animal cercano
+        if (l.getInt("recientes") >= 20 && p.getMainHandItem() == h.st() && p.getRandom().nextInt(6) == 0) {
+            var cerca = p.level().getEntitiesOfClass(net.minecraft.world.entity.animal.Animal.class, p.getBoundingBox().inflate(4));
+            if (!cerca.isEmpty()) {
+                var a = cerca.get(p.getRandom().nextInt(cerca.size()));
+                p.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
+                a.hurt(p.damageSources().playerAttack(p), (float) p.getAttributeValue(Attributes.ATTACK_DAMAGE));
+                p.displayClientMessage(Component.literal("«" + nombreCorto(h.st()) + "» se movió sola.")
+                        .withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC), true);
+            }
+        }
+    }
+
+    // ---- Pereza
+
+    private static boolean descansa(Level lv, ItemStack st) {
+        CompoundTag t = temple(st);
+        return t != null && lv.getGameTime() < t.getLong("descanso");
+    }
+
+    /** Cada uso: a veces se toma un descanso de 5 s (más seguido si no para). */
+    private static void perezaUso(ServerPlayer p, ItemStack st) {
+        if (!"pereza".equals(tipo(st)) || descansa(p.level(), st)) return;
+        CompoundTag t = temple(st);
+        int c = t.getInt("cansa") + 1;
+        if (p.getRandom().nextFloat() < 1 / 200f + c / 2000f) {
+            t.putLong("descanso", p.level().getGameTime() + 100);
+            t.putInt("cansa", 0);
+            p.displayClientMessage(Component.literal("«" + nombreCorto(st) + "» bosteza y se toma un descanso.")
+                    .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), true);
+        } else {
+            t.putInt("cansa", c);
+        }
+    }
+
+    // ---- Nostalgia
+
+    private static String bioma(Player p) {
+        return p.level().getBiome(p.blockPosition()).unwrapKey().map(k -> k.location().toString()).orElse("");
+    }
+
+    /** Multiplicador por el bioma: en casa 1.2 (feliz 1.35), lejos 0.85. */
+    private static float nostalgia(Player p, ItemStack st) {
+        CompoundTag t = temple(st);
+        if (t == null || !"nostalgia".equals(t.getString("t"))) return 1f;
+        if (!bioma(p).equals(t.getString("bioma"))) return 0.85f;
+        return p.level().getGameTime() < t.getLong("feliz") ? 1.35f : 1.2f;
+    }
+
+    private static void nostalgia(Data d, CompoundTag l, Hallado h) {
+        if (h == null) return;
+        ServerPlayer p = h.p();
+        CompoundTag t = temple(h.st());
+        if (bioma(p).equals(t.getString("bioma"))) {
+            if (l.getInt("lejos") >= DIEZ_MIN) {
+                t.putLong("feliz", p.level().getGameTime() + DIEZ_MIN);
+                p.displayClientMessage(Component.literal("«" + nombreCorto(h.st()) + "» está feliz de volver a casa.")
+                        .withStyle(ChatFormatting.YELLOW, ChatFormatting.ITALIC), true);
+            }
+            l.putInt("lejos", 0);
+        } else {
+            l.putInt("lejos", l.getInt("lejos") + REVISAR);
+            if (p.getRandom().nextInt(96) == 0)
+                p.displayClientMessage(Component.literal("«" + nombreCorto(h.st()) + "» suspira.")
+                        .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), true);
+        }
+        d.setDirty();
+    }
+
+    // ---- Lealtad
+
+    private static boolean amigos(Player p) {
+        return !p.level().getEntitiesOfClass(Player.class, p.getBoundingBox().inflate(16), o -> o != p && !o.isSpectator() && o.isAlive()).isEmpty();
+    }
+
+    private static boolean tieneBono(CompoundTag l, String tipo) {
+        for (net.minecraft.nbt.Tag x : l.getList("bonos", net.minecraft.nbt.Tag.TAG_STRING)) if (x.getAsString().equals(tipo)) return true;
+        return false;
+    }
+
+    // ---- minado (Pereza y Nostalgia; lo calcula también el cliente)
+
+    @SubscribeEvent
+    public static void onBreakSpeed8(net.minecraftforge.event.entity.player.PlayerEvent.BreakSpeed e) {
+        Player p = e.getEntity();
+        ItemStack st = p.getMainHandItem();
+        switch (tipo(st)) {
+            case "pereza" -> e.setNewSpeed(descansa(p.level(), st) ? 0f : e.getNewSpeed() * 3f);
+            case "nostalgia" -> e.setNewSpeed(e.getNewSpeed() * nostalgia(p, st));
+            default -> {}
+        }
+    }
+
     // ---- golpes y muertes
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public static void onHurt4(LivingHurtEvent e) {
         LivingEntity victima = e.getEntity();
         MinecraftServer s = victima.getServer();
-        if (s == null || !(e.getSource().getEntity() instanceof ServerPlayer p)) return;
+        if (s == null) return;
+        if (victima instanceof Player pv) armadura8(e, pv);
+        if (!(e.getSource().getEntity() instanceof ServerPlayer p)) return;
         ItemStack st = p.getMainHandItem();
         boolean directo = e.getSource().getDirectEntity() == p;
         if (directo) traicion(p, st);
@@ -783,9 +928,42 @@ public final class Temperamentos {
             case "vanidad" -> {
                 if (avergonzada(st)) a *= 0.75f;
             }
+            case "sed_sangre" -> {
+                if (l != null) a += (float) Math.min(4.0, l.getInt("total") * 0.05);
+            }
+            case "pereza" -> {
+                if (directo) {
+                    a *= descansa(p.level(), st) ? 0.25f : 1.5f;
+                    perezaUso(p, st);
+                }
+            }
+            case "nostalgia" -> a *= nostalgia(p, st);
+            case "lealtad" -> {
+                if (amigos(p)) a *= 1.2f;
+                if (l != null && tieneBono(l, tipoDe(victima))) a *= 1.25f;
+            }
             default -> {}
         }
         if (a != e.getAmount()) e.setAmount(a);
+    }
+
+    /** Nostalgia y Lealtad puestas como armadura: cambian el daño recibido. */
+    private static void armadura8(LivingHurtEvent e, Player pv) {
+        float m = 1f;
+        for (ItemStack st : enUso(pv)) {
+            if (!(st.getItem() instanceof ArmorItem)) continue;
+            switch (tipo(st)) {
+                case "nostalgia" -> {
+                    float f = nostalgia(pv, st);
+                    m *= f > 1.3f ? 0.8f : f > 1f ? 0.9f : 1.1f;
+                }
+                case "lealtad" -> {
+                    if (amigos(pv)) m *= 0.85f;
+                }
+                default -> {}
+            }
+        }
+        if (m != 1f) e.setAmount(e.getAmount() * m);
     }
 
     @SubscribeEvent
@@ -804,12 +982,36 @@ public final class Temperamentos {
                 Data.get(s).setDirty();
             }
         }
+        // Lealtad: un jugador murió cerca de quien la trae
+        if (muerto instanceof ServerPlayer amigo && e.getSource().getEntity() instanceof LivingEntity culpa && culpa != amigo) {
+            for (Player o : amigo.level().getEntitiesOfClass(Player.class, amigo.getBoundingBox().inflate(16), x -> x != amigo)) {
+                ItemStack lt = buscar(o, "lealtad");
+                CompoundTag ll = lt.isEmpty() ? null : lugar(s, lt);
+                if (ll == null || tieneBono(ll, tipoDe(culpa))) continue;
+                var lista = ll.getList("bonos", net.minecraft.nbt.Tag.TAG_STRING);
+                lista.add(net.minecraft.nbt.StringTag.valueOf(tipoDe(culpa)));
+                ll.put("bonos", lista);
+                Data.get(s).setDirty();
+                o.displayClientMessage(Component.literal("«" + nombreCorto(lt) + "» no olvidará esto.")
+                        .withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC), true);
+            }
+        }
         if (!(e.getSource().getEntity() instanceof ServerPlayer p)) return;
+        // Lealtad puesta como armadura también cuenta las muertes
+        for (ItemStack ar : enUso(p)) if (ar.getItem() instanceof ArmorItem && "lealtad".equals(tipo(ar))) lealtadMuerte(s, p, ar);
         ItemStack st = p.getMainHandItem();
         CompoundTag l = lugar(s, st);
         if (l == null) return;
         Data d = Data.get(s);
         switch (tipo(st)) {
+            case "sed_sangre" -> {
+                l.putInt("sin", 0);
+                l.putBoolean("muerde", false);
+                l.putInt("total", l.getInt("total") + 1);
+                l.putInt("recientes", l.getInt("recientes") + 1);
+                d.setDirty();
+            }
+            case "lealtad" -> lealtadMuerte(s, p, st);
             case "cobardia" -> {
                 if (despierto(st)) return;
                 if (l.getBoolean("valiente")) {
@@ -838,6 +1040,16 @@ public final class Temperamentos {
             }
             default -> {}
         }
+    }
+
+    private static void lealtadMuerte(MinecraftServer s, ServerPlayer p, ItemStack st) {
+        CompoundTag l = lugar(s, st);
+        if (l == null || despierto(st) || !amigos(p)) return;
+        int n = l.getInt("muertes") + 1;
+        l.putInt("muertes", n);
+        Data d = Data.get(s);
+        d.setDirty();
+        if (n >= LEALTAD_DESPIERTA) despertar(s, p, st, d);
     }
 
     // ------------------------------------------------------------------ rasgos del legendario
