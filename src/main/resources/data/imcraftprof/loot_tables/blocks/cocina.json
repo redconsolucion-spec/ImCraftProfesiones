@@ -6,12 +6,37 @@
    "entries": [
     {
      "type": "minecraft:item",
-     "name": "imcraftprof:cocina"
+     "name": "imcraftprof:cocina",
+     "functions": [
+      {
+       "function": "minecraft:copy_nbt",
+       "source": "block_entity",
+       "ops": [
+        {
+         "source": "suciedad",
+         "target": "BlockEntityTag.suciedad",
+         "op": "replace"
+        },
+        {
+         "source": "desgaste",
+         "target": "BlockEntityTag.desgaste",
+         "op": "replace"
+        }
+       ]
+      }
+     ]
     }
    ],
    "conditions": [
     {
      "condition": "minecraft:survives_explosion"
+    },
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "imcraftprof:cocina",
+     "properties": {
+      "lado": "false"
+     }
     }
    ]
   }

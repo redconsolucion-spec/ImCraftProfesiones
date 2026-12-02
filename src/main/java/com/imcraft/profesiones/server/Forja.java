@@ -41,7 +41,9 @@ public final class Forja {
         }
         Fragua.Metal metal = Fragua.METALES.get(be.metal);
         if (metal == null || be.temperatura < metal.fusion()) {
-            p.displayClientMessage(Component.literal("El metal se está enfriando: sube la temperatura.").withStyle(ChatFormatting.YELLOW), true);
+            p.displayClientMessage(Component.literal(be.solido
+                    ? "El metal se solidificó en el crisol: echa combustible para volver a fundirlo (saldrá más escoria)."
+                    : "El metal se está enfriando: sube la temperatura.").withStyle(ChatFormatting.YELLOW), true);
             return;
         }
         ItemStack salida;

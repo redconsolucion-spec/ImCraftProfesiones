@@ -1,6 +1,6 @@
 # ImCraft: estado del proyecto (para continuar en un chat nuevo)
 
-Última actualización: 1-dic-2026 (20:40). Versión del mod en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **4.19.0** (energía casera, compila; falta probar en el juego).
+Última actualización: 1-dic-2026 (21:10). Versión del mod en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **4.19.1** (arreglos de la fragua sobre la 4.19.0 energía casera; falta probar en el juego).
 
 > **Para Claude en el chat nuevo:** lee ESTE archivo completo (es corto) y `CLAUDE.md`. El historial íntegro (versiones 2.x a 4.18, pendientes viejos, datos técnicos) está en `docs/HISTORIAL.md`: **no lo leas entero**, búscalo con `grep -n` por versión o palabra clave. Las referencias a §4, §5, §6b, §7 y §8 apuntan a ese archivo. Herramientas: `tools/LEEME.md`.
 
@@ -69,6 +69,10 @@
 
 ## 4. Lo hecho recientemente (solo lo último; el resto en HISTORIAL.md §4)
 
+- **4.19.1 (1-dic), arreglos de la fragua y mesas (reportados por el usuario):**
+  - La fragua dejaba de prender combustible con el crisol lleno o sin metal en las casillas → el metal se enfriaba y no se podía vaciar (con el crisol lleno se quedaba trabada). Ahora prende también si hay metal en el crisol (`MesaBlockEntity.hornear`, carbón y gas).
+  - Si el metal del crisol baja de su fusión queda `solido`; al volver a fundirlo suma `RECALENTAR_ESCORIA` = 10 de escoria (suciedad × mejora). `Forja.vaciar` avisa «se solidificó…».
+  - Al romper una mesa, el objeto guarda suciedad y desgaste (copy_nbt a BlockEntityTag en los 10 loot tables de mesas). Además solo suelta la mitad principal (`lado=false`): antes, en las mesas de 2 bloques (taller, fragua, carpintero), romperlas en supervivencia probablemente daba 2 mesas.
 - **4.19.0 (1-dic), ENERGÍA CASERA: TERMINADA y compila (Actions run 46794105966); falta probar en el juego.** Plan, modelos 3D y recetas aprobados por el usuario (visor «Energía casera en 3D», slug 50705b42-41ee-4b11-9e7c-8f2b9c3dd6c0, `tools/energia3d.py`).
   - Hecho (en el repo, commit 415f78f): `tools/energia_recursos.py` genera paleta `textures/block/energia/paleta.png`, modelos de bloque `models/block/energia/<id>_b|_m` (molino: base + `_s1`, `_s2` y `_aspas` aparte para girarlas con un BER; aspas marcadas `'aspa'` en energia3d.py), blockstates (FACING, MEJORADO, ACTIVO), botín, recetas `con_cantidades` y nombres. Íconos 2D nuevos: alternador, bateria_auto, celda_solar, regulador_carga, inversor, kit_panel_solar, kit_molino_viento, kit_generador_pedal, kit_banco_baterias. Categoría nueva `energia` (tema electrónica) en `Temas` (temas.json **v5**) y `tools/categorias.txt`, con glifo `panel_sol` para el librito `diy_energia` (ya escrito).
   - **Íconos subidos al repo a pedido del usuario (cambiaba de cuenta); la vista previa se mandó, falta su visto bueno: si pide cambios, rehacer con `tools/energia_recursos.py`.** Ojo: las recetas y botín de los bloques nuevos apuntan a objetos que aún no se registran (dan error en el registro del servidor hasta que esté el Java).

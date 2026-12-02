@@ -53,6 +53,10 @@ public class MesaBlockEntity extends BlockEntity {
     public int fundido = 0;
     /** Carbón mezclado con el hierro fundido (para volverlo acero). */
     public int carbono = 0;
+    /** El metal del crisol se enfrió por debajo de su fusión (al recalentarlo suma escoria). */
+    public boolean solido = false;
+    /** Escoria (suciedad) que suma volver a fundir el metal que se solidificó en el crisol. */
+    public static final float RECALENTAR_ESCORIA = 10F;
     public final int[] progreso = new int[3];
     /** Para la ventana: 0 no aplica, 1 con corriente, 2 sin corriente (soldadura con inverter). */
     public int energia = 0;
@@ -240,7 +244,9 @@ public class MesaBlockEntity extends BlockEntity {
         boolean fuelle = tiene(1) && extras.getItem(1).getItem() instanceof MejoraItem mi && mi.mejora.id().equals("fuelle");
         int max = tieneEspecial("netherita") ? Fragua.TEMP_MAX_CRISOL : Fragua.TEMP_MAX;
         boolean hayMetal = !horno.getItem(0).isEmpty() || !horno.getItem(1).isEmpty() || !horno.getItem(2).isEmpty();
-        if (quema <= 0 && hayMetal && fundido < Fragua.CAPACIDAD && tieneEspecial("gas_lp")
+        // Prende si hay metal por fundir o si hay metal en el crisol (para mantenerlo líquido aunque esté lleno)
+        boolean necesita = (hayMetal && fundido < Fragua.CAPACIDAD) || fundido > 0;
+        if (quema <= 0 && necesita && tieneEspecial("gas_lp")
                 && horno.getItem(3).getItem() instanceof com.imcraft.profesiones.item.TanqueItem ti && ti.gas.equals("gas")) {
             // Quemador de gas: cada unidad del tanque da 10 s de fuego
             ItemStack tq = horno.getItem(3);
@@ -248,7 +254,7 @@ public class MesaBlockEntity extends BlockEntity {
             quema = quemaMax = 200;
             fuelle = true;
         }
-        if (quema <= 0 && hayMetal && fundido < Fragua.CAPACIDAD) {
+        if (quema <= 0 && necesita) {
             ItemStack fuel = horno.getItem(3);
             int burn = fuel.isEmpty() ? 0 : ForgeHooks.getBurnTime(fuel, null);
             if (burn > 0) {
@@ -265,6 +271,21 @@ public class MesaBlockEntity extends BlockEntity {
             temperatura = Math.min(max, temperatura + (fuelle ? 4 : 2));
         } else if (temperatura > Fragua.TEMP_AMBIENTE) {
             temperatura = Math.max(Fragua.TEMP_AMBIENTE, temperatura - 3);
+        }
+        // Si el metal del crisol se enfría, se solidifica; al volver a fundirlo sale más escoria
+        Fragua.Metal enCrisol = fundido > 0 ? Fragua.METALES.get(metal) : null;
+        if (enCrisol != null) {
+            if (!solido && temperatura < enCrisol.fusion()) {
+                solido = true;
+                setChanged();
+            } else if (solido && temperatura >= enCrisol.fusion()) {
+                solido = false;
+                cambiar(RECALENTAR_ESCORIA * (float) mult("suciedad"), 0);
+                if (level != null) level.playSound(null, worldPosition, SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.8F, 0.6F);
+            }
+        } else if (solido) {
+            solido = false;
+            setChanged();
         }
         for (int i = 0; i < 3; i++) {
             ItemStack in = horno.getItem(i);
@@ -368,6 +389,7 @@ public class MesaBlockEntity extends BlockEntity {
         tag.putString("metal", metal);
         tag.putInt("fundido", fundido);
         tag.putInt("carbono", carbono);
+        tag.putBoolean("solido", solido);
     }
 
     @Override
@@ -383,6 +405,7 @@ public class MesaBlockEntity extends BlockEntity {
         metal = tag.getString("metal");
         fundido = tag.getInt("fundido");
         carbono = tag.getInt("carbono");
+        solido = tag.getBoolean("solido");
     }
 
     private CompoundTag guardar(SimpleContainer c) {
