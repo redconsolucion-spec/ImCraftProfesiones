@@ -258,6 +258,7 @@ public final class Componentes {
         e.setCanceled(true);
         e.setCancellationResult(InteractionResult.SUCCESS);
         if (p.level().isClientSide) return;
+        if (p instanceof ServerPlayer sp && Alma.resiste(sp, herr)) return;
         CompoundTag a = c.getCompound("amarre");
         a.putString("tipo", amarreDe(amarreSt));
         a.putBoolean("zafado", false);

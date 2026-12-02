@@ -22,6 +22,7 @@ public abstract class ItemFabricadoMixin {
     @Inject(method = "onCraftedBy", at = @At("HEAD"))
     private void imcraft$fabricado(ItemStack st, Level level, Player p, CallbackInfo ci) {
         if (level == null || level.isClientSide || !(p instanceof ServerPlayer sp) || st.isEmpty()) return;
+        if (com.imcraft.profesiones.server.Alma.alFabricarArreglo(st, sp)) return;
         Componentes.alFabricar(st, sp);
         Rareza.alFabricar(st, sp);
     }
