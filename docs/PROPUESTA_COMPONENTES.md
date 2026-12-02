@@ -1,6 +1,6 @@
 # PROPUESTA: herramientas y armas por componentes (serie 4.21)
 
-Estado: **propuesta, falta aprobación del usuario** (2-dic-2026). No hay nada codeado. Los números son de arranque y se ajustan probando.
+Estado: **aprobada en general por el usuario** (2-dic-2026, «me parece bien»), pero no hay nada codeado. Lectura de las preguntas del §6: piedra sí, armas nuevas (B) sí, tendón y cuerda de fibra sí, números de arranque bien; el afilado queda opcional al final. Si el usuario dice otra cosa, corregir aquí. Los números son de arranque y se ajustan probando.
 
 ## Idea
 
@@ -148,10 +148,38 @@ Armas de fuego de TaCZ (tienen su propio sistema), tridente (no se fabrica) y ro
 4. **Modelos 3D:** mangos, cabezas y herramientas armadas según su mango.
 5. **Armas nuevas (B):** garrote, lanza, machete, cuchillo y mazo.
 6. **Arcos, ballestas y flechas (C)** y **escudos (D)**.
+(La maestría del §6 entra justo después de la entrega 1.)
 7. **Armaduras con forro y correas (E)**; caña, tijeras y encendedor (F).
 8. **Opcional:** afilado y desarmar en el taller.
 
-## 6. Preguntas para el usuario
+## 6. Maestría: encantamientos propios del oficio (idea del usuario, 2-dic)
+Para darle uso a los encantamientos: el que domina su oficio hace objetos que a veces salen encantados.
+- **Nivel 9** de la habilidad del oficio: probabilidad de que salga con **1 encantamiento** propio del objeto (propuesta: 35 %).
+- **Nivel 10 (maestro):** **seguro 1 encantamiento** y 25 % de un segundo.
+- **Qué habilidad cuenta:** la de quien arma o fabrica el objeto.
+  - Herrería: hojas, herramientas y armaduras de metal.
+  - Carpintería: madera, arcos, ballestas, escudos y cañas.
+  - Costura: ropa y armaduras de cuero.
+- **Solo encantamientos que le tocan al objeto y no de tesoro:**
+  - Espada: filo, golpe barredor, saqueo, castigo, perdición de artrópodos.
+  - Herramientas: eficiencia, irrompibilidad, fortuna o toque de seda (uno de los dos).
+  - Armadura: protección (y sus variantes), espinas; las botas también caída de pluma.
+  - Arco: poder, empuje, llama.
+  - Ballesta: carga rápida, perforación, multidisparo.
+  - Caña: suerte marina, atracción.
+  - Escudo: irrompibilidad.
+  - Nunca reparación, maldiciones ni encantamientos de tesoro.
+- **Nivel del encantamiento según la calidad del objeto:**
+  - Defectuosa o mala: nunca sale encantado.
+  - Normal: nivel I.
+  - Buena: I-II.
+  - Excelente: II-III.
+  - Nunca pasa del máximo de vanilla.
+- **Choque con la calidad:** hoy buena/excelente ya dan Irrompibilidad I/II. La maestría suma o sube ese nivel; no lo duplica.
+- **Dónde se aplica:** en el resultado del ensamble y de las mesas del mod (con `ItemCraftedEvent` como respaldo para lo vanilla que quede). La descripción dice «Hecho por un maestro: <nombre>».
+- **Entrega:** después de la 1 (componentes), porque usa la misma calidad y el mismo punto del ensamble.
+
+## 7. Preguntas para el usuario
 - ¿Se incluye la **piedra**? (se propone que sí)
 - ¿Se agregan las **armas nuevas** (B) y el **afilado**, o solo lo que ya existe?
 - ¿El **tendón** y la **cuerda de fibra** como objetos nuevos?
