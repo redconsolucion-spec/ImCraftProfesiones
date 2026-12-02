@@ -1,15 +1,20 @@
 """Moldes de la fragua y piezas chicas en 3D (cajas en píxeles, cubo 0..16).
 Uso:
   python3 tools/forja3d.py vista salida.html   -> vista 3D (plantilla de tools/mesas_vista)
-  python3 tools/forja3d.py modelos             -> models/item/molde_<forma>_<barro|metal>.json y piezas chicas 3D
+  python3 tools/forja3d.py modelos             -> models/item/molde_<forma>_<barro|metal>.json, piezas chicas 3D
+                                                  y montoncitos models/item/monton/<pieza>_<1|2|3>.json (4.20)
 """
 import json, os, sys
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources', 'assets', 'imcraftprof')
 
 
-def B(a, b, c, k='base'):
-    return {'a': [round(v, 3) for v in a], 'b': [round(v, 3) for v in b], 'c': '#%02x%02x%02x' % c, 'k': k}
+def B(a, b, c, k='base', giro=0, origen=None):
+    d = {'a': [round(v, 3) for v in a], 'b': [round(v, 3) for v in b], 'c': '#%02x%02x%02x' % c, 'k': k}
+    if giro:   # giro en Y (solo -45, -22.5, 22.5, 45) alrededor de origen
+        d['r'] = giro
+        d['o'] = [round(v, 3) for v in (origen or [(a[i] + b[i]) / 2 for i in range(3)])]
+    return d
 
 
 BARRO, BARRO_O, BARRO_H = (166, 104, 70), (120, 72, 46), (70, 40, 28)
@@ -107,6 +112,107 @@ def varilla():
            [B((2 + i * 3, 1.2, 1 + j * 2), (3.2 + i * 3, 1.4, 1.4 + j * 2), FE) for i in range(4) for j in range(7)]
 
 
+# ---------------------------------------------------------------- montoncitos (4.20): decoración puesta en el mundo
+# models/item/monton/<pieza>_<1|2|3>.json, en espacio de bloque (0..16), del más chico al más grande.
+import math, random
+GIROS = [-45, -22.5, 0, 22.5, 45]
+FE2, FE3, OXI = (158, 162, 168), (196, 200, 206), (150, 96, 60)
+
+
+def _punto(rng, r, alto):
+    """Punto al azar en un círculo de radio r alrededor del centro, con su altura en un montículo."""
+    d, a = r * math.sqrt(rng.random()), rng.random() * 2 * math.pi
+    x, z = 8 + d * math.cos(a), 8 + d * math.sin(a)
+    tope = max(0.0, alto * (1 - (d / r) ** 2))
+    return x, rng.uniform(0, tope) if tope > 0 else 0.0, z
+
+
+def monton_clavos(n):
+    rng = random.Random(10 + n)
+    cuantos, r, alto = [(10, 3, 0.8), (24, 4.2, 2.2), (46, 5.2, 3.6)][n - 1]
+    m = []
+    for _ in range(cuantos):
+        x, y, z = _punto(rng, r, alto)
+        y += 0.3   # la cabeza es más ancha que el clavo: lo levanta
+        g, c = rng.choice(GIROS), rng.choice([FE, FE, FE2])
+        if rng.random() < 0.5:   # a lo largo de x
+            m += [B((x - 2.5, y, z - 0.25), (x + 2.5, y + 0.5, z + 0.25), c, giro=g, origen=(x, y, z)),
+                  B((x + 2.5, y - 0.3, z - 0.65), (x + 2.85, y + 0.8, z + 0.65), FE_C, giro=g, origen=(x, y, z))]
+        else:
+            m += [B((x - 0.25, y, z - 2.5), (x + 0.25, y + 0.5, z + 2.5), c, giro=g, origen=(x, y, z)),
+                  B((x - 0.65, y - 0.3, z + 2.5), (x + 0.65, y + 0.8, z + 2.85), FE_C, giro=g, origen=(x, y, z))]
+    return m
+
+
+def monton_remaches(n):
+    rng = random.Random(20 + n)
+    cuantos, r, alto = [(8, 2.6, 0.6), (18, 3.6, 1.8), (34, 4.6, 3.0)][n - 1]
+    m = []
+    for _ in range(cuantos):
+        x, y, z = _punto(rng, r, alto)
+        y += 0.4
+        g, c = rng.choice(GIROS), rng.choice([FE, FE2])
+        if rng.random() < 0.35:   # parado
+            m += [B((x - 0.5, y, z - 0.5), (x + 0.5, y + 1.3, z + 0.5), c),
+                  B((x - 0.9, y + 1.3, z - 0.9), (x + 0.9, y + 1.8, z + 0.9), FE_C)]
+        else:                     # acostado
+            m += [B((x - 0.8, y, z - 0.5), (x + 0.6, y + 1.0, z + 0.5), c, giro=g, origen=(x, y, z)),
+                  B((x + 0.6, y - 0.4, z - 0.9), (x + 1.1, y + 1.4, z + 0.9), FE_C, giro=g, origen=(x, y, z))]
+    return m
+
+
+def _haz(rng, capas, largo, punta, cuerpo, z0):
+    """Varillas paralelas a lo largo de z en capas (la de abajo más ancha)."""
+    m = []
+    for k, cuantas in enumerate(capas):
+        x0 = 8 - cuantas * 0.35 + (0.35 if k % 2 else 0)
+        for i in range(cuantas):
+            x, y, dz = x0 + i * 0.7, k * 0.55, rng.uniform(-0.7, 0.7)
+            g = rng.choice([-22.5, 22.5]) if k == len(capas) - 1 and rng.random() < 0.3 else 0
+            o = (x + 0.3, y, 8)
+            c = rng.choice(cuerpo)
+            if punta:
+                m += [B((x, y, z0 + dz), (x + 0.6, y + 0.6, z0 + 1.6 + dz), punta, giro=g, origen=o),
+                      B((x - 0.05, y, z0 + 1.6 + dz), (x + 0.65, y + 0.65, z0 + largo + dz), c, giro=g, origen=o)]
+            else:
+                m.append(B((x, y, z0 + dz), (x + 0.6, y + 0.6, z0 + largo + dz), c, giro=g, origen=o))
+    return m
+
+
+def monton_electrodos(n):
+    capas = [[6], [10, 8], [12, 10, 8]][n - 1]
+    return _haz(random.Random(30 + n), capas, 12, FE, [(120, 140, 160), (110, 130, 150), (132, 150, 168)], 2)
+
+
+def monton_varilla_delgada(n):
+    capas = [[5], [9, 7], [12, 10, 7]][n - 1]
+    m = _haz(random.Random(40 + n), capas, 14, None, [FE, FE2, FE_O, OXI], 1)
+    if n == 3:   # amarres de alambre
+        ancho = capas[0] * 0.35 + 0.6
+        m += [B((8 - ancho, 0, z), (8 + ancho, len(capas) * 0.55 + 0.1, z + 0.5), (180, 140, 60)) for z in (4.5, 10.5)]
+    return m
+
+
+def monton_fundente(n):
+    """Montículo de polvo: capas cuadradas cada vez más chicas, unas giradas 45° para que se vea redondo."""
+    rng = random.Random(50 + n)
+    r, capas = [(2.6, 2), (4.0, 4), (5.4, 6)][n - 1]
+    polvo = [(222, 216, 202), (210, 204, 190), (228, 224, 212), (198, 192, 178)]
+    m = []
+    for k in range(capas):
+        rr = r * (1 - k / capas) + 0.6
+        y = k * 0.6
+        g = 45 if k % 2 else 0
+        m.append(B((8 - rr, y, 8 - rr), (8 + rr, y + 0.6, 8 + rr), polvo[k % len(polvo)], giro=g, origen=(8, y, 8)))
+    for _ in range(4 * n):   # granitos sueltos
+        x, _, z = _punto(rng, r + 1, 0)
+        m.append(B((x - 0.3, 0, z - 0.3), (x + 0.3, 0.3, z + 0.3), rng.choice(polvo)))
+    return m
+
+
+MONTONES = {'clavos': monton_clavos, 'remaches': monton_remaches, 'electrodos': monton_electrodos,
+            'varilla_delgada': monton_varilla_delgada, 'fundente': monton_fundente}
+
 PIEZAS3D = {'clavos': clavos, 'remaches': remaches, 'varilla_delgada': varilla_delgada, 'electrodos': electrodos,
             'fundente': fundente}
 # Formas de molde: (nombre, metal que lleva)
@@ -129,6 +235,8 @@ def modelos():
         todos[f'molde_{f}_barro'] = molde(f, False)
         todos[f'molde_{f}_metal'] = molde(f, True)
     for k, fn in PIEZAS3D.items(): todos[k] = fn()
+    for k, fn in MONTONES.items():
+        for n in (1, 2, 3): todos[f'monton/{k}_{n}'] = fn(n)
     colores = {}
     for cajas in todos.values():
         for b in cajas: colores.setdefault(hexrgb(b['c']), len(colores))
@@ -138,6 +246,7 @@ def modelos():
     os.makedirs(os.path.join(A, 'textures', 'item', 'forja'), exist_ok=True)
     pal.save(os.path.join(A, 'textures', 'item', 'forja', 'paleta.png'))
     tex = 'imcraftprof:item/forja/paleta'
+    os.makedirs(os.path.join(A, 'models', 'item', 'monton'), exist_ok=True)
     for nombre, cajas in todos.items():
         elems = []
         for b in cajas:
@@ -146,7 +255,9 @@ def modelos():
             cara = {'uv': [u + 0.25, v + 0.25, u + 0.75, v + 0.75], 'texture': '#p'}
             a = [max(-16, t) for t in b['a']]
             to = [max(b['b'][k], a[k] + 0.01) for k in range(3)]
-            elems.append({'from': a, 'to': to, 'faces': {x: dict(cara) for x in ('north', 'south', 'east', 'west', 'up', 'down')}})
+            el = {'from': a, 'to': to, 'faces': {x: dict(cara) for x in ('north', 'south', 'east', 'west', 'up', 'down')}}
+            if b.get('r'): el['rotation'] = {'origin': b['o'], 'axis': 'y', 'angle': b['r']}
+            elems.append(el)
         m = {'textures': {'p': tex, 'particle': tex}, 'elements': elems, 'display': {
             'gui': {'rotation': [35, 210, 0], 'translation': [0, 1, 0], 'scale': [0.8, 0.8, 0.8]},
             'ground': {'rotation': [0, 0, 0], 'translation': [0, 2, 0], 'scale': [0.4, 0.4, 0.4]},

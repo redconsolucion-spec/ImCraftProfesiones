@@ -30,13 +30,17 @@ public class ObjetoPuestoBlockEntity extends BlockEntity {
         float h = 0;
         for (Puesto o : objetos) {
             Colocables.Spec s = Colocables.de(o.item());
-            h += s == null ? 0.1F : s.alto();
+            if (s != null && s.tipo() == Colocables.Tipo.MONTON) h += s.alto() * Colocables.tam(o.item().getCount()) / 3F;
+            else h += s == null ? 0.1F : s.alto();
         }
         return Math.min(h, 1F);
     }
 
-    /** ¿Cabe este objeto arriba de lo que ya hay? */
-    public boolean cabe(Colocables.Spec s) {
+    /** ¿Cabe este objeto arriba de lo que ya hay? (montón: mismo objeto y sin llenarse) */
+    public boolean cabe(Colocables.Spec s, ItemStack st) {
+        if (s.tipo() == Colocables.Tipo.MONTON)
+            return objetos.size() == 1 && ItemStack.isSameItemSameTags(objetos.get(0).item(), st)
+                    && objetos.get(0).item().getCount() < Math.min(Colocables.MAX_MONTON, st.getMaxStackSize());
         if (s.tipo() != Colocables.Tipo.PILA || objetos.size() >= Colocables.MAX_PILA) return false;
         for (Puesto o : objetos) {
             Colocables.Spec x = Colocables.de(o.item());
@@ -48,6 +52,16 @@ public class ObjetoPuestoBlockEntity extends BlockEntity {
     public void poner(ItemStack st, float giro) {
         objetos.add(new Puesto(st, giro));
         cambio();
+    }
+
+    /** Suma piezas al montón; devuelve cuántas entraron. */
+    public int agregar(int n) {
+        ItemStack st = objetos.get(0).item();
+        int cabe = Math.min(Colocables.MAX_MONTON, st.getMaxStackSize()) - st.getCount();
+        int k = Math.max(0, Math.min(n, cabe));
+        st.grow(k);
+        cambio();
+        return k;
     }
 
     public ItemStack quitarArriba() {

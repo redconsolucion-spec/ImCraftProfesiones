@@ -39,5 +39,12 @@ public final class MesaClient {
         event.registerBlockEntityRenderer(ModBlocks.OBJETO_PUESTO_BE.get(), ObjetoPuestoRenderer::new);
     }
 
+    /** Modelos de los montoncitos (no son de ningún ítem: se cargan aparte). */
+    @SubscribeEvent
+    public static void onModelos(net.minecraftforge.client.event.ModelEvent.RegisterAdditional event) {
+        for (String id : com.imcraft.profesiones.block.Colocables.MONTONES)
+            for (int n = 1; n <= 3; n++) event.register(new net.minecraft.resources.ResourceLocation("imcraftprof", "item/monton/" + id + "_" + n));
+    }
+
     private MesaClient() {}
 }

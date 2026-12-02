@@ -34,7 +34,8 @@ import org.jetbrains.annotations.Nullable;
 /**
  * Objetos puestos en el mundo como decoración (4.20.0): agachado + clic derecho en la cara de arriba de un bloque sólido
  * con un objeto de {@link Colocables}. Los de tipo PILA se apilan en el mismo bloque (clic agachado sobre la pila).
- * Clic con la mano vacía levanta el de arriba. Se dibujan con su modelo 3D (ObjetoPuestoRenderer).
+ * Los de tipo MONTON crecen de {@link Colocables#POR_CLIC} en {@link Colocables#POR_CLIC}. Clic con la mano vacía
+ * levanta el de arriba (un montón se levanta completo). Se dibujan con su modelo 3D (ObjetoPuestoRenderer).
  */
 @Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID)
 public class ObjetoPuestoBlock extends BaseEntityBlock {
@@ -67,10 +68,17 @@ public class ObjetoPuestoBlock extends BaseEntityBlock {
 
         float giro = p.getDirection().getOpposite().toYRot();
         if (s.tipo() == Colocables.Tipo.PILA) giro += (lvl.random.nextFloat() - 0.5F) * 24F;
+        int n = s.tipo() == Colocables.Tipo.MONTON ? Math.min(Colocables.POR_CLIC, mano.getCount()) : 1;
         ObjetoPuestoBlockEntity be;
         if (lvl.getBlockEntity(pos) instanceof ObjetoPuestoBlockEntity ya) {
-            if (!ya.cabe(s)) {
+            if (!ya.cabe(s, mano)) {
                 p.displayClientMessage(Component.literal("Ya no cabe más aquí.").withStyle(ChatFormatting.GRAY), true);
+                return;
+            }
+            if (s.tipo() == Colocables.Tipo.MONTON) {
+                int k = ya.agregar(n);
+                if (!p.getAbilities().instabuild) mano.shrink(k);
+                lvl.playSound(null, pos, sonido(mano, s), SoundSource.BLOCKS, 0.8F, 1.0F);
                 return;
             }
             be = ya;
@@ -79,8 +87,8 @@ public class ObjetoPuestoBlock extends BaseEntityBlock {
             if (!(lvl.getBlockEntity(pos) instanceof ObjetoPuestoBlockEntity nuevo)) return;
             be = nuevo;
         }
-        be.poner(mano.copyWithCount(1), giro);
-        if (!p.getAbilities().instabuild) mano.shrink(1);
+        be.poner(mano.copyWithCount(n), giro);
+        if (!p.getAbilities().instabuild) mano.shrink(n);
         lvl.playSound(null, pos, sonido(mano, s), SoundSource.BLOCKS, 0.8F, 1.0F);
     }
 
@@ -88,6 +96,7 @@ public class ObjetoPuestoBlock extends BaseEntityBlock {
         if (s.papel()) return SoundEvents.BOOK_PUT;
         String id = String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(st.getItem()));
         if (id.endsWith("_barro")) return SoundEvents.MUD_BRICKS_PLACE;
+        if (id.endsWith("fundente")) return SoundEvents.SAND_PLACE;
         return s.tipo() == Colocables.Tipo.GRANDE ? SoundEvents.METAL_PLACE : SoundEvents.CHAIN_PLACE;
     }
 

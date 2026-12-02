@@ -8,6 +8,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.world.item.ItemDisplayContext;
 
 /**
@@ -28,6 +29,16 @@ public class ObjetoPuestoRenderer implements BlockEntityRenderer<ObjetoPuestoBlo
             Colocables.Spec s = Colocables.de(o.item());
             if (s == null) continue;
             float e = s.escala();
+            if (s.tipo() == Colocables.Tipo.MONTON) {   // modelo aparte según el tamaño, en espacio de bloque
+                BakedModel m = Minecraft.getInstance().getModelManager().getModel(Colocables.modeloMonton(o.item()));
+                ps.pushPose();
+                ps.translate(0.5, y, 0.5);
+                ps.mulPose(Axis.YP.rotationDegrees(-o.giro()));
+                ps.translate(0, 0.5, 0);
+                Minecraft.getInstance().getItemRenderer().render(o.item(), ItemDisplayContext.NONE, false, ps, buf, luz, overlay, m);
+                ps.popPose();
+                continue;
+            }
             ps.pushPose();
             ps.translate(0.5, y, 0.5);
             if (s.acostar()) {
