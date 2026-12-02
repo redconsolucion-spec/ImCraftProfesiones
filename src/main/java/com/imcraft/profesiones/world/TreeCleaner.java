@@ -3,6 +3,7 @@ package com.imcraft.profesiones.world;
 import com.imcraft.profesiones.ImcraftProfesiones;
 import com.imcraft.profesiones.config.KitConfig;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -22,6 +23,7 @@ import net.minecraftforge.fml.common.Mod;
 
 import java.util.ArrayDeque;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Queue;
 import java.util.Set;
 import java.util.concurrent.ConcurrentLinkedQueue;
@@ -81,6 +83,35 @@ public final class TreeCleaner {
                 LOG.warn("No se pudo repasar {}", new ChunkPos(e[0]), ex);
             }
         }
+        for (int i = 0; i < 4 && !REPASO_CAMINO.isEmpty(); i++) {
+            long[] e = REPASO_CAMINO.peek();
+            if (e[1] > level.getGameTime()) break;
+            REPASO_CAMINO.poll();
+            ChunkPos cp = new ChunkPos(e[0]);
+            if (!level.hasChunk(cp.x, cp.z)) continue;
+            try {
+                sweepFloating(level, cp);
+                leftovers(level, cp);
+            } catch (RuntimeException ex) {
+                LOG.warn("No se pudo repasar el camino en {}", cp, ex);
+            }
+        }
+    }
+
+    /** Chunks con carretera o vereda (y sus vecinos) por repasar más tarde, cuando ya se cargó alrededor. */
+    private static final Queue<long[]> REPASO_CAMINO = new ConcurrentLinkedQueue<>();
+
+    /**
+     * Para {@link CiudadPlacer}: después de poner una carretera o vereda en el chunk, quita las hojas que quedaron
+     * flotando (con su nieve) y los restos de los árboles quitados; y deja ese chunk y sus vecinos para otro repaso.
+     */
+    static void limpiarCamino(ServerLevel level, ChunkPos cp) {
+        sweepFloating(level, cp);
+        leftovers(level, cp);
+        long t = level.getGameTime() + REPASO_TICKS;
+        for (int dx = -1; dx <= 1; dx++)
+            for (int dz = -1; dz <= 1; dz++)
+                if (REPASO_CAMINO.size() < MAX_QUEUE) REPASO_CAMINO.add(new long[]{ChunkPos.asLong(cp.x + dx, cp.z + dz), t});
     }
 
     /** Hojas sueltas y restos (lianas, cacao...) de un chunk de ciudad ya generado. */
@@ -157,10 +188,13 @@ public final class TreeCleaner {
         int x0 = cp.getMinBlockX(), z0 = cp.getMinBlockZ(), m = 8, size = 16 + 2 * m;
         int yMin = Math.max(level.getMinBuildHeight() + 1, level.getSeaLevel() - 16), yMax = yMin;
         int[] tops = new int[size * size];
+        boolean[] fuera = new boolean[size * size];
         for (int i = 0; i < size; i++)
             for (int k = 0; k < size; k++) {
                 int x = x0 - m + i, z = z0 - m + k;
-                int t = loaded(level, new BlockPos(x, 0, z)) ? level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) : yMin;
+                boolean ok = loaded(level, new BlockPos(x, 0, z));
+                int t = ok ? level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z) : yMin;
+                if (!ok) fuera[i * size + k] = true;
                 tops[i * size + k] = t;
                 yMax = Math.max(yMax, t);
             }
@@ -185,6 +219,14 @@ public final class TreeCleaner {
                     }
                 }
         if (!anyLeaf) return 0;
+        // chunk vecino sin cargar: puede tener el tronco; sus columnas cuentan como tronco para no mochar ese árbol
+        for (int i = 0; i < size; i++)
+            for (int k = 0; k < size; k++)
+                if (fuera[i * size + k])
+                    for (int y = 0; y < h; y++) {
+                        g[(i * size + k) * h + y] = 3;
+                        open.add(new int[]{i, y, k, 0});
+                    }
         int[][] dirs = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
         while (!open.isEmpty()) {
             int[] c = open.poll();
@@ -394,6 +436,16 @@ public final class TreeCleaner {
         }
         for (BlockPos l : leaves) level.setBlock(l, Blocks.AIR.defaultBlockState(), FLAGS);
         for (BlockPos l : logs) level.setBlock(l, Blocks.AIR.defaultBlockState(), FLAGS);
+        // nieve, lianas, cacao, musgo... que estaban pegados al árbol: sin vecinos que avisen, se quedarían flotando
+        BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
+        for (Set<BlockPos> grupo : List.of(leaves, logs))
+            for (BlockPos l : grupo)
+                for (Direction d : Direction.values()) {
+                    q.setWithOffset(l, d);
+                    if (!loaded(level, q)) continue;
+                    BlockState s = level.getBlockState(q);
+                    if (attached(s) && !s.canSurvive(level, q)) level.setBlock(q, Blocks.AIR.defaultBlockState(), FLAGS);
+                }
         // la tierra bajo el tronco queda como pasto
         BlockPos under = base.below();
         if (level.getBlockState(under).is(Blocks.DIRT) || level.getBlockState(under).is(Blocks.ROOTED_DIRT))

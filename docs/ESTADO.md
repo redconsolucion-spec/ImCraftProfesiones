@@ -1,6 +1,6 @@
 # ImCraft: estado del proyecto (para continuar en un chat nuevo)
 
-Última actualización: 1-dic-2026 (21:35). Versión del mod en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **4.19.2** (piezas de fragua 3D y colocables; antes 4.19.1 arreglos de fragua y 4.19.0 energía casera; falta probar en el juego).
+Última actualización: 2-dic-2026 (07:10). Versión del mod en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **4.19.3** (carreteras sin escalones y sin nieve/restos flotando; antes 4.19.2 piezas de fragua 3D y colocables, 4.19.1 arreglos de fragua y 4.19.0 energía casera; falta probar en el juego).
 
 > **Para Claude en el chat nuevo:** lee ESTE archivo completo (es corto) y `CLAUDE.md`. El historial íntegro (versiones 2.x a 4.18, pendientes viejos, datos técnicos) está en `docs/HISTORIAL.md`: **no lo leas entero**, búscalo con `grep -n` por versión o palabra clave. Las referencias a §4, §5, §6b, §7 y §8 apuntan a ese archivo. Herramientas: `tools/LEEME.md`.
 
@@ -69,6 +69,10 @@
 
 ## 4. Lo hecho recientemente (solo lo último; el resto en HISTORIAL.md §4)
 
+- **4.19.3 (2-dic), carreteras (reportado por el usuario; falta probar en el juego):**
+  - Escalones: en terreno plano la carretera y las veredas van SIEMPRE a la altura fija del mundo (`alturaPlano`, la misma de calles, lotes y agua; ~y=67-68). Antes seguían el suelo si difería ±1. Hoyos ≤3 se rellenan (tierra/piedra), >3 puente con pilares (veredas: tablones); lomitas se recortan. Con terreno con relieve sigue como antes. (`CiudadPlacer.caminos`)
+  - Basura de árboles: `TreeCleaner.removeTree` ahora quita nieve, lianas, cacao, musgo, etc. pegados a hojas/troncos quitados. Tras poner un camino, `TreeCleaner.limpiarCamino` corre `sweepFloating` + `leftovers` en ese chunk y deja el chunk y sus 8 vecinos para un repaso a los 15 s (`REPASO_CAMINO`). `sweepFloating` cuenta las columnas de chunks sin cargar como tronco (no mocha árboles del borde).
+  - El usuario preguntó si poner todo en y=63: se descartó por ahora (el suelo está en 67-69; habría que bajar el terreno en `offset.json`).
 - **4.19.2 (1-dic), piezas de la fragua (pedido del usuario):**
   - Enfriado lento: la pieza sigue al rojo 3 min (`PiezaItem.ENFRIA`, NBT `enfria`), quema en la mano sin guantes de cuero; templar solo en los primeros 30 s (`caliente`, `Forja.CALIENTE`). Pasados los 30 s sin templar queda frágil aunque siga roja (`revisarTemple`). Templar apaga el rojo de golpe.
   - Color por estado (`PiezaItem.color`, tinte de `MesaClient`): al rojo de rojo anaranjado brillante a rojo oscuro y al final se funde con el color frío; frágil = color del metal casi negro; templada o normal = color del metal (hierro como la espada de hierro).

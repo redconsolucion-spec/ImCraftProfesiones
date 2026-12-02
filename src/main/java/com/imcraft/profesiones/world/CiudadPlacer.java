@@ -148,6 +148,7 @@ public final class CiudadPlacer {
         if (i == null) {
             if (pl.caminosEn(cp.x, cp.z).isEmpty() && pl.veredasEn(cp.x, cp.z).isEmpty()) return Resultado.NADA;
             caminos(level, pl, cp);
+            TreeCleaner.limpiarCamino(level, cp);
             marcar(d, k);
             return Resultado.HECHO;
         }
@@ -448,7 +449,8 @@ public final class CiudadPlacer {
                 if (q == null) continue;
                 int[] g = suelo(level, x, z);
                 int hoyo = g[1] == 0 ? ref - g[0] : 0;               // cuánto baja el suelo aquí (gruta, cueva, hoyo)
-                int base = g[1] == 1 ? g[0] : (Math.abs(ref - g[0]) <= 1 ? g[0] : ref);
+                // terreno plano: siempre la altura fija (sin escalones; hoyos chicos se rellenan, lomitas se recortan)
+                int base = g[1] == 1 ? g[0] : fijo != null ? ref : (Math.abs(ref - g[0]) <= 1 ? g[0] : ref);
                 if (q.camino().vereda) {
                     if (g[1] == 1) continue;                          // las veredas no cruzan agua
                     if (hoyo > 3) {
