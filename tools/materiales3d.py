@@ -10,7 +10,6 @@ import json, math, os, random
 from PIL import Image
 
 A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources', 'assets', 'imcraftprof')
-TEX = 'imcraftprof:item/mat3d/paleta'
 
 FE, FE_O, FE_C = (150, 152, 158), (96, 98, 104), (190, 192, 198)
 OX, OX_O, OX_C = (150, 84, 48), (110, 58, 34), (176, 110, 64)
@@ -319,16 +318,17 @@ def display(cajas):
     }
 
 
-def main():
-    todos = modelos()
+def escribir(todos, carpeta):
+    """Escribe la paleta textures/item/<carpeta>/paleta.png y los modelos {nombre: (cajas, es_item)}."""
+    tex = f'imcraftprof:item/{carpeta}/paleta'
     colores = {}
     for cajas, _ in todos.values():
         for c in cajas: colores.setdefault(c['c'], len(colores))
     assert len(colores) <= 256
     pal = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
     for c, n in colores.items(): pal.putpixel((n % 16, n // 16), (*c, 255))
-    os.makedirs(os.path.join(A, 'textures', 'item', 'mat3d'), exist_ok=True)
-    pal.save(os.path.join(A, 'textures', 'item', 'mat3d', 'paleta.png'))
+    os.makedirs(os.path.join(A, 'textures', 'item', carpeta), exist_ok=True)
+    pal.save(os.path.join(A, 'textures', 'item', carpeta, 'paleta.png'))
     os.makedirs(os.path.join(A, 'models', 'item', 'monton'), exist_ok=True)
     for nombre, (cajas, es_item) in todos.items():
         els = []
@@ -344,11 +344,15 @@ def main():
                 assert c['g'] in (-22.5, 22.5, 45), (nombre, c['g'])
                 el['rotation'] = {'origin': [round((c['a'][i] + c['b'][i]) / 2, 3) for i in range(3)], 'axis': 'y', 'angle': c['g']}
             els.append(el)
-        m = {'textures': {'p': TEX, 'particle': TEX}, 'elements': els}
+        m = {'textures': {'p': tex, 'particle': tex}, 'elements': els}
         if es_item: m['display'] = display(cajas)
         with open(os.path.join(A, 'models', 'item', nombre + '.json'), 'w', encoding='utf-8') as fh:
             json.dump(m, fh, indent=1)
     print(len(todos), 'modelos,', len(colores), 'colores')
+
+
+def main():
+    escribir(modelos(), 'mat3d')
 
 
 if __name__ == '__main__':

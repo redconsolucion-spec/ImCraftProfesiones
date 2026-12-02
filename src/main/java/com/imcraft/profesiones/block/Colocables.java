@@ -90,7 +90,23 @@ public final class Colocables {
             java.util.Map.entry("manguera", new Spec(Tipo.PILA, 0.8F, false, 1.8F, 0F, false)),
             java.util.Map.entry("jabon", new Spec(Tipo.PILA, 0.6F, false, 2.25F, 0F, false)),
             java.util.Map.entry("sebo", new Spec(Tipo.PILA, 0.6F, false, 3.4F, 0F, false)),
-            java.util.Map.entry("trapo", new Spec(Tipo.PILA, 0.7F, false, 1.4F, 0F, true)));
+            java.util.Map.entry("trapo", new Spec(Tipo.PILA, 0.7F, false, 1.4F, 0F, true)),
+            // refuerzos de auto y chasis (4.20.5, modelos de tools/refuerzos3d.py; el frente -z mira al jugador)
+            java.util.Map.entry("defensa_vigas", new Spec(Tipo.GRANDE, 1F, false, 6.5F, 0F, false)),
+            java.util.Map.entry("defensa_lamina", new Spec(Tipo.GRANDE, 1F, false, 5.3F, 0F, false)),
+            java.util.Map.entry("pala_v", new Spec(Tipo.GRANDE, 1F, false, 7.3F, 0F, false)),
+            java.util.Map.entry("defensa_tubo", new Spec(Tipo.GRANDE, 1F, false, 8F, 0F, false)),
+            java.util.Map.entry("puas_acero", new Spec(Tipo.GRANDE, 0.9F, false, 5.4F, 0F, false)),
+            java.util.Map.entry("estacas", new Spec(Tipo.GRANDE, 1F, false, 2.4F, 0F, false)),
+            java.util.Map.entry("chasis_compacto", new Spec(Tipo.GRANDE, 1F, false, 2F, 0F, false)),
+            java.util.Map.entry("chasis_deportivo", new Spec(Tipo.GRANDE, 1F, false, 1.8F, 0F, false)),
+            java.util.Map.entry("chasis_todoterreno", new Spec(Tipo.GRANDE, 1F, false, 2.6F, 0F, false)),
+            java.util.Map.entry("chasis_minibus", new Spec(Tipo.GRANDE, 1F, false, 2.2F, 0F, false)),
+            java.util.Map.entry("ventanas_madera", new Spec(Tipo.PILA, 0.9F, false, 1.75F, 0F, true)),
+            java.util.Map.entry("costados_madera", new Spec(Tipo.PILA, 0.9F, false, 1.75F, 0F, true)),
+            java.util.Map.entry("ventanas_lamina", new Spec(Tipo.PILA, 0.9F, false, 0.65F, 0F, false)),
+            java.util.Map.entry("costados_lamina", new Spec(Tipo.PILA, 0.9F, false, 0.95F, 0F, false)),
+            java.util.Map.entry("reja_ventanas", new Spec(Tipo.PILA, 0.9F, false, 1.05F, 0F, false)));
     private static final Spec MOLDE = new Spec(Tipo.PILA, 0.8F, false, 3.2F, 0F, false);
     private static final Spec MONTON = new Spec(Tipo.MONTON, 1F, false, 4F, 0F, false);
     private static final Spec CELDA = new Spec(Tipo.PILA, 0.8F, false, 1.3F, 0F, false);

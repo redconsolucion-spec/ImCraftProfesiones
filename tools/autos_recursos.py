@@ -169,3 +169,5 @@ if __name__ == '__main__':
     main()
     import materiales3d   # materiales y química en 3D (4.20.4): no dejar los 2D
     materiales3d.main()
+    import refuerzos3d   # refuerzos, chasis, mallas y diario en 3D (4.20.5): no dejar los 2D
+    refuerzos3d.main()

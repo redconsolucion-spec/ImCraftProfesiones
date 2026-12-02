@@ -527,3 +527,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import refuerzos3d   # refuerzos, chasis, mallas y diario en 3D (4.20.5): no dejar los 2D
+    refuerzos3d.main()
