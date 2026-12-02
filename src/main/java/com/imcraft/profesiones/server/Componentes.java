@@ -221,9 +221,10 @@ public final class Componentes {
     private static void usar(ServerPlayer p) {
         ItemStack st = p.getMainHandItem();
         CompoundTag c = datos(st);
-        if (c == null) return;
+        if (c == null || Temperamentos.inquebrantable(st)) return;
         ThreadLocalRandom r = ThreadLocalRandom.current();
         if (fragil(c) && r.nextInt(PARTIR) == 0) {
+            Temperamentos.romper(st, p);
             int palos = Math.max(1, c.getCompound("mango").getInt("palos"));
             p.broadcastBreakEvent(EquipmentSlot.MAINHAND);
             p.level().playSound(null, p.blockPosition(), SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 1f, 0.8f);

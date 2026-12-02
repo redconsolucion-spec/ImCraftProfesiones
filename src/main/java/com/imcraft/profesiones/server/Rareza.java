@@ -188,6 +188,7 @@ public final class Rareza {
                 rz.put("props", props);
                 tag.put(TAG, rz);
                 ponerNombres(st, r);
+                if (niv >= 3) Temperamentos.alNacer(st, p);
                 double base = 3 + 2 * t.dificultad;
                 SkillData.addXp(p, t.habilidad, base * (XP[niv] - 1));
                 p.displayClientMessage(Component.literal("¡Te salió " + NOMBRE[niv].toLowerCase() + "! «" + st.getHoverName().getString()
@@ -350,6 +351,10 @@ public final class Rareza {
         });
     }
 
+    public static JsonObject nombresJson() {
+        return nombres();
+    }
+
     private static JsonObject nombres() {
         if (NOMBRES == null) {
             try (var in = Rareza.class.getResourceAsStream("/data/imcraftprof/nombres_rareza.json")) {
@@ -376,7 +381,7 @@ public final class Rareza {
         return elegir(el, r, porDefecto);
     }
 
-    private static String tipoClave(ItemStack st) {
+    public static String tipoClave(ItemStack st) {
         ResourceLocation rl = ForgeRegistries.ITEMS.getKey(st.getItem());
         String p = rl == null ? "" : rl.getPath();
         for (String k : List.of("pickaxe", "sword", "axe", "shovel", "hoe", "helmet", "chestplate", "leggings", "boots", "crossbow",
@@ -426,6 +431,37 @@ public final class Rareza {
             return new String[]{a.get(0).getAsString(), a.get(1).getAsString()};
         }
         return new String[]{st.getItem().getDescription().getString(), "m"};
+    }
+
+    public static String[] tipoGeneroPublico(ItemStack st) {
+        return tipoGenero(st);
+    }
+
+    /** Nombre fijo (temperamentos): el mismo para serio y burla, con el color de su rareza. */
+    public static void ponerNombreFijo(ItemStack st, String n) {
+        CompoundTag rz = st.getTagElement(TAG);
+        if (rz != null) {
+            rz.putString("serio", n);
+            rz.putString("burla", n);
+        }
+        st.setHoverName(nombre(n, nivel(st)));
+    }
+
+    /** Legendaria (temperamento que despierta): 3 propiedades mayores. */
+    public static void hacerLegendaria(ItemStack st, RandomSource r) {
+        CompoundTag rz = st.getOrCreateTagElement(TAG);
+        rz.putInt("nivel", 4);
+        List<String> posibles = new ArrayList<>(propsPosibles(st));
+        Collections.shuffle(posibles, new Random(r.nextLong()));
+        ListTag props = new ListTag();
+        for (int i = 0; i < Math.min(3, posibles.size()); i++) {
+            CompoundTag pp = new CompoundTag();
+            pp.putString("t", posibles.get(i));
+            pp.putDouble("v", VALOR.get(posibles.get(i))[1]);
+            pp.putBoolean("mayor", true);
+            props.add(pp);
+        }
+        rz.put("props", props);
     }
 
     /** Ligada al alma de burla: nombre de la lista «los que nunca te abandonan» (fijo: no cambia al arreglarla). */

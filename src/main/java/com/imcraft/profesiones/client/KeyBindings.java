@@ -19,9 +19,17 @@ public final class KeyBindings {
             GLFW.GLFW_KEY_K,
             "key.categories.imcraftprof");
 
+    /** Habilidad del objeto en la mano (temperamentos; R por defecto). */
+    public static final KeyMapping HABILIDAD = new KeyMapping(
+            "key.imcraftprof.habilidad",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_R,
+            "key.categories.imcraftprof");
+
     @SubscribeEvent
     public static void onRegister(RegisterKeyMappingsEvent event) {
         event.register(OPEN_CHARACTER);
+        event.register(HABILIDAD);
     }
 
     private KeyBindings() {}

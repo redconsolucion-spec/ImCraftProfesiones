@@ -41,5 +41,59 @@
     "m": ["{tipo} de Mantequilla, el que nunca te abandona", "{tipo} Chicloso, el que no se despega", "{tipo} Lapa, el pegajoso", "{tipo} Fiel, el que siempre vuelve", "{tipo} Perrito, el que te sigue a todos lados"],
     "f": ["Filo de Mantequilla, la que nunca te abandona", "{tipo} Chiclosa, la que no se despega", "{tipo} Lapa, la pegajosa", "{tipo} Fiel, la que siempre vuelve", "{tipo} Suegra, la que nunca se va"],
     "fp": ["{tipo} de Mantequilla, las que nunca te abandonan", "{tipo} Chiclosas, las que no se despegan", "{tipo} Lapa, las pegajosas"]
-  }
+  },
+  "temperamentos": {
+    "_comentario": "Temperamentos de las épicas (4.21.5+). nombres = [nombre, descripción]; despierta = descripción al despertar (dorado); mensaje = al dueño; anuncio = a todos ({jugador}, {nombre}).",
+    "promesa": {
+      "nombres": [["Vael'thira", "Eco del Alba"], ["Oristhal", "Voz del Juramento"], ["Ithrenor", "Luz que Espera"]],
+      "despierta": "Promesa Cumplida",
+      "mensaje": "Cumpliste. Y yo también.",
+      "anuncio": "{jugador} cumplió una promesa: «{nombre}» despertó legendaria."
+    },
+    "codicia": {
+      "nombres": [["Mor'ghaval", "Mano del Diezmo"], ["Auzreth", "Sombra Dorada"], ["Khalvor", "Dádiva Hambrienta"]],
+      "revelada": "Hambre de Oro",
+      "despierta": "Corazón Redimido",
+      "mensaje": "Ya no tomo. Ahora te cuido.",
+      "anuncio": "{jugador} redimió a «{nombre}»: despertó legendaria."
+    },
+    "celos": {
+      "nombres": [["Zyr'neth", "Mirada Esmeralda"], ["Velkira", "Espina del Corazón"], ["Ish'varel", "Susurro Celoso"]],
+      "despierta": "Lazo Eterno",
+      "mensaje": "Nunca me dejaste. Nunca te dejaré.",
+      "anuncio": "{jugador} nunca la traicionó: «{nombre}» despertó legendaria."
+    },
+    "cobardia": {
+      "nombres": [["Pal'eshra", "Sombra Temblorosa"], ["Nyxvel", "Aliento Contenido"], ["Shiveth", "Filo Pálido"]],
+      "despierta": "Corazón de León",
+      "mensaje": "Ya no tengo miedo. Contigo, nunca más.",
+      "anuncio": "{jugador} le quitó el miedo: «{nombre}» despertó legendaria."
+    },
+    "rencor": {
+      "nombres": [["Drak'muir", "Memoria de Hiel"], ["Hollvren", "Deuda de Sangre"], ["Ghor'neth", "Ceniza que No Olvida"]],
+      "despierta": "Juicio Final",
+      "mensaje": "Las cuentas están saldadas.",
+      "anuncio": "{jugador} cobró todas sus deudas: «{nombre}» despertó legendaria."
+    },
+    "vanidad": {
+      "nombres": [["Lys'aurel", "Reflejo Perfecto"], ["Vaenith", "Brillo de Corte"], ["Solmira", "Espejo del Sol"]]
+    },
+    "sed_sangre": {
+      "nombres": [["Krovath", "Sed Carmesí"], ["Hem'zaroth", "Fauce Roja"], ["Sanguir", "Hambre Nocturna"]]
+    },
+    "pereza": {
+      "nombres": [["Lethvor", "Sueño de Plomo"], ["Somn'aral", "Bostezo de Piedra"], ["Drowmir", "Calma Eterna"]]
+    },
+    "nostalgia": {
+      "nombres": [["Ael'varen", "Suspiro Lejano"], ["Thessryn", "Eco del Hogar"], ["Mournhal", "Ocaso Gris"]]
+    },
+    "lealtad": {
+      "nombres": [["Bren'thal", "Escudo Hermano"], ["Kaelvyr", "Hombro Amigo"], ["Unthar", "Lazo de Hierro"]],
+      "despierta": "Alma Compañera",
+      "mensaje": "Peleamos juntos. Caímos juntos. Seguimos juntos.",
+      "anuncio": "{jugador} nunca peleó solo: «{nombre}» despertó legendaria."
+    }
+  },
+  "rasgos": {"renacer": "Renacer", "brasa": "Brasa", "sangre_viva": "Sangre viva", "inquebrantable": "Inquebrantable", "ojos_buho": "Ojos de búho"},
+  "sollozos": ["Escuchaste un sollozo a lo lejos…", "Algo llora en algún lugar que dejaste atrás.", "Un llanto quedito se apaga con el viento.", "Por un momento creíste oír tu nombre, entre lágrimas."]
 }

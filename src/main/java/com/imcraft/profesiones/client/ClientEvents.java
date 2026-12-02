@@ -36,6 +36,11 @@ public final class ClientEvents {
             }
         }
 
+        while (KeyBindings.HABILIDAD.consumeClick()) {
+            if (mc.player != null && mc.screen == null)
+                com.imcraft.profesiones.network.Network.sendToServer(new com.imcraft.profesiones.network.HabilidadPacket());
+        }
+
         if (ClientCache.death != null && mc.player != null && mc.player.isAlive()
                 && !(mc.screen instanceof net.minecraft.client.gui.screens.DeathScreen)) {
             ClientCache.death = null;

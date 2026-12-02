@@ -52,6 +52,7 @@ Una línea por script, sacada de su descripción inicial. Casi todo es Python 3 
 | `planos.py` | Planos de los edificios propuestos para ImCraft (solo diseño, no se usan en el mod todavía). |
 | `pueblo.py` | Edificios de pueblo (entrega 1 de 3.0.0): 15 construcciones rurales para el estilo de pueblo de Lost Cities. |
 | `quimica_recursos.py` | Recursos de química casera: biodigestor, alambique (bloques con texturas de vanilla), etanol, ceniza, lejía, sebo, |
+| `restos_texturas.py` | Texturas 16×16 de los «Restos» de la Promesa (4.21.5), una por tipo de objeto, con contorno automático. |
 | `residencial.py` | Paquete 2: casas, departamentos y comercios de barrio. |
 
 ## Subcarpetas
