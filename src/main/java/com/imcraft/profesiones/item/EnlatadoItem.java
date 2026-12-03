@@ -61,6 +61,8 @@ public class EnlatadoItem extends Item {
             out.add(Component.literal("Contiene: " + c.getCount() + " × ").append(c.getHoverName()).withStyle(ChatFormatting.GRAY));
             if (level != null) Comida.descripcion(c, out, level.getGameTime());
         }
+        CompoundTag d = datos(st);
+        if (d != null && d.getBoolean("sb")) out.add(Component.literal("Sellada sin baño María").withStyle(ChatFormatting.GOLD));
         switch (estado(st)) {
             case ABOLLADA -> out.add(Component.literal("Abollada").withStyle(ChatFormatting.GOLD));
             case OXIDADA -> out.add(Component.literal("Oxidada").withStyle(ChatFormatting.GOLD));

@@ -100,10 +100,37 @@ public final class Enlatar {
         return false;
     }
 
-    /** Lo que impide sellar aquí, o null. */
-    public static String problema(Player p, BlockPos mesa) {
-        return hayCalor(p.level(), mesa) ? null
-                : "necesitas fuego cerca para el baño maría (fogata, estufa u horno prendidos, a 3 bloques de la mesa).";
+    /** 5.8.1: aviso si se va a sellar sin baño María (sin fuego cerca o sin cubeta de agua), o null. */
+    public static String sinBano(Player p, BlockPos mesa, List<ItemStack> grid) {
+        boolean agua = false;
+        for (ItemStack g : grid) if (g.is(net.minecraft.world.item.Items.WATER_BUCKET)) agua = true;
+        if (!agua) return "sin cubeta de agua no hay baño María: mucho más riesgo de botulismo.";
+        if (!hayCalor(p.level(), mesa)) return "sin fuego cerca (a 3 bloques) no hay baño María: mucho más riesgo de botulismo.";
+        return null;
+    }
+
+    // ------------------------------------------------------------------ 5.8.1: revista y librito de conservas
+
+    public static final String REVISTA = "conservas", CATEGORIA = "conservas";
+
+    /** Teoría de enlatar: 3 con la revista «Conservas caseras», 1 con el librito. */
+    public static int teoria(Player p) {
+        return Math.max(Conocimiento.teoriaCat(p, CATEGORIA), PlayerData.hasMagazine(p, REVISTA) ? 3 : 0);
+    }
+
+    /** Lo que enseña la revista (el proceso correcto). */
+    public static final String[] PASOS = {
+            "1. Hierve los frascos y las tapas antes de llenarlos.",
+            "2. Llena con comida en buen estado; deja un dedo de espacio arriba.",
+            "3. Baño María: cubeta de agua y fuego prendido junto a la cocina. Sin eso, la conserva se echa a perder por dentro.",
+            "4. Al enfriar, la tapa debe quedar sumida. Si se bota, o la lata se abomba, tírala.",
+            "5. Las latas abolladas u oxidadas se contaminan con el tiempo: cómelas pronto.",
+            "6. El botulismo no huele ni se ve. Hervir la comida 10 minutos antes de comerla destruye la toxina."};
+
+    public static void ensenar(ServerPlayer p, boolean revista) {
+        p.sendSystemMessage(Component.literal(revista ? "Conservas caseras, paso a paso:" : "Lo básico de las conservas:").withStyle(ChatFormatting.GOLD));
+        for (int i = 0; i < PASOS.length; i++)
+            if (revista || i == 2 || i == 3) p.sendSystemMessage(Component.literal(PASOS[i]).withStyle(ChatFormatting.GRAY));
     }
 
     // ------------------------------------------------------------------ al fabricar (sellar o abrir)
@@ -131,9 +158,16 @@ public final class Enlatar {
         t.put("cont", cont.save(new CompoundTag()));
         t.putLong("t", ahora);
         t.putLong("ud", ahora);
-        // falla de Cocina = botulismo escondido (sin mensaje: no se sabe si quedó bien)
-        boolean fallo = Conocimiento.intento(p, "cocina", -1);
-        boolean bo = fallo || p.getRandom().nextDouble() < a.enlatar_botulismo_base;
+        // 5.8.1: sin fuego cerca o sin agua no hay baño María: se puede, pero con mucho más riesgo
+        boolean agua = false;
+        for (ItemStack g : grid) if (g.is(net.minecraft.world.item.Items.WATER_BUCKET)) agua = true;
+        BlockPos donde = p.containerMenu instanceof com.imcraft.profesiones.block.mesa.MesaMenu mm ? mm.pos : p.blockPosition();
+        boolean bano = agua && hayCalor(lvl, donde);
+        if (!bano) t.putBoolean("sb", true);
+        // falla de Cocina = botulismo escondido (sin mensaje: no se sabe si quedó bien); la revista y el librito de conservas la bajan
+        boolean fallo = Conocimiento.intento(p, "cocina", Conocimiento.falla(p, "cocina", teoria(p)));
+        double base = bano ? a.enlatar_botulismo_base : a.enlatar_sin_bano_riesgo;
+        boolean bo = fallo || p.getRandom().nextDouble() < base;
         if (bo) contaminar(t, ahora, p.getRandom());
     }
 
@@ -206,18 +240,21 @@ public final class Enlatar {
         long ahora = lvl.getGameTime();
         List<ItemStack> sobras = new ArrayList<>();
         cont = Comida.revisarYa(lvl, cont, sobras);
-        Comida.congelar(cont, ahora, r.nextDouble() * 0.5);
+        // 5.8.1: mientras más días lleva el mundo, peor salen (tope en enlatar_botin_dias_peor)
+        double k = Math.min(1, ahora / (double) DIA / Math.max(1, KitConfig.settings().enlatar_botin_dias_peor));
+        Comida.congelar(cont, ahora, 0.3 * k + r.nextDouble() * (0.5 + 0.1 * k));
         t.put("cont", cont.save(new CompoundTag()));
         t.putLong("t", ahora);
         t.putLong("ud", ahora);
         double x = r.nextDouble();
-        byte e = !ei.lata ? EnlatadoItem.BUENA : x < 0.25 ? EnlatadoItem.ABOLLADA : x < 0.40 ? EnlatadoItem.OXIDADA : EnlatadoItem.BUENA;
+        double pa = 0.25 + 0.15 * k, po = 0.15 + 0.20 * k;
+        byte e = !ei.lata ? EnlatadoItem.BUENA : x < pa ? EnlatadoItem.ABOLLADA : x < pa + po ? EnlatadoItem.OXIDADA : EnlatadoItem.BUENA;
         t.putByte("e", e);
-        double bo = e == EnlatadoItem.ABOLLADA ? 0.08 : e == EnlatadoItem.OXIDADA ? 0.05 : 0.03;
+        double bo = e == EnlatadoItem.ABOLLADA ? 0.08 + 0.17 * k : e == EnlatadoItem.OXIDADA ? 0.05 + 0.15 * k : 0.03 + 0.12 * k;
         if (r.nextDouble() < bo) {
             t.putBoolean("bo", true);
-            // la mitad de las contaminadas del botín ya se notan
-            if (r.nextBoolean()) t.putByte("e", EnlatadoItem.ABOMBADA);
+            // la mitad de las contaminadas del botín ya se notan (más con los días)
+            if (r.nextDouble() < 0.5 + 0.2 * k) t.putByte("e", EnlatadoItem.ABOMBADA);
         }
     }
 

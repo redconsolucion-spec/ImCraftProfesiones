@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class Temas {
 
-    public static final int VERSION = 11;
+    public static final int VERSION = 12;
 
     public static class Tema {
         public String nombre;
@@ -115,6 +115,7 @@ public final class Temas {
         c.put("arcos", new Categoria("Arcos y flechas", "pesca_caza", "minecraft:bow", "minecraft:crossbow", "*:*arrow*"));
         c.put("pan", new Categoria("Pan y repostería", "cocina", "minecraft:bread", "minecraft:cake", "minecraft:cookie", "minecraft:pumpkin_pie"));
         c.put("guisos", new Categoria("Guisos y sopas", "cocina", "*:*stew*", "*:*soup*"));
+        c.put("conservas", new Categoria("Conservas", "cocina", "imcraftprof:lata_llena", "imcraftprof:frasco_lleno"));
         c.put("ladrillos", new Categoria("Ladrillos", "albanileria", "*:*brick*"));
         c.put("vidrio", new Categoria("Vidrio", "albanileria", "*:*glass*", "*:*pane*"));
         c.put("cemento", new Categoria("Cal, cemento y concreto", "albanileria", "imcraftprof:cal_viva", "imcraftprof:cemento", "*:*concrete*"));

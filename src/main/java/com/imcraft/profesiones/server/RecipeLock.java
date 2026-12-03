@@ -141,10 +141,7 @@ public final class RecipeLock {
             var be = com.imcraft.profesiones.block.mesa.MesaBlock.datos(player.level(), mm.pos);
             if (be != null) soldar = Soldar.problema(player, be, stack);
         }
-        if (otraMesa == null && rule == null && impide == null && soldar == null && menu instanceof com.imcraft.profesiones.block.mesa.MesaMenu mm2
-                && mm2.mesa.equals("cocina") && stack.getItem() instanceof com.imcraft.profesiones.item.EnlatadoItem) {
-            soldar = Enlatar.problema(player, mm2.pos); // 5.8: el baño maría necesita fuego cerca
-        }
+
         if (otraMesa == null && rule == null && impide == null && soldar == null && stack.getItem() instanceof com.imcraft.profesiones.item.ChasisItem
                 && !player.getAbilities().instabuild
                 && (SkillData.level(player, "mecanica") < 10 || SkillData.level(player, "herreria") < 10)) {
@@ -154,6 +151,18 @@ public final class RecipeLock {
         if (otraMesa == null && rule == null && impide == null && soldar == null) {
             // No está bloqueada, pero si no sabes bien el tema, avisa (sin quitar el resultado)
             String aviso = Conocimiento.aviso(player, stack);
+            // 5.8.1: sellar sin baño María se puede, pero avisa del riesgo
+            String sinBano = stack.getItem() instanceof com.imcraft.profesiones.item.EnlatadoItem
+                    ? Enlatar.sinBano(player, menu instanceof com.imcraft.profesiones.block.mesa.MesaMenu mm3 ? mm3.pos : player.blockPosition(), grid58) : null;
+            if (sinBano != null) {
+                long now = player.level().getGameTime();
+                Long last = LAST_HINT.get(player.getUUID());
+                if (last == null || now - last >= 10) {
+                    LAST_HINT.put(player.getUUID(), now);
+                    Network.sendTo(player, new LockHintPacket(stack.getHoverName().getString(), sinBano, "Ojo: "));
+                }
+                return;
+            }
             if (aviso != null) {
                 long now = player.level().getGameTime();
                 Long last = LAST_HINT.get(player.getUUID());
@@ -176,8 +185,7 @@ public final class RecipeLock {
             LAST_HINT.put(player.getUUID(), now);
             if (soldar != null) {
                 Network.sendTo(player, new LockHintPacket(stack.getHoverName().getString(), soldar,
-                        stack.getItem() instanceof com.imcraft.profesiones.item.ChasisItem ? "Todavía no: "
-                        : stack.getItem() instanceof com.imcraft.profesiones.item.EnlatadoItem ? "No se puede sellar: " : "No puedes soldar: "));
+                        stack.getItem() instanceof com.imcraft.profesiones.item.ChasisItem ? "Todavía no: " : "No puedes soldar: "));
             } else Network.sendTo(player, otraMesa != null
                     ? new LockHintPacket(nombre, "Se hace en: " + otraMesa.nombre() + ".", "Aquí no se hace: ")
                     : rule != null

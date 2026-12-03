@@ -1,4 +1,4 @@
-"""Recursos de enlatar (5.8): modelos provisionales (texturas vanilla; los gráficos propios van en la entrega de gráficos),
+"""Recursos de enlatar (5.8 y 5.8.1: revista y librito de conservas): modelos provisionales (texturas vanilla; los gráficos propios van en la entrega de gráficos),
 un modelo por estado de la lata o frasco (abollada, abombada/tapa botada, oxidada), recetas e idiomas.
 Uso: python3 tools/enlatar_recursos.py  (desde la raíz del repo; se puede correr varias veces)."""
 import json
@@ -47,6 +47,13 @@ def main():
     for tipo in ("barro", "metal"):
         escribir(f"{MOD}/models/item/molde_lata_{tipo}.json", {"parent": f"imcraftprof:item/molde_placa_{tipo}"})
 
+    # 5.8.1: revista y librito de conservas (de momento con la textura de la revista de cocina y del librito de pan)
+    for nombre, base in (("revista_conservas", "revista_cocina"), ("diy_conservas", "diy_pan")):
+        with open(f"{MOD}/models/item/{base}.json", encoding="utf-8") as f:
+            m = json.load(f)
+        m["textures"] = {"t": f"imcraftprof:item/{base}", "particle": f"imcraftprof:item/{base}"}
+        escribir(f"{MOD}/models/item/{nombre}.json", m)
+
     # recetas
     escribir(f"{REC}/enlatar.json", {"type": "imcraftprof:enlatar", "category": "misc"})
     escribir(f"{REC}/abrir_lata.json", {"type": "imcraftprof:abrir_lata", "category": "misc"})
@@ -64,12 +71,14 @@ def main():
           "item.imcraftprof.lata_abierta": "Lata abierta", "item.imcraftprof.abrelatas": "Abrelatas",
           "item.imcraftprof.frasco_lleno": "Frasco de comida", "item.imcraftprof.frasco_lleno.de": "Frasco de %s",
           "item.imcraftprof.lata_llena": "Lata de comida", "item.imcraftprof.lata_llena.de": "Lata de %s",
-          "item.imcraftprof.molde_lata_barro": "Molde de latas (barro)", "item.imcraftprof.molde_lata_metal": "Molde de latas (metal)"}
+          "item.imcraftprof.molde_lata_barro": "Molde de latas (barro)", "item.imcraftprof.molde_lata_metal": "Molde de latas (metal)",
+          "item.imcraftprof.revista_conservas": "Revista: Conservas caseras", "item.imcraftprof.diy_conservas": "Hágalo usted mismo: Conservas"}
     en = {"item.imcraftprof.frasco": "Glass jar", "item.imcraftprof.lata_vacia": "Empty can",
           "item.imcraftprof.lata_abierta": "Opened can", "item.imcraftprof.abrelatas": "Can opener",
           "item.imcraftprof.frasco_lleno": "Jar of food", "item.imcraftprof.frasco_lleno.de": "Jar of %s",
           "item.imcraftprof.lata_llena": "Can of food", "item.imcraftprof.lata_llena.de": "Can of %s",
-          "item.imcraftprof.molde_lata_barro": "Can mold (clay)", "item.imcraftprof.molde_lata_metal": "Can mold (metal)"}
+          "item.imcraftprof.molde_lata_barro": "Can mold (clay)", "item.imcraftprof.molde_lata_metal": "Can mold (metal)",
+          "item.imcraftprof.revista_conservas": "Magazine: Home canning", "item.imcraftprof.diy_conservas": "Do it yourself: Canning"}
     for archivo, nuevos in (("es_mx.json", es), ("es_es.json", es), ("en_us.json", en)):
         ruta = f"{MOD}/lang/{archivo}"
         with open(ruta, encoding="utf-8") as f:

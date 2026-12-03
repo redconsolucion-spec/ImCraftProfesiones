@@ -510,5 +510,7 @@
  "item.imcraftprof.lata_llena": "Can of food",
  "item.imcraftprof.lata_llena.de": "Can of %s",
  "item.imcraftprof.molde_lata_barro": "Can mold (clay)",
- "item.imcraftprof.molde_lata_metal": "Can mold (metal)"
+ "item.imcraftprof.molde_lata_metal": "Can mold (metal)",
+ "item.imcraftprof.revista_conservas": "Magazine: Home canning",
+ "item.imcraftprof.diy_conservas": "Do it yourself: Canning"
 }

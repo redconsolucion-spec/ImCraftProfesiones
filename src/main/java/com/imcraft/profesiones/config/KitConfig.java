@@ -386,6 +386,10 @@ public final class KitConfig {
         public int comida_ahumado_ticks = 18000;
         /** 5.8: enlatar. Botulismo aunque te salga bien (además de la falla de Cocina). */
         public double enlatar_botulismo_base = 0.01;
+        /** 5.8.1: botulismo al sellar sin baño María (sin agua o sin fuego cerca), además de la falla. */
+        public double enlatar_sin_bano_riesgo = 0.35;
+        /** 5.8.1: días del mundo hasta que las latas del botín salen lo peor posible (más abolladas, oxidadas, viejas y contaminadas). */
+        public int enlatar_botin_dias_peor = 60;
         /** De las contaminadas, cuántas se notan después (lata abombada, tapa botada) entre 1 y 4 días. */
         public double enlatar_botulismo_aviso = 0.5;
         /** Cuánto dura el botulismo (24000 = 1 día). */

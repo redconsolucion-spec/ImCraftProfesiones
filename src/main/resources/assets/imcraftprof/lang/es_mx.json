@@ -510,5 +510,7 @@
  "item.imcraftprof.lata_llena": "Lata de comida",
  "item.imcraftprof.lata_llena.de": "Lata de %s",
  "item.imcraftprof.molde_lata_barro": "Molde de latas (barro)",
- "item.imcraftprof.molde_lata_metal": "Molde de latas (metal)"
+ "item.imcraftprof.molde_lata_metal": "Molde de latas (metal)",
+ "item.imcraftprof.revista_conservas": "Revista: Conservas caseras",
+ "item.imcraftprof.diy_conservas": "Hágalo usted mismo: Conservas"
 }

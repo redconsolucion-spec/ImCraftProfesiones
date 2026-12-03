@@ -68,6 +68,7 @@ public class MagazineItem extends Item {
             player.sendSystemMessage(Component.literal("Aprendiste las recetas de ").withStyle(ChatFormatting.GRAY)
                     .append(Component.literal(magazine.name()).withStyle(ChatFormatting.GOLD))
                     .append(Component.literal(": " + magazine.desc()).withStyle(ChatFormatting.GREEN)));
+            if (magazine.id().equals(com.imcraft.profesiones.server.Enlatar.REVISTA)) com.imcraft.profesiones.server.Enlatar.ensenar(player, true);
             if (KitConfig.settings().revistas_se_gastan && !player.getAbilities().instabuild) {
                 stack.shrink(1);
             }

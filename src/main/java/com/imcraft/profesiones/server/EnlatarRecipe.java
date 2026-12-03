@@ -21,8 +21,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 5.8: enlatar (mesa de cocina, con fuego cerca: lo revisa RecipeLock). Frasco o lata vacía + 1 a 4 de la misma comida
- * + cubeta de agua → frasco o lata con la comida (la cubeta regresa vacía). La edad, la falla y el botulismo se ponen
+ * 5.8: enlatar (mesa de cocina). Frasco o lata vacía + 1 a 4 de la misma comida (+ cubeta de agua y fuego cerca = baño María;
+ * sin eso se sella igual, con mucho más riesgo) → frasco o lata con la comida (la cubeta regresa vacía). La edad, la falla y el botulismo se ponen
  * al sacarlo ({@link Enlatar#alFabricar}).
  */
 public class EnlatarRecipe extends CustomRecipe {
@@ -43,7 +43,7 @@ public class EnlatarRecipe extends CustomRecipe {
             else if (enlatable(st) && (comida.isEmpty() || st.is(comida.get(0).getItem())) && comida.size() < 4) comida.add(st);
             else return null;
         }
-        if (envase.isEmpty() || agua.isEmpty() || comida.isEmpty()) return null;
+        if (envase.isEmpty() || comida.isEmpty()) return null; // 5.8.1: sin agua se sella sin baño María (más riesgo)
         List<ItemStack> l = new ArrayList<>(List.of(envase, agua));
         l.addAll(comida);
         return l;
@@ -86,7 +86,7 @@ public class EnlatarRecipe extends CustomRecipe {
 
     @Override
     public boolean canCraftInDimensions(int w, int h) {
-        return w * h >= 3;
+        return w * h >= 2;
     }
 
     @Override

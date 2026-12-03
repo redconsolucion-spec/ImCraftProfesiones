@@ -115,7 +115,7 @@ public final class ModLoot {
             mas("sala", d(P + "vhs_" + t, 1));
             mas("recamara", d(P + "vhs_" + t, 1));
         }
-        String[] cats = {"abono", "tintes", "carbon_vegetal", "refuerzos_auto", "motores", "rieles", "diamante_netherita", "armaduras", "herramientas_metal", "cubetas", "municion", "armas_fuego", "tallado", "muebles", "puertas", "barcos", "escaleras", "cajas", "cuero", "telas", "pesca", "arcos", "pan", "guisos", "ladrillos", "vidrio", "cemento", "hornos", "jabon", "etanol", "pociones", "polvora", "dinamita", "cohetes", "redstone", "pistones", "vendas", "medicamentos", "piedra"};
+        String[] cats = {"abono", "tintes", "carbon_vegetal", "refuerzos_auto", "motores", "rieles", "diamante_netherita", "armaduras", "herramientas_metal", "cubetas", "municion", "armas_fuego", "tallado", "muebles", "puertas", "barcos", "escaleras", "cajas", "cuero", "telas", "pesca", "arcos", "pan", "guisos", "conservas", "ladrillos", "vidrio", "cemento", "hornos", "jabon", "etanol", "pociones", "polvora", "dinamita", "cohetes", "redstone", "pistones", "vendas", "medicamentos", "piedra"};
         for (String c : cats) {
             for (String tabla : new String[]{"sala", "recamara", "bodega", "cochera", "libros", "biblioteca", "oficina"})
                 mas(tabla, d(P + "diy_" + c, 1));
@@ -155,6 +155,10 @@ public final class ModLoot {
                 d(P + "lata_vacia", 1, 1, 4));
         mas("edificio/supermercado", d(P + "lata_llena", 6, 1, 4), d(P + "abrelatas", 2), d(P + "frasco", 2, 1, 4));
         mas("bodega", d(P + "lata_llena", 2, 1, 3), d(P + "frasco_lleno", 2, 1, 3));
+        // 5.8.1: revista y librito de conservas
+        mas("cocina", d(P + "revista_conservas", 1), d(P + "diy_conservas", 2));
+        mas("edificio/supermercado", d(P + "revista_conservas", 1));
+        mas("edificio/libreria", d(P + "revista_conservas", 2));
         mas("edificio/hospital", d(P + "tanque_oxigeno", 2));
         mas("edificio/gasolinera", d(P + "tanque_gas", 3), d(P + "mejora_quemador_gas", 1));
         mas("edificio/policia_armeria", d(P + "mejora_bascula_polvora", 1), d(P + "mejora_prensa_progresiva", 1));

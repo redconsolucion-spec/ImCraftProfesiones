@@ -68,6 +68,7 @@ public class LibritoItem extends Item {
             level.playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.4F, 1.6F);
             p.sendSystemMessage(Component.literal("Leíste cómo se hace: " + nombreCat()
                     + ". En la práctica todavía te va a salir mal seguido.").withStyle(ChatFormatting.GREEN));
+            if (cat.equals(com.imcraft.profesiones.server.Enlatar.CATEGORIA)) com.imcraft.profesiones.server.Enlatar.ensenar(p, false);
         }
         return st;
     }

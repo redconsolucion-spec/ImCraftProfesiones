@@ -216,7 +216,8 @@ public final class Conocimiento {
         return falla(p, tema, teoria(p, tema));
     }
 
-    private static double falla(Player p, String tema, int teoriaUsada) {
+    /** Falla con una teoría dada (5.8.1: enlatar usa la de su revista o librito). */
+    public static double falla(Player p, String tema, int teoriaUsada) {
         Temas.Data d = Temas.get();
         if (!d.activo || p.getAbilities().instabuild) return 0;
         Temas.Tema t = Temas.tema(tema);
