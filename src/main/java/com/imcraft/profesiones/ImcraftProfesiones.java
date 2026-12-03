@@ -73,6 +73,7 @@ public class ImcraftProfesiones {
             event.accept(ModItems.CULATA);
             event.accept(ModItems.TENDON);
             event.accept(ModItems.COMIDA_PODRIDA);
+            event.accept(ModItems.BASCULA);
             event.accept(ModItems.VARA);
             event.accept(ModItems.ACOLCHADO);
             event.accept(ModItems.MANGO_HUESO);

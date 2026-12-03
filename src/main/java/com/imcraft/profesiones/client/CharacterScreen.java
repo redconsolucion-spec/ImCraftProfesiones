@@ -157,6 +157,15 @@ public class CharacterScreen extends Screen {
             g.drawString(this.font, line, x, y, 0xFFFFFFFF);
             y += 10;
         }
+        int pr = ClientCache.pesoRango;
+        if (pr >= 0 && pr < com.imcraft.profesiones.server.Peso.RANGOS.length) {
+            ChatFormatting pc = pr == com.imcraft.profesiones.server.Peso.NORMAL ? ChatFormatting.GREEN
+                    : pr == com.imcraft.profesiones.server.Peso.DESNUTRIDO || pr == com.imcraft.profesiones.server.Peso.OBESO ? ChatFormatting.RED : ChatFormatting.GOLD;
+            String flecha = ClientCache.pesoTendencia > 0 ? " ↑" : ClientCache.pesoTendencia < 0 ? " ↓" : "";
+            g.drawString(this.font, Component.literal("Peso: ").withStyle(ChatFormatting.GRAY)
+                    .append(Component.literal(com.imcraft.profesiones.server.Peso.RANGOS[pr] + flecha).withStyle(pc)), x, y, 0xFFFFFFFF);
+            y += 10;
+        }
 
         y += 4;
         int colW = (w - 8) / 2;

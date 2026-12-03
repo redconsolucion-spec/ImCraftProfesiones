@@ -303,6 +303,7 @@ public final class PlayerData {
         }
         write(p, true, professionId, traitIds);
         SurvivalStats.start(p);
+        Peso.inicio(p);
         if (spawn != null && !spawn.isEmpty()) com.imcraft.profesiones.world.SpawnManager.send(p, spawn);
         SkillData.setStarting(p, professionId);
         learnMagazines(p, KitConfig.kit(professionId).revistas);

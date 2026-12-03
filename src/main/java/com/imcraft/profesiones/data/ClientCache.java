@@ -11,6 +11,8 @@ import java.util.List;
 public final class ClientCache {
 
     public static volatile boolean chosen = false;
+    /** 5.4: rango de peso (-1 = sin dato) y tendencia (-1, 0, 1). */
+    public static volatile int pesoRango = -1, pesoTendencia = 0;
     public static volatile String profession = "";
     public static volatile List<String> traits = new ArrayList<>();
     public static volatile List<String> books = new ArrayList<>();

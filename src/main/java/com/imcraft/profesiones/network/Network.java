@@ -43,6 +43,11 @@ public final class Network {
                 .decoder(SaludPacket::new)
                 .consumerMainThread(SaludPacket::handle)
                 .add();
+        CHANNEL.messageBuilder(PesoPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(PesoPacket::encode)
+                .decoder(PesoPacket::new)
+                .consumerMainThread(PesoPacket::handle)
+                .add();
         CHANNEL.messageBuilder(RefuerzosPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
                 .encoder(RefuerzosPacket::encode)
                 .decoder(RefuerzosPacket::new)

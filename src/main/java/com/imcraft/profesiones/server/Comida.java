@@ -81,7 +81,7 @@ public final class Comida {
     private static final net.minecraft.tags.TagKey<Item> PESCADO_CRUDO = ItemTags.create(new ResourceLocation("forge", "raw_fishes"));
     private static final net.minecraft.tags.TagKey<Item> VERDURAS = ItemTags.create(new ResourceLocation("forge", "vegetables"));
 
-    private record Info(int vida, boolean carne) {}
+    private record Info(int vida, boolean carne, String grupo) {}
 
     private static final Map<Item, Info> INFO = new ConcurrentHashMap<>();
     private static final Map<Block, Byte> BLOQUES = new ConcurrentHashMap<>();
@@ -138,6 +138,22 @@ public final class Comida {
         ABIERTO.remove(e.getEntity().getUUID());
     }
 
+    /** Grupo de la comida (carne, pescado, guiso, pan, dulce, fruta, verdura, otro), para las calorías y macros del peso. */
+    public static String grupo(ServerLevel lvl, ItemStack st) {
+        return info(lvl, st).grupo;
+    }
+
+    /** Qué parte de lo que llena se pierde por estar pasada o descongelada (sin efectos). */
+    public static double penalizacion(ItemStack st, long ahora) {
+        CompoundTag t = st.getTagElement(TAG);
+        if (t == null || !activa()) return 0;
+        KitConfig.Ajustes a = KitConfig.settings();
+        double f = fraccion(st, ahora);
+        boolean pasada = f >= a.comida_pasada_desde;
+        return Math.min(0.9, Math.max(0, t.getByte("d") - 1) * a.comida_descongelada_llena_menos + t.getDouble("n")
+                + (pasada ? a.comida_pasada_llena_menos : 0));
+    }
+
     /** Comer: lo pasado llena menos y puede intoxicar; lo descongelado perdió nutrientes. */
     @SubscribeEvent
     public static void onComer(LivingEntityUseItemEvent.Finish e) {
@@ -149,10 +165,8 @@ public final class Comida {
         double f = fraccion(st, p.level().getGameTime());
         if (f < 0) return;
         boolean pasada = f >= a.comida_pasada_desde;
-        int desc = t.getByte("d");
         // la primera descongelada no quita nada; desde la segunda, cada una le quita nutrientes
-        double pen = Math.min(0.9, Math.max(0, desc - 1) * a.comida_descongelada_llena_menos + t.getDouble("n")
-                + (pasada ? a.comida_pasada_llena_menos : 0));
+        double pen = penalizacion(st, p.level().getGameTime());
         FoodProperties fp = st.getFoodProperties(p);
         if (fp != null && pen > 0) {
             FoodData fd = p.getFoodData();
@@ -612,6 +626,11 @@ public final class Comida {
         FoodProperties fp = st.getFoodProperties(null);
         boolean pescado = st.is(ItemTags.FISHES) || PESCADO.matcher(path).find();
         boolean carne = !pescado && ((fp != null && fp.isMeat()) || CARNE.matcher(path).find());
+        String grupo = pescado ? "pescado" : carne ? "carne"
+                : (st.getItem() instanceof BowlFoodItem || st.getItem() instanceof SuspiciousStewItem || GUISO.matcher(path).find()) ? "guiso"
+                : PAN.matcher(path).find() ? "pan" : DULCE.matcher(path).find() ? "dulce"
+                : (st.is(FRUTAS) || FRUTA.matcher(path).find()) ? "fruta"
+                : (st.is(VERDURAS) || VERDURA.matcher(path).find()) ? "verdura" : "otro";
         if (a.comida_dias_excepciones != null) {
             for (String r : a.comida_dias_excepciones) {
                 int k = r.lastIndexOf('=');
@@ -620,9 +639,9 @@ public final class Comida {
                 boolean ok = pat.startsWith("#") ? st.is(ItemTags.create(new ResourceLocation(pat.substring(1)))) : coincide(full, pat);
                 if (!ok) continue;
                 try {
-                    return new Info((int) Math.round(Double.parseDouble(r.substring(k + 1).trim()) * DIA), pescado || carne);
+                    return new Info((int) Math.round(Double.parseDouble(r.substring(k + 1).trim()) * DIA), pescado || carne, grupo);
                 } catch (NumberFormatException ex) {
-                    return new Info(0, false);
+                    return new Info(0, false, grupo);
                 }
             }
         }
@@ -644,7 +663,7 @@ public final class Comida {
         } else {
             dias = a.comida_dias_otro;
         }
-        return new Info((int) Math.round(dias * DIA), pescado || carne);
+        return new Info((int) Math.round(dias * DIA), pescado || carne, grupo);
     }
 
     /** ¿Se puede cocinar en el horno y sale comida? (así se sabe que está cruda, para cualquier mod). */

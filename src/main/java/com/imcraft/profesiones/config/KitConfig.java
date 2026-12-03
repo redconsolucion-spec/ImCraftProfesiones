@@ -392,6 +392,27 @@ public final class KitConfig {
         public List<String> comida_bloques_refri = new ArrayList<>(List.of(".*:.*(fridge|refri|nevera).*"));
         public List<String> comida_bloques_hielera = new ArrayList<>(List.of(".*:.*_cooler", ".*:.*hielera.*", ".*:.*icebox.*"));
 
+        /** 5.4: peso corporal (calorías y macros de lo que comes contra lo que gastas). */
+        public boolean peso_activo = true;
+        /** Peso con el que empieza un personaje nuevo: al azar entre estos dos (kg). */
+        public double peso_inicial_min = 68;
+        public double peso_inicial_max = 82;
+        /** Calorías por punto de hambre que llena la comida (y por cada 4 de cansancio vanilla que se gastan). */
+        public double peso_kcal_por_punto = 100;
+        /** Calorías que hacen falta para subir o bajar 1 kg. */
+        public double peso_kcal_por_kg = 7700;
+        /** Hambre en reposo (cansancio vanilla por tick, aunque no hagas nada). 0 = como vanilla. */
+        public double peso_hambre_basal = 0.0015;
+        /** Con hambre (barra en 6 o menos) lo que gastas sale del cuerpo; con la barra vacía, el doble. */
+        public int peso_hambre_desde = 6;
+        /** Rangos (kg). */
+        public double peso_desnutrido = 55;
+        public double peso_bajo = 65;
+        public double peso_sobrepeso = 85;
+        public double peso_obeso = 100;
+        /** Comer siempre lo mismo: desde la 3.ª vez en las últimas 10 comidas llena 15 % menos por vez (máx. 60 %). */
+        public boolean peso_cansancio_comida = true;
+
         /** Vehículos abandonados (Vehicle Restored) en calles, gasolineras, cocheras, granjas y retenes. */
         public boolean vehiculos_abandonados = true;
         /** Probabilidad de que un tramo de calle tenga un vehículo (0 a 1). */
