@@ -3,6 +3,7 @@ package com.imcraft.profesiones.item;
 import com.imcraft.profesiones.config.KitConfig;
 import com.imcraft.profesiones.data.Padecimientos;
 import com.imcraft.profesiones.data.Skills;
+import com.imcraft.profesiones.server.Leyenda;
 import com.imcraft.profesiones.server.PlayerData;
 import com.imcraft.profesiones.server.Salud;
 import com.imcraft.profesiones.server.SkillData;
@@ -33,7 +34,7 @@ import java.util.Map;
 /**
  * Diario de supervivencia (como Skill Recovery Journal de PZ).
  * Clic derecho (3 s): anotar tu progreso. Shift + clic derecho (3 s): leerlo y recuperarlo tras morir.
- * Solo su dueño lo puede usar.
+ * Solo su dueño lo puede usar; el de una leyenda lo puede leer cualquiera (4.22.1: da título, no experiencia).
  */
 public class JournalItem extends Item {
 
@@ -48,23 +49,32 @@ public class JournalItem extends Item {
     }
 
     @Nullable
-    private static String ownerProblem(ItemStack stack, Player player) {
+    private static String ownerProblem(ItemStack stack, Player player, boolean leer) {
         CompoundTag d = stack.getTagElement("imcraft_diario");
         if (d == null || !d.hasUUID("Owner")) return null;
         if (d.getUUID("Owner").equals(player.getUUID())) return null;
-        return "Este diario es de " + d.getString("OwnerName") + ".";
+        boolean leyenda = Leyenda.esDiarioDeLeyenda(d);
+        if (leyenda && leer) return null;
+        return "Este diario es de " + d.getString("OwnerName") + "." + (leyenda ? " (Shift + clic derecho para leerlo.)" : "");
+    }
+
+    private static boolean ajeno(ItemStack stack, Player player) {
+        CompoundTag d = stack.getTagElement("imcraft_diario");
+        return d != null && d.hasUUID("Owner") && !d.getUUID("Owner").equals(player.getUUID());
     }
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        String problem = ownerProblem(stack, player);
+        String problem = ownerProblem(stack, player, player.isShiftKeyDown());
         if (problem != null) {
             if (!level.isClientSide) player.displayClientMessage(Component.literal(problem).withStyle(ChatFormatting.YELLOW), true);
             return InteractionResultHolder.fail(stack);
         }
         if (!level.isClientSide) {
-            player.displayClientMessage(Component.literal(player.isShiftKeyDown() ? "Leyendo tu diario..." : "Escribiendo en tu diario...")
+            player.displayClientMessage(Component.literal(ajeno(stack, player)
+                            ? "Leyendo el diario de " + stack.getTagElement("imcraft_diario").getString("OwnerName") + "..."
+                            : player.isShiftKeyDown() ? "Leyendo tu diario..." : "Escribiendo en tu diario...")
                     .withStyle(ChatFormatting.GRAY), true);
         }
         level.playSound(player, player.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0F, 1.0F);
@@ -84,7 +94,7 @@ public class JournalItem extends Item {
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-        if (level.isClientSide || !(entity instanceof ServerPlayer player) || ownerProblem(stack, player) != null) {
+        if (level.isClientSide || !(entity instanceof ServerPlayer player) || ownerProblem(stack, player, player.isShiftKeyDown()) != null) {
             return stack;
         }
         if (player.isShiftKeyDown()) read(stack, player);
@@ -147,6 +157,7 @@ public class JournalItem extends Item {
             if (!mags.contains(StringTag.valueOf(m))) mags.add(StringTag.valueOf(m));
         }
         d.put("Revistas", mags);
+        Leyenda.anotarEnDiario(player, d);
 
         // Escribir enfermo: las hojas quedan mal y algunos padecimientos estropean hojas viejas
         String peor = Salud.peorParaEscribir(player);
@@ -199,10 +210,15 @@ public class JournalItem extends Item {
                     .withStyle(ChatFormatting.YELLOW), true);
             return;
         }
+        if (ajeno(stack, player)) {
+            Leyenda.leerDiario(player, d); // diario de una leyenda: título, nada de experiencia
+            return;
+        }
         if (!PlayerData.hasChosen(player)) {
             player.displayClientMessage(Component.literal("Primero elige tu profesión.").withStyle(ChatFormatting.YELLOW), true);
             return;
         }
+        Leyenda.leerDiario(player, d); // el descendiente de una leyenda muerta: «Sucesor»
         Map<String, Double> xp = new HashMap<>(SkillData.xpMap(player));
         CompoundTag rec = recuperable(d);
         int recovered = 0;
@@ -251,7 +267,18 @@ public class JournalItem extends Item {
         if (d == null || !d.hasUUID("Owner")) {
             tooltip.add(Component.literal("En blanco").withStyle(ChatFormatting.DARK_GRAY));
         } else {
-            tooltip.add(Component.literal("Diario de " + d.getString("OwnerName")).withStyle(ChatFormatting.GOLD));
+            boolean leyenda = Leyenda.esDiarioDeLeyenda(d);
+            tooltip.add(Component.literal((leyenda ? "Diario de la leyenda " : "Diario de ") + d.getString("OwnerName"))
+                    .withStyle(ChatFormatting.GOLD));
+            if (leyenda) {
+                java.util.List<String> habs = new java.util.ArrayList<>();
+                for (Tag x : d.getList("Leyenda", Tag.TAG_COMPOUND)) {
+                    String h = ((CompoundTag) x).getString("habilidad");
+                    if (Skills.get(h) != null && !habs.contains(h)) habs.add(h);
+                }
+                for (String h : habs) tooltip.add(Component.literal("  Leyenda " + Leyenda.de(h)).withStyle(ChatFormatting.YELLOW));
+                tooltip.add(Component.literal("  Cualquiera lo puede leer").withStyle(ChatFormatting.DARK_GRAY));
+            }
             CompoundTag skills = d.getCompound("Skills");
             for (var skill : Skills.SKILLS) {
                 if (skills.contains(skill.id())) {

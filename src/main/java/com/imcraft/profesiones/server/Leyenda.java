@@ -198,10 +198,13 @@ public final class Leyenda {
 
     // ------------------------------------------------------------------ títulos
 
-    /** Título del jugador (null si no tiene). En 4.22.1 se suman discípulo y sucesor. */
+    /** Título del jugador (null si no tiene): la leyenda manda; si no, sucesor o discípulo. */
     public static MutableComponent titulo(ServerPlayer p) {
         List<String> suyas = habilidadesDe(p);
-        if (suyas.isEmpty()) return null;
+        if (suyas.isEmpty()) {
+            String a = tituloAprendiz(p);
+            return a == null ? null : Component.literal("[" + a + "]").withStyle(ChatFormatting.YELLOW);
+        }
         StringBuilder sb = new StringBuilder("Leyenda ");
         for (int i = 0; i < suyas.size(); i++) {
             if (i > 0) sb.append(i == suyas.size() - 1 ? " y " : ", ");
@@ -239,6 +242,124 @@ public final class Leyenda {
     @SubscribeEvent
     public static void onReaparecer(PlayerEvent.PlayerRespawnEvent e) {
         if (e.getEntity() instanceof ServerPlayer p) refrescarNombre(p);
+    }
+
+    // ------------------------------------------------------------------ diario de la leyenda (4.22.1)
+
+    /** Al escribir: la leyenda deja en el diario de qué es leyenda (se suma; no se borra lo de reinados anteriores). */
+    public static void anotarEnDiario(ServerPlayer p, CompoundTag diario) {
+        Data d = data(p);
+        if (d == null) return;
+        ListTag l = diario.getList("Leyenda", Tag.TAG_COMPOUND);
+        for (String h : habilidadesDe(p)) {
+            long desde = d.vivas.get(h).getLong("desde");
+            boolean ya = false;
+            for (Tag x : l) {
+                CompoundTag c = (CompoundTag) x;
+                if (c.getString("habilidad").equals(h) && c.getLong("desde") == desde) ya = true;
+            }
+            if (ya) continue;
+            CompoundTag c = new CompoundTag();
+            c.putString("habilidad", h);
+            c.putLong("desde", desde);
+            l.add(c);
+        }
+        if (!l.isEmpty()) diario.put("Leyenda", l);
+    }
+
+    /** ¿Es el diario de una leyenda? (también lo usa el cliente para dejarlo leer). */
+    public static boolean esDiarioDeLeyenda(CompoundTag diario) {
+        return diario != null && !diario.getList("Leyenda", Tag.TAG_COMPOUND).isEmpty();
+    }
+
+    /** ¿Sigue viva la leyenda de ese reinado? */
+    private static boolean vive(Data d, String habilidad, UUID dueno, long desde) {
+        CompoundTag c = d.vivas.get(habilidad);
+        return c != null && c.hasUUID("uuid") && c.getUUID("uuid").equals(dueno) && c.getLong("desde") == desde;
+    }
+
+    /**
+     * Al leer el diario de una leyenda: no da su experiencia; da el título. El dueño, ya en otra vida (la leyenda murió),
+     * es su descendiente: «Sucesor». Cualquier otro: «Discípulo» (viva o muerta). Una vez por diario por jugador.
+     * Devuelve true si el lector no es el dueño (entonces no se recupera nada más).
+     */
+    public static boolean leerDiario(ServerPlayer lector, CompoundTag diario) {
+        Data d = data(lector);
+        if (d == null || !esDiarioDeLeyenda(diario) || !diario.hasUUID("Owner")) return false;
+        UUID dueno = diario.getUUID("Owner");
+        String nombre = diario.getString("OwnerName");
+        boolean esDueno = dueno.equals(lector.getUUID());
+        ListTag lectores = diario.getList("Lectores", Tag.TAG_STRING);
+        net.minecraft.nbt.StringTag yo = net.minecraft.nbt.StringTag.valueOf(lector.getUUID().toString());
+        if (lectores.contains(yo)) {
+            if (!esDueno) lector.displayClientMessage(Component.literal("Ya leíste el diario de " + nombre
+                    + ". Lo que había que aprender ya lo aprendiste.").withStyle(ChatFormatting.GRAY), true);
+            return !esDueno;
+        }
+        List<String> sucesor = new ArrayList<>(), discipulo = new ArrayList<>();
+        for (Tag x : diario.getList("Leyenda", Tag.TAG_COMPOUND)) {
+            CompoundTag c = (CompoundTag) x;
+            String h = c.getString("habilidad");
+            if (Skills.get(h) == null) continue;
+            boolean vive = vive(d, h, dueno, c.getLong("desde"));
+            if (esDueno) {
+                if (!vive && !sucesor.contains(h)) sucesor.add(h);
+            } else if (!discipulo.contains(h)) {
+                discipulo.add(h);
+            }
+        }
+        if (sucesor.isEmpty() && discipulo.isEmpty()) return !esDueno; // el dueño, aún leyenda: solo lo de siempre
+        lectores.add(yo);
+        diario.put("Lectores", lectores);
+        for (String h : sucesor) darTitulo(lector, "sucesor", h, nombre);
+        for (String h : discipulo) darTitulo(lector, "discipulo", h, nombre);
+        lector.level().playSound(null, lector.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.7F, 1.2F);
+        refrescarNombre(lector);
+        return !esDueno;
+    }
+
+    private static void darTitulo(ServerPlayer p, String tipo, String habilidad, String leyenda) {
+        CompoundTag root = PlayerData.root(p);
+        ListTag l = root.getList("titulos", Tag.TAG_COMPOUND);
+        for (Tag x : l) {
+            CompoundTag c = (CompoundTag) x;
+            if (c.getString("tipo").equals(tipo) && c.getString("habilidad").equals(habilidad) && c.getString("leyenda").equals(leyenda)) return;
+        }
+        CompoundTag c = new CompoundTag();
+        c.putString("tipo", tipo);
+        c.putString("habilidad", habilidad);
+        c.putString("leyenda", leyenda);
+        l.add(c);
+        root.put("titulos", l);
+        PlayerData.saveRoot(p, root);
+        boolean suc = tipo.equals("sucesor");
+        String hab = Skills.get(habilidad).name();
+        p.sendSystemMessage(Component.literal(suc
+                ? "Reconoces tu propia letra de otra vida. Ahora eres «Sucesor de " + leyenda + "»: +20 % de experiencia en " + hab + "."
+                : "Las páginas de " + leyenda + " te enseñan a mirar el oficio de otra forma. Ahora eres «Discípulo de " + leyenda
+                        + "»: +10 % de experiencia en " + hab + ".").withStyle(ChatFormatting.GOLD));
+    }
+
+    /** Multiplicador de experiencia por los títulos (el mejor de la habilidad: discípulo ×1.1, sucesor ×1.2). */
+    public static double bono(ServerPlayer p, String habilidad) {
+        double b = 1;
+        for (Tag x : PlayerData.root(p).getList("titulos", Tag.TAG_COMPOUND)) {
+            CompoundTag c = (CompoundTag) x;
+            if (!c.getString("habilidad").equals(habilidad)) continue;
+            b = Math.max(b, c.getString("tipo").equals("sucesor") ? 1.2 : 1.1);
+        }
+        return b;
+    }
+
+    /** Título de discípulo o sucesor para el nombre (el sucesor manda; el más reciente). */
+    private static String tituloAprendiz(ServerPlayer p) {
+        String suc = null, dis = null;
+        for (Tag x : PlayerData.root(p).getList("titulos", Tag.TAG_COMPOUND)) {
+            CompoundTag c = (CompoundTag) x;
+            if (c.getString("tipo").equals("sucesor")) suc = "Sucesor de " + c.getString("leyenda");
+            else dis = "Discípulo de " + c.getString("leyenda");
+        }
+        return suc != null ? suc : dis;
     }
 
     /** Para la pantalla «Mi personaje»: claves «leyenda:<habilidad>» que se mandan solo a la leyenda. */
