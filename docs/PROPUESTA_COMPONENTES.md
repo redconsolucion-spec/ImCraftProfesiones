@@ -6,7 +6,7 @@ Aprobada por el usuario (2-dic-2026). Lo ya hecho (4.21.0 a 4.21.4: componentes,
 
 ## Entregas (estado)
 - ~~1 componentes de metal~~ (4.21.0) · ~~2 tallado~~ (4.21.1) · ~~maestría y rareza~~ (4.21.2) · ~~ligado al alma~~ (4.21.3) · ~~humor de las ligadas~~ (4.21.4)
-- **Siguen:** temperamentos (§8b; plan en ESTADO §6) → Leyenda (§7) → 3 madera y piedra (cabezas talladas y labradas; desactivar recetas vanilla) → 4 modelos 3D (mangos, cabezas, herramientas armadas con override `imcraftprof:mango` 0 vanilla / 1 improvisado / 2 tallado / 3 forrado; ~90 modelos) → 5 armas nuevas (B) → 6 arcos, ballestas, flechas (C) y escudos (D) → 7 armaduras con forro y correas (E), caña, tijeras, encendedor (F) → 8 opcional: afilado y desarmar en el taller.
+- **Siguen:** temperamentos (§8b; plan en ESTADO §6) → Leyenda (§7) → 3 madera y piedra (4.23.0 hecho: madera tallada, pedernal y recetas vanilla desactivadas; falta 4.23.1 piedra labrada) → 4 modelos 3D (mangos, cabezas, herramientas armadas con override `imcraftprof:mango` 0 vanilla / 1 improvisado / 2 tallado / 3 forrado; ~90 modelos) → 5 armas nuevas (B) → 6 arcos, ballestas, flechas (C) y escudos (D) → 7 armaduras con forro y correas (E), caña, tijeras, encendedor (F) → 8 opcional: afilado y desarmar en el taller.
 - **Pendiente de la rareza:** legendario (solo obras bautizadas por una leyenda o temperamentos que despiertan: 3 propiedades mayores + 1 rasgo único), propiedades de arcos (tensión y precisión) y «menos cansancio» en armaduras. Componentes pendientes: mango de hueso (desgaste ×0.9, no se pudre), cuerda de fibra (de pasto o caña; amarre que a veces se zafa; ya contemplada en `Componentes.zafa`), cabeza de piedra labrada (+1 calidad frente al pedernal desbastado).
 
 ## 1. Qué entra bajo esta lógica
