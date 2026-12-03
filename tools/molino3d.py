@@ -37,10 +37,10 @@ def bastidor():
 
 def muelas(estado, labradas=False):
     """Muela de abajo (fija) y de arriba (gira), con una junta entre las dos. Labradas: las estrías se asoman por la junta."""
-    c = octa(8, 8.5, 5.2, 10, 11.8, 'piedra') + octa(8, 8.5, 4.7, 12.2, 14.4, 'piedra')
-    c += octa(8, 8.5, 4.3, 11.8, 12.2, 'grieta')                                         # junta (oscura, adentro)
-    c += [C((7.2, 14.4, 7.7), (8.8, 14.5, 9.3), 'grieta')]                               # ojo de la muela
-    c += [C((7.6, 14.4, 8.1), (8.4, 15.6, 8.9), 'hierro')]                               # eje
+    c = octa(8, 8.5, 5.2, 10, 11.6, 'piedra') + octa(8, 8.5, 4.7, 12.4, 14.6, 'piedra')
+    c += octa(8, 8.5, 4.3, 11.6, 12.4, 'grieta')                                         # junta (oscura, adentro)
+    c += [C((7.2, 14.6, 7.7), (8.8, 14.7, 9.3), 'grieta')]                               # ojo de la muela
+    c += [C((7.6, 14.6, 8.1), (8.4, 15.6, 8.9), 'hierro')]                               # eje
     if labradas:
         # estrías de las caras de molienda: dientes que se ven en la junta, todo alrededor
         r = 4.55
@@ -48,9 +48,9 @@ def muelas(estado, labradas=False):
             t = i * 1.2
             for x0, z0, x1, z1 in ((8 + t - 0.25, 8.5 - r, 8 + t + 0.25, 8.5 - r + 0.6), (8 + t - 0.25, 8.5 + r - 0.6, 8 + t + 0.25, 8.5 + r),
                                    (8 - r, 8.5 + t - 0.25, 8 - r + 0.6, 8.5 + t + 0.25), (8 + r - 0.6, 8.5 + t - 0.25, 8 + r, 8.5 + t + 0.25)):
-                c.append(C((x0, 11.8, z0), (x1, 12.2, z1), 'piedra_filo'))
+                c.append(C((x0, 11.6, z0), (x1, 12.4, z1), 'piedra_filo'))
     if estado == 2:
-        c += [C((9.5, 12.21, 5.6), (9.8, 14.42, 8.0), 'grieta'), C((9.8, 14.42, 5.4), (10.1, 14.5, 9.6), 'grieta')]   # rajada
+        c += [C((9.5, 12.41, 5.6), (9.8, 14.62, 8.0), 'grieta'), C((9.8, 14.62, 5.4), (10.1, 14.7, 9.6), 'grieta')]   # rajada
     return c
 
 
@@ -78,7 +78,7 @@ def suciedad(estado):
          C((4.0, 0.0, 1.0), (8.0, 0.08, 4.0), 'polvo_hueso')]
     if estado == 2:
         c += [C((1.0, 10.0, 5.0), (4.0, 10.1, 11.0), 'polvo_hueso'), C((2.0, 6.6, 0.8), (5.0, 6.7, 4.0), 'polvo_hueso'),
-              C((9.0, 0.0, 5.0), (14.0, 0.1, 10.0), 'polvo_hueso'), C((5.0, 14.4, 6.0), (6.5, 14.5, 7.5), 'polvo_hueso')]
+              C((9.0, 0.0, 5.0), (14.0, 0.1, 10.0), 'polvo_hueso'), C((5.0, 14.6, 6.0), (6.5, 14.7, 7.5), 'polvo_hueso')]
     return c
 
 
@@ -109,25 +109,28 @@ def puesta_criba():
 
 
 def puesta_cuchilla():
-    """Cuchillas raspadoras en V acostada, una a cada lado (>=<): dos hojas que salen de un poste y se juntan en la punta,
-    metida en la junta de las muelas; raspan el hueso pegado a las dos piedras (por eso rinde más). Dibujo del usuario 3-dic."""
+    """Cuchillas raspadoras en V acostada y cerrada (22.5°), una a cada lado (>=<): dos hojas que salen de un poste y se juntan
+    en la orilla de las muelas; solo el filo entra a la junta, sin tocar las piedras, y raspa el hueso pegado a las dos caras.
+    Diseño del usuario 3-dic."""
     c = []
-    L = 2.0 * 2 ** 0.5                                              # largo de cada hoja a 45°
+    d = 2.0                                                         # de la punta al poste (en x)
+    L = d / 0.9239                                                  # largo de cada hoja a 22.5°
     for lado in (-1, 1):
-        tx = 8 + lado * 4.45                                        # punta, dentro de la junta (y = 12)
-        px = tx + lado * 2.0                                        # poste afuera
+        tx = 8 + lado * 4.7                                         # punta: orilla de la muela de arriba, fuera de la de abajo
+        px = tx + lado * d
         org = (tx, 12, 8.5)
         for arriba in (True, False):
             if lado < 0:
-                a0, a1, ang = tx - L, tx, (-45 if arriba else 45)
+                a0, a1, ang = tx - L, tx, (-22.5 if arriba else 22.5)
             else:
-                a0, a1, ang = tx, tx + L, (45 if arriba else -45)
-            c.append(C((a0, 11.85, 7.0), (a1, 12.15, 10.0), 'hierro', ('z', ang, org)))
-        c += [C((tx - 0.3, 11.8, 7.0), (tx + 0.3, 12.2, 10.0), 'hierro_filo')]                # punta con filo
-        c += [C((px - 0.35, 10.0, 7.8), (px + 0.35, 14.4, 9.2), 'hierro'),                     # poste
+                a0, a1, ang = tx, tx + L, (22.5 if arriba else -22.5)
+            c.append(C((a0, 11.9, 7.2), (a1, 12.1, 9.8), 'hierro', ('z', ang, org)))
+        f0, f1 = (tx - 0.2, tx + 1.1) if lado < 0 else (tx - 1.1, tx + 0.2)
+        c += [C((f0, 11.9, 7.2), (f1, 12.1, 9.8), 'hierro_filo')]                             # filo: entra a la junta
+        c += [C((px - 0.35, 10.0, 7.8), (px + 0.35, 13.2, 9.2), 'hierro'),                     # poste
               C((px - 0.8, 10.0, 7.4), (px + 0.8, 10.4, 9.6), 'hierro'),                       # pie atornillado
               C((px - 0.6, 10.4, 7.6), (px - 0.2, 10.55, 8.0), 'laton'), C((px + 0.2, 10.4, 9.0), (px + 0.6, 10.55, 9.4), 'laton')]
-    c += [C((1.0, 10.0, 7.0), (2.4, 10.1, 8.0), 'polvo_hueso'), C((13.6, 10.0, 9.0), (15.0, 10.1, 10.0), 'polvo_hueso')]   # raspaduras
+    c += [C((0.8, 10.0, 7.0), (2.2, 10.1, 8.0), 'polvo_hueso'), C((13.8, 10.0, 9.0), (15.2, 10.1, 10.0), 'polvo_hueso')]   # raspaduras
     return c
 
 
