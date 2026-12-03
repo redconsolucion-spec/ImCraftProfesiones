@@ -52,7 +52,8 @@ import java.util.regex.Pattern;
  * <p>
  * NBT {@code imcraft_com}: {@code c} = creación «normalizada» (gameTime, redondeada a {@link #CUBETA} para que se apile),
  * {@code v} = vida en ticks a ritmo normal, {@code m} = ritmo actual (falta = 1), {@code s} = dónde está
- * (falta = ambiente), {@code d} = veces que se ha descongelado, {@code u} = última revisión dentro de un refri/congelador.
+ * (falta = ambiente), {@code d} = veces que se ha descongelado, {@code n} = nutrientes perdidos por sus ingredientes
+ * (platillos), {@code r} = riesgo escondido de intoxicar por ingredientes pasados (platillos), {@code u} = última revisión dentro de un refri/congelador.
  * Edad = (ahora − c) × m; se echa a perder cuando edad ≥ v. Al cambiar de lugar se recalcula {@code c} con el nuevo ritmo.
  * Todo es perezoso: se revisa en el inventario (cada 2 s) y en los contenedores al abrirlos y cerrarlos.
  */
@@ -146,27 +147,28 @@ public final class Comida {
         boolean pasada = f >= a.comida_pasada_desde;
         int desc = t.getByte("d");
         // la primera descongelada no quita nada; desde la segunda, cada una le quita nutrientes
-        double pen = Math.min(0.9, Math.max(0, desc - 1) * a.comida_descongelada_llena_menos + (pasada ? a.comida_pasada_llena_menos : 0));
+        double pen = Math.min(0.9, Math.max(0, desc - 1) * a.comida_descongelada_llena_menos + t.getDouble("n")
+                + (pasada ? a.comida_pasada_llena_menos : 0));
         FoodProperties fp = st.getFoodProperties(p);
         if (fp != null && pen > 0) {
             FoodData fd = p.getFoodData();
             fd.setFoodLevel(Math.max(0, fd.getFoodLevel() - (int) Math.round(fp.getNutrition() * pen)));
             fd.setSaturation((float) Math.max(0, fd.getSaturationLevel() - fp.getNutrition() * fp.getSaturationModifier() * 2F * pen));
         }
-        if (!pasada) return;
-        double prob = a.comida_pasada_intoxicacion * (f >= 1 ? 2.5 : 1);
+        double prob = a.comida_pasada_intoxicacion * ((pasada ? (f >= 1 ? 2.5 : 1) : 0) + t.getDouble("r"));
+        if (prob <= 0) return;
         if (p.getRandom().nextDouble() < prob) {
             Salud.sumar(p, "intoxicacion", f >= 1 ? 2 : 1, true);
             p.addEffect(new MobEffectInstance(MobEffects.HUNGER, 600, 0));
             p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 140, 0, false, false, true));
             p.displayClientMessage(Component.literal("Algo no te cayó bien: la comida estaba pasada.").withStyle(ChatFormatting.RED), true);
-        } else {
+        } else if (pasada) {
             p.displayClientMessage(Component.literal("Sabía raro: estaba pasada.").withStyle(ChatFormatting.GOLD), true);
         }
     }
 
     /**
-     * Al cocinar o fabricar: lo que sale hereda lo pasado de sus ingredientes (el peor) y las veces que se descongelaron.
+     * Horno y fogata (un ingrediente): lo que sale hereda lo pasado y las veces descongelado del peor ingrediente.
      * Si la salida ya traía fecha (pila del horno que crece), se queda la peor de las dos.
      */
     public static void heredar(ServerLevel lvl, ItemStack out, List<ItemStack> fuentes) {
@@ -193,13 +195,46 @@ public final class Comida {
         guardar(t, ahora, Math.min(f, 0.999) * in.vida, AMBIENTE, ritmo(AMBIENTE, d), d);
     }
 
+    /**
+     * Platillos (varios ingredientes): lo pasado es el promedio de sus ingredientes de comida (lo que no es comida no cuenta);
+     * los nutrientes perdidos por descongelar también se promedian ({@code n}); y cada ingrediente que ya estaba pasado
+     * deja un riesgo escondido de intoxicar según cuánto ocupa ({@code r}: 1 por pasado, 2.5 por echado a perder, entre el total).
+     */
+    public static void heredarPlatillo(ServerLevel lvl, ItemStack out, List<ItemStack> fuentes) {
+        if (!activa() || out.isEmpty() || !out.isEdible()) return;
+        KitConfig.Ajustes a = KitConfig.settings();
+        long ahora = lvl.getGameTime();
+        double sf = 0, sn = 0, sr = 0;
+        int cuantos = 0;
+        for (ItemStack in : fuentes) {
+            if (in.isEmpty() || !in.isEdible()) continue;
+            CompoundTag ti = in.getTagElement(TAG);
+            if (ti == null && info(lvl, in).vida <= 0) continue;
+            cuantos++;
+            if (ti == null) continue;
+            double f = Math.max(0, fraccion(in, ahora));
+            sf += Math.min(1, f);
+            sn += Math.max(0, ti.getByte("d") - 1) * a.comida_descongelada_llena_menos + ti.getDouble("n");
+            sr += (f >= 1 ? 2.5 : f >= a.comida_pasada_desde ? 1 : 0) + ti.getDouble("r");
+        }
+        if (cuantos == 0 || (sf <= 0 && sn <= 0 && sr <= 0)) return;
+        Info in = info(lvl, out);
+        if (in.vida <= 0) return;
+        double f = sf / cuantos, n = sn / cuantos, rr = sr / cuantos;
+        CompoundTag t = out.getOrCreateTagElement(TAG);
+        t.putInt("v", in.vida);
+        guardar(t, ahora, Math.min(f, 0.999) * in.vida, AMBIENTE, 1.0, 0);
+        if (n > 0) t.putDouble("n", Math.round(n * 100) / 100.0);
+        if (rr > 0) t.putDouble("r", Math.round(rr * 100) / 100.0);
+    }
+
     /** Mesa de trabajo (y cualquier menú con cuadrícula de fabricar): hereda de los ingredientes, que aún están puestos. */
     public static void alFabricar(ItemStack st, ServerPlayer p) {
         if (!activa() || !st.isEdible() || p.containerMenu == null) return;
         List<ItemStack> fuentes = new ArrayList<>();
         for (net.minecraft.world.inventory.Slot s : p.containerMenu.slots)
             if (s.container instanceof net.minecraft.world.inventory.CraftingContainer && s.hasItem()) fuentes.add(s.getItem());
-        if (!fuentes.isEmpty()) heredar(p.serverLevel(), st, fuentes);
+        if (!fuentes.isEmpty()) heredarPlatillo(p.serverLevel(), st, fuentes);
     }
 
     /** Fogata: lo cocido cae como ítem junto a ella; mientras cae, lo crudo sigue en la fogata. */
