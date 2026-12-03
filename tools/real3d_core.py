@@ -77,6 +77,27 @@ MATERIALES = {
     'cobre': ((190, 112, 70), 'metal', 0.06),
     'pieza': ((228, 228, 228), 'metal', 0.05),
     'pieza_filo': ((250, 250, 250), 'metal', 0.03),
+    # 5.11 lotes 2-4
+    'hojalata': ((206, 210, 214), 'metal', 0.04),
+    'hojalata_oscura': ((150, 154, 160), 'metal', 0.05),
+    'vidrio': ((214, 236, 240), 'vidrio', 0.03),
+    'tapa': ((182, 150, 70), 'metal', 0.05),
+    'papel': ((236, 230, 214), 'liso', 0.04),
+    'et_carne': ((176, 40, 36), 'liso', 0.04), 'et_pescado': ((46, 96, 170), 'liso', 0.04), 'et_guiso': ((214, 122, 40), 'liso', 0.04),
+    'et_fruta': ((228, 196, 50), 'liso', 0.04), 'et_verdura': ((60, 140, 66), 'liso', 0.04), 'et_pan': ((226, 204, 156), 'liso', 0.04),
+    'et_otro': ((232, 232, 228), 'liso', 0.03),
+    'c_carne': ((128, 58, 44), 'piedra', 0.12), 'c_pescado': ((176, 176, 166), 'piedra', 0.10), 'c_guiso': ((120, 80, 42), 'piedra', 0.10),
+    'c_fruta': ((232, 150, 52), 'piedra', 0.10), 'c_verdura': ((82, 150, 60), 'piedra', 0.14), 'c_pan': ((190, 110, 40), 'piedra', 0.08),
+    'c_otro': ((170, 160, 130), 'piedra', 0.10),
+    'blanco': ((240, 240, 236), 'liso', 0.03), 'rojo': ((200, 36, 32), 'liso', 0.03), 'negro': ((30, 30, 32), 'liso', 0.03),
+    'verde': ((70, 150, 60), 'liso', 0.04), 'naranja': ((230, 130, 40), 'liso', 0.04), 'amarillo': ((240, 210, 60), 'liso', 0.04),
+    'cafe': ((120, 70, 36), 'liso', 0.04), 'azul': ((60, 110, 200), 'liso', 0.04),
+    'plastico': ((228, 228, 224), 'liso', 0.03), 'hule': ((44, 44, 48), 'piedra', 0.06),
+    'sal': ((238, 226, 226), 'piedra', 0.08), 'sal_rosa': ((228, 196, 196), 'piedra', 0.10),
+    'tierra': ((92, 64, 40), 'piedra', 0.16), 'composta': ((58, 42, 28), 'piedra', 0.18), 'paja': ((206, 180, 100), 'cuerda', 0.12),
+    'podrido': ((104, 92, 50), 'piedra', 0.16), 'moho': ((120, 160, 90), 'piedra', 0.18), 'moho_blanco': ((210, 214, 200), 'piedra', 0.08),
+    'brasa': ((255, 140, 40), 'piedra', 0.20), 'llama': ((255, 200, 70), 'liso', 0.10), 'hollin': ((40, 36, 34), 'piedra', 0.10),
+    'ladrillo': ((150, 74, 54), 'piedra', 0.12), 'carne_seca': ((120, 50, 38), 'piedra', 0.10),
 }
 
 
@@ -85,8 +106,11 @@ def _ruido(rng, w, h, amp):
 
 
 def pintar(mat, w, h, largo_horizontal, rng):
-    """Imagen w×h de una cara. largo_horizontal: la veta/cepillado corre a lo ancho (True) o a lo alto (False)."""
-    base, tipo, var = MATERIALES[mat]
+    """Imagen w×h de una cara. largo_horizontal: la veta/cepillado corre a lo ancho (True) o a lo alto (False).
+    mat puede ser un nombre de MATERIALES, una tupla (color, tipo, variación) o ('img', imagen PIL) para una cara pintada."""
+    if isinstance(mat, tuple) and mat[0] == 'img':
+        return mat[1].convert('RGBA').resize((w, h), Image.NEAREST)
+    base, tipo, var = MATERIALES[mat] if isinstance(mat, str) else mat
     img = Image.new('RGBA', (w, h))
     px = img.load()
     # Trabajo en coordenadas (s = a lo largo, t = a lo ancho de la veta)
@@ -155,6 +179,14 @@ def pintar(mat, w, h, largo_horizontal, rng):
                 k = (s + t) % paso
                 f = (1.12 if k == 0 else 0.86 if k == paso - 1 else 1) * ruido[t][s]
                 put(s, t, _c(base, f))
+    elif tipo == 'vidrio':
+        for t in range(T):
+            for s in range(L):
+                x, y = (s, t) if largo_horizontal else (t, s)
+                a = 150 if (x == 0 or y == 0 or x == w - 1 or y == h - 1) else 70
+                if (x + y) % 9 == 0: a = 120     # reflejos
+                px[x, y] = (*_c(base, ruido[t][s]), a)
+        return img
     else:
         for t in range(T):
             for s in range(L):
@@ -228,7 +260,7 @@ def construir(cajas, semilla):
     return tex, elems
 
 
-def modelo_json(elems, tex_ref, display, tinte=False):
+def modelo_json(elems, tex_ref, display, tinte=False, translucido=False):
     out = []
     for e in elems:
         el = {'from': e['from'], 'to': e['to'], 'faces': {f: dict({'uv': uv, 'texture': '#t'}, **({'tintindex': 0} if tinte else {})) for f, uv in e['caras'].items()}}
@@ -237,11 +269,12 @@ def modelo_json(elems, tex_ref, display, tinte=False):
             el['rotation'] = {'origin': [round(v, 3) for v in org], 'axis': ax, 'angle': ang}
         out.append(el)
     m = {'textures': {'t': tex_ref, 'particle': tex_ref}, 'elements': out}
+    if translucido: m['render_type'] = 'minecraft:translucent'
     if display: m['display'] = display
     return m
 
 
-def escribir_modelo(nombre, cajas, display, carpeta_tex, carpeta_modelo='item', tinte=False):
+def escribir_modelo(nombre, cajas, display, carpeta_tex, carpeta_modelo='item', tinte=False, translucido=False):
     tex, elems = construir(cajas, nombre)
     d = os.path.join(A, 'textures', 'item', carpeta_tex)
     os.makedirs(d, exist_ok=True)
@@ -250,7 +283,7 @@ def escribir_modelo(nombre, cajas, display, carpeta_tex, carpeta_modelo='item', 
     p = os.path.join(A, 'models', carpeta_modelo, nombre + '.json')
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, 'w', encoding='utf-8') as fh:
-        json.dump(modelo_json(elems, ref, display, tinte), fh, indent=1)
+        json.dump(modelo_json(elems, ref, display, tinte, translucido), fh, indent=1)
 
 
 # ------------------------------------------------------------------ visor
