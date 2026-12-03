@@ -52,7 +52,7 @@ import java.util.regex.Pattern;
  * <p>
  * NBT {@code imcraft_com}: {@code c} = creación «normalizada» (gameTime, redondeada a {@link #CUBETA} para que se apile),
  * {@code v} = vida en ticks a ritmo normal, {@code m} = ritmo actual (falta = 1), {@code s} = dónde está
- * (falta = ambiente), {@code d} = descongelada, {@code u} = última revisión dentro de un refri/congelador.
+ * (falta = ambiente), {@code d} = veces que se ha descongelado, {@code u} = última revisión dentro de un refri/congelador.
  * Edad = (ahora − c) × m; se echa a perder cuando edad ≥ v. Al cambiar de lugar se recalcula {@code c} con el nuevo ritmo.
  * Todo es perezoso: se revisa en el inventario (cada 2 s) y en los contenedores al abrirlos y cerrarlos.
  */
@@ -143,8 +143,10 @@ public final class Comida {
         KitConfig.Ajustes a = KitConfig.settings();
         double f = fraccion(st, p.level().getGameTime());
         if (f < 0) return;
-        boolean pasada = f >= a.comida_pasada_desde, desc = t.getBoolean("d");
-        double pen = Math.min(1, (desc ? a.comida_descongelada_llena_menos : 0) + (pasada ? a.comida_pasada_llena_menos : 0));
+        boolean pasada = f >= a.comida_pasada_desde;
+        int desc = t.getByte("d");
+        // la primera descongelada no quita nada; desde la segunda, cada una le quita nutrientes
+        double pen = Math.min(0.9, Math.max(0, desc - 1) * a.comida_descongelada_llena_menos + (pasada ? a.comida_pasada_llena_menos : 0));
         FoodProperties fp = st.getFoodProperties(p);
         if (fp != null && pen > 0) {
             FoodData fd = p.getFoodData();
@@ -161,6 +163,57 @@ public final class Comida {
         } else {
             p.displayClientMessage(Component.literal("Sabía raro: estaba pasada.").withStyle(ChatFormatting.GOLD), true);
         }
+    }
+
+    /**
+     * Al cocinar o fabricar: lo que sale hereda lo pasado de sus ingredientes (el peor) y las veces que se descongelaron.
+     * Si la salida ya traía fecha (pila del horno que crece), se queda la peor de las dos.
+     */
+    public static void heredar(ServerLevel lvl, ItemStack out, List<ItemStack> fuentes) {
+        if (!activa() || out.isEmpty() || !out.isEdible()) return;
+        long ahora = lvl.getGameTime();
+        double f = 0;
+        int d = 0;
+        for (ItemStack in : fuentes) {
+            CompoundTag ti = in.getTagElement(TAG);
+            if (ti == null) continue;
+            f = Math.max(f, fraccion(in, ahora));
+            d = Math.max(d, ti.getByte("d"));
+        }
+        CompoundTag t = out.getTagElement(TAG);
+        if (t != null) {
+            f = Math.max(f, Math.max(0, fraccion(out, ahora)));
+            d = Math.max(d, t.getByte("d"));
+        }
+        if (f <= 0 && d == 0) return;
+        Info in = info(lvl, out);
+        if (in.vida <= 0) return;
+        t = out.getOrCreateTagElement(TAG);
+        t.putInt("v", in.vida);
+        guardar(t, ahora, Math.min(f, 0.999) * in.vida, AMBIENTE, ritmo(AMBIENTE, d), d);
+    }
+
+    /** Mesa de trabajo (y cualquier menú con cuadrícula de fabricar): hereda de los ingredientes, que aún están puestos. */
+    public static void alFabricar(ItemStack st, ServerPlayer p) {
+        if (!activa() || !st.isEdible() || p.containerMenu == null) return;
+        List<ItemStack> fuentes = new ArrayList<>();
+        for (net.minecraft.world.inventory.Slot s : p.containerMenu.slots)
+            if (s.container instanceof net.minecraft.world.inventory.CraftingContainer && s.hasItem()) fuentes.add(s.getItem());
+        if (!fuentes.isEmpty()) heredar(p.serverLevel(), st, fuentes);
+    }
+
+    /** Fogata: lo cocido cae como ítem junto a ella; mientras cae, lo crudo sigue en la fogata. */
+    @SubscribeEvent
+    public static void onEntidad(net.minecraftforge.event.entity.EntityJoinLevelEvent e) {
+        if (!(e.getLevel() instanceof ServerLevel sl) || !(e.getEntity() instanceof net.minecraft.world.entity.item.ItemEntity ie) || !activa()) return;
+        ItemStack out = ie.getItem();
+        if (!out.isEdible()) return;
+        if (!(sl.getBlockEntity(ie.blockPosition()) instanceof net.minecraft.world.level.block.entity.CampfireBlockEntity cf)) return;
+        List<ItemStack> fuentes = new ArrayList<>();
+        for (ItemStack x : cf.getItems()) if (!x.isEmpty()) fuentes.add(x);
+        if (fuentes.isEmpty()) return;
+        heredar(sl, out, fuentes);
+        ie.setItem(out);
     }
 
     // ------------------------------------------------------------------ contenedores
@@ -228,13 +281,13 @@ public final class Comida {
             if (edad >= in.vida) return podrir(lvl, st, sobras);
             t = st.getOrCreateTagElement(TAG);
             t.putInt("v", in.vida);
-            guardar(t, ahora, edad, nuevo, ritmo(nuevo, false), false);
+            guardar(t, ahora, edad, nuevo, ritmo(nuevo, 0), 0);
             return st;
         }
         int v = t.getInt("v");
         if (v <= 0) return st;
         byte s0 = t.getByte("s");
-        boolean d = t.getBoolean("d");
+        int d = t.getByte("d");
         double m0 = t.contains("m") ? t.getDouble("m") : 1.0;
         long c = t.getLong("c");
         if (s0 == nuevo) {
@@ -245,7 +298,7 @@ public final class Comida {
         long fin = ahora;
         if (corte >= 0 && (s0 == REFRI || s0 == CONGELADOR)) fin = Math.max(corte, t.getLong("u"));
         fin = Math.max(c, Math.min(ahora, fin));
-        boolean d2 = d || (s0 == CONGELADOR && nuevo != CONGELADOR);
+        int d2 = Math.min(100, d + (s0 == CONGELADOR && nuevo != CONGELADOR ? 1 : 0));
         double m1 = ritmo(nuevo, d2);
         double edad = (fin - c) * m0 + (ahora - fin) * m1;
         if (edad >= v) return podrir(lvl, st, sobras);
@@ -253,7 +306,7 @@ public final class Comida {
         return st;
     }
 
-    private static void guardar(CompoundTag t, long ahora, double edad, byte s, double m, boolean d) {
+    private static void guardar(CompoundTag t, long ahora, double edad, byte s, double m, int d) {
         long c = ahora - (long) Math.ceil(edad / m);
         t.putLong("c", Math.floorDiv(c, CUBETA) * CUBETA);
         if (s != AMBIENTE) {
@@ -265,7 +318,7 @@ public final class Comida {
         }
         if (m != 1.0) t.putDouble("m", m);
         else t.remove("m");
-        if (d) t.putBoolean("d", true);
+        if (d > 0) t.putByte("d", (byte) d);
         else t.remove("d");
     }
 
@@ -323,7 +376,7 @@ public final class Comida {
         }
     }
 
-    private static double ritmo(byte s, boolean descongelada) {
+    private static double ritmo(byte s, int descongelada) {
         KitConfig.Ajustes a = KitConfig.settings();
         double m = switch (s) {
             case REFRI -> a.comida_ritmo_refri;
@@ -332,7 +385,7 @@ public final class Comida {
             case FRIO -> a.comida_ritmo_frio;
             default -> 1.0;
         };
-        if (descongelada && s != CONGELADOR) m *= a.comida_ritmo_descongelada;
+        if (descongelada > 0 && s != CONGELADOR) m *= a.comida_ritmo_descongelada;
         return Math.max(1e-4, m);
     }
 
@@ -465,7 +518,11 @@ public final class Comida {
             default -> "";
         };
         out.add(Component.literal(txt).withStyle(col)
-                .append(Component.literal(donde + (t.getBoolean("d") ? " · descongelada" : "")).withStyle(ChatFormatting.GRAY)));
+                .append(Component.literal(donde + descongelada(t.getByte("d"))).withStyle(ChatFormatting.GRAY)));
+    }
+
+    private static String descongelada(int d) {
+        return d <= 0 ? "" : d == 1 ? " · descongelada" : " · descongelada " + d + " veces";
     }
 
     /** La comida echada a perder sirve para la composta. */

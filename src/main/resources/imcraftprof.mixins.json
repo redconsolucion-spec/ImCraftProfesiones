@@ -24,6 +24,7 @@
     "ItemFabricadoMixin",
     "FlechaRecogidaMixin",
     "CanaPicadaMixin",
-    "BallestaCargaMixin"
+    "BallestaCargaMixin",
+    "HornoComidaMixin"
   ]
 }

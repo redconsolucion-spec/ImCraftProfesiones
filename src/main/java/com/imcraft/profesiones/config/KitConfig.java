@@ -383,7 +383,7 @@ public final class KitConfig {
         /** Comer algo pasado: llena menos (fracción que se pierde) y puede intoxicar. */
         public double comida_pasada_llena_menos = 0.3;
         public double comida_pasada_intoxicacion = 0.25;
-        /** Comer algo descongelado: llena menos (pierde nutrientes). */
+        /** Lo que se descongeló 2 veces o más llena menos: esta fracción por cada vez desde la segunda. */
         public double comida_descongelada_llena_menos = 0.25;
         /** La comida del botín ya tiene días (algo puede salir echado a perder). */
         public boolean comida_botin_vieja = true;
