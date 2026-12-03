@@ -46,7 +46,7 @@ public class MangoItem extends Item {
 
     /** "tallado" o "forrado" para los componentes de la herramienta. */
     public String tipoComp() {
-        return tipo.equals("forrado") ? "forrado" : "tallado";
+        return tipo.equals("forrado") ? "forrado" : tipo.equals("hueso") ? "hueso" : "tallado";
     }
 
     @Override
@@ -54,8 +54,10 @@ public class MangoItem extends Item {
         String base = switch (tipo) {
             case "largo" -> "Mango largo tallado";
             case "forrado" -> "Mango tallado y forrado";
+            case "hueso" -> "Mango de hueso"; // 5.2
             default -> "Mango corto tallado";
         };
+        if (tipo.equals("hueso")) return Component.literal(base);
         return Component.literal(base + " de " + Componentes.madera(madera(st)).nombre());
     }
 

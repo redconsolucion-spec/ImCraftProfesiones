@@ -23,6 +23,7 @@
     "ItemStackTemperamentoMixin",
     "ItemFabricadoMixin",
     "FlechaRecogidaMixin",
-    "CanaPicadaMixin"
+    "CanaPicadaMixin",
+    "BallestaCargaMixin"
   ]
 }

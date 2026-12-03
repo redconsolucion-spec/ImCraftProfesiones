@@ -82,11 +82,12 @@ public final class Tiro {
 
     /** Tensión del arco o la ballesta (1 = vanilla). */
     public static double tension(CompoundTag t) {
-        boolean tendon = "tendon".equals(t.getString("cuerda"));
+        String cu = t.getString("cuerda");
+        double tendon = "tendon".equals(cu) ? 1 : 0, fibra = "fibra".equals(cu) ? 1 : 0; // 5.2: cuerda de fibra, más floja
         if ("ballesta".equals(t.getString("tipo")))
-            return TENSION_METAL.getOrDefault(t.getString("metal"), 1.0) * (1 + (cal(t, "calArco") - 2) * 0.05) * (tendon ? 1.05 : 1);
+            return TENSION_METAL.getOrDefault(t.getString("metal"), 1.0) * (1 + (cal(t, "calArco") - 2) * 0.05) * (1 + 0.05 * tendon - 0.05 * fibra);
         if ("arco".equals(t.getString("tipo")))
-            return TENSION_MADERA.getOrDefault(t.getString("madera"), 1.0) * (1 + (cal(t, "cal") - 2) * 0.05) * (tendon ? 1.1 : 1);
+            return TENSION_MADERA.getOrDefault(t.getString("madera"), 1.0) * (1 + (cal(t, "cal") - 2) * 0.05) * (1 + 0.1 * tendon - 0.1 * fibra);
         return 1;
     }
 
@@ -96,14 +97,28 @@ public final class Tiro {
         if (t == null) return 1;
         double calF = 1 - (cal(t, "cal") - 2) * 0.075;
         return switch (t.getString("tipo")) {
-            case "arco" -> Componentes.madera(t.getString("madera")).desg() * calF * ("tendon".equals(t.getString("cuerda")) ? 0.9 : 1);
-            case "ballesta" -> calF * Map.of("cobre", 1.0, "hierro", 0.9, "acero", 0.8, "oro", 1.2, "netherita", 0.7)
+            case "arco" -> Componentes.madera(t.getString("madera")).desg() * calF * cuerdaDesg(t);
+            case "ballesta" -> calF * cuerdaDesg(t) * Map.of("cobre", 1.0, "hierro", 0.9, "acero", 0.8, "oro", 1.2, "netherita", 0.7)
                     .getOrDefault(t.getString("metal"), 1.0);
             case "escudo" -> Componentes.madera(t.getString("madera")).desg() * calF
                     * DESGASTE_METAL.getOrDefault(t.getString("refuerzo"), 1.0) * ("trapo".equals(t.getString("correa")) ? 1.15 : 1);
             case "cana" -> Componentes.madera(t.getString("madera")).desg() * calF
                     * Map.of("acero", 0.85, "netherita", 0.75).getOrDefault(t.getString("metal"), 1.0);
             case "tijeras", "encendedor" -> calF * DESGASTE_HERR.getOrDefault(t.getString("metal"), 1.0);
+            // 5.2: atizador, desarmador o cizalla con mango
+            case "enmangado" -> 0.85 * calF * Componentes.madera(t.getString("madera")).desg() * switch (t.getString("mango")) {
+                case "forrado" -> 0.8;
+                case "hueso" -> 0.9;
+                default -> 1.0;
+            };
+            default -> 1;
+        };
+    }
+
+    private static double cuerdaDesg(CompoundTag t) {
+        return switch (t.getString("cuerda")) {
+            case "tendon" -> 0.9;
+            case "fibra" -> 1.2;
             default -> 1;
         };
     }
@@ -164,7 +179,11 @@ public final class Tiro {
     public static void descripcion(ItemStack st, List<Component> out) {
         CompoundTag t = datos(st);
         if (t == null) return;
-        String cuerda = "tendon".equals(t.getString("cuerda")) ? "tendón" : "hilo";
+        String cuerda = switch (t.getString("cuerda")) {
+            case "tendon" -> "tendón";
+            case "fibra" -> "fibra";
+            default -> "hilo";
+        };
         switch (t.getString("tipo")) {
             case "arco" -> {
                 linea(out, "Duela de " + nombreMadera(t) + " (" + Fragua.CALIDAD[cal(t, "cal")] + "), cuerda de " + cuerda);
@@ -173,7 +192,7 @@ public final class Tiro {
             case "ballesta" -> {
                 linea(out, "Culata de " + nombreMadera(t) + " (" + Fragua.CALIDAD[cal(t, "cal")] + "), arco de " + metal(t.getString("metal"))
                         + " (" + Fragua.CALIDAD[cal(t, "calArco")] + "), cuerda de " + cuerda);
-                linea(out, "Tensión " + pct(tension(t)) + " (daño y alcance)");
+                linea(out, "Tensión " + pct(tension(t)) + " (daño y alcance; más tensión, más tarda en cargar)");
             }
             case "flecha" -> {
                 String punta = switch (t.getString("punta")) {
@@ -200,6 +219,9 @@ public final class Tiro {
                 if (p != 0) linea(out, "Picada " + (p > 0 ? "más rápida (+" + p + ")" : "más lenta (" + p + ")"));
             }
             case "tijeras" -> linea(out, "Hojas de " + metal(t.getString("metal")) + " (" + Fragua.CALIDAD[cal(t, "cal")] + ")");
+            case "enmangado" -> linea(out, ("hueso".equals(t.getString("mango")) ? "Mango de hueso"
+                    : ("forrado".equals(t.getString("mango")) ? "Mango forrado de " : "Mango tallado de ") + nombreMadera(t))
+                    + " (" + Fragua.CALIDAD[cal(t, "cal")] + ")");
             case "encendedor" -> {
                 linea(out, "Eslabón de " + metal(t.getString("metal")) + " (" + Fragua.CALIDAD[cal(t, "cal")] + ")");
                 double f = fallaChispa(t);
@@ -239,9 +261,15 @@ public final class Tiro {
         ItemStack arma = arma(p);
         if (arma.isEmpty()) return;
         CompoundTag ta = datos(arma);
-        if (ta != null) {
-            double ten = tension(ta);
-            a.setDeltaMovement(a.getDeltaMovement().scale(ten));
+        double ten = (ta != null ? tension(ta) : 1) * (1 + Rareza.valor(arma, "tension")); // 5.2: rareza
+        if (ten != 1) a.setDeltaMovement(a.getDeltaMovement().scale(ten));
+        double prec = Math.min(0.9, Rareza.valor(arma, "precision"));
+        if (prec > 0) {
+            // 5.2: precisión de la rareza: acerca la flecha a donde miras (no a las de los lados del multitiro)
+            Vec3 v = a.getDeltaMovement(), mira = p.getLookAngle();
+            double len = v.length();
+            if (len > 0 && v.normalize().dot(mira) > 0.995)
+                a.setDeltaMovement(v.normalize().scale(1 - prec).add(mira.scale(prec)).normalize().scale(len));
         }
         ItemStack mun = municion(p, arma);
         CompoundTag tf = mun.isEmpty() ? null : datos(mun);

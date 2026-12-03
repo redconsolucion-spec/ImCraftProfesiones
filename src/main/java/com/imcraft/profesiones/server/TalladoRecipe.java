@@ -23,7 +23,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  *  - mango corto + cuero = mango forrado (conserva madera y calidad);
  *  - 4.24: hacha + mango largo = lanza de madera (estaca afilada; la calidad es la del mango).
  *  - 5.0: hacha + 1 tronco + 1 palo = duela de arco; hacha + 1 tronco + 2 palos = culata de ballesta;
- *  - 5.1: hacha + 1 tronco + 3 palos = vara de caña.
+ *  - 5.1: hacha + 1 tronco + 3 palos = vara de caña;
+ *  - 5.2: hacha o cuchillo + 2 huesos = mango de hueso.
  * En vez del hacha sirve el cuchillo (4.24). El hacha o el cuchillo se gastan 1. La calidad la pone Componentes al fabricarlo (habilidad de carpintería).
  */
 public class TalladoRecipe extends CustomRecipe {
@@ -63,7 +64,7 @@ public class TalladoRecipe extends CustomRecipe {
 
     private static ItemStack resolver(CraftingContainer inv) {
         ItemStack hacha = ItemStack.EMPTY, mango = ItemStack.EMPTY;
-        int troncos = 0, cueros = 0, palos = 0;
+        int troncos = 0, cueros = 0, palos = 0, huesos = 0;
         String madera = null;
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack st = inv.getItem(i);
@@ -83,9 +84,17 @@ public class TalladoRecipe extends CustomRecipe {
                 cueros++;
             } else if (st.is(Items.STICK)) {
                 palos++;
+            } else if (st.is(Items.BONE)) {
+                huesos++;
             } else {
                 return ItemStack.EMPTY;
             }
+        }
+        if (huesos > 0) {
+            if (huesos != 2 || hacha.isEmpty() || !mango.isEmpty() || cueros > 0 || troncos > 0 || palos > 0) return ItemStack.EMPTY;
+            ItemStack out = new ItemStack(ModItems.MANGO_HUESO.get());
+            MangoItem.poner(out, "hueso", -1);
+            return out;
         }
         if (palos > 0) {
             // 5.0: duela (1 palo) o culata (2 palos); 5.1: vara de caña (3 palos)

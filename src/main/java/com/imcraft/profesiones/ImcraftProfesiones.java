@@ -74,6 +74,9 @@ public class ImcraftProfesiones {
             event.accept(ModItems.TENDON);
             event.accept(ModItems.VARA);
             event.accept(ModItems.ACOLCHADO);
+            event.accept(ModItems.MANGO_HUESO);
+            event.accept(ModItems.CUERDA_FIBRA);
+            event.accept(ModItems.PIEDRA_AFILAR);
             event.accept(ModItems.DESARMADOR);
             event.accept(ModItems.CIZALLA);
             event.accept(ModItems.SOPLETE);

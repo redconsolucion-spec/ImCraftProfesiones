@@ -54,7 +54,7 @@ public class UtilRecipe extends CustomRecipe {
                     case "tijera" -> tijeras.add(st);
                     default -> { return ItemStack.EMPTY; }
                 }
-            } else if (st.is(Items.STRING)) hilos++;
+            } else if (st.is(Items.STRING) || st.is(ModItems.CUERDA_FIBRA.get())) hilos++;
             else if (st.is(Items.FLINT)) pedernal++;
             else if (st.is(ModItems.REMACHES.get()) || st.is(Items.IRON_NUGGET)) remaches++;
             else return ItemStack.EMPTY;

@@ -43,13 +43,22 @@ public final class MesaReglas {
     /** null si este objeto se puede hacer en esta ventana; si no, la mesa donde se hace. */
     @Nullable
     public static Mesas.Mesa noAqui(AbstractContainerMenu menu, ItemStack stack) {
-        if (!activas() || stack.isEmpty() || aMano(stack)) return null;
+        if (!activas() || stack.isEmpty()) return null;
+        List<ItemStack> grid = new java.util.ArrayList<>();
+        int n = menu instanceof InventoryMenu ? 4 : 9;
+        for (int i = 1; i <= n && i < menu.slots.size(); i++) grid.add(menu.getSlot(i).getItem());
+        // 5.2: desarmar es del taller mecánico; afilar y enmangar, en cualquier lado
+        String taller = TallerRecipe.tipo(grid);
+        if ("desarmar".equals(taller)) {
+            Mesas.Mesa tm = Mesas.get("taller_mecanico");
+            String aqui = menu instanceof MesaMenu mm ? mm.mesa : "mesa_trabajo";
+            return menu instanceof InventoryMenu || !tm.id().equals(aqui) ? tm : null;
+        }
+        if (taller != null) return null;
+        if (aMano(stack)) return null;
         Mesas.Mesa necesaria = mesaPara(stack);
         // 5.1: poner forro o correas a la armadura es de costura; reajustar las correas, en cualquier lado
         if (Armaduras.aplica(stack)) {
-            List<ItemStack> grid = new java.util.ArrayList<>();
-            int n = menu instanceof InventoryMenu ? 4 : 9;
-            for (int i = 1; i <= n && i < menu.slots.size(); i++) grid.add(menu.getSlot(i).getItem());
             if (ArmaduraRecipe.esAjuste(grid)) {
                 if (!ArmaduraRecipe.poneMaterial(grid)) return null;
                 necesaria = Mesas.get("costura");

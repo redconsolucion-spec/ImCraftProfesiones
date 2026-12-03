@@ -61,7 +61,8 @@ public final class Componentes {
             java.util.Map.entry("bambu", new Madera("bambú", 0.10, 1.3, 0, "Ligero y frágil: ataque +10 %, desgaste ×1.3")),
             java.util.Map.entry("carmesi", new Madera("carmesí", 0, 1, 0, "")),
             java.util.Map.entry("distorsionada", new Madera("madera distorsionada", 0, 1, 0, "")),
-            java.util.Map.entry("otra", new Madera("madera", 0, 1, 0, "")));
+            java.util.Map.entry("otra", new Madera("madera", 0, 1, 0, "")),
+            java.util.Map.entry("hueso", new Madera("hueso", 0, 1, 0, "Hueso: no se pudre"))); // 5.2: mango de hueso
 
     public static Madera madera(String id) {
         return MADERAS.getOrDefault(id == null ? "" : id, MADERAS.get("roble"));
@@ -74,6 +75,7 @@ public final class Componentes {
         if (st.isEmpty()) return null;
         if (st.is(Items.LEATHER)) return "cuero";
         if (st.is(Items.STRING)) return "hilo";
+        if (ModItems.CUERDA_FIBRA != null && st.is(ModItems.CUERDA_FIBRA.get())) return "fibra"; // 5.2
         if (st.is(ModItems.TRAPO.get())) return "trapo";
         if (ModItems.ALAMBRE_COBRE != null && st.is(ModItems.ALAMBRE_COBRE.get())) return "alambre";
         return null;
@@ -175,6 +177,7 @@ public final class Componentes {
     public static int ajustarDesgaste(ItemStack st, int cantidad) {
         if (cantidad <= 0) return cantidad;
         CompoundTag c = datos(st);
+        if (c != null && c.getInt("filo") > 0) c.putInt("filo", Math.max(0, c.getInt("filo") - cantidad)); // 5.2: el filo se gasta
         double m = (c == null ? Tiro.desgaste(st) * Armaduras.desgaste(st) : desgaste(c)) * Rareza.desgaste(st); // 5.0: arcos, ballestas y escudos
         if (m == 1.0) return cantidad;
         double v = cantidad * m;
@@ -192,7 +195,7 @@ public final class Componentes {
         if (st.getItem() instanceof ArmorItem) return;
         CompoundTag c = datos(st);
         if (c == null) return;
-        double dano = maderaDe(c).dano();
+        double dano = maderaDe(c).dano() + (c.getInt("filo") > 0 ? FILO_DANO : 0); // 5.2: afilada
         if (dano != 0) e.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(DANO, "imcraft_comp", dano,
                 AttributeModifier.Operation.ADDITION));
         double v = velocidad(c);
@@ -205,7 +208,7 @@ public final class Componentes {
         ItemStack st = e.getEntity().getMainHandItem();
         CompoundTag c = datos(st);
         if (c == null || st.getDestroySpeed(e.getState()) <= 1f) return;
-        e.setNewSpeed((float) (e.getNewSpeed() * minado(c)));
+        e.setNewSpeed((float) (e.getNewSpeed() * minado(c) * (c.getInt("filo") > 0 ? 1.1 : 1)));
     }
 
     @SubscribeEvent
@@ -378,7 +381,13 @@ public final class Componentes {
         out.add(Component.literal(amarre).withStyle(ChatFormatting.GRAY));
         if (zafado(c)) out.add(Component.literal("¡Amarre zafado! Ataque −20 %. Re-amárrala: amarre en una mano, ella en la otra y clic derecho.")
                 .withStyle(ChatFormatting.GOLD));
+        if (c.getInt("filo") > 0) out.add(Component.literal("Afilada: daño +" + FILO_DANO + ", minado +10 % (" + c.getInt("filo") + " usos)")
+                .withStyle(ChatFormatting.AQUA));
     }
+
+    /** 5.2: afilar con la piedra de afilar da este daño extra (y minado +10 %) durante {@link #FILO_USOS} usos. */
+    public static final double FILO_DANO = 0.5;
+    public static final int FILO_USOS = 100;
 
     private Componentes() {}
 }

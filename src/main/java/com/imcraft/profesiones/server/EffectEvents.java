@@ -100,14 +100,15 @@ public final class EffectEvents {
         }
         float current = food.getExhaustionLevel();
         Float last = LAST_EXHAUSTION.get(player.getUUID());
-        if (last != null && s.hunger != 0) {
+        double hambre = s.hunger - Rareza.cansancio(player); // 5.2: armaduras con «menos cansancio»
+        if (last != null && hambre != 0) {
             float delta = current - last;
             if (delta < 0) {
                 // El agotamiento llegó a 4 y se convirtió en hambre: se reinicia restando 4.
                 delta = current + 4.0F - last;
             }
             if (delta > 0 && delta < 4.0F) {
-                float extra = (float) (delta * s.hunger);
+                float extra = (float) (delta * hambre);
                 if (current + extra < 0) extra = -current;
                 food.addExhaustion(extra);
                 current = food.getExhaustionLevel();

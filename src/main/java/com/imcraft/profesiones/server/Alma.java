@@ -112,6 +112,11 @@ public final class Alma {
         if (burla) a.putInt("humor", 60);
     }
 
+    /** 5.2: legendario con el rasgo «ligada al alma» (de las serias, sin humor). */
+    public static void ligarSeria(ItemStack st, ServerPlayer p) {
+        if (!ligada(st)) ligar(st, p, false);
+    }
+
     /** Codicia revelada (4.21.6): queda ligada al alma de quien la trae, con las reglas de las de burla. */
     static void ligarBurla(ItemStack st, ServerPlayer p) {
         if (!ligada(st)) {

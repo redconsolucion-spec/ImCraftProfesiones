@@ -96,6 +96,20 @@ def main():
     escribir(f"{REC}/acolchado.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
              "ingredients": [{"item": "imcraftprof:trapo"}, {"item": "imcraftprof:trapo"}, {"tag": "minecraft:wool"}],
              "result": {"item": "imcraftprof:acolchado"}})
+    # 5.2: mango de hueso, cuerda de fibra y piedra de afilar
+    for nombre, tex in (("mango_hueso", "bone"), ("cuerda_fibra", "string"), ("piedra_afilar", "brick")):
+        escribir(f"{MOD}/models/item/{nombre}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/" + tex}})
+    lang_es.update({"item.imcraftprof.mango_hueso": "Mango de hueso", "item.imcraftprof.cuerda_fibra": "Cuerda de fibra",
+                    "item.imcraftprof.piedra_afilar": "Piedra de afilar"})
+    lang_en.update({"item.imcraftprof.mango_hueso": "Bone handle", "item.imcraftprof.cuerda_fibra": "Fiber cord",
+                    "item.imcraftprof.piedra_afilar": "Whetstone"})
+    # 3 de caña sería el papel: con caña van 4
+    for nombre, ing, n in (("cuerda_fibra_pasto", "minecraft:grass", 3), ("cuerda_fibra_cana", "minecraft:sugar_cane", 4)):
+        escribir(f"{REC}/{nombre}.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
+                 "ingredients": [{"item": ing}] * n, "result": {"item": "imcraftprof:cuerda_fibra"}})
+    escribir(f"{REC}/piedra_afilar.json", {"type": "minecraft:crafting_shapeless", "category": "equipment",
+             "ingredients": [{"item": "minecraft:smooth_stone"}, {"item": "minecraft:flint"}],
+             "result": {"item": "imcraftprof:piedra_afilar"}})
     for receta in ("bow", "crossbow", "arrow", "shield", "fishing_rod", "shears", "flint_and_steel"):
         escribir(f"{RES}/data/minecraft/recipes/{receta}.json", {
             "conditions": [{"type": "forge:false"}], "type": "minecraft:crafting_shapeless",

@@ -243,10 +243,16 @@ public final class Conocimiento {
         ItemStack hecho = event.getCrafting();
         if (hecho.isEmpty()) return;
         if (EnsambleRecipe.esCambioMango(event.getInventory())) return;
-        if (Armaduras.aplica(hecho)) { // 5.1: forro, correas o reajuste no es fabricar
-            List<ItemStack> grid = new ArrayList<>();
-            for (int i = 0; i < event.getInventory().getContainerSize(); i++) grid.add(event.getInventory().getItem(i));
-            if (ArmaduraRecipe.esAjuste(grid)) return;
+        List<ItemStack> grid = new ArrayList<>();
+        for (int i = 0; i < event.getInventory().getContainerSize(); i++) grid.add(event.getInventory().getItem(i));
+        if (Armaduras.aplica(hecho) && ArmaduraRecipe.esAjuste(grid)) return; // 5.1: forro, correas o reajuste no es fabricar
+        String taller = TallerRecipe.tipo(grid); // 5.2: desarmar, afilar y enmangar no es fabricar
+        if (taller != null) {
+            if (taller.equals("desarmar")) {
+                for (ItemStack x : TallerRecipe.extras(grid)) if (!p.getInventory().add(x.copy())) p.drop(x.copy(), false);
+                SkillData.addXp(p, "mecanica", 2);
+            }
+            return;
         }
         String tema = Temas.de(hecho);
         Temas.Tema t = Temas.tema(tema);

@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:sugar_cane"
+  },
+  {
+   "item": "minecraft:sugar_cane"
+  },
+  {
+   "item": "minecraft:sugar_cane"
+  },
+  {
+   "item": "minecraft:sugar_cane"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:cuerda_fibra"
+ }
+}

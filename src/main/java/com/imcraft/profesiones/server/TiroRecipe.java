@@ -38,7 +38,7 @@ public class TiroRecipe extends CustomRecipe {
     private static ItemStack resolver(CraftingContainer inv) {
         ItemStack duela = ItemStack.EMPTY, culata = ItemStack.EMPTY, varilla = ItemStack.EMPTY, placa = ItemStack.EMPTY,
                 pua = ItemStack.EMPTY, mango = ItemStack.EMPTY;
-        int cuerdas = 0, tendones = 0, pedernal = 0, pepitas = 0, palos = 0, plumas = 0, tablones = 0, cueros = 0, trapos = 0, n = 0;
+        int cuerdas = 0, tendones = 0, fibras = 0, pedernal = 0, pepitas = 0, palos = 0, plumas = 0, tablones = 0, cueros = 0, trapos = 0, n = 0;
         String madera = null;
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack st = inv.getItem(i);
@@ -61,6 +61,7 @@ public class TiroRecipe extends CustomRecipe {
                 mango = st;
             } else if (st.is(Items.STRING)) cuerdas++;
             else if (st.is(ModItems.TENDON.get())) tendones++;
+            else if (st.is(ModItems.CUERDA_FIBRA.get())) fibras++; // 5.2
             else if (st.is(Items.FLINT)) pedernal++;
             else if (st.is(Items.IRON_NUGGET)) pepitas++;
             else if (st.is(Items.STICK)) palos++;
@@ -74,8 +75,8 @@ public class TiroRecipe extends CustomRecipe {
                 tablones++;
             } else return ItemStack.EMPTY;
         }
-        String cuerda = tendones > 0 ? "tendon" : "hilo";
-        boolean unaCuerda = cuerdas + tendones == 1;
+        String cuerda = tendones > 0 ? "tendon" : fibras > 0 ? "fibra" : "hilo";
+        boolean unaCuerda = cuerdas + tendones + fibras == 1;
 
         // Arco
         if (!duela.isEmpty()) {

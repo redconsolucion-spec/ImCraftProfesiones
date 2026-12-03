@@ -65,10 +65,13 @@ public final class Rareza {
             {.10, .03, .008},
             {.12, .04, .012}};
     /** Valor menor y mayor de cada propiedad. */
-    private static final Map<String, double[]> VALOR = Map.of(
-            "dano", new double[]{0.5, 1.5}, "velocidad", new double[]{0.05, 0.12}, "desgaste", new double[]{0.15, 0.35},
-            "minado", new double[]{0.10, 0.25}, "botin", new double[]{0.05, 0.15}, "armadura", new double[]{0.5, 1.0},
-            "empuje", new double[]{0.05, 0.10}, "caminar", new double[]{0.03, 0.07});
+    private static final Map<String, double[]> VALOR = Map.ofEntries(
+            Map.entry("dano", new double[]{0.5, 1.5}), Map.entry("velocidad", new double[]{0.05, 0.12}), Map.entry("desgaste", new double[]{0.15, 0.35}),
+            Map.entry("minado", new double[]{0.10, 0.25}), Map.entry("botin", new double[]{0.05, 0.15}), Map.entry("armadura", new double[]{0.5, 1.0}),
+            Map.entry("empuje", new double[]{0.05, 0.10}), Map.entry("caminar", new double[]{0.03, 0.07}),
+            // 5.2: arcos y ballestas (tensión = velocidad de la flecha; precisión = menos desvío) y armaduras (menos cansancio)
+            Map.entry("tension", new double[]{0.05, 0.12}), Map.entry("precision", new double[]{0.30, 0.70}),
+            Map.entry("cansancio", new double[]{0.04, 0.08}));
 
     // ------------------------------------------------------------------ qué aplica
 
@@ -81,12 +84,14 @@ public final class Rareza {
         Item it = st.getItem();
         List<String> l = new ArrayList<>();
         if (it instanceof ArmorItem a) {
-            l.addAll(List.of("armadura", "empuje", "desgaste"));
+            l.addAll(List.of("armadura", "empuje", "desgaste", "cansancio"));
             if (a.getEquipmentSlot() == EquipmentSlot.FEET) l.add("caminar");
         } else if (it instanceof DiggerItem) {
             l.addAll(List.of("dano", "velocidad", "desgaste", "minado", "botin"));
         } else if (it instanceof SwordItem) {
             l.addAll(List.of("dano", "velocidad", "desgaste", "botin"));
+        } else if (it instanceof BowItem || it instanceof CrossbowItem) {
+            l.addAll(List.of("tension", "precision", "desgaste"));
         } else if (st.isDamageableItem()) {
             l.add("desgaste");
         }
@@ -294,6 +299,13 @@ public final class Rareza {
             if (p.getString("t").equals(tipo)) v += p.getDouble("v");
         }
         return v == 0 ? 0 : v * fuerza(st);
+    }
+
+    /** 5.2: menos cansancio de las armaduras puestas (fracción: 0.10 = −10 % de hambre). */
+    public static double cansancio(net.minecraft.world.entity.player.Player p) {
+        double c = 0;
+        for (ItemStack a : p.getArmorSlots()) c += valor(a, "cansancio");
+        return Math.min(0.4, c);
     }
 
     /** Multiplicador de desgaste de la rareza (−15 % = 0.85). */
@@ -590,6 +602,9 @@ public final class Rareza {
             case "armadura" -> "+" + fmt(v) + " armadura";
             case "empuje" -> "+" + pc + " % resistencia al empuje";
             case "caminar" -> "+" + pc + " % velocidad al caminar";
+            case "tension" -> "+" + pc + " % tensión";
+            case "precision" -> "+" + pc + " % precisión";
+            case "cansancio" -> "−" + pc + " % cansancio";
             default -> t;
         };
     }

@@ -397,7 +397,28 @@ public final class Leyenda {
      * "leyenda_bautizos" por reinado. No con objetos que tengan temperamento.
      */
     public static void bautizar(ServerPlayer p, String nombre) {
-        ItemStack st = p.getMainHandItem();
+        bautizar(p, p.getMainHandItem(), nombre);
+    }
+
+    /**
+     * 5.2: bautizar también en el yunque: si una leyenda le cambia el nombre a una obra suya de su oficio (sin bautizar y sin
+     * temperamento), ese nombre la bautiza. Si no se puede, el yunque solo le cambia el nombre, como siempre.
+     */
+    @SubscribeEvent
+    public static void onYunque(net.minecraftforge.event.entity.player.AnvilRepairEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        ItemStack out = e.getOutput();
+        CompoundTag tag = out.getTag();
+        if (out.isEmpty() || tag == null || !tag.contains(OBRA) || tag.getBoolean(BAUTIZO) || Temperamentos.temple(out) != null) return;
+        String antes = e.getLeft().getHoverName().getString(), ahora = out.getHoverName().getString();
+        if (!out.hasCustomHoverName() || antes.equals(ahora)) return;
+        CompoundTag cr = tag.getCompound(Rareza.CREADOR);
+        if (!cr.hasUUID("uuid") || !cr.getUUID("uuid").equals(p.getUUID())) return;
+        if (!es(p, com.imcraft.profesiones.data.Temas.tema(com.imcraft.profesiones.data.Temas.de(out)).habilidad)) return;
+        bautizar(p, out, ahora);
+    }
+
+    public static void bautizar(ServerPlayer p, ItemStack st, String nombre) {
         CompoundTag tag = st.getTag();
         String n = nombre == null ? "" : nombre.replace("§", "").trim();
         if (st.isEmpty() || tag == null || !tag.contains(OBRA)) {
@@ -442,7 +463,11 @@ public final class Leyenda {
         tg.putString("t", "leyenda"); // sin temperamento: solo lleva el rasgo (despierto = activo)
         tg.putUUID("id", UUID.randomUUID());
         tg.putBoolean("despierto", true);
-        tg.putString("rasgo", Temperamentos.RASGOS.get(r.nextInt(Temperamentos.RASGOS.size())));
+        // 5.2: «ligada al alma» también puede ser el rasgo del legendario
+        int k = r.nextInt(Temperamentos.RASGOS.size() + 1);
+        String rasgo = k == Temperamentos.RASGOS.size() ? "alma" : Temperamentos.RASGOS.get(k);
+        tg.putString("rasgo", rasgo);
+        if (rasgo.equals("alma")) Alma.ligarSeria(st, p);
         tg.putString("nombre", n);
         tag.putBoolean(BAUTIZO, true);
         String completo = n + " — obra de " + p.getGameProfile().getName();
@@ -470,6 +495,7 @@ public final class Leyenda {
             case "sangre_viva" -> "Sangre viva — te cura al matar";
             case "inquebrantable" -> "Inquebrantable — nunca se parte ni se zafa";
             case "ojos_buho" -> "Ojos de búho — visión nocturna al usarla";
+            case "alma" -> "Ligada al alma — vuelve a ti si la pierdes o mueres";
             default -> "";
         };
     }
