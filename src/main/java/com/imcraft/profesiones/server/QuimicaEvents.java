@@ -25,13 +25,20 @@ public final class QuimicaEvents {
         if (prob > 0 && lvl.random.nextFloat() < prob) Block.popResource(lvl, event.getPos(), new ItemStack(ModItems.AZUFRE.get()));
     }
 
-    /** Compostador de vanilla: sin saber, a veces se agria la composta; sacar el abono cuenta como práctica. */
+    /** 5.9: el compostador de vanilla ya no sirve (lo reemplaza la compostera). */
     @SubscribeEvent
     public static void onComposta(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
-        if (!(event.getEntity() instanceof net.minecraft.server.level.ServerPlayer p)) return;
         var lvl = event.getLevel();
         var st = lvl.getBlockState(event.getPos());
         if (!st.is(Blocks.COMPOSTER)) return;
+        if (com.imcraft.profesiones.config.KitConfig.settings().composta_bloquear_vanilla) {
+            event.setCanceled(true);
+            event.setCancellationResult(net.minecraft.world.InteractionResult.FAIL);
+            if (!lvl.isClientSide) event.getEntity().displayClientMessage(net.minecraft.network.chat.Component.literal(
+                    "Esto ya no sirve: usa la compostera.").withStyle(net.minecraft.ChatFormatting.GOLD), true);
+            return;
+        }
+        if (!(event.getEntity() instanceof net.minecraft.server.level.ServerPlayer p)) return;
         int nivel = st.getValue(net.minecraft.world.level.block.ComposterBlock.LEVEL);
         double f = Conocimiento.falla(p, new ItemStack(net.minecraft.world.item.Items.BONE_MEAL));
         if (nivel == 8) {

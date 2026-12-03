@@ -512,5 +512,6 @@
  "item.imcraftprof.molde_lata_barro": "Can mold (clay)",
  "item.imcraftprof.molde_lata_metal": "Can mold (metal)",
  "item.imcraftprof.revista_conservas": "Magazine: Home canning",
- "item.imcraftprof.diy_conservas": "Do it yourself: Canning"
+ "item.imcraftprof.diy_conservas": "Do it yourself: Canning",
+ "block.imcraftprof.compostera": "Compost bin"
 }

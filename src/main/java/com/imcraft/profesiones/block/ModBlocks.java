@@ -119,6 +119,12 @@ public final class ModBlocks {
     public static final RegistryObject<BlockEntityType<com.imcraft.profesiones.block.ahumador.AhumadorBlockEntity>> AHUMADOR_BE =
             BLOCK_ENTITIES.register("ahumador", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.ahumador.AhumadorBlockEntity::new, AHUMADOR.get()).build(null));
     public static final RegistryObject<Item> AHUMADOR_ITEM = item("ahumador", AHUMADOR);
+    /** 5.9: compostera (reemplaza al compostador de vanilla). */
+    public static final RegistryObject<Block> COMPOSTERA = BLOCKS.register("compostera", () -> new com.imcraft.profesiones.block.compostera.ComposteraBlock(
+            net.minecraft.world.level.block.state.BlockBehaviour.Properties.copy(net.minecraft.world.level.block.Blocks.COMPOSTER).noOcclusion()));
+    public static final RegistryObject<BlockEntityType<com.imcraft.profesiones.block.compostera.ComposteraBlockEntity>> COMPOSTERA_BE =
+            BLOCK_ENTITIES.register("compostera", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.compostera.ComposteraBlockEntity::new, COMPOSTERA.get()).build(null));
+    public static final RegistryObject<Item> COMPOSTERA_ITEM = item("compostera", COMPOSTERA);
 
     private static RegistryObject<Item> item(String name, RegistryObject<Block> b) {
         return ModItems.ITEMS.register(name, () -> new BlockItem(b.get(), new Item.Properties()));

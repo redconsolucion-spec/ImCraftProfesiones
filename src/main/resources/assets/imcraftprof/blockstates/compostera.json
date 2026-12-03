@@ -1,0 +1,73 @@
+{
+ "multipart": [
+  {
+   "apply": {
+    "model": "minecraft:block/composter"
+   }
+  },
+  {
+   "when": {
+    "nivel": "1"
+   },
+   "apply": {
+    "model": "minecraft:block/composter_contents1"
+   }
+  },
+  {
+   "when": {
+    "nivel": "2"
+   },
+   "apply": {
+    "model": "minecraft:block/composter_contents2"
+   }
+  },
+  {
+   "when": {
+    "nivel": "3"
+   },
+   "apply": {
+    "model": "minecraft:block/composter_contents3"
+   }
+  },
+  {
+   "when": {
+    "nivel": "4"
+   },
+   "apply": {
+    "model": "minecraft:block/composter_contents4"
+   }
+  },
+  {
+   "when": {
+    "nivel": "5"
+   },
+   "apply": {
+    "model": "minecraft:block/composter_contents5"
+   }
+  },
+  {
+   "when": {
+    "nivel": "6"
+   },
+   "apply": {
+    "model": "minecraft:block/composter_contents6"
+   }
+  },
+  {
+   "when": {
+    "nivel": "7"
+   },
+   "apply": {
+    "model": "minecraft:block/composter_contents7"
+   }
+  },
+  {
+   "when": {
+    "nivel": "8"
+   },
+   "apply": {
+    "model": "minecraft:block/composter_contents_ready"
+   }
+  }
+ ]
+}

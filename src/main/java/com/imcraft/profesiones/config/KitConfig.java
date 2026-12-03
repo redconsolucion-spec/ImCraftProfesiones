@@ -386,6 +386,13 @@ public final class KitConfig {
         public int comida_ahumado_ticks = 18000;
         /** 5.8: enlatar. Botulismo aunque te salga bien (además de la falla de Cocina). */
         public double enlatar_botulismo_base = 0.01;
+        /** 5.9: compostera. Puntos que caben, mínimo para empezar a madurar, cuánto tarda bien mezclada (72000 = 3 días) y puntos por abono. */
+        public int composta_capacidad = 64;
+        public int composta_minimo = 8;
+        public int composta_ticks = 72000;
+        public int composta_puntos_abono = 4;
+        /** El compostador de vanilla no acepta nada (y su receta está desactivada). */
+        public boolean composta_bloquear_vanilla = true;
         /** 5.8.1: botulismo al sellar sin baño María (sin agua o sin fuego cerca), además de la falla. */
         public double enlatar_sin_bano_riesgo = 0.35;
         /** 5.8.1: días del mundo hasta que las latas del botín salen lo peor posible (más abolladas, oxidadas, viejas y contaminadas). */
@@ -477,7 +484,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 24;
+    public static final int AJUSTES_VERSION = 25;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -630,6 +637,11 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 25 && d.mesas_recetas != null) {
+            // 5.9.0: la compostera se hace en el banco de carpintero
+            List<String> bc = d.mesas_recetas.computeIfAbsent("banco_carpintero", k -> new ArrayList<>());
+            if (!bc.contains("imcraftprof:compostera")) bc.add(0, "imcraftprof:compostera");
         }
         if (v < 24 && d.mesas_recetas != null) {
             // 5.8.0: enlatar se hace en la cocina

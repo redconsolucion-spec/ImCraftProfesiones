@@ -127,7 +127,7 @@ public final class Mesas {
                     List.of("imcraftprof:trapo", "imcraftprof:cepillo_alambre"), "imcraftprof:hoja_sierra",
                     "¡La tabla salió disparada de la sierra!", "nada",
                     List.of(g("dedos", "imcraftprof:guantes_cuero"), g("ojos", VISTA)),
-                    List.of("#minecraft:wooden_stairs", "#minecraft:wooden_slabs", "#minecraft:wooden_doors",
+                    List.of("imcraftprof:compostera", "#minecraft:wooden_stairs", "#minecraft:wooden_slabs", "#minecraft:wooden_doors",
                             "#minecraft:wooden_trapdoors", "#minecraft:wooden_fences", "#minecraft:fence_gates",
                             "#minecraft:signs", "#minecraft:hanging_signs", "#minecraft:boats", "minecraft:ladder",
                             "minecraft:chest", "minecraft:trapped_chest", "minecraft:barrel", "minecraft:bookshelf",
