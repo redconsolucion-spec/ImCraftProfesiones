@@ -1,8 +1,8 @@
 # ImCraft: estado del proyecto (para continuar en un chat nuevo)
 
-Última actualización: 2-dic-2026 (19:20). Versión en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **4.22.0** (compila; falta probar en el juego, igual que 4.21.x, 4.20.x y 4.19.x).
+Última actualización: 2-dic-2026 (19:40). Versión en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **4.22.1** (compila; falta probar en el juego, igual que 4.21.x, 4.20.x y 4.19.x).
 
-> **Para Claude en el chat nuevo:** lee ESTADO completo (corto) y `CLAUDE.md`. El detalle de todo lo hecho (versiones 2.x a 4.22.0, rutas y generadores, pendientes viejos, datos técnicos) está en `docs/HISTORIAL.md`: **no lo leas entero**, búscalo con `grep -n` por versión o palabra clave (§3b = dónde está cada cosa en detalle; §4 = cada versión; §6b ciudades; §7 pendientes viejos; §8 datos técnicos). La serie 4.21 se diseña en `docs/PROPUESTA_COMPONENTES.md` (solo lo pendiente; la versión completa original está en `docs/archivo/`). Herramientas: `tools/LEEME.md`.
+> **Para Claude en el chat nuevo:** lee ESTADO completo (corto) y `CLAUDE.md`. El detalle de todo lo hecho (versiones 2.x a 4.22.1, rutas y generadores, pendientes viejos, datos técnicos) está en `docs/HISTORIAL.md`: **no lo leas entero**, búscalo con `grep -n` por versión o palabra clave (§3b = dónde está cada cosa en detalle; §4 = cada versión; §6b ciudades; §7 pendientes viejos; §8 datos técnicos). La serie 4.21 se diseña en `docs/PROPUESTA_COMPONENTES.md` (solo lo pendiente; la versión completa original está en `docs/archivo/`). Herramientas: `tools/LEEME.md`.
 
 ---
 
@@ -45,6 +45,7 @@
 ## 4. Lo hecho recientemente (resumen; cada versión completa en HISTORIAL §4)
 
 Todo compila; **nada de esto se ha probado en el juego**.
+- **4.22.1** **diario de la leyenda**: cualquiera lo lee (Shift + clic derecho), no da experiencia; «Discípulo de <leyenda>» (+10 % de experiencia en esa habilidad) o, solo para su descendiente (el mismo jugador en otra vida, ya muerta la leyenda), «Sucesor de <leyenda>» (+20 %). Una vez por diario; título junto al nombre.
 - **4.22.0** **Leyenda** (núcleo): nivel 11 secreto (7 350 de experiencia sobre el 10, `experiencia_leyenda`), 1 viva por habilidad; al nombrarse congela a los demás; anuncio y título «[Leyenda de la herrería]» en chat y lista; al morir lo pierde (el lugar queda libre pero el 11 sigue oculto). Sus obras: 2 encantamientos +1, nunca peor que «buena», «Obra de la leyenda <nombre>».
 - **4.21.8** **Sed de sangre** (crece matando; sin matar susurra y muerde), **Pereza** (al triple, con descansos de 5 s), **Nostalgia** (rinde según su bioma natal) y **Lealtad** (mejor con amigos cerca; bono contra lo que mató a un amigo). Ya están los 10 temperamentos.
 - **4.21.7** **Celos** (fiel gana daño; traicionada desgasta a la otra), **Cobardía** (tiembla; Valiente con 25 jefes), **Rencor** (recuerda quién te mató; se amarga) y **Vanidad** (luce con gente; gastada no se ensucia). Solo en objetos de mano.
@@ -65,7 +66,7 @@ Fases A (plano) y B (calles, caminos, ríos, lagos, reparto por lote, `CiudadPla
 
 1. **Pruebas en el juego (el usuario).** Lo más importante: hay mucho sin probar y los errores se acumulan. Orden: 4.21.x (ensamble, mangos, rareza, ligadas, temperamentos: `/give` no sirve, hay que fabricar épicas) → 4.20.x (colocables, modelos 3D) → 4.19.x (energía, fragua, carreteras) → lo viejo marcado «falta probar» (HISTORIAL §7, ciudades 4.0 A/B y 4.1-4.18). Ajustar lo que pida.
 2. **Temperamentos de las épicas: los 10 hechos (4.21.5-4.21.8)**, falta probarlos y afinar números (varios los puse yo: ver HISTORIAL §4 de cada versión). Nombres editables en `nombres_rareza.json`.
-3. **Leyenda** (propuesta §7). Hecho el núcleo (4.22.0). Sigue **4.22.1: diario de la leyenda** (cualquiera lo lee; no da su experiencia; título «Discípulo de <leyenda>» a cualquiera, viva o muerta; «Sucesor de <leyenda>» solo al **descendiente**, el mismo jugador en otra vida, si la leyenda murió; +10 % / +20 % de experiencia permanente en esa habilidad; una vez por diario; títulos en `PlayerData`, ya hay `Leyenda.titulo` y `pasadas` en el SavedData). Luego **4.22.2: bautizar obras** (solo la leyenda, una vez por objeto, en la mesa o con comando; nombre dorado «<nombre> — obra de <leyenda>») y **rareza legendaria** (reusar `Rareza.hacerLegendaria` y `Temperamentos.RASGOS`).
+3. **Leyenda** (propuesta §7). Hechos el núcleo (4.22.0) y el diario (4.22.1). Sigue **4.22.2: bautizar obras** (solo la leyenda, una vez por objeto, en la mesa o con comando; nombre dorado «<nombre> — obra de <leyenda>»; NBT `imcraft_leyenda` ya marca sus obras) y **rareza legendaria** (dorado, ×50 de experiencia, 3 propiedades mayores + 1 rasgo; reusar `Rareza.hacerLegendaria` y `Temperamentos.RASGOS`; anuncio).
 4. **Madera y piedra** (entrega 3): cabezas talladas y labradas; desactivar recetas vanilla de herramientas de madera y piedra.
 5. **Modelos 3D** de mangos, cabezas y herramientas según su mango (entrega 4; solo cuando el usuario los pida).
 6. **Armas nuevas** (garrote, lanza, machete, cuchillo, mazo), luego **arcos, ballestas, flechas y escudos**, luego **armaduras con forro y correas** y caña/tijeras/encendedor (entregas 5-7). Opcional: afilado y desarmar en el taller.

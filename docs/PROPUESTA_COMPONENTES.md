@@ -69,7 +69,7 @@ Armas de fuego de TaCZ (tienen su propio sistema), tridente (no se fabrica) y ro
 
 ---
 
-## 7. Nivel secreto 11: Leyenda (idea del usuario, 2-dic; núcleo hecho en 4.22.0; usuario 2-dic: el 11 queda oculto siempre, también tras morir la leyenda; el sucesor solo es su descendiente = mismo jugador en otra vida)
+## 7. Nivel secreto 11: Leyenda (idea del usuario, 2-dic; núcleo hecho en 4.22.0, diario en 4.22.1; usuario 2-dic: el 11 queda oculto siempre, también tras morir la leyenda; el sucesor solo es su descendiente = mismo jugador en otra vida)
 Hoy las habilidades llegan al 10 y el diario (`JournalItem`) solo lo puede usar su dueño para recuperar lo anotado después de morir.
 - **Nivel 11 «Leyenda»: totalmente invisible** hasta que alguien lo obtiene (decisión del usuario, 2-dic). Antes de eso, el 10 se ve como el tope.
   - Experiencia: **7 350** por encima del 10 (decisión del usuario, 2-dic: lo que cuesta subir del 0 al 7, suma de `Skills.DEFAULT_XP_PER_LEVEL[0..6]`). Configurable (`experiencia_leyenda`). Referencia: forjar una pieza da 15 de herrería, así que son unas 490 piezas.

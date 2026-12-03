@@ -109,6 +109,14 @@
 
 <!-- Pasado desde ESTADO.md el 2-dic-2026 (16:40): 4.18.0 a 4.21.4 íntegros -->
 
+- **4.22.1 (2-dic), DIARIO DE LA LEYENDA (PROPUESTA §7; compila, Actions run 47010159892; falta probar en el juego).** `server/Leyenda` (sección diario) + `item/JournalItem`.
+  - Al escribir, la leyenda deja en el diario `Leyenda` [{habilidad, desde}] (el `desde` identifica el reinado; se suma, no se borra). Tooltip: «Diario de la leyenda <nombre>», «Leyenda de la herrería», «Cualquiera lo puede leer».
+  - Cualquiera lo lee con Shift + clic derecho (escribir sigue siendo solo del dueño). El lector ajeno **no recupera nada**; gana «Discípulo de <leyenda>» por cada habilidad del diario, viva o muerta la leyenda.
+  - **Sucesor** (usuario 2-dic: solo un descendiente): el dueño del diario, en otra vida (el reinado anotado ya terminó), al leerlo gana «Sucesor de <leyenda>» y además recupera lo de siempre (hasta el 10). Si aún es leyenda, solo recupera lo de siempre.
+  - Una vez por diario por jugador (`Lectores` en el diario). Títulos en `PlayerData` → `titulos` [{tipo: discipulo|sucesor, habilidad, leyenda}]; no se pierden al morir.
+  - Bono: +10 % de experiencia (discípulo) o +20 % (sucesor) en esa habilidad, permanente; no se suman, cuenta el mejor (`Leyenda.bono` en `SkillData.addXp`, también hacia el 11).
+  - Nombre: la leyenda muestra «[Leyenda de …]» (dorado); si no es leyenda, «[Sucesor de X]» o, si no, «[Discípulo de X]» (amarillo; el más reciente).
+  - Mensajes míos para afinar: «Reconoces tu propia letra de otra vida…» y «Las páginas de X te enseñan a mirar el oficio de otra forma…».
 - **4.22.0 (2-dic), LEYENDA: NÚCLEO (PROPUESTA §7; compila, Actions run 47008911042; falta probar en el juego).** Todo en `server/Leyenda.java` (SavedData `imcraftprof_leyendas`: `vivas` habilidad→{uuid, nombre, desde}, `progreso` habilidad→jugador→xp sobre 10, `pasadas` con las leyendas muertas para el diario de la 4.22.1).
   - `SkillData.addXp`: con la habilidad en 10, la experiencia (× `multiplicador_experiencia` y estadística de xp, **sin libro**) va a `Leyenda.addXp`. Meta: ajuste `experiencia_leyenda` = 7350 (`AJUSTES_VERSION` 16). Lo que sobra al pasar del 9 al 10 se pierde, como antes.
   - Decisiones del usuario (2-dic): el 11 es **invisible siempre**, también después de morir una leyenda (el lugar queda libre en secreto y todos arrancan de 0). 1 leyenda viva por habilidad; al nombrarse se borra el progreso de todos en esa habilidad y nadie avanza mientras viva (ella tampoco). El **sucesor** solo puede ser un descendiente: el mismo jugador en su vida siguiente (4.22.1).
