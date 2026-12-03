@@ -109,6 +109,13 @@
 
 <!-- Pasado desde ESTADO.md el 2-dic-2026 (16:40): 4.18.0 a 4.21.4 íntegros -->
 
+- **4.22.2 (2-dic), BAUTIZAR OBRAS Y RAREZA LEGENDARIA (PROPUESTA §7 y §8; compila, Actions run 47012081079; falta probar en el juego). Con esto queda la Leyenda completa.** `server/Leyenda` (sección bautizar) + `Rareza.descripcion`.
+  - Comando **`/bautizar <nombre>`** con la obra en la mano. Solo aparece para las leyendas vivas (`requires`; se reenvían los comandos al ascender, morir y reaparecer), así el 11 sigue oculto. Lo de «en la mesa» no se hizo (el comando basta; se puede agregar después en el yunque).
+  - Requisitos: obra de la leyenda (`imcraft_leyenda`) hecha por ella misma (`imcraft_creador` uuid), de una habilidad de la que es leyenda viva, sin bautizar (`imcraft_bautizo`), sin temperamento («Esta obra no se deja bautizar.»), nombre de 1 a 32 letras (sin §).
+  - Límite mío: **`leyenda_bautizos` = 3** por reinado (contador `bautizos` en `vivas`; `AJUSTES_VERSION` 17). Si muere y vuelve a ser leyenda, arranca de nuevo.
+  - Efecto: `Rareza.hacerLegendaria` (nivel 4, dorado, 3 propiedades mayores; reemplaza las que tenía) + rasgo al azar de `Temperamentos.RASGOS` guardado como `imcraft_temple` {t: "leyenda", id, despierto: true, rasgo, nombre}, así los rasgos ya hechos funcionan solos (renacer, brasa, sangre viva, inquebrantable, ojos de búho). Nombre dorado fijo «<nombre> — obra de <leyenda>». Anuncio y sonido a todos; a la leyenda le dice cuántos bautizos le quedan.
+  - Descripción: en las obras bautizadas el rasgo **sí se ve** («Rasgo: Brasa — prende fuego a los no muertos»); en los temperamentos despiertos sigue oculto.
+  - No se hizo: el ×50 de experiencia (la leyenda ya no gana experiencia en su oficio) y «ligada al alma» como rasgo posible del legendario (§8).
 - **4.22.1 (2-dic), DIARIO DE LA LEYENDA (PROPUESTA §7; compila, Actions run 47010159892; falta probar en el juego).** `server/Leyenda` (sección diario) + `item/JournalItem`.
   - Al escribir, la leyenda deja en el diario `Leyenda` [{habilidad, desde}] (el `desde` identifica el reinado; se suma, no se borra). Tooltip: «Diario de la leyenda <nombre>», «Leyenda de la herrería», «Cualquiera lo puede leer».
   - Cualquiera lo lee con Shift + clic derecho (escribir sigue siendo solo del dueño). El lector ajeno **no recupera nada**; gana «Discípulo de <leyenda>» por cada habilidad del diario, viva o muerta la leyenda.

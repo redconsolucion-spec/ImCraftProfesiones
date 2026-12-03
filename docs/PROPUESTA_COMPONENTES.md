@@ -69,7 +69,7 @@ Armas de fuego de TaCZ (tienen su propio sistema), tridente (no se fabrica) y ro
 
 ---
 
-## 7. Nivel secreto 11: Leyenda (idea del usuario, 2-dic; núcleo hecho en 4.22.0, diario en 4.22.1; usuario 2-dic: el 11 queda oculto siempre, también tras morir la leyenda; el sucesor solo es su descendiente = mismo jugador en otra vida)
+## 7. Nivel secreto 11: Leyenda (idea del usuario, 2-dic; HECHA: núcleo 4.22.0, diario 4.22.1, bautizar y legendario 4.22.2 (`/bautizar`, 3 por reinado); usuario 2-dic: el 11 queda oculto siempre, también tras morir la leyenda; el sucesor solo es su descendiente = mismo jugador en otra vida)
 Hoy las habilidades llegan al 10 y el diario (`JournalItem`) solo lo puede usar su dueño para recuperar lo anotado después de morir.
 - **Nivel 11 «Leyenda»: totalmente invisible** hasta que alguien lo obtiene (decisión del usuario, 2-dic). Antes de eso, el 10 se ve como el tope.
   - Experiencia: **7 350** por encima del 10 (decisión del usuario, 2-dic: lo que cuesta subir del 0 al 7, suma de `Skills.DEFAULT_XP_PER_LEVEL[0..6]`). Configurable (`experiencia_leyenda`). Referencia: forjar una pieza da 15 de herrería, así que son unas 490 piezas.
@@ -101,7 +101,7 @@ Hoy las habilidades llegan al 10 y el diario (`JournalItem`) solo lo puede usar 
   - El nombre sale dorado: «Colmillo de Ceniza — obra de <leyenda>».
   - Esos objetos pueden ser **legendarios** (ver §8).
 
-## 8. Rareza: lo que falta
+## 8. Rareza: lo que falta (legendario por bautizo hecho en 4.22.2; falta solo «ligada al alma» como rasgo posible)
 - **Legendario** (dorado, ×50 de experiencia): obras bautizadas por una leyenda (§7) o temperamentos que despiertan (§8b). 3 propiedades mayores + 1 rasgo único: se repara sola muy despacio, prende fuego a los zombis, cura al matar, nunca se parte ni se zafa, visión nocturna en la mano (en vez de luz). Nombre propio dado por la leyenda; anuncio.
 - Ligada al alma como rasgo posible del legendario (las reglas de lo ligado ya existen en `Alma`).
 
