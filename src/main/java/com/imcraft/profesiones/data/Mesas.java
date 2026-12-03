@@ -133,7 +133,7 @@ public final class Mesas {
                             "minecraft:scaffolding", "minecraft:fletching_table", "minecraft:cartography_table",
                             "minecraft:armor_stand", "imcraftprof:mesa_trabajo", "imcraftprof:ventanas_madera",
                             "imcraftprof:costados_madera", "imcraftprof:defensa_vigas", "imcraftprof:estacas",
-                            "imcraftprof:mango_*")),
+                            "imcraftprof:mango_*", "imcraftprof:cabeza_madera_*")),
             new Mesa("mesa_trabajo", "Mesa de trabajo", 1, false,
                     List.of("imcraftprof:trapo"), "imcraftprof:hoja_sierra",
                     "¡Se te zafó el clavo y te dio en la mano!", "nada",
@@ -144,7 +144,7 @@ public final class Mesas {
     public static final List<String> A_MANO_DEFECTO = List.of("#minecraft:planks", "minecraft:stick", "minecraft:torch",
             "minecraft:soul_torch", "#minecraft:buttons", "minecraft:*_dye", "minecraft:bone_meal", "minecraft:paper",
             "minecraft:wheat", "minecraft:*_nugget", "minecraft:crafting_table", "imcraftprof:mesa_trabajo",
-            "imcraftprof:trapo", "imcraftprof:cubrebocas", "imcraftprof:aguja", "minecraft:string", "minecraft:white_wool",
+            "imcraftprof:trapo", "imcraftprof:cubrebocas", "imcraftprof:cabeza_pedernal_*", "imcraftprof:aguja", "minecraft:string", "minecraft:white_wool",
             "minecraft:snowball", "minecraft:melon_seeds", "minecraft:pumpkin_seeds", "minecraft:book",
             "minecraft:writable_book", "minecraft:map", "minecraft:flower_banner_pattern",
             // limpieza y repuestos: a mano, para poder arreglar la mesa aunque sea la única

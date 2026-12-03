@@ -65,6 +65,7 @@ public class ImcraftProfesiones {
             event.accept(ModItems.CHATARRA);
             event.accept(ModItems.ALAMBRE_COBRE);
             event.accept(ModItems.MANGO_CORTO);
+            ModItems.CABEZAS.values().forEach(event::accept);
             event.accept(ModItems.MANGO_LARGO);
             event.accept(ModItems.MANGO_FORRADO);
             event.accept(ModItems.DESARMADOR);

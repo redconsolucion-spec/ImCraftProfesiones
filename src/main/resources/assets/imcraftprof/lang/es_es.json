@@ -428,5 +428,15 @@
  "item.imcraftprof.mango_corto": "Mango corto tallado",
  "item.imcraftprof.mango_largo": "Mango largo tallado",
  "item.imcraftprof.mango_forrado": "Mango tallado y forrado",
- "item.imcraftprof.diy_tallado": "Hágalo usted mismo: Tallado"
+ "item.imcraftprof.diy_tallado": "Hágalo usted mismo: Tallado",
+ "item.imcraftprof.cabeza_madera_espada": "Hoja de espada de madera tallada",
+ "item.imcraftprof.cabeza_pedernal_espada": "Hoja de espada de pedernal",
+ "item.imcraftprof.cabeza_madera_hacha": "Cabeza de hacha de madera tallada",
+ "item.imcraftprof.cabeza_pedernal_hacha": "Cabeza de hacha de pedernal",
+ "item.imcraftprof.cabeza_madera_pico": "Cabeza de pico de madera tallada",
+ "item.imcraftprof.cabeza_pedernal_pico": "Cabeza de pico de pedernal",
+ "item.imcraftprof.cabeza_madera_pala": "Cabeza de pala de madera tallada",
+ "item.imcraftprof.cabeza_pedernal_pala": "Cabeza de pala de pedernal",
+ "item.imcraftprof.cabeza_madera_azada": "Cabeza de azada de madera tallada",
+ "item.imcraftprof.cabeza_pedernal_azada": "Cabeza de azada de pedernal"
 }

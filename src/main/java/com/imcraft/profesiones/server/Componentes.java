@@ -274,6 +274,10 @@ public final class Componentes {
      * (nivel 0 → mala, 3 → normal, 6 → buena, 9 → excelente) ± suerte.
      */
     public static void alFabricar(ItemStack st, ServerPlayer p) {
+        if (st.getItem() instanceof com.imcraft.profesiones.item.CabezaItem ci) {
+            cabezaFabricada(st, ci, p);
+            return;
+        }
         if (st.isEmpty() || !(st.getItem() instanceof com.imcraft.profesiones.item.MangoItem)) return;
         if (com.imcraft.profesiones.item.MangoItem.calidad(st) >= 0) return;
         int nivel = SkillData.level(p, "carpinteria");
@@ -281,6 +285,35 @@ public final class Componentes {
         int cal = 1 + nivel / 3 + (r < 2 ? -1 : r >= 8 ? 1 : 0);
         if (Leyenda.es(p, "carpinteria")) cal = Math.max(cal, 3); // 4.22: la leyenda nunca talla peor que «buena»
         com.imcraft.profesiones.item.MangoItem.poner(st, com.imcraft.profesiones.item.MangoItem.madera(st), cal);
+    }
+
+    /**
+     * 4.23: calidad de una cabeza al fabricarla. Madera tallada: carpintería, como los mangos. Pedernal desbastado:
+     * albañilería, una calidad abajo de la piedra labrada. La leyenda del oficio nunca la hace peor que «buena».
+     */
+    private static void cabezaFabricada(ItemStack st, com.imcraft.profesiones.item.CabezaItem ci, ServerPlayer p) {
+        if (com.imcraft.profesiones.item.CabezaItem.calidad(st) >= 0) return;
+        String hab = ci.mat.equals("madera") ? "carpinteria" : "albanileria";
+        int nivel = SkillData.level(p, hab);
+        int r = p.getRandom().nextInt(10);
+        int cal = 1 + nivel / 3 + (r < 2 ? -1 : r >= 8 ? 1 : 0);
+        if (ci.mat.equals("pedernal")) cal -= 1;
+        if (Leyenda.es(p, hab)) cal = Math.max(cal, 3);
+        com.imcraft.profesiones.item.CabezaItem.poner(st, null, Math.max(0, Math.min(4, cal)));
+    }
+
+    /** Nombre del material de la hoja o cabeza. */
+    private static String nombreHoja(CompoundTag h) {
+        String mat = h.getString("mat");
+        return switch (mat) {
+            case "madera" -> "madera de " + madera(h.getString("madera")).nombre();
+            case "pedernal" -> "pedernal desbastado";
+            case "piedra" -> "piedra labrada";
+            default -> {
+                Fragua.Metal met = Fragua.METALES.get(mat);
+                yield met == null ? mat : met.nombre();
+            }
+        };
     }
 
     // ---------- descripción ----------
@@ -295,10 +328,9 @@ public final class Componentes {
         CompoundTag c = datos(st);
         if (c == null) return;
         CompoundTag h = c.getCompound("hoja");
-        Fragua.Metal met = Fragua.METALES.get(h.getString("mat"));
         int ch = Math.max(0, Math.min(4, h.getInt("cal")));
         String temple = h.getString("temple");
-        String hoja = "Hoja: " + (met == null ? h.getString("mat") : met.nombre()) + ", " + Fragua.CALIDAD[ch]
+        String hoja = (Fragua.METALES.containsKey(h.getString("mat")) ? "Hoja: " : "Cabeza: ") + nombreHoja(h) + ", " + Fragua.CALIDAD[ch]
                 + ("templada".equals(temple) ? ", templada" : "");
         if (!(st.getItem() instanceof SwordItem) && ch != 2) hoja += " (minado " + pct((ch - 2) * 0.10) + ")";
         out.add(Component.literal(hoja).withStyle(ChatFormatting.GRAY));

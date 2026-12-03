@@ -54,6 +54,8 @@ public final class ModItems {
     public static final Map<String, RegistryObject<Item>> CHASIS = new LinkedHashMap<>();
     public static final Map<String, RegistryObject<Item>> DIY = new LinkedHashMap<>(), VHS = new LinkedHashMap<>();
     public static RegistryObject<Item> MANGO_CORTO, MANGO_LARGO, MANGO_FORRADO;
+    /** 4.23: cabezas de herramienta de madera y piedra, por "<mat>_<forma>" (madera_pico, pedernal_hacha...). */
+    public static final Map<String, RegistryObject<Item>> CABEZAS = new LinkedHashMap<>();
     /** Restos de la Promesa, uno por tipo (clave = la de Rareza.tipoClave). */
     public static final Map<String, RegistryObject<Item>> RESTOS = new LinkedHashMap<>();
     public static RegistryObject<Item> CHATARRA, ALAMBRE_COBRE, DESARMADOR, CIZALLA, SOPLETE, MANGUERA;
@@ -121,6 +123,10 @@ public final class ModItems {
         MANGO_CORTO = ITEMS.register("mango_corto", () -> new MangoItem("corto", new Item.Properties()));
         MANGO_LARGO = ITEMS.register("mango_largo", () -> new MangoItem("largo", new Item.Properties().stacksTo(16)));
         MANGO_FORRADO = ITEMS.register("mango_forrado", () -> new MangoItem("forrado", new Item.Properties()));
+        for (String mat : new String[]{"madera", "pedernal"})
+            for (String forma : new String[]{"espada", "hacha", "pico", "pala", "azada"})
+                CABEZAS.put(mat + "_" + forma, ITEMS.register("cabeza_" + mat + "_" + forma,
+                        () -> new CabezaItem(mat, forma, new Item.Properties().stacksTo(16))));
         CHATARRA = ITEMS.register("chatarra", () -> new Item(new Item.Properties()));
         ALAMBRE_COBRE = ITEMS.register("alambre_cobre", () -> new Item(new Item.Properties()));
         DESARMADOR = ITEMS.register("desarmador", () -> new HerramientaDesarmeItem("Aparatos, lámparas y electrónica", new Item.Properties().durability(160)));

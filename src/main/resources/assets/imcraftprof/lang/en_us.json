@@ -428,5 +428,15 @@
  "item.imcraftprof.mango_corto": "Carved short handle",
  "item.imcraftprof.mango_largo": "Carved long handle",
  "item.imcraftprof.mango_forrado": "Wrapped carved handle",
- "item.imcraftprof.diy_tallado": "DIY: Carving"
+ "item.imcraftprof.diy_tallado": "DIY: Carving",
+ "item.imcraftprof.cabeza_madera_espada": "Carved wooden sword blade",
+ "item.imcraftprof.cabeza_pedernal_espada": "Knapped flint sword blade",
+ "item.imcraftprof.cabeza_madera_hacha": "Carved wooden axe head",
+ "item.imcraftprof.cabeza_pedernal_hacha": "Knapped flint axe head",
+ "item.imcraftprof.cabeza_madera_pico": "Carved wooden pickaxe head",
+ "item.imcraftprof.cabeza_pedernal_pico": "Knapped flint pickaxe head",
+ "item.imcraftprof.cabeza_madera_pala": "Carved wooden shovel head",
+ "item.imcraftprof.cabeza_pedernal_pala": "Knapped flint shovel head",
+ "item.imcraftprof.cabeza_madera_azada": "Carved wooden hoe head",
+ "item.imcraftprof.cabeza_pedernal_azada": "Knapped flint hoe head"
 }

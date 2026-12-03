@@ -378,7 +378,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 17;
+    public static final int AJUSTES_VERSION = 18;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -523,6 +523,14 @@ public final class KitConfig {
                 }
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:fundente")) d.a_mano.add("imcraftprof:fundente");
+        }
+        if (v < 18) {
+            // 4.23.0: cabezas de madera en el banco de carpintero; de pedernal, a mano
+            if (d.mesas_recetas != null) {
+                List<String> l = d.mesas_recetas.computeIfAbsent("banco_carpintero", k -> new ArrayList<>());
+                if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
+            }
+            if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
         }
         if (v < 15 && d.mesas_recetas != null) {
             // 4.21.1: tallado de mangos en el banco de carpintero
