@@ -128,7 +128,7 @@ public class MesaBlockEntity extends BlockEntity {
 
     /** 5.11: la mejora del espacio i si está puesta y no está rota (la rota no hace nada). */
     @org.jetbrains.annotations.Nullable
-    public MejoraItem activa(int i) {
+    public net.minecraft.world.item.Item activa(int i) {
         ItemStack st = extras.getItem(i);
         return st.getItem() instanceof MejoraItem mi && !MejoraItem.rota(st) ? mi : null;
     }
@@ -212,8 +212,7 @@ public class MesaBlockEntity extends BlockEntity {
         if (n <= 0) return;
         boolean cambio = false;
         for (int i = 0; i < 3; i++) {
-            MejoraItem mi = activa(i);
-            if (mi == null) continue;
+            if (!(activa(i) instanceof MejoraItem mi)) continue;
             if (mi.mejora.especial().equals("motor") && energia != 1) continue; // sin luz no trabaja, no se gasta
             ItemStack st = extras.getItem(i);
             int r = MejoraItem.gastar(st, n);
