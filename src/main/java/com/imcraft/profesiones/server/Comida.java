@@ -46,6 +46,7 @@ import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
+import javax.annotation.Nullable;
 
 /**
  * 5.3: la comida se echa a perder (fresca → pasada → echada a perder), con cualquier mod de comida.
@@ -112,6 +113,7 @@ public final class Comida {
     public static void onClic(PlayerInteractEvent.RightClickBlock e) {
         if (e.getLevel().isClientSide()) return;
         CLIC.put(e.getEntity().getUUID(), new long[]{e.getPos().asLong(), e.getLevel().getGameTime()});
+        if (e.getLevel() instanceof ServerLevel sl && esOlla(sl.getBlockEntity(e.getPos()))) anotarOlla(sl, e.getPos());
     }
 
     @SubscribeEvent
@@ -223,7 +225,14 @@ public final class Comida {
         Info in = info(lvl, out);
         if (in.vida <= 0) return;
         double f = sf / cuantos, n = sn / cuantos, rr = sr / cuantos;
-        CompoundTag t = out.getOrCreateTagElement(TAG);
+        CompoundTag t = out.getTagElement(TAG);
+        if (t != null) {
+            // la pila ya traía porciones (olla): se queda lo peor de las dos
+            f = Math.max(f, Math.max(0, fraccion(out, ahora)));
+            n = Math.max(n, t.getDouble("n"));
+            rr = Math.max(rr, t.getDouble("r"));
+        }
+        t = out.getOrCreateTagElement(TAG);
         t.putInt("v", in.vida);
         guardar(t, ahora, Math.min(f, 0.999) * in.vida, AMBIENTE, 1.0, 0);
         if (n > 0) t.putDouble("n", Math.round(n * 100) / 100.0);
@@ -239,15 +248,148 @@ public final class Comida {
         if (!fuentes.isEmpty()) heredarPlatillo(p.serverLevel(), st, fuentes);
     }
 
-    /** Fogata: lo cocido cae como ítem junto a ella; mientras cae, lo crudo sigue en la fogata. */
+    // ------------------------------------------------------------------ Farmer's Delight y otros (sin depender del mod)
+
+    /** Bloques de otros mods que cocinan o cortan y sueltan el resultado como ítem (tabla de cortar, estufa, sartén). */
+    private static final Pattern ES_COCINA = Pattern.compile("(CuttingBoard|Stove|Skillet|Grill|Griddle)BlockEntity");
+    private static final Map<Class<?>, java.lang.reflect.Method> METODO = new ConcurrentHashMap<>();
+    private static final java.lang.reflect.Method NINGUNO;
+    static {
+        try {
+            NINGUNO = Object.class.getMethod("hashCode");
+        } catch (NoSuchMethodException ex) {
+            throw new IllegalStateException(ex);
+        }
+    }
+
+    /** Lo que guarda un bloque de otro mod, por reflexión: getStoredItem / getStoredStack / getInventory / getItems. */
+    private static List<ItemStack> contenido(BlockEntity be) {
+        java.lang.reflect.Method m = METODO.computeIfAbsent(be.getClass(), k -> {
+            for (String n : List.of("getStoredItem", "getStoredStack", "getInventory", "getItems")) {
+                try {
+                    java.lang.reflect.Method x = k.getMethod(n);
+                    if (x.getParameterCount() == 0) return x;
+                } catch (Exception ignored) {
+                }
+            }
+            return NINGUNO;
+        });
+        List<ItemStack> out = new ArrayList<>();
+        if (m == NINGUNO) return out;
+        try {
+            Object o = m.invoke(be);
+            if (o instanceof ItemStack st) out.add(st);
+            else if (o instanceof net.minecraftforge.items.IItemHandler h) for (int i = 0; i < h.getSlots(); i++) out.add(h.getStackInSlot(i));
+            else if (o instanceof List<?> l) for (Object x : l) if (x instanceof ItemStack st) out.add(st);
+        } catch (Exception ignored) {
+        }
+        return out;
+    }
+
+    /**
+     * Olla de Farmer's Delight: casillas 0-5 ingredientes, 6 el platillo y 8 la salida (`CookingPotBlockEntity.getInventory()`).
+     * Se fotografía al empezar el tick del servidor y se compara al terminar (los bloques cocinan en medio):
+     * si creció el platillo, hereda de lo que se gastó.
+     */
+    private static final Map<net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level>, java.util.Set<BlockPos>> OLLAS = new ConcurrentHashMap<>();
+    private record Foto(ServerLevel lvl, BlockPos pos, ItemStack[] ingredientes, int platillo, int salida) {}
+    private static final List<Foto> FOTOS = new ArrayList<>();
+    private static final int OLLA_INGREDIENTES = 6, OLLA_PLATILLO = 6, OLLA_SALIDA = 8;
+
+    private static boolean esOlla(BlockEntity be) {
+        return be != null && be.getClass().getSimpleName().equals("CookingPotBlockEntity");
+    }
+
+    private static void anotarOlla(ServerLevel lvl, BlockPos pos) {
+        OLLAS.computeIfAbsent(lvl.dimension(), k -> ConcurrentHashMap.newKeySet()).add(pos.immutable());
+    }
+
+    @Nullable
+    private static net.minecraftforge.items.IItemHandler inventarioOlla(BlockEntity be) {
+        try {
+            Object o = be.getClass().getMethod("getInventory").invoke(be);
+            if (o instanceof net.minecraftforge.items.IItemHandler h && h.getSlots() > OLLA_SALIDA) return h;
+        } catch (Exception ignored) {
+        }
+        return null;
+    }
+
+    @SubscribeEvent
+    public static void onChunk(net.minecraftforge.event.level.ChunkEvent.Load e) {
+        if (!(e.getLevel() instanceof ServerLevel sl) || !(e.getChunk() instanceof net.minecraft.world.level.chunk.LevelChunk lc)) return;
+        for (BlockEntity be : lc.getBlockEntities().values()) if (esOlla(be)) anotarOlla(sl, be.getBlockPos());
+    }
+
+    @SubscribeEvent
+    public static void onServidor(TickEvent.ServerTickEvent e) {
+        if (OLLAS.isEmpty() || !activa()) return;
+        if (e.phase == TickEvent.Phase.START) {
+            FOTOS.clear();
+            for (ServerLevel lvl : e.getServer().getAllLevels()) {
+                java.util.Set<BlockPos> ps = OLLAS.get(lvl.dimension());
+                if (ps == null || ps.isEmpty()) continue;
+                for (java.util.Iterator<BlockPos> it = ps.iterator(); it.hasNext(); ) {
+                    BlockPos pos = it.next();
+                    if (!lvl.isLoaded(pos)) continue;
+                    BlockEntity be = lvl.getBlockEntity(pos);
+                    net.minecraftforge.items.IItemHandler h = esOlla(be) ? inventarioOlla(be) : null;
+                    if (h == null) {
+                        it.remove();
+                        continue;
+                    }
+                    ItemStack[] ing = new ItemStack[OLLA_INGREDIENTES];
+                    boolean hay = false;
+                    for (int i = 0; i < OLLA_INGREDIENTES; i++) {
+                        ing[i] = h.getStackInSlot(i).copy();
+                        hay |= !ing[i].isEmpty();
+                    }
+                    if (hay) FOTOS.add(new Foto(lvl, pos, ing, h.getStackInSlot(OLLA_PLATILLO).getCount(), h.getStackInSlot(OLLA_SALIDA).getCount()));
+                }
+            }
+        } else {
+            for (Foto f : FOTOS) {
+                    ServerLevel lvl = f.lvl();
+                    BlockEntity be = lvl.getBlockEntity(f.pos());
+                    net.minecraftforge.items.IItemHandler h = esOlla(be) ? inventarioOlla(be) : null;
+                    if (h == null) continue;
+                    // el platillo crece en su casilla; si había tazones, la olla lo pasa a la salida en el mismo tick
+                    ItemStack platillo = h.getStackInSlot(OLLA_PLATILLO);
+                    if (platillo.isEmpty() || platillo.getCount() <= f.platillo()) {
+                        platillo = h.getStackInSlot(OLLA_SALIDA);
+                        if (platillo.isEmpty() || platillo.getCount() <= f.salida()) continue;
+                    }
+                    List<ItemStack> gastado = new ArrayList<>();
+                    for (int i = 0; i < OLLA_INGREDIENTES; i++) {
+                        int antes = f.ingredientes()[i].getCount(), ahora = h.getStackInSlot(i).getCount();
+                        if (h.getStackInSlot(i).isEmpty() || !ItemStack.isSameItem(h.getStackInSlot(i), f.ingredientes()[i])) ahora = 0;
+                        if (ahora < antes) gastado.add(f.ingredientes()[i].copyWithCount(1));
+                    }
+                    if (!gastado.isEmpty()) {
+                        heredarPlatillo(lvl, platillo, gastado);
+                        be.setChanged();
+                    }
+            }
+            FOTOS.clear();
+        }
+    }
+
+    /** Fogata (y tabla, estufa o sartén de otros mods): lo cocido cae como ítem junto a ella; mientras cae, lo crudo sigue ahí. */
     @SubscribeEvent
     public static void onEntidad(net.minecraftforge.event.entity.EntityJoinLevelEvent e) {
         if (!(e.getLevel() instanceof ServerLevel sl) || !(e.getEntity() instanceof net.minecraft.world.entity.item.ItemEntity ie) || !activa()) return;
         ItemStack out = ie.getItem();
         if (!out.isEdible()) return;
-        if (!(sl.getBlockEntity(ie.blockPosition()) instanceof net.minecraft.world.level.block.entity.CampfireBlockEntity cf)) return;
         List<ItemStack> fuentes = new ArrayList<>();
-        for (ItemStack x : cf.getItems()) if (!x.isEmpty()) fuentes.add(x);
+        for (BlockPos q : List.of(ie.blockPosition(), ie.blockPosition().below())) {
+            BlockEntity be = sl.getBlockEntity(q);
+            if (be instanceof net.minecraft.world.level.block.entity.CampfireBlockEntity cf) {
+                for (ItemStack x : cf.getItems()) if (!x.isEmpty()) fuentes.add(x);
+            } else if (be != null && ES_COCINA.matcher(be.getClass().getSimpleName()).find()) {
+                fuentes.addAll(contenido(be));
+            }
+            if (!fuentes.isEmpty()) break;
+        }
+        fuentes.removeIf(x -> x.isEmpty() || !x.isEdible());
         if (fuentes.isEmpty()) return;
         heredar(sl, out, fuentes);
         ie.setItem(out);
