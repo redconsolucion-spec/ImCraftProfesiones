@@ -1,0 +1,1333 @@
+@@ITEM", f"{m[1]}:{m[2]}", "|", lang.get(f"item.{m[1]}.{m[2]}") or lang.get(f"block.{m[1]}.{m[2]}") or "")
+@@TAG", f"{m[1]}:{m[2]}", "=", " ".join(vals))
+@@RECETAS", " ".join(sorted(str(x) for x in tipos)))
+@@CLASE", n)
+@@MOD farmers-delight 1.20.1-1.3.4 FarmersDelight-1.20.1-1.3.4.jar
+@@DEP []
+@@TOML modId = "farmersdelight"
+@@TOML modId = "forge"
+@@TOML mandatory = true
+@@TOML versionRange = "[47.1.0,)"
+@@TOML modId = "minecraft"
+@@TOML mandatory = true
+@@TOML versionRange = "[1.20,1.20.1]"
+@@TOML modId = "crafttweaker"
+@@TOML mandatory = false
+@@TOML versionRange = "[14.0.6,)"
+@@ITEM farmersdelight:acacia_cabinet | Acacia Cabinet
+@@ITEM farmersdelight:apple_cider | Apple Cider
+@@ITEM farmersdelight:apple_pie | Apple Pie
+@@ITEM farmersdelight:apple_pie_slice | Slice of Apple Pie
+@@ITEM farmersdelight:bacon | Raw Bacon
+@@ITEM farmersdelight:bacon_and_eggs | Bacon and Eggs
+@@ITEM farmersdelight:bacon_sandwich | Bacon Sandwich
+@@ITEM farmersdelight:baked_cod_stew | Baked Cod Stew
+@@ITEM farmersdelight:bamboo_basket | Bamboo Basket
+@@ITEM farmersdelight:bamboo_cabinet | Bamboo Cabinet
+@@ITEM farmersdelight:barbecue_stick | Barbecue on a Stick
+@@ITEM farmersdelight:beef_patty | Beef Patty
+@@ITEM farmersdelight:beef_stew | Beef Stew
+@@ITEM farmersdelight:beetroot_crate | Beetroot Crate
+@@ITEM farmersdelight:birch_cabinet | Birch Cabinet
+@@ITEM farmersdelight:black_canvas_sign | Black Canvas Sign
+@@ITEM farmersdelight:black_hanging_canvas_sign | Black Hanging Canvas Sign
+@@ITEM farmersdelight:blue_canvas_sign | Blue Canvas Sign
+@@ITEM farmersdelight:blue_hanging_canvas_sign | Blue Hanging Canvas Sign
+@@ITEM farmersdelight:bone_broth | Bone Broth
+@@ITEM farmersdelight:brown_canvas_sign | Brown Canvas Sign
+@@ITEM farmersdelight:brown_hanging_canvas_sign | Brown Hanging Canvas Sign
+@@ITEM farmersdelight:brown_mushroom_colony | Brown Mushroom Colony
+@@ITEM farmersdelight:cabbage | Cabbage
+@@ITEM farmersdelight:cabbage_crate | Cabbage Crate
+@@ITEM farmersdelight:cabbage_leaf | Cabbage Leaf
+@@ITEM farmersdelight:cabbage_rolls | Cabbage Rolls
+@@ITEM farmersdelight:cabbage_seeds | Cabbage Seeds
+@@ITEM farmersdelight:cake_slice | Slice of Cake
+@@ITEM farmersdelight:canvas | Canvas
+@@ITEM farmersdelight:canvas_rug | Canvas Rug
+@@ITEM farmersdelight:canvas_sign | Canvas Sign
+@@ITEM farmersdelight:carrot_crate | Carrot Crate
+@@ITEM farmersdelight:cherry_cabinet | Cherry Cabinet
+@@ITEM farmersdelight:chicken_cuts | Raw Chicken Cuts
+@@ITEM farmersdelight:chicken_sandwich | Chicken Sandwich
+@@ITEM farmersdelight:chicken_soup | Chicken Soup
+@@ITEM farmersdelight:chocolate_pie | Chocolate Pie
+@@ITEM farmersdelight:chocolate_pie_slice | Slice of Chocolate Pie
+@@ITEM farmersdelight:cod_roll | Cod Roll
+@@ITEM farmersdelight:cod_slice | Raw Cod Slice
+@@ITEM farmersdelight:cooked_bacon | Cooked Bacon
+@@ITEM farmersdelight:cooked_chicken_cuts | Cooked Chicken Cuts
+@@ITEM farmersdelight:cooked_cod_slice | Cooked Cod Slice
+@@ITEM farmersdelight:cooked_mutton_chops | Cooked Mutton Chops
+@@ITEM farmersdelight:cooked_rice | Cooked Rice
+@@ITEM farmersdelight:cooked_salmon_slice | Cooked Salmon Slice
+@@ITEM farmersdelight:cooking_pot | Cooking Pot
+@@ITEM farmersdelight:crimson_cabinet | Crimson Cabinet
+@@ITEM farmersdelight:cutting_board | Cutting Board
+@@ITEM farmersdelight:cyan_canvas_sign | Cyan Canvas Sign
+@@ITEM farmersdelight:cyan_hanging_canvas_sign | Cyan Hanging Canvas Sign
+@@ITEM farmersdelight:dark_oak_cabinet | Dark Oak Cabinet
+@@ITEM farmersdelight:debug_pumpkin_pie | 
+@@ITEM farmersdelight:diamond_knife | Diamond Knife
+@@ITEM farmersdelight:dog_food | Dog Food
+@@ITEM farmersdelight:dumplings | Dumplings
+@@ITEM farmersdelight:egg_sandwich | Egg Sandwich
+@@ITEM farmersdelight:fish_stew | Fish Stew
+@@ITEM farmersdelight:flint_knife | Flint Knife
+@@ITEM farmersdelight:fried_egg | Fried Egg
+@@ITEM farmersdelight:fried_rice | Fried Rice
+@@ITEM farmersdelight:fruit_salad | Fruit Salad
+@@ITEM farmersdelight:full_tatami_mat | Full Tatami Mat
+@@ITEM farmersdelight:gleaming_salad | Bowl of Gleaming Salad
+@@ITEM farmersdelight:gleaming_salad_block | Gleaming Salad
+@@ITEM farmersdelight:glow_berry_custard | Glow Berry Custard
+@@ITEM farmersdelight:golden_knife | Golden Knife
+@@ITEM farmersdelight:gray_canvas_sign | Gray Canvas Sign
+@@ITEM farmersdelight:gray_hanging_canvas_sign | Gray Hanging Canvas Sign
+@@ITEM farmersdelight:green_canvas_sign | Green Canvas Sign
+@@ITEM farmersdelight:green_hanging_canvas_sign | Green Hanging Canvas Sign
+@@ITEM farmersdelight:grilled_salmon | Grilled Salmon
+@@ITEM farmersdelight:half_tatami_mat | Half Tatami Mat
+@@ITEM farmersdelight:ham | Ham
+@@ITEM farmersdelight:hamburger | Hamburger
+@@ITEM farmersdelight:hanging_canvas_sign | Hanging Canvas Sign
+@@ITEM farmersdelight:honey_cookie | Honey Cookie
+@@ITEM farmersdelight:honey_glazed_ham | Plate of Honey Glazed Ham
+@@ITEM farmersdelight:honey_glazed_ham_block | Honey Glazed Ham
+@@ITEM farmersdelight:horse_feed | Horse Feed
+@@ITEM farmersdelight:hot_cocoa | Hot Cocoa
+@@ITEM farmersdelight:iron_knife | Iron Knife
+@@ITEM farmersdelight:jungle_cabinet | Jungle Cabinet
+@@ITEM farmersdelight:kelp_roll | Kelp Roll
+@@ITEM farmersdelight:kelp_roll_slice | Kelp Roll Slice
+@@ITEM farmersdelight:light_blue_canvas_sign | Light Blue Canvas Sign
+@@ITEM farmersdelight:light_blue_hanging_canvas_sign | Light Blue Hanging Canvas Sign
+@@ITEM farmersdelight:light_gray_canvas_sign | Light Gray Canvas Sign
+@@ITEM farmersdelight:light_gray_hanging_canvas_sign | Light Gray Hanging Canvas Sign
+@@ITEM farmersdelight:lime_canvas_sign | Lime Canvas Sign
+@@ITEM farmersdelight:lime_hanging_canvas_sign | Lime Hanging Canvas Sign
+@@ITEM farmersdelight:magenta_canvas_sign | Magenta Canvas Sign
+@@ITEM farmersdelight:magenta_hanging_canvas_sign | Magenta Hanging Canvas Sign
+@@ITEM farmersdelight:mangrove_cabinet | Mangrove Cabinet
+@@ITEM farmersdelight:melon_juice | Melon Juice
+@@ITEM farmersdelight:melon_popsicle | Melon Popsicle
+@@ITEM farmersdelight:milk_bottle | Milk Bottle
+@@ITEM farmersdelight:minced_beef | Minced Beef
+@@ITEM farmersdelight:mixed_salad | Mixed Salad
+@@ITEM farmersdelight:mug | 
+@@ITEM farmersdelight:mushroom_rice | Mushroom Rice
+@@ITEM farmersdelight:mutton_chops | Raw Mutton Chops
+@@ITEM farmersdelight:mutton_wrap | Mutton Wrap
+@@ITEM farmersdelight:nether_salad | Nether Salad
+@@ITEM farmersdelight:netherite_knife | Netherite Knife
+@@ITEM farmersdelight:noodle_soup | Noodle Soup
+@@ITEM farmersdelight:oak_cabinet | Oak Cabinet
+@@ITEM farmersdelight:onion | Onion
+@@ITEM farmersdelight:onion_crate | Onion Crate
+@@ITEM farmersdelight:onion_soup | Onion Soup
+@@ITEM farmersdelight:orange_canvas_sign | Orange Canvas Sign
+@@ITEM farmersdelight:orange_hanging_canvas_sign | Orange Hanging Canvas Sign
+@@ITEM farmersdelight:organic_compost | Organic Compost
+@@ITEM farmersdelight:pasta_with_meatballs | Pasta with Meatballs
+@@ITEM farmersdelight:pasta_with_mutton_chop | Pasta with Mutton Chop
+@@ITEM farmersdelight:pie_crust | Pie Crust
+@@ITEM farmersdelight:pink_canvas_sign | Pink Canvas Sign
+@@ITEM farmersdelight:pink_hanging_canvas_sign | Pink Hanging Canvas Sign
+@@ITEM farmersdelight:potato_crate | Potato Crate
+@@ITEM farmersdelight:pumpkin_pie_slice | Slice of Pumpkin Pie
+@@ITEM farmersdelight:pumpkin_slice | Pumpkin Slice
+@@ITEM farmersdelight:pumpkin_soup | Pumpkin Soup
+@@ITEM farmersdelight:purple_canvas_sign | Purple Canvas Sign
+@@ITEM farmersdelight:purple_hanging_canvas_sign | Purple Hanging Canvas Sign
+@@ITEM farmersdelight:ratatouille | Ratatouille
+@@ITEM farmersdelight:raw_pasta | Raw Pasta
+@@ITEM farmersdelight:red_canvas_sign | Red Canvas Sign
+@@ITEM farmersdelight:red_hanging_canvas_sign | Red Hanging Canvas Sign
+@@ITEM farmersdelight:red_mushroom_colony | Red Mushroom Colony
+@@ITEM farmersdelight:rice | Rice
+@@ITEM farmersdelight:rice_bag | Bag of Rice
+@@ITEM farmersdelight:rice_bale | Rice Bale
+@@ITEM farmersdelight:rice_panicle | Rice Panicle
+@@ITEM farmersdelight:rice_roll_medley_block | Rice Roll Medley
+@@ITEM farmersdelight:rich_soil | Rich Soil
+@@ITEM farmersdelight:rich_soil_farmland | Rich Soil Farmland
+@@ITEM farmersdelight:roast_chicken | Plate of Roast Chicken
+@@ITEM farmersdelight:roast_chicken_block | Roast Chicken
+@@ITEM farmersdelight:roasted_mutton_chops | Roasted Mutton Chops
+@@ITEM farmersdelight:rope | Rope
+@@ITEM farmersdelight:rope_fence | Rope Fence
+@@ITEM farmersdelight:rope_fence_gate | Rope Fence Gate
+@@ITEM farmersdelight:rotten_tomato | Rotten Tomato
+@@ITEM farmersdelight:safety_net | Safety Net
+@@ITEM farmersdelight:salmon_roll | Salmon Roll
+@@ITEM farmersdelight:salmon_slice | Raw Salmon Slice
+@@ITEM farmersdelight:sandy_shrub | Sandy Shrub
+@@ITEM farmersdelight:shepherds_pie | Plate of Shepherd's Pie
+@@ITEM farmersdelight:shepherds_pie_block | Shepherd's Pie
+@@ITEM farmersdelight:skillet | Skillet
+@@ITEM farmersdelight:skillet_cooking | 
+@@ITEM farmersdelight:smoked_ham | Smoked Ham
+@@ITEM farmersdelight:spruce_cabinet | Spruce Cabinet
+@@ITEM farmersdelight:squid_ink_pasta | Squid Ink Pasta
+@@ITEM farmersdelight:steak_and_potatoes | Steak and Potatoes
+@@ITEM farmersdelight:stove | Stove
+@@ITEM farmersdelight:straw | Straw
+@@ITEM farmersdelight:straw_bale | Straw Bale
+@@ITEM farmersdelight:stuffed_potato | Stuffed Potato
+@@ITEM farmersdelight:stuffed_pumpkin | Bowl of Stuffed Pumpkin
+@@ITEM farmersdelight:stuffed_pumpkin_block | Stuffed Pumpkin
+@@ITEM farmersdelight:sweet_berry_cheesecake | Sweet Berry Cheesecake
+@@ITEM farmersdelight:sweet_berry_cheesecake_slice | Slice of Sweet Berry Cheesecake
+@@ITEM farmersdelight:sweet_berry_cookie | Sweet Berry Cookie
+@@ITEM farmersdelight:tatami | Tatami Block
+@@ITEM farmersdelight:tomato | Tomato
+@@ITEM farmersdelight:tomato_crate | Tomato Crate
+@@ITEM farmersdelight:tomato_sauce | Tomato Sauce
+@@ITEM farmersdelight:tomato_seeds | Tomato Seeds
+@@ITEM farmersdelight:tree_bark | Tree Bark
+@@ITEM farmersdelight:vegetable_noodles | Vegetable Noodles
+@@ITEM farmersdelight:vegetable_soup | Vegetable Soup
+@@ITEM farmersdelight:warped_cabinet | Warped Cabinet
+@@ITEM farmersdelight:wheat_dough | Wheat Dough
+@@ITEM farmersdelight:white_canvas_sign | White Canvas Sign
+@@ITEM farmersdelight:white_hanging_canvas_sign | White Hanging Canvas Sign
+@@ITEM farmersdelight:wild_beetroots | Sea Beet
+@@ITEM farmersdelight:wild_cabbages | Wild Cabbage
+@@ITEM farmersdelight:wild_carrots | Wild Carrot
+@@ITEM farmersdelight:wild_onions | Wild Onion
+@@ITEM farmersdelight:wild_potatoes | Wild Potato
+@@ITEM farmersdelight:wild_rice | Wild Rice
+@@ITEM farmersdelight:wild_tomatoes | Tomato Shrub
+@@ITEM farmersdelight:wooden_basket | Basket
+@@ITEM farmersdelight:yellow_canvas_sign | Yellow Canvas Sign
+@@ITEM farmersdelight:yellow_hanging_canvas_sign | Yellow Hanging Canvas Sign
+@@TAG create:upright_on_belt = #farmersdelight:meals #farmersdelight:drinks #farmersdelight:feasts farmersdelight:tomato_sauce farmersdelight:dog_food farmersdelight:fruit_salad farmersdelight:nether_salad farmersdelight:pie_crust farmersdelight:apple_pie farmersdelight:sweet_berry_cheesecake farmersdelight:chocolate_pie
+@@TAG createaddition:plant_foods = farmersdelight:pumpkin_slice farmersdelight:rotten_tomato farmersdelight:rice_panicle
+@@TAG createaddition:plants = farmersdelight:sandy_shrub farmersdelight:brown_mushroom_colony farmersdelight:red_mushroom_colony
+@@TAG farmersdelight:cabinets = #farmersdelight:cabinets/wooden
+@@TAG farmersdelight:cabinets/wooden = farmersdelight:oak_cabinet farmersdelight:spruce_cabinet farmersdelight:birch_cabinet farmersdelight:jungle_cabinet farmersdelight:acacia_cabinet farmersdelight:dark_oak_cabinet farmersdelight:mangrove_cabinet farmersdelight:cherry_cabinet farmersdelight:bamboo_cabinet farmersdelight:crimson_cabinet farmersdelight:warped_cabinet
+@@TAG farmersdelight:canvas_signs = farmersdelight:canvas_sign farmersdelight:white_canvas_sign farmersdelight:orange_canvas_sign farmersdelight:magenta_canvas_sign farmersdelight:light_blue_canvas_sign farmersdelight:yellow_canvas_sign farmersdelight:lime_canvas_sign farmersdelight:pink_canvas_sign farmersdelight:gray_canvas_sign farmersdelight:light_gray_canvas_sign farmersdelight:cyan_canvas_sign farmersdelight:purple_canvas_sign farmersdelight:blue_canvas_sign farmersdelight:brown_canvas_sign farmersdelight:green_canvas_sign farmersdelight:red_canvas_sign farmersdelight:black_canvas_sign
+@@TAG farmersdelight:drinks = farmersdelight:milk_bottle farmersdelight:apple_cider farmersdelight:melon_juice farmersdelight:hot_cocoa
+@@TAG farmersdelight:feasts = farmersdelight:roast_chicken_block farmersdelight:stuffed_pumpkin_block farmersdelight:shepherds_pie_block farmersdelight:honey_glazed_ham_block farmersdelight:gleaming_salad_block farmersdelight:rice_roll_medley_block
+@@TAG farmersdelight:flat_on_cutting_board = minecraft:trident minecraft:spyglass supplementaries:quiver autumnity:turkey autumnity:cooked_turkey
+@@TAG farmersdelight:hanging_canvas_signs = farmersdelight:hanging_canvas_sign farmersdelight:white_hanging_canvas_sign farmersdelight:orange_hanging_canvas_sign farmersdelight:magenta_hanging_canvas_sign farmersdelight:light_blue_hanging_canvas_sign farmersdelight:yellow_hanging_canvas_sign farmersdelight:lime_hanging_canvas_sign farmersdelight:pink_hanging_canvas_sign farmersdelight:gray_hanging_canvas_sign farmersdelight:light_gray_hanging_canvas_sign farmersdelight:cyan_hanging_canvas_sign farmersdelight:purple_hanging_canvas_sign farmersdelight:blue_hanging_canvas_sign farmersdelight:brown_hanging_canvas_sign farmersdelight:green_hanging_canvas_sign farmersdelight:red_hanging_canvas_sign farmersdelight:black_hanging_canvas_sign
+@@TAG farmersdelight:meals = minecraft:mushroom_stew minecraft:beetroot_soup minecraft:rabbit_stew farmersdelight:mixed_salad farmersdelight:cooked_rice farmersdelight:bone_broth farmersdelight:beef_stew farmersdelight:vegetable_soup farmersdelight:fish_stew farmersdelight:chicken_soup farmersdelight:fried_rice farmersdelight:pumpkin_soup farmersdelight:baked_cod_stew farmersdelight:noodle_soup farmersdelight:onion_soup farmersdelight:bacon_and_eggs farmersdelight:ratatouille farmersdelight:steak_and_potatoes farmersdelight:pasta_with_meatballs farmersdelight:pasta_with_mutton_chop farmersdelight:mushroom_rice farmersdelight:roasted_mutton_chops farmersdelight:vegetable_noodles farmersdelight:squid_ink_pasta farmersdelight:grilled_salmon farmersdelight:roast_chicken farmersdelight:stuffed_pumpkin farmersdelight:honey_glazed_ham farmersdelight:shepherds_pie farmersdelight:gleaming_salad
+@@TAG farmersdelight:mushroom_colonies = farmersdelight:brown_mushroom_colony farmersdelight:red_mushroom_colony
+@@TAG farmersdelight:pies = minecraft:pumpkin_pie farmersdelight:apple_pie farmersdelight:sweet_berry_cheesecake farmersdelight:chocolate_pie
+@@TAG farmersdelight:serving_containers = minecraft:bowl minecraft:glass_bottle minecraft:bucket
+@@TAG farmersdelight:snacks = farmersdelight:barbecue_stick farmersdelight:egg_sandwich farmersdelight:chicken_sandwich farmersdelight:hamburger farmersdelight:bacon_sandwich farmersdelight:mutton_wrap farmersdelight:dumplings farmersdelight:stuffed_potato farmersdelight:cabbage_rolls farmersdelight:salmon_roll farmersdelight:cod_roll farmersdelight:kelp_roll farmersdelight:kelp_roll_slice
+@@TAG farmersdelight:straw_harvesters = #farmersdelight:tools/knives
+@@TAG farmersdelight:sweets = minecraft:cake minecraft:cookie farmersdelight:cake_slice farmersdelight:apple_pie_slice farmersdelight:sweet_berry_cheesecake_slice farmersdelight:chocolate_pie_slice farmersdelight:pumpkin_pie_slice farmersdelight:sweet_berry_cookie farmersdelight:honey_cookie farmersdelight:melon_popsicle farmersdelight:glow_berry_custard farmersdelight:fruit_salad
+@@TAG farmersdelight:tools/knives = farmersdelight:flint_knife farmersdelight:iron_knife farmersdelight:diamond_knife farmersdelight:golden_knife farmersdelight:netherite_knife
+@@TAG farmersdelight:wild_crops = farmersdelight:wild_carrots farmersdelight:wild_potatoes farmersdelight:wild_beetroots farmersdelight:wild_cabbages farmersdelight:wild_tomatoes farmersdelight:wild_onions farmersdelight:wild_rice
+@@TAG forge:berries = minecraft:sweet_berries minecraft:glow_berries
+@@TAG forge:bread = #forge:bread/wheat
+@@TAG forge:bread/wheat = minecraft:bread
+@@TAG forge:buckets/water = minecraft:water_bucket
+@@TAG forge:cooked_bacon = farmersdelight:cooked_bacon
+@@TAG forge:cooked_beef = minecraft:cooked_beef farmersdelight:beef_patty
+@@TAG forge:cooked_chicken = minecraft:cooked_chicken farmersdelight:cooked_chicken_cuts
+@@TAG forge:cooked_eggs = farmersdelight:fried_egg
+@@TAG forge:cooked_fishes = #forge:cooked_fishes/cod #forge:cooked_fishes/salmon
+@@TAG forge:cooked_fishes/cod = minecraft:cooked_cod farmersdelight:cooked_cod_slice
+@@TAG forge:cooked_fishes/salmon = minecraft:cooked_salmon farmersdelight:cooked_salmon_slice
+@@TAG forge:cooked_mutton = minecraft:cooked_mutton farmersdelight:cooked_mutton_chops
+@@TAG forge:cooked_pork = minecraft:cooked_porkchop farmersdelight:cooked_bacon
+@@TAG forge:crops = #forge:crops/cabbage #forge:crops/onion #forge:crops/rice #forge:crops/tomato
+@@TAG forge:crops/cabbage = farmersdelight:cabbage farmersdelight:cabbage_leaf
+@@TAG forge:crops/onion = farmersdelight:onion
+@@TAG forge:crops/rice = farmersdelight:rice
+@@TAG forge:crops/tomato = farmersdelight:tomato
+@@TAG forge:dough = farmersdelight:wheat_dough
+@@TAG forge:dough/wheat = farmersdelight:wheat_dough
+@@TAG forge:eggs = minecraft:egg
+@@TAG forge:fence_gates = farmersdelight:rope_fence_gate
+@@TAG forge:fences = farmersdelight:rope_fence
+@@TAG forge:grain = #forge:grain/wheat #forge:grain/rice
+@@TAG forge:grain/rice = farmersdelight:rice
+@@TAG forge:grain/wheat = minecraft:wheat
+@@TAG forge:milk = #forge:milk/milk #forge:milk/milk_bottle
+@@TAG forge:milk/milk = minecraft:milk_bucket
+@@TAG forge:milk/milk_bottle = farmersdelight:milk_bottle
+@@TAG forge:pasta = #forge:pasta/raw_pasta
+@@TAG forge:pasta/raw_pasta = farmersdelight:raw_pasta
+@@TAG forge:raw_bacon = farmersdelight:bacon
+@@TAG forge:raw_beef = minecraft:beef farmersdelight:minced_beef
+@@TAG forge:raw_chicken = minecraft:chicken farmersdelight:chicken_cuts
+@@TAG forge:raw_fishes = #forge:raw_fishes/cod #forge:raw_fishes/salmon #forge:raw_fishes/tropical_fish
+@@TAG forge:raw_fishes/cod = minecraft:cod farmersdelight:cod_slice
+@@TAG forge:raw_fishes/salmon = minecraft:salmon farmersdelight:salmon_slice
+@@TAG forge:raw_fishes/tropical_fish = minecraft:tropical_fish
+@@TAG forge:raw_meat = minecraft:rabbit #forge:raw_beef #forge:raw_chicken #forge:raw_pork #forge:raw_mutton
+@@TAG forge:raw_mutton = minecraft:mutton farmersdelight:mutton_chops
+@@TAG forge:raw_pork = minecraft:porkchop farmersdelight:bacon
+@@TAG forge:salad_ingredients = #forge:salad_ingredients/cabbage
+@@TAG forge:salad_ingredients/cabbage = farmersdelight:cabbage farmersdelight:cabbage_leaf
+@@TAG forge:seeds = #forge:seeds/cabbage #forge:seeds/rice #forge:seeds/tomato
+@@TAG forge:seeds/cabbage = farmersdelight:cabbage_seeds
+@@TAG forge:seeds/rice = farmersdelight:rice
+@@TAG forge:seeds/tomato = farmersdelight:tomato_seeds
+@@TAG forge:storage_blocks/beetroot = farmersdelight:beetroot_crate
+@@TAG forge:storage_blocks/cabbage = farmersdelight:cabbage_crate
+@@TAG forge:storage_blocks/carrot = farmersdelight:carrot_crate
+@@TAG forge:storage_blocks/onion = farmersdelight:onion_crate
+@@TAG forge:storage_blocks/potato = farmersdelight:potato_crate
+@@TAG forge:storage_blocks/rice = farmersdelight:rice_bag
+@@TAG forge:storage_blocks/rice_panicle = farmersdelight:rice_bale
+@@TAG forge:storage_blocks/straw = farmersdelight:straw_bale
+@@TAG forge:storage_blocks/tomato = farmersdelight:tomato_crate
+@@TAG forge:tools = #forge:tools/axes #forge:tools/knives #forge:tools/pickaxes #forge:tools/shovels
+@@TAG forge:tools/axes = minecraft:wooden_axe minecraft:stone_axe minecraft:iron_axe minecraft:diamond_axe minecraft:golden_axe minecraft:netherite_axe
+@@TAG forge:tools/knives = farmersdelight:flint_knife farmersdelight:iron_knife farmersdelight:diamond_knife farmersdelight:golden_knife farmersdelight:netherite_knife
+@@TAG forge:tools/pickaxes = minecraft:wooden_pickaxe minecraft:stone_pickaxe minecraft:iron_pickaxe minecraft:diamond_pickaxe minecraft:golden_pickaxe minecraft:netherite_pickaxe
+@@TAG forge:tools/shovels = minecraft:wooden_shovel minecraft:stone_shovel minecraft:iron_shovel minecraft:diamond_shovel minecraft:golden_shovel minecraft:netherite_shovel
+@@TAG forge:vegetables = #forge:vegetables/beetroot #forge:vegetables/carrot #forge:vegetables/onion #forge:vegetables/potato #forge:vegetables/tomato
+@@TAG forge:vegetables/beetroot = minecraft:beetroot
+@@TAG forge:vegetables/carrot = minecraft:carrot
+@@TAG forge:vegetables/onion = farmersdelight:onion
+@@TAG forge:vegetables/potato = minecraft:potato
+@@TAG forge:vegetables/tomato = farmersdelight:tomato
+@@TAG minecraft:hanging_signs = #farmersdelight:hanging_canvas_signs
+@@TAG minecraft:piglin_loved = farmersdelight:golden_knife
+@@TAG minecraft:signs = #farmersdelight:canvas_signs
+@@TAG minecraft:small_flowers = farmersdelight:wild_carrots farmersdelight:wild_potatoes farmersdelight:wild_beetroots farmersdelight:wild_cabbages farmersdelight:wild_tomatoes farmersdelight:wild_onions
+@@TAG minecraft:tall_flowers = farmersdelight:wild_rice
+@@TAG minecraft:tools = #farmersdelight:tools/knives
+@@TAG minecraft:villager_plantable_seeds = farmersdelight:cabbage_seeds farmersdelight:tomato_seeds farmersdelight:onion
+@@TAG origins:meat = farmersdelight:fried_egg farmersdelight:cod_slice farmersdelight:cooked_cod_slice farmersdelight:salmon_slice farmersdelight:cooked_salmon_slice farmersdelight:bacon_and_eggs
+@@TAG sereneseasons:autumn_crops = farmersdelight:cabbage_seeds farmersdelight:onion farmersdelight:rice
+@@TAG sereneseasons:spring_crops = farmersdelight:onion
+@@TAG sereneseasons:summer_crops = farmersdelight:tomato_seeds farmersdelight:rice
+@@TAG sereneseasons:winter_crops = farmersdelight:cabbage_seeds
+@@TAG tconstruct:seeds = farmersdelight:onion
+@@RECETAS create:filling create:milling create:mixing farmersdelight:cooking farmersdelight:cutting farmersdelight:dough farmersdelight:food_serving forge:conditional immersiveengineering:cloche immersiveengineering:crusher immersiveengineering:fermenter immersiveengineering:metal_press immersiveengineering:squeezer minecraft:blasting minecraft:campfire_cooking minecraft:crafting_shaped minecraft:crafting_shapeless minecraft:smelting minecraft:smithing_transform minecraft:smoking
+@@CLASE vectorwing/farmersdelight/client/gui/CookingPotRecipeBookComponent.class
+@@CLASE vectorwing/farmersdelight/client/gui/CookingPotScreen.class
+@@CLASE vectorwing/farmersdelight/client/gui/CookingPotTooltip.class
+@@CLASE vectorwing/farmersdelight/client/recipebook/CookingPotRecipeBookTab.class
+@@CLASE vectorwing/farmersdelight/client/renderer/CuttingBoardRenderer.class
+@@CLASE vectorwing/farmersdelight/client/renderer/DefaultStoveRenderer.class
+@@CLASE vectorwing/farmersdelight/client/renderer/SkilletItemRenderer.class
+@@CLASE vectorwing/farmersdelight/client/renderer/SkilletRenderer.class
+@@CLASE vectorwing/farmersdelight/common/FoodValues.class
+@@CLASE vectorwing/farmersdelight/common/advancement/CuttingBoardTrigger.class
+@@CLASE vectorwing/farmersdelight/common/block/AbstractStoveBlock.class
+@@CLASE vectorwing/farmersdelight/common/block/CookingPotBlock.class
+@@CLASE vectorwing/farmersdelight/common/block/CuttingBoardBlock.class
+@@CLASE vectorwing/farmersdelight/common/block/SkilletBlock.class
+@@CLASE vectorwing/farmersdelight/common/block/StoveBlock.class
+@@CLASE vectorwing/farmersdelight/common/block/entity/AbstractStoveBlockEntity.class
+@@CLASE vectorwing/farmersdelight/common/block/entity/CookingPotBlockEntity.class
+@@CLASE vectorwing/farmersdelight/common/block/entity/CuttingBoardBlockEntity.class
+@@CLASE vectorwing/farmersdelight/common/block/entity/SkilletBlockEntity.class
+@@CLASE vectorwing/farmersdelight/common/block/entity/StoveBlockEntity.class
+@@CLASE vectorwing/farmersdelight/common/block/entity/container/CookingPotMealSlot.class
+@@CLASE vectorwing/farmersdelight/common/block/entity/container/CookingPotMenu.class
+@@CLASE vectorwing/farmersdelight/common/block/entity/container/CookingPotResultSlot.class
+@@CLASE vectorwing/farmersdelight/common/block/entity/dispenser/CuttingBoardDispenseBehavior.class
+@@CLASE vectorwing/farmersdelight/common/block/entity/inventory/CookingPotItemHandler.class
+@@CLASE vectorwing/farmersdelight/common/block/state/CookingPotSupport.class
+@@CLASE vectorwing/farmersdelight/common/crafting/CookingPotRecipe.class
+@@CLASE vectorwing/farmersdelight/common/crafting/CuttingBoardRecipe.class
+@@CLASE vectorwing/farmersdelight/common/crafting/FoodServingRecipe.class
+@@CLASE vectorwing/farmersdelight/common/item/ConsumableItem.class
+@@CLASE vectorwing/farmersdelight/common/item/CookingPotItem.class
+@@CLASE vectorwing/farmersdelight/common/item/DogFoodItem.class
+@@CLASE vectorwing/farmersdelight/common/item/SkilletItem.class
+@@CLASE vectorwing/farmersdelight/common/loot/function/CopyMealFunction.class
+@@CLASE vectorwing/farmersdelight/common/loot/function/CopySkilletFunction.class
+@@CLASE vectorwing/farmersdelight/common/loot/function/SmokerCookFunction.class
+@@CLASE vectorwing/farmersdelight/common/mixin/CuttingBoardDispenserMixin.class
+@@CLASE vectorwing/farmersdelight/data/builder/CookingPotRecipeBuilder.class
+@@CLASE vectorwing/farmersdelight/data/builder/CuttingBoardRecipeBuilder.class
+@@CLASE vectorwing/farmersdelight/data/builder/CuttingRecipeFolder.class
+@@CLASE vectorwing/farmersdelight/data/recipe/CookingRecipes.class
+@@CLASE vectorwing/farmersdelight/data/recipe/CuttingRecipes.class
+@@CLASE vectorwing/farmersdelight/integration/crafttweaker/CTCookingPotRecipeBookTab.class
+@@CLASE vectorwing/farmersdelight/integration/crafttweaker/actions/ActionRemoveCuttingBoardRecipe.class
+@@CLASE vectorwing/farmersdelight/integration/crafttweaker/handlers/CookingPotRecipeHandler.class
+@@CLASE vectorwing/farmersdelight/integration/crafttweaker/handlers/CuttingBoardRecipeHandler.class
+@@CLASE vectorwing/farmersdelight/integration/crafttweaker/managers/CookingPotRecipeManager.class
+@@CLASE vectorwing/farmersdelight/integration/crafttweaker/managers/CuttingBoardRecipeManager.class
+@@CLASE vectorwing/farmersdelight/integration/emi/handler/CookingPotEmiRecipeHandler.class
+@@CLASE vectorwing/farmersdelight/integration/emi/recipe/CookingPotEmiRecipe.class
+@@CLASE vectorwing/farmersdelight/integration/emi/recipe/CuttingEmiRecipe.class
+@@CLASE vectorwing/farmersdelight/integration/jei/category/CookingRecipeCategory.class
+@@CLASE vectorwing/farmersdelight/integration/jei/category/CuttingRecipeCategory.class
+@@MOD butchery 5.3.1 butchery-5.3.1-forge-1.20.1.jar
+@@DEP []
+@@TOML modId="butchery"
+@@TOML modId="minecraft"
+@@TOML mandatory=true
+@@TOML versionRange="[1.20.1]"
+@@TOML modId="jei"
+@@TOML mandatory=false
+@@TOML versionRange="[0,)"
+@@ITEM butchery:acacia_butcher_display | Butcher Display
+@@ITEM butchery:acacia_butchers_table | Acacia Butchers Table
+@@ITEM butchery:acacia_counter | Counter
+@@ITEM butchery:all_black_cat_carcass | Cat Carcass
+@@ITEM butchery:all_black_cat_fur | All Black Cat Fur
+@@ITEM butchery:all_black_cat_head | Cat Head
+@@ITEM butchery:all_black_cat_head_mount | Cat Head Mount
+@@ITEM butchery:animal_fat | Animal Fat
+@@ITEM butchery:axolotl_skeleton | Axolotl Skeleton
+@@ITEM butchery:basin | Basin
+@@ITEM butchery:bat_carcass | Bat Carcass
+@@ITEM butchery:bat_head | Bat Head
+@@ITEM butchery:bat_head_mount | Bat Head Mount
+@@ITEM butchery:bat_skeleton | Bat Skeleton
+@@ITEM butchery:bat_skin | Bat Skin
+@@ITEM butchery:bat_wing | Bat Wing
+@@ITEM butchery:bee_carcass | Bee Carcass
+@@ITEM butchery:bee_head | Bee Head
+@@ITEM butchery:bee_wings | Bee Wings
+@@ITEM butchery:bguide | 
+@@ITEM butchery:birch_butcher_display | Butcher Display
+@@ITEM butchery:birch_butchers_table | Birch Butchers Table
+@@ITEM butchery:birch_counter | Counter
+@@ITEM butchery:bird_foot | Chicken Foot
+@@ITEM butchery:black_cat_carcass | Cat Carcass
+@@ITEM butchery:black_cat_fur | Black Cat Fur
+@@ITEM butchery:black_cat_head | Cat Head
+@@ITEM butchery:black_cat_head_mount | Cat Head Mount
+@@ITEM butchery:black_horse_head | Horse Head
+@@ITEM butchery:black_horse_head_mount | Horse Head Mount
+@@ITEM butchery:black_horse_skin | Horse Skin
+@@ITEM butchery:blood_bucket | Bucket of Blood
+@@ITEM butchery:blood_grate | Blood Grate
+@@ITEM butchery:blood_puddle | Blood
+@@ITEM butchery:blood_splatter | Blood Splatter
+@@ITEM butchery:bloody_butchers_apron_chestplate | Butchers Apron
+@@ITEM butchery:blue_axolotl_carcass | Axolotl Carcass
+@@ITEM butchery:blue_axolotl_head | Axolotl Head
+@@ITEM butchery:blue_axolotl_head_mount | Axolotl Head Mount
+@@ITEM butchery:bone_barrel | Barrel of Bones
+@@ITEM butchery:bone_cleaver | Bone Cleaver
+@@ITEM butchery:bone_hacksaw | Bone Hacksaw
+@@ITEM butchery:bone_hammer | Bone Hammer
+@@ITEM butchery:bone_skinning_knife | Bone Skinning Knife
+@@ITEM butchery:bottle_of_blood | Bottle of Blood
+@@ITEM butchery:bottle_of_infected_blood | Bottle of Infected Blood
+@@ITEM butchery:bottle_of_sulfuric_acid | Bottle of Sulfuric Acid
+@@ITEM butchery:brain | Brain
+@@ITEM butchery:british_shorthair_cat_carcass | Cat Carcass
+@@ITEM butchery:broken_wishbone | Broken Wishbone
+@@ITEM butchery:brown_axolotl_carcass | Axolotl Carcass
+@@ITEM butchery:brown_axolotl_head | Axolotl Head
+@@ITEM butchery:brown_axolotl_head_mount | Axolotl Head Mount
+@@ITEM butchery:brown_horse_head | Horse Head
+@@ITEM butchery:brown_horse_head_mount | Horse Head Mount
+@@ITEM butchery:brown_horse_skin | Horse Skin
+@@ITEM butchery:brown_llama_carcass | Llama Carcass
+@@ITEM butchery:brown_llama_head | Llama Head
+@@ITEM butchery:brown_llama_head_mount | Llama Head Mount
+@@ITEM butchery:brown_llama_skin | Llama Skin
+@@ITEM butchery:brown_mooshroom_carcass | Mooshroom Carcass
+@@ITEM butchery:brown_mooshroom_head | Mooshroom Head
+@@ITEM butchery:brown_mooshroom_head_mount | Mooshroom Head Mount
+@@ITEM butchery:brown_mooshroom_skin | Brown Mooshroom Skin
+@@ITEM butchery:butcher_statue | Butcher Statue
+@@ITEM butchery:butchers_apron_chestplate | Butchers Apron
+@@ITEM butchery:butchers_papers | Butchers Papers
+@@ITEM butchery:calamari | Calamari
+@@ITEM butchery:calico_cat_carcass | Cat Carcass
+@@ITEM butchery:calico_cat_fur | Calico Cat Fur
+@@ITEM butchery:calico_cat_head | Cat Head
+@@ITEM butchery:calico_cat_head_mount | Cat Head Mount
+@@ITEM butchery:camel_carcass | Camel Carcass
+@@ITEM butchery:camel_head | Camel Head
+@@ITEM butchery:camel_head_mount | Camel Head Mount
+@@ITEM butchery:camel_skeleton | Camel Skeleton
+@@ITEM butchery:camel_skin | Camel Skin
+@@ITEM butchery:canopy_black | Canopy
+@@ITEM butchery:canopy_blue | Canopy
+@@ITEM butchery:canopy_brown | Canopy
+@@ITEM butchery:canopy_cyan | Canopy
+@@ITEM butchery:canopy_gray | Canopy
+@@ITEM butchery:canopy_green | Canopy
+@@ITEM butchery:canopy_light_blue | Canopy
+@@ITEM butchery:canopy_light_gray | Canopy
+@@ITEM butchery:canopy_lime | Canopy
+@@ITEM butchery:canopy_magenta | Canopy
+@@ITEM butchery:canopy_orange | Canopy
+@@ITEM butchery:canopy_pink | Canopy
+@@ITEM butchery:canopy_purple | Canopy
+@@ITEM butchery:canopy_red | Canopy
+@@ITEM butchery:canopy_yellow | Canopy
+@@ITEM butchery:cash_register | Cash Register
+@@ITEM butchery:cash_register_block | Cash Register
+@@ITEM butchery:cat_carcass | Cat Carcass
+@@ITEM butchery:cat_skeleton | Cat Skeleton
+@@ITEM butchery:cave_spider_carcass | Cave Spider Carcass
+@@ITEM butchery:cave_spider_head | Cave Spider Head
+@@ITEM butchery:cave_spider_head_mount | Cave Spider Head Mount
+@@ITEM butchery:chestnut_horse_head | Horse Head
+@@ITEM butchery:chestnut_horse_head_mount | Horse Head Mount
+@@ITEM butchery:chestnut_horse_skin | Horse Skin
+@@ITEM butchery:chicken_carcass | Chicken Carcass
+@@ITEM butchery:chicken_head | Chicken Head
+@@ITEM butchery:chicken_head_mount | Chicken Head Mount
+@@ITEM butchery:chicken_skeleton | Chicken Skeleton
+@@ITEM butchery:cling_film | Cling Film
+@@ITEM butchery:cod_barrel | Barrel of Cod
+@@ITEM butchery:cod_carcass | Cod Carcass
+@@ITEM butchery:coin | Coins
+@@ITEM butchery:coin_0 | 
+@@ITEM butchery:coin_1 | 
+@@ITEM butchery:coin_2 | 
+@@ITEM butchery:coin_3 | 
+@@ITEM butchery:coin_4 | 
+@@ITEM butchery:coin_5 | 
+@@ITEM butchery:cooked_bat_meat | Cooked Bat Meat
+@@ITEM butchery:cooked_bee_back_meat | Raw Bee Back Meat
+@@ITEM butchery:cooked_beef_mince | Cooked Beef Mince
+@@ITEM butchery:cooked_blood_sausage | Cooked Blood Sausage
+@@ITEM butchery:cooked_blood_sausages | Cooked Blood Sausages
+@@ITEM butchery:cooked_blue_axolotl_fillet | Cooked Axolotl Fillet
+@@ITEM butchery:cooked_brown_axolotl_fillet | Cooked Axolotl Fillet
+@@ITEM butchery:cooked_camel_meat | Cooked Camel Meat
+@@ITEM butchery:cooked_cat_meat | Cooked Cat Meat
+@@ITEM butchery:cooked_cave_spider_leg | Cooked Cave Spider Leg
+@@ITEM butchery:cooked_chicken_leg | Cooked Chicken Leg
+@@ITEM butchery:cooked_chicken_wing | Cooked Chicken Wing
+@@ITEM butchery:cooked_chuck_steak | Cooked Chuck Steak
+@@ITEM butchery:cooked_cod_fillet | Cooked Cod Fillet
+@@ITEM butchery:cooked_creeper_leg | Cooked Creeper Leg
+@@ITEM butchery:cooked_creeper_steak | Cooked Creeper Steak
+@@ITEM butchery:cooked_cyan_axolotl_fillet | Cooked Axolotl Fillet
+@@ITEM butchery:cooked_dolphin_meat | Cooked Dolphin Meat
+@@ITEM butchery:cooked_donkey_steak | Cooked Donkey Steak
+@@ITEM butchery:cooked_dragon_meat | Dragon Meat
+@@ITEM butchery:cooked_elder_guardian_meat | Cooked Elder Guardian Meat
+@@ITEM butchery:cooked_enderman_intestines | Cooked Enderman Intestines
+@@ITEM butchery:cooked_enderman_kidney | Cooked Enderman Kidney
+@@ITEM butchery:cooked_enderman_liver | Cooked Enderman Liver
+@@ITEM butchery:cooked_enderman_lungs | Cooked Enderman Lungs
+@@ITEM butchery:cooked_enderman_steak | Cooked Enderman Steak
+@@ITEM butchery:cooked_enderman_stomach | Cooked Enderman Stomach
+@@ITEM butchery:cooked_endermite_chunks | Cooked Endermite Chunks
+@@ITEM butchery:cooked_endermite_chunks_0 | 
+@@ITEM butchery:cooked_evoker_meat | Cooked Evoker Meat
+@@ITEM butchery:cooked_fox_meat | Cooked Fox Meat
+@@ITEM butchery:cooked_gold_axolotl_fillet | Cooked Axolotl Fillet
+@@ITEM butchery:cooked_gray_frog_leg | Cooked Gray Frog Leg
+@@ITEM butchery:cooked_green_frog_leg | Cooked Green Frog Leg
+@@ITEM butchery:cooked_guardian_meat | Cooked Guardian Meat
+@@ITEM butchery:cooked_ham | Cooked Ham
+@@ITEM butchery:cooked_heart | Cooked Heart
+@@ITEM butchery:cooked_hoglin_chunk | Cooked Hoglin Chunk
+@@ITEM butchery:cooked_horse_meat | Cooked Horse Meat
+@@ITEM butchery:cooked_human_meat | Cooked Human Meat
+@@ITEM butchery:cooked_intestines | Cooked Intestines
+@@ITEM butchery:cooked_kidney | Cooked Kidney
+@@ITEM butchery:cooked_lamb_loin | Cooked Lamb Loin
+@@ITEM butchery:cooked_lamb_mince | Cooked Lamb Mince
+@@ITEM butchery:cooked_lamb_rib | Cooked Lamb Rib
+@@ITEM butchery:cooked_lamb_shoulder | Cooked Lamb Shoulder
+@@ITEM butchery:cooked_lamb_sirloin | Cooked Lamb Sirloin
+@@ITEM butchery:cooked_leg_of_lamb | Cooked Leg Of Lamb
+@@ITEM butchery:cooked_liver | Cooked Liver
+@@ITEM butchery:cooked_llama_steak | Cooked Llama Steak
+@@ITEM butchery:cooked_lungs | Cooked Lungs
+@@ITEM butchery:cooked_mule_steak | Cooked Mule Steak
+@@ITEM butchery:cooked_ocelot_meat | Cooked Ocelot Meat
+@@ITEM butchery:cooked_orange_frog_leg | Cooked Orange Frog Leg
+@@ITEM butchery:cooked_panda_steak | Cooked Panda Steak
+@@ITEM butchery:cooked_pillager_meat | Cooked Pillager Meat
+@@ITEM butchery:cooked_pink_axolotl_fillet | Cooked Axolotl Fillet
+@@ITEM butchery:cooked_polar_bear_meat | Raw Polar Bear Meat
+@@ITEM butchery:cooked_pork_belly | Cooked Pork Belly
+@@ITEM butchery:cooked_pork_leg | Cooked Pork Leg
+@@ITEM butchery:cooked_pork_loin | Cooked Pork Loin
+@@ITEM butchery:cooked_pork_shoulder | Cooked Pork Shoulder
+@@ITEM butchery:cooked_pufferfish | Cooked Pufferfish
+@@ITEM butchery:cooked_ravager_meat | Cooked Ravager Meat
+@@ITEM butchery:cooked_ribeye_steak | Cooked Ribeye Steak
+@@ITEM butchery:cooked_rump_steak | Cooked Rump Steak
+@@ITEM butchery:cooked_salmon | Cooked Salmon
+@@ITEM butchery:cooked_sausage | Cooked Sausage
+@@ITEM butchery:cooked_sausages | Cooked Sausages
+@@ITEM butchery:cooked_shulker_meat | Cooked Shulker Meat
+@@ITEM butchery:cooked_silverfish_chunks | Cooked Silverfish Chunks
+@@ITEM butchery:cooked_silverfish_chunks_0 | 
+@@ITEM butchery:cooked_sirloin_steak | Cooked Sirloin Steak
+@@ITEM butchery:cooked_sniffer_steak | Cooked Sniffer Steak
+@@ITEM butchery:cooked_spider_leg | Cooked Spider Leg
+@@ITEM butchery:cooked_stomach | Cooked Stomach
+@@ITEM butchery:cooked_strider_meat | Cooked Strider Meat
+@@ITEM butchery:cooked_tbone_steak | Cooked T-bone Steak
+@@ITEM butchery:cooked_turtle_meat | Cooked Turtle Meat
+@@ITEM butchery:cooked_villager_steak | Cooked Villager Steak
+@@ITEM butchery:cooked_vindicator_meat | Cooked Vindicator Meat
+@@ITEM butchery:cooked_warden_meat | Cooked Warden Meat
+@@ITEM butchery:cooked_witch_meat | Cooked Witch Meat
+@@ITEM butchery:cooked_wolf_meat | Cooked Wolf Meat
+@@ITEM butchery:copper_cleaver | Copper Cleaver
+@@ITEM butchery:copper_hacksaw | Copper Hacksaw
+@@ITEM butchery:copper_hammer | Copper Hammer
+@@ITEM butchery:copper_skinning_knife | Copper Skinning Knife
+@@ITEM butchery:cow_carcass | Cow Carcass
+@@ITEM butchery:cow_head | Cow Head
+@@ITEM butchery:cow_head_mount | Cow Head Mount
+@@ITEM butchery:cow_skeleton | Cow Skeleton
+@@ITEM butchery:cow_skin | Cow Skin
+@@ITEM butchery:crackling | Crackling
+@@ITEM butchery:creamy_horse_head | Horse Head
+@@ITEM butchery:creamy_horse_head_mount | Horse Head Mount
+@@ITEM butchery:creamy_horse_skin | Horse Skin
+@@ITEM butchery:creamy_llama_carcass | Llama Carcass
+@@ITEM butchery:creamy_llama_head | Llama Head
+@@ITEM butchery:creamy_llama_head_mount | Llama Head Mount
+@@ITEM butchery:creamy_llama_skin | Llama Skin
+@@ITEM butchery:creeper_carcass | Creeper Carcass
+@@ITEM butchery:creeper_head_mount | Creeper Head Mount
+@@ITEM butchery:creeper_skeleton | Creeper Skeleton
+@@ITEM butchery:creeper_skin | Creeper Skin
+@@ITEM butchery:crimson_butcher_display | Butcher Display
+@@ITEM butchery:crimson_butchers_table | Crimson Butchers Table
+@@ITEM butchery:crimson_counter | Counter
+@@ITEM butchery:cyan_axolotl_carcass | Axolotl Carcass
+@@ITEM butchery:cyan_axolotl_head | Axolotl Head
+@@ITEM butchery:cyan_axolotl_head_mount | Axolotl Head Mount
+@@ITEM butchery:dark_brown_horse_head | Horse Head
+@@ITEM butchery:dark_brown_horse_head_mount | Horse Head Mount
+@@ITEM butchery:dark_brown_horse_skin | Horse Skin
+@@ITEM butchery:dark_oak_butcher_display | Butcher Display
+@@ITEM butchery:dark_oak_butchers_table | Dark Oak Butchers Table
+@@ITEM butchery:dark_oak_counter | Counter
+@@ITEM butchery:deep_smithing_template | Deep Smithing Template
+@@ITEM butchery:deepslate_sulfur_ore | Deepslate Sulfur Ore
+@@ITEM butchery:diamond_cleaver | Diamond Cleaver
+@@ITEM butchery:diamond_hacksaw | Diamond Hacksaw
+@@ITEM butchery:diamond_hammer | Diamond Hammer
+@@ITEM butchery:diamond_skinning_knife | Diamond Skinning Knife
+@@ITEM butchery:diorite_brick_slab | Diorite Brick Slab
+@@ITEM butchery:diorite_brick_stairs | Diorite Brick Stairs
+@@ITEM butchery:diorite_brick_wall | Diorite Bricks
+@@ITEM butchery:diorite_bricks | Diorite Bricks
+@@ITEM butchery:dolphin_carcass | Dolphin Carcass
+@@ITEM butchery:dolphin_head | Dolphin Head
+@@ITEM butchery:dolphin_head_mount | Dolphin Head Mount
+@@ITEM butchery:dolphin_skeleton | Dolphin Skeleton
+@@ITEM butchery:dolphin_skin | Dolphin Skin
+@@ITEM butchery:donkey_carcass | Donkey Carcass
+@@ITEM butchery:donkey_head | Donkey Head
+@@ITEM butchery:donkey_head_mount | Donkey Head Mount
+@@ITEM butchery:donkey_skeleton | Donkey Skeleton
+@@ITEM butchery:donkey_skin | Donkey Skin
+@@ITEM butchery:dragon_bone | Dragon Bone
+@@ITEM butchery:dragon_scale | Dragon Scales
+@@ITEM butchery:dragon_scale_armor_boots | Dragon Scale Boots
+@@ITEM butchery:dragon_scale_armor_chestplate | Dragon Scale Chestplate
+@@ITEM butchery:dragon_scale_armor_helmet | Dragon Scale Helmet
+@@ITEM butchery:dragon_scale_armor_leggings | Dragon Scale Leggings
+@@ITEM butchery:dragon_scale_block | Dragon Scale Block
+@@ITEM butchery:dragon_scale_ingot | Dragon Scale Ingot
+@@ITEM butchery:dragon_smithing_template | Dragon Smithing Template
+@@ITEM butchery:drained_all_black_cat_carcass | Drained Cat Carcass
+@@ITEM butchery:drained_bat_carcass | Drained Bat Carcass
+@@ITEM butchery:drained_black_cat_carcass | Drained Cat Carcass
+@@ITEM butchery:drained_blue_axolotl_carcass | Axolotl Carcass
+@@ITEM butchery:drained_british_shorthair_cat_carcass | Drained Cat Carcass
+@@ITEM butchery:drained_brown_axolotl_carcass | Axolotl Carcass
+@@ITEM butchery:drained_brown_llama_carcass | Drained Llama Carcass
+@@ITEM butchery:drained_brown_mooshroom_carcass | Drained Mooshroom Carcass
+@@ITEM butchery:drained_calico_cat_carcass | Drained Cat Carcass
+@@ITEM butchery:drained_camel_carcass | Drained Camel Carcass
+@@ITEM butchery:drained_chicken_carcass | Drained Chicken Carcass
+@@ITEM butchery:drained_cow_carcass | Drained Cow Carcass
+@@ITEM butchery:drained_creamy_llama_carcass | Drained Llama Carcass
+@@ITEM butchery:drained_creeper_carcass | Drained Creeper Carcass
+@@ITEM butchery:drained_cyan_axolotl_carcass | Axolotl Carcass
+@@ITEM butchery:drained_dolphin_carcass | Drained Dolphin Carcass
+@@ITEM butchery:drained_donkey_carcass | Drained Donkey Carcass
+@@ITEM butchery:drained_drowned_corpse | Drained Drowned Corpse
+@@ITEM butchery:drained_enderman | Drained Enderman Carcass
+@@ITEM butchery:drained_enderman_carcass | Drained Enderman Carcass
+@@ITEM butchery:drained_evoker_corpse | Drained Evoker Carcass
+@@ITEM butchery:drained_fox_carcass | Drained Fox Carcass
+@@ITEM butchery:drained_goat_carcass | Drained Goat Carcass
+@@ITEM butchery:drained_gold_axolotl_carcass | Axolotl Carcass
+@@ITEM butchery:drained_gray_frog_carcass | Drained Frog Carcass
+@@ITEM butchery:drained_gray_horse_carcass | Drained Horse Carcass
+@@ITEM butchery:drained_gray_llama_carcass | Drained Llama Carcass
+@@ITEM butchery:drained_green_frog_carcass | Drained Frog Carcass
+@@ITEM butchery:drained_guardian_carcass | Drained Guardian Carcass
+@@ITEM butchery:drained_hoglin_carcass | Drained Hoglin Carcass
+@@ITEM butchery:drained_husk_corpse | Drained Husk Corpse
+@@ITEM butchery:drained_jellie_cat_carcass | Drained Cat Carcass
+@@ITEM butchery:drained_mule_carcass | Drained Mule Carcass
+@@ITEM butchery:drained_ocelot_carcass | Drained Ocelot Carcass
+@@ITEM butchery:drained_orange_frog_carcass | Drained Frog Carcass
+@@ITEM butchery:drained_panda_carcass | Drained Panda Carcass
+@@ITEM butchery:drained_persian_cat_carcass | Drained Cat Carcass
+@@ITEM butchery:drained_phantom_carcass | Drained Phantom Carcass
+@@ITEM butchery:drained_pig_carcass | Drained Pig Carcass
+@@ITEM butchery:drained_piglin_brute_corpse | Drained Piglin Brute Carcass
+@@ITEM butchery:drained_piglin_corpse | Drained Piglin Corpse
+@@ITEM butchery:drained_pillager_corpse | Drained Pillager Carcass
+@@ITEM butchery:drained_pink_axolotl_carcass | Axolotl Carcass
+@@ITEM butchery:drained_polar_bear_carcass | Drained Polar Bear Carcass
+@@ITEM butchery:drained_rabbit_carcass | Drained Rabbit Carcass
+@@ITEM butchery:drained_ragdoll_cat_carcass | Drained Cat Carcass
+@@ITEM butchery:drained_red_cat_carcass | Drained Cat Carcass
+@@ITEM butchery:drained_red_mooshroom_carcass | Drained Mooshroom Carcass
+@@ITEM butchery:drained_regular_black_horse_carcass | Drained Horse Carcass
+@@ITEM butchery:drained_regular_brown_horse_carcass | Drained Horse Carcass
+@@ITEM butchery:drained_regular_chestnut_horse_carcass | Drained Horse Carcass
+@@ITEM butchery:drained_regular_creamy_horse_carcass | Drained Horse Carcass
+@@ITEM butchery:drained_regular_dark_brown_horse_carcass | Drained Horse Carcass
+@@ITEM butchery:drained_sheep_carcass | Drained Sheep Carcass
+@@ITEM butchery:drained_siamese_cat_carcass | Drained Cat Carcass
+@@ITEM butchery:drained_sniffer_carcass | Drained Sniffer Carcass
+@@ITEM butchery:drained_sniffer_carcass_block | Drained Sniffer Carcass
+@@ITEM butchery:drained_snowfox_carcass | Drained Fox Carcass
+@@ITEM butchery:drained_strider_carcass | Drained Strider Carcass
+@@ITEM butchery:drained_tabby_cat_carcass | Drained Cat Carcass
+@@ITEM butchery:drained_turtle_carcass | Drained Turtle Carcass
+@@ITEM butchery:drained_villager | Drained Villager Carcass
+@@ITEM butchery:drained_vindicator_corpse | Drained Vindicator Carcass
+@@ITEM butchery:drained_white_cat_carcass | Drained Cat Carcass
+@@ITEM butchery:drained_white_horse_carcass | Drained Horse Carcass
+@@ITEM butchery:drained_white_llama_carcass | Drained Llama Carcass
+@@ITEM butchery:drained_witch_corpse | Drained Witch Corpse
+@@ITEM butchery:drained_wolf_carcass | Drained Wolf Carcass
+@@ITEM butchery:drained_zoglin_carcass | Drained Zoglin Carcass
+@@ITEM butchery:drained_zombie_corpse | Drained Zombie Corpse
+@@ITEM butchery:drained_zombie_horse_carcass | Drained Zombie Horse Carcass
+@@ITEM butchery:drained_zombie_villager | Drained Zombie Villager Carcass
+@@ITEM butchery:drained_zombified_piglin_corpse | Drained Zombified Piglin Corpse
+@@ITEM butchery:drainedplayercorpse | Drained Player Corpse
+@@ITEM butchery:drowned_corpse | Drowned Corpse
+@@ITEM butchery:drowned_head | Drowned Head
+@@ITEM butchery:drowned_head_mount | Drowned Head Mount
+@@ITEM butchery:elder_guardian_carcass | §6Elder Guardian Carcass
+@@ITEM butchery:elder_guardian_eye | Elder Guardian Eye
+@@ITEM butchery:elder_guardian_spike | Elder Guardian Spike
+@@ITEM butchery:elder_spike_trap | Elder Spike Trap
+@@ITEM butchery:empty_dragon_trimmed_head_mount | Trimmed Dragon Head Mount
+@@ITEM butchery:empty_head_mount | Empty Head Mount
+@@ITEM butchery:empty_turtle_shell | Empty Turtle Shell
+@@ITEM butchery:empty_warden_trimmed_head_mount | Trimmed Warden Head Mount
+@@ITEM butchery:ender_dragon_carcass | §6Ender Dragon Carcass
+@@ITEM butchery:ender_dragon_head_mount | Ender Dragon Head Mount
+@@ITEM butchery:enderman | Enderman Carcass
+@@ITEM butchery:enderman_carcass | Enderman Carcass
+@@ITEM butchery:enderman_head | Enderman Head
+@@ITEM butchery:enderman_head_mount | Enderman Head Mount
+@@ITEM butchery:enderman_heart | Raw Enderman Heart
+@@ITEM butchery:enderman_intestines | Raw Enderman Intestines
+@@ITEM butchery:enderman_kidney | Raw Enderman Kidney
+@@ITEM butchery:enderman_liver | Raw Enderman Liver
+@@ITEM butchery:enderman_lungs | Raw Enderman Lungs
+@@ITEM butchery:enderman_stomach | Raw Enderman Stomach
+@@ITEM butchery:endermite_carcass | Endermite Carcass
+@@ITEM butchery:endermite_head | Endermite Head
+@@ITEM butchery:endermite_head_mount | Endermite Head Mount
+@@ITEM butchery:evoker_corpse | Evoker Corpse
+@@ITEM butchery:evoker_head | Evoker Head
+@@ITEM butchery:evoker_head_mount | Evoker Head Mount
+@@ITEM butchery:evoker_robes_boots | Evoker Boots
+@@ITEM butchery:evoker_robes_chestplate | Evoker Robe Top
+@@ITEM butchery:evoker_robes_helmet | Evoker Mask
+@@ITEM butchery:evoker_robes_leggings | Evoker Robe Bottom
+@@ITEM butchery:eye | Eye
+@@ITEM butchery:fish_skeleton | Fish Skeleton
+@@ITEM butchery:flesh | Flesh
+@@ITEM butchery:floorstanding_sign | Floorstanding Sign
+@@ITEM butchery:fox_carcass | Fox Carcass
+@@ITEM butchery:fox_head | Fox Head
+@@ITEM butchery:fox_head_mount | Fox Head Mount
+@@ITEM butchery:fox_skeleton | Fox Skeleton
+@@ITEM butchery:fox_skin | Fox Skin
+@@ITEM butchery:freezer | Freezer
+@@ITEM butchery:frog_heart | Frog Heart
+@@ITEM butchery:fur_suit_boots | Fur Boots
+@@ITEM butchery:fur_suit_chestplate | Fur Jacket
+@@ITEM butchery:fur_suit_helmet | Fur Hood
+@@ITEM butchery:fur_suit_leggings | Fur Leggings
+@@ITEM butchery:glow_squid_carcass | Glow Squid Carcass
+@@ITEM butchery:glow_squid_head | Glow Squid Head
+@@ITEM butchery:goat_carcass | Goat Carcass
+@@ITEM butchery:goat_head | Goat Head
+@@ITEM butchery:goat_head_mount | Goat Head Mount
+@@ITEM butchery:goat_rug | Goat Rug
+@@ITEM butchery:goat_skeleton | Goat Skeleton
+@@ITEM butchery:goat_skin | Goat Skin
+@@ITEM butchery:gold_axolotl_carcass | Axolotl Carcass
+@@ITEM butchery:gold_axolotl_head | Axolotl Head
+@@ITEM butchery:gold_axolotl_head_mount | Axolotl Head Mount
+@@ITEM butchery:gold_cleaver | Gold Cleaver
+@@ITEM butchery:gold_hacksaw | Gold Hacksaw
+@@ITEM butchery:gold_hammer | Gold  Hammer
+@@ITEM butchery:gold_skinning_knife | Gold Skinning Knife
+@@ITEM butchery:gray_frog_balloon | Frog Balloon
+@@ITEM butchery:gray_frog_carcass | Frog Carcass
+@@ITEM butchery:gray_horse_head | Horse Head
+@@ITEM butchery:gray_horse_head_mount | Horse Head Mount
+@@ITEM butchery:gray_horse_skin | Horse Skin
+@@ITEM butchery:gray_llama_carcass | Llama Carcass
+@@ITEM butchery:gray_llama_head | Llama Head
+@@ITEM butchery:gray_llama_head_mount | Llama Head Mount
+@@ITEM butchery:gray_llama_skin | Llama Skin
+@@ITEM butchery:green_frog_balloon | Frog Balloon
+@@ITEM butchery:green_frog_carcass | Frog Carcass
+@@ITEM butchery:guardian_carcass | Guardian Carcass
+@@ITEM butchery:guardian_spike | Guardian Spike
+@@ITEM butchery:hanging_drained_enderman_carcass | Drained Enderman Carcass
+@@ITEM butchery:hanging_enderman_carcass | Enderman Carcass
+@@ITEM butchery:heart | Heart
+@@ITEM butchery:hoglin_carcass | Hoglin Carcass
+@@ITEM butchery:hoglin_head | Hoglin Head
+@@ITEM butchery:hoglin_head_mount | Hoglin Head Mount
+@@ITEM butchery:hoglin_skeleton | Hoglin Skeleton
+@@ITEM butchery:hoglin_skin | Hoglin Skin
+@@ITEM butchery:honey_stomach | Honey Stomach
+@@ITEM butchery:hoof | Hoof
+@@ITEM butchery:hook | Hook
+@@ITEM butchery:husk_corpse | Husk Corpse
+@@ITEM butchery:husk_head | Husk Head
+@@ITEM butchery:husk_head_mount | Husk Head Mount
+@@ITEM butchery:icey_bone | Icey Bone
+@@ITEM butchery:icey_bone_meal | Icey Bone Meal
+@@ITEM butchery:infected_blood_bucket | Bucket of Infected Blood
+@@ITEM butchery:intestines | Intestines
+@@ITEM butchery:iron_cleaver | Iron Cleaver
+@@ITEM butchery:iron_golem | Iron Golem
+@@ITEM butchery:iron_golem_arms | Iron Golem Arms
+@@ITEM butchery:iron_golem_body | Iron Golem Body
+@@ITEM butchery:iron_golem_head | Iron Golem Head
+@@ITEM butchery:iron_golem_head_mount | Iron Golem Head Mount
+@@ITEM butchery:iron_golem_legs | Iron Golem Legs
+@@ITEM butchery:iron_hacksaw | Iron Hacksaw
+@@ITEM butchery:iron_hammer | Iron Hammer
+@@ITEM butchery:iron_skinning_knife | Iron Skinning Knife
+@@ITEM butchery:jar | Jar
+@@ITEM butchery:jellie_cat_carcass | Cat Carcass
+@@ITEM butchery:jellie_cat_fur | Jellie Cat Fur
+@@ITEM butchery:jellie_cat_head | Cat Head
+@@ITEM butchery:jellie_cat_head_mount | Cat Head Mount
+@@ITEM butchery:jungle_butcher_display | Butcher Display
+@@ITEM butchery:jungle_butchers_table | Jungle Butchers Table
+@@ITEM butchery:jungle_counter | Counter
+@@ITEM butchery:kidney | Kidney
+@@ITEM butchery:large_empty_head_mount | Large Empty Head Mount
+@@ITEM butchery:liver | Liver
+@@ITEM butchery:llama_skeleton | Llama Skeleton
+@@ITEM butchery:lungs | Lungs
+@@ITEM butchery:magic_wishbone | Magic Wishbone
+@@ITEM butchery:magma_chunks | Magma Chunks
+@@ITEM butchery:magma_chunks_0 | 
+@@ITEM butchery:magma_cube_carcass | Magma Carcass
+@@ITEM butchery:mangrove_butchers_table | Mangrove Butchers Table
+@@ITEM butchery:meat_grinder | Meat Grinder
+@@ITEM butchery:meat_scraps | Meat Scraps
+@@ITEM butchery:medium_magma_cube_carcass | Magma Carcass
+@@ITEM butchery:medium_slime_carcass | Slime Carcass
+@@ITEM butchery:metal_butchers_table | Metal Butchers Table
+@@ITEM butchery:metal_tray | Metal Tray
+@@ITEM butchery:mooshroom_skeleton | Mooshroom Skeleton
+@@ITEM butchery:mule_carcass | Mule Carcass
+@@ITEM butchery:mule_head | Mule Head
+@@ITEM butchery:mule_head_mount | Mule Head Mount
+@@ITEM butchery:mule_skeleton | Mule Skeleton
+@@ITEM butchery:mule_skin | Mule Skin
+@@ITEM butchery:netherite_cleaver | Netherite Cleaver
+@@ITEM butchery:netherite_hacksaw | Netherite Hacksaw
+@@ITEM butchery:netherite_hammer | Netherite Hammer
+@@ITEM butchery:netherite_skinning_knife | Netherite Skinning Knife
+@@ITEM butchery:oak_butcher_display | Butcher Display
+@@ITEM butchery:oak_butchers_table | Oak Butchers Table
+@@ITEM butchery:oak_counter | Counter
+@@ITEM butchery:ocelot_carcass | Ocelot Carcass
+@@ITEM butchery:ocelot_head | Ocelot Head
+@@ITEM butchery:ocelot_head_mount | Ocelot Head Mount
+@@ITEM butchery:ocelot_skeleton | Ocelot Skeleton
+@@ITEM butchery:ocelot_skin | Ocelot Skin
+@@ITEM butchery:orange_frog_balloon | Frog Balloon
+@@ITEM butchery:orange_frog_carcass | Frog Carcass
+@@ITEM butchery:panda_carcass | Panda Carcass
+@@ITEM butchery:panda_head | Panda Head
+@@ITEM butchery:panda_head_mount | Panda Head Mount
+@@ITEM butchery:panda_rug | Panda Rug
+@@ITEM butchery:panda_skeleton | Panda Skeleton
+@@ITEM butchery:panda_skin | Panda Skin
+@@ITEM butchery:persian_cat_carcass | Cat Carcass
+@@ITEM butchery:persian_cat_fur | Persian Cat Fur
+@@ITEM butchery:persian_cat_head | Cat Head
+@@ITEM butchery:persian_cat_head_mount | Cat Head Mount
+@@ITEM butchery:pestle_and_mortar | Pestle & Mortar
+@@ITEM butchery:phantom_carcass | Phantom Carcass
+@@ITEM butchery:phantom_head | Phantom Head
+@@ITEM butchery:phantom_head_mount | Phantom Head Mount
+@@ITEM butchery:phantom_skeleton | Phantom Skeleton
+@@ITEM butchery:photos | Photos
+@@ITEM butchery:pig_carcass | Pig Carcass
+@@ITEM butchery:pig_head | Pig Head
+@@ITEM butchery:pig_head_mount | Pig Head Mount
+@@ITEM butchery:pig_skeleton | Pig Skeleton
+@@ITEM butchery:pig_skin | Pig Skin
+@@ITEM butchery:piglin_brute_armor_chestplate | Piglin Brute Armor
+@@ITEM butchery:piglin_brute_corpse | Piglin Brute Corpse
+@@ITEM butchery:piglin_brute_head | Piglin Brute Head
+@@ITEM butchery:piglin_brute_head_mount | Piglin Brute Head Mount
+@@ITEM butchery:piglin_corpse | Piglin Corpse
+@@ITEM butchery:piglin_head_mount | Piglin Head Mount
+@@ITEM butchery:piglin_skeleton | Piglin Skeleton
+@@ITEM butchery:pillager_armor_boots | Pillager Boots
+@@ITEM butchery:pillager_armor_chestplate | Pillager Robe Top
+@@ITEM butchery:pillager_armor_helmet | Pillager Mask
+@@ITEM butchery:pillager_armor_leggings | Pillager Robe Bottom
+@@ITEM butchery:pillager_corpse | Pillager Corpse
+@@ITEM butchery:pillager_head | Pillager Head
+@@ITEM butchery:pillager_head_mount | Pillager Head Mount
+@@ITEM butchery:pink_axolotl_carcass | Axolotl Carcass
+@@ITEM butchery:pink_axolotl_head | Axolotl Head
+@@ITEM butchery:pink_axolotl_head_mount | Axolotl Head Mount
+@@ITEM butchery:plastic_sheet | Plastic Sheet
+@@ITEM butchery:plastic_sheet_corner | Plastic Sheet Corner
+@@ITEM butchery:playercorpse | Player Corpse
+@@ITEM butchery:poison_sac | Poison Sac
+@@ITEM butchery:polar_bear_carcass | Polar Bear Carcass
+@@ITEM butchery:polar_bear_head | Polarbear Head
+@@ITEM butchery:polar_bear_skin | Polar Bear Skin
+@@ITEM butchery:polarbear_head_mount | Polar Bear Head Mount
+@@ITEM butchery:polarbear_rug | Polarbear Rug
+@@ITEM butchery:polarbear_skeleton | Polar Bear Skeleton
+@@ITEM butchery:pufferfish | Pufferfish Carcass
+@@ITEM butchery:pufferfish_spike | Pufferfish Spike
+@@ITEM butchery:rabbit_carcass | Rabbit Carcass
+@@ITEM butchery:rabbit_head | Rabbit Head
+@@ITEM butchery:rabbit_head_mount | Rabbit Head Mount
+@@ITEM butchery:rag | Rag
+@@ITEM butchery:rag_0 | 
+@@ITEM butchery:rag_1 | 
+@@ITEM butchery:rag_2 | 
+@@ITEM butchery:rag_3 | 
+@@ITEM butchery:rag_4 | 
+@@ITEM butchery:ragdoll_cat_carcass | Cat Carcass
+@@ITEM butchery:ragdoll_cat_fur | Ragdoll Cat Fur
+@@ITEM butchery:ragdoll_cat_head | Cat Head
+@@ITEM butchery:ragdoll_cat_head_mount | Cat Head Mount
+@@ITEM butchery:ravager | Ravager Carcass
+@@ITEM butchery:ravager_carcass | Ravager Carcass
+@@ITEM butchery:ravager_head | Ravager Head
+@@ITEM butchery:ravager_head_mount | Ravager Head Mount
+@@ITEM butchery:raw_bat_meat | Raw Bat Meat
+@@ITEM butchery:raw_bee_back_meat | Raw Bee Back Meat
+@@ITEM butchery:raw_beef_mince | Raw Beef Mince
+@@ITEM butchery:raw_blood_sausage | Raw Blood Sausage
+@@ITEM butchery:raw_blood_sausages | Raw Blood Sausages
+@@ITEM butchery:raw_blue_axolotl_fillet | Raw Axolotl Fillet
+@@ITEM butchery:raw_brown_axolotl_fillet | Raw Axolotl Fillet
+@@ITEM butchery:raw_camel_meat | Raw Camel Meat
+@@ITEM butchery:raw_cat_meat | Raw Cat Meat
+@@ITEM butchery:raw_cave_spider_leg | Raw Cave Spider Leg
+@@ITEM butchery:raw_chicken_leg | Raw Chicken Leg
+@@ITEM butchery:raw_chicken_wing | Raw Chicken Wing
+@@ITEM butchery:raw_chuck_steak | Raw Chuck Steak
+@@ITEM butchery:raw_cod_fillet | Raw Cod Fillet
+@@ITEM butchery:raw_creeper_leg | Raw Creeper Leg
+@@ITEM butchery:raw_creeper_steak | Raw Creeper Steak
+@@ITEM butchery:raw_cyan_axolotl_fillet | Raw Axolotl Fillet
+@@ITEM butchery:raw_dolphin_meat | Raw Dolphin Meat
+@@ITEM butchery:raw_donkey_steak | Raw Donkey Steak
+@@ITEM butchery:raw_dragon_meat | Raw Dragon Meat
+@@ITEM butchery:raw_elder_guardian_meat | Raw Elder Guardian Meat
+@@ITEM butchery:raw_enderman_steak | Raw Enderman Steak
+@@ITEM butchery:raw_endermite_chunks | Raw Endermite Chunks
+@@ITEM butchery:raw_endermite_chunks_0 | 
+@@ITEM butchery:raw_evoker_meat | Raw Evoker Meat
+@@ITEM butchery:raw_fox_meat | Raw Fox Meat
+@@ITEM butchery:raw_gold_axolotl_fillet | Raw Axolotl Fillet
+@@ITEM butchery:raw_gray_frog_leg | Raw Gray Frog Leg
+@@ITEM butchery:raw_green_frog_leg | Raw Green Frog Leg
+@@ITEM butchery:raw_guardian_meat | Raw Guardian Meat
+@@ITEM butchery:raw_ham | Raw Ham
+@@ITEM butchery:raw_hoglin_chunk | Raw Hoglin Chunk
+@@ITEM butchery:raw_horse_meat | Raw Horse Meat
+@@ITEM butchery:raw_human_meat | Raw Human Meat
+@@ITEM butchery:raw_lamb_loin | Raw Lamb Loin
+@@ITEM butchery:raw_lamb_mince | Raw Lamb Mince
+@@ITEM butchery:raw_lamb_rib | Raw Lamb Rib
+@@ITEM butchery:raw_lamb_shoulder | Raw Lamb Shoulder
+@@ITEM butchery:raw_lamb_sirloin | Raw Lamb Sirloin
+@@ITEM butchery:raw_leg_of_lamb | Raw Leg Of Lamb
+@@ITEM butchery:raw_llama_steak | Raw Llama Steak
+@@ITEM butchery:raw_mule_steak | Raw Mule Steak
+@@ITEM butchery:raw_ocelot_meat | Raw Ocelot Meat
+@@ITEM butchery:raw_orange_frog_leg | Raw Orange Frog Leg
+@@ITEM butchery:raw_panda_steak | Raw Panda Steak
+@@ITEM butchery:raw_pillager_meat | Raw Pillager Meat
+@@ITEM butchery:raw_pink_axolotl_fillet | Raw Axolotl Fillet
+@@ITEM butchery:raw_polar_bear_meat | Raw Polar Bear Meat
+@@ITEM butchery:raw_pork_belly | Raw Pork Belly
+@@ITEM butchery:raw_pork_leg | Raw Pork Leg
+@@ITEM butchery:raw_pork_loin | Raw Pork Loin
+@@ITEM butchery:raw_pork_shoulder | Raw Pork Shoulder
+@@ITEM butchery:raw_pufferfish | Raw Pufferfish
+@@ITEM butchery:raw_ravager_meat | Raw Ravager Meat
+@@ITEM butchery:raw_ribeye_steak | Raw Ribeye Steak
+@@ITEM butchery:raw_rump_steak | Raw Rump Steak
+@@ITEM butchery:raw_salmon | Raw Salmon
+@@ITEM butchery:raw_sausage | Raw Sausage
+@@ITEM butchery:raw_sausages | Raw Sausages
+@@ITEM butchery:raw_shulker_meat | Raw Shulker Meat
+@@ITEM butchery:raw_silverfish_chunks | Raw Silverfish Chunks
+@@ITEM butchery:raw_silverfish_chunks_0 | 
+@@ITEM butchery:raw_sirloin_steak | Raw Sirloin Steak
+@@ITEM butchery:raw_sniffer_steak | Raw Sniffer Steak
+@@ITEM butchery:raw_spider_leg | Raw Spider Leg
+@@ITEM butchery:raw_strider_meat | Raw Strider Meat
+@@ITEM butchery:raw_tbone_steak | Raw T-bone Steak
+@@ITEM butchery:raw_turtle_meat | Raw Turtle Meat
+@@ITEM butchery:raw_villager_steak | Raw Villager Steak
+@@ITEM butchery:raw_vindicator_meat | Raw Vindicator Meat
+@@ITEM butchery:raw_warden_meat | Raw Warden Meat
+@@ITEM butchery:raw_witch_meat | Raw Witch Meat
+@@ITEM butchery:raw_wolf_meat | Raw Wolf Meat
+@@ITEM butchery:red_cat_carcass | Cat Carcass
+@@ITEM butchery:red_cat_fur | Red Cat Fur
+@@ITEM butchery:red_cat_head | Cat Head
+@@ITEM butchery:red_cat_head_mount | Cat Head Mount
+@@ITEM butchery:red_mooshroom_carcass | Mooshroom Carcass
+@@ITEM butchery:red_mooshroom_head | Mooshroom Head
+@@ITEM butchery:red_mooshroom_head_mount | Mooshroom Head Mount
+@@ITEM butchery:red_mooshroom_skin | Red Mooshroom Skin
+@@ITEM butchery:regular_black_horse_carcass | Horse Carcass
+@@ITEM butchery:regular_brown_horse_carcass | Horse Carcass
+@@ITEM butchery:regular_chestnut_horse_carcass | Horse Carcass
+@@ITEM butchery:regular_creamy_horse_carcass | Horse Carcass
+@@ITEM butchery:regular_dark_brown_horse_carcass | Horse Carcass
+@@ITEM butchery:regular_gray_horse_carcass | Horse Carcass
+@@ITEM butchery:regular_white_horse_carcass | Horse Carcass
+@@ITEM butchery:repaired_iron_golem_arms | Iron Golem Arms
+@@ITEM butchery:repaired_iron_golem_body | Iron Golem Body
+@@ITEM butchery:repaired_iron_golem_head | Iron Golem Head
+@@ITEM butchery:repaired_iron_golem_head_mount | Iron Golem Head Mount
+@@ITEM butchery:repaired_iron_golem_legs | Iron Golem Legs
+@@ITEM butchery:repaired_irongolem | Iron Golem
+@@ITEM butchery:rope | Hanging Rope
+@@ITEM butchery:rotten_heart | Rotten Heart
+@@ITEM butchery:rotten_intestines | Rotten Intestines
+@@ITEM butchery:rotten_kidney | Rotten Kidney
+@@ITEM butchery:rotten_liver | Rotten Liver
+@@ITEM butchery:rotten_lungs | Rotten Lungs
+@@ITEM butchery:rotten_stomach | Rotten Stomach
+@@ITEM butchery:salmon_barrel | Barrel of Salmon
+@@ITEM butchery:salmon_carcass | Salmon Carcass
+@@ITEM butchery:salt | Salt
+@@ITEM butchery:salt_block | Salt
+@@ITEM butchery:salt_formation_base | Salt Formation
+@@ITEM butchery:salt_formation_frustum | Salt Formation
+@@ITEM butchery:salt_formation_middle | Salt Formation
+@@ITEM butchery:salt_formation_tip | Salt Formation
+@@ITEM butchery:sand | Sand
+@@ITEM butchery:sausage_attachment | Sausage Attachment
+@@ITEM butchery:sculk_bone | Sculk Bone
+@@ITEM butchery:sculkbonemeal | Sculk Bone Meal
+@@ITEM butchery:sheep_carcass | Sheep Carcass
+@@ITEM butchery:sheep_head | Sheep Head
+@@ITEM butchery:sheep_head_mount | Sheep Head Mount
+@@ITEM butchery:sheep_skeleton | Sheep skeleton
+@@ITEM butchery:sheep_skin | Sheep Skin
+@@ITEM butchery:shorthair_cat_fur | British Shorthair Cat Fur
+@@ITEM butchery:shorthair_cat_head | Cat Head
+@@ITEM butchery:shorthair_cat_head_mount | Cat Head Mount
+@@ITEM butchery:shulker_carcass | Shulker Carcass
+@@ITEM butchery:siamese_cat_carcass | Cat Carcass
+@@ITEM butchery:siamese_cat_fur | Siamese Cat Fur
+@@ITEM butchery:siamese_cat_head | Cat Head
+@@ITEM butchery:siamese_cat_head_mount | Cat Head Mount
+@@ITEM butchery:silverfish_carcass | Silverfish Carcass
+@@ITEM butchery:silverfish_head | Silverfish Head
+@@ITEM butchery:silverfish_head_mount | Silverfish Head Mount
+@@ITEM butchery:skeleton | Skeleton
+@@ITEM butchery:skeleton_corpse | Skeleton Corpse
+@@ITEM butchery:skeleton_head_mount | Skeleton Head Mount
+@@ITEM butchery:skeleton_horse_carcass | Skeleton Horse Carcass
+@@ITEM butchery:skeleton_horse_head | Skeleton Horse Head
+@@ITEM butchery:skeleton_horse_head_mount | Skeleton Horse Head Mount
+@@ITEM butchery:skin_rack | Skin Rack
+@@ITEM butchery:slime_chunks | Slime Chunks
+@@ITEM butchery:slime_chunks_0 | 
+@@ITEM butchery:small_empty_head_mount | Small Empty Head Mount
+@@ITEM butchery:small_slime_carcass | Slime Carcass
+@@ITEM butchery:sniffer_carcass | Sniffer Carcass
+@@ITEM butchery:sniffer_carcass_block | Sniffer Carcass
+@@ITEM butchery:sniffer_fur | Sniffer Fur
+@@ITEM butchery:sniffer_head | Sniffer Head
+@@ITEM butchery:snow_fox_carcass | Fox Carcass
+@@ITEM butchery:snow_fox_head | Fox Head
+@@ITEM butchery:snow_fox_skin | Fox Skin
+@@ITEM butchery:snowy_fox_head_mount | Snowy Fox Head Mount
+@@ITEM butchery:spider_carcass | Spider Carcass
+@@ITEM butchery:spider_head | Spider Head
+@@ITEM butchery:spider_head_mount | Spider Head Mount
+@@ITEM butchery:spike_trap | Spike Trap
+@@ITEM butchery:spiked_dragon_bone | Spiked Dragon Bone
+@@ITEM butchery:sponge | Sponge
+@@ITEM butchery:sponge_0 | 
+@@ITEM butchery:sponge_1 | 
+@@ITEM butchery:sponge_2 | 
+@@ITEM butchery:sponge_3 | 
+@@ITEM butchery:sponge_4 | 
+@@ITEM butchery:sponge_5 | 
+@@ITEM butchery:sponge_6 | 
+@@ITEM butchery:sponge_7 | 
+@@ITEM butchery:sponge_8 | 
+@@ITEM butchery:sponge_9 | 
+@@ITEM butchery:spruce_butcher_display | Butcher Display
+@@ITEM butchery:spruce_butchers_table | Spruce Butchers Table
+@@ITEM butchery:spruce_counter | Counter
+@@ITEM butchery:squid_carcass | Squid Carcass
+@@ITEM butchery:squid_head | Squid Head
+@@ITEM butchery:stomach | Stomach
+@@ITEM butchery:stray_corpse | Stray Corpse
+@@ITEM butchery:stray_head | Stray Head
+@@ITEM butchery:stray_head_mount | Stray Head Mount
+@@ITEM butchery:stray_necklace_chestplate | Stray Necklace
+@@ITEM butchery:strider_carcass | Strider Carcass
+@@ITEM butchery:sulfur | Sulfur
+@@ITEM butchery:sulfur_ore | Sulfur Ore
+@@ITEM butchery:tabby_cat_carcass | Cat Carcass
+@@ITEM butchery:tabby_cat_fur | Tabby Cat Fur
+@@ITEM butchery:tabby_cat_head | Cat Head
+@@ITEM butchery:tabby_cat_head_mount | Cat Head Mount
+@@ITEM butchery:taxidermy_table | Taxidermy Table
+@@ITEM butchery:tentacles | Tentacles
+@@ITEM butchery:themightymeatball | The Mighty Meatball
+@@ITEM butchery:trimmed_ender_dragon_head_mount | Trimmed Ender Dragon Head Mount
+@@ITEM butchery:trimmed_warden_head_mount | Trimmed Warden Head Mount
+@@ITEM butchery:turtle_carcass | Turtle Corpse
+@@ITEM butchery:turtle_head | Turtle Head
+@@ITEM butchery:turtle_head_mount | Turtle Head Mount
+@@ITEM butchery:turtle_shell_armor_boots | Turtle Shell Boots
+@@ITEM butchery:turtle_shell_armor_chestplate | Turtle Shell Chestplate
+@@ITEM butchery:turtle_shell_armor_leggings | Turtle Shell Leggings
+@@ITEM butchery:turtle_shell_fragment | Turtle Shell Fragment
+@@ITEM butchery:villager_corpse | Villager Corpse
+@@ITEM butchery:villager_head | Villager Head
+@@ITEM butchery:villager_head_mount | Villager Head Mount
+@@ITEM butchery:vindicator_corpse | Vindicator Corpse
+@@ITEM butchery:vindicator_head | Vindicator Head
+@@ITEM butchery:vindicator_head_mount | Vindicator Head Mount
+@@ITEM butchery:vindicatorarmor_boots | Vindicator Boots
+@@ITEM butchery:vindicatorarmor_chestplate | Vindicator Robe Top
+@@ITEM butchery:vindicatorarmor_helmet | Vindicator Mask
+@@ITEM butchery:vindicatorarmor_leggings | Vindicator Robe Bottom
+@@ITEM butchery:warden_carcass | §3Warden Carcass
+@@ITEM butchery:warden_head | Warden Head
+@@ITEM butchery:warden_head_mount | Warden Head Mount
+@@ITEM butchery:warped_butcher_display | Butcher Display
+@@ITEM butchery:warped_butchers_table | Warped Butchers Table
+@@ITEM butchery:warped_counter | Counter
+@@ITEM butchery:white_cat_carcass | Cat Carcass
+@@ITEM butchery:white_cat_fur | White Cat Fur
+@@ITEM butchery:white_cat_head | Cat Head
+@@ITEM butchery:white_cat_head_mount | Cat Head Mount
+@@ITEM butchery:white_horse_head | Horse Head
+@@ITEM butchery:white_horse_head_mount | Horse Head Mount
+@@ITEM butchery:white_horse_skin | Horse Skin
+@@ITEM butchery:white_llama_carcass | Llama Carcass
+@@ITEM butchery:white_llama_head | Llama Head
+@@ITEM butchery:white_llama_head_mount | Llama Head Mount
+@@ITEM butchery:white_llama_skin | Llama Skin
+@@ITEM butchery:wishbone | Wishbone
+@@ITEM butchery:witch_corpse | Witch Corpse
+@@ITEM butchery:witch_head | Witch Head
+@@ITEM butchery:witch_head_mount | Witch Head Mount
+@@ITEM butchery:witches_clothes_chestplate | Witches Robes
+@@ITEM butchery:witches_clothes_helmet | Witches Hat
+@@ITEM butchery:wither_bone | Wither Bone
+@@ITEM butchery:wither_bone_meal | Wither Bone Meal
+@@ITEM butchery:wither_carcass | §8Wither Carcass
+@@ITEM butchery:wither_skeleton_corpse | Wither Skeleton Corpse
+@@ITEM butchery:wither_skeleton_head_mount | Wither Skeleton Head Mount
+@@ITEM butchery:withered_heart | Withered Heart
+@@ITEM butchery:wolf_carcass | Wolf Carcass
+@@ITEM butchery:wolf_head | Wolf Head
+@@ITEM butchery:wolf_head_mount | Wolf Head Mount
+@@ITEM butchery:wolf_pelt | Wolf Pelt
+@@ITEM butchery:wolf_skeleton | Wolf Skeleton
+@@ITEM butchery:wooden_spit_rotisserie | Wooden Spit Rotisserie
+@@ITEM butchery:zoglin_carcass | Zoglin Carcass
+@@ITEM butchery:zoglin_head | Zoglin Head
+@@ITEM butchery:zoglin_head_mount | Zoglin Head Mount
+@@ITEM butchery:zoglin_skin | Zoglin Skin
+@@ITEM butchery:zombie_corpse | Zombie Corpse
+@@ITEM butchery:zombie_head_mount | Zombie Head Mount
+@@ITEM butchery:zombie_horse_carcass | Zombie Carcass
+@@ITEM butchery:zombie_horse_head | Zombie Horse Head
+@@ITEM butchery:zombie_horse_head_mount | Zombie Horse Head Mount
+@@ITEM butchery:zombie_villager_corpse | Zombie Villager Corpse
+@@ITEM butchery:zombie_villager_head | Zombie Villager Head
+@@ITEM butchery:zombie_villager_head_mount | Zombie Villager Head Mount
+@@ITEM butchery:zombified_piglin_corpse | Zombified Piglin Corpse
+@@ITEM butchery:zombified_piglin_head | Zombified Piglin Head
+@@ITEM butchery:zombified_piglin_head_mount | Zombified Piglin Head Mount
+@@TAG butchery:boss_tool = butchery:netherite_cleaver
+@@TAG butchery:cleaver = butchery:gold_cleaver butchery:bone_cleaver butchery:diamond_cleaver butchery:netherite_cleaver butchery:copper_cleaver butchery:iron_cleaver
+@@TAG butchery:cooked_beef = butchery:cooked_chuck_steak minecraft:cooked_beef butchery:cooked_ribeye_steak butchery:cooked_sirloin_steak butchery:cooked_tbone_steak butchery:cooked_rump_steak
+@@TAG butchery:cooked_chicken = butchery:cooked_chicken_wing butchery:cooked_chicken_leg
+@@TAG butchery:cooked_mutton = butchery:cooked_lamb_loin butchery:cooked_lamb_rib butchery:cooked_lamb_sirloin butchery:cooked_lamb_shoulder butchery:cooked_leg_of_lamb
+@@TAG butchery:cooked_pork = butchery:cooked_pork_leg butchery:cooked_ham butchery:cooked_pork_loin butchery:cooked_pork_belly butchery:cooked_pork_shoulder
+@@TAG butchery:crushable_bone = minecraft:bone butchery:bird_foot butchery:magic_wishbone butchery:wishbone butchery:broken_wishbone
+@@TAG butchery:head_mount = butchery:cow_head_mount butchery:zombie_head_mount butchery:spider_head_mount butchery:drowned_head_mount butchery:gray_llama_head_mount butchery:panda_head_mount butchery:chicken_head_mount butchery:sheep_head_mount butchery:polarbear_head_mount butchery:skeleton_head_mount butchery:snowy_fox_head_mount butchery:white_llama_head_mount butchery:husk_head_mount butchery:creamy_llama_head_mount butchery:cave_spider_head_mount butchery:zombie_villager_head_mount butchery:brown_llama_head_mount butchery:camel_head_mount butchery:ocelot_head_mount butchery:pig_head_mount butchery:villager_head_mount butchery:creeper_head_mount butchery:hoglin_head_mount butchery:dolphin_head_mount butchery:fox_head_mount butchery:goat_head_mount butchery:pillager_head_mount butchery:enderman_head_mount
+@@TAG butchery:heads = butchery:enderman_head butchery:gray_llama_head butchery:villager_head butchery:white_cat_head butchery:black_cat_head butchery:ragdoll_cat_head butchery:brown_llama_head butchery:zombie_villager_head butchery:mule_head butchery:zombie_horse_head butchery:shorthair_cat_head butchery:hoglin_head butchery:sniffer_head butchery:skeleton_horse_head butchery:gold_axolotl_head butchery:turtle_head butchery:fox_head butchery:white_horse_head butchery:cow_head butchery:red_mooshroom_head butchery:brown_axolotl_head butchery:bat_head butchery:jellie_cat_head butchery:all_black_cat_head butchery:phantom_head butchery:creamy_llama_head butchery:panda_head butchery:pig_head butchery:silverfish_head butchery:zombified_piglin_head butchery:gray_horse_head butchery:cyan_axolotl_head butchery:creamy_horse_head butchery:drowned_head butchery:sheep_head butchery:glow_squid_head butchery:zoglin_head butchery:donkey_head butchery:white_llama_head butchery:siamese_cat_head butchery:pink_axolotl_head butchery:rabbit_head butchery:camel_head butchery:witch_head butchery:chicken_head butchery:calico_cat_head butchery:wolf_head butchery:brown_horse_head butchery:bee_head butchery:snow_fox_head butchery:red_cat_head butchery:ocelot_head butchery:spider_head butchery:black_horse_head butchery:chestnut_horse_head butchery:cave_spider_head butchery:warden_head butchery:evoker_head butchery:endermite_head butchery:iron_golem_head butchery:blue_axolotl_head butchery:goat_head butchery:polar_bear_head butchery:repaired_iron_golem_head butchery:vindicator_head butchery:stray_head butchery:ravager_head butchery:brown_mooshroom_head butchery:piglin_brute_head butchery:husk_head butchery:squid_head butchery:dolphin_head butchery:persian_cat_head butchery:pillager_head butchery:tabby_cat_head butchery:dark_brown_horse_head
+@@TAG butchery:iron_heads = butchery:iron_golem_head butchery:repaired_iron_golem_head
+@@TAG butchery:jei_empty_tag = minecraft:air
+@@TAG butchery:knives = butchery:iron_skinning_knife butchery:netherite_skinning_knife butchery:bone_cleaver butchery:copper_skinning_knife #farmersdelight:tools/knives butchery:diamond_skinning_knife butchery:diamond_cleaver butchery:copper_cleaver butchery:iron_cleaver butchery:gold_cleaver butchery:gold_skinning_knife butchery:bone_skinning_knife butchery:netherite_cleaver
+@@TAG butchery:masks = butchery:evoker_robes_helmet butchery:pillager_armor_helmet butchery:evoker_robes_boots butchery:vindicatorarmor_helmet butchery:pillager_armor_boots butchery:vindicatorarmor_boots
+@@TAG butchery:meat = butchery:raw_donkey_steak butchery:raw_sausage butchery:raw_lamb_loin butchery:raw_gray_frog_leg butchery:raw_cat_meat butchery:raw_sirloin_steak butchery:raw_dragon_meat butchery:raw_lamb_sirloin butchery:cooked_leg_of_lamb butchery:raw_silverfish_chunks butchery:raw_villager_steak butchery:raw_pork_loin butchery:raw_chicken_wing butchery:raw_pork_leg butchery:raw_cave_spider_leg butchery:raw_human_meat butchery:raw_rump_steak butchery:raw_shulker_meat butchery:raw_beef_mince butchery:raw_salmon butchery:raw_cod_fillet butchery:raw_warden_meat butchery:raw_creeper_leg butchery:raw_gold_axolotl_fillet butchery:raw_green_frog_leg butchery:raw_lamb_shoulder #c:raw_meat butchery:raw_horse_meat butchery:raw_fox_meat butchery:raw_ribeye_steak butchery:raw_ham butchery:raw_pork_belly butchery:raw_spider_leg butchery:raw_chicken_leg butchery:raw_polar_bear_meat butchery:raw_ocelot_meat butchery:raw_evoker_meat butchery:raw_turtle_meat butchery:raw_elder_guardian_meat butchery:raw_blood_sausage butchery:raw_leg_of_lamb butchery:raw_blood_sausages #forge:raw_meat butchery:raw_pink_axolotl_fillet butchery:raw_orange_frog_leg butchery:raw_cyan_axolotl_fillet butchery:raw_endermite_chunks butchery:raw_lamb_rib butchery:raw_panda_steak butchery:raw_brown_axolotl_fillet butchery:raw_sausages butchery:raw_guardian_meat butchery:raw_bat_meat butchery:raw_dolphin_meat butchery:raw_chuck_steak butchery:raw_lamb_mince butchery:raw_creeper_steak butchery:raw_wolf_meat butchery:raw_pillager_meat butchery:raw_strider_meat butchery:raw_tbone_steak butchery:raw_hoglin_chunk butchery:raw_llama_steak butchery:raw_witch_meat butchery:raw_pork_shoulder butchery:raw_sniffer_steak butchery:raw_camel_meat butchery:raw_pufferfish butchery:raw_bee_back_meat butchery:raw_mule_steak butchery:raw_vindicator_meat butchery:raw_blue_axolotl_fillet butchery:raw_enderman_steak
+@@TAG butchery:meats = minecraft:cooked_porkchop minecraft:cooked_chicken minecraft:beef minecraft:rabbit minecraft:cooked_rabbit minecraft:cooked_mutton minecraft:cooked_salmon minecraft:cooked_cod minecraft:cooked_beef minecraft:mutton minecraft:chicken minecraft:cod minecraft:porkchop minecraft:rotten_flesh minecraft:pufferfish minecraft:salmon minecraft:tropical_fish
+@@TAG butchery:minced_beef = butchery:raw_beef_mince
+@@TAG butchery:organs = butchery:stomach butchery:lungs butchery:enderman_intestines butchery:rotten_intestines butchery:enderman_heart butchery:enderman_stomach butchery:rotten_lungs butchery:enderman_kidney butchery:cooked_enderman_stomach butchery:heart butchery:intestines butchery:cooked_enderman_intestines butchery:cooked_enderman_kidney butchery:cooked_enderman_liver butchery:rotten_kidney butchery:rotten_stomach butchery:cooked_enderman_lungs butchery:enderman_liver butchery:enderman_lungs butchery:rotten_heart butchery:liver butchery:rotten_liver butchery:kidney
+@@TAG butchery:ranged_weapons = #c:bow minecraft:bow #forge:bow #c:crossbow minecraft:crossbow #forge:crossbow
+@@TAG butchery:raw_beef = butchery:raw_rump_steak butchery:raw_chuck_steak butchery:raw_sirloin_steak butchery:raw_ribeye_steak butchery:raw_tbone_steak
+@@TAG butchery:raw_chicken = butchery:raw_chicken_leg butchery:raw_chicken_wing
+@@TAG butchery:raw_cod = butchery:raw_cod_fillet
+@@TAG butchery:raw_meat = butchery:raw_donkey_steak butchery:raw_sausage butchery:raw_lamb_loin butchery:raw_gray_frog_leg butchery:raw_cat_meat butchery:raw_sirloin_steak minecraft:beef butchery:raw_dragon_meat butchery:raw_lamb_sirloin butchery:raw_silverfish_chunks butchery:raw_villager_steak butchery:raw_pork_loin butchery:raw_chicken_wing butchery:raw_cave_spider_leg butchery:raw_pork_leg butchery:raw_rump_steak butchery:raw_beef_mince butchery:raw_shulker_meat minecraft:chicken butchery:raw_salmon butchery:raw_cod_fillet butchery:raw_warden_meat butchery:raw_creeper_leg minecraft:rabbit butchery:raw_gold_axolotl_fillet butchery:raw_green_frog_leg butchery:raw_lamb_shoulder minecraft:mutton butchery:raw_fox_meat butchery:raw_ribeye_steak butchery:raw_ham butchery:raw_pork_belly butchery:raw_spider_leg butchery:raw_chicken_leg butchery:raw_polar_bear_meat butchery:raw_ocelot_meat butchery:raw_evoker_meat butchery:raw_turtle_meat butchery:raw_elder_guardian_meat butchery:raw_blood_sausage butchery:raw_leg_of_lamb butchery:raw_pink_axolotl_fillet butchery:raw_orange_frog_leg butchery:raw_cyan_axolotl_fillet butchery:raw_endermite_chunks butchery:raw_lamb_rib butchery:raw_panda_steak butchery:raw_brown_axolotl_fillet butchery:raw_guardian_meat butchery:raw_bat_meat butchery:raw_dolphin_meat butchery:raw_chuck_steak butchery:raw_lamb_mince butchery:raw_creeper_steak butchery:raw_wolf_meat butchery:raw_pillager_meat butchery:raw_strider_meat butchery:raw_hoglin_chunk butchery:raw_tbone_steak butchery:raw_llama_steak butchery:raw_witch_meat butchery:raw_pork_shoulder butchery:raw_camel_meat butchery:raw_pufferfish butchery:raw_mule_steak minecraft:porkchop butchery:raw_vindicator_meat butchery:raw_blue_axolotl_fillet butchery:raw_enderman_steak
+@@TAG butchery:raw_meats = butchery:raw_lamb_loin butchery:raw_chuck_steak butchery:raw_sirloin_steak minecraft:beef butchery:raw_leg_of_lamb butchery:raw_lamb_sirloin butchery:raw_tbone_steak butchery:raw_pork_loin butchery:raw_pork_shoulder butchery:raw_pork_leg butchery:raw_lamb_shoulder butchery:raw_rump_steak butchery:raw_lamb_rib minecraft:mutton butchery:raw_ribeye_steak butchery:raw_ham butchery:raw_pork_belly minecraft:porkchop
+@@TAG butchery:raw_mince = butchery:raw_lamb_mince butchery:raw_beef_mince
+@@TAG butchery:raw_mutton = butchery:raw_lamb_shoulder butchery:raw_lamb_loin butchery:raw_lamb_rib butchery:raw_leg_of_lamb butchery:raw_lamb_sirloin
+@@TAG butchery:raw_pork = butchery:raw_ham butchery:raw_pork_belly butchery:raw_pork_loin butchery:raw_pork_shoulder butchery:raw_pork_leg
+@@TAG butchery:raw_salmon = butchery:raw_salmon
+@@TAG butchery:robes = butchery:evoker_robes_chestplate butchery:pillager_armor_chestplate butchery:pillager_armor_leggings butchery:evoker_robes_leggings butchery:piglin_brute_armor_chestplate butchery:vindicatorarmor_leggings butchery:witches_clothes_chestplate butchery:vindicatorarmor_chestplate butchery:witches_clothes_helmet
+@@TAG butchery:scrappable = butchery:silverfish_carcass butchery:enderman_head butchery:ragdoll_cat_head butchery:drained_all_black_cat_carcass butchery:pink_axolotl_carcass butchery:shorthair_cat_head butchery:squid_carcass butchery:drained_goat_carcass butchery:drained_chicken_carcass butchery:spider_carcass butchery:cow_head minecraft:player_head minecraft:piglin_head minecraft:dragon_head butchery:drained_creamy_llama_carcass minecraft:creeper_head butchery:mule_carcass butchery:brown_llama_carcass butchery:polar_bear_carcass butchery:phantom_head butchery:pig_head butchery:calico_cat_carcass butchery:creeper_carcass butchery:creamy_horse_head butchery:drained_snowfox_carcass butchery:drained_green_frog_carcass butchery:drained_brown_llama_carcass butchery:drained_fox_carcass butchery:white_llama_head butchery:bat_carcass butchery:camel_head butchery:guardian_carcass butchery:wolf_head butchery:brown_horse_head butchery:cave_spider_carcass butchery:skeleton_horse_carcass butchery:bee_carcass minecraft:zombie_head butchery:warden_head minecraft:creeper_head minecraft:dragon_head butchery:endermite_head butchery:drained_panda_carcass butchery:persian_cat_carcass butchery:white_llama_carcass butchery:polar_bear_head butchery:repaired_iron_golem_head butchery:zoglin_carcass butchery:piglin_brute_head butchery:drained_tabby_cat_carcass butchery:drained_hoglin_carcass butchery:all_black_cat_carcass butchery:brown_axolotl_carcass butchery:drained_pink_axolotl_carcass butchery:gray_llama_head butchery:snow_fox_carcass butchery:white_cat_head butchery:black_cat_head butchery:mule_head butchery:hoglin_head butchery:pig_carcass butchery:red_mooshroom_carcass butchery:donkey_carcass butchery:white_horse_head butchery:drained_donkey_carcass butchery:camel_carcass butchery:jellie_cat_head butchery:drained_guardian_carcass butchery:drained_camel_carcass butchery:zoglin_head butchery:green_frog_carcass butchery:witch_head butchery:chicken_head butchery:drained_red_cat_carcass butchery:glow_squid_carcass butchery:calico_cat_head butchery:drained_rabbit_carcass butchery:turtle_carcass butchery:sniffer_carcass_block butchery:goat_carcass butchery:ragdoll_cat_carcass butchery:drained_sheep_carcass butchery:chestnut_horse_head butchery:fox_carcass butchery:drained_jellie_cat_carcass butchery:evoker_head butchery:blue_axolotl_head butchery:goat_head butchery:white_cat_carcass butchery:chicken_carcass butchery:drained_siamese_cat_carcass butchery:drained_brown_axolotl_carcass butchery:drained_red_mooshroom_carcass butchery:dolphin_head butchery:sheep_carcass butchery:wolf_carcass butchery:persian_cat_head butchery:drained_phantom_carcass butchery:tabby_cat_head butchery:dolphin_carcass butchery:drained_sniffer_carcass_block butchery:british_shorthair_cat_carcass butchery:tabby_cat_carcass butchery:drained_creeper_carcass butchery:rabbit_carcass butchery:jellie_cat_carcass butchery:skeleton_horse_head butchery:drained_zombie_horse_carcass butchery:gold_axolotl_head butchery:drained_ocelot_carcass butchery:red_mooshroom_head butchery:all_black_cat_head butchery:drained_persian_cat_carcass butchery:gray_frog_carcass butchery:creamy_llama_head butchery:panda_head butchery:silverfish_head butchery:zombified_piglin_head butchery:gray_horse_head butchery:drained_cyan_axolotl_carcass butchery:drowned_head butchery:cod_carcass butchery:donkey_head butchery:brown_mooshroom_carcass butchery:ocelot_carcass butchery:drained_cow_carcass butchery:gold_axolotl_carcass butchery:pink_axolotl_head butchery:drained_calico_cat_carcass butchery:salmon_carcass butchery:snow_fox_head butchery:black_cat_carcass butchery:spider_head butchery:panda_carcass butchery:cave_spider_head butchery:drained_black_cat_carcass butchery:zombie_horse_carcass butchery:drained_polar_bear_carcass butchery:brown_mooshroom_head butchery:husk_head butchery:orange_frog_carcass butchery:drained_gold_axolotl_carcass butchery:drained_dolphin_carcass butchery:pillager_head butchery:cyan_axolotl_carcass butchery:phantom_carcass butchery:villager_head butchery:brown_llama_head butchery:strider_carcass butchery:zombie_villager_head butchery:zombie_horse_head butchery:creamy_llama_carcass butchery:sniffer_head butchery:drained_blue_axolotl_carcass butchery:drained_white_cat_carcass butchery:red_cat_carcass butchery:turtle_head butchery:fox_head butchery:drained_ragdoll_cat_carcass butchery:brown_axolotl_head butchery:bat_head minecraft:piglin_head butchery:drained_sniffer_carcass butchery:cyan_axolotl_head butchery:drained_gray_frog_carcass butchery:sheep_head butchery:drained_british_shorthair_cat_carcass butchery:siamese_cat_carcass butchery:glow_squid_head butchery:drained_white_llama_carcass butchery:drained_zoglin_carcass butchery:drained_gray_llama_carcass butchery:sniffer_carcass butchery:enderman_carcass butchery:siamese_cat_head butchery:rabbit_head butchery:gray_llama_carcass butchery:bee_head butchery:drained_pig_carcass butchery:drained_brown_mooshroom_carcass butchery:hoglin_carcass butchery:red_cat_head butchery:ocelot_head butchery:black_horse_head butchery:cow_carcass butchery:drained_bat_carcass butchery:drained_orange_frog_carcass butchery:drained_wolf_carcass butchery:iron_golem_head butchery:vindicator_head butchery:cat_carcass butchery:stray_head butchery:blue_axolotl_carcass butchery:drained_mule_carcass butchery:drained_enderman_carcass butchery:squid_head butchery:drained_turtle_carcass butchery:drained_strider_carcass butchery:dark_brown_horse_head
+@@TAG butchery:scrappable_heads = butchery:enderman_head butchery:gray_llama_head butchery:villager_head butchery:white_cat_head butchery:black_cat_head butchery:ragdoll_cat_head butchery:brown_llama_head butchery:zombie_villager_head butchery:mule_head butchery:zombie_horse_head butchery:shorthair_cat_head butchery:hoglin_head butchery:sniffer_head butchery:skeleton_horse_head butchery:gold_axolotl_head butchery:turtle_head butchery:fox_head butchery:cow_head butchery:red_mooshroom_head minecraft:zombie_head minecraft:player_head minecraft:piglin_head minecraft:dragon_head minecraft:creeper_head butchery:brown_axolotl_head butchery:bat_head minecraft:piglin_head butchery:jellie_cat_head butchery:all_black_cat_head butchery:phantom_head butchery:creamy_llama_head butchery:panda_head butchery:pig_head butchery:silverfish_head butchery:zombified_piglin_head butchery:cyan_axolotl_head butchery:drowned_head butchery:sheep_head butchery:glow_squid_head butchery:zoglin_head butchery:donkey_head butchery:white_llama_head butchery:siamese_cat_head butchery:pink_axolotl_head butchery:rabbit_head butchery:camel_head butchery:witch_head butchery:chicken_head butchery:calico_cat_head butchery:wolf_head butchery:bee_head butchery:snow_fox_head butchery:red_cat_head butchery:ocelot_head butchery:spider_head minecraft:zombie_head minecraft:player_head butchery:cave_spider_head butchery:warden_head minecraft:creeper_head butchery:evoker_head minecraft:dragon_head butchery:endermite_head butchery:iron_golem_head butchery:blue_axolotl_head butchery:goat_head butchery:polar_bear_head butchery:repaired_iron_golem_head butchery:vindicator_head butchery:brown_mooshroom_head butchery:piglin_brute_head butchery:husk_head butchery:squid_head butchery:dolphin_head butchery:persian_cat_head butchery:pillager_head butchery:tabby_cat_head
+@@TAG butchery:skin_wetting = minecraft:potion
+@@TAG butchery:skins = butchery:polar_bear_skin butchery:bat_skin butchery:black_horse_skin butchery:goat_skin butchery:chestnut_horse_skin butchery:sheep_skin butchery:creamy_horse_skin butchery:pig_skin butchery:dolphin_skin butchery:donkey_skin butchery:dark_brown_horse_skin butchery:red_mooshroom_skin butchery:mule_skin butchery:white_llama_skin butchery:brown_horse_skin butchery:cow_skin butchery:hoglin_skin butchery:brown_mooshroom_skin butchery:panda_skin butchery:creeper_skin butchery:gray_horse_skin butchery:ocelot_skin butchery:creamy_llama_skin butchery:brown_llama_skin butchery:white_horse_skin butchery:gray_llama_skin butchery:camel_skin
+@@TAG butchery:smoked_ham = butchery:cooked_ham #farmersdelight:smoked_ham
+@@TAG butchery:weighted_carcass_l = butchery:drained_fox_carcass butchery:ocelot_carcass butchery:drained_creeper_carcass butchery:shulker_carcass butchery:snow_fox_carcass butchery:green_frog_carcass butchery:guardian_carcass butchery:medium_slime_carcass butchery:glow_squid_carcass butchery:pig_carcass butchery:squid_carcass butchery:drained_goat_carcass butchery:turtle_carcass butchery:drained_pig_carcass butchery:cave_spider_carcass butchery:goat_carcass butchery:drained_chicken_carcass butchery:spider_carcass butchery:drained_ocelot_carcass butchery:skeleton_horse_carcass butchery:drained_sheep_carcass butchery:fox_carcass butchery:drained_orange_frog_carcass butchery:drained_wolf_carcass butchery:medium_magma_cube_carcass butchery:gray_frog_carcass butchery:chicken_carcass butchery:drained_guardian_carcass butchery:creeper_carcass butchery:drained_gray_frog_carcass butchery:orange_frog_carcass butchery:sheep_carcass butchery:wolf_carcass butchery:drained_dolphin_carcass butchery:drained_snowfox_carcass butchery:drained_green_frog_carcass butchery:cod_carcass butchery:dolphin_carcass butchery:drained_turtle_carcass
+@@TAG butchery:weighted_carcass_ll = butchery:villager_corpse butchery:regular_black_horse_carcass butchery:pillager_corpse butchery:regular_brown_horse_carcass butchery:strider_carcass butchery:drained_zombified_piglin_corpse butchery:creamy_llama_carcass butchery:vindicator_corpse butchery:red_mooshroom_carcass butchery:drained_piglin_corpse butchery:drained_drowned_corpse butchery:drained_zombie_horse_carcass butchery:drained_regular_dark_brown_horse_carcass butchery:donkey_carcass butchery:zombie_villager_corpse butchery:drained_husk_corpse butchery:drained_creamy_llama_carcass butchery:drained_donkey_carcass butchery:mule_carcass butchery:iron_golem butchery:camel_carcass butchery:brown_llama_carcass butchery:drained_witch_corpse butchery:polar_bear_carcass butchery:husk_corpse butchery:zombified_piglin_corpse butchery:drained_camel_carcass butchery:drained_zombie_corpse butchery:regular_dark_brown_horse_carcass butchery:drained_evoker_corpse butchery:zombie_corpse butchery:drained_regular_black_horse_carcass butchery:regular_gray_horse_carcass butchery:drained_white_llama_carcass butchery:drained_zoglin_carcass butchery:brown_mooshroom_carcass butchery:drained_brown_llama_carcass butchery:drained_gray_llama_carcass butchery:regular_creamy_horse_carcass butchery:enderman_carcass butchery:drained_cow_carcass butchery:gray_llama_carcass butchery:evoker_corpse butchery:piglin_corpse butchery:drained_regular_creamy_horse_carcass butchery:drained_piglin_brute_corpse butchery:drained_brown_mooshroom_carcass butchery:hoglin_carcass butchery:panda_carcass butchery:drained_regular_brown_horse_carcass butchery:cow_carcass butchery:piglin_brute_corpse butchery:drained_vindicator_corpse butchery:drained_panda_carcass butchery:white_llama_carcass butchery:witch_corpse butchery:zombie_horse_carcass butchery:drained_mule_carcass butchery:zoglin_carcass butchery:drained_polar_bear_carcass butchery:drained_enderman_carcass butchery:drained_hoglin_carcass butchery:drained_red_mooshroom_carcass butchery:drowned_corpse butchery:regular_chestnut_horse_carcass butchery:drained_white_horse_carcass butchery:stray_corpse butchery:regular_white_horse_carcass butchery:wither_skeleton_corpse butchery:drained_pillager_corpse butchery:drained_gray_horse_carcass butchery:drained_regular_chestnut_horse_carcass
+@@TAG c:acid_bottle = butchery:bottle_of_sulfuric_acid
+@@TAG c:axe = 
+@@TAG c:blood_bottle = butchery:bottle_of_blood
+@@TAG c:bow = minecraft:bow
+@@TAG c:cleaver = butchery:gold_cleaver butchery:bone_cleaver #farmersdelight:tools/knives butchery:diamond_cleaver butchery:netherite_cleaver butchery:copper_cleaver butchery:iron_cleaver
+@@TAG c:cooked_beef = butchery:cooked_chuck_steak minecraft:cooked_beef butchery:cooked_ribeye_steak butchery:cooked_sirloin_steak butchery:cooked_tbone_steak butchery:cooked_rump_steak
+@@TAG c:cooked_chicken = butchery:cooked_chicken_wing butchery:cooked_chicken_leg
+@@TAG c:cooked_meat = butchery:cooked_lamb_loin butchery:cooked_chicken_wing butchery:cooked_ham butchery:cooked_guardian_meat butchery:cooked_pork_belly butchery:cooked_gray_frog_leg butchery:cooked_lamb_sirloin butchery:cooked_leg_of_lamb butchery:cooked_creeper_leg butchery:cooked_gold_axolotl_fillet butchery:cooked_pork_leg butchery:cooked_chuck_steak butchery:cooked_lungs butchery:cooked_enderman_liver butchery:cooked_pork_loin butchery:cooked_sausage butchery:cooked_green_frog_leg butchery:cooked_ribeye_steak butchery:cooked_llama_steak butchery:cooked_intestines butchery:cooked_pufferfish butchery:cooked_spider_leg butchery:cooked_fox_meat butchery:cooked_pink_axolotl_fillet butchery:cooked_salmon butchery:cooked_dolphin_meat butchery:cooked_silverfish_chunks butchery:cooked_bat_meat butchery:cooked_cave_spider_leg butchery:cooked_sirloin_steak butchery:cooked_blood_sausage butchery:cooked_orange_frog_leg butchery:cooked_rump_steak butchery:cooked_strider_meat butchery:cooked_warden_meat butchery:cooked_enderman_intestines butchery:cooked_kidney butchery:cooked_enderman_steak butchery:cooked_endermite_chunks butchery:cooked_enderman_lungs butchery:cooked_donkey_steak butchery:cooked_pillager_meat butchery:cooked_cyan_axolotl_fillet butchery:cooked_heart butchery:cooked_liver butchery:cooked_pork_shoulder butchery:cooked_chicken_leg butchery:cooked_blue_axolotl_fillet butchery:cooked_cod_fillet butchery:cooked_evoker_meat butchery:cooked_creeper_steak butchery:cooked_turtle_meat butchery:cooked_enderman_kidney butchery:cooked_hoglin_chunk butchery:cooked_tbone_steak butchery:cooked_witch_meat butchery:cooked_lamb_rib butchery:cooked_camel_meat butchery:cooked_beef_mince butchery:cooked_panda_steak butchery:cooked_wolf_meat butchery:cooked_mule_steak butchery:cooked_ocelot_meat butchery:cooked_villager_steak butchery:cooked_enderman_stomach butchery:cooked_vindicator_meat butchery:cooked_cat_meat butchery:cooked_lamb_mince butchery:cooked_polar_bear_meat butchery:cooked_dragon_meat butchery:cooked_elder_guardian_meat butchery:cooked_shulker_meat butchery:cooked_lamb_shoulder butchery:cooked_brown_axolotl_fillet butchery:cooked_stomach
+@@TAG c:cooked_mutton = butchery:cooked_lamb_loin butchery:cooked_lamb_rib butchery:cooked_lamb_sirloin butchery:cooked_lamb_shoulder butchery:cooked_leg_of_lamb minecraft:cooked_mutton
+@@TAG c:cooked_pork = butchery:cooked_pork_leg minecraft:cooked_porkchop butchery:cooked_ham butchery:cooked_pork_loin butchery:cooked_pork_belly butchery:cooked_pork_shoulder
+@@TAG c:cooked_salmon = butchery:cooked_salmon
+@@TAG c:crossbow = minecraft:crossbow
+@@TAG c:fur = butchery:persian_cat_fur butchery:wolf_pelt butchery:jellie_cat_fur butchery:black_cat_fur butchery:sniffer_fur butchery:red_cat_fur butchery:siamese_cat_fur butchery:calico_cat_fur butchery:all_black_cat_fur butchery:ragdoll_cat_fur butchery:tabby_cat_fur butchery:shorthair_cat_fur butchery:white_cat_fur
+@@TAG c:grilled_salmon = butchery:cooked_salmon
+@@TAG c:hacksaw = butchery:bone_hacksaw butchery:iron_hacksaw butchery:netherite_hacksaw butchery:copper_hacksaw butchery:gold_hacksaw butchery:diamond_hacksaw
+@@TAG c:hammer = butchery:copper_hammer butchery:netherite_hammer butchery:gold_hammer butchery:bone_hammer butchery:iron_hammer butchery:diamond_hammer
+@@TAG c:raw_beef = butchery:raw_rump_steak butchery:raw_chuck_steak butchery:raw_sirloin_steak minecraft:beef butchery:raw_ribeye_steak butchery:raw_tbone_steak
+@@TAG c:raw_chicken = butchery:raw_chicken_leg butchery:raw_chicken_wing
+@@TAG c:raw_fishes = butchery:raw_salmon butchery:raw_cod_fillet
+@@TAG c:raw_meat = butchery:raw_donkey_steak butchery:raw_sausage butchery:raw_lamb_loin butchery:raw_gray_frog_leg butchery:raw_cat_meat butchery:raw_sirloin_steak minecraft:beef butchery:raw_dragon_meat butchery:raw_lamb_sirloin butchery:raw_silverfish_chunks butchery:raw_villager_steak butchery:raw_pork_loin butchery:raw_chicken_wing butchery:raw_pork_leg butchery:raw_cave_spider_leg butchery:raw_rump_steak butchery:raw_beef_mince butchery:raw_shulker_meat butchery:raw_salmon butchery:raw_cod_fillet butchery:raw_warden_meat butchery:raw_creeper_leg butchery:raw_gold_axolotl_fillet butchery:raw_green_frog_leg butchery:raw_lamb_shoulder minecraft:mutton butchery:raw_fox_meat butchery:raw_ribeye_steak butchery:raw_ham butchery:raw_pork_belly butchery:raw_spider_leg butchery:raw_chicken_leg butchery:raw_polar_bear_meat butchery:raw_ocelot_meat butchery:raw_evoker_meat butchery:raw_turtle_meat butchery:raw_elder_guardian_meat butchery:raw_blood_sausage butchery:raw_leg_of_lamb butchery:raw_pink_axolotl_fillet butchery:raw_orange_frog_leg butchery:raw_cyan_axolotl_fillet butchery:raw_endermite_chunks butchery:raw_lamb_rib butchery:raw_panda_steak butchery:raw_brown_axolotl_fillet butchery:raw_guardian_meat butchery:raw_bat_meat butchery:raw_dolphin_meat butchery:raw_chuck_steak butchery:raw_lamb_mince butchery:raw_creeper_steak butchery:raw_wolf_meat butchery:raw_pillager_meat butchery:raw_strider_meat butchery:raw_tbone_steak butchery:raw_hoglin_chunk butchery:raw_llama_steak butchery:raw_witch_meat butchery:raw_pork_shoulder butchery:raw_camel_meat butchery:raw_pufferfish butchery:raw_mule_steak minecraft:porkchop butchery:raw_vindicator_meat butchery:raw_blue_axolotl_fillet butchery:raw_enderman_steak
+@@TAG c:raw_mutton = butchery:raw_lamb_shoulder butchery:raw_lamb_loin butchery:raw_lamb_rib minecraft:mutton butchery:raw_leg_of_lamb butchery:raw_lamb_sirloin
+@@TAG c:raw_pork = butchery:raw_ham butchery:raw_pork_belly minecraft:porkchop butchery:raw_pork_loin butchery:raw_pork_shoulder butchery:raw_pork_leg
+@@TAG c:raw_salmon = butchery:raw_salmon
+@@TAG c:salt = butchery:salt #forge:salt
+@@TAG c:skinning_knives = butchery:iron_skinning_knife butchery:netherite_skinning_knife butchery:gold_skinning_knife butchery:copper_skinning_knife butchery:bone_skinning_knife #farmersdelight:tools/knives butchery:diamond_skinning_knife
+@@TAG c:sulfur = #forge:sulfur butchery:sulfur
+@@TAG c:sword = butchery:iron_skinning_knife butchery:netherite_skinning_knife butchery:copper_skinning_knife butchery:bone_cleaver butchery:diamond_skinning_knife minecraft:netherite_sword butchery:diamond_cleaver butchery:copper_cleaver minecraft:wooden_sword minecraft:golden_sword butchery:iron_cleaver butchery:gold_cleaver minecraft:diamond_sword butchery:gold_skinning_knife butchery:bone_skinning_knife minecraft:stone_sword butchery:netherite_cleaver minecraft:iron_sword
+@@TAG curios:necklace = butchery:stray_necklace_chestplate
+@@TAG farmersdelight:cabbage_roll_ingredients = #forge:raw_pork #forge:raw_fishes #forge:raw_chicken #forge:raw_beef #forge:raw_mutton #forge:eggs #forge:mushrooms minecraft:carrot minecraft:potato minecraft:beetroot
+@@TAG farmersdelight:cabinets = #farmersdelight:cabinets/wooden
+@@TAG farmersdelight:cabinets/wooden = farmersdelight:oak_cabinet farmersdelight:spruce_cabinet farmersdelight:birch_cabinet farmersdelight:jungle_cabinet farmersdelight:acacia_cabinet farmersdelight:dark_oak_cabinet farmersdelight:mangrove_cabinet farmersdelight:cherry_cabinet farmersdelight:bamboo_cabinet farmersdelight:crimson_cabinet farmersdelight:warped_cabinet
+@@TAG farmersdelight:canvas_signs = farmersdelight:canvas_sign farmersdelight:white_canvas_sign farmersdelight:orange_canvas_sign farmersdelight:magenta_canvas_sign farmersdelight:light_blue_canvas_sign farmersdelight:yellow_canvas_sign farmersdelight:lime_canvas_sign farmersdelight:pink_canvas_sign farmersdelight:gray_canvas_sign farmersdelight:light_gray_canvas_sign farmersdelight:cyan_canvas_sign farmersdelight:purple_canvas_sign farmersdelight:blue_canvas_sign farmersdelight:brown_canvas_sign farmersdelight:green_canvas_sign farmersdelight:red_canvas_sign farmersdelight:black_canvas_sign
+@@TAG farmersdelight:drinks = farmersdelight:milk_bottle farmersdelight:apple_cider farmersdelight:melon_juice farmersdelight:hot_cocoa
+@@TAG farmersdelight:feasts = farmersdelight:roast_chicken_block farmersdelight:stuffed_pumpkin_block farmersdelight:shepherds_pie_block farmersdelight:honey_glazed_ham_block farmersdelight:rice_roll_medley_block
+@@TAG farmersdelight:flat_on_cutting_board = minecraft:trident minecraft:spyglass supplementaries:quiver autumnity:turkey autumnity:cooked_turkey
+@@TAG farmersdelight:hanging_canvas_signs = farmersdelight:hanging_canvas_sign farmersdelight:white_hanging_canvas_sign farmersdelight:orange_hanging_canvas_sign farmersdelight:magenta_hanging_canvas_sign farmersdelight:light_blue_hanging_canvas_sign farmersdelight:yellow_hanging_canvas_sign farmersdelight:lime_hanging_canvas_sign farmersdelight:pink_hanging_canvas_sign farmersdelight:gray_hanging_canvas_sign farmersdelight:light_gray_hanging_canvas_sign farmersdelight:cyan_hanging_canvas_sign farmersdelight:purple_hanging_canvas_sign farmersdelight:blue_hanging_canvas_sign farmersdelight:brown_hanging_canvas_sign farmersdelight:green_hanging_canvas_sign farmersdelight:red_hanging_canvas_sign farmersdelight:black_hanging_canvas_sign
+@@TAG farmersdelight:meals = farmersdelight:mixed_salad farmersdelight:cooked_rice farmersdelight:bone_broth farmersdelight:beef_stew farmersdelight:vegetable_soup farmersdelight:fish_stew farmersdelight:chicken_soup farmersdelight:fried_rice farmersdelight:pumpkin_soup farmersdelight:baked_cod_stew farmersdelight:noodle_soup farmersdelight:bacon_and_eggs farmersdelight:ratatouille farmersdelight:steak_and_potatoes farmersdelight:pasta_with_meatballs farmersdelight:pasta_with_mutton_chop farmersdelight:mushroom_rice farmersdelight:roasted_mutton_chops farmersdelight:vegetable_noodles farmersdelight:squid_ink_pasta farmersdelight:grilled_salmon farmersdelight:roast_chicken farmersdelight:stuffed_pumpkin farmersdelight:honey_glazed_ham farmersdelight:shepherds_pie
+@@TAG farmersdelight:offhand_equipment = #forge:tools/shields create:extendo_grip
+@@TAG farmersdelight:serving_containers = minecraft:bowl minecraft:glass_bottle minecraft:bucket
+@@TAG farmersdelight:straw_harvesters = #farmersdelight:tools/knives
+@@TAG farmersdelight:tools/knives = farmersdelight:flint_knife farmersdelight:iron_knife farmersdelight:diamond_knife farmersdelight:golden_knife farmersdelight:netherite_knife
+@@TAG farmersdelight:wild_crops = farmersdelight:wild_carrots farmersdelight:wild_potatoes farmersdelight:wild_beetroots farmersdelight:wild_cabbages farmersdelight:wild_tomatoes farmersdelight:wild_onions farmersdelight:wild_rice
+@@TAG farmersdelight:wolf_prey = #forge:raw_chicken #forge:raw_mutton minecraft:rabbit
+@@TAG forge:acid_bottle = butchery:bottle_of_sulfuric_acid
+@@TAG forge:blood_bottle = butchery:bottle_of_blood
+@@TAG forge:cleaver = butchery:gold_cleaver butchery:bone_cleaver #farmersdelight:tools/knives butchery:diamond_cleaver butchery:netherite_cleaver butchery:copper_cleaver butchery:iron_cleaver
+@@TAG forge:cooked_beef = butchery:cooked_chuck_steak minecraft:cooked_beef butchery:cooked_ribeye_steak butchery:cooked_sirloin_steak butchery:cooked_tbone_steak butchery:cooked_rump_steak
+@@TAG forge:cooked_chicken = butchery:cooked_chicken_wing butchery:cooked_chicken_leg
+@@TAG forge:cooked_meat = butchery:cooked_lamb_loin butchery:cooked_chicken_wing butchery:cooked_ham butchery:cooked_guardian_meat butchery:cooked_pork_belly butchery:cooked_gray_frog_leg butchery:cooked_lamb_sirloin butchery:cooked_leg_of_lamb butchery:cooked_creeper_leg butchery:cooked_gold_axolotl_fillet butchery:cooked_pork_leg butchery:cooked_chuck_steak butchery:cooked_lungs butchery:cooked_enderman_liver butchery:cooked_pork_loin butchery:cooked_sausage butchery:cooked_green_frog_leg butchery:cooked_ribeye_steak butchery:cooked_llama_steak butchery:cooked_intestines butchery:cooked_pufferfish butchery:cooked_spider_leg butchery:cooked_fox_meat butchery:cooked_pink_axolotl_fillet butchery:cooked_salmon butchery:cooked_dolphin_meat butchery:cooked_silverfish_chunks butchery:cooked_bat_meat butchery:cooked_cave_spider_leg butchery:cooked_sirloin_steak butchery:cooked_blood_sausage butchery:cooked_orange_frog_leg butchery:cooked_rump_steak butchery:cooked_strider_meat butchery:cooked_warden_meat butchery:cooked_enderman_intestines butchery:cooked_kidney butchery:cooked_enderman_steak butchery:cooked_endermite_chunks butchery:cooked_enderman_lungs butchery:cooked_donkey_steak butchery:cooked_pillager_meat butchery:cooked_cyan_axolotl_fillet butchery:cooked_heart butchery:cooked_liver butchery:cooked_pork_shoulder butchery:cooked_chicken_leg butchery:cooked_blue_axolotl_fillet butchery:cooked_cod_fillet butchery:cooked_evoker_meat butchery:cooked_creeper_steak butchery:cooked_turtle_meat butchery:cooked_enderman_kidney butchery:cooked_hoglin_chunk butchery:cooked_tbone_steak butchery:cooked_witch_meat butchery:cooked_lamb_rib butchery:cooked_camel_meat butchery:cooked_beef_mince butchery:cooked_panda_steak butchery:cooked_wolf_meat butchery:cooked_mule_steak butchery:cooked_ocelot_meat butchery:cooked_villager_steak butchery:cooked_enderman_stomach butchery:cooked_vindicator_meat butchery:cooked_cat_meat butchery:cooked_lamb_mince butchery:cooked_polar_bear_meat butchery:cooked_dragon_meat butchery:cooked_elder_guardian_meat butchery:cooked_shulker_meat butchery:cooked_lamb_shoulder butchery:cooked_brown_axolotl_fillet butchery:cooked_stomach
+@@TAG forge:cooked_mutton = butchery:cooked_lamb_loin butchery:cooked_lamb_rib butchery:cooked_lamb_sirloin butchery:cooked_lamb_shoulder butchery:cooked_leg_of_lamb minecraft:cooked_mutton
+@@TAG forge:cooked_pork = butchery:cooked_pork_leg minecraft:cooked_porkchop butchery:cooked_ham butchery:cooked_pork_loin butchery:cooked_pork_belly butchery:cooked_pork_shoulder
+@@TAG forge:cooked_salmon = butchery:cooked_salmon
+@@TAG forge:fur = butchery:persian_cat_fur butchery:wolf_pelt butchery:jellie_cat_fur butchery:black_cat_fur butchery:sniffer_fur butchery:red_cat_fur butchery:siamese_cat_fur #c:fur butchery:calico_cat_fur butchery:all_black_cat_fur butchery:ragdoll_cat_fur butchery:tabby_cat_fur butchery:shorthair_cat_fur butchery:white_cat_fur
+@@TAG forge:grilled_salmon = butchery:cooked_salmon
+@@TAG forge:hacksaw = butchery:bone_hacksaw butchery:iron_hacksaw butchery:netherite_hacksaw butchery:copper_hacksaw butchery:gold_hacksaw butchery:diamond_hacksaw
+@@TAG forge:hammer = butchery:copper_hammer butchery:netherite_hammer butchery:gold_hammer butchery:bone_hammer butchery:iron_hammer butchery:diamond_hammer
+@@TAG forge:raw_beef = butchery:raw_rump_steak butchery:raw_chuck_steak butchery:raw_sirloin_steak minecraft:beef butchery:raw_ribeye_steak butchery:raw_tbone_steak
+@@TAG forge:raw_chicken = butchery:raw_chicken_leg butchery:raw_chicken_wing
+@@TAG forge:raw_fishes = butchery:raw_salmon butchery:raw_cod_fillet
+@@TAG forge:raw_meat = butchery:raw_donkey_steak butchery:raw_sausage butchery:raw_lamb_loin butchery:raw_gray_frog_leg butchery:raw_cat_meat butchery:raw_sirloin_steak minecraft:beef butchery:raw_dragon_meat butchery:raw_lamb_sirloin butchery:raw_silverfish_chunks butchery:raw_villager_steak butchery:raw_pork_loin butchery:raw_chicken_wing butchery:raw_pork_leg butchery:raw_cave_spider_leg butchery:raw_rump_steak butchery:raw_beef_mince butchery:raw_shulker_meat butchery:raw_salmon butchery:raw_cod_fillet butchery:raw_creeper_leg butchery:raw_gold_axolotl_fillet butchery:raw_green_frog_leg butchery:raw_lamb_shoulder minecraft:mutton butchery:raw_fox_meat butchery:raw_ribeye_steak butchery:raw_ham butchery:raw_pork_belly butchery:raw_spider_leg butchery:raw_chicken_leg butchery:raw_polar_bear_meat butchery:raw_ocelot_meat butchery:raw_evoker_meat butchery:raw_turtle_meat butchery:raw_elder_guardian_meat butchery:raw_blood_sausage butchery:raw_leg_of_lamb butchery:raw_pink_axolotl_fillet butchery:raw_orange_frog_leg butchery:raw_cyan_axolotl_fillet butchery:raw_endermite_chunks butchery:raw_lamb_rib butchery:raw_panda_steak butchery:raw_brown_axolotl_fillet butchery:raw_guardian_meat butchery:raw_bat_meat butchery:raw_dolphin_meat butchery:raw_chuck_steak butchery:raw_lamb_mince butchery:raw_creeper_steak butchery:raw_pillager_meat butchery:raw_strider_meat butchery:raw_tbone_steak butchery:raw_hoglin_chunk butchery:raw_llama_steak butchery:raw_witch_meat butchery:raw_pork_shoulder butchery:raw_camel_meat butchery:raw_pufferfish butchery:raw_mule_steak minecraft:porkchop butchery:raw_vindicator_meat butchery:raw_blue_axolotl_fillet butchery:raw_enderman_steak
+@@TAG forge:raw_mutton = butchery:raw_lamb_shoulder butchery:raw_lamb_loin butchery:raw_lamb_rib minecraft:mutton butchery:raw_leg_of_lamb butchery:raw_lamb_sirloin
+@@TAG forge:raw_pork = butchery:raw_ham butchery:raw_pork_belly minecraft:porkchop butchery:raw_pork_loin butchery:raw_pork_shoulder butchery:raw_pork_leg
+@@TAG forge:raw_salmon = butchery:raw_salmon
+@@TAG forge:salt = butchery:salt
+@@TAG forge:skinning_knives = butchery:iron_skinning_knife butchery:netherite_skinning_knife butchery:gold_skinning_knife butchery:copper_skinning_knife butchery:bone_skinning_knife #farmersdelight:tools/knives butchery:diamond_skinning_knife
+@@TAG forge:sulfur = butchery:sulfur
+@@TAG forge:tools/knives = butchery:gold_cleaver butchery:bone_cleaver butchery:diamond_cleaver butchery:netherite_cleaver butchery:copper_cleaver butchery:iron_cleaver
+@@TAG forge:zombie = butchery:zombie_corpse butchery:drained_zombie_corpse
+@@TAG minecraft:axes = butchery:iron_hacksaw butchery:bone_hacksaw butchery:netherite_hacksaw butchery:copper_hacksaw butchery:gold_hacksaw butchery:diamond_hacksaw
+@@TAG minecraft:enchantable/weapon = 
+@@TAG minecraft:pickaxes = butchery:copper_hammer butchery:netherite_hammer butchery:gold_hammer butchery:bone_hammer butchery:diamond_hammer butchery:iron_hammer
+@@TAG minecraft:swords = butchery:iron_skinning_knife butchery:netherite_skinning_knife butchery:gold_cleaver butchery:copper_skinning_knife butchery:gold_skinning_knife butchery:bone_cleaver butchery:bone_skinning_knife butchery:diamond_skinning_knife butchery:netherite_cleaver butchery:diamond_cleaver butchery:copper_cleaver butchery:iron_cleaver
+@@RECETAS butchery:meatgrinderjei butchery:pestleandmortarrecipetype butchery:taxidermy farmersdelight:cutting minecraft:campfire_cooking minecraft:crafting_shaped minecraft:crafting_shapeless minecraft:smelting minecraft:smithing_transform minecraft:smoking minecraft:stonecutting patchouli:shapeless_book_recipe
+@@CLASE net/mcreator/butchery/block/FreezerBlock.class
+@@CLASE net/mcreator/butchery/block/HookBlock.class
+@@CLASE net/mcreator/butchery/block/MeatgrinderBlock.class
+@@CLASE net/mcreator/butchery/block/SaltblockBlock.class
+@@CLASE net/mcreator/butchery/block/SaltformationbaseBlock.class
+@@CLASE net/mcreator/butchery/block/SaltformationfrustumBlock.class
+@@CLASE net/mcreator/butchery/block/SaltformationmiddleBlock.class
+@@CLASE net/mcreator/butchery/block/SaltformationtipBlock.class
+@@CLASE net/mcreator/butchery/block/entity/FreezerBlockEntity.class
+@@CLASE net/mcreator/butchery/block/entity/MeatgrinderBlockEntity.class
+@@CLASE net/mcreator/butchery/client/gui/FreezerinventoryScreen.class
+@@CLASE net/mcreator/butchery/client/gui/MeatgrinderguiScreen.class
+@@CLASE net/mcreator/butchery/client/particle/FreezersmokeParticle.class
+@@CLASE net/mcreator/butchery/client/screens/SalthintOverlay.class
+@@CLASE net/mcreator/butchery/item/IceybonemealItem.class
+@@CLASE net/mcreator/butchery/item/SaltItem.class
+@@CLASE net/mcreator/butchery/item/SculkbonemealItem.class
+@@CLASE net/mcreator/butchery/item/WitherbonemealItem.class
+@@CLASE net/mcreator/butchery/jei_recipes/MeatgrinderjeiRecipe.class
+@@CLASE net/mcreator/butchery/jei_recipes/MeatgrinderjeiRecipeCategory.class
+@@CLASE net/mcreator/butchery/potion/PillagerfriendMobEffect.class
+@@CLASE net/mcreator/butchery/potion/WitheredhearteffectMobEffect.class
+@@CLASE net/mcreator/butchery/procedures/BasincollectsaltProcedure.class
+@@CLASE net/mcreator/butchery/procedures/FillsaltbasinProcedure.class
+@@CLASE net/mcreator/butchery/procedures/FreezerguiopenedProcedure.class
+@@CLASE net/mcreator/butchery/procedures/FreezerguisisclosedProcedure.class
+@@CLASE net/mcreator/butchery/procedures/Hook_Block_DestroyedProcedure.class
+@@CLASE net/mcreator/butchery/procedures/HookplacedProcedure.class
+@@CLASE net/mcreator/butchery/procedures/IceybonemealuseProcedure.class
+@@CLASE net/mcreator/butchery/procedures/MEATGRINDERPROGRESSDEFAULTProcedure.class
+@@CLASE net/mcreator/butchery/procedures/Meatgrinderprogressdisplay0Procedure.class
+@@CLASE net/mcreator/butchery/procedures/Meatgrinderprogressdisplay1Procedure.class
+@@CLASE net/mcreator/butchery/procedures/Meatgrinderprogressdisplay2Procedure.class
+@@CLASE net/mcreator/butchery/procedures/Meatgrinderprogressdisplay3Procedure.class
+@@CLASE net/mcreator/butchery/procedures/Meatgrinderprogressdisplay4Procedure.class
+@@CLASE net/mcreator/butchery/procedures/Meatgrinderprogressdisplay5Procedure.class
+@@CLASE net/mcreator/butchery/procedures/Meatgrinderprogressdisplay6Procedure.class
+@@CLASE net/mcreator/butchery/procedures/Meatgrinderprogressdisplay7Procedure.class
+@@CLASE net/mcreator/butchery/procedures/Meatgrinderprogressdisplay8Procedure.class
+@@CLASE net/mcreator/butchery/procedures/Meatgrinderprogressdisplay9Procedure.class
+@@CLASE net/mcreator/butchery/procedures/MeatgrinderrecipeprocedureProcedure.class
+@@CLASE net/mcreator/butchery/procedures/PlaceCookedbloodsausagesonhookProcedure.class
+@@CLASE net/mcreator/butchery/procedures/PlacecookedsausagesonhookProcedure.class
+@@CLASE net/mcreator/butchery/procedures/PlaceravageronhookProcedure.class
+@@CLASE net/mcreator/butchery/procedures/PlacerawbloodsausagesonhookProcedure.class
+@@CLASE net/mcreator/butchery/procedures/PlacerawsausagesonhookProcedure.class
+@@CLASE net/mcreator/butchery/procedures/SaltdiscgenerationconditionProcedure.class
+@@CLASE net/mcreator/butchery/procedures/SaltformationbrokenProcedure.class
+@@CLASE net/mcreator/butchery/procedures/SaltformationtipNeighbourBlockChangesProcedure.class
+@@CLASE net/mcreator/butchery/procedures/SalthintoverlayProcedure.class
+@@CLASE net/mcreator/butchery/procedures/SalttipplacedProcedure.class
+@@CLASE net/mcreator/butchery/procedures/SculkbonemealrightclickProcedure.class
+@@CLASE net/mcreator/butchery/procedures/Wither_bonemeal_right_clickProcedure.class
+@@CLASE net/mcreator/butchery/world/features/SaltdiscgenerationFeature.class
+@@CLASE net/mcreator/butchery/world/inventory/FreezerinventoryMenu.class
+@@CLASE net/mcreator/butchery/world/inventory/MeatgrinderguiMenu.class

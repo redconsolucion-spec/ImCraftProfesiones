@@ -68,7 +68,7 @@ public final class Comida {
 
     private static final Pattern CRUDO = Pattern.compile("(^|_)(raw|crud[oa]s?)(_|$)");
     private static final Pattern PESCADO = Pattern.compile("(fish|cod|salmon|tuna|shrimp|prawn|squid|crab|clam|oyster|mussel|(^|_)eel|trout|(^|_)bass|carp(_|$)|calamari|fillet|sashimi|sushi|pescado|camaron)");
-    private static final Pattern CARNE = Pattern.compile("(beef|pork|mutton|lamb|chicken|rabbit|meat|steak|bacon|(^|_)ham(_|$)|sausage|venison|(^|_)chop|(^|_)ribs?(_|$)|loin|liver|(^|_)heart(_|$)|brisket|tongue|kidney|tripe|giblet|carne|goat|duck|turkey|patty|veal|cutlet|drumstick|(^|_)wings?(_|$)|breast|thigh|shank|flank|sirloin|kebab|(^|_)leg(_|$)|blood)");
+    private static final Pattern CARNE = Pattern.compile("(beef|pork|mutton|lamb|chicken|rabbit|meat|steak|bacon|(^|_)ham(_|$)|sausage|venison|(^|_)chop|(^|_)ribs?(_|$)|loin|liver|(^|_)heart(_|$)|brisket|tongue|kidney|tripe|giblet|carne|goat|duck|turkey|patty|veal|cutlet|drumstick|(^|_)wings?(_|$)|breast|thigh|shank|flank|sirloin|kebab|(^|_)legs?(_|$)|blood|intestin|lung|stomach|mince|belly|shoulder|chunk|hoglin|organ)");
     private static final Pattern GUISO = Pattern.compile("(stew|soup|chili|curry|salad|pasta|noodle|risotto|porridge|sopa|guiso|caldo|ratatouille|goulash|(^|_)rice|platter|plate|_bowl|feast|casserole|omelet|(^|_)eggs?(_|$))");
     private static final Pattern PAN = Pattern.compile("(bread|(^|_)buns?(_|$)|toast|(^|_)pie(_|$)|cake|muffin|pancake|waffle|tortilla|pizza|sandwich|burger|wrap|dumpling|empanada|bagel|croissant|(^|_)rolls?(_|$)|baguette)");
     private static final Pattern DULCE = Pattern.compile("(cookie|biscuit|candy|chocolate|cracker|(^|_)jam(_|$)|jelly|syrup|honey|caramel|fudge|sweet|dulce|marshmallow|gumm|lollipop|sugar)");
@@ -76,6 +76,8 @@ public final class Comida {
     private static final Pattern VERDURA = Pattern.compile("(carrot|potato|beet|cabbage|tomato|onion|pumpkin|corn|lettuce|pepper|cucumber|garlic|bean|(^|_)peas?(_|$)|squash|eggplant|radish|turnip|leek|celery|spinach|broccoli|cauliflower|kelp|mushroom|hongo|verdura|(^|_)papa|zanahoria)");
 
     private static final net.minecraft.tags.TagKey<Item> FRUTAS = ItemTags.create(new ResourceLocation("forge", "fruits"));
+    private static final net.minecraft.tags.TagKey<Item> CARNE_CRUDA = ItemTags.create(new ResourceLocation("forge", "raw_meat"));
+    private static final net.minecraft.tags.TagKey<Item> PESCADO_CRUDO = ItemTags.create(new ResourceLocation("forge", "raw_fishes"));
     private static final net.minecraft.tags.TagKey<Item> VERDURAS = ItemTags.create(new ResourceLocation("forge", "vegetables"));
 
     private record Info(int vida, boolean carne) {}
@@ -484,7 +486,7 @@ public final class Comida {
         }
         double dias;
         if (pescado || carne) {
-            boolean crudo = CRUDO.matcher(path).find() || seCocina(lvl, st);
+            boolean crudo = CRUDO.matcher(path).find() || st.is(CARNE_CRUDA) || st.is(PESCADO_CRUDO) || seCocina(lvl, st);
             dias = pescado ? (crudo ? a.comida_dias_pescado_crudo : a.comida_dias_pescado_cocido)
                     : (crudo ? a.comida_dias_carne_cruda : a.comida_dias_carne_cocida);
         } else if (st.getItem() instanceof BowlFoodItem || st.getItem() instanceof SuspiciousStewItem || GUISO.matcher(path).find()) {

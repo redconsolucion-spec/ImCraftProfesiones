@@ -367,7 +367,7 @@ public final class KitConfig {
          */
         public List<String> comida_dias_excepciones = new ArrayList<>(List.of(
                 "minecraft:(golden_apple|enchanted_golden_apple|golden_carrot|honey_bottle|rotten_flesh|spider_eye|poisonous_potato|chorus_fruit)=0",
-                "imcraftprof:comida_echada_a_perder=0",
+                "imcraftprof:comida_echada_a_perder=0", ".*:.*rotten.*=0",
                 ".*:(.*canned.*|.*_can|.*_can_.*|.*enlatad.*|.*_jar|.*tin_of.*|.*_mre|.*ration.*|.*racion.*)=0",
                 ".*:.*(dried|jerky|cecina|hardtack).*=60"));
         /** Qué tan rápido se echa a perder (1 = normal). */
@@ -423,7 +423,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 22;
+    public static final int AJUSTES_VERSION = 23;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -576,6 +576,10 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 23 && a.comida_dias_excepciones != null && !a.comida_dias_excepciones.contains(".*:.*rotten.*=0")) {
+            // 5.3.2: lo podrido de otros mods (tomate de Farmer's Delight, órganos de Butchery) ya no se pudre otra vez
+            a.comida_dias_excepciones.add(1, ".*:.*rotten.*=0");
         }
         if (v < 22 && d.a_mano != null && !d.a_mano.isEmpty() && !d.a_mano.contains("imcraftprof:cuerda_fibra")) {
             // 5.2.0: la cuerda de fibra se tuerce a mano
