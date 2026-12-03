@@ -13,13 +13,13 @@ html,body{margin:0;height:100%;font-family:system-ui,sans-serif;background:#1e21
 button.m{background:#323842;color:#e8e8e8;border:1px solid #4a525e;border-radius:6px;padding:6px 10px;font-size:13px;cursor:pointer}
 button.m.on{background:#5b6b82;border-color:#7d8ea6}
 #lienzo{position:absolute;left:250px;right:0;top:0;bottom:0}
-.et{position:absolute;font-size:12px;color:#cfd4da;text-align:center;pointer-events:none;transform:translateX(-50%)}
+.et{position:absolute;font-size:12px;color:#cfd4da;text-align:center;pointer-events:none;transform:translateX(-50%);line-height:1.2}
 #ayuda{position:absolute;left:262px;bottom:10px;font-size:12px;color:#8a919b}
 #menu{display:none}#velo{display:none}
 @media(max-width:760px){
 #lado{width:min(82vw,300px);z-index:6;transform:translateX(-100%);transition:transform .2s;box-shadow:4px 0 18px #0008}
 body.abierto #lado{transform:none}body.abierto #velo{display:block;position:absolute;inset:0;background:#0006;z-index:5}
-#lienzo{left:0}#barra{left:0;flex-wrap:wrap;padding:8px;gap:6px}#nom{width:100%;font-size:15px;order:-1}
+#lienzo{left:0}#barra{left:0;flex-wrap:wrap;padding:8px;gap:6px;background:#2b3038f0}#nom{width:100%;font-size:15px;order:-1}
 #menu{display:inline-block}button.m{padding:9px 10px;font-size:13px}#ayuda{left:10px;right:10px;font-size:11px}
 .it{padding:9px 8px;font-size:14px}.et{font-size:11px}}
 </style></head><body>
@@ -76,23 +76,29 @@ function mostrar(){limpiar();const p=plano[actual];document.getElementById('nom'
  document.querySelectorAll('.it').forEach((b,i)=>b.classList.toggle('on',i===actual));
  ['b3d','binv','bgal'].forEach(id=>document.getElementById(id).classList.toggle('on',id==='b'+modo||(modo==='inv'&&id==='binv')));
  if(modo==='3d'){obj=modelo(p.it);esc.add(obj);const bb=new THREE.Box3().setFromObject(obj);const c=bb.getCenter(new THREE.Vector3());const r=bb.getSize(new THREE.Vector3()).length();
-  ctl.target.copy(c);const f=Math.max(1,cont.clientHeight/cont.clientWidth);cam.position.set(c.x-r*0.9*f,c.y+r*0.7*f,c.z+r*1.4*f);ctl.update()}
+  ctl.target.copy(c);const asp=cont.clientWidth/cont.clientHeight,vf=cam.fov*Math.PI/360,hf=Math.atan(Math.tan(vf)*asp),d=(r/2)/Math.sin(Math.min(vf,hf))*1.08;const u=new THREE.Vector3(-0.55,0.45,0.7).normalize();cam.position.copy(c).addScaledVector(u,d);ctl.update()}
  else if(modo==='inv'){obj=invGrupo(p.it);esc.add(obj)}
  else{const its=D[p.gi].items;its.forEach((it,i)=>{const o=invGrupo(it);esc.add(o);gal.push(o);
   const e=document.createElement('div');e.className='et';e.textContent=it.t;cont.appendChild(e);etqs.push(e)})}
  tam()}
-function tam(){const w=cont.clientWidth,h=cont.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();
+function alto(){const w=cont.clientWidth;if(modo!=='gal'||w>760)return cont.clientHeight;const n=D[plano[actual].gi].items.length,lado=w/2-12;
+ return Math.max(cont.clientHeight,document.getElementById('barra').offsetHeight+6+Math.ceil(n/2)*(lado+30)+40)}
+function tam(){const w=cont.clientWidth,h=alto();R.setSize(w,h);cont.style.overflowY=h>cont.clientHeight?'auto':'hidden';if(modo!=='gal')cont.scrollTop=0;cam.aspect=w/h;cam.updateProjectionMatrix();
  const a=w/h;orto.left=-12*a;orto.right=12*a;orto.top=12;orto.bottom=-12;orto.updateProjectionMatrix()}
-function dibujar(){const w=cont.clientWidth,h=cont.clientHeight;
+function dibujar(){const w=cont.clientWidth,h=R.domElement.height/R.getPixelRatio();
  if(modo==='3d'){ctl.autoRotate=girar;ctl.update();R.setScissorTest(false);R.setViewport(0,0,w,h);R.render(esc,cam);return}
  if(obj&&girar)obj.children[0].rotation.y+=0.01;
- if(modo==='inv'){R.setScissorTest(false);R.setViewport(0,0,w,h);const c=new THREE.OrthographicCamera(-10*w/h,10*w/h,10,-10,-100,100);c.position.set(0,0,50);R.render(esc,c);return}
- const top=document.getElementById('barra').offsetHeight+6,hh=h-top-24,n=gal.length,cols=Math.ceil(Math.sqrt(n*w/hh)),filas=Math.ceil(n/cols),cw=w/cols,ch=hh/filas,lado=Math.min(cw,ch-30);
+ if(modo==='inv'){R.setScissorTest(false);R.setViewport(0,0,w,h);const kx=w>=h?w/h:1,ky=w>=h?1:h/w;const c=new THREE.OrthographicCamera(-10*kx,10*kx,10*ky,-10*ky,-100,100);c.position.set(0,0,50);R.render(esc,c);return}
+ const top=document.getElementById('barra').offsetHeight+6,n=gal.length,ang=cont.clientWidth<=760;
+ let cols,cw,ch,lado,eti=30;
+ if(ang){cols=2;cw=w/2;lado=cw-12;ch=lado+eti}
+ else{const hh=h-top-24;cols=Math.ceil(Math.sqrt(n*w/hh));const filas=Math.ceil(n/cols);cw=w/cols;ch=hh/filas;lado=Math.min(cw,ch-eti)}
  R.setScissorTest(true);R.setClearColor(0x2b3038);R.setViewport(0,0,w,h);R.setScissor(0,0,w,h);R.clear();
  gal.forEach((o,i)=>{gal.forEach(x=>x.visible=x===o);if(girar)o.children[0].rotation.y+=0.01;
-  const cx=(i%cols)*cw+(cw-lado)/2,cy=h-top-(Math.floor(i/cols)+1)*ch+(ch-30-lado)/2+30;
+  const fila=Math.floor(i/cols),cx=(i%cols)*cw+(cw-lado)/2,arriba=top+fila*ch+(ang?0:(ch-eti-lado)/2);
+  const cy=h-arriba-lado;
   R.setViewport(cx,cy,lado,lado);R.setScissor(cx,cy,lado,lado);const c=new THREE.OrthographicCamera(-10,10,10,-10,-100,100);c.position.set(0,0,50);R.render(esc,c);
-  const e=etqs[i];e.style.left=(cx+lado/2)+'px';e.style.top=(h-cy+2)+'px'});
+  const e=etqs[i];e.style.left=(cx+lado/2)+'px';e.style.top=(arriba+lado+2)+'px';e.style.maxWidth=(cw-6)+'px'});
  gal.forEach(x=>x.visible=true)}
 (function bucle(){requestAnimationFrame(bucle);dibujar()})();
 const lista=document.getElementById('lista');let k=0;
