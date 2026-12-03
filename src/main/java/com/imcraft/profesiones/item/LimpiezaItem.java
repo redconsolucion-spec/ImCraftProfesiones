@@ -82,7 +82,7 @@ public class LimpiezaItem extends Item {
                 else if (be.suciedad < 1) problema = m.nombre() + " ya está limpia.";
             } else {
                 if (!m.repuesto().equals(id())) problema = m.nombre() + " se repara con " + nombre(m.repuesto()) + ".";
-                else if (be.desgaste < 1) problema = m.nombre() + " no tiene desgaste.";
+                else if (be.desgaste < 1 && !be.hayMejoraRota()) problema = m.nombre() + " no tiene desgaste ni mejoras rotas.";
             }
             if (problema != null) {
                 player.displayClientMessage(Component.literal(problema).withStyle(ChatFormatting.YELLOW), true);
@@ -130,6 +130,9 @@ public class LimpiezaItem extends Item {
             be.cambiar(-cuanto(m), 0);
             player.displayClientMessage(Component.literal(m.nombre() + ": suciedad " + Math.round(be.suciedad) + " %")
                     .withStyle(ChatFormatting.GREEN), true);
+        } else if (be.desgaste < 1 && be.arreglarMejora()) {
+            // 5.11: con la mesa sana, el repuesto arregla una mejora rota
+            player.displayClientMessage(Component.literal(m.nombre() + ": arreglaste una mejora rota").withStyle(ChatFormatting.GREEN), true);
         } else {
             be.cambiar(0, -60);
             player.displayClientMessage(Component.literal(m.nombre() + ": desgaste " + Math.round(be.desgaste) + " %")

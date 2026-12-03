@@ -398,6 +398,15 @@ public final class KitConfig {
         public List<Double> composta_crecer_extra = new ArrayList<>(List.of(0.02, 0.04, 0.06, 0.08));
         /** El compostador de vanilla no acepta nada (y su receta está desactivada). */
         public boolean composta_bloquear_vanilla = true;
+        /** 5.11: vida de las mejoras de las mesas (usos). Se gasta 1 por fabricación × (1 + suciedad/100) × (1 + desgaste/100). */
+        public boolean mejoras_vida_activa = true;
+        public int mejoras_vida = 300;
+        /** Vida de las mejoras que trabajan duro (lista de abajo). */
+        public int mejoras_vida_dura = 150;
+        public List<String> mejoras_duras = new ArrayList<>(List.of("motor_molino", "fuelle", "quemador_gas", "cuchilla_molino",
+                "sierra_electrica", "soldadora_inversora", "compresor", "prensa_progresiva", "maquina_coser", "olla_expres"));
+        /** Multiplica el gasto de las mejoras (0 = no se gastan). */
+        public double mejoras_gasto_multiplicador = 1.0;
         /** 5.8.1: botulismo al sellar sin baño María (sin agua o sin fuego cerca), además de la falla. */
         public double enlatar_sin_bano_riesgo = 0.35;
         /** 5.8.1: días del mundo hasta que las latas del botín salen lo peor posible (más abolladas, oxidadas, viejas y contaminadas). */

@@ -123,7 +123,14 @@ public class MesaBlockEntity extends BlockEntity {
 
     /** ¿Tiene instalada la mejora del espacio i? */
     public boolean tiene(int i) {
-        return extras.getItem(i).getItem() instanceof MejoraItem;
+        return activa(i) != null;
+    }
+
+    /** 5.11: la mejora del espacio i si está puesta y no está rota (la rota no hace nada). */
+    @org.jetbrains.annotations.Nullable
+    public MejoraItem activa(int i) {
+        ItemStack st = extras.getItem(i);
+        return st.getItem() instanceof MejoraItem mi && !MejoraItem.rota(st) ? mi : null;
     }
 
     /** 0 vacío, 1 principal, 2 alternativa (para el modelo). */
@@ -134,7 +141,7 @@ public class MesaBlockEntity extends BlockEntity {
 
     public boolean tieneEspecial(String especial) {
         for (int i = 0; i < 3; i++) {
-            if (extras.getItem(i).getItem() instanceof MejoraItem mi && mi.mejora.especial().equals(especial)) return true;
+            if (activa(i) instanceof MejoraItem mi && mi.mejora.especial().equals(especial)) return true;
         }
         return false;
     }
@@ -143,7 +150,7 @@ public class MesaBlockEntity extends BlockEntity {
     public double mult(String que) {
         double v = 1;
         for (int i = 0; i < 3; i++) {
-            if (!(extras.getItem(i).getItem() instanceof MejoraItem mi)) continue;
+            if (!(activa(i) instanceof MejoraItem mi)) continue;
             MejorasMesa.Mejora m = mi.mejora;
             if (m.especial().equals("motor") && energia != 1) continue; // 5.10: el motor sin luz no hace nada
             v *= switch (que) {
@@ -160,13 +167,13 @@ public class MesaBlockEntity extends BlockEntity {
     public double rinde() {
         double r = 0;
         for (int i = 0; i < 3; i++)
-            if (extras.getItem(i).getItem() instanceof MejoraItem mi && !(mi.mejora.especial().equals("motor") && energia != 1)) r += mi.mejora.rinde();
+            if (activa(i) instanceof MejoraItem mi && !(mi.mejora.especial().equals("motor") && energia != 1)) r += mi.mejora.rinde();
         return r;
     }
 
     public java.util.Set<String> exentos() {
         java.util.Set<String> s = new java.util.HashSet<>();
-        for (int i = 0; i < 3; i++) if (extras.getItem(i).getItem() instanceof MejoraItem mi) s.addAll(mi.mejora.exentos());
+        for (int i = 0; i < 3; i++) if (activa(i) instanceof MejoraItem mi) s.addAll(mi.mejora.exentos());
         return s;
     }
 
@@ -193,6 +200,55 @@ public class MesaBlockEntity extends BlockEntity {
         if (!st.hasProperty(MesaBlock.M0)) return;
         BlockState n = st.setValue(MesaBlock.M0, vista(0)).setValue(MesaBlock.M1, vista(1)).setValue(MesaBlock.M2, vista(2));
         if (n != st) level.setBlock(worldPosition, n, 3);
+    }
+
+    // ------------------------------------------------------------ 5.11: vida de las mejoras
+
+    /** Al fabricar: cada mejora que trabaja gasta 1 uso × (1 + suciedad/100) × (1 + desgaste/100). Avisa al 10 % y al romperse. */
+    public void gastarMejoras(@org.jetbrains.annotations.Nullable net.minecraft.server.level.ServerPlayer p) {
+        if (!MejoraItem.vidaActiva()) return;
+        double mult = Math.max(0, com.imcraft.profesiones.config.KitConfig.settings().mejoras_gasto_multiplicador);
+        float n = (float) ((1 + suciedad / 100.0) * (1 + desgaste / 100.0) * mult);
+        if (n <= 0) return;
+        boolean cambio = false;
+        for (int i = 0; i < 3; i++) {
+            MejoraItem mi = activa(i);
+            if (mi == null) continue;
+            if (mi.mejora.especial().equals("motor") && energia != 1) continue; // sin luz no trabaja, no se gasta
+            ItemStack st = extras.getItem(i);
+            int r = MejoraItem.gastar(st, n);
+            cambio = true;
+            if (p == null || r == 0) continue;
+            Mesas.Mesa m = mesa();
+            if (r == 1) p.sendSystemMessage(net.minecraft.network.chat.Component.literal(mi.mejora.nombre() + " (" + m.nombre()
+                    + ") ya casi no da: le queda 10 % de vida.").withStyle(net.minecraft.ChatFormatting.GOLD));
+            else {
+                p.sendSystemMessage(net.minecraft.network.chat.Component.literal(mi.mejora.nombre() + " (" + m.nombre()
+                        + ") se rompió. Arréglala con " + LimpiezaItem.nombre(m.repuesto()) + " cuando la mesa no tenga desgaste.")
+                        .withStyle(net.minecraft.ChatFormatting.RED));
+                if (level != null) level.playSound(null, worldPosition, SoundEvents.ITEM_BREAK, SoundSource.BLOCKS, 0.8F, 0.9F);
+            }
+        }
+        if (cambio) extras.setChanged();
+    }
+
+    /** Arregla la primera mejora rota (vida llena). true si arregló alguna. */
+    public boolean arreglarMejora() {
+        for (int i = 0; i < 3; i++) {
+            ItemStack st = extras.getItem(i);
+            if (MejoraItem.rota(st)) {
+                MejoraItem.arreglar(st);
+                extras.setChanged();
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** ¿Hay alguna mejora rota puesta? */
+    public boolean hayMejoraRota() {
+        for (int i = 0; i < 3; i++) if (MejoraItem.rota(extras.getItem(i))) return true;
+        return false;
     }
 
     // ------------------------------------------------------------ cada tick (servidor)
@@ -227,8 +283,9 @@ public class MesaBlockEntity extends BlockEntity {
                         worldPosition.getZ() + 0.5, new ItemStack(com.imcraft.profesiones.item.ModItems.ESCORIA.get(), n));
             }
         } else {
-            if (desgaste < 1 || !m.repuesto().equals(id)) return;
-            cambiar(0, -60);
+            if (!m.repuesto().equals(id)) return;
+            if (desgaste >= 1) cambiar(0, -60);
+            else if (!arreglarMejora()) return; // 5.11: con la mesa sana, el repuesto arregla una mejora rota
         }
         if (st.isDamageableItem()) {
             if (st.getDamageValue() + 1 >= st.getMaxDamage()) extras.setItem(3, ItemStack.EMPTY);
@@ -245,7 +302,7 @@ public class MesaBlockEntity extends BlockEntity {
 
     /** Horno de la fragua: combustible, temperatura y fundir el metal. */
     private void hornear() {
-        boolean fuelle = tiene(1) && extras.getItem(1).getItem() instanceof MejoraItem mi && mi.mejora.id().equals("fuelle");
+        boolean fuelle = activa(1) instanceof MejoraItem mi && mi.mejora.id().equals("fuelle");
         int max = tieneEspecial("netherita") ? Fragua.TEMP_MAX_CRISOL : Fragua.TEMP_MAX;
         boolean hayMetal = !horno.getItem(0).isEmpty() || !horno.getItem(1).isEmpty() || !horno.getItem(2).isEmpty();
         // Prende si hay metal por fundir o si hay metal en el crisol (para mantenerlo líquido aunque esté lleno)

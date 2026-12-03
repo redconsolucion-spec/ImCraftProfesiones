@@ -26,7 +26,7 @@ import org.jetbrains.annotations.Nullable;
 public final class Soldar {
 
     private static String tipo(MesaBlockEntity be) {
-        if (be.extras.getItem(0).getItem() instanceof MejoraItem mi) return mi.mejora.especial();
+        if (be.activa(0) instanceof MejoraItem mi) return mi.mejora.especial();
         return "";
     }
 
