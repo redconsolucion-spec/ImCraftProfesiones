@@ -19,7 +19,10 @@ jobs:
           UA={"User-Agent":"imcraftprof-inspect/1.0"}
           def get(u): return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=90).read()
           F="?loaders="+urllib.parse.quote('["forge"]')+"&game_versions="+urllib.parse.quote('["1.20.1"]')
-          for slug in [s.strip() for s in os.environ["MODS"][4:].split(",") if s.strip()]:
+          # ids:slug1,slug2 | filtro-regex  -> además imprime los .json y las cadenas de las .class que coincidan
+          lista, _, f2 = os.environ["MODS"][4:].partition("|")
+          os.environ["FILTRO"] = f2.strip()
+          for slug in [s.strip() for s in lista.split(",") if s.strip()]:
               vs=json.loads(get("https://api.modrinth.com/v2/project/"+slug+"/version"+F))
               v=vs[0]; f=[x for x in v["files"] if x["primary"]][0]
               print("@@MOD", slug, v["version_number"], f["filename"])
@@ -51,6 +54,13 @@ jobs:
                       try: tipos.add(json.loads(z.read(n)).get("type"))
                       except Exception: pass
               print("@@RECETAS", " ".join(sorted(str(x) for x in tipos)))
+              filtro=os.environ.get("FILTRO","")
+              if filtro:
+                  for n in sorted(names):
+                      if re.search(filtro, n, re.I) and (n.endswith(".json") or n.endswith(".class")):
+                          b=z.read(n)
+                          if n.endswith(".json"): print("@@JSON", n, b.decode("utf-8","ignore").replace("\n"," ")[:3000])
+                          else: print("@@CADENAS", n, " | ".join(x.decode("latin-1") for x in re.findall(rb"[ -~]{4,}", b) if not x.startswith(b"(") and b"/" not in x)[:3000])
               for n in sorted(names):
                   if n.endswith(".class") and re.search(r"(?i)(cooking|cutting|skillet|pot|stove|grinder|smoker|cure|brine|salt|food|meal|consum|spoil|freez|fridge|dry|hook)", n) and "$" not in n:
                       print("@@CLASE", n)
