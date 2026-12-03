@@ -61,6 +61,19 @@ public class MesaBlock extends HorizontalDirectionalBlock implements EntityBlock
         b.add(FACING, LADO, ESTADO, M0, M1, M2);
     }
 
+    /** 5.11: evento {@link MolinoEfectos#EVENTO}: el molino empieza a girar (param = ticks | velocidad % << 12). */
+    @Override
+    public boolean triggerEvent(BlockState st, Level level, BlockPos pos, int id, int param) {
+        if (id == MolinoEfectos.EVENTO) {
+            if (level.isClientSide && level.getBlockEntity(pos) instanceof MesaBlockEntity be) {
+                be.girandoHasta = level.getGameTime() + (param & 0xFFF);
+                be.velGiro = Math.max(0.1F, (param >> 12) / 100F);
+            }
+            return true;
+        }
+        return super.triggerEvent(st, level, pos, id, param);
+    }
+
     /** Dirección de la otra mitad vista desde esta. */
     public static Direction haciaPareja(BlockState st) {
         Direction f = st.getValue(FACING);
@@ -121,7 +134,12 @@ public class MesaBlock extends HorizontalDirectionalBlock implements EntityBlock
     @Override
     public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level, BlockState st,
             net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
-        if (level.isClientSide || st.getValue(LADO)) return null;
+        if (st.getValue(LADO)) return null;
+        if (level.isClientSide) {
+            // 5.11: partículas y sonido del molino mientras muele
+            return mesa.id().equals("molino") && type == com.imcraft.profesiones.block.ModBlocks.MESA_BE.get()
+                    ? (l, p, s, be) -> MolinoEfectos.tick(l, p, s, (MesaBlockEntity) be) : null;
+        }
         return type == com.imcraft.profesiones.block.ModBlocks.MESA_BE.get()
                 ? (l, p, s, be) -> MesaBlockEntity.tick(l, p, s, (MesaBlockEntity) be) : null;
     }

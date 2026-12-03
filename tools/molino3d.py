@@ -5,6 +5,7 @@ Mejoras puestas: m0 motor (con banda), m1 criba (bajo la canaleta), m2 muelas la
 Objetos de mejora: motor, criba, muelas labradas, cuchilla, y su versión «rota».
 Uso:
   python3 tools/molino3d.py vista salida.html
+  python3 tools/molino3d.py modelos   -> blockstate del molino, partes (models/block/mesas/molino_*), objeto y mejoras (con «rota»)
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -35,30 +36,48 @@ def bastidor():
     return c
 
 
-def muelas(estado, labradas=False):
-    """Muela de abajo (fija) y de arriba (gira), con una junta entre las dos. Labradas: las estrías se asoman por la junta."""
-    c = octa(8, 8.5, 5.2, 10, 11.6, 'piedra') + octa(8, 8.5, 4.7, 12.4, 14.6, 'piedra')
-    c += octa(8, 8.5, 4.3, 11.6, 12.4, 'grieta')                                         # junta (oscura, adentro)
-    c += [C((7.2, 14.6, 7.7), (8.8, 14.7, 9.3), 'grieta')]                               # ojo de la muela
-    c += [C((7.6, 14.6, 8.1), (8.4, 15.6, 8.9), 'hierro')]                               # eje
-    if labradas:
-        # estrías de las caras de molienda: dientes que se ven en la junta, todo alrededor
-        r = 4.55
-        for i in range(-3, 4):
-            t = i * 1.2
-            for x0, z0, x1, z1 in ((8 + t - 0.25, 8.5 - r, 8 + t + 0.25, 8.5 - r + 0.6), (8 + t - 0.25, 8.5 + r - 0.6, 8 + t + 0.25, 8.5 + r),
-                                   (8 - r, 8.5 + t - 0.25, 8 - r + 0.6, 8.5 + t + 0.25), (8 + r - 0.6, 8.5 + t - 0.25, 8 + r, 8.5 + t + 0.25)):
-                c.append(C((x0, 11.6, z0), (x1, 12.4, z1), 'piedra_filo'))
-    if estado == 2:
-        c += [C((9.5, 12.41, 5.6), (9.8, 14.62, 8.0), 'grieta'), C((9.8, 14.62, 5.4), (10.1, 14.7, 9.6), 'grieta')]   # rajada
+def muela_abajo():
+    """Muela de abajo (fija) y la junta oscura entre las dos."""
+    return octa(8, 8.5, 5.2, 10, 11.6, 'piedra') + octa(8, 8.5, 4.3, 11.6, 12.4, 'grieta')
+
+
+def estrias():
+    """Muelas labradas: las estrías de las caras de molienda se asoman por la junta, todo alrededor."""
+    c, r = [], 4.55
+    for i in range(-3, 4):
+        t = i * 1.2
+        for x0, z0, x1, z1 in ((8 + t - 0.25, 8.5 - r, 8 + t + 0.25, 8.5 - r + 0.6), (8 + t - 0.25, 8.5 + r - 0.6, 8 + t + 0.25, 8.5 + r),
+                               (8 - r, 8.5 + t - 0.25, 8 - r + 0.6, 8.5 + t + 0.25), (8 + r - 0.6, 8.5 + t - 0.25, 8 + r, 8.5 + t + 0.25)):
+            c.append(C((x0, 11.6, z0), (x1, 12.4, z1), 'piedra_filo'))
     return c
 
 
+def muela_arriba(estado):
+    """Muela de arriba (gira, la dibuja el renderer): piedra, ojo y eje; rajada si el molino está roto."""
+    c = octa(8, 8.5, 4.7, 12.4, 14.6, 'piedra')
+    c += [C((7.2, 14.6, 7.7), (8.8, 14.7, 9.3), 'grieta'), C((7.6, 14.6, 8.1), (8.4, 15.6, 8.9), 'hierro')]
+    if estado == 2:
+        c += [C((9.5, 12.41, 5.6), (9.8, 14.62, 8.0), 'grieta'), C((9.8, 14.62, 5.4), (10.1, 14.7, 9.6), 'grieta')]
+    return c
+
+
+def muelas(estado, labradas=False):
+    return muela_abajo() + muela_arriba(estado) + (estrias() if labradas else [])
+
+
 def manivela(estado):
-    if estado == 2:   # manivela zafada, tirada sobre la cubierta
-        return [C((10.5, 10.0, 3.0), (15.0, 10.7, 3.8), 'madera'), C((14.2, 10.0, 3.8), (15.0, 10.7, 6.2), 'madera_oscura')]
+    return manivela_zafada() if estado == 2 else manivela_puesta()
+
+
+def manivela_puesta():
+    """Gira con la muela (la dibuja el renderer)."""
     return [C((7.4, 15.6, 7.9), (12.4, 16.3, 9.1), 'madera'), C((11.5, 16.3, 8.0), (12.4, 19.0, 9.0), 'madera_oscura'),
             C((11.35, 18.6, 7.85), (12.55, 19.2, 9.15), 'madera_oscura')]
+
+
+def manivela_zafada():
+    """Molino roto: la manivela tirada sobre la cubierta."""
+    return [C((10.5, 10.0, 3.0), (15.0, 10.7, 3.8), 'madera'), C((14.2, 10.0, 3.8), (15.0, 10.7, 6.2), 'madera_oscura')]
 
 
 def canaleta():
@@ -217,7 +236,68 @@ def grupos():
     return [('Molino', m), ('Mejoras del molino', j)]
 
 
+# ------------------------------------------------------------------ al mod
+D_BLOQUE_ITEM = {
+    'gui': {'rotation': [30, 225, 0], 'translation': [0, -1, 0], 'scale': [0.56, 0.56, 0.56]},
+    'ground': {'rotation': [0, 0, 0], 'translation': [0, 3, 0], 'scale': [0.25, 0.25, 0.25]},
+    'fixed': {'rotation': [0, 0, 0], 'translation': [0, 0, 0], 'scale': [0.5, 0.5, 0.5]},
+    'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.375, 0.375, 0.375]},
+    'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 0, 0], 'scale': [0.4, 0.4, 0.4]},
+    'firstperson_lefthand': {'rotation': [0, 225, 0], 'translation': [0, 0, 0], 'scale': [0.4, 0.4, 0.4]},
+}
+D_MEJORA = {
+    'gui': {'rotation': [35, 210, 0], 'translation': [0, 1, 0], 'scale': [0.8, 0.8, 0.8]},
+    'ground': {'rotation': [0, 0, 0], 'translation': [0, 2, 0], 'scale': [0.4, 0.4, 0.4]},
+    'fixed': {'rotation': [-90, 0, 0], 'translation': [0, 0, -2], 'scale': [0.7, 0.7, 0.7]},
+    'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.4, 0.4, 0.4]},
+    'thirdperson_lefthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.4, 0.4, 0.4]},
+    'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 2, 0], 'scale': [0.45, 0.45, 0.45]},
+    'firstperson_lefthand': {'rotation': [0, 225, 0], 'translation': [0, 2, 0], 'scale': [0.45, 0.45, 0.45]},
+}
+MEJORAS_OBJ = {'motor_molino': motor, 'criba': criba, 'muelas_labradas': muelas_obj, 'cuchilla_molino': cuchilla}
+
+
+def modelos():
+    """Bloque por partes (blockstate multipart), partes que gira el renderer, objeto del molino y mejoras con su versión rota."""
+    import json
+    from real3d_core import escribir_modelo, A
+    B = 'block/mesas'
+    partes = {}
+    for e in (0, 1, 2):
+        partes[f'molino_base_{e}'] = bastidor() + muela_abajo() + canaleta() + suciedad(e)
+    partes.update({'molino_charola': charola(), 'molino_criba': puesta_criba(), 'molino_motor': puesta_motor(),
+                   'molino_estrias': estrias(), 'molino_cuchillas': puesta_cuchilla(), 'molino_manivela_zafada': manivela_zafada(),
+                   # las dibuja el renderer (giran):
+                   'molino_muela': muela_arriba(0), 'molino_muela_rajada': muela_arriba(2), 'molino_manivela': manivela_puesta()})
+    for n, cajas in partes.items():
+        escribir_modelo(n, cajas, None, 'molino3d', B)
+    mp = []
+    for fac, y in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
+        def pon(when, modelo):
+            w = {'facing': fac, 'lado': 'false'}; w.update(when)
+            mp.append({'when': w, 'apply': {'model': f'imcraftprof:{B}/{modelo}', 'y': y}})
+        for e in (0, 1, 2): pon({'estado': str(e)}, f'molino_base_{e}')
+        pon({'m1': '0|2'}, 'molino_charola'); pon({'m1': '1'}, 'molino_criba')
+        pon({'m0': '1'}, 'molino_motor')
+        pon({'m2': '1'}, 'molino_estrias'); pon({'m2': '2'}, 'molino_cuchillas')
+        pon({'estado': '2', 'm0': '0|2'}, 'molino_manivela_zafada')
+    mp.append({'when': {'lado': 'true'}, 'apply': {'model': 'imcraftprof:block/mesas/vacio'}})
+    with open(os.path.join(A, 'blockstates', 'molino.json'), 'w', encoding='utf-8') as fh:
+        json.dump({'multipart': mp}, fh, indent=1)
+    escribir_modelo('molino', molino(0), D_BLOQUE_ITEM, 'molino3d', 'item')
+    for idm, fn in MEJORAS_OBJ.items():
+        escribir_modelo(f'mejora_{idm}_rota', fn(True), D_MEJORA, 'molino3d', 'item')
+        escribir_modelo(f'mejora_{idm}', fn(False), D_MEJORA, 'molino3d', 'item')
+        p = os.path.join(A, 'models', 'item', f'mejora_{idm}.json')
+        m = json.load(open(p, encoding='utf-8'))
+        m['overrides'] = [{'predicate': {'imcraftprof:rota': 1}, 'model': f'imcraftprof:item/mejora_{idm}_rota'}]
+        json.dump(m, open(p, 'w', encoding='utf-8'), indent=1)
+    print(len(partes), 'partes del bloque, molino y', len(MEJORAS_OBJ) * 2, 'modelos de mejora')
+
+
 if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] == 'modelos':
+        modelos(); sys.exit()
     sal = sys.argv[2] if len(sys.argv) > 2 else 'molino3d.html'
     print(vista_html(grupos(), sal, 'Molino y sus mejoras en 3D',
                      'Vista previa: nada está en el mod todavía. Clic en el nombre de un grupo para ver su galería.'), 'piezas ->', sal)

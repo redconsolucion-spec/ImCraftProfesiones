@@ -37,10 +37,7 @@ def escribir(ruta, datos):
 
 def main():
     # molino: blockstate de la mesa de trabajo sin las partes de sus mejoras
-    bs = leer(f"{MOD}/blockstates/mesa_trabajo.json")
-    bs["multipart"] = [p for p in bs["multipart"] if not any(p.get("when", {}).get(k) == "1" for k in ("m0", "m1", "m2"))]
-    escribir(f"{MOD}/blockstates/molino.json", bs)
-    escribir(f"{MOD}/models/item/molino.json", leer(f"{MOD}/models/item/mesa_trabajo.json"))
+    # 5.11: el blockstate, el modelo del molino y los de sus mejoras los escribe tools/molino3d.py (modelos)
     shutil.copyfile(f"{MOD}/textures/gui/mesas/mesa_trabajo.png", f"{MOD}/textures/gui/mesas/molino.png")
     lt = json.loads(json.dumps(leer(f"{RES}/data/imcraftprof/loot_tables/blocks/mesa_trabajo.json")).replace("imcraftprof:mesa_trabajo", "imcraftprof:molino"))
     escribir(f"{RES}/data/imcraftprof/loot_tables/blocks/molino.json", lt)
@@ -63,8 +60,6 @@ def main():
     es = {"block.imcraftprof.molino": "Molino", "item.imcraftprof.composta": "Composta"}
     en = {"block.imcraftprof.molino": "Mill", "item.imcraftprof.composta": "Compost"}
     for id_, (base, ings, n_es, n_en) in MEJORAS.items():
-        escribir(f"{MOD}/models/item/mejora_{id_}.json", {"parent": f"imcraftprof:item/mejora_{base}"})
-        shutil.copyfile(f"{MOD}/textures/item/mejora_{base}.png", f"{MOD}/textures/item/mejora_{id_}.png")
         escribir(f"{REC}/mejora_{id_}.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
                  "ingredients": [{"item": i} for i in ings], "result": {"item": f"imcraftprof:mejora_{id_}"}})
         es[f"item.imcraftprof.mejora_{id_}"] = n_es

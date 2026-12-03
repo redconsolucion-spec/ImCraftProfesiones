@@ -18,6 +18,11 @@ public final class MesaClient {
         event.enqueueWork(() -> {
             MenuScreens.<CraftingMenu, MesaScreen>register(ModBlocks.MESA_MENU.get(), MesaScreen::new);
             MenuScreens.register(ModBlocks.FRAGUA_MENU.get(), FraguaScreen::new);
+            // 5.11: la mejora rota se ve distinta (si tiene modelo «_rota»)
+            net.minecraft.resources.ResourceLocation rota = new net.minecraft.resources.ResourceLocation(ImcraftProfesiones.MODID, "rota");
+            for (var it : com.imcraft.profesiones.item.ModItems.MEJORAS.values())
+                net.minecraft.client.renderer.item.ItemProperties.register(it.get(), rota,
+                        (st, lvl, ent, seed) -> com.imcraft.profesiones.item.MejoraItem.rota(st) ? 1F : 0F);
         });
     }
 
@@ -38,6 +43,7 @@ public final class MesaClient {
         event.registerBlockEntityRenderer(ModBlocks.PIEZA_PUESTA_BE.get(), PiezaPuestaRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.OBJETO_PUESTO_BE.get(), ObjetoPuestoRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.SECADERO_BE.get(), com.imcraft.profesiones.client.secadero.SecaderoRenderer::new);
+        event.registerBlockEntityRenderer(ModBlocks.MESA_BE.get(), MolinoMuelaRenderer::new);   // 5.11: muela del molino
     }
 
     /** Modelos de los montoncitos (no son de ningún ítem: se cargan aparte). */
@@ -45,6 +51,9 @@ public final class MesaClient {
     public static void onModelos(net.minecraftforge.client.event.ModelEvent.RegisterAdditional event) {
         for (String id : com.imcraft.profesiones.block.Colocables.MONTONES)
             for (int n = 1; n <= 3; n++) event.register(new net.minecraft.resources.ResourceLocation("imcraftprof", "item/monton/" + id + "_" + n));
+        event.register(MolinoMuelaRenderer.MUELA);
+        event.register(MolinoMuelaRenderer.MUELA_RAJADA);
+        event.register(MolinoMuelaRenderer.MANIVELA);
     }
 
     private MesaClient() {}

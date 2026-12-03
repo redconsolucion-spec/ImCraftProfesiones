@@ -7,19 +7,7 @@
     "estado": "0"
    },
    "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_0",
-    "y": 0
-   }
-  },
-  {
-   "when": {
-    "facing": "north",
-    "lado": "false",
-    "estado": "0",
-    "m0": "0"
-   },
-   "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_0_sin0",
+    "model": "imcraftprof:block/mesas/molino_base_0",
     "y": 0
    }
   },
@@ -30,19 +18,7 @@
     "estado": "1"
    },
    "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_1",
-    "y": 0
-   }
-  },
-  {
-   "when": {
-    "facing": "north",
-    "lado": "false",
-    "estado": "1",
-    "m0": "0"
-   },
-   "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_1_sin0",
+    "model": "imcraftprof:block/mesas/molino_base_1",
     "y": 0
    }
   },
@@ -53,7 +29,62 @@
     "estado": "2"
    },
    "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_2",
+    "model": "imcraftprof:block/mesas/molino_base_2",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "m1": "0|2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/molino_charola",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "m1": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/molino_criba",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "m0": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/molino_motor",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "m2": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/molino_estrias",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "m2": "2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/molino_cuchillas",
     "y": 0
    }
   },
@@ -62,10 +93,10 @@
     "facing": "north",
     "lado": "false",
     "estado": "2",
-    "m0": "0"
+    "m0": "0|2"
    },
    "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_2_sin0",
+    "model": "imcraftprof:block/mesas/molino_manivela_zafada",
     "y": 0
    }
   },
@@ -76,19 +107,7 @@
     "estado": "0"
    },
    "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_0",
-    "y": 90
-   }
-  },
-  {
-   "when": {
-    "facing": "east",
-    "lado": "false",
-    "estado": "0",
-    "m0": "0"
-   },
-   "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_0_sin0",
+    "model": "imcraftprof:block/mesas/molino_base_0",
     "y": 90
    }
   },
@@ -99,19 +118,7 @@
     "estado": "1"
    },
    "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_1",
-    "y": 90
-   }
-  },
-  {
-   "when": {
-    "facing": "east",
-    "lado": "false",
-    "estado": "1",
-    "m0": "0"
-   },
-   "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_1_sin0",
+    "model": "imcraftprof:block/mesas/molino_base_1",
     "y": 90
    }
   },
@@ -122,7 +129,62 @@
     "estado": "2"
    },
    "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_2",
+    "model": "imcraftprof:block/mesas/molino_base_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "m1": "0|2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/molino_charola",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "m1": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/molino_criba",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "m0": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/molino_motor",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "m2": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/molino_estrias",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "m2": "2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/molino_cuchillas",
     "y": 90
    }
   },
@@ -131,10 +193,10 @@
     "facing": "east",
     "lado": "false",
     "estado": "2",
-    "m0": "0"
+    "m0": "0|2"
    },
    "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_2_sin0",
+    "model": "imcraftprof:block/mesas/molino_manivela_zafada",
     "y": 90
    }
   },
@@ -145,19 +207,7 @@
     "estado": "0"
    },
    "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_0",
-    "y": 180
-   }
-  },
-  {
-   "when": {
-    "facing": "south",
-    "lado": "false",
-    "estado": "0",
-    "m0": "0"
-   },
-   "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_0_sin0",
+    "model": "imcraftprof:block/mesas/molino_base_0",
     "y": 180
    }
   },
@@ -168,19 +218,7 @@
     "estado": "1"
    },
    "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_1",
-    "y": 180
-   }
-  },
-  {
-   "when": {
-    "facing": "south",
-    "lado": "false",
-    "estado": "1",
-    "m0": "0"
-   },
-   "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_1_sin0",
+    "model": "imcraftprof:block/mesas/molino_base_1",
     "y": 180
    }
   },
@@ -191,7 +229,62 @@
     "estado": "2"
    },
    "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_2",
+    "model": "imcraftprof:block/mesas/molino_base_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "m1": "0|2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/molino_charola",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "m1": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/molino_criba",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "m0": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/molino_motor",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "m2": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/molino_estrias",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "m2": "2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/molino_cuchillas",
     "y": 180
    }
   },
@@ -200,10 +293,10 @@
     "facing": "south",
     "lado": "false",
     "estado": "2",
-    "m0": "0"
+    "m0": "0|2"
    },
    "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_2_sin0",
+    "model": "imcraftprof:block/mesas/molino_manivela_zafada",
     "y": 180
    }
   },
@@ -214,19 +307,7 @@
     "estado": "0"
    },
    "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_0",
-    "y": 270
-   }
-  },
-  {
-   "when": {
-    "facing": "west",
-    "lado": "false",
-    "estado": "0",
-    "m0": "0"
-   },
-   "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_0_sin0",
+    "model": "imcraftprof:block/mesas/molino_base_0",
     "y": 270
    }
   },
@@ -237,19 +318,7 @@
     "estado": "1"
    },
    "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_1",
-    "y": 270
-   }
-  },
-  {
-   "when": {
-    "facing": "west",
-    "lado": "false",
-    "estado": "1",
-    "m0": "0"
-   },
-   "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_1_sin0",
+    "model": "imcraftprof:block/mesas/molino_base_1",
     "y": 270
    }
   },
@@ -260,7 +329,62 @@
     "estado": "2"
    },
    "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_2",
+    "model": "imcraftprof:block/mesas/molino_base_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "m1": "0|2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/molino_charola",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "m1": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/molino_criba",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "m0": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/molino_motor",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "m2": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/molino_estrias",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "m2": "2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/molino_cuchillas",
     "y": 270
    }
   },
@@ -269,10 +393,10 @@
     "facing": "west",
     "lado": "false",
     "estado": "2",
-    "m0": "0"
+    "m0": "0|2"
    },
    "apply": {
-    "model": "imcraftprof:block/mesas/mesa_trabajo_2_sin0",
+    "model": "imcraftprof:block/mesas/molino_manivela_zafada",
     "y": 270
    }
   },

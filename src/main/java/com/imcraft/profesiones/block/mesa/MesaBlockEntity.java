@@ -62,6 +62,10 @@ public class MesaBlockEntity extends BlockEntity {
     public int energia = 0;
     /** 5.10.1: molino: hasta cuándo sigue girando la tanda anterior (no se guarda). */
     public long moliendoHasta = 0;
+    /** 5.11: animación del molino en el cliente: hasta cuándo gira, velocidad (1 = mano) y ángulo de la muela. */
+    public long girandoHasta = 0;
+    public float velGiro = 1, anguloMuela = 0, ultimoPt = 0;
+    public long ultimoTick = 0;
 
     /** Lo que ve la ventana: suciedad x10, desgaste x10, temperatura, quema, quemaMax, fundido, metal (índice), progreso. */
     public final ContainerData datos = new ContainerData() {

@@ -87,7 +87,14 @@ public class MolerRecipe extends CustomRecipe {
         List<ItemStack> g = new java.util.ArrayList<>();
         for (int i = 1; i <= 9 && i < mm.slots.size(); i++) g.add(mm.getSlot(i).getItem());
         var be = com.imcraft.profesiones.block.mesa.MesaBlock.datos(p.level(), mm.pos);
-        if (be != null && esMoler(g)) be.moliendoHasta = p.level().getGameTime() + espera(g, be);
+        if (be != null && esMoler(g)) {
+            long t = espera(g, be);
+            be.moliendoHasta = p.level().getGameTime() + t;
+            // 5.11: animación (muela girando, partículas, sonido) en los clientes
+            int vel = (int) Math.round(100 * (be.tieneEspecial("motor") && be.energia == 1 ? 4 : 1) * (be.tieneEspecial("muelas") ? 1.25 : 1));
+            p.level().blockEvent(mm.pos, be.getBlockState().getBlock(), com.imcraft.profesiones.block.mesa.MolinoEfectos.EVENTO,
+                    (int) Math.min(0xFFF, Math.max(1, t)) | (vel << 12));
+        }
     }
 
     /** Aviso en la ventana mientras gira: segundos que faltan; 0 = acaba de terminar (volver a calcular la receta); -1 = nada. */
