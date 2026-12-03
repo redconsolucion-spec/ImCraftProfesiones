@@ -15,10 +15,18 @@ button.m.on{background:#5b6b82;border-color:#7d8ea6}
 #lienzo{position:absolute;left:250px;right:0;top:0;bottom:0}
 .et{position:absolute;font-size:12px;color:#cfd4da;text-align:center;pointer-events:none;transform:translateX(-50%)}
 #ayuda{position:absolute;left:262px;bottom:10px;font-size:12px;color:#8a919b}
+#menu{display:none}#velo{display:none}
+@media(max-width:760px){
+#lado{width:min(82vw,300px);z-index:6;transform:translateX(-100%);transition:transform .2s;box-shadow:4px 0 18px #0008}
+body.abierto #lado{transform:none}body.abierto #velo{display:block;position:absolute;inset:0;background:#0006;z-index:5}
+#lienzo{left:0}#barra{left:0;flex-wrap:wrap;padding:8px;gap:6px}#nom{width:100%;font-size:15px;order:-1}
+#menu{display:inline-block}button.m{padding:9px 10px;font-size:13px}#ayuda{left:10px;right:10px;font-size:11px}
+.it{padding:9px 8px;font-size:14px}.et{font-size:11px}}
 </style></head><body>
 <div id="lado"><h1>{{TITULO}}</h1><p>{{NOTA}}</p><div id="lista"></div></div>
 <div id="lienzo"></div>
-<div id="barra"><div id="nom"></div>
+<div id="velo"></div>
+<div id="barra"><div id="nom"></div><button class="m" id="menu">☰ Piezas</button>
 <button class="m" id="b3d">3D libre</button><button class="m" id="binv">Como en el inventario</button><button class="m" id="bgal">Galería del grupo</button>
 <button class="m" id="bgiro">Girar</button></div>
 <div id="ayuda">Arrastra para girar · rueda para acercar · flechas ↑↓ para cambiar de pieza</div>
@@ -68,7 +76,7 @@ function mostrar(){limpiar();const p=plano[actual];document.getElementById('nom'
  document.querySelectorAll('.it').forEach((b,i)=>b.classList.toggle('on',i===actual));
  ['b3d','binv','bgal'].forEach(id=>document.getElementById(id).classList.toggle('on',id==='b'+modo||(modo==='inv'&&id==='binv')));
  if(modo==='3d'){obj=modelo(p.it);esc.add(obj);const bb=new THREE.Box3().setFromObject(obj);const c=bb.getCenter(new THREE.Vector3());const r=bb.getSize(new THREE.Vector3()).length();
-  ctl.target.copy(c);cam.position.set(c.x-r*0.9,c.y+r*0.7,c.z+r*1.4);ctl.update()}
+  ctl.target.copy(c);const f=Math.max(1,cont.clientHeight/cont.clientWidth);cam.position.set(c.x-r*0.9*f,c.y+r*0.7*f,c.z+r*1.4*f);ctl.update()}
  else if(modo==='inv'){obj=invGrupo(p.it);esc.add(obj)}
  else{const its=D[p.gi].items;its.forEach((it,i)=>{const o=invGrupo(it);esc.add(o);gal.push(o);
   const e=document.createElement('div');e.className='et';e.textContent=it.t;cont.appendChild(e);etqs.push(e)})}
@@ -79,7 +87,7 @@ function dibujar(){const w=cont.clientWidth,h=cont.clientHeight;
  if(modo==='3d'){ctl.autoRotate=girar;ctl.update();R.setScissorTest(false);R.setViewport(0,0,w,h);R.render(esc,cam);return}
  if(obj&&girar)obj.children[0].rotation.y+=0.01;
  if(modo==='inv'){R.setScissorTest(false);R.setViewport(0,0,w,h);const c=new THREE.OrthographicCamera(-10*w/h,10*w/h,10,-10,-100,100);c.position.set(0,0,50);R.render(esc,c);return}
- const top=56,hh=h-top-24,n=gal.length,cols=Math.ceil(Math.sqrt(n*w/hh)),filas=Math.ceil(n/cols),cw=w/cols,ch=hh/filas,lado=Math.min(cw,ch-30);
+ const top=document.getElementById('barra').offsetHeight+6,hh=h-top-24,n=gal.length,cols=Math.ceil(Math.sqrt(n*w/hh)),filas=Math.ceil(n/cols),cw=w/cols,ch=hh/filas,lado=Math.min(cw,ch-30);
  R.setScissorTest(true);R.setClearColor(0x2b3038);R.setViewport(0,0,w,h);R.setScissor(0,0,w,h);R.clear();
  gal.forEach((o,i)=>{gal.forEach(x=>x.visible=x===o);if(girar)o.children[0].rotation.y+=0.01;
   const cx=(i%cols)*cw+(cw-lado)/2,cy=h-top-(Math.floor(i/cols)+1)*ch+(ch-30-lado)/2+30;
@@ -89,12 +97,15 @@ function dibujar(){const w=cont.clientWidth,h=cont.clientHeight;
 (function bucle(){requestAnimationFrame(bucle);dibujar()})();
 const lista=document.getElementById('lista');let k=0;
 D.forEach((g,gi)=>{const h=document.createElement('div');h.className='g';h.innerHTML=g.g+' <span>'+g.items.length+'</span>';
- const primero=k;h.onclick=()=>{actual=primero;modo='gal';mostrar()};lista.appendChild(h);
- g.items.forEach(it=>{const b=document.createElement('button');b.className='it';b.textContent=it.t;const j=k++;b.onclick=()=>{actual=j;if(modo==='gal')modo='3d';mostrar()};lista.appendChild(b)})});
+ const primero=k;h.onclick=()=>{actual=primero;modo='gal';document.body.classList.remove('abierto');mostrar()};lista.appendChild(h);
+ g.items.forEach(it=>{const b=document.createElement('button');b.className='it';b.textContent=it.t;const j=k++;b.onclick=()=>{actual=j;if(modo==='gal')modo='3d';document.body.classList.remove('abierto');mostrar()};lista.appendChild(b)})});
 document.getElementById('b3d').onclick=()=>{modo='3d';mostrar()};document.getElementById('binv').onclick=()=>{modo='inv';mostrar()};
 document.getElementById('bgal').onclick=()=>{modo='gal';mostrar()};
 document.getElementById('bgiro').onclick=e=>{girar=!girar;e.target.classList.toggle('on',girar)};
 addEventListener('keydown',e=>{if(e.key==='ArrowDown'){actual=Math.min(plano.length-1,actual+1);if(modo==='gal')modo='3d';mostrar()}
  if(e.key==='ArrowUp'){actual=Math.max(0,actual-1);if(modo==='gal')modo='3d';mostrar()}});
+document.getElementById('menu').onclick=()=>document.body.classList.toggle('abierto');
+document.getElementById('velo').onclick=()=>document.body.classList.remove('abierto');
+if(innerWidth<=760)document.getElementById('ayuda').textContent='Un dedo para girar · dos para acercar · ☰ para elegir pieza';
 addEventListener('resize',tam);mostrar();
 </script></body></html>
