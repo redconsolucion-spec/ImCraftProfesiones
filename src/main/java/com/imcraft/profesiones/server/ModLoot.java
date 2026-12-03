@@ -150,6 +150,11 @@ public final class ModLoot {
         // 5.5: sal de Butchery (si no está el mod, no sale)
         mas("cocina", d("butchery:salt", 2, 1, 3));
         mas("edificio/supermercado", d("butchery:salt", 3, 1, 4));
+        // 5.8: latas y frascos (las llenas del botín se llenan al azar la primera vez que se revisan)
+        mas("cocina", d(P + "lata_llena", 4, 1, 3), d(P + "frasco_lleno", 2, 1, 2), d(P + "abrelatas", 2), d(P + "frasco", 2, 1, 3),
+                d(P + "lata_vacia", 1, 1, 4));
+        mas("edificio/supermercado", d(P + "lata_llena", 6, 1, 4), d(P + "abrelatas", 2), d(P + "frasco", 2, 1, 4));
+        mas("bodega", d(P + "lata_llena", 2, 1, 3), d(P + "frasco_lleno", 2, 1, 3));
         mas("edificio/hospital", d(P + "tanque_oxigeno", 2));
         mas("edificio/gasolinera", d(P + "tanque_gas", 3), d(P + "mejora_quemador_gas", 1));
         mas("edificio/policia_armeria", d(P + "mejora_bascula_polvora", 1), d(P + "mejora_prensa_progresiva", 1));

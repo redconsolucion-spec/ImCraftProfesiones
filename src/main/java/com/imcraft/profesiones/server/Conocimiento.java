@@ -246,6 +246,8 @@ public final class Conocimiento {
         List<ItemStack> grid = new ArrayList<>();
         for (int i = 0; i < event.getInventory().getContainerSize(); i++) grid.add(event.getInventory().getItem(i));
         if (Armaduras.aplica(hecho) && ArmaduraRecipe.esAjuste(grid)) return; // 5.1: forro, correas o reajuste no es fabricar
+        // 5.8: abrir no es fabricar; sellar ya tiró su falla (botulismo escondido) en Enlatar.alFabricar
+        if (hecho.getItem() instanceof com.imcraft.profesiones.item.EnlatadoItem || Enlatar.esAbrir(grid)) return;
         String taller = TallerRecipe.tipo(grid); // 5.2: desarmar, afilar y enmangar no es fabricar
         if (taller != null) {
             if (taller.equals("desarmar")) {

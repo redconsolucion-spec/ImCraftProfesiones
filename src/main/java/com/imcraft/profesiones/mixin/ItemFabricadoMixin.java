@@ -22,6 +22,8 @@ public abstract class ItemFabricadoMixin {
     @Inject(method = "onCraftedBy", at = @At("HEAD"))
     private void imcraft$fabricado(ItemStack st, Level level, Player p, CallbackInfo ci) {
         if (level == null || level.isClientSide || !(p instanceof ServerPlayer sp) || st.isEmpty()) return;
+        com.imcraft.profesiones.server.Enlatar.alFabricar(st, sp); // 5.8: sellar (edad, falla, botulismo) o abrir
+        if (st.getItem() instanceof com.imcraft.profesiones.item.EnlatadoItem) return;
         com.imcraft.profesiones.server.Comida.alFabricar(st, sp);
         if (com.imcraft.profesiones.server.Alma.alFabricarArreglo(st, sp)) return;
         Componentes.alFabricar(st, sp);

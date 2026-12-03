@@ -500,5 +500,15 @@
  "item.imcraftprof.acolchado": "Padded cloth",
  "item.imcraftprof.mango_hueso": "Bone handle",
  "item.imcraftprof.cuerda_fibra": "Fiber cord",
- "item.imcraftprof.piedra_afilar": "Whetstone"
+ "item.imcraftprof.piedra_afilar": "Whetstone",
+ "item.imcraftprof.frasco": "Glass jar",
+ "item.imcraftprof.lata_vacia": "Empty can",
+ "item.imcraftprof.lata_abierta": "Opened can",
+ "item.imcraftprof.abrelatas": "Can opener",
+ "item.imcraftprof.frasco_lleno": "Jar of food",
+ "item.imcraftprof.frasco_lleno.de": "Jar of %s",
+ "item.imcraftprof.lata_llena": "Can of food",
+ "item.imcraftprof.lata_llena.de": "Can of %s",
+ "item.imcraftprof.molde_lata_barro": "Can mold (clay)",
+ "item.imcraftprof.molde_lata_metal": "Can mold (metal)"
 }

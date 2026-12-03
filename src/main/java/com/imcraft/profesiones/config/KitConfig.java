@@ -384,6 +384,21 @@ public final class KitConfig {
         /** 5.7: ahumada (ahumador casero) y cuánto tarda en ahumarse (18000 = 3/4 de día). */
         public double comida_ritmo_ahumada = 0.05;
         public int comida_ahumado_ticks = 18000;
+        /** 5.8: enlatar. Botulismo aunque te salga bien (además de la falla de Cocina). */
+        public double enlatar_botulismo_base = 0.01;
+        /** De las contaminadas, cuántas se notan después (lata abombada, tapa botada) entre 1 y 4 días. */
+        public double enlatar_botulismo_aviso = 0.5;
+        /** Cuánto dura el botulismo (24000 = 1 día). */
+        public int enlatar_botulismo_ticks = 24000;
+        /** Por día, probabilidad de que una lata abollada u oxidada se contamine. */
+        public double enlatar_abollada_contamina = 0.03;
+        public double enlatar_oxidada_contamina = 0.015;
+        /** Golpe fuerte (caída, pelea, explosión): probabilidad de abollar una lata. */
+        public double enlatar_golpe_abolla = 0.25;
+        /** En el agua, probabilidad (cada 5 s) de que se oxide una lata. */
+        public double enlatar_oxidar_agua = 0.03;
+        /** Abrir una lata con cuchillo: probabilidad de cortarte. */
+        public double enlatar_cuchillo_corta = 0.15;
         /** Ticks de sol directo que tarda en secarse algo en el secadero (12000 = medio día). */
         public int comida_secado_ticks = 12000;
         /** Desde qué parte de su vida está «pasada» (0 a 1). */
@@ -458,7 +473,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 23;
+    public static final int AJUSTES_VERSION = 24;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -611,6 +626,11 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 24 && d.mesas_recetas != null) {
+            // 5.8.0: enlatar se hace en la cocina
+            List<String> co = d.mesas_recetas.computeIfAbsent("cocina", k -> new ArrayList<>());
+            for (String x : List.of("imcraftprof:frasco_lleno", "imcraftprof:lata_llena")) if (!co.contains(x)) co.add(0, x);
         }
         if (v < 23 && a.comida_dias_excepciones != null && !a.comida_dias_excepciones.contains(".*:.*rotten.*=0")) {
             // 5.3.2: lo podrido de otros mods (tomate de Farmer's Delight, órganos de Butchery) ya no se pudre otra vez

@@ -44,6 +44,9 @@ public final class Fragua {
         mat("minecraft:iron_bars", "hierro", 4, 0.1F);
         mat("minecraft:chain", "hierro", 11, 0.2F);
         mat("imcraftprof:chatarra", "hierro", 25, 1.5F);
+        // 5.8: latas (vacías o ya abiertas) se refunden
+        mat("imcraftprof:lata_vacia", "hierro", 6, 0.2F);
+        mat("imcraftprof:lata_abierta", "hierro", 5, 0.4F);
         mat("imcraftprof:alambre_cobre", "cobre", 11, 0.2F);
         mat("mcore:steel_ingot", "acero", 100, 0.5F);
         mat("mcore:steel_nugget", "acero", 11, 0.1F);
@@ -91,6 +94,8 @@ public final class Fragua {
         FORMAS.put("anzuelo", 50);
         FORMAS.put("tijera", 100);
         FORMAS.put("chispero", 50);
+        // 5.8: latas para enlatar
+        FORMAS.put("lata", 50);
     }
 
     /** Formas que salen como pieza al rojo vivo (se templan y van al yunque), con cuántas salen. */
@@ -117,7 +122,8 @@ public final class Fragua {
             "varilla_delgada", new Simple("imcraftprof:varilla_delgada", 8, List.of("hierro", "acero")),
             "eslabones", new Simple("minecraft:chain", 1, List.of("hierro", "acero")),
             "pepitas", new Simple("", 9, List.of("hierro", "acero", "oro")),
-            "lingote", new Simple("", 1, List.of("hierro", "acero", "oro", "cobre", "netherita")));
+            "lingote", new Simple("", 1, List.of("hierro", "acero", "oro", "cobre", "netherita")),
+            "lata", new Simple("imcraftprof:lata_vacia", 8, List.of("hierro", "acero")));
 
     /** Pepitas por metal. */
     public static final Map<String, String> PEPITA = Map.of("hierro", "minecraft:iron_nugget", "acero", "mcore:steel_nugget",
@@ -130,7 +136,8 @@ public final class Fragua {
             Map.entry("pepitas", "pepitas"), Map.entry("varilla", "varilla"), Map.entry("tubo", "tubo"),
             Map.entry("eslabones", "cadena"), Map.entry("pua", "púa"), Map.entry("machete", "hoja de machete"),
             Map.entry("cuchillo", "hoja de cuchillo"), Map.entry("mazo", "cabeza de mazo"), Map.entry("punta", "punta de lanza"),
-            Map.entry("anzuelo", "anzuelo"), Map.entry("tijera", "hoja de tijera"), Map.entry("chispero", "eslabón de chispa"));
+            Map.entry("anzuelo", "anzuelo"), Map.entry("tijera", "hoja de tijera"), Map.entry("chispero", "eslabón de chispa"),
+            Map.entry("lata", "latas"));
 
     /** Lingote que sale de cada metal. */
     public static final Map<String, String> LINGOTE = Map.of("hierro", "minecraft:iron_ingot", "acero", "mcore:steel_ingot",

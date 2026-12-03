@@ -127,6 +127,11 @@ public final class RecipeLock {
         ItemStack stack = result.getItem(0);
         if (stack.isEmpty()) return;
 
+        // 5.8: abrir un frasco o lata no es fabricar (en cualquier lado, sin avisos)
+        java.util.List<ItemStack> grid58 = new java.util.ArrayList<>();
+        for (int i = 1; i <= (menu instanceof InventoryMenu ? 4 : 9) && i < menu.slots.size(); i++) grid58.add(menu.getSlot(i).getItem());
+        if (!(stack.getItem() instanceof com.imcraft.profesiones.item.EnlatadoItem) && Enlatar.esAbrir(grid58)) return;
+
         com.imcraft.profesiones.data.Mesas.Mesa otraMesa = MesaReglas.noAqui(menu, stack);
         KitConfig.RecipeRule rule = otraMesa == null ? blocking(player, stack) : null;
         com.imcraft.profesiones.data.Padecimientos.Tipo impide = otraMesa == null && rule == null ? Riesgos.impide(player, stack) : null;
@@ -135,6 +140,10 @@ public final class RecipeLock {
                 && mm.mesa.equals("soldadura")) {
             var be = com.imcraft.profesiones.block.mesa.MesaBlock.datos(player.level(), mm.pos);
             if (be != null) soldar = Soldar.problema(player, be, stack);
+        }
+        if (otraMesa == null && rule == null && impide == null && soldar == null && menu instanceof com.imcraft.profesiones.block.mesa.MesaMenu mm2
+                && mm2.mesa.equals("cocina") && stack.getItem() instanceof com.imcraft.profesiones.item.EnlatadoItem) {
+            soldar = Enlatar.problema(player, mm2.pos); // 5.8: el baño maría necesita fuego cerca
         }
         if (otraMesa == null && rule == null && impide == null && soldar == null && stack.getItem() instanceof com.imcraft.profesiones.item.ChasisItem
                 && !player.getAbilities().instabuild
@@ -167,7 +176,8 @@ public final class RecipeLock {
             LAST_HINT.put(player.getUUID(), now);
             if (soldar != null) {
                 Network.sendTo(player, new LockHintPacket(stack.getHoverName().getString(), soldar,
-                        stack.getItem() instanceof com.imcraft.profesiones.item.ChasisItem ? "Todavía no: " : "No puedes soldar: "));
+                        stack.getItem() instanceof com.imcraft.profesiones.item.ChasisItem ? "Todavía no: "
+                        : stack.getItem() instanceof com.imcraft.profesiones.item.EnlatadoItem ? "No se puede sellar: " : "No puedes soldar: "));
             } else Network.sendTo(player, otraMesa != null
                     ? new LockHintPacket(nombre, "Se hace en: " + otraMesa.nombre() + ".", "Aquí no se hace: ")
                     : rule != null

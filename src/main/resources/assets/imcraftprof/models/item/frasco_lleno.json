@@ -1,0 +1,14 @@
+{
+ "parent": "minecraft:item/generated",
+ "textures": {
+  "layer0": "minecraft:item/honey_bottle"
+ },
+ "overrides": [
+  {
+   "predicate": {
+    "imcraftprof:estado_lata": 2
+   },
+   "model": "imcraftprof:item/frasco_lleno_botado"
+  }
+ ]
+}

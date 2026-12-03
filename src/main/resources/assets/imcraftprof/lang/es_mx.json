@@ -500,5 +500,15 @@
  "item.imcraftprof.acolchado": "Tela acolchada",
  "item.imcraftprof.mango_hueso": "Mango de hueso",
  "item.imcraftprof.cuerda_fibra": "Cuerda de fibra",
- "item.imcraftprof.piedra_afilar": "Piedra de afilar"
+ "item.imcraftprof.piedra_afilar": "Piedra de afilar",
+ "item.imcraftprof.frasco": "Frasco de vidrio",
+ "item.imcraftprof.lata_vacia": "Lata vacía",
+ "item.imcraftprof.lata_abierta": "Lata abierta",
+ "item.imcraftprof.abrelatas": "Abrelatas",
+ "item.imcraftprof.frasco_lleno": "Frasco de comida",
+ "item.imcraftprof.frasco_lleno.de": "Frasco de %s",
+ "item.imcraftprof.lata_llena": "Lata de comida",
+ "item.imcraftprof.lata_llena.de": "Lata de %s",
+ "item.imcraftprof.molde_lata_barro": "Molde de latas (barro)",
+ "item.imcraftprof.molde_lata_metal": "Molde de latas (metal)"
 }

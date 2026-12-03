@@ -102,7 +102,7 @@ public final class Mesas {
                     "¡Se prendió la grasa de la estufa!", "fuego",
                     List.of(g("manos", "imcraftprof:manopla", "imcraftprof:guantes_cuero"), g("pulmones", AIRE),
                             g("piel", "imcraftprof:delantal_cocina", "imcraftprof:mandil_cuero")),
-                    List.of("imcraftprof:sebo", "imcraftprof:lejia", "imcraftprof:jabon", "minecraft:cake", "minecraft:pumpkin_pie", "minecraft:cookie", "minecraft:golden_carrot",
+                    List.of("imcraftprof:frasco_lleno", "imcraftprof:lata_llena", "imcraftprof:sebo", "imcraftprof:lejia", "imcraftprof:jabon", "minecraft:cake", "minecraft:pumpkin_pie", "minecraft:cookie", "minecraft:golden_carrot",
                             "minecraft:golden_apple", "minecraft:rabbit_stew", "minecraft:mushroom_stew", "minecraft:beetroot_soup",
                             "minecraft:suspicious_stew", "minecraft:bread", "minecraft:honey_bottle", "minecraft:sugar",
                             "minecraft:smoker", "minecraft:campfire", "minecraft:soul_campfire")),

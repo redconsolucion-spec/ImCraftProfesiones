@@ -57,6 +57,8 @@ public final class ModItems {
     /** 5.0: duela de arco, culata de ballesta y tendón (se saca al destazar). */
     public static RegistryObject<Item> DUELA, CULATA, TENDON;
     public static RegistryObject<Item> COMIDA_PODRIDA, BASCULA, ROCA_SALINA_MOLIDA, BRUJULA_SAL;
+    /** 5.8: enlatar. */
+    public static RegistryObject<Item> FRASCO, LATA_VACIA, LATA_ABIERTA, ABRELATAS, FRASCO_LLENO, LATA_LLENA;
     /** 5.1: vara de caña y tela acolchada (forro de armadura). */
     public static RegistryObject<Item> VARA, ACOLCHADO;
     /** 5.2: mango de hueso, cuerda de fibra y piedra de afilar. */
@@ -140,6 +142,12 @@ public final class ModItems {
         BASCULA = ITEMS.register("bascula", () -> new BasculaItem(new Item.Properties().stacksTo(1)));
         ROCA_SALINA_MOLIDA = ITEMS.register("roca_salina_molida", () -> new Item(new Item.Properties()));
         BRUJULA_SAL = ITEMS.register("brujula_sal", () -> new BrujulaSalItem(new Item.Properties().durability(100)));
+        FRASCO = ITEMS.register("frasco", () -> new Item(new Item.Properties().stacksTo(16)));
+        LATA_VACIA = ITEMS.register("lata_vacia", () -> new Item(new Item.Properties()));
+        LATA_ABIERTA = ITEMS.register("lata_abierta", () -> new Item(new Item.Properties()));
+        ABRELATAS = ITEMS.register("abrelatas", () -> new Item(new Item.Properties().durability(100)));
+        FRASCO_LLENO = ITEMS.register("frasco_lleno", () -> new EnlatadoItem(false, new Item.Properties().stacksTo(16)));
+        LATA_LLENA = ITEMS.register("lata_llena", () -> new EnlatadoItem(true, new Item.Properties().stacksTo(16)));
         VARA = ITEMS.register("vara", () -> new TallaItem("vara", new Item.Properties().stacksTo(16)));
         ACOLCHADO = ITEMS.register("acolchado", () -> new Item(new Item.Properties()));
         MANGO_HUESO = ITEMS.register("mango_hueso", () -> new MangoItem("hueso", new Item.Properties().stacksTo(16)));

@@ -50,6 +50,10 @@ public class EnsambleRecipe extends CustomRecipe {
             SERIALIZERS.register("salar", () -> new SimpleCraftingRecipeSerializer<>(SalarRecipe::new));
     public static final RegistryObject<RecipeSerializer<TallerRecipe>> TALLER =
             SERIALIZERS.register("taller", () -> new SimpleCraftingRecipeSerializer<>(TallerRecipe::new));
+    public static final RegistryObject<RecipeSerializer<EnlatarRecipe>> ENLATAR =
+            SERIALIZERS.register("enlatar", () -> new SimpleCraftingRecipeSerializer<>(EnlatarRecipe::new));
+    public static final RegistryObject<RecipeSerializer<AbrirLataRecipe>> ABRIR_LATA =
+            SERIALIZERS.register("abrir_lata", () -> new SimpleCraftingRecipeSerializer<>(AbrirLataRecipe::new));
 
     public static final String CALIDAD = "imcraft_calidad";
 

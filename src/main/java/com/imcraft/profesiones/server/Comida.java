@@ -138,6 +138,20 @@ public final class Comida {
         ABIERTO.remove(e.getEntity().getUUID());
     }
 
+    // ------------------------------------------------------------------ 5.8: enlatar
+
+    /**
+     * Congela la edad de la comida (al enlatarla): guarda qué parte de su vida ya pasó en {@code fz} y quita la fecha.
+     * {@code peor} = la peor fracción entre las piezas que se juntaron (-1 = usar la de esta pila).
+     */
+    public static void congelar(ItemStack st, long ahora, double peor) {
+        double f = Math.max(peor, fraccion(st, ahora));
+        CompoundTag t = st.getTagElement(TAG);
+        if (t == null || f < 0 || t.getInt("v") <= 0) return;
+        t.putDouble("fz", Math.round(Math.min(f, 0.999) * 100) / 100.0);
+        for (String k : new String[]{"c", "u", "s", "m", "rc"}) t.remove(k);
+    }
+
     // ------------------------------------------------------------------ 5.6: salar, desalar y secar
 
     public static boolean salada(ItemStack st) {
@@ -551,6 +565,19 @@ public final class Comida {
             guardar(t, ahora, edad, nuevo, ritmo(nuevo, 0), 0);
             return st;
         }
+        if (t.contains("fz")) {
+            // 5.8: salió de un frasco o lata: la edad estaba congelada; vuelve a correr desde ahora
+            double fz = t.getDouble("fz");
+            t.remove("fz");
+            t.remove("rc");
+            if (t.getInt("v") <= 0) {
+                Info in = info(lvl, st);
+                if (in.vida <= 0) return st;
+                t.putInt("v", in.vida);
+            }
+            guardar(t, ahora, Math.min(fz, 0.999) * t.getInt("v"), nuevo, ritmo(nuevo, t.getByte("d")), t.getByte("d"));
+            return st;
+        }
         if (t.getBoolean("rc")) {
             // 5.6: se saló, desaló o secó: se vuelve a calcular con el nuevo ritmo
             t.remove("rc");
@@ -782,6 +809,7 @@ public final class Comida {
     public static double fraccion(ItemStack st, long ahora) {
         CompoundTag t = st.getTagElement(TAG);
         if (t == null) return -1;
+        if (t.contains("fz")) return t.getDouble("fz");
         int v = t.getInt("v");
         if (v <= 0) return -1;
         double m = t.contains("m") ? t.getDouble("m") : 1.0;
