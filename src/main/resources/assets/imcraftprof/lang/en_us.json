@@ -518,5 +518,6 @@
  "item.imcraftprof.composta": "Compost",
  "item.imcraftprof.mejora_motor_molino": "Mill motor",
  "item.imcraftprof.mejora_criba": "Sieve",
- "item.imcraftprof.mejora_muelas_labradas": "Dressed millstones"
+ "item.imcraftprof.mejora_muelas_labradas": "Dressed millstones",
+ "item.imcraftprof.mejora_cuchilla_molino": "Mill blade"
 }

@@ -125,7 +125,20 @@ public final class RecipeLock {
         Slot resultSlot = menu.getSlot(0);
         if (!(resultSlot.container instanceof ResultContainer result)) return;
         ItemStack stack = result.getItem(0);
-        if (stack.isEmpty()) return;
+        if (stack.isEmpty()) {
+            // 5.10.1: el molino sigue girando la tanda anterior
+            int faltan = MolerRecipe.faltan(menu, player);
+            if (faltan == 0) menu.slotsChanged(menu.getSlot(1).container); // ya terminó: que vuelva a salir el polvo
+            if (faltan > 0) {
+                long now = player.level().getGameTime();
+                Long last = LAST_HINT.get(player.getUUID());
+                if (last == null || now - last >= 10) {
+                    LAST_HINT.put(player.getUUID(), now);
+                    Network.sendTo(player, new LockHintPacket("Molino", "faltan " + faltan + " s para la siguiente tanda.", "Moliendo… "));
+                }
+            }
+            return;
+        }
 
         // 5.8: abrir un frasco o lata no es fabricar (en cualquier lado, sin avisos)
         java.util.List<ItemStack> grid58 = new java.util.ArrayList<>();

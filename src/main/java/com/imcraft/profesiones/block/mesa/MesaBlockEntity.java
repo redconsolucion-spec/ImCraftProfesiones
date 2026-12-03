@@ -60,6 +60,8 @@ public class MesaBlockEntity extends BlockEntity {
     public final int[] progreso = new int[3];
     /** Para la ventana: 0 no aplica, 1 con corriente, 2 sin corriente (soldadura con inverter). */
     public int energia = 0;
+    /** 5.10.1: molino: hasta cuándo sigue girando la tanda anterior (no se guarda). */
+    public long moliendoHasta = 0;
 
     /** Lo que ve la ventana: suciedad x10, desgaste x10, temperatura, quema, quemaMax, fundido, metal (índice), progreso. */
     public final ContainerData datos = new ContainerData() {

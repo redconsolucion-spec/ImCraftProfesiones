@@ -25,6 +25,7 @@
     "FlechaRecogidaMixin",
     "CanaPicadaMixin",
     "BallestaCargaMixin",
-    "HornoComidaMixin"
+    "HornoComidaMixin",
+    "CraftingMenuAccessor"
   ]
 }

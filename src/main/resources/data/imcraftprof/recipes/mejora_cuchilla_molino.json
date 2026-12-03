@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "imcraftprof:pieza_tijera"
+  },
+  {
+   "item": "imcraftprof:pieza_tijera"
+  },
+  {
+   "item": "imcraftprof:pieza_varilla"
+  },
+  {
+   "item": "imcraftprof:remaches"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:mejora_cuchilla_molino"
+ }
+}

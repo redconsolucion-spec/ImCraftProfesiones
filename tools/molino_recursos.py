@@ -16,6 +16,9 @@ MEJORAS = {
     "motor_molino": ("sierra_electrica", ["imcraftprof:alternador", "imcraftprof:cables", "minecraft:leather", "minecraft:iron_ingot", "minecraft:iron_ingot"],
                      "Motor para molino", "Mill motor"),
     "criba": ("extractor_aserrin", ["imcraftprof:varilla_delgada"] * 4 + ["minecraft:stick"] * 4, "Criba", "Sieve"),
+    # 5.10.1: alternativa a las muelas (mismo espacio)
+    "cuchilla_molino": ("guarda_sierra", ["imcraftprof:pieza_tijera", "imcraftprof:pieza_tijera", "imcraftprof:pieza_varilla", "imcraftprof:remaches"],
+                        "Cuchilla para molino", "Mill blade"),
     "muelas_labradas": ("juego_herramientas", ["minecraft:chiseled_stone_bricks", "minecraft:chiseled_stone_bricks", "minecraft:flint"],
                         "Muelas labradas", "Dressed millstones"),
 }
