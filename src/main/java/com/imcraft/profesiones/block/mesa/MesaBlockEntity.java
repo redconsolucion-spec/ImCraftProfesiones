@@ -143,6 +143,7 @@ public class MesaBlockEntity extends BlockEntity {
         for (int i = 0; i < 3; i++) {
             if (!(extras.getItem(i).getItem() instanceof MejoraItem mi)) continue;
             MejorasMesa.Mejora m = mi.mejora;
+            if (m.especial().equals("motor") && energia != 1) continue; // 5.10: el motor sin luz no hace nada
             v *= switch (que) {
                 case "accidentes" -> m.accidentes();
                 case "fallas" -> m.fallas();
@@ -156,7 +157,8 @@ public class MesaBlockEntity extends BlockEntity {
 
     public double rinde() {
         double r = 0;
-        for (int i = 0; i < 3; i++) if (extras.getItem(i).getItem() instanceof MejoraItem mi) r += mi.mejora.rinde();
+        for (int i = 0; i < 3; i++)
+            if (extras.getItem(i).getItem() instanceof MejoraItem mi && !(mi.mejora.especial().equals("motor") && energia != 1)) r += mi.mejora.rinde();
         return r;
     }
 
@@ -198,7 +200,7 @@ public class MesaBlockEntity extends BlockEntity {
         long t = level.getGameTime() + pos.asLong();
         if (t % 40 == 0) be.limpiar();
         if (t % 20 == 0 && level instanceof net.minecraft.server.level.ServerLevel sl) {
-            be.energia = be.tieneEspecial("electrica") ? (com.imcraft.profesiones.server.Energia.hay(sl, pos) ? 1 : 2) : 0;
+            be.energia = be.tieneEspecial("electrica") || be.tieneEspecial("motor") ? (com.imcraft.profesiones.server.Energia.hay(sl, pos) ? 1 : 2) : 0;
         }
         if (be.mesa().id().equals("fragua")) be.hornear();
     }

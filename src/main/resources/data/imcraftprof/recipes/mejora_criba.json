@@ -1,0 +1,33 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "imcraftprof:varilla_delgada"
+  },
+  {
+   "item": "imcraftprof:varilla_delgada"
+  },
+  {
+   "item": "imcraftprof:varilla_delgada"
+  },
+  {
+   "item": "imcraftprof:varilla_delgada"
+  },
+  {
+   "item": "minecraft:stick"
+  },
+  {
+   "item": "minecraft:stick"
+  },
+  {
+   "item": "minecraft:stick"
+  },
+  {
+   "item": "minecraft:stick"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:mejora_criba"
+ }
+}

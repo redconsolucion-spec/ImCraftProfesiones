@@ -25,8 +25,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 /**
  * Verdes (comida, restos, plantas) y secos (palos, papel, hojas, paja, ceniza, tablones) en puntos (tope {@code composta_capacidad}).
  * Madura en {@code composta_ticks} si está bien mezclada (mitad y mitad); desbalanceada solo va más lenta. Lluvia o agua
- * (dura un día) la adelantan; voltearla con pala, una vez al día, la adelanta un cuarto. Lista: 1 abono (polvo de hueso)
- * por cada {@code composta_puntos_abono} puntos. Sin riesgo.
+ * (dura un día) la adelantan; voltearla con pala, una vez al día, la adelanta un cuarto. Lista: composta (5.10) con calidad
+ * según cómo se cuidó (mezcla promedio, volteos, humedad, variedad); más calidad = más composta por punto. Sin riesgo.
  */
 public class ComposteraBlockEntity extends BlockEntity {
 
@@ -34,6 +34,10 @@ public class ComposteraBlockEntity extends BlockEntity {
     private int verdes, secos;
     private long progreso, mojadaHasta, volteada = -DIA;
     private boolean lista;
+    /** 5.10: para la calidad: suma de la mezcla y de la humedad por segundo, segundos, volteos y lo distinto que se echó. */
+    private double sumaMezcla, sumaHumeda;
+    private int segundos, volteos;
+    private final java.util.Set<String> variedad = new java.util.HashSet<>();
 
     public ComposteraBlockEntity(BlockPos pos, BlockState st) {
         super(ModBlocks.COMPOSTERA_BE.get(), pos, st);
@@ -75,6 +79,23 @@ public class ComposteraBlockEntity extends BlockEntity {
         return Math.max(0.4, 1 - Math.abs(r - 0.5) * 1.2);
     }
 
+    /** 0 pobre … 3 excelente. */
+    int calidad() {
+        double mez = segundos == 0 ? mezcla() : sumaMezcla / segundos;
+        double hum = segundos == 0 ? 0 : sumaHumeda / segundos;
+        double score = 0.4 * mez + 0.25 * Math.min(1, volteos / 3.0) + 0.15 * hum + 0.2 * Math.min(1, variedad.size() / 6.0);
+        return score < 0.45 ? 0 : score < 0.65 ? 1 : score < 0.82 ? 2 : 3;
+    }
+
+    private void reiniciar() {
+        verdes = secos = 0;
+        progreso = 0;
+        lista = false;
+        sumaMezcla = sumaHumeda = 0;
+        segundos = volteos = 0;
+        variedad.clear();
+    }
+
     void usar(Player p) {
         if (!(level instanceof ServerLevel sl)) return;
         KitConfig.Ajustes a = KitConfig.settings();
@@ -85,15 +106,16 @@ public class ComposteraBlockEntity extends BlockEntity {
                 msg(p, "Ya está lista: saca el abono con la mano vacía.", ChatFormatting.YELLOW);
                 return;
             }
-            int n = Math.max(1, total() / Math.max(1, a.composta_puntos_abono));
-            ItemStack ab = new ItemStack(Items.BONE_MEAL, n);
+            int cal = calidad();
+            java.util.List<Integer> pc = a.composta_puntos_calidad;
+            int por = pc == null || pc.isEmpty() ? 4 : pc.get(Math.min(pc.size() - 1, cal));
+            int n = Math.max(1, total() / Math.max(1, por));
+            ItemStack ab = com.imcraft.profesiones.item.CompostaItem.crear(cal, n);
             if (!p.getInventory().add(ab)) p.drop(ab, false);
-            verdes = secos = 0;
-            progreso = 0;
-            lista = false;
+            reiniciar();
             sl.playSound(null, worldPosition, SoundEvents.COMPOSTER_EMPTY, SoundSource.BLOCKS, 1F, 1F);
             if (p instanceof ServerPlayer sp) Conocimiento.intento(sp, "huerto", 0);
-            msg(p, "Sacaste " + n + " de abono.", ChatFormatting.GREEN);
+            msg(p, "Sacaste " + n + " de composta " + com.imcraft.profesiones.item.CompostaItem.CALIDAD[cal] + ".", ChatFormatting.GREEN);
             cambio();
             return;
         }
@@ -107,7 +129,8 @@ public class ComposteraBlockEntity extends BlockEntity {
             long meta = Math.max(1200, a.composta_ticks);
             msg(p, "Composta: " + total() + " de " + a.composta_capacidad + " · " + mez + " · va al " + Math.min(99, progreso * 100 / meta) + " %"
                     + (ahora < mojadaHasta || sl.isRainingAt(worldPosition.above()) ? " · húmeda" : "")
-                    + (total() < a.composta_minimo ? " · le falta para empezar" : ""), ChatFormatting.GRAY);
+                    + (total() < a.composta_minimo ? " · le falta para empezar" : " · calidad: " + com.imcraft.profesiones.item.CompostaItem.CALIDAD[calidad()]),
+                    ChatFormatting.GRAY);
             return;
         }
         if (mano.getItem() instanceof ShovelItem) {
@@ -120,10 +143,11 @@ public class ComposteraBlockEntity extends BlockEntity {
                 return;
             }
             volteada = ahora;
+            volteos++;
             progreso += Math.max(1200, a.composta_ticks) / 4;
             mano.hurtAndBreak(1, p, x -> {});
             sl.playSound(null, worldPosition, SoundEvents.ROOTED_DIRT_BREAK, SoundSource.BLOCKS, 1F, 0.8F);
-            msg(p, "Volteaste la composta: se airea y madura más rápido.", ChatFormatting.GREEN);
+            msg(p, "Volteaste la composta: se airea, madura más rápido y sale mejor.", ChatFormatting.GREEN);
             revisar(sl);
             cambio();
             return;
@@ -150,6 +174,8 @@ public class ComposteraBlockEntity extends BlockEntity {
         int n = p.isShiftKeyDown() ? Math.min(mano.getCount(), cabe / Math.max(v, s)) : 1;
         verdes += v * n;
         secos += s * n;
+        var idEchado = ForgeRegistries.ITEMS.getKey(mano.getItem());
+        if (idEchado != null && variedad.size() < 12) variedad.add(idEchado.toString());
         if (!p.getAbilities().instabuild) {
             ItemStack resto = mano.hasCraftingRemainingItem() ? mano.getCraftingRemainingItem().copyWithCount(n) : ItemStack.EMPTY;
             mano.shrink(n);
@@ -164,7 +190,11 @@ public class ComposteraBlockEntity extends BlockEntity {
         KitConfig.Ajustes a = KitConfig.settings();
         if (total() < a.composta_minimo) return;
         double vel = mezcla();
-        if (sl.getGameTime() < mojadaHasta || sl.isRainingAt(worldPosition.above())) vel *= 1.25;
+        boolean humeda = sl.getGameTime() < mojadaHasta || sl.isRainingAt(worldPosition.above());
+        if (humeda) vel *= 1.25;
+        sumaMezcla += mezcla();
+        if (humeda) sumaHumeda++;
+        segundos++;
         progreso += Math.round(20 * vel);
         if (!revisar(sl)) setChanged();
     }
@@ -200,6 +230,13 @@ public class ComposteraBlockEntity extends BlockEntity {
         t.putLong("mojada", mojadaHasta);
         t.putLong("volteada", volteada);
         t.putBoolean("lista", lista);
+        t.putDouble("sm", sumaMezcla);
+        t.putDouble("sh", sumaHumeda);
+        t.putInt("seg", segundos);
+        t.putInt("vol", volteos);
+        net.minecraft.nbt.ListTag l = new net.minecraft.nbt.ListTag();
+        for (String x : variedad) l.add(net.minecraft.nbt.StringTag.valueOf(x));
+        t.put("var", l);
     }
 
     @Override
@@ -211,5 +248,12 @@ public class ComposteraBlockEntity extends BlockEntity {
         mojadaHasta = t.getLong("mojada");
         volteada = t.contains("volteada") ? t.getLong("volteada") : -DIA;
         lista = t.getBoolean("lista");
+        sumaMezcla = t.getDouble("sm");
+        sumaHumeda = t.getDouble("sh");
+        segundos = t.getInt("seg");
+        volteos = t.getInt("vol");
+        variedad.clear();
+        net.minecraft.nbt.ListTag l = t.getList("var", 8);
+        for (int i = 0; i < l.size(); i++) variedad.add(l.getString(i));
     }
 }

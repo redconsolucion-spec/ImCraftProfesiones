@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class Temas {
 
-    public static final int VERSION = 12;
+    public static final int VERSION = 13;
 
     public static class Tema {
         public String nombre;
@@ -251,6 +251,7 @@ public final class Temas {
         d.mesas.put("banco_carpintero", "carpinteria");
         d.mesas.put("costura", "costura");
         d.mesas.put("cocina", "cocina");
+        d.mesas.put("molino", "huerto");
         d.mesas.put("medicina", "medicina");
         d.mesas.put("banco_electronica", "electronica");
         d.mesas.put("banco_municion", "armas");

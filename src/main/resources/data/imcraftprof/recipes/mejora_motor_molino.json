@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "imcraftprof:alternador"
+  },
+  {
+   "item": "imcraftprof:cables"
+  },
+  {
+   "item": "minecraft:leather"
+  },
+  {
+   "item": "minecraft:iron_ingot"
+  },
+  {
+   "item": "minecraft:iron_ingot"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:mejora_motor_molino"
+ }
+}

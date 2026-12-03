@@ -513,5 +513,10 @@
  "item.imcraftprof.molde_lata_metal": "Molde de latas (metal)",
  "item.imcraftprof.revista_conservas": "Revista: Conservas caseras",
  "item.imcraftprof.diy_conservas": "Hágalo usted mismo: Conservas",
- "block.imcraftprof.compostera": "Compostera"
+ "block.imcraftprof.compostera": "Compostera",
+ "block.imcraftprof.molino": "Molino",
+ "item.imcraftprof.composta": "Composta",
+ "item.imcraftprof.mejora_motor_molino": "Motor para molino",
+ "item.imcraftprof.mejora_criba": "Criba",
+ "item.imcraftprof.mejora_muelas_labradas": "Muelas labradas"
 }

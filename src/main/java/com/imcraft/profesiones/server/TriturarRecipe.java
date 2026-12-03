@@ -27,7 +27,13 @@ public class TriturarRecipe extends CustomRecipe {
         return id != null && id.toString().equals("vehicle_restored:hammer");
     }
 
+    /** 5.10: un hueso a golpes da 1 de polvo de hueso (en el molino da 3). */
+    private static boolean hueso(ItemStack st) {
+        return st.is(net.minecraft.world.item.Items.BONE);
+    }
+
     private static int rinde(ItemStack st) {
+        if (hueso(st)) return 1;
         if (st.is(ModBlocks.ROCA_SALINA_RICA.get().asItem())) return 4;
         if (st.is(ModBlocks.ROCA_SALINA_MEDIA.get().asItem())) return 2;
         if (st.is(ModBlocks.ROCA_SALINA_POBRE.get().asItem())) return 1;
@@ -51,6 +57,7 @@ public class TriturarRecipe extends CustomRecipe {
     public ItemStack assemble(CraftingContainer inv, RegistryAccess access) {
         for (int i = 0; i < inv.getContainerSize(); i++) {
             int n = rinde(inv.getItem(i));
+            if (n > 0 && hueso(inv.getItem(i))) return new ItemStack(net.minecraft.world.item.Items.BONE_MEAL, 1);
             if (n > 0) return new ItemStack(ModItems.ROCA_SALINA_MOLIDA.get(), n);
         }
         return ItemStack.EMPTY;

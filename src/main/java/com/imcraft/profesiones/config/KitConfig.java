@@ -390,7 +390,12 @@ public final class KitConfig {
         public int composta_capacidad = 64;
         public int composta_minimo = 8;
         public int composta_ticks = 72000;
-        public int composta_puntos_abono = 4;
+        /** 5.10: puntos por cada composta según su calidad (pobre, normal, buena, excelente). */
+        public List<Integer> composta_puntos_calidad = new ArrayList<>(List.of(6, 5, 4, 3));
+        /** Días que dura la tierra abonada según la calidad. */
+        public List<Integer> composta_dias_tierra = new ArrayList<>(List.of(2, 4, 6, 8));
+        /** Probabilidad extra de crecer en cada tick al azar del cultivo en tierra abonada (vanilla ~0.08 bien regado). */
+        public List<Double> composta_crecer_extra = new ArrayList<>(List.of(0.02, 0.04, 0.06, 0.08));
         /** El compostador de vanilla no acepta nada (y su receta está desactivada). */
         public boolean composta_bloquear_vanilla = true;
         /** 5.8.1: botulismo al sellar sin baño María (sin agua o sin fuego cerca), además de la falla. */
@@ -484,7 +489,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 25;
+    public static final int AJUSTES_VERSION = 26;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -637,6 +642,12 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 26 && d.mesas_recetas != null) {
+            // 5.10.0: el molino se hace en el banco de carpintero
+            List<String> bc = d.mesas_recetas.computeIfAbsent("banco_carpintero", k -> new ArrayList<>());
+            if (!bc.contains("imcraftprof:molino")) bc.add(0, "imcraftprof:molino");
+            d.mesas_recetas.computeIfAbsent("molino", k -> new ArrayList<>());
         }
         if (v < 25 && d.mesas_recetas != null) {
             // 5.9.0: la compostera se hace en el banco de carpintero

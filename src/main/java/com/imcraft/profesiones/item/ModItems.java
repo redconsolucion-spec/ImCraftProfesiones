@@ -58,6 +58,8 @@ public final class ModItems {
     public static RegistryObject<Item> DUELA, CULATA, TENDON;
     public static RegistryObject<Item> COMIDA_PODRIDA, BASCULA, ROCA_SALINA_MOLIDA, BRUJULA_SAL;
     /** 5.8: enlatar. */
+    /** 5.10: composta (abono lento con calidad). */
+    public static RegistryObject<Item> COMPOSTA;
     public static RegistryObject<Item> FRASCO, LATA_VACIA, LATA_ABIERTA, ABRELATAS, FRASCO_LLENO, LATA_LLENA;
     /** 5.1: vara de caña y tela acolchada (forro de armadura). */
     public static RegistryObject<Item> VARA, ACOLCHADO;
@@ -142,6 +144,7 @@ public final class ModItems {
         BASCULA = ITEMS.register("bascula", () -> new BasculaItem(new Item.Properties().stacksTo(1)));
         ROCA_SALINA_MOLIDA = ITEMS.register("roca_salina_molida", () -> new Item(new Item.Properties()));
         BRUJULA_SAL = ITEMS.register("brujula_sal", () -> new BrujulaSalItem(new Item.Properties().durability(100)));
+        COMPOSTA = ITEMS.register("composta", () -> new CompostaItem(new Item.Properties()));
         FRASCO = ITEMS.register("frasco", () -> new Item(new Item.Properties().stacksTo(16)));
         LATA_VACIA = ITEMS.register("lata_vacia", () -> new Item(new Item.Properties()));
         LATA_ABIERTA = ITEMS.register("lata_abierta", () -> new Item(new Item.Properties()));

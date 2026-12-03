@@ -1,0 +1,44 @@
+{
+ "type": "minecraft:block",
+ "pools": [
+  {
+   "rolls": 1,
+   "entries": [
+    {
+     "type": "minecraft:item",
+     "name": "imcraftprof:molino",
+     "functions": [
+      {
+       "function": "minecraft:copy_nbt",
+       "source": "block_entity",
+       "ops": [
+        {
+         "source": "suciedad",
+         "target": "BlockEntityTag.suciedad",
+         "op": "replace"
+        },
+        {
+         "source": "desgaste",
+         "target": "BlockEntityTag.desgaste",
+         "op": "replace"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "conditions": [
+    {
+     "condition": "minecraft:survives_explosion"
+    },
+    {
+     "condition": "minecraft:block_state_property",
+     "block": "imcraftprof:molino",
+     "properties": {
+      "lado": "false"
+     }
+    }
+   ]
+  }
+ ]
+}

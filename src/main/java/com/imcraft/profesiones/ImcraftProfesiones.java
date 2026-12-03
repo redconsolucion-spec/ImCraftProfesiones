@@ -85,6 +85,7 @@ public class ImcraftProfesiones {
             event.accept(com.imcraft.profesiones.block.ModBlocks.SECADERO_ITEM);
             event.accept(com.imcraft.profesiones.block.ModBlocks.AHUMADOR_ITEM);
             event.accept(com.imcraft.profesiones.block.ModBlocks.COMPOSTERA_ITEM);
+            event.accept(ModItems.COMPOSTA);
             event.accept(ModItems.VARA);
             event.accept(ModItems.ACOLCHADO);
             event.accept(ModItems.MANGO_HUESO);

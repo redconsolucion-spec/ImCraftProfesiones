@@ -513,5 +513,10 @@
  "item.imcraftprof.molde_lata_metal": "Can mold (metal)",
  "item.imcraftprof.revista_conservas": "Magazine: Home canning",
  "item.imcraftprof.diy_conservas": "Do it yourself: Canning",
- "block.imcraftprof.compostera": "Compost bin"
+ "block.imcraftprof.compostera": "Compost bin",
+ "block.imcraftprof.molino": "Mill",
+ "item.imcraftprof.composta": "Compost",
+ "item.imcraftprof.mejora_motor_molino": "Mill motor",
+ "item.imcraftprof.mejora_criba": "Sieve",
+ "item.imcraftprof.mejora_muelas_labradas": "Dressed millstones"
 }

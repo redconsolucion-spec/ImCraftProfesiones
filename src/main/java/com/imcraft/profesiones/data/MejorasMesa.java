@@ -48,6 +48,10 @@ public final class MejorasMesa {
         m("taller_mecanico", 0, "gato_hidraulico", "Gato hidráulico", "−40 % desgaste", 1, 1, 1, 0.6, 0, List.of("espalda"), "");
         m("taller_mecanico", 1, "compresor", "Compresor", "−50 % fallas", 1, 0.5, 1, 1, 0, no, "");
         m("taller_mecanico", 2, "extintor", "Extintor", "−70 % accidentes", 0.3, 1, 1, 1, 0, no, "");
+        // 5.10: molino (el motor solo sirve con corriente)
+        m("molino", 0, "motor_molino", "Motor", "−70 % accidentes, 25 % de que rinda 1 más; necesita luz", 0.3, 1, 1, 1, 0.25, no, "motor");
+        m("molino", 1, "criba", "Criba", "−50 % fallas, −30 % suciedad", 1, 0.5, 0.7, 1, 0, no, "");
+        m("molino", 2, "muelas_labradas", "Muelas labradas", "−40 % desgaste, 10 % de que rinda 1 más", 1, 1, 1, 0.6, 0.1, no, "");
         m("cocina", 0, "campana_cocina", "Campana de cocina", "−40 % suciedad, sin humo", 1, 1, 0.6, 1, 0, List.of("pulmones"), "");
         m("cocina", 1, "extintor_cocina", "Extintor de cocina", "−70 % accidentes", 0.3, 1, 1, 1, 0, no, "");
         m("cocina", 2, "olla_expres", "Olla exprés", "20 % de que rinda 1 más", 1, 1, 1, 1, 0.2, no, "");

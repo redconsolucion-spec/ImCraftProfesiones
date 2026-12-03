@@ -1,0 +1,288 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "estado": "0"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_0",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "estado": "0",
+    "m0": "0"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_0_sin0",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_1",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "estado": "1",
+    "m0": "0"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_1_sin0",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_2",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "lado": "false",
+    "estado": "2",
+    "m0": "0"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_2_sin0",
+    "y": 0
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "estado": "0"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "estado": "0",
+    "m0": "0"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_0_sin0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "estado": "1",
+    "m0": "0"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_1_sin0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_2",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "lado": "false",
+    "estado": "2",
+    "m0": "0"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_2_sin0",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "estado": "0"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "estado": "0",
+    "m0": "0"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_0_sin0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "estado": "1",
+    "m0": "0"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_1_sin0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "lado": "false",
+    "estado": "2",
+    "m0": "0"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_2_sin0",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "estado": "0"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "estado": "0",
+    "m0": "0"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_0_sin0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "estado": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "estado": "1",
+    "m0": "0"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_1_sin0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "estado": "2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_2",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "lado": "false",
+    "estado": "2",
+    "m0": "0"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/mesa_trabajo_2_sin0",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "lado": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/mesas/vacio"
+   }
+  }
+ ]
+}

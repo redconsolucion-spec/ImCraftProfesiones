@@ -56,6 +56,12 @@ public final class MesaReglas {
         }
         if (taller != null) return null;
         if (!(stack.getItem() instanceof com.imcraft.profesiones.item.EnlatadoItem) && Enlatar.esAbrir(grid)) return null; // 5.8: abrir
+        if (MolerRecipe.esMoler(grid)) {
+            // 5.10: moler huesos y bloques de hueso solo en el molino
+            Mesas.Mesa mo = Mesas.get("molino");
+            String aqui = menu instanceof MesaMenu mm ? mm.mesa : "mesa_trabajo";
+            return menu instanceof InventoryMenu || !mo.id().equals(aqui) ? mo : null;
+        }
         if (aMano(stack)) return null;
         Mesas.Mesa necesaria = mesaPara(stack);
         // 5.1: poner forro o correas a la armadura es de costura; reajustar las correas, en cualquier lado
