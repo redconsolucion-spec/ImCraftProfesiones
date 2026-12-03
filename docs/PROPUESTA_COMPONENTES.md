@@ -6,8 +6,8 @@ Aprobada por el usuario (2-dic-2026). Lo ya hecho (4.21.0 a 4.21.4: componentes,
 
 ## Entregas (estado)
 - ~~1 componentes de metal~~ (4.21.0) · ~~2 tallado~~ (4.21.1) · ~~maestría y rareza~~ (4.21.2) · ~~ligado al alma~~ (4.21.3) · ~~humor de las ligadas~~ (4.21.4)
-- **Siguen:** temperamentos (§8b; plan en ESTADO §6) → Leyenda (§7) → ~~3 madera y piedra~~ (4.23.0 madera tallada, pedernal y recetas vanilla; 4.23.3 piedra labrada) → 4 modelos 3D (mangos, cabezas, herramientas armadas con override `imcraftprof:mango` 0 vanilla / 1 improvisado / 2 tallado / 3 forrado; ~90 modelos) → ~~5 armas nuevas (B)~~ (4.24.0) → ~~6 arcos, ballestas, flechas (C) y escudos (D)~~ (5.0.0) → ~~7 armaduras con forro y correas (E), caña, tijeras, encendedor (F)~~ (5.1.0) → 8 opcional: afilado y desarmar en el taller.
-- **Pendiente de la rareza:** legendario (solo obras bautizadas por una leyenda o temperamentos que despiertan: 3 propiedades mayores + 1 rasgo único), propiedades de arcos (tensión y precisión) y «menos cansancio» en armaduras. Componentes pendientes: mango de hueso (desgaste ×0.9, no se pudre), cuerda de fibra (de pasto o caña; amarre que a veces se zafa; ya contemplada en `Componentes.zafa`), cabeza de piedra labrada (+1 calidad frente al pedernal desbastado).
+- **Siguen:** temperamentos (§8b; plan en ESTADO §6) → Leyenda (§7) → ~~3 madera y piedra~~ (4.23.0 madera tallada, pedernal y recetas vanilla; 4.23.3 piedra labrada) → 4 modelos 3D (mangos, cabezas, herramientas armadas con override `imcraftprof:mango` 0 vanilla / 1 improvisado / 2 tallado / 3 forrado; ~90 modelos) → ~~5 armas nuevas (B)~~ (4.24.0) → ~~6 arcos, ballestas, flechas (C) y escudos (D)~~ (5.0.0) → ~~7 armaduras con forro y correas (E), caña, tijeras, encendedor (F)~~ (5.1.0) → ~~8 afilado y desarmar en el taller~~ (5.2.0).
+- **Pendiente de la rareza (todo hecho en 5.2.0; mango de hueso y cuerda de fibra también):** legendario (solo obras bautizadas por una leyenda o temperamentos que despiertan: 3 propiedades mayores + 1 rasgo único), propiedades de arcos (tensión y precisión) y «menos cansancio» en armaduras. Componentes pendientes: mango de hueso (desgaste ×0.9, no se pudre), cuerda de fibra (de pasto o caña; amarre que a veces se zafa; ya contemplada en `Componentes.zafa`), cabeza de piedra labrada (+1 calidad frente al pedernal desbastado).
 
 ## 1. Qué entra bajo esta lógica
 
@@ -51,7 +51,7 @@ Espada, hacha, pico, pala y azada de **madera, piedra, hierro, acero, oro y neth
   - Cuero: más durabilidad.
 - **Correas:** cuero, hilo o trapo. Si se aflojan, la pieza da menos armadura hasta reajustarlas.
 
-### F. Otras herramientas con mango — HECHO en 5.1.0 (caña, tijeras, encendedor; falta el opcional)
+### F. Otras herramientas con mango — HECHO en 5.1.0 (caña, tijeras, encendedor) y 5.2.0 (enmangar atizador, desarmador y cizalla)
 - **Caña de pescar:** vara tallada + hilo + anzuelo (pieza forjada chica). Afecta la rapidez de la picada y la durabilidad.
 - **Tijeras, encendedor (pedernal y acero), cuchillo de destazar:** piezas forjadas + mango.
 - **Opcional:** las herramientas propias del mod (atizador, desarmador, cizalla...) con mango tallado o improvisado. Bajo impacto; dejarlo al final.
@@ -61,7 +61,7 @@ Armas de fuego de TaCZ (tienen su propio sistema), tridente (no se fabrica) y ro
 
 ---
 
-## 3. Arreglar y desarmar (lo que le da vida)
+## 3. Arreglar y desarmar (lo que le da vida) — HECHO (re-amarrar y cambiar mango antes; desarmar y afilar en 5.2.0)
 - **Re-amarrar:** clic con el amarre en la mano y la herramienta en la otra; quita el «se zafó».
 - **Cambiar mango:** en el ensamble, herramienta + mango nuevo = misma hoja con mango nuevo (el viejo se pierde).
 - **Desarmar:** en la mesa de taller. Recuperas la hoja gastada (se puede refundir) y, si estaba bien, el mango.
@@ -101,7 +101,7 @@ Hoy las habilidades llegan al 10 y el diario (`JournalItem`) solo lo puede usar 
   - El nombre sale dorado: «Colmillo de Ceniza — obra de <leyenda>».
   - Esos objetos pueden ser **legendarios** (ver §8).
 
-## 8. Rareza: lo que falta (legendario por bautizo hecho en 4.22.2; falta solo «ligada al alma» como rasgo posible)
+## 8. Rareza: lo que falta — TODO HECHO (ligada al alma como rasgo del legendario, propiedades de arcos y «menos cansancio» en 5.2.0)
 - **Legendario** (dorado, ×50 de experiencia): obras bautizadas por una leyenda (§7) o temperamentos que despiertan (§8b). 3 propiedades mayores + 1 rasgo único: se repara sola muy despacio, prende fuego a los zombis, cura al matar, nunca se parte ni se zafa, visión nocturna en la mano (en vez de luz). Nombre propio dado por la leyenda; anuncio.
 - Ligada al alma como rasgo posible del legendario (las reglas de lo ligado ya existen en `Alma`).
 
