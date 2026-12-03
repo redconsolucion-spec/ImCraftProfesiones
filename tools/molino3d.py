@@ -109,11 +109,23 @@ def puesta_criba():
 
 
 def puesta_cuchilla():
-    """Cuchilla montada al costado, metida en la junta entre las dos muelas."""
-    return [C((12.6, 11.2, 6.8), (13.6, 12.8, 10.2), 'hierro'),                              # soporte
-            C((11.5, 11.86, 6.9), (15.9, 12.14, 10.1), 'hierro_filo'),                        # hoja (entra a la junta)
-            C((13.0, 12.8, 7.1), (13.4, 13.0, 7.5), 'laton'), C((13.0, 12.8, 9.5), (13.4, 13.0, 9.9), 'laton'),
-            C((13.6, 11.5, 8.2), (14.4, 11.85, 8.8), 'hierro')]                              # tornillo de ajuste
+    """Dos cuchillas raspadoras, una a cada lado: poste parado en la cubierta y hoja inclinada metida en la junta de las muelas;
+    raspan el hueso que se pega a las piedras (por eso rinde más)."""
+    c = []
+    for lado in (-1, 1):
+        px = 8 + lado * 6.6                                         # poste junto a la orilla de la muela
+        c += [C((px - 0.35, 10.0, 7.8), (px + 0.35, 15.0, 9.2), 'hierro'),
+              C((px - 0.8, 10.0, 7.4), (px + 0.8, 10.4, 9.6), 'hierro'),                     # pie atornillado
+              C((px - 0.6, 10.4, 7.6), (px - 0.2, 10.55, 8.0), 'laton'), C((px + 0.2, 10.4, 9.0), (px + 0.6, 10.55, 9.4), 'laton')]
+        # hoja: sale del poste hacia la muela, inclinada hacia abajo hasta la junta
+        x0, x1 = (px + 0.35, px + 4.1) if lado < 0 else (px - 4.1, px - 0.35)
+        org = (px, 13.4, 8.5)
+        ang = -22.5 if lado < 0 else 22.5
+        c += [C((x0, 13.25, 7.0), (x1, 13.55, 10.0), 'hierro', ('z', ang, org)),
+              C((x0 if lado > 0 else x1 - 0.5, 13.2, 7.0), (x0 + 0.5 if lado > 0 else x1, 13.6, 10.0), 'hierro_filo', ('z', ang, org))]
+        c += [C((px - 0.5, 13.0, 8.1), (px + 0.5, 13.8, 8.9), 'hierro')]                      # abrazadera
+    c += [C((1.0, 10.0, 7.6), (2.4, 10.1, 9.4), 'polvo_hueso'), C((13.6, 10.0, 7.6), (15.0, 10.1, 9.4), 'polvo_hueso')]   # raspaduras
+    return c
 
 
 def molino(estado=0, motor=False, criba=False, m2=None):
