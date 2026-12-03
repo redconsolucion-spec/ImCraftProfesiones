@@ -1,8 +1,8 @@
 # ImCraft: estado del proyecto (para continuar en un chat nuevo)
 
-Última actualización: 2-dic-2026 (21:20). Versión en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **4.23.2** (compila; falta probar en el juego, igual que 4.21.x, 4.20.x y 4.19.x).
+Última actualización: 2-dic-2026 (21:30). Versión en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **4.23.3** (compila; falta probar en el juego, igual que 4.21.x, 4.20.x y 4.19.x).
 
-> **Para Claude en el chat nuevo:** lee ESTADO completo (corto) y `CLAUDE.md`. El detalle de todo lo hecho (versiones 2.x a 4.23.2, rutas y generadores, pendientes viejos, datos técnicos) está en `docs/HISTORIAL.md`: **no lo leas entero**, búscalo con `grep -n` por versión o palabra clave (§3b = dónde está cada cosa en detalle; §4 = cada versión; §6b ciudades; §7 pendientes viejos; §8 datos técnicos). La serie 4.21 se diseña en `docs/PROPUESTA_COMPONENTES.md` (solo lo pendiente; la versión completa original está en `docs/archivo/`). Herramientas: `tools/LEEME.md`.
+> **Para Claude en el chat nuevo:** lee ESTADO completo (corto) y `CLAUDE.md`. El detalle de todo lo hecho (versiones 2.x a 4.23.3, rutas y generadores, pendientes viejos, datos técnicos) está en `docs/HISTORIAL.md`: **no lo leas entero**, búscalo con `grep -n` por versión o palabra clave (§3b = dónde está cada cosa en detalle; §4 = cada versión; §6b ciudades; §7 pendientes viejos; §8 datos técnicos). La serie 4.21 se diseña en `docs/PROPUESTA_COMPONENTES.md` (solo lo pendiente; la versión completa original está en `docs/archivo/`). Herramientas: `tools/LEEME.md`.
 
 ---
 
@@ -45,6 +45,7 @@
 ## 4. Lo hecho recientemente (resumen; cada versión completa en HISTORIAL §4)
 
 Todo compila; **nada de esto se ha probado en el juego**.
+- **4.23.3** **piedra labrada**: cabezas de piedra en la mesa de trabajo (pico + roca, pizarra o piedra negra; mismos acomodos), calidad de albañilería, una arriba del pedernal. Entrega 3 (madera y piedra) terminada.
 - **4.23.2** arreglo: los zombies pegados al auto ya le pegan a quien va adentro (primero rompen refuerzo de ventanas o vidrio); antes no alcanzaban por lo ancho del auto.
 - **4.23.1** arreglo: agachado + clic a un auto con refuerzo, desarmador, soplete, manguera o vidrio en la mano ya no lo recoge (Vehicle Restored); el clic va a los refuerzos.
 - **4.23.0** **cabezas de madera y pedernal**: cabezas talladas (banco de carpintero: hacha + tablones; el acomodo da la forma) y de pedernal (a mano); se ensamblan con palos o mango (+ amarre) en la mesa de trabajo y salen herramientas de madera/piedra con calidad y componentes. Recetas vanilla de madera y piedra desactivadas.
@@ -71,7 +72,7 @@ Fases A (plano) y B (calles, caminos, ríos, lagos, reparto por lote, `CiudadPla
 1. **Pruebas en el juego (el usuario).** Lo más importante: hay mucho sin probar y los errores se acumulan. Orden: 4.21.x (ensamble, mangos, rareza, ligadas, temperamentos: `/give` no sirve, hay que fabricar épicas) → 4.20.x (colocables, modelos 3D) → 4.19.x (energía, fragua, carreteras) → lo viejo marcado «falta probar» (HISTORIAL §7, ciudades 4.0 A/B y 4.1-4.18). Ajustar lo que pida.
 2. **Temperamentos de las épicas: los 10 hechos (4.21.5-4.21.8)**, falta probarlos y afinar números (varios los puse yo: ver HISTORIAL §4 de cada versión). Nombres editables en `nombres_rareza.json`.
 3. **Leyenda: hecha (4.22.0-4.22.2)**; falta probarla. Opcionales: bautizar también en el yunque; «ligada al alma» como rasgo posible del legendario (§8). Números míos para afinar: 3 bautizos por reinado, sin libro hacia el 11, mensajes de discípulo/sucesor.
-4. **Madera y piedra** (entrega 3): hecha la 4.23.0 (madera y pedernal). Sigue **4.23.3: piedra labrada**: `cabeza_piedra_<forma>` en la mesa de trabajo con pico (se gasta 1) + piedra (`ItemTags.STONE_TOOL_MATERIALS`: roca, pizarra, piedra negra), mismos acomodos (`CabezaRecipe.forma`), calidad de albañilería (categoría «Piedra labrada»), una arriba del pedernal; sale `stone_*` con hoja `piedra`. Agregar «piedra» a `ModItems.CABEZAS`, migración de mesas (v19) y nombres/modelos.
+4. **Madera y piedra** (entrega 3): **hecha** (4.23.0 y 4.23.3); falta probarla.
 5. **Modelos 3D** de mangos, cabezas y herramientas según su mango (entrega 4; solo cuando el usuario los pida).
 6. **Armas nuevas** (garrote, lanza, machete, cuchillo, mazo), luego **arcos, ballestas, flechas y escudos**, luego **armaduras con forro y correas** y caña/tijeras/encendedor (entregas 5-7). Opcional: afilado y desarmar en el taller.
 7. **Ciudades propias:** fases C (reparto por tipo, emblemáticos, estadios, casas especiales, letreros), D (carreteras con retén y aeropuerto) y E (quitar Lost Cities).
