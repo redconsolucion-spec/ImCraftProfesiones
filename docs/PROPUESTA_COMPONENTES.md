@@ -6,7 +6,7 @@ Aprobada por el usuario (2-dic-2026). Lo ya hecho (4.21.0 a 4.21.4: componentes,
 
 ## Entregas (estado)
 - ~~1 componentes de metal~~ (4.21.0) · ~~2 tallado~~ (4.21.1) · ~~maestría y rareza~~ (4.21.2) · ~~ligado al alma~~ (4.21.3) · ~~humor de las ligadas~~ (4.21.4)
-- **Siguen:** temperamentos (§8b; plan en ESTADO §6) → Leyenda (§7) → ~~3 madera y piedra~~ (4.23.0 madera tallada, pedernal y recetas vanilla; 4.23.3 piedra labrada) → 4 modelos 3D (mangos, cabezas, herramientas armadas con override `imcraftprof:mango` 0 vanilla / 1 improvisado / 2 tallado / 3 forrado; ~90 modelos) → ~~5 armas nuevas (B)~~ (4.24.0) → ~~6 arcos, ballestas, flechas (C) y escudos (D)~~ (5.0.0) → 7 armaduras con forro y correas (E), caña, tijeras, encendedor (F) → 8 opcional: afilado y desarmar en el taller.
+- **Siguen:** temperamentos (§8b; plan en ESTADO §6) → Leyenda (§7) → ~~3 madera y piedra~~ (4.23.0 madera tallada, pedernal y recetas vanilla; 4.23.3 piedra labrada) → 4 modelos 3D (mangos, cabezas, herramientas armadas con override `imcraftprof:mango` 0 vanilla / 1 improvisado / 2 tallado / 3 forrado; ~90 modelos) → ~~5 armas nuevas (B)~~ (4.24.0) → ~~6 arcos, ballestas, flechas (C) y escudos (D)~~ (5.0.0) → ~~7 armaduras con forro y correas (E), caña, tijeras, encendedor (F)~~ (5.1.0) → 8 opcional: afilado y desarmar en el taller.
 - **Pendiente de la rareza:** legendario (solo obras bautizadas por una leyenda o temperamentos que despiertan: 3 propiedades mayores + 1 rasgo único), propiedades de arcos (tensión y precisión) y «menos cansancio» en armaduras. Componentes pendientes: mango de hueso (desgaste ×0.9, no se pudre), cuerda de fibra (de pasto o caña; amarre que a veces se zafa; ya contemplada en `Componentes.zafa`), cabeza de piedra labrada (+1 calidad frente al pedernal desbastado).
 
 ## 1. Qué entra bajo esta lógica
@@ -43,7 +43,7 @@ Espada, hacha, pico, pala y azada de **madera, piedra, hierro, acero, oro y neth
 - Tablas talladas + borde o refuerzo (placa forjada) + correa (cuero o trapo).
 - Efecto: durabilidad al bloquear y tiempo para volver a cubrirse tras un hachazo.
 
-### E. Armaduras (ya tienen calidad por placas)
+### E. Armaduras (ya tienen calidad por placas) — HECHO en 5.1.0
 - **Placas:** calidad promedio, como hoy.
 - **Forro** (nuevo, de Costura): sin forro, tela acolchada, lana o cuero.
   - Sin forro: menos dureza y cansa más.
@@ -51,7 +51,7 @@ Espada, hacha, pico, pala y azada de **madera, piedra, hierro, acero, oro y neth
   - Cuero: más durabilidad.
 - **Correas:** cuero, hilo o trapo. Si se aflojan, la pieza da menos armadura hasta reajustarlas.
 
-### F. Otras herramientas con mango
+### F. Otras herramientas con mango — HECHO en 5.1.0 (caña, tijeras, encendedor; falta el opcional)
 - **Caña de pescar:** vara tallada + hilo + anzuelo (pieza forjada chica). Afecta la rapidez de la picada y la durabilidad.
 - **Tijeras, encendedor (pedernal y acero), cuchillo de destazar:** piezas forjadas + mango.
 - **Opcional:** las herramientas propias del mod (atizador, desarmador, cizalla...) con mango tallado o improvisado. Bajo impacto; dejarlo al final.
