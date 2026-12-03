@@ -464,10 +464,19 @@ public final class RefuerzosAuto {
                     gastar(auto, "extra", 1);
                     extra = pieza(auto, "extra");
                 }
-                if (z.getTarget() != null && z.getTarget().getVehicle() == auto) {
+                // 4.23.2: si no trae a nadie, se le antoja quien va adentro (si lo ve)
+                if (z.getTarget() == null && z.hasLineOfSight(chofer) && !chofer.isCreative() && !chofer.isSpectator()) z.setTarget(chofer);
+                LivingEntity obj = z.getTarget();
+                if (obj != null && obj.getVehicle() == auto) {
                     lvl.playSound(null, auto.blockPosition(), SoundEvents.ZOMBIE_ATTACK_IRON_DOOR, SoundSource.HOSTILE, 0.6F, 1F);
                     if (pieza(auto, "costados") != null) gastar(auto, "costados", 1);
                     else Autos.danar(auto, 1F);
+                    // El auto es ancho y el que va sentado queda fuera de su alcance: el golpe se lo damos aquí.
+                    // Pasa por onAttack: primero las ventanas (refuerzo o vidrio) y luego a quien va adentro.
+                    if (obj.isAlive() && !(obj instanceof Player pl && (pl.isCreative() || pl.isSpectator()))) {
+                        z.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
+                        z.doHurtTarget(obj);
+                    }
                 }
             }
         }
