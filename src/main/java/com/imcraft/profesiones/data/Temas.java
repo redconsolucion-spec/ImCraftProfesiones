@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class Temas {
 
-    public static final int VERSION = 10;
+    public static final int VERSION = 11;
 
     public static class Tema {
         public String nombre;
@@ -99,7 +99,8 @@ public final class Temas {
         c.put("municion", new Categoria("Recarga de munición", "armas", "tacz:ammo*", "*:*bullet*", "*:*shell*", "*:*cartridge*"));
         c.put("armas_fuego", new Categoria("Armas de fuego", "armas", "tacz:*", "marbledsarsenal:*"));
         c.put("tallado", new Categoria("Tallado", "carpinteria", "imcraftprof:mango_*", "imcraftprof:cabeza_madera_*", "imcraftprof:garrote",
-                "imcraftprof:lanza_madera", "imcraftprof:lanza_pedernal", "imcraftprof:duela", "imcraftprof:culata"));
+                "imcraftprof:lanza_madera", "imcraftprof:lanza_pedernal", "imcraftprof:duela", "imcraftprof:culata",
+                "imcraftprof:vara"));
         c.put("muebles", new Categoria("Muebles sencillos", "carpinteria", "*:*chair*", "*:*table*", "*:*stool*", "*:*bench*", "*:*shelf*",
                 "*:*drawer*", "*:*cabinet*", "*:*desk*", "*:*sofa*", "*:*couch*", "*:*bed", "*:*_bed_*", "*:*wardrobe*", "*:*nightstand*"));
         c.put("puertas", new Categoria("Puertas, cercas y ventanas", "carpinteria", "*:*door*", "*:*window*", "*:*shutter*", "*:*gate*",
@@ -108,7 +109,8 @@ public final class Temas {
         c.put("escaleras", new Categoria("Escaleras y losas", "carpinteria", "*:*stairs*", "*:*slab*", "*:*ladder*", "*:*scaffolding*"));
         c.put("cajas", new Categoria("Cajas y barriles", "carpinteria", "*:*chest", "*:*barrel*", "*:*crate*"));
         c.put("cuero", new Categoria("Cosas de cuero", "costura", "*:*leather*", "minecraft:saddle", "minecraft:bundle"));
-        c.put("telas", new Categoria("Telas, alfombras y cortinas", "costura", "*:*wool*", "*:*carpet*", "*:*banner*", "*:*curtain*"));
+        c.put("telas", new Categoria("Telas, alfombras y cortinas", "costura", "*:*wool*", "*:*carpet*", "*:*banner*", "*:*curtain*",
+                "imcraftprof:acolchado"));
         c.put("pesca", new Categoria("Cañas y trampas", "pesca_caza", "minecraft:fishing_rod", "*:*trap*", "*:*net"));
         c.put("arcos", new Categoria("Arcos y flechas", "pesca_caza", "minecraft:bow", "minecraft:crossbow", "*:*arrow*"));
         c.put("pan", new Categoria("Pan y repostería", "cocina", "minecraft:bread", "minecraft:cake", "minecraft:cookie", "minecraft:pumpkin_pie"));

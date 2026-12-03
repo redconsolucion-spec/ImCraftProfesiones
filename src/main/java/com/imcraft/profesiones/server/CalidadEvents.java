@@ -58,6 +58,7 @@ public final class CalidadEvents {
         }
         Componentes.descripcion(st, todo);
         Tiro.descripcion(st, todo);
+        Armaduras.descripcion(st, todo);
         todo.addAll(abajo);
         if (todo.isEmpty()) return;
         var tip = e.getToolTip();

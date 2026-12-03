@@ -87,6 +87,10 @@ public final class Fragua {
         FORMAS.put("cuchillo", 100);
         FORMAS.put("mazo", 400);
         FORMAS.put("punta", 100);
+        // 5.1: caña, tijeras y encendedor
+        FORMAS.put("anzuelo", 50);
+        FORMAS.put("tijera", 100);
+        FORMAS.put("chispero", 50);
     }
 
     /** Formas que salen como pieza al rojo vivo (se templan y van al yunque), con cuántas salen. */
@@ -99,6 +103,9 @@ public final class Fragua {
         PIEZA.put("tubo", 1);
         PIEZA.put("pua", 4);
         for (String f : List.of("machete", "cuchillo", "mazo", "punta")) PIEZA.put(f, 1);
+        PIEZA.put("anzuelo", 4);
+        PIEZA.put("tijera", 2);
+        PIEZA.put("chispero", 2);
     }
 
     /** Formas que salen como objeto ya listo: id (o "" = depende del metal) y cantidad. */
@@ -122,7 +129,8 @@ public final class Fragua {
             Map.entry("clavos", "clavos"), Map.entry("remaches", "remaches"), Map.entry("varilla_delgada", "varilla delgada"),
             Map.entry("pepitas", "pepitas"), Map.entry("varilla", "varilla"), Map.entry("tubo", "tubo"),
             Map.entry("eslabones", "cadena"), Map.entry("pua", "púa"), Map.entry("machete", "hoja de machete"),
-            Map.entry("cuchillo", "hoja de cuchillo"), Map.entry("mazo", "cabeza de mazo"), Map.entry("punta", "punta de lanza"));
+            Map.entry("cuchillo", "hoja de cuchillo"), Map.entry("mazo", "cabeza de mazo"), Map.entry("punta", "punta de lanza"),
+            Map.entry("anzuelo", "anzuelo"), Map.entry("tijera", "hoja de tijera"), Map.entry("chispero", "eslabón de chispa"));
 
     /** Lingote que sale de cada metal. */
     public static final Map<String, String> LINGOTE = Map.of("hierro", "minecraft:iron_ingot", "acero", "mcore:steel_ingot",

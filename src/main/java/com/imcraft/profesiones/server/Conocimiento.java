@@ -243,6 +243,11 @@ public final class Conocimiento {
         ItemStack hecho = event.getCrafting();
         if (hecho.isEmpty()) return;
         if (EnsambleRecipe.esCambioMango(event.getInventory())) return;
+        if (Armaduras.aplica(hecho)) { // 5.1: forro, correas o reajuste no es fabricar
+            List<ItemStack> grid = new ArrayList<>();
+            for (int i = 0; i < event.getInventory().getContainerSize(); i++) grid.add(event.getInventory().getItem(i));
+            if (ArmaduraRecipe.esAjuste(grid)) return;
+        }
         String tema = Temas.de(hecho);
         Temas.Tema t = Temas.tema(tema);
         double f = falla(p, hecho);

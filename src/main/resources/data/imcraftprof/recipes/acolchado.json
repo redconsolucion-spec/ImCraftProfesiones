@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "imcraftprof:trapo"
+  },
+  {
+   "item": "imcraftprof:trapo"
+  },
+  {
+   "tag": "minecraft:wool"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:acolchado"
+ }
+}

@@ -17,6 +17,10 @@ FORMAS = {
     "cuchillo": ("espada", ["C", "S"], "Hoja de cuchillo", "Knife blade"),
     "mazo": ("hacha", ["CCC", "CCC", " S "], "Cabeza de mazo", "Maul head"),
     "punta": ("pua", [" C ", "CSC"], "Punta de lanza", "Spearhead"),
+    # 5.1
+    "anzuelo": ("pua", ["C ", "CS"], "Anzuelo", "Fish hook"),
+    "tijera": ("espada", ["C C", " S "], "Hoja de tijera", "Shear blade"),
+    "chispero": ("placa", ["SC"], "Eslabón de chispa", "Fire steel"),
 }
 
 # arma: (textura vanilla del ícono provisional por prefijo, nombre es, género, nombre en)
@@ -84,7 +88,15 @@ def main():
                     "item.imcraftprof.tendon": "Tendón"})
     lang_en.update({"item.imcraftprof.duela": "Carved bow stave", "item.imcraftprof.culata": "Carved crossbow stock",
                     "item.imcraftprof.tendon": "Sinew"})
-    for receta in ("bow", "crossbow", "arrow", "shield"):
+    # 5.1: vara de caña, tela acolchada y recetas vanilla desactivadas (las hace UtilRecipe)
+    for nombre, tex in (("vara", "fishing_rod"), ("acolchado", "paper")):
+        escribir(f"{MOD}/models/item/{nombre}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/" + tex}})
+    lang_es.update({"item.imcraftprof.vara": "Vara de caña tallada", "item.imcraftprof.acolchado": "Tela acolchada"})
+    lang_en.update({"item.imcraftprof.vara": "Carved rod pole", "item.imcraftprof.acolchado": "Padded cloth"})
+    escribir(f"{REC}/acolchado.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
+             "ingredients": [{"item": "imcraftprof:trapo"}, {"item": "imcraftprof:trapo"}, {"tag": "minecraft:wool"}],
+             "result": {"item": "imcraftprof:acolchado"}})
+    for receta in ("bow", "crossbow", "arrow", "shield", "fishing_rod", "shears", "flint_and_steel"):
         escribir(f"{RES}/data/minecraft/recipes/{receta}.json", {
             "conditions": [{"type": "forge:false"}], "type": "minecraft:crafting_shapeless",
             "ingredients": [{"item": "minecraft:stick"}], "result": {"item": "minecraft:" + receta}})

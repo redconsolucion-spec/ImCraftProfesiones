@@ -36,6 +36,9 @@ import java.util.UUID;
  * - Ballesta {tipo ballesta, madera, cal, metal, calArco, cuerda}: la tensión sale del metal del arco.
  * - Flecha {tipo flecha, punta, metal, astil, plumas}: daño, desvío y probabilidad de recuperarla (al recogerla conserva todo).
  * - Escudo {tipo escudo, madera, cal, refuerzo, correa}: desgaste al bloquear y tiempo para volver a cubrirse tras un hachazo.
+ * 5.1 (PROPUESTA §1F, los arma {@link UtilRecipe}):
+ * - Caña {tipo cana, madera, cal, metal, calAnzuelo}: picada más rápida (como Atracción) y desgaste.
+ * - Tijeras {tipo tijeras, metal, cal} y encendedor {tipo encendedor, metal, cal}: desgaste; el encendedor a veces no prende.
  */
 @Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID)
 public final class Tiro {
@@ -49,6 +52,10 @@ public final class Tiro {
     /** Metales del arco de la ballesta (varilla forjada). */
     public static final Map<String, Double> TENSION_METAL = Map.of("cobre", 1.0, "hierro", 1.1, "acero", 1.25, "oro", 0.9, "netherita", 1.35);
     private static final Map<String, Double> DESGASTE_METAL = Map.of("cobre", 0.8, "hierro", 0.7, "acero", 0.6, "oro", 1.0, "netherita", 0.5);
+    /** Tijeras y encendedor: desgaste por metal. */
+    private static final Map<String, Double> DESGASTE_HERR = Map.of("cobre", 1.3, "hierro", 1.0, "acero", 0.7, "oro", 1.5, "netherita", 0.5);
+    /** Encendedor: probabilidad de no prender por metal (−5 % por nivel de calidad arriba de normal). */
+    private static final Map<String, Double> FALLA_CHISPA = Map.of("cobre", 0.35, "hierro", 0.2, "acero", 0.05, "oro", 0.45, "netherita", 0.0);
     private static final Map<String, Double> CUBRIRSE_METAL = Map.of("cobre", 0.85, "hierro", 0.8, "acero", 0.7, "oro", 0.9, "netherita", 0.6);
     /** Daño extra de la punta forjada por metal (la flecha vanilla hace 2). */
     private static final Map<String, Double> PUNTA_METAL = Map.of("cobre", 0.5, "hierro", 1.0, "acero", 1.5, "oro", 0.5, "netherita", 2.0);
@@ -94,6 +101,9 @@ public final class Tiro {
                     .getOrDefault(t.getString("metal"), 1.0);
             case "escudo" -> Componentes.madera(t.getString("madera")).desg() * calF
                     * DESGASTE_METAL.getOrDefault(t.getString("refuerzo"), 1.0) * ("trapo".equals(t.getString("correa")) ? 1.15 : 1);
+            case "cana" -> Componentes.madera(t.getString("madera")).desg() * calF
+                    * Map.of("acero", 0.85, "netherita", 0.75).getOrDefault(t.getString("metal"), 1.0);
+            case "tijeras", "encendedor" -> calF * DESGASTE_HERR.getOrDefault(t.getString("metal"), 1.0);
             default -> 1;
         };
     }
@@ -102,6 +112,24 @@ public final class Tiro {
     public static double cubrirse(CompoundTag t) {
         return CUBRIRSE_METAL.getOrDefault(t.getString("refuerzo"), 1.0) * (1 - (cal(t, "cal") - 2) * 0.05)
                 * ("trapo".equals(t.getString("correa")) ? 1.1 : 1);
+    }
+
+    /** Caña: niveles de Atracción extra (anzuelo de acero, oro o netherita +1; vara buena o mejor +1; defectuosa −1). */
+    public static int picada(ItemStack st) {
+        CompoundTag t = datos(st);
+        if (t == null || !"cana".equals(t.getString("tipo"))) return 0;
+        int b = switch (t.getString("metal")) {
+            case "acero", "oro", "netherita" -> 1;
+            default -> 0;
+        };
+        int c = cal(t, "cal");
+        if (c >= 3) b++;
+        else if (c == 0) b--;
+        return b;
+    }
+
+    public static double fallaChispa(CompoundTag t) {
+        return Math.max(0, FALLA_CHISPA.getOrDefault(t.getString("metal"), 0.2) - (cal(t, "cal") - 2) * 0.05);
     }
 
     public static double danoFlecha(CompoundTag t) {
@@ -164,6 +192,18 @@ public final class Tiro {
                 linea(out, "Tablas de " + nombreMadera(t) + (ref.isEmpty() ? ", sin borde" : ", borde de " + metal(ref)) + ", correa de "
                         + ("trapo".equals(t.getString("correa")) ? "trapo" : "cuero"));
                 linea(out, "Tras un hachazo te cubres en " + String.format("%.1f", 5 * cubrirse(t)) + " s");
+            }
+            case "cana" -> {
+                linea(out, "Vara de " + nombreMadera(t) + " (" + Fragua.CALIDAD[cal(t, "cal")] + "), anzuelo de " + metal(t.getString("metal"))
+                        + " (" + Fragua.CALIDAD[cal(t, "calAnzuelo")] + ")");
+                int p = picada(st);
+                if (p != 0) linea(out, "Picada " + (p > 0 ? "más rápida (+" + p + ")" : "más lenta (" + p + ")"));
+            }
+            case "tijeras" -> linea(out, "Hojas de " + metal(t.getString("metal")) + " (" + Fragua.CALIDAD[cal(t, "cal")] + ")");
+            case "encendedor" -> {
+                linea(out, "Eslabón de " + metal(t.getString("metal")) + " (" + Fragua.CALIDAD[cal(t, "cal")] + ")");
+                double f = fallaChispa(t);
+                linea(out, f <= 0 ? "Siempre prende" : "No prende " + Math.round(f * 100) + " % de las veces");
             }
             default -> {
                 return;
@@ -236,6 +276,21 @@ public final class Tiro {
             return l.isEmpty() ? ItemStack.EMPTY : ItemStack.of(l.getCompound(0));
         }
         return p.getProjectile(arma);
+    }
+
+    /** Encendedor: a veces solo saca chispas. */
+    @SubscribeEvent
+    public static void onEncender(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock e) {
+        ItemStack st = e.getItemStack();
+        if (e.getLevel().isClientSide() || !st.is(Items.FLINT_AND_STEEL)) return;
+        CompoundTag t = datos(st);
+        if (t == null || !"encendedor".equals(t.getString("tipo"))) return;
+        if (e.getLevel().getRandom().nextDouble() >= fallaChispa(t)) return;
+        e.setCanceled(true);
+        e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+        e.getLevel().playSound(null, e.getPos(), net.minecraft.sounds.SoundEvents.FLINTANDSTEEL_USE, net.minecraft.sounds.SoundSource.BLOCKS,
+                0.6F, 0.6F + e.getLevel().getRandom().nextFloat() * 0.3F);
+        st.hurtAndBreak(1, e.getEntity(), pl -> pl.broadcastBreakEvent(e.getHand()));
     }
 
     private static final Set<UUID> AJUSTADO = new HashSet<>();

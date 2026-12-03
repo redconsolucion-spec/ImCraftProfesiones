@@ -175,7 +175,7 @@ public final class Componentes {
     public static int ajustarDesgaste(ItemStack st, int cantidad) {
         if (cantidad <= 0) return cantidad;
         CompoundTag c = datos(st);
-        double m = (c == null ? Tiro.desgaste(st) : desgaste(c)) * Rareza.desgaste(st); // 5.0: arcos, ballestas y escudos
+        double m = (c == null ? Tiro.desgaste(st) * Armaduras.desgaste(st) : desgaste(c)) * Rareza.desgaste(st); // 5.0: arcos, ballestas y escudos
         if (m == 1.0) return cantidad;
         double v = cantidad * m;
         int n = (int) Math.floor(v);

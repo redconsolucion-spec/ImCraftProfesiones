@@ -477,5 +477,16 @@
  "item.imcraftprof.garrote": "Club",
  "item.imcraftprof.duela": "Carved bow stave",
  "item.imcraftprof.culata": "Carved crossbow stock",
- "item.imcraftprof.tendon": "Sinew"
+ "item.imcraftprof.tendon": "Sinew",
+ "item.imcraftprof.pieza_anzuelo": "Fish hook",
+ "item.imcraftprof.molde_anzuelo_barro": "Fish hook mold (clay)",
+ "item.imcraftprof.molde_anzuelo_metal": "Fish hook mold (metal)",
+ "item.imcraftprof.pieza_tijera": "Shear blade",
+ "item.imcraftprof.molde_tijera_barro": "Shear blade mold (clay)",
+ "item.imcraftprof.molde_tijera_metal": "Shear blade mold (metal)",
+ "item.imcraftprof.pieza_chispero": "Fire steel",
+ "item.imcraftprof.molde_chispero_barro": "Fire steel mold (clay)",
+ "item.imcraftprof.molde_chispero_metal": "Fire steel mold (metal)",
+ "item.imcraftprof.vara": "Carved rod pole",
+ "item.imcraftprof.acolchado": "Padded cloth"
 }

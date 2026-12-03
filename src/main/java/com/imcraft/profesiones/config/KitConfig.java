@@ -378,7 +378,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 20;
+    public static final int AJUSTES_VERSION = 21;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -531,6 +531,13 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 21 && d.mesas_recetas != null) {
+            // 5.1.0: vara de caña en el banco de carpintero; tela acolchada en costura
+            List<String> bc = d.mesas_recetas.computeIfAbsent("banco_carpintero", k -> new ArrayList<>());
+            if (!bc.contains("imcraftprof:vara")) bc.add("imcraftprof:vara");
+            List<String> co = d.mesas_recetas.computeIfAbsent("costura", k -> new ArrayList<>());
+            if (!co.contains("imcraftprof:acolchado")) co.add("imcraftprof:acolchado");
         }
         if (v < 20 && d.mesas_recetas != null) {
             // 5.0.0: duela de arco y culata de ballesta se tallan en el banco de carpintero

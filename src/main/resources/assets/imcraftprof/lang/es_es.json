@@ -477,5 +477,16 @@
  "item.imcraftprof.garrote": "Garrote",
  "item.imcraftprof.duela": "Duela de arco tallada",
  "item.imcraftprof.culata": "Culata de ballesta tallada",
- "item.imcraftprof.tendon": "Tendón"
+ "item.imcraftprof.tendon": "Tendón",
+ "item.imcraftprof.pieza_anzuelo": "Anzuelo",
+ "item.imcraftprof.molde_anzuelo_barro": "Molde de anzuelo (barro)",
+ "item.imcraftprof.molde_anzuelo_metal": "Molde de anzuelo (metal)",
+ "item.imcraftprof.pieza_tijera": "Hoja de tijera",
+ "item.imcraftprof.molde_tijera_barro": "Molde de hoja de tijera (barro)",
+ "item.imcraftprof.molde_tijera_metal": "Molde de hoja de tijera (metal)",
+ "item.imcraftprof.pieza_chispero": "Eslabón de chispa",
+ "item.imcraftprof.molde_chispero_barro": "Molde de eslabón de chispa (barro)",
+ "item.imcraftprof.molde_chispero_metal": "Molde de eslabón de chispa (metal)",
+ "item.imcraftprof.vara": "Vara de caña tallada",
+ "item.imcraftprof.acolchado": "Tela acolchada"
 }

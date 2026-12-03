@@ -13,7 +13,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.List;
 
 /**
- * Piezas talladas para armas de tiro (5.0): duela de arco y culata de ballesta. Mismo NBT que el mango
+ * Piezas talladas (5.0): duela de arco, culata de ballesta y (5.1) vara de caña. Mismo NBT que el mango
  * ({@link MangoItem#TAG} {madera, cal}); la calidad se pone al tallarla según carpintería.
  */
 public class TallaItem extends Item {
@@ -27,7 +27,11 @@ public class TallaItem extends Item {
 
     @Override
     public Component getName(ItemStack st) {
-        String base = tipo.equals("culata") ? "Culata de ballesta tallada" : "Duela de arco tallada";
+        String base = switch (tipo) {
+            case "culata" -> "Culata de ballesta tallada";
+            case "vara" -> "Vara de caña tallada";
+            default -> "Duela de arco tallada";
+        };
         return Component.literal(base + " de " + Componentes.madera(MangoItem.madera(st)).nombre());
     }
 
@@ -35,8 +39,10 @@ public class TallaItem extends Item {
     public void appendHoverText(ItemStack st, @Nullable Level level, List<Component> tip, TooltipFlag flag) {
         int c = MangoItem.calidad(st);
         if (c >= 0) tip.add(Component.literal("Calidad: " + Fragua.CALIDAD[c]).withStyle(s -> s.withColor(Fragua.COLOR_CALIDAD[c])));
-        tip.add(Component.literal(tipo.equals("culata")
-                ? "Ballesta: culata + varilla forjada (arco) + placa (mecanismo) + hilo o tendón."
-                : "Arco: duela + hilo o tendón. La madera cambia la tensión.").withStyle(ChatFormatting.DARK_GRAY));
+        tip.add(Component.literal(switch (tipo) {
+            case "culata" -> "Ballesta: culata + varilla forjada (arco) + placa (mecanismo) + hilo o tendón.";
+            case "vara" -> "Caña: vara + hilo + anzuelo forjado.";
+            default -> "Arco: duela + hilo o tendón. La madera cambia la tensión.";
+        }).withStyle(ChatFormatting.DARK_GRAY));
     }
 }

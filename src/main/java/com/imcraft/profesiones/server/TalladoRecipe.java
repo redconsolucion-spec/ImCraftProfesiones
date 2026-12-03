@@ -22,7 +22,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  *  - hacha + 2 troncos de la misma madera = 1 mango largo;
  *  - mango corto + cuero = mango forrado (conserva madera y calidad);
  *  - 4.24: hacha + mango largo = lanza de madera (estaca afilada; la calidad es la del mango).
- *  - 5.0: hacha + 1 tronco + 1 palo = duela de arco; hacha + 1 tronco + 2 palos = culata de ballesta.
+ *  - 5.0: hacha + 1 tronco + 1 palo = duela de arco; hacha + 1 tronco + 2 palos = culata de ballesta;
+ *  - 5.1: hacha + 1 tronco + 3 palos = vara de caña.
  * En vez del hacha sirve el cuchillo (4.24). El hacha o el cuchillo se gastan 1. La calidad la pone Componentes al fabricarlo (habilidad de carpintería).
  */
 public class TalladoRecipe extends CustomRecipe {
@@ -87,9 +88,9 @@ public class TalladoRecipe extends CustomRecipe {
             }
         }
         if (palos > 0) {
-            // 5.0: duela (1 palo) o culata (2 palos)
-            if (hacha.isEmpty() || !mango.isEmpty() || cueros > 0 || troncos != 1 || palos > 2) return ItemStack.EMPTY;
-            ItemStack out = new ItemStack(palos == 1 ? ModItems.DUELA.get() : ModItems.CULATA.get());
+            // 5.0: duela (1 palo) o culata (2 palos); 5.1: vara de caña (3 palos)
+            if (hacha.isEmpty() || !mango.isEmpty() || cueros > 0 || troncos != 1 || palos > 3) return ItemStack.EMPTY;
+            ItemStack out = new ItemStack(palos == 1 ? ModItems.DUELA.get() : palos == 2 ? ModItems.CULATA.get() : ModItems.VARA.get());
             MangoItem.poner(out, madera, -1);
             return out;
         }

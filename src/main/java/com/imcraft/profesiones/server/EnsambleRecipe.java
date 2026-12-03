@@ -40,6 +40,10 @@ public class EnsambleRecipe extends CustomRecipe {
             SERIALIZERS.register("cabeza", () -> new SimpleCraftingRecipeSerializer<>(CabezaRecipe::new));
     public static final RegistryObject<RecipeSerializer<TiroRecipe>> TIRO =
             SERIALIZERS.register("tiro", () -> new SimpleCraftingRecipeSerializer<>(TiroRecipe::new));
+    public static final RegistryObject<RecipeSerializer<ArmaduraRecipe>> ARMADURA =
+            SERIALIZERS.register("armadura", () -> new SimpleCraftingRecipeSerializer<>(ArmaduraRecipe::new));
+    public static final RegistryObject<RecipeSerializer<UtilRecipe>> UTIL =
+            SERIALIZERS.register("util", () -> new SimpleCraftingRecipeSerializer<>(UtilRecipe::new));
 
     public static final String CALIDAD = "imcraft_calidad";
 
@@ -460,6 +464,7 @@ public class EnsambleRecipe extends CustomRecipe {
             if (it == null) return ItemStack.EMPTY;
             ItemStack out = new ItemStack(it, f.cantidad());
             if (f.armadura() && n > 0) aplicarCalidad(out, Math.round(suma / (float) n));
+            if (f.armadura()) Armaduras.nueva(out); // 5.1: sale sin forro ni correas
             return out;
         }
         return ItemStack.EMPTY;

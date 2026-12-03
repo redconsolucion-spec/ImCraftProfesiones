@@ -45,6 +45,16 @@ public final class MesaReglas {
     public static Mesas.Mesa noAqui(AbstractContainerMenu menu, ItemStack stack) {
         if (!activas() || stack.isEmpty() || aMano(stack)) return null;
         Mesas.Mesa necesaria = mesaPara(stack);
+        // 5.1: poner forro o correas a la armadura es de costura; reajustar las correas, en cualquier lado
+        if (Armaduras.aplica(stack)) {
+            List<ItemStack> grid = new java.util.ArrayList<>();
+            int n = menu instanceof InventoryMenu ? 4 : 9;
+            for (int i = 1; i <= n && i < menu.slots.size(); i++) grid.add(menu.getSlot(i).getItem());
+            if (ArmaduraRecipe.esAjuste(grid)) {
+                if (!ArmaduraRecipe.poneMaterial(grid)) return null;
+                necesaria = Mesas.get("costura");
+            }
+        }
         if (menu instanceof InventoryMenu) return necesaria;
         String aqui = menu instanceof MesaMenu mm ? mm.mesa : "mesa_trabajo";
         return necesaria.id().equals(aqui) ? null : necesaria;

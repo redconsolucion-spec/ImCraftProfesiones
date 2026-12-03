@@ -46,7 +46,8 @@ public class TiroRecipe extends CustomRecipe {
             n++;
             if (st.getItem() instanceof TallaItem ti) {
                 if (ti.tipo.equals("duela")) { if (!duela.isEmpty()) return ItemStack.EMPTY; duela = st; }
-                else { if (!culata.isEmpty()) return ItemStack.EMPTY; culata = st; }
+                else if (ti.tipo.equals("culata")) { if (!culata.isEmpty()) return ItemStack.EMPTY; culata = st; }
+                else return ItemStack.EMPTY;
             } else if (st.getItem() instanceof PiezaItem pi) {
                 if (caliente(st)) return ItemStack.EMPTY;
                 switch (pi.forma) {
