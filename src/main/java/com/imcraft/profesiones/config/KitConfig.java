@@ -392,6 +392,12 @@ public final class KitConfig {
         public List<String> comida_bloques_refri = new ArrayList<>(List.of(".*:.*(fridge|refri|nevera).*"));
         public List<String> comida_bloques_hielera = new ArrayList<>(List.of(".*:.*_cooler", ".*:.*hielera.*", ".*:.*icebox.*"));
 
+        /** 5.5: yacimientos de sal bajo tierra (solo en zonas nuevas del mapa). */
+        public boolean sal_yacimientos = true;
+        /** Probabilidad de que una zona de sal_region × sal_region bloques tenga yacimiento. */
+        public double sal_probabilidad = 0.35;
+        public int sal_region = 512;
+
         /** 5.4: peso corporal (calorías y macros de lo que comes contra lo que gastas). */
         public boolean peso_activo = true;
         /** Peso con el que empieza un personaje nuevo: al azar entre estos dos (kg). */

@@ -96,6 +96,16 @@ public final class ModBlocks {
             item("caja_militar", CAJA_MILITAR), item("caja_municion", CAJA_MUNICION), item("anaquel_metalico", ANAQUEL),
             item("cajas_carton", CAJAS_CARTON), item("estanteria_libros", ESTANTERIA));
 
+    /** 5.5: roca salina de los yacimientos (orilla pobre, media, centro rica). */
+    public static final RegistryObject<Block> ROCA_SALINA_POBRE = BLOCKS.register("roca_salina_pobre", () -> new Block(
+            net.minecraft.world.level.block.state.BlockBehaviour.Properties.copy(net.minecraft.world.level.block.Blocks.STONE)));
+    public static final RegistryObject<Block> ROCA_SALINA_MEDIA = BLOCKS.register("roca_salina_media", () -> new Block(
+            net.minecraft.world.level.block.state.BlockBehaviour.Properties.copy(net.minecraft.world.level.block.Blocks.STONE)));
+    public static final RegistryObject<Block> ROCA_SALINA_RICA = BLOCKS.register("roca_salina_rica", () -> new Block(
+            net.minecraft.world.level.block.state.BlockBehaviour.Properties.copy(net.minecraft.world.level.block.Blocks.STONE)));
+    public static final java.util.List<RegistryObject<Item>> SAL_ITEMS = java.util.List.of(
+            item("roca_salina_pobre", ROCA_SALINA_POBRE), item("roca_salina_media", ROCA_SALINA_MEDIA), item("roca_salina_rica", ROCA_SALINA_RICA));
+
     private static RegistryObject<Item> item(String name, RegistryObject<Block> b) {
         return ModItems.ITEMS.register(name, () -> new BlockItem(b.get(), new Item.Properties()));
     }

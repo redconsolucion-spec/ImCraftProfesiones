@@ -147,6 +147,9 @@ public final class ModLoot {
         mas("cochera", d(P + "electrodos", 2, 4, 8), d(P + "tanque_acetileno", 1), d(P + "tanque_gas", 1));
         mas("bodega", d(P + "electrodos", 1, 2, 6), d(P + "tanque_vacio", 1));
         mas("cocina", d(P + "tanque_gas", 2));
+        // 5.5: sal de Butchery (si no está el mod, no sale)
+        mas("cocina", d("butchery:salt", 2, 1, 3));
+        mas("edificio/supermercado", d("butchery:salt", 3, 1, 4));
         mas("edificio/hospital", d(P + "tanque_oxigeno", 2));
         mas("edificio/gasolinera", d(P + "tanque_gas", 3), d(P + "mejora_quemador_gas", 1));
         mas("edificio/policia_armeria", d(P + "mejora_bascula_polvora", 1), d(P + "mejora_prensa_progresiva", 1));

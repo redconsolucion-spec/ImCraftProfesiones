@@ -1,0 +1,6 @@
+{
+ "type": "forge:add_features",
+ "biomes": "#minecraft:is_overworld",
+ "features": "imcraftprof:yacimiento_sal",
+ "step": "underground_ores"
+}

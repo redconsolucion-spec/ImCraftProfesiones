@@ -33,6 +33,9 @@
   "imcraftprof:fragua",
   "imcraftprof:soldadura",
   "imcraftprof:taller_mecanico",
-  "imcraftprof:banco_municion"
+  "imcraftprof:banco_municion",
+  "imcraftprof:roca_salina_pobre",
+  "imcraftprof:roca_salina_media",
+  "imcraftprof:roca_salina_rica"
  ]
 }

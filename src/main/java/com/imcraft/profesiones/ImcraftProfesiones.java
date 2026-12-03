@@ -30,6 +30,7 @@ public class ImcraftProfesiones {
         com.imcraft.profesiones.server.CantidadesRecipe.SERIALIZER.getId(); // registra "con_cantidades"
         com.imcraft.profesiones.server.EnsambleRecipe.SERIALIZERS.register(modBus);
         com.imcraft.profesiones.server.ZoneLoot.SERIALIZERS.register(modBus);
+        com.imcraft.profesiones.server.Sal.FEATURES.register(modBus);
         modBus.addListener(this::addToCreativeTabs);
         modBus.addListener((net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent e) ->
                 com.imcraft.profesiones.world.LostCitiesCompat.requestApi());
@@ -74,6 +75,9 @@ public class ImcraftProfesiones {
             event.accept(ModItems.TENDON);
             event.accept(ModItems.COMIDA_PODRIDA);
             event.accept(ModItems.BASCULA);
+            com.imcraft.profesiones.block.ModBlocks.SAL_ITEMS.forEach(event::accept);
+            event.accept(ModItems.ROCA_SALINA_MOLIDA);
+            event.accept(ModItems.BRUJULA_SAL);
             event.accept(ModItems.VARA);
             event.accept(ModItems.ACOLCHADO);
             event.accept(ModItems.MANGO_HUESO);
