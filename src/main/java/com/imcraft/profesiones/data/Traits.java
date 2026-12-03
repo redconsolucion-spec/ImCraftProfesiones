@@ -122,15 +122,13 @@ public final class Traits {
         add(new Trait("asmatico", "Asmático", 5, null,
                 "Correr te da mucha más hambre.")
                 .flag(Flag.ASTHMA));
+        // 5.4.1: los rasgos de peso solo dan el peso inicial; los efectos salen del rango de peso (server/Peso)
         add(new Trait("sobrepeso", "Sobrepeso", 6, "peso",
-                "-5% velocidad y +50% daño por caída.")
-                .speed(-0.05).fall(0.50));
+                "Empiezas con 88-95 kg: más lento y te cansas antes. Comiendo menos y moviéndote puedes bajar."));
         add(new Trait("obeso", "Obeso", 10, "peso",
-                "-10% velocidad, +100% daño por caída y te da más hambre.")
-                .speed(-0.10).fall(1.0).hunger(0.15));
+                "Empiezas con 102-110 kg: lento, te cansas mucho y las caídas duelen más. Se puede bajar con tiempo."));
         add(new Trait("bajo_peso", "Bajo peso", 6, "peso",
-                "-2 corazones.")
-                .health(-4));
+                "Empiezas con 58-63 kg: menos daño. Comiendo bien puedes subir."));
         add(new Trait("pacifista", "Pacifista", 4, null,
                 "-25% de daño a las criaturas.")
                 .vsMobs(-0.25));

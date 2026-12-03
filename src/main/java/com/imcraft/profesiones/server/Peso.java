@@ -80,11 +80,29 @@ public final class Peso {
         if (!root.contains(KEY)) {
             KitConfig.Ajustes a = KitConfig.settings();
             CompoundTag t = new CompoundTag();
-            double kg = a.peso_inicial_min + p.getRandom().nextDouble() * Math.max(0, a.peso_inicial_max - a.peso_inicial_min);
+            java.util.List<String> rasgos = p.level().isClientSide ? java.util.List.of() : PlayerData.traits(p);
+            double min = a.peso_inicial_min, max = a.peso_inicial_max;
+            if (rasgos.contains("bajo_peso")) {
+                min = 58;
+                max = 63;
+            } else if (rasgos.contains("sobrepeso")) {
+                min = 88;
+                max = 95;
+            } else if (rasgos.contains("obeso")) {
+                min = 102;
+                max = 110;
+            }
+            double kg = min + p.getRandom().nextDouble() * Math.max(0, max - min);
             t.putDouble("kg", Math.round(kg * 10) / 10.0);
+            // músculo inicial según la forma
+            double musc = rasgos.contains("atletico") || rasgos.contains("en_forma") ? 0.4
+                    : rasgos.contains("fuerte") || rasgos.contains("robusto") ? 0.3
+                    : rasgos.contains("sedentario") ? -0.3 : rasgos.contains("fuera_de_forma") || rasgos.contains("debil") ? -0.15 : 0;
+            if (musc != 0) t.putDouble("musc", musc);
             t.putDouble("ayer", t.getDouble("kg"));
             t.putLong("dia", p.level().getGameTime() / 24000L);
             t.putInt("rango", rangoDe(t.getDouble("kg")));
+            t.putBoolean("ini", true);
             root.put(KEY, t);
         }
         return root.getCompound(KEY);
@@ -329,6 +347,9 @@ public final class Peso {
     @SubscribeEvent
     public static void onEntrar(PlayerEvent.PlayerLoggedInEvent e) {
         if (e.getEntity() instanceof ServerPlayer p) {
+            // 5.4.1: los pesos hechos en 5.4.0 no veían los rasgos; se rehacen una vez
+            CompoundTag root = p.getPersistentData();
+            if (root.contains(KEY) && !root.getCompound(KEY).getBoolean("ini") && PlayerData.hasChosen(p)) root.remove(KEY);
             aplicar(p);
             sync(p);
         }

@@ -174,7 +174,14 @@ public final class Comida {
             fd.setSaturation((float) Math.max(0, fd.getSaturationLevel() - fp.getNutrition() * fp.getSaturationModifier() * 2F * pen));
         }
         double prob = a.comida_pasada_intoxicacion * ((pasada ? (f >= 1 ? 2.5 : 1) : 0) + t.getDouble("r"));
-        if (prob <= 0) return;
+        // rasgos: estómago de hierro no se intoxica con comida pasada; estómago débil, el doble de riesgo
+        com.imcraft.profesiones.data.Stats ps = PlayerData.stats(p);
+        if (ps.has(com.imcraft.profesiones.data.Stats.Flag.IRON_GUT)) prob = 0;
+        else if (ps.has(com.imcraft.profesiones.data.Stats.Flag.WEAK_STOMACH)) prob *= 2;
+        if (prob <= 0) {
+            if (pasada) p.displayClientMessage(Component.literal("Sabía raro, pero tu estómago aguanta todo.").withStyle(ChatFormatting.GOLD), true);
+            return;
+        }
         if (p.getRandom().nextDouble() < prob) {
             Salud.sumar(p, "intoxicacion", f >= 1 ? 2 : 1, true);
             p.addEffect(new MobEffectInstance(MobEffects.HUNGER, 600, 0));
