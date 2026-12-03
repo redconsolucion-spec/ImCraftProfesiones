@@ -70,6 +70,11 @@ MATERIALES = {
     'molde_metal': ((130, 134, 140), 'metal', 0.05),
     'molde_hueco': ((46, 48, 52), 'metal', 0.05),
     'pluma': ((236, 236, 230), 'cuerda', 0.05),
+    'oxido': ((140, 82, 46), 'piedra', 0.14),
+    'pintura_motor': ((58, 104, 78), 'metal', 0.05),
+    'polvo_hueso': ((238, 234, 222), 'piedra', 0.05),
+    'grieta': ((40, 38, 36), 'piedra', 0.05),
+    'cobre': ((190, 112, 70), 'metal', 0.06),
 }
 
 

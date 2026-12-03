@@ -33,6 +33,7 @@ Una línea por script, sacada de su descripción inicial. Casi todo es Python 3 
 | `edificios.py` | Todos los edificios de ImCraft para Lost Cities. |
 | `real3d_core.py` | Núcleo de los modelos 3D realistas con relieve (5.11): textura propia por modelo (veta, cepillado, bisel), uv explícitas, empacado y visor (`real3d_visor.html`). |
 | `componentes3d.py` | Lote 1 de gráficos (5.11): mangos, cabezas, armas, tiro, piezas y moldes nuevos en 3D realista. `vista salida.html` o `modelos` (escribe al mod; solo con permiso). |
+| `molino3d.py` | Molino (5.10) y sus mejoras en 3D realista (estados, mejoras puestas, objetos de mejora y su versión rota). `vista salida.html`. |
 | `energia3d.py` | Fuentes de energía en 3D (cajas en píxeles; 16 = 1 bloque): panel solar, molino de viento casero, |
 | `energia_recursos.py` | Recursos de la energía casera: modelos de bloque (paleta), blockstates, objetos (piezas y kits en 3D desde `energia_piezas3d.py`), recetas, botín de bloques e idiomas. |
 | `energia_piezas3d.py` | Modelos realistas (cajas) de las piezas y kits de energía; `vista` genera el visor 3D. |
