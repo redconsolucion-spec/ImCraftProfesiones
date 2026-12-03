@@ -1,0 +1,267 @@
+"""Núcleo de los modelos 3D realistas con relieve (5.11).
+
+Cada modelo es una lista de cajas (px, cubo 0..16; se permite -16..32) con un MATERIAL. Cada cara se pinta aparte
+en la textura propia del modelo, a 4 texeles por px, con veta/cepillado a lo largo de la pieza, bisel (orilla clara
+arriba-izquierda y oscura abajo-derecha), manchas y desgaste: eso da el relieve. Luego se empaca en una textura
+cuadrada (potencia de 2) y se escribe el modelo de Minecraft con uv explícitas (misma orientación que las uv automáticas
+de vanilla). El visor 3D usa la misma textura y las mismas uv, así que se ve igual que en el juego.
+
+Uso desde los generadores por familia (p. ej. tools/componentes3d.py):
+  caja(a, b, mat, rot=None)   rot = (eje, ángulo, origen) como en Minecraft (±22.5 o ±45)
+  escribir_modelo(nombre, cajas, display, carpeta_tex)  -> models/item/<nombre>.json + textures/item/<carpeta>/<nombre>.png
+  vista_html(grupos, salida, titulo)
+"""
+import base64, io, json, math, os, random
+from PIL import Image
+
+A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main', 'resources', 'assets', 'imcraftprof')
+RES = 4  # texeles por px de modelo
+
+
+def caja(a, b, mat, rot=None, caras=None):
+    """caras: lista de caras a pintar (por defecto las 6); las demás se omiten (no se dibujan)."""
+    return {'a': [round(v, 3) for v in a], 'b': [round(v, 3) for v in b], 'm': mat, 'r': rot, 'f': caras}
+
+
+def girar(cajas, rot):
+    """Pone la misma rotación a todas las cajas (p. ej. Z -45 para herramientas en diagonal)."""
+    return [dict(c, r=rot) for c in cajas]
+
+
+# ------------------------------------------------------------------ materiales
+def _c(rgb, f):
+    return tuple(max(0, min(255, int(round(v * f)))) for v in rgb)
+
+
+def _mix(a, b, t):
+    return tuple(int(round(a[i] + (b[i] - a[i]) * t)) for i in range(3))
+
+
+MATERIALES = {
+    # nombre: (color base, tipo de pintura, variación)
+    'madera': ((152, 108, 64), 'veta', 0.10),
+    'madera_clara': ((186, 146, 96), 'veta', 0.08),
+    'madera_oscura': ((104, 70, 42), 'veta', 0.10),
+    'madera_quemada': ((58, 40, 28), 'veta', 0.12),
+    'corteza': ((92, 70, 48), 'corteza', 0.14),
+    'hierro': ((172, 176, 182), 'metal', 0.05),
+    'hierro_filo': ((222, 226, 230), 'metal', 0.03),
+    'acero': ((128, 138, 152), 'metal', 0.05),
+    'acero_filo': ((198, 208, 220), 'metal', 0.03),
+    'oro': ((232, 186, 60), 'metal', 0.05),
+    'oro_filo': ((255, 226, 120), 'metal', 0.03),
+    'netherita': ((76, 66, 72), 'metal', 0.06),
+    'netherita_filo': ((140, 126, 134), 'metal', 0.04),
+    'fierro_negro': ((62, 62, 66), 'metal', 0.06),
+    'laton': ((196, 160, 74), 'metal', 0.05),
+    'pedernal': ((70, 66, 66), 'pedernal', 0.12),
+    'pedernal_filo': ((132, 126, 122), 'pedernal', 0.08),
+    'piedra': ((128, 128, 126), 'piedra', 0.12),
+    'piedra_filo': ((162, 162, 158), 'piedra', 0.08),
+    'cuero': ((120, 74, 42), 'cuero', 0.08),
+    'cuero_oscuro': ((78, 48, 30), 'cuero', 0.08),
+    'hueso': ((226, 218, 190), 'hueso', 0.06),
+    'cuerda': ((196, 170, 120), 'cuerda', 0.10),
+    'fibra': ((150, 160, 92), 'cuerda', 0.12),
+    'tendon': ((214, 192, 146), 'tendon', 0.08),
+    'clavo': ((96, 98, 104), 'metal', 0.06),
+    'barro': ((166, 104, 70), 'piedra', 0.08),
+    'barro_hueco': ((70, 40, 28), 'piedra', 0.06),
+    'molde_metal': ((130, 134, 140), 'metal', 0.05),
+    'molde_hueco': ((46, 48, 52), 'metal', 0.05),
+    'pluma': ((236, 236, 230), 'cuerda', 0.05),
+}
+
+
+def _ruido(rng, w, h, amp):
+    return [[1 + (rng.random() * 2 - 1) * amp for _ in range(w)] for _ in range(h)]
+
+
+def pintar(mat, w, h, largo_horizontal, rng):
+    """Imagen w×h de una cara. largo_horizontal: la veta/cepillado corre a lo ancho (True) o a lo alto (False)."""
+    base, tipo, var = MATERIALES[mat]
+    img = Image.new('RGBA', (w, h))
+    px = img.load()
+    # Trabajo en coordenadas (s = a lo largo, t = a lo ancho de la veta)
+    L, T = (w, h) if largo_horizontal else (h, w)
+
+    def put(s, t, col):
+        x, y = (s, t) if largo_horizontal else (t, s)
+        px[x, y] = (*col, 255)
+
+    ruido = _ruido(rng, L, T, var * 0.6)
+    if tipo == 'veta':
+        fase = rng.random() * 6.28
+        nudo = (rng.randrange(L), rng.randrange(T)) if L > 10 and rng.random() < 0.5 else None
+        for t in range(T):
+            for s in range(L):
+                onda = math.sin(t * 1.9 + math.sin(s * 0.22 + fase) * 1.4 + fase)
+                f = 1 + 0.10 * onda
+                if onda > 0.75: f -= 0.10          # líneas de la veta
+                if nudo:
+                    d = math.hypot((s - nudo[0]) * 0.5, t - nudo[1])
+                    if d < 2.2: f *= 0.72 + d * 0.08
+                put(s, t, _c(base, f * ruido[t][s]))
+    elif tipo == 'corteza':
+        for t in range(T):
+            for s in range(L):
+                f = 1 + (0.18 if (t + (s // 5)) % 3 == 0 else -0.06)
+                put(s, t, _c(base, f * ruido[t][s]))
+    elif tipo == 'metal':
+        lineas = [1 + (rng.random() * 2 - 1) * var for _ in range(T)]
+        for t in range(T):
+            for s in range(L):
+                f = lineas[t] * (1 + (rng.random() * 2 - 1) * var * 0.4)
+                put(s, t, _c(base, f))
+        for _ in range(max(1, L * T // 40)):   # rayones
+            s0, t0 = rng.randrange(L), rng.randrange(T)
+            for k in range(rng.randint(2, 5)):
+                if s0 + k < L: put(s0 + k, t0, _c(base, 1.14))
+    elif tipo == 'pedernal':
+        centros = [(rng.random() * L, rng.random() * T, 1.5 + rng.random() * 3) for _ in range(max(2, L * T // 30))]
+        for t in range(T):
+            for s in range(L):
+                f = 1.0
+                for cx, cy, r in centros:
+                    d = math.hypot(s - cx, t - cy)
+                    if d < r: f = 0.9 + 0.25 * (d / r)   # lascas (concoides)
+                put(s, t, _c(base, f * ruido[t][s]))
+    elif tipo == 'piedra':
+        for t in range(T):
+            for s in range(L):
+                f = ruido[t][s] * (0.85 if rng.random() < 0.08 else 1) * (1.1 if rng.random() < 0.05 else 1)
+                put(s, t, _c(base, f))
+    elif tipo == 'cuero':
+        for t in range(T):
+            for s in range(L):
+                f = ruido[t][s] * (0.92 if (s + t) % 7 == 0 else 1)
+                put(s, t, _c(base, f))
+    elif tipo == 'hueso':
+        for t in range(T):
+            for s in range(L):
+                f = ruido[t][s] * (0.82 if rng.random() < 0.04 else 1)
+                put(s, t, _c(base, f))
+    elif tipo in ('cuerda', 'tendon'):
+        paso = 3 if tipo == 'cuerda' else 5
+        for t in range(T):
+            for s in range(L):
+                k = (s + t) % paso
+                f = (1.12 if k == 0 else 0.86 if k == paso - 1 else 1) * ruido[t][s]
+                put(s, t, _c(base, f))
+    else:
+        for t in range(T):
+            for s in range(L):
+                put(s, t, _c(base, ruido[t][s]))
+    # bisel solo en las orillas paralelas a la veta (las piezas en tramos se ven continuas): clara arriba/izq., oscura abajo/der.
+    if w >= 3 and h >= 3:
+        if largo_horizontal:
+            for x in range(w):
+                r, g, b, a = px[x, 0]; px[x, 0] = (*_c((r, g, b), 1.16), a)
+                r, g, b, a = px[x, h - 1]; px[x, h - 1] = (*_c((r, g, b), 0.72), a)
+        else:
+            for y in range(h):
+                r, g, b, a = px[0, y]; px[0, y] = (*_c((r, g, b), 1.12), a)
+                r, g, b, a = px[w - 1, y]; px[w - 1, y] = (*_c((r, g, b), 0.75), a)
+    return img
+
+
+# ------------------------------------------------------------------ caras, uv y empacado
+# Por cara: (eje horizontal de la textura, eje vertical); igual que las uv automáticas de vanilla.
+EJES = {'north': (0, 1), 'south': (0, 1), 'east': (2, 1), 'west': (2, 1), 'up': (0, 2), 'down': (0, 2)}
+CARAS = ('north', 'south', 'east', 'west', 'up', 'down')
+
+
+def _caras(c):
+    dims = [c['b'][k] - c['a'][k] for k in range(3)]
+    largo = max(range(3), key=lambda k: dims[k])
+    for f in (c['f'] or CARAS):
+        eh, ev = EJES[f]
+        w = max(1, int(round(dims[eh] * RES)))
+        h = max(1, int(round(dims[ev] * RES)))
+        yield f, w, h, (largo == eh) if largo in (eh, ev) else (w >= h)
+
+
+def _empacar(rects):
+    """rects: [(id, w, h)] -> (lado, {id: (x, y)}); estantes por alto."""
+    total = sum(w * h for _, w, h in rects)
+    lado = 16
+    while True:
+        while lado * lado < total * 1.15: lado *= 2
+        pos, x, y, alto = {}, 0, 0, 0
+        ok = True
+        for i, w, h in sorted(rects, key=lambda r: -r[2]):
+            if w > lado: ok = False; break
+            if x + w > lado: x, y, alto = 0, y + alto, 0
+            if y + h > lado: ok = False; break
+            pos[i] = (x, y); x += w; alto = max(alto, h)
+        if ok: return lado, pos
+        lado *= 2
+
+
+def construir(cajas, semilla):
+    """-> (imagen, lista de elementos con caras {f: uv en 0..16})"""
+    rng = random.Random(semilla)
+    piezas, rects = [], []
+    for ci, c in enumerate(cajas):
+        for f, w, h, horiz in _caras(c):
+            img = pintar(c['m'], w, h, horiz, rng)
+            piezas.append(((ci, f), img)); rects.append(((ci, f), w, h))
+    lado, pos = _empacar(rects)
+    tex = Image.new('RGBA', (lado, lado), (0, 0, 0, 0))
+    for k, img in piezas: tex.paste(img, pos[k])
+    k = 16 / lado
+    elems = []
+    for ci, c in enumerate(cajas):
+        caras = {}
+        for f, w, h, _ in _caras(c):
+            x, y = pos[(ci, f)]
+            caras[f] = [round(x * k, 4), round(y * k, 4), round((x + w) * k, 4), round((y + h) * k, 4)]
+        to = [max(c['b'][i], c['a'][i] + 0.01) for i in range(3)]
+        elems.append({'from': c['a'], 'to': to, 'caras': caras, 'r': c['r']})
+    return tex, elems
+
+
+def modelo_json(elems, tex_ref, display):
+    out = []
+    for e in elems:
+        el = {'from': e['from'], 'to': e['to'], 'faces': {f: {'uv': uv, 'texture': '#t'} for f, uv in e['caras'].items()}}
+        if e['r']:
+            ax, ang, org = e['r']
+            el['rotation'] = {'origin': [round(v, 3) for v in org], 'axis': ax, 'angle': ang}
+        out.append(el)
+    m = {'textures': {'t': tex_ref, 'particle': tex_ref}, 'elements': out}
+    if display: m['display'] = display
+    return m
+
+
+def escribir_modelo(nombre, cajas, display, carpeta_tex, carpeta_modelo='item'):
+    tex, elems = construir(cajas, nombre)
+    d = os.path.join(A, 'textures', 'item', carpeta_tex)
+    os.makedirs(d, exist_ok=True)
+    tex.save(os.path.join(d, nombre.replace('/', '_') + '.png'))
+    ref = f'imcraftprof:item/{carpeta_tex}/' + nombre.replace('/', '_')
+    p = os.path.join(A, 'models', carpeta_modelo, nombre + '.json')
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, 'w', encoding='utf-8') as fh:
+        json.dump(modelo_json(elems, ref, display), fh, indent=1)
+
+
+# ------------------------------------------------------------------ visor
+def _png64(img):
+    b = io.BytesIO(); img.save(b, 'PNG')
+    return 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode()
+
+
+def datos_vista(nombre, titulo, cajas, display=None):
+    tex, elems = construir(cajas, nombre)
+    return {'id': nombre, 't': titulo, 'tex': _png64(tex), 'lado': tex.size[0], 'gui': (display or {}).get('gui'),
+            'e': [{'a': e['from'], 'b': e['to'], 'c': e['caras'], 'r': e['r']} for e in elems]}
+
+
+def vista_html(grupos, salida, titulo, nota=''):
+    """grupos: [(nombre del grupo, [(id, título, cajas, display)])]"""
+    datos = [{'g': g, 'items': [datos_vista(*x) for x in items]} for g, items in grupos]
+    plantilla = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'real3d_visor.html'), encoding='utf-8').read()
+    html = plantilla.replace('/*DATOS*/', json.dumps(datos, separators=(',', ':'))).replace('{{TITULO}}', titulo).replace('{{NOTA}}', nota)
+    open(salida, 'w', encoding='utf-8').write(html)
+    return sum(len(g['items']) for g in datos)

@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITULO}}</title>
+<style>
+html,body{margin:0;height:100%;font-family:system-ui,sans-serif;background:#1e2126;color:#e8e8e8;overflow:hidden}
+#lado{position:absolute;left:0;top:0;bottom:0;width:250px;overflow:auto;background:#262a30;border-right:1px solid #353a42;padding:10px 8px;box-sizing:border-box}
+#lado h1{font-size:15px;margin:2px 4px 4px}#lado p{font-size:12px;color:#a9b0ba;margin:0 4px 10px;line-height:1.35}
+.g{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#d9b46a;margin:12px 4px 4px;cursor:pointer;display:flex;justify-content:space-between}
+.g span{color:#8a919b;text-transform:none;letter-spacing:0}
+.it{display:block;width:100%;text-align:left;background:none;border:0;color:#d7dbe0;padding:5px 8px;border-radius:5px;font-size:13px;cursor:pointer}
+.it:hover{background:#323842}.it.on{background:#3d4654;color:#fff}
+#barra{position:absolute;left:250px;right:0;top:0;padding:10px 14px;display:flex;gap:8px;align-items:center;z-index:2;pointer-events:none}
+#barra *{pointer-events:auto}#nom{font-size:17px;font-weight:600;margin-right:auto;text-shadow:0 1px 3px #000}
+button.m{background:#323842;color:#e8e8e8;border:1px solid #4a525e;border-radius:6px;padding:6px 10px;font-size:13px;cursor:pointer}
+button.m.on{background:#5b6b82;border-color:#7d8ea6}
+#lienzo{position:absolute;left:250px;right:0;top:0;bottom:0}
+.et{position:absolute;font-size:12px;color:#cfd4da;text-align:center;pointer-events:none;transform:translateX(-50%)}
+#ayuda{position:absolute;left:262px;bottom:10px;font-size:12px;color:#8a919b}
+</style></head><body>
+<div id="lado"><h1>{{TITULO}}</h1><p>{{NOTA}}</p><div id="lista"></div></div>
+<div id="lienzo"></div>
+<div id="barra"><div id="nom"></div>
+<button class="m" id="b3d">3D libre</button><button class="m" id="binv">Como en el inventario</button><button class="m" id="bgal">Galería del grupo</button>
+<button class="m" id="bgiro">Girar</button></div>
+<div id="ayuda">Arrastra para girar · rueda para acercar · flechas ↑↓ para cambiar de pieza</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const D=/*DATOS*/;
+const plano=[];D.forEach((g,gi)=>g.items.forEach((it,ii)=>plano.push({gi,ii,it})));
+const cont=document.getElementById('lienzo');
+const R=new THREE.WebGLRenderer({antialias:true});R.setPixelRatio(devicePixelRatio);cont.appendChild(R.domElement);
+R.outputEncoding=THREE.sRGBEncoding;
+const esc=new THREE.Scene();esc.background=new THREE.Color(0x2b3038);
+esc.add(new THREE.AmbientLight(0xffffff,0.55));
+const L1=new THREE.DirectionalLight(0xffffff,0.75);L1.position.set(-12,30,22);esc.add(L1);
+const L2=new THREE.DirectionalLight(0xffffff,0.3);L2.position.set(26,-8,-14);esc.add(L2);
+const cam=new THREE.PerspectiveCamera(30,1,0.1,800);
+const orto=new THREE.OrthographicCamera(-12,12,12,-12,-100,100);orto.position.set(0,0,50);orto.lookAt(0,0,0);
+const ctl=new THREE.OrbitControls(cam,R.domElement);ctl.enableDamping=true;ctl.autoRotateSpeed=2.2;
+const texs={};
+function textura(it){if(texs[it.id])return texs[it.id];const t=new THREE.TextureLoader().load(it.tex);t.magFilter=THREE.NearestFilter;t.minFilter=THREE.NearestFilter;t.flipY=false;t.encoding=THREE.sRGBEncoding;return texs[it.id]=t}
+// esquinas (TL,TR,BL,BR) de cada cara, como las uv de Minecraft
+function esquinas(f,a,b){const[x1,y1,z1]=a,[x2,y2,z2]=b;switch(f){
+case'south':return[[x1,y2,z2],[x2,y2,z2],[x1,y1,z2],[x2,y1,z2]];case'north':return[[x2,y2,z1],[x1,y2,z1],[x2,y1,z1],[x1,y1,z1]];
+case'east':return[[x2,y2,z2],[x2,y2,z1],[x2,y1,z2],[x2,y1,z1]];case'west':return[[x1,y2,z1],[x1,y2,z2],[x1,y1,z1],[x1,y1,z2]];
+case'up':return[[x1,y2,z1],[x2,y2,z1],[x1,y2,z2],[x2,y2,z2]];case'down':return[[x1,y1,z2],[x2,y1,z2],[x1,y1,z1],[x2,y1,z1]]}}
+const NORM={south:[0,0,1],north:[0,0,-1],east:[1,0,0],west:[-1,0,0],up:[0,1,0],down:[0,-1,0]};
+function modelo(it){const pos=[],uv=[],nor=[],idx=[];const g=new THREE.Group();
+ const mat=new THREE.MeshLambertMaterial({map:textura(it),transparent:true,alphaTest:0.1,side:THREE.DoubleSide});
+ it.e.forEach(e=>{const P=[],U=[],N=[],I=[];
+  for(const f in e.c){const q=esquinas(f,e.a,e.b),u=e.c[f].map(v=>v/16);const n0=P.length/3;
+   const uvs=[[u[0],u[1]],[u[2],u[1]],[u[0],u[3]],[u[2],u[3]]];
+   for(let k=0;k<4;k++){P.push(q[k][0]-8,q[k][1]-8,q[k][2]-8);U.push(uvs[k][0],uvs[k][1]);N.push(...NORM[f])}
+   I.push(n0,n0+2,n0+1,n0+1,n0+2,n0+3)}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));
+  geo.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));geo.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));geo.setIndex(I);
+  const m=new THREE.Mesh(geo,mat);
+  if(e.r){const[ax,ang,o]=e.r;const piv=new THREE.Group();piv.position.set(o[0]-8,o[1]-8,o[2]-8);m.position.set(8-o[0],8-o[1],8-o[2]);
+   piv.rotation[ax]=ang*Math.PI/180;piv.add(m);g.add(piv)}else g.add(m)});
+ return g}
+function invGrupo(it){const g=new THREE.Group();const m=modelo(it);const d=it.gui||{rotation:[0,0,0],scale:[1,1,1],translation:[0,0,0]};
+ const r=d.rotation.map(v=>v*Math.PI/180);g.rotation.set(r[0],r[1],r[2],'XYZ');const s=d.scale;g.scale.set(s[0],s[1],s[2]);
+ const t=d.translation;const w=new THREE.Group();w.position.set(t[0],t[1],t[2]);g.add(m);w.add(g);return w}
+let modo='3d',actual=0,obj=null,gal=[],girar=false;
+const etqs=[];
+function limpiar(){if(obj){esc.remove(obj);obj=null}gal.forEach(o=>esc.remove(o));gal=[];etqs.forEach(e=>e.remove());etqs.length=0}
+function mostrar(){limpiar();const p=plano[actual];document.getElementById('nom').textContent=modo==='gal'?D[p.gi].g:p.it.t;
+ document.querySelectorAll('.it').forEach((b,i)=>b.classList.toggle('on',i===actual));
+ ['b3d','binv','bgal'].forEach(id=>document.getElementById(id).classList.toggle('on',id==='b'+modo||(modo==='inv'&&id==='binv')));
+ if(modo==='3d'){obj=modelo(p.it);esc.add(obj);const bb=new THREE.Box3().setFromObject(obj);const c=bb.getCenter(new THREE.Vector3());const r=bb.getSize(new THREE.Vector3()).length();
+  ctl.target.copy(c);cam.position.set(c.x-r*0.9,c.y+r*0.7,c.z+r*1.4);ctl.update()}
+ else if(modo==='inv'){obj=invGrupo(p.it);esc.add(obj)}
+ else{const its=D[p.gi].items;its.forEach((it,i)=>{const o=invGrupo(it);esc.add(o);gal.push(o);
+  const e=document.createElement('div');e.className='et';e.textContent=it.t;cont.appendChild(e);etqs.push(e)})}
+ tam()}
+function tam(){const w=cont.clientWidth,h=cont.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();
+ const a=w/h;orto.left=-12*a;orto.right=12*a;orto.top=12;orto.bottom=-12;orto.updateProjectionMatrix()}
+function dibujar(){const w=cont.clientWidth,h=cont.clientHeight;
+ if(modo==='3d'){ctl.autoRotate=girar;ctl.update();R.setScissorTest(false);R.setViewport(0,0,w,h);R.render(esc,cam);return}
+ if(obj&&girar)obj.children[0].rotation.y+=0.01;
+ if(modo==='inv'){R.setScissorTest(false);R.setViewport(0,0,w,h);const c=new THREE.OrthographicCamera(-10*w/h,10*w/h,10,-10,-100,100);c.position.set(0,0,50);R.render(esc,c);return}
+ const top=56,hh=h-top-24,n=gal.length,cols=Math.ceil(Math.sqrt(n*w/hh)),filas=Math.ceil(n/cols),cw=w/cols,ch=hh/filas,lado=Math.min(cw,ch-30);
+ R.setScissorTest(true);R.setClearColor(0x2b3038);R.setViewport(0,0,w,h);R.setScissor(0,0,w,h);R.clear();
+ gal.forEach((o,i)=>{gal.forEach(x=>x.visible=x===o);if(girar)o.children[0].rotation.y+=0.01;
+  const cx=(i%cols)*cw+(cw-lado)/2,cy=h-top-(Math.floor(i/cols)+1)*ch+(ch-30-lado)/2+30;
+  R.setViewport(cx,cy,lado,lado);R.setScissor(cx,cy,lado,lado);const c=new THREE.OrthographicCamera(-10,10,10,-10,-100,100);c.position.set(0,0,50);R.render(esc,c);
+  const e=etqs[i];e.style.left=(cx+lado/2)+'px';e.style.top=(h-cy+2)+'px'});
+ gal.forEach(x=>x.visible=true)}
+(function bucle(){requestAnimationFrame(bucle);dibujar()})();
+const lista=document.getElementById('lista');let k=0;
+D.forEach((g,gi)=>{const h=document.createElement('div');h.className='g';h.innerHTML=g.g+' <span>'+g.items.length+'</span>';
+ const primero=k;h.onclick=()=>{actual=primero;modo='gal';mostrar()};lista.appendChild(h);
+ g.items.forEach(it=>{const b=document.createElement('button');b.className='it';b.textContent=it.t;const j=k++;b.onclick=()=>{actual=j;if(modo==='gal')modo='3d';mostrar()};lista.appendChild(b)})});
+document.getElementById('b3d').onclick=()=>{modo='3d';mostrar()};document.getElementById('binv').onclick=()=>{modo='inv';mostrar()};
+document.getElementById('bgal').onclick=()=>{modo='gal';mostrar()};
+document.getElementById('bgiro').onclick=e=>{girar=!girar;e.target.classList.toggle('on',girar)};
+addEventListener('keydown',e=>{if(e.key==='ArrowDown'){actual=Math.min(plano.length-1,actual+1);if(modo==='gal')modo='3d';mostrar()}
+ if(e.key==='ArrowUp'){actual=Math.max(0,actual-1);if(modo==='gal')modo='3d';mostrar()}});
+addEventListener('resize',tam);mostrar();
+</script></body></html>
