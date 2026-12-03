@@ -45,6 +45,7 @@ jobs:
                       if pick:
                           v,f=pick; data=get(f["url"]); label=h["slug"]; print("#### BAJADO", h["slug"], f["filename"]); break
               if not data: print("#### NO ENCONTRADO", q); continue
+              os.makedirs("out/jars", exist_ok=True); open(f"out/jars/{label}.jar","wb").write(data)
               z=zipfile.ZipFile(io.BytesIO(data))
               names=z.namelist()
               ns=sorted({n.split("/")[1] for n in names if n.startswith("assets/") and n.count("/")>1})
