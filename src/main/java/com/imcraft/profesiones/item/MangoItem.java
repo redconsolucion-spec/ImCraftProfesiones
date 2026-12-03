@@ -66,7 +66,7 @@ public class MangoItem extends Item {
         Componentes.Madera m = Componentes.madera(madera(st));
         if (!m.efecto().isEmpty()) tip.add(Component.literal(m.efecto()).withStyle(ChatFormatting.GRAY));
         tip.add(Component.literal(switch (tipo) {
-            case "largo" -> "Para armas de asta (más adelante).";
+            case "largo" -> "Garrote, mazo y lanza; con hacha o cuchillo, lanza de madera.";
             case "forrado" -> "Ensamble: pieza + este mango (+ amarre opcional). Ataque +5 %, desgaste ×0.8.";
             default -> "Ensamble: pieza + este mango (+ amarre opcional). Sin castigo de los palos.";
         }).withStyle(ChatFormatting.DARK_GRAY));

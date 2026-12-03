@@ -70,7 +70,7 @@ public final class Armas {
         e.getEntity().knockback(0.6, Mth.sin(rad), -Mth.cos(rad));
     }
 
-    /** Destazar: con el cuchillo los animales dan 1 más de carne y cuero (buena o mejor: a veces 2). */
+    /** Destazar: con el cuchillo los animales dan 1 más de carne y cuero (buena o mejor: a veces 2) y a veces un tendón. */
     @SubscribeEvent
     public static void onDrops(LivingDropsEvent e) {
         if (!(e.getEntity() instanceof Animal) || !(e.getSource().getEntity() instanceof ServerPlayer p)) return;
@@ -84,6 +84,12 @@ public final class Armas {
             ItemStack n = s.copy();
             n.grow(mas);
             ie.setItem(n);
+        }
+        // 5.0: tendón para la cuerda del arco (la mitad de las veces)
+        if (p.getRandom().nextBoolean()) {
+            var ent = e.getEntity();
+            e.getDrops().add(new ItemEntity(ent.level(), ent.getX(), ent.getY(), ent.getZ(),
+                    new ItemStack(com.imcraft.profesiones.item.ModItems.TENDON.get())));
         }
     }
 

@@ -21,6 +21,7 @@
     "VrColisionMixin",
     "ItemStackDesgasteMixin",
     "ItemStackTemperamentoMixin",
-    "ItemFabricadoMixin"
+    "ItemFabricadoMixin",
+    "FlechaRecogidaMixin"
   ]
 }

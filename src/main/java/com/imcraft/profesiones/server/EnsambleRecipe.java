@@ -38,6 +38,8 @@ public class EnsambleRecipe extends CustomRecipe {
             SERIALIZERS.register("tallado", () -> new SimpleCraftingRecipeSerializer<>(TalladoRecipe::new));
     public static final RegistryObject<RecipeSerializer<CabezaRecipe>> CABEZA =
             SERIALIZERS.register("cabeza", () -> new SimpleCraftingRecipeSerializer<>(CabezaRecipe::new));
+    public static final RegistryObject<RecipeSerializer<TiroRecipe>> TIRO =
+            SERIALIZERS.register("tiro", () -> new SimpleCraftingRecipeSerializer<>(TiroRecipe::new));
 
     public static final String CALIDAD = "imcraft_calidad";
 

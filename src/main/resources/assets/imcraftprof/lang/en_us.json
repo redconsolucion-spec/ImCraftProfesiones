@@ -474,5 +474,8 @@
  "item.imcraftprof.lanza_netherita": "Netherite spear",
  "item.imcraftprof.lanza_madera": "Wooden spear",
  "item.imcraftprof.lanza_pedernal": "Flint spear",
- "item.imcraftprof.garrote": "Club"
+ "item.imcraftprof.garrote": "Club",
+ "item.imcraftprof.duela": "Carved bow stave",
+ "item.imcraftprof.culata": "Carved crossbow stock",
+ "item.imcraftprof.tendon": "Sinew"
 }

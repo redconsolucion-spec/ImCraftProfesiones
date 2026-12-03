@@ -54,6 +54,8 @@ public final class ModItems {
     public static final Map<String, RegistryObject<Item>> CHASIS = new LinkedHashMap<>();
     public static final Map<String, RegistryObject<Item>> DIY = new LinkedHashMap<>(), VHS = new LinkedHashMap<>();
     public static RegistryObject<Item> MANGO_CORTO, MANGO_LARGO, MANGO_FORRADO;
+    /** 5.0: duela de arco, culata de ballesta y tendón (se saca al destazar). */
+    public static RegistryObject<Item> DUELA, CULATA, TENDON;
     /** 4.23: cabezas de herramienta de madera y piedra, por "<mat>_<forma>" (madera_pico, pedernal_hacha...). */
     public static final Map<String, RegistryObject<Item>> CABEZAS = new LinkedHashMap<>();
 
@@ -126,6 +128,9 @@ public final class ModItems {
         MANGO_CORTO = ITEMS.register("mango_corto", () -> new MangoItem("corto", new Item.Properties()));
         MANGO_LARGO = ITEMS.register("mango_largo", () -> new MangoItem("largo", new Item.Properties().stacksTo(16)));
         MANGO_FORRADO = ITEMS.register("mango_forrado", () -> new MangoItem("forrado", new Item.Properties()));
+        DUELA = ITEMS.register("duela", () -> new TallaItem("duela", new Item.Properties().stacksTo(16)));
+        CULATA = ITEMS.register("culata", () -> new TallaItem("culata", new Item.Properties().stacksTo(16)));
+        TENDON = ITEMS.register("tendon", () -> new Item(new Item.Properties()));
         for (String mat : new String[]{"madera", "pedernal", "piedra"})
             for (String forma : new String[]{"espada", "hacha", "pico", "pala", "azada"})
                 CABEZAS.put(mat + "_" + forma, ITEMS.register("cabeza_" + mat + "_" + forma,

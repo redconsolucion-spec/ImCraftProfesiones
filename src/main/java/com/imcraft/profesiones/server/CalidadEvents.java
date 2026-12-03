@@ -39,7 +39,7 @@ public final class CalidadEvents {
             if (a.getEquipmentSlot() != e.getSlotType()) return;
             e.addModifier(Attributes.ARMOR, new AttributeModifier(ARMADURA[e.getSlotType().getIndex() % 4], "imcraft_calidad",
                     ARMADURA_POR[c], AttributeModifier.Operation.ADDITION));
-        } else if (e.getSlotType() == EquipmentSlot.MAINHAND) {
+        } else if (e.getSlotType() == EquipmentSlot.MAINHAND && Tiro.datos(e.getItemStack()) == null) { // 5.0: tiro y escudos no
             e.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(DANO, "imcraft_calidad", DANO_POR[c],
                     AttributeModifier.Operation.ADDITION));
         }
@@ -57,6 +57,7 @@ public final class CalidadEvents {
             todo.add(Component.literal("Calidad: " + Fragua.CALIDAD[cc]).withStyle(s -> s.withColor(Fragua.COLOR_CALIDAD[cc])));
         }
         Componentes.descripcion(st, todo);
+        Tiro.descripcion(st, todo);
         todo.addAll(abajo);
         if (todo.isEmpty()) return;
         var tip = e.getToolTip();

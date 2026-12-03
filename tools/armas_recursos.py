@@ -1,4 +1,4 @@
-"""Recursos de las armas nuevas (4.24): modelos provisionales (reusan texturas vanilla y modelos de moldes y piezas que ya
+"""Recursos de las armas nuevas (4.24) y de arcos, ballestas, flechas y escudos (5.0): modelos provisionales (reusan texturas vanilla y modelos de moldes y piezas que ya
 existen; los modelos propios van en la entrega de modelos 3D), recetas de los moldes nuevos e idiomas.
 Uso: python3 tools/armas_recursos.py  (desde la raíz del repo; se puede correr varias veces)."""
 import json
@@ -76,6 +76,18 @@ def main():
                     "item.imcraftprof.garrote": "Garrote"})
     lang_en.update({"item.imcraftprof.lanza_madera": "Wooden spear", "item.imcraftprof.lanza_pedernal": "Flint spear",
                     "item.imcraftprof.garrote": "Club"})
+
+    # 5.0: piezas de tiro (íconos provisionales vanilla) y recetas vanilla desactivadas (las hace TiroRecipe)
+    for nombre, tex in (("duela", "bow"), ("culata", "crossbow_standby"), ("tendon", "string")):
+        escribir(f"{MOD}/models/item/{nombre}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": "minecraft:item/" + tex}})
+    lang_es.update({"item.imcraftprof.duela": "Duela de arco tallada", "item.imcraftprof.culata": "Culata de ballesta tallada",
+                    "item.imcraftprof.tendon": "Tendón"})
+    lang_en.update({"item.imcraftprof.duela": "Carved bow stave", "item.imcraftprof.culata": "Carved crossbow stock",
+                    "item.imcraftprof.tendon": "Sinew"})
+    for receta in ("bow", "crossbow", "arrow", "shield"):
+        escribir(f"{RES}/data/minecraft/recipes/{receta}.json", {
+            "conditions": [{"type": "forge:false"}], "type": "minecraft:crafting_shapeless",
+            "ingredients": [{"item": "minecraft:stick"}], "result": {"item": "minecraft:" + receta}})
 
     for archivo, nuevos in (("es_mx.json", lang_es), ("es_es.json", lang_es), ("en_us.json", lang_en)):
         ruta = f"{MOD}/lang/{archivo}"

@@ -175,7 +175,7 @@ public final class Componentes {
     public static int ajustarDesgaste(ItemStack st, int cantidad) {
         if (cantidad <= 0) return cantidad;
         CompoundTag c = datos(st);
-        double m = (c == null ? 1.0 : desgaste(c)) * Rareza.desgaste(st);
+        double m = (c == null ? Tiro.desgaste(st) : desgaste(c)) * Rareza.desgaste(st); // 5.0: arcos, ballestas y escudos
         if (m == 1.0) return cantidad;
         double v = cantidad * m;
         int n = (int) Math.floor(v);
@@ -279,7 +279,8 @@ public final class Componentes {
             cabezaFabricada(st, ci, p);
             return;
         }
-        if (st.isEmpty() || !(st.getItem() instanceof com.imcraft.profesiones.item.MangoItem)) return;
+        if (st.isEmpty() || !(st.getItem() instanceof com.imcraft.profesiones.item.MangoItem
+                || st.getItem() instanceof com.imcraft.profesiones.item.TallaItem)) return; // 5.0: duela y culata igual
         if (com.imcraft.profesiones.item.MangoItem.calidad(st) >= 0) return;
         int nivel = SkillData.level(p, "carpinteria");
         int r = p.getRandom().nextInt(10);
