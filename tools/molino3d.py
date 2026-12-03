@@ -36,16 +36,21 @@ def bastidor():
 
 
 def muelas(estado, labradas=False):
-    c = octa(8, 8.5, 5.2, 10, 12, 'piedra') + octa(8, 8.5, 4.7, 12.05, 14.4, 'piedra')
+    """Muela de abajo (fija) y de arriba (gira), con una junta entre las dos. Labradas: las estrías se asoman por la junta."""
+    c = octa(8, 8.5, 5.2, 10, 11.8, 'piedra') + octa(8, 8.5, 4.7, 12.2, 14.4, 'piedra')
+    c += octa(8, 8.5, 4.3, 11.8, 12.2, 'grieta')                                         # junta (oscura, adentro)
     c += [C((7.2, 14.4, 7.7), (8.8, 14.5, 9.3), 'grieta')]                               # ojo de la muela
     c += [C((7.6, 14.4, 8.1), (8.4, 15.6, 8.9), 'hierro')]                               # eje
     if labradas:
-        for a in (0, 45):
-            c.append(C((4.4, 14.4, 8.35), (11.6, 14.55, 8.65), 'piedra_filo', ('y', a, (8, 14.4, 8.5))))
-            c.append(C((7.85, 14.4, 4.9), (8.15, 14.55, 12.1), 'piedra_filo', ('y', a, (8, 14.4, 8.5))))
-        c += [C((4.0, 11.6, 4.5), (12.0, 12.05, 4.6), 'piedra_filo')]                      # orilla picada
+        # estrías de las caras de molienda: dientes que se ven en la junta, todo alrededor
+        r = 4.55
+        for i in range(-3, 4):
+            t = i * 1.2
+            for x0, z0, x1, z1 in ((8 + t - 0.25, 8.5 - r, 8 + t + 0.25, 8.5 - r + 0.6), (8 + t - 0.25, 8.5 + r - 0.6, 8 + t + 0.25, 8.5 + r),
+                                   (8 - r, 8.5 + t - 0.25, 8 - r + 0.6, 8.5 + t + 0.25), (8 + r - 0.6, 8.5 + t - 0.25, 8 + r, 8.5 + t + 0.25)):
+                c.append(C((x0, 11.8, z0), (x1, 12.2, z1), 'piedra_filo'))
     if estado == 2:
-        c += [C((9.5, 12.06, 5.6), (9.8, 14.42, 8.0), 'grieta'), C((9.8, 14.42, 5.4), (10.1, 14.5, 9.6), 'grieta')]   # rajada
+        c += [C((9.5, 12.21, 5.6), (9.8, 14.42, 8.0), 'grieta'), C((9.8, 14.42, 5.4), (10.1, 14.5, 9.6), 'grieta')]   # rajada
     return c
 
 
@@ -79,14 +84,15 @@ def suciedad(estado):
 
 # mejoras puestas en el molino
 def puesta_motor():
-    c = [C((11.5, 3.0, 5.5), (16.0, 3.5, 11.5), 'madera')]                                 # tabla de montaje
-    c += [C((12.0, 3.5, 6.0), (15.6, 7.3, 11.0), 'pintura_motor'), C((12.3, 3.8, 5.6), (15.3, 7.0, 6.0), 'fierro_negro'),
-          C((12.3, 3.8, 11.0), (15.3, 7.0, 11.4), 'fierro_negro')]                           # motor y tapas
-    for y in (4.3, 5.2, 6.1):
-        c.append(C((12.0, y, 5.9), (15.6, y + 0.3, 11.1), 'fierro_negro'))                  # aletas
-    c += [C((13.2, 7.3, 8.0), (14.4, 8.3, 9.0), 'hierro'), C((12.7, 8.3, 7.8), (14.9, 9.0, 9.2), 'hierro')]   # polea
-    c += [C((13.5, 9.0, 8.2), (14.1, 15.2, 8.8), 'cuero_oscuro'), C((8.4, 15.0, 8.2), (14.1, 15.5, 8.8), 'cuero_oscuro')]   # banda
-    c += [C((15.6, 5.0, 8.0), (16.0, 6.0, 9.0), 'laton'), C((15.8, 0.0, 8.2), (16.2, 5.0, 8.8), 'fierro_negro')]   # cable
+    """Motor al centro, abajo de la cubierta, sobre una tabla entre los travesaños; mueve la muela con una flecha."""
+    c = [C((3.5, 2.6, 2.4), (12.5, 3.1, 13.6), 'madera')]                                 # tabla de montaje
+    c += [C((5.2, 3.1, 5.6), (10.8, 7.0, 11.4), 'pintura_motor'), C((5.5, 3.4, 5.2), (10.5, 6.7, 5.6), 'fierro_negro'),
+          C((5.5, 3.4, 11.4), (10.5, 6.7, 11.8), 'fierro_negro')]                           # cuerpo y tapas
+    for y in (3.8, 4.7, 5.6):
+        c.append(C((5.1, y, 5.6), (10.9, y + 0.3, 11.4), 'fierro_negro'))                  # aletas
+    c += [C((7.2, 7.0, 7.7), (8.8, 7.6, 9.3), 'hierro'), C((7.6, 7.6, 8.1), (8.4, 10.0, 8.9), 'hierro')]   # cople y flecha
+    c += [C((10.8, 4.4, 8.0), (11.6, 5.6, 9.0), 'laton'), C((11.6, 4.8, 8.2), (14.8, 5.2, 8.8), 'cobre'),
+          C((14.4, 0.0, 8.2), (14.8, 5.2, 8.8), 'cobre')]                                   # caja de conexión y cable
     return c
 
 
@@ -103,13 +109,16 @@ def puesta_criba():
 
 
 def puesta_cuchilla():
-    return [C((5.0, 14.4, 4.5), (11.0, 14.7, 5.4), 'hierro'), C((6.0, 14.7, 4.6), (10.0, 15.0, 5.3), 'hierro_filo'),
-            C((5.4, 14.7, 4.7), (5.9, 15.0, 5.2), 'laton'), C((10.1, 14.7, 4.7), (10.6, 15.0, 5.2), 'laton'),
-            C((7.4, 15.6, 9.2), (8.6, 16.0, 11.6), 'hierro_filo')]
+    """Cuchilla montada al costado, metida en la junta entre las dos muelas."""
+    return [C((12.6, 11.2, 6.8), (13.6, 12.8, 10.2), 'hierro'),                              # soporte
+            C((11.5, 11.86, 6.9), (15.9, 12.14, 10.1), 'hierro_filo'),                        # hoja (entra a la junta)
+            C((13.0, 12.8, 7.1), (13.4, 13.0, 7.5), 'laton'), C((13.0, 12.8, 9.5), (13.4, 13.0, 9.9), 'laton'),
+            C((13.6, 11.5, 8.2), (14.4, 11.85, 8.8), 'hierro')]                              # tornillo de ajuste
 
 
 def molino(estado=0, motor=False, criba=False, m2=None):
-    c = bastidor() + muelas(estado, labradas=(m2 == 'muelas')) + manivela(estado) + canaleta()
+    c = bastidor() + muelas(estado, labradas=(m2 == 'muelas')) + canaleta()
+    if not motor: c += manivela(estado)          # con motor ya no hay manivela
     c += puesta_criba() if criba else charola()
     if motor: c += puesta_motor()
     if m2 == 'cuchilla': c += puesta_cuchilla()
