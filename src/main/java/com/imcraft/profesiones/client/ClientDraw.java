@@ -126,7 +126,7 @@ public final class ClientDraw {
         int seg = barW / 10;
         for (int i = 0; i < 10; i++) {
             int sx = bx + i * seg;
-            int color = i < level ? 0xFF55CC55 : 0xFF333333;
+            int color = level > 10 ? 0xFFFFAA00 : i < level ? 0xFF55CC55 : 0xFF333333; // 11 = Leyenda (dorado)
             g.fill(sx, by, sx + seg - 1, by + 5, color);
             if (i == level && level < 10) {
                 int fillW = (int) Math.round((seg - 1) * progress);

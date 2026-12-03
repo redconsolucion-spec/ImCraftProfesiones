@@ -131,10 +131,14 @@ public final class Rareza {
         int cal = CalidadEvents.calidad(st);
         if (cal < 0) cal = 2;
         RandomSource r = p.getRandom();
+        boolean leyenda = Leyenda.es(p, t.habilidad);
+        if (leyenda) cal = subirABuena(st, cal);
 
-        // Maestría
+        // Maestría (la leyenda: siempre 2 encantamientos, +1 nivel)
         int encs = 0;
-        if (cal >= 2) {
+        if (leyenda) {
+            encs = 2;
+        } else if (cal >= 2) {
             if (nivel >= 10) encs = 1 + (r.nextFloat() < 0.25F ? 1 : 0);
             else if (nivel >= 9 && r.nextFloat() < 0.35F) encs = 1;
         }
@@ -149,9 +153,11 @@ public final class Rareza {
                     case 3 -> 1 + r.nextInt(2);
                     default -> 2 + r.nextInt(2);
                 };
+                if (leyenda) lvl++;
                 if (encantar(st, e, Math.min(lvl, e.getMaxLevel()))) puestos++;
             }
-            if (puestos > 0) tag.putString(MAESTRO, p.getGameProfile().getName());
+            if (leyenda) tag.putString(Leyenda.OBRA, p.getGameProfile().getName());
+            else if (puestos > 0) tag.putString(MAESTRO, p.getGameProfile().getName());
         }
 
         // Rareza
@@ -206,6 +212,22 @@ public final class Rareza {
                 }
             }
         }
+    }
+
+    /** Obra de una leyenda: nunca peor que «buena» (objeto, hoja y mango). Devuelve la calidad que queda. */
+    private static int subirABuena(ItemStack st, int cal) {
+        CompoundTag tag = st.getOrCreateTag();
+        if (tag.contains(EnsambleRecipe.CALIDAD) && tag.getInt(EnsambleRecipe.CALIDAD) < 3) tag.putInt(EnsambleRecipe.CALIDAD, 3);
+        CompoundTag c = st.getTagElement(Componentes.TAG);
+        if (c != null) {
+            for (String parte : new String[]{"hoja", "mango"}) {
+                if (c.contains(parte, Tag.TAG_COMPOUND)) {
+                    CompoundTag x = c.getCompound(parte);
+                    if (x.contains("cal") && x.getInt("cal") < 3) x.putInt("cal", 3);
+                }
+            }
+        }
+        return Math.max(cal, 3);
     }
 
     /** Daño neto de calidad + madera + rareza (negativo = bajo la base). */
@@ -588,7 +610,9 @@ public final class Rareza {
                     .withStyle(ChatFormatting.RED));
         }
         CompoundTag tag = st.getTag();
-        if (tag != null && tag.contains(MAESTRO))
+        if (tag != null && tag.contains(Leyenda.OBRA))
+            abajo.add(Component.literal("Obra de la leyenda " + tag.getString(Leyenda.OBRA)).withStyle(ChatFormatting.GOLD));
+        else if (tag != null && tag.contains(MAESTRO))
             abajo.add(Component.literal("Hecho por un maestro: " + tag.getString(MAESTRO)).withStyle(ChatFormatting.GOLD));
     }
 

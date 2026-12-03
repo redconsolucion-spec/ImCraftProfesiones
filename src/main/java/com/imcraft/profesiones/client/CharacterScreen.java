@@ -170,7 +170,7 @@ public class CharacterScreen extends Screen {
         int rowH = Math.round(11 * skillScale);
         for (Skills.Skill skill : Skills.SKILLS) {
             double xp = ClientCache.skills.getOrDefault(skill.id(), 0.0);
-            int lvl = Skills.level(xp);
+            int lvl = ClientCache.skills.containsKey("leyenda:" + skill.id()) ? 11 : Skills.level(xp);
             ClientDraw.skillRow(g, this.font, skill.name(), lvl, Skills.progress(xp), x, sy, colW, skillScale,
                     mouseX, mouseY, rowH);
             if (mouseX >= x && mouseX < x + colW && mouseY >= sy && mouseY < sy + rowH) {
@@ -190,9 +190,13 @@ public class CharacterScreen extends Screen {
 
         if (hoveredSkill != null) {
             double xp = ClientCache.skills.getOrDefault(hoveredSkill.id(), 0.0);
+            boolean leyenda = ClientCache.skills.containsKey("leyenda:" + hoveredSkill.id());
             int lvl = Skills.level(xp);
             List<Component> tip = new java.util.ArrayList<>();
-            tip.add(Component.literal(hoveredSkill.name() + " — nivel " + lvl).withStyle(ChatFormatting.GOLD));
+            tip.add(Component.literal(hoveredSkill.name() + " — nivel " + (leyenda ? "11: Leyenda" : String.valueOf(lvl)))
+                    .withStyle(ChatFormatting.GOLD));
+            if (leyenda) tip.add(Component.literal("Eres la única leyenda viva de esta habilidad. Si mueres, la pierdes.")
+                    .withStyle(ChatFormatting.YELLOW));
             tip.add(Component.literal("Sube: " + hoveredSkill.howToLevel()).withStyle(ChatFormatting.GRAY));
             tip.add(Component.literal("Cada nivel: " + hoveredSkill.perLevelText()).withStyle(ChatFormatting.GREEN));
             if (lvl < Skills.MAX_LEVEL) {

@@ -63,9 +63,13 @@ public final class SkillData {
         Map<String, Double> xp = xpMap(p);
         double old = xp.getOrDefault(skill, 0.0);
         int oldLevel = Skills.level(old);
-        if (oldLevel >= Skills.MAX_LEVEL) return;
-
         double mult = KitConfig.settings().multiplicador_experiencia * Stats.mul(PlayerData.stats(p).xp);
+        if (oldLevel >= Skills.MAX_LEVEL) {
+            // 4.22: por encima del 10 se junta aparte hacia la Leyenda (oculto; sin libro)
+            Leyenda.addXp(p, skill, base * mult);
+            return;
+        }
+
         int vol = Skills.bookVolumeForLevel(oldLevel);
         if (PlayerData.hasBook(p, skill + "_" + vol)) mult *= Skills.BOOK_MULTIPLIER[vol - 1];
 

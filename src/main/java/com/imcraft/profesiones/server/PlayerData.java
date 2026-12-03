@@ -265,7 +265,9 @@ public final class PlayerData {
     // ------------------------------------------------------------ acciones
 
     public static void sync(ServerPlayer p) {
-        Network.sendTo(p, new SyncPacket(hasChosen(p), profession(p), traits(p), books(p), SkillData.xpMap(p), magazines(p)));
+        Map<String, Double> xp = SkillData.xpMap(p);
+        Leyenda.agregarAlSync(p, xp);
+        Network.sendTo(p, new SyncPacket(hasChosen(p), profession(p), traits(p), books(p), xp, magazines(p)));
     }
 
     public static void openScreen(ServerPlayer p) {

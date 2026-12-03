@@ -279,6 +279,7 @@ public final class Componentes {
         int nivel = SkillData.level(p, "carpinteria");
         int r = p.getRandom().nextInt(10);
         int cal = 1 + nivel / 3 + (r < 2 ? -1 : r >= 8 ? 1 : 0);
+        if (Leyenda.es(p, "carpinteria")) cal = Math.max(cal, 3); // 4.22: la leyenda nunca talla peor que «buena»
         com.imcraft.profesiones.item.MangoItem.poner(st, com.imcraft.profesiones.item.MangoItem.madera(st), cal);
     }
 

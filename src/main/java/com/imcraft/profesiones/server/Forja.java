@@ -68,6 +68,7 @@ public final class Forja {
                 return;
             }
             int calidad = Fragua.calidad(be.suciedad, SkillData.level(p, "herreria"), p.getRandom().nextDouble());
+            if (Leyenda.es(p, "herreria")) calidad = Math.max(calidad, 3); // 4.22: la leyenda nunca cuela peor que «buena»
             if (be.mult("fallas") < 1 && calidad < 4 && p.getRandom().nextDouble() < 0.25) calidad++;
             PiezaItem pieza = (PiezaItem) ModItems.PIEZAS.get(mi.forma).get();
             salida = PiezaItem.crear(pieza, be.metal, calidad, p.level().getGameTime() + CALIENTE, Fragua.PIEZA.getOrDefault(mi.forma, 1));

@@ -49,6 +49,7 @@ public final class CommonEvents {
     public static void onClone(PlayerEvent.Clone event) {
         PlayerData.copy(event.getOriginal(), event.getEntity());
         if (event.isWasDeath() && event.getEntity() instanceof ServerPlayer player) {
+            if (event.getOriginal() instanceof ServerPlayer old) Leyenda.alMorir(old); // por si otro mod canceló el aviso de muerte
             PlayerData.onDeath(player);
         }
     }
