@@ -78,6 +78,7 @@ public class ImcraftProfesiones {
             com.imcraft.profesiones.block.ModBlocks.SAL_ITEMS.forEach(event::accept);
             event.accept(ModItems.ROCA_SALINA_MOLIDA);
             event.accept(ModItems.BRUJULA_SAL);
+            event.accept(com.imcraft.profesiones.block.ModBlocks.SECADERO_ITEM);
             event.accept(ModItems.VARA);
             event.accept(ModItems.ACOLCHADO);
             event.accept(ModItems.MANGO_HUESO);

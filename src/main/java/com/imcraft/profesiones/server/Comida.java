@@ -138,6 +138,51 @@ public final class Comida {
         ABIERTO.remove(e.getEntity().getUUID());
     }
 
+    // ------------------------------------------------------------------ 5.6: salar, desalar y secar
+
+    public static boolean salada(ItemStack st) {
+        CompoundTag t = st.getTagElement(TAG);
+        return t != null && t.getBoolean("sa");
+    }
+
+    public static boolean seca(ItemStack st) {
+        CompoundTag t = st.getTagElement(TAG);
+        return t != null && t.getBoolean("se");
+    }
+
+    /** Carne o pescado (sin necesitar el mundo, para las recetas). */
+    public static boolean esCarneOPescado(ItemStack st) {
+        if (!st.isEdible()) return false;
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(st.getItem());
+        String path = id == null ? "" : id.getPath();
+        if (path.contains("rotten")) return false;
+        FoodProperties fp = st.getFoodProperties(null);
+        return st.is(ItemTags.FISHES) || PESCADO.matcher(path).find() || (fp != null && fp.isMeat()) || CARNE.matcher(path).find();
+    }
+
+    /** Marca la comida como salada (o le quita la sal); el ritmo se vuelve a calcular en la siguiente revisión. */
+    public static void marcarSal(ItemStack st, boolean salar) {
+        CompoundTag t = st.getOrCreateTagElement(TAG);
+        if (salar) t.putBoolean("sa", true);
+        else t.remove("sa");
+        t.putBoolean("rc", true);
+    }
+
+    /** Seca la comida ya (secadero): devuelve la misma pila o lo que la reemplaza si ya estaba echada a perder. */
+    public static ItemStack secar(ServerLevel lvl, ItemStack st, List<ItemStack> sobras) {
+        ItemStack antes = revisar(lvl, st, AMBIENTE, -1, false, sobras);
+        if (antes != st || !st.isEdible()) return antes;
+        CompoundTag t = st.getOrCreateTagElement(TAG);
+        t.putBoolean("se", true);
+        t.putBoolean("rc", true);
+        return revisar(lvl, st, AMBIENTE, -1, false, sobras);
+    }
+
+    /** ¿Se puede poner a secar? (comida que se echa a perder y que no está seca ya). */
+    public static boolean secable(ServerLevel lvl, ItemStack st) {
+        return st.isEdible() && !seca(st) && (st.getTagElement(TAG) != null || info(lvl, st).vida > 0);
+    }
+
     /** Grupo de la comida (carne, pescado, guiso, pan, dulce, fruta, verdura, otro), para las calorías y macros del peso. */
     public static String grupo(ServerLevel lvl, ItemStack st) {
         return info(lvl, st).grupo;
@@ -162,6 +207,11 @@ public final class Comida {
         CompoundTag t = st.getTagElement(TAG);
         if (t == null || !st.isEdible()) return;
         KitConfig.Ajustes a = KitConfig.settings();
+        if (t.getBoolean("sa")) {
+            net.minecraft.world.effect.MobEffect sed = ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation("toughasnails", "thirst"));
+            if (sed != null) p.addEffect(new MobEffectInstance(sed, 600, 0));
+            p.displayClientMessage(Component.literal("Está muy salado: te da sed.").withStyle(ChatFormatting.GOLD), true);
+        }
         double f = fraccion(st, p.level().getGameTime());
         if (f < 0) return;
         boolean pasada = f >= a.comida_pasada_desde;
@@ -484,6 +534,21 @@ public final class Comida {
             guardar(t, ahora, edad, nuevo, ritmo(nuevo, 0), 0);
             return st;
         }
+        if (t.getBoolean("rc")) {
+            // 5.6: se saló, desaló o secó: se vuelve a calcular con el nuevo ritmo
+            t.remove("rc");
+            if (t.getInt("v") <= 0) {
+                Info in = info(lvl, st);
+                if (in.vida <= 0) return st;
+                t.putInt("v", in.vida);
+            }
+            double mv = t.contains("m") ? t.getDouble("m") : 1.0;
+            long cv = t.contains("c") ? t.getLong("c") : ahora;
+            double edadv = Math.max(0, (ahora - cv) * mv);
+            if (edadv >= t.getInt("v")) return podrir(lvl, st, sobras);
+            guardar(t, ahora, edadv, nuevo, ritmo(nuevo, t.getByte("d")), t.getByte("d"));
+            return st;
+        }
         int v = t.getInt("v");
         if (v <= 0) return st;
         byte s0 = t.getByte("s");
@@ -506,7 +571,17 @@ public final class Comida {
         return st;
     }
 
-    private static void guardar(CompoundTag t, long ahora, double edad, byte s, double m, int d) {
+    /** 5.6: salada y seca se echan a perder mucho más lento, estén donde estén. */
+    private static double factor(CompoundTag t) {
+        KitConfig.Ajustes a = KitConfig.settings();
+        double f = 1;
+        if (t.getBoolean("sa")) f *= a.comida_ritmo_salada;
+        if (t.getBoolean("se")) f *= a.comida_ritmo_seca;
+        return Math.max(1e-4, f);
+    }
+
+    private static void guardar(CompoundTag t, long ahora, double edad, byte s, double mBase, int d) {
+        double m = Math.max(1e-5, mBase * factor(t));
         long c = ahora - (long) Math.ceil(edad / m);
         t.putLong("c", Math.floorDiv(c, CUBETA) * CUBETA);
         if (s != AMBIENTE) {
@@ -723,7 +798,8 @@ public final class Comida {
             default -> "";
         };
         out.add(Component.literal(txt).withStyle(col)
-                .append(Component.literal(donde + descongelada(t.getByte("d"))).withStyle(ChatFormatting.GRAY)));
+                .append(Component.literal((t.getBoolean("sa") ? " · salada" : "") + (t.getBoolean("se") ? " · seca" : "")
+                        + donde + descongelada(t.getByte("d"))).withStyle(ChatFormatting.GRAY)));
     }
 
     private static String descongelada(int d) {

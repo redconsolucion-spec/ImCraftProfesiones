@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  " h ",
+  "ppp",
+  "p p"
+ ],
+ "key": {
+  "h": {
+   "item": "minecraft:string"
+  },
+  "p": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:secadero"
+ }
+}

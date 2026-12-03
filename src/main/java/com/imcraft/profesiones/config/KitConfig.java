@@ -378,6 +378,11 @@ public final class KitConfig {
         public double comida_ritmo_frio = 0.6;
         /** Lo que se descongeló se echa a perder más rápido que lo fresco. */
         public double comida_ritmo_descongelada = 1.4;
+        /** 5.6: salada (carne o pescado + sal) y seca (secadero al sol) se echan a perder así de lento (se multiplican). */
+        public double comida_ritmo_salada = 0.08;
+        public double comida_ritmo_seca = 0.05;
+        /** Ticks de sol directo que tarda en secarse algo en el secadero (12000 = medio día). */
+        public int comida_secado_ticks = 12000;
         /** Desde qué parte de su vida está «pasada» (0 a 1). */
         public double comida_pasada_desde = 0.7;
         /** Comer algo pasado: llena menos (fracción que se pierde) y puede intoxicar. */

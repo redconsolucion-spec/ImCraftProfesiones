@@ -46,6 +46,8 @@ public class EnsambleRecipe extends CustomRecipe {
             SERIALIZERS.register("util", () -> new SimpleCraftingRecipeSerializer<>(UtilRecipe::new));
     public static final RegistryObject<RecipeSerializer<TriturarRecipe>> TRITURAR =
             SERIALIZERS.register("triturar", () -> new SimpleCraftingRecipeSerializer<>(TriturarRecipe::new));
+    public static final RegistryObject<RecipeSerializer<SalarRecipe>> SALAR =
+            SERIALIZERS.register("salar", () -> new SimpleCraftingRecipeSerializer<>(SalarRecipe::new));
     public static final RegistryObject<RecipeSerializer<TallerRecipe>> TALLER =
             SERIALIZERS.register("taller", () -> new SimpleCraftingRecipeSerializer<>(TallerRecipe::new));
 

@@ -37,6 +37,7 @@ public final class MesaClient {
     public static void onRenderers(net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlocks.PIEZA_PUESTA_BE.get(), PiezaPuestaRenderer::new);
         event.registerBlockEntityRenderer(ModBlocks.OBJETO_PUESTO_BE.get(), ObjetoPuestoRenderer::new);
+        event.registerBlockEntityRenderer(ModBlocks.SECADERO_BE.get(), com.imcraft.profesiones.client.secadero.SecaderoRenderer::new);
     }
 
     /** Modelos de los montoncitos (no son de ningún ítem: se cargan aparte). */

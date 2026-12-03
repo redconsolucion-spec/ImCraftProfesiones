@@ -106,6 +106,13 @@ public final class ModBlocks {
     public static final java.util.List<RegistryObject<Item>> SAL_ITEMS = java.util.List.of(
             item("roca_salina_pobre", ROCA_SALINA_POBRE), item("roca_salina_media", ROCA_SALINA_MEDIA), item("roca_salina_rica", ROCA_SALINA_RICA));
 
+    /** 5.6: secadero al sol. */
+    public static final RegistryObject<Block> SECADERO = BLOCKS.register("secadero", () -> new com.imcraft.profesiones.block.secadero.SecaderoBlock(
+            net.minecraft.world.level.block.state.BlockBehaviour.Properties.copy(net.minecraft.world.level.block.Blocks.SPRUCE_TRAPDOOR).noOcclusion()));
+    public static final RegistryObject<BlockEntityType<com.imcraft.profesiones.block.secadero.SecaderoBlockEntity>> SECADERO_BE =
+            BLOCK_ENTITIES.register("secadero", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.secadero.SecaderoBlockEntity::new, SECADERO.get()).build(null));
+    public static final RegistryObject<Item> SECADERO_ITEM = item("secadero", SECADERO);
+
     private static RegistryObject<Item> item(String name, RegistryObject<Block> b) {
         return ModItems.ITEMS.register(name, () -> new BlockItem(b.get(), new Item.Properties()));
     }
