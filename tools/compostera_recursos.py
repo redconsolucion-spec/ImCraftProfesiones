@@ -23,9 +23,11 @@ def main():
     escribir(f"{MOD}/models/item/compostera.json", {"parent": "minecraft:block/composter"})
     escribir(f"{RES}/data/imcraftprof/loot_tables/blocks/compostera.json", {"type": "minecraft:block", "pools": [{"rolls": 1,
              "entries": [{"type": "minecraft:item", "name": "imcraftprof:compostera"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
-    escribir(f"{RES}/data/imcraftprof/recipes/compostera.json", {"type": "minecraft:crafting_shaped", "category": "misc",
-             "pattern": ["SPS", "PDP", "SPS"], "key": {"S": {"item": "minecraft:stick"}, "P": {"tag": "minecraft:planks"},
-             "D": {"item": "minecraft:dirt"}}, "result": {"item": "imcraftprof:compostera"}})
+    # 5.9.1: cajón real = 4 postes (palos) + 2 tablas por lado (8 tablones) clavadas a los postes (2 clavos por punta: 16) + tierra de arranque
+    escribir(f"{RES}/data/imcraftprof/recipes/compostera.json", {"type": "imcraftprof:con_cantidades", "ingredientes": [
+             {"tag": "minecraft:planks", "count": 8}, {"item": "minecraft:stick", "count": 4},
+             {"item": "imcraftprof:clavos", "count": 16}, {"item": "minecraft:dirt", "count": 1}],
+             "result": {"item": "imcraftprof:compostera"}})
     # compostador de vanilla: sin receta y al romperlo suelta tablones
     escribir(f"{RES}/data/minecraft/recipes/composter.json", {"conditions": [{"type": "forge:false"}], "type": "minecraft:crafting_shapeless",
              "ingredients": [{"item": "minecraft:stick"}], "result": {"item": "minecraft:composter"}})

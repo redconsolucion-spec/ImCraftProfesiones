@@ -1,22 +1,23 @@
 {
- "type": "minecraft:crafting_shaped",
- "category": "misc",
- "pattern": [
-  "SPS",
-  "PDP",
-  "SPS"
- ],
- "key": {
-  "S": {
-   "item": "minecraft:stick"
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "tag": "minecraft:planks",
+   "count": 8
   },
-  "P": {
-   "tag": "minecraft:planks"
+  {
+   "item": "minecraft:stick",
+   "count": 4
   },
-  "D": {
-   "item": "minecraft:dirt"
+  {
+   "item": "imcraftprof:clavos",
+   "count": 16
+  },
+  {
+   "item": "minecraft:dirt",
+   "count": 1
   }
- },
+ ],
  "result": {
   "item": "imcraftprof:compostera"
  }
