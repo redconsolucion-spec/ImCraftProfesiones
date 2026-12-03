@@ -239,7 +239,7 @@ def cuerda_fibra():
 
 # ------------------------------------------------------------------ piezas de molde (al salir de la fragua, sin mango)
 def pieza(forma):
-    b, f = 'hierro', 'hierro_filo'
+    b, f = 'pieza', 'pieza_filo'   # claras: el color del metal (o al rojo) lo pone el tinte del juego
     if forma == 'machete':
         c = [placa(7.1, 10.0, 4.0, 16.0, b), placa(10.0, 10.5, 4.6, 15.6, f, 7.8, 8.2), placa(7.7, 10.2, 16.0, 17.6, b),
              placa(7.5, 8.5, 0.0, 4.0, b, 7.75, 8.25)]
@@ -248,7 +248,7 @@ def pieza(forma):
              placa(7.6, 8.4, 0.6, 4.0, b, 7.75, 8.25)]
     elif forma == 'mazo':
         c = [C((4.6, 6.0, 6.2), (11.4, 10.0, 9.8), b), C((4.0, 6.3, 6.5), (4.6, 9.7, 9.5), f), C((11.4, 6.3, 6.5), (12.0, 9.7, 9.5), f),
-             C((7.3, 10.0, 7.3), (8.7, 10.12, 8.7), 'fierro_negro')]
+             C((7.3, 10.0, 7.3), (8.7, 10.12, 8.7), 'pieza_filo')]
         return c
     else:  # punta de lanza / flecha
         c = [placa(7.0, 9.0, 4.0, 6.0, b), placa(7.3, 8.7, 6.0, 8.6, b), placa(7.7, 8.3, 8.6, 10.0, f), redondo(8, 8, 1.4, 1.5, 4.0, b)[0]]
@@ -371,7 +371,7 @@ def modelos():
     n = 0
     for _, items in grupos():
         for nombre, _, cajas, disp in items:
-            escribir_modelo(nombre, cajas, disp, 'comp3d')
+            escribir_modelo(nombre, cajas, disp, 'comp3d', tinte=nombre.startswith('pieza_'))
             n += 1
     print(n, 'modelos')
 

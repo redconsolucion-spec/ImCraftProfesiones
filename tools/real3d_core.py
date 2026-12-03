@@ -75,6 +75,8 @@ MATERIALES = {
     'polvo_hueso': ((238, 234, 222), 'piedra', 0.05),
     'grieta': ((40, 38, 36), 'piedra', 0.05),
     'cobre': ((190, 112, 70), 'metal', 0.06),
+    'pieza': ((228, 228, 228), 'metal', 0.05),
+    'pieza_filo': ((250, 250, 250), 'metal', 0.03),
 }
 
 
@@ -226,10 +228,10 @@ def construir(cajas, semilla):
     return tex, elems
 
 
-def modelo_json(elems, tex_ref, display):
+def modelo_json(elems, tex_ref, display, tinte=False):
     out = []
     for e in elems:
-        el = {'from': e['from'], 'to': e['to'], 'faces': {f: {'uv': uv, 'texture': '#t'} for f, uv in e['caras'].items()}}
+        el = {'from': e['from'], 'to': e['to'], 'faces': {f: dict({'uv': uv, 'texture': '#t'}, **({'tintindex': 0} if tinte else {})) for f, uv in e['caras'].items()}}
         if e['r']:
             ax, ang, org = e['r']
             el['rotation'] = {'origin': [round(v, 3) for v in org], 'axis': ax, 'angle': ang}
@@ -239,7 +241,7 @@ def modelo_json(elems, tex_ref, display):
     return m
 
 
-def escribir_modelo(nombre, cajas, display, carpeta_tex, carpeta_modelo='item'):
+def escribir_modelo(nombre, cajas, display, carpeta_tex, carpeta_modelo='item', tinte=False):
     tex, elems = construir(cajas, nombre)
     d = os.path.join(A, 'textures', 'item', carpeta_tex)
     os.makedirs(d, exist_ok=True)
@@ -248,7 +250,7 @@ def escribir_modelo(nombre, cajas, display, carpeta_tex, carpeta_modelo='item'):
     p = os.path.join(A, 'models', carpeta_modelo, nombre + '.json')
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, 'w', encoding='utf-8') as fh:
-        json.dump(modelo_json(elems, ref, display), fh, indent=1)
+        json.dump(modelo_json(elems, ref, display, tinte), fh, indent=1)
 
 
 # ------------------------------------------------------------------ visor
