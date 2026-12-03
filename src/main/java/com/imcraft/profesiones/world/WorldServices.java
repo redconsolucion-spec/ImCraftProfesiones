@@ -95,6 +95,17 @@ public final class WorldServices {
         return out(level, true);
     }
 
+    /**
+     * Momento (en {@code getGameTime()}) en que se fue la luz, o -1 si no se ha ido.
+     * Se calcula desde el día del corte (las noches que se duermen cuentan como si hubieran pasado).
+     */
+    public static long powerOutSince(ServerLevel level) {
+        if (!powerOut(level)) return -1;
+        ServerLevel ow = level.getServer().overworld();
+        long inicioDia = (Data.get(ow).powerDay - 1L) * 24000L;
+        return Math.max(0, ow.getGameTime() - Math.max(0, ow.getDayTime() - inicioDia));
+    }
+
     /** ¿Ya se cortó el agua en este mundo? */
     public static boolean waterOut(ServerLevel level) {
         return out(level, false);

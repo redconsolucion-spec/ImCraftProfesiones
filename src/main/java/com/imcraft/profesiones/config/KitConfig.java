@@ -347,6 +347,51 @@ public final class KitConfig {
         /** Un generador de Refurbished encendido a esta distancia (bloques) da luz a los aparatos de otros mods. */
         public int corte_radio_generador = 12;
 
+        /** 5.3: la comida se echa a perder (fresca → pasada → echada a perder). Sirve con cualquier mod de comida. */
+        public boolean comida_se_echa_a_perder = true;
+        /** Días de juego que dura cada grupo a temperatura normal (lo detecta por etiquetas forge y por el id). */
+        public double comida_dias_carne_cruda = 2;
+        public double comida_dias_pescado_crudo = 1.5;
+        public double comida_dias_carne_cocida = 4;
+        public double comida_dias_pescado_cocido = 3;
+        public double comida_dias_guiso = 3;
+        public double comida_dias_pan = 5;
+        public double comida_dias_dulce = 15;
+        public double comida_dias_fruta = 6;
+        public double comida_dias_verdura = 10;
+        public double comida_dias_seco = 60;
+        public double comida_dias_otro = 6;
+        /**
+         * Excepciones, se revisan primero: "patron=dias" (patrón = expresión regular sobre "mod:item", o "#etiqueta").
+         * 0 días = nunca se echa a perder.
+         */
+        public List<String> comida_dias_excepciones = new ArrayList<>(List.of(
+                "minecraft:(golden_apple|enchanted_golden_apple|golden_carrot|honey_bottle|rotten_flesh|spider_eye|poisonous_potato|chorus_fruit)=0",
+                "imcraftprof:comida_echada_a_perder=0",
+                ".*:(.*canned.*|.*_can|.*_can_.*|.*enlatad.*|.*_jar|.*tin_of.*|.*_mre|.*ration.*|.*racion.*)=0",
+                ".*:.*(dried|jerky|cecina|hardtack).*=60"));
+        /** Qué tan rápido se echa a perder (1 = normal). */
+        public double comida_ritmo_refri = 0.25;
+        public double comida_ritmo_congelador = 0.02;
+        public double comida_ritmo_hielera = 0.6;
+        /** Cofres en biomas fríos o en sótanos (5 bloques bajo el nivel del mar). */
+        public double comida_ritmo_frio = 0.6;
+        /** Lo que se descongeló se echa a perder más rápido que lo fresco. */
+        public double comida_ritmo_descongelada = 1.4;
+        /** Desde qué parte de su vida está «pasada» (0 a 1). */
+        public double comida_pasada_desde = 0.7;
+        /** Comer algo pasado: llena menos (fracción que se pierde) y puede intoxicar. */
+        public double comida_pasada_llena_menos = 0.3;
+        public double comida_pasada_intoxicacion = 0.25;
+        /** Comer algo descongelado: llena menos (pierde nutrientes). */
+        public double comida_descongelada_llena_menos = 0.25;
+        /** La comida del botín ya tiene días (algo puede salir echado a perder). */
+        public boolean comida_botin_vieja = true;
+        /** Bloques que enfrían (expresiones regulares sobre "mod:bloque"). Refri y congelador necesitan luz. */
+        public List<String> comida_bloques_congelador = new ArrayList<>(List.of(".*:.*freezer.*", ".*:.*congelador.*"));
+        public List<String> comida_bloques_refri = new ArrayList<>(List.of(".*:.*(fridge|refri|nevera).*"));
+        public List<String> comida_bloques_hielera = new ArrayList<>(List.of(".*:.*_cooler", ".*:.*hielera.*", ".*:.*icebox.*"));
+
         /** Vehículos abandonados (Vehicle Restored) en calles, gasolineras, cocheras, granjas y retenes. */
         public boolean vehiculos_abandonados = true;
         /** Probabilidad de que un tramo de calle tenga un vehículo (0 a 1). */

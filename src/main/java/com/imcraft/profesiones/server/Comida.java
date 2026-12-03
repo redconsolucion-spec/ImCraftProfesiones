@@ -1,0 +1,483 @@
+package com.imcraft.profesiones.server;
+
+import com.imcraft.profesiones.ImcraftProfesiones;
+import com.imcraft.profesiones.config.KitConfig;
+import com.imcraft.profesiones.item.ModItems;
+import com.imcraft.profesiones.world.WorldServices;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.Container;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodData;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.BowlFoodItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.SuspiciousStewItem;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.ComposterBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.ChestType;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.living.LivingEntityUseItemEvent;
+import net.minecraftforge.event.entity.player.PlayerContainerEvent;
+import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.registries.ForgeRegistries;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.regex.Pattern;
+
+/**
+ * 5.3: la comida se echa a perder (fresca → pasada → echada a perder), con cualquier mod de comida.
+ * <p>
+ * NBT {@code imcraft_com}: {@code c} = creación «normalizada» (gameTime, redondeada a {@link #CUBETA} para que se apile),
+ * {@code v} = vida en ticks a ritmo normal, {@code m} = ritmo actual (falta = 1), {@code s} = dónde está
+ * (falta = ambiente), {@code d} = descongelada, {@code u} = última revisión dentro de un refri/congelador.
+ * Edad = (ahora − c) × m; se echa a perder cuando edad ≥ v. Al cambiar de lugar se recalcula {@code c} con el nuevo ritmo.
+ * Todo es perezoso: se revisa en el inventario (cada 2 s) y en los contenedores al abrirlos y cerrarlos.
+ */
+@Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID)
+public final class Comida {
+
+    public static final String TAG = "imcraft_com";
+    public static final byte AMBIENTE = 0, REFRI = 1, CONGELADOR = 2, HIELERA = 3, FRIO = 4;
+    private static final long CUBETA = 1200;
+    private static final long DIA = 24000;
+    private static final String VISTO = "imcraftprof_comida_vista";
+
+    private static final Pattern CRUDO = Pattern.compile("(^|_)(raw|crud[oa]s?)(_|$)");
+    private static final Pattern PESCADO = Pattern.compile("(fish|cod|salmon|tuna|shrimp|prawn|squid|crab|clam|oyster|mussel|(^|_)eel|trout|(^|_)bass|carp(_|$)|calamari|fillet|sashimi|sushi|pescado|camaron)");
+    private static final Pattern CARNE = Pattern.compile("(beef|pork|mutton|lamb|chicken|rabbit|meat|steak|bacon|(^|_)ham(_|$)|sausage|venison|(^|_)chop|(^|_)ribs?(_|$)|loin|liver|(^|_)heart(_|$)|brisket|tongue|kidney|tripe|giblet|carne|goat|duck|turkey|patty|veal|cutlet|drumstick|(^|_)wings?(_|$)|breast|thigh|shank|flank|sirloin|kebab|(^|_)leg(_|$)|blood)");
+    private static final Pattern GUISO = Pattern.compile("(stew|soup|chili|curry|salad|pasta|noodle|risotto|porridge|sopa|guiso|caldo|ratatouille|goulash|(^|_)rice|platter|plate|_bowl|feast|casserole|omelet|(^|_)eggs?(_|$))");
+    private static final Pattern PAN = Pattern.compile("(bread|(^|_)buns?(_|$)|toast|(^|_)pie(_|$)|cake|muffin|pancake|waffle|tortilla|pizza|sandwich|burger|wrap|dumpling|empanada|bagel|croissant|(^|_)rolls?(_|$)|baguette)");
+    private static final Pattern DULCE = Pattern.compile("(cookie|biscuit|candy|chocolate|cracker|(^|_)jam(_|$)|jelly|syrup|honey|caramel|fudge|sweet|dulce|marshmallow|gumm|lollipop|sugar)");
+    private static final Pattern FRUTA = Pattern.compile("(apple|berry|berries|melon|fruit|cherry|grape|orange|lemon|(^|_)lime|banana|peach|(^|_)pear(_|$)|plum|mango|coconut|pineapple|kiwi|(^|_)fig(_|$)|apricot|avocado|citrus|pomegranate|papaya|fruta)");
+    private static final Pattern VERDURA = Pattern.compile("(carrot|potato|beet|cabbage|tomato|onion|pumpkin|corn|lettuce|pepper|cucumber|garlic|bean|(^|_)peas?(_|$)|squash|eggplant|radish|turnip|leek|celery|spinach|broccoli|cauliflower|kelp|mushroom|hongo|verdura|(^|_)papa|zanahoria)");
+
+    private static final net.minecraft.tags.TagKey<Item> FRUTAS = ItemTags.create(new ResourceLocation("forge", "fruits"));
+    private static final net.minecraft.tags.TagKey<Item> VERDURAS = ItemTags.create(new ResourceLocation("forge", "vegetables"));
+
+    private record Info(int vida, boolean carne) {}
+
+    private static final Map<Item, Info> INFO = new ConcurrentHashMap<>();
+    private static final Map<Block, Byte> BLOQUES = new ConcurrentHashMap<>();
+    private static final Map<String, Pattern> PATRONES = new ConcurrentHashMap<>();
+    private static volatile KitConfig.Ajustes cacheDe;
+
+    /** Último clic a un bloque (para saber qué contenedor se abrió) y contenedor abierto por jugador. */
+    private static final Map<UUID, long[]> CLIC = new ConcurrentHashMap<>();
+    private static final Map<UUID, Long> ABIERTO = new ConcurrentHashMap<>();
+
+    public static boolean activa() {
+        return KitConfig.settings().comida_se_echa_a_perder;
+    }
+
+    // ------------------------------------------------------------------ eventos
+
+    @SubscribeEvent
+    public static void onTick(TickEvent.PlayerTickEvent e) {
+        if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p) || p.tickCount % 40 != 0 || !activa()) return;
+        ServerLevel lvl = p.serverLevel();
+        List<ItemStack> sobras = new ArrayList<>();
+        int podridas = revisarTodo(lvl, p.getInventory(), AMBIENTE, false, false, sobras);
+        juntar(p.getInventory());
+        for (ItemStack s : sobras) if (!p.getInventory().add(s)) p.drop(s, false);
+        if (podridas > 0) p.displayClientMessage(Component.literal("Algo de tu comida se echó a perder.").withStyle(ChatFormatting.GOLD), true);
+    }
+
+    @SubscribeEvent
+    public static void onClic(PlayerInteractEvent.RightClickBlock e) {
+        if (e.getLevel().isClientSide()) return;
+        CLIC.put(e.getEntity().getUUID(), new long[]{e.getPos().asLong(), e.getLevel().getGameTime()});
+    }
+
+    @SubscribeEvent
+    public static void onAbrir(PlayerContainerEvent.Open e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !activa() || e.getContainer() == p.inventoryMenu) return;
+        long[] c = CLIC.remove(p.getUUID());
+        if (c == null || p.level().getGameTime() - c[1] > 2) return;
+        ABIERTO.put(p.getUUID(), c[0]);
+        procesar(p.serverLevel(), BlockPos.of(c[0]));
+    }
+
+    @SubscribeEvent
+    public static void onCerrar(PlayerContainerEvent.Close e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
+        Long pos = ABIERTO.remove(p.getUUID());
+        if (pos != null && activa()) procesar(p.serverLevel(), BlockPos.of(pos));
+    }
+
+    @SubscribeEvent
+    public static void onSalir(PlayerEvent.PlayerLoggedOutEvent e) {
+        CLIC.remove(e.getEntity().getUUID());
+        ABIERTO.remove(e.getEntity().getUUID());
+    }
+
+    /** Comer: lo pasado llena menos y puede intoxicar; lo descongelado perdió nutrientes. */
+    @SubscribeEvent
+    public static void onComer(LivingEntityUseItemEvent.Finish e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !activa()) return;
+        ItemStack st = e.getItem();
+        CompoundTag t = st.getTagElement(TAG);
+        if (t == null || !st.isEdible()) return;
+        KitConfig.Ajustes a = KitConfig.settings();
+        double f = fraccion(st, p.level().getGameTime());
+        if (f < 0) return;
+        boolean pasada = f >= a.comida_pasada_desde, desc = t.getBoolean("d");
+        double pen = Math.min(1, (desc ? a.comida_descongelada_llena_menos : 0) + (pasada ? a.comida_pasada_llena_menos : 0));
+        FoodProperties fp = st.getFoodProperties(p);
+        if (fp != null && pen > 0) {
+            FoodData fd = p.getFoodData();
+            fd.setFoodLevel(Math.max(0, fd.getFoodLevel() - (int) Math.round(fp.getNutrition() * pen)));
+            fd.setSaturation((float) Math.max(0, fd.getSaturationLevel() - fp.getNutrition() * fp.getSaturationModifier() * 2F * pen));
+        }
+        if (!pasada) return;
+        double prob = a.comida_pasada_intoxicacion * (f >= 1 ? 2.5 : 1);
+        if (p.getRandom().nextDouble() < prob) {
+            Salud.sumar(p, "intoxicacion", f >= 1 ? 2 : 1, true);
+            p.addEffect(new MobEffectInstance(MobEffects.HUNGER, 600, 0));
+            p.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 140, 0, false, false, true));
+            p.displayClientMessage(Component.literal("Algo no te cayó bien: la comida estaba pasada.").withStyle(ChatFormatting.RED), true);
+        } else {
+            p.displayClientMessage(Component.literal("Sabía raro: estaba pasada.").withStyle(ChatFormatting.GOLD), true);
+        }
+    }
+
+    // ------------------------------------------------------------------ contenedores
+
+    /** Revisa el contenedor en {@code pos} (y la otra mitad de un cofre doble) según qué tan frío es. */
+    private static void procesar(ServerLevel lvl, BlockPos pos) {
+        BlockState st = lvl.getBlockState(pos);
+        List<BlockPos> ps = new ArrayList<>(List.of(pos));
+        if (st.getBlock() instanceof ChestBlock && st.hasProperty(ChestBlock.TYPE) && st.getValue(ChestBlock.TYPE) != ChestType.SINGLE)
+            ps.add(pos.relative(ChestBlock.getConnectedDirection(st)));
+        for (BlockPos q : ps) {
+            BlockEntity be = lvl.getBlockEntity(q);
+            if (!(be instanceof Container c)) continue;
+            byte tipo = tipoBloque(lvl.getBlockState(q).getBlock());
+            byte ambiente = esFrio(lvl, q) ? FRIO : AMBIENTE;
+            byte nuevo = tipo == AMBIENTE ? ambiente : tipo;
+            boolean sinLuz = (tipo == REFRI || tipo == CONGELADOR) && !Energia.hay(lvl, q);
+            if (sinLuz) nuevo = ambiente;
+            boolean primera = !be.getPersistentData().getBoolean(VISTO);
+            List<ItemStack> sobras = new ArrayList<>();
+            int n = revisarTodo(lvl, c, nuevo, sinLuz, primera, sobras);
+            juntar(c);
+            for (ItemStack s : sobras) {
+                for (int i = 0; i < c.getContainerSize() && !s.isEmpty(); i++) {
+                    if (c.getItem(i).isEmpty()) {
+                        c.setItem(i, s);
+                        s = ItemStack.EMPTY;
+                    }
+                }
+                if (!s.isEmpty()) Block.popResource(lvl, q, s);
+            }
+            if (primera) be.getPersistentData().putBoolean(VISTO, true);
+            if (n >= 0) be.setChanged();
+        }
+    }
+
+    /** Revisa cada casilla; devuelve cuántas se echaron a perder. */
+    private static int revisarTodo(ServerLevel lvl, Container c, byte nuevo, boolean sinLuz, boolean botin, List<ItemStack> sobras) {
+        int podridas = 0;
+        long corte = sinLuz ? WorldServices.powerOutSince(lvl) : -1;
+        for (int i = 0; i < c.getContainerSize(); i++) {
+            ItemStack it = c.getItem(i);
+            if (it.isEmpty()) continue;
+            ItemStack r = revisar(lvl, it, nuevo, corte, botin, sobras);
+            if (r != it) {
+                c.setItem(i, r);
+                podridas++;
+            }
+        }
+        return podridas;
+    }
+
+    /**
+     * Pone o pone al día el NBT de una comida. Devuelve la misma pila o, si ya se echó a perder, la que la reemplaza.
+     * {@code corte} ≥ 0: el refri o congelador se quedó sin luz desde ese momento (o desde la última revisión, lo más tarde).
+     */
+    private static ItemStack revisar(ServerLevel lvl, ItemStack st, byte nuevo, long corte, boolean botin, List<ItemStack> sobras) {
+        if (st.isEmpty() || !st.isEdible()) return st;
+        long ahora = lvl.getGameTime();
+        CompoundTag t = st.getTagElement(TAG);
+        if (t == null) {
+            Info in = info(lvl, st);
+            if (in.vida <= 0) return st;
+            double edad = botin && KitConfig.settings().comida_botin_vieja ? in.vida * (0.1 + lvl.random.nextDouble() * 1.1) : 0;
+            if (edad >= in.vida) return podrir(lvl, st, sobras);
+            t = st.getOrCreateTagElement(TAG);
+            t.putInt("v", in.vida);
+            guardar(t, ahora, edad, nuevo, ritmo(nuevo, false), false);
+            return st;
+        }
+        int v = t.getInt("v");
+        if (v <= 0) return st;
+        byte s0 = t.getByte("s");
+        boolean d = t.getBoolean("d");
+        double m0 = t.contains("m") ? t.getDouble("m") : 1.0;
+        long c = t.getLong("c");
+        if (s0 == nuevo) {
+            if ((ahora - c) * m0 >= v) return podrir(lvl, st, sobras);
+            if (nuevo != AMBIENTE && t.getLong("u") != ahora) t.putLong("u", ahora);
+            return st;
+        }
+        long fin = ahora;
+        if (corte >= 0 && (s0 == REFRI || s0 == CONGELADOR)) fin = Math.max(corte, t.getLong("u"));
+        fin = Math.max(c, Math.min(ahora, fin));
+        boolean d2 = d || (s0 == CONGELADOR && nuevo != CONGELADOR);
+        double m1 = ritmo(nuevo, d2);
+        double edad = (fin - c) * m0 + (ahora - fin) * m1;
+        if (edad >= v) return podrir(lvl, st, sobras);
+        guardar(t, ahora, edad, nuevo, m1, d2);
+        return st;
+    }
+
+    private static void guardar(CompoundTag t, long ahora, double edad, byte s, double m, boolean d) {
+        long c = ahora - (long) Math.ceil(edad / m);
+        t.putLong("c", Math.floorDiv(c, CUBETA) * CUBETA);
+        if (s != AMBIENTE) {
+            t.putByte("s", s);
+            t.putLong("u", ahora);
+        } else {
+            t.remove("s");
+            t.remove("u");
+        }
+        if (m != 1.0) t.putDouble("m", m);
+        else t.remove("m");
+        if (d) t.putBoolean("d", true);
+        else t.remove("d");
+    }
+
+    private static ItemStack podrir(ServerLevel lvl, ItemStack st, List<ItemStack> sobras) {
+        Info in = info(lvl, st);
+        int n = st.getCount();
+        ItemStack resto = st.hasCraftingRemainingItem() ? st.getCraftingRemainingItem()
+                : (st.getItem() instanceof BowlFoodItem || st.getItem() instanceof SuspiciousStewItem) ? new ItemStack(Items.BOWL) : ItemStack.EMPTY;
+        if (!resto.isEmpty() && !resto.is(st.getItem())) {
+            resto = resto.copy();
+            resto.setCount(Math.min(resto.getMaxStackSize(), n));
+            sobras.add(resto);
+        }
+        return new ItemStack(in.carne ? Items.ROTTEN_FLESH : ModItems.COMIDA_PODRIDA.get(), n);
+    }
+
+    /** Junta pilas de la misma comida que solo difieren en la fecha (se queda la más vieja). */
+    private static void juntar(Container c) {
+        for (int i = 0; i < c.getContainerSize(); i++) {
+            ItemStack a = c.getItem(i);
+            if (a.isEmpty() || a.getTagElement(TAG) == null || a.getCount() >= a.getMaxStackSize()) continue;
+            for (int j = i + 1; j < c.getContainerSize() && a.getCount() < a.getMaxStackSize(); j++) {
+                ItemStack b = c.getItem(j);
+                if (b.isEmpty() || !mismos(a, b)) continue;
+                int q = Math.min(b.getCount(), a.getMaxStackSize() - a.getCount());
+                CompoundTag ta = a.getTagElement(TAG), tb = b.getTagElement(TAG);
+                ta.putLong("c", Math.min(ta.getLong("c"), tb.getLong("c")));
+                a.grow(q);
+                b.shrink(q);
+                if (b.isEmpty()) c.setItem(j, ItemStack.EMPTY);
+                c.setChanged();
+            }
+        }
+    }
+
+    private static boolean mismos(ItemStack a, ItemStack b) {
+        if (a.getItem() != b.getItem() || a.getTag() == null || b.getTag() == null) return false;
+        CompoundTag ca = a.getTag().copy(), cb = b.getTag().copy();
+        if (!ca.contains(TAG) || !cb.contains(TAG)) return false;
+        for (CompoundTag x : List.of(ca.getCompound(TAG), cb.getCompound(TAG))) {
+            x.remove("c");
+            x.remove("u");
+        }
+        return ca.equals(cb);
+    }
+
+    // ------------------------------------------------------------------ clasificación
+
+    private static void revisarCache() {
+        KitConfig.Ajustes a = KitConfig.settings();
+        if (cacheDe != a) {
+            INFO.clear();
+            BLOQUES.clear();
+            cacheDe = a;
+        }
+    }
+
+    private static double ritmo(byte s, boolean descongelada) {
+        KitConfig.Ajustes a = KitConfig.settings();
+        double m = switch (s) {
+            case REFRI -> a.comida_ritmo_refri;
+            case CONGELADOR -> a.comida_ritmo_congelador;
+            case HIELERA -> a.comida_ritmo_hielera;
+            case FRIO -> a.comida_ritmo_frio;
+            default -> 1.0;
+        };
+        if (descongelada && s != CONGELADOR) m *= a.comida_ritmo_descongelada;
+        return Math.max(1e-4, m);
+    }
+
+    private static boolean esFrio(ServerLevel lvl, BlockPos pos) {
+        return lvl.getBiome(pos).value().getBaseTemperature() < 0.15F || pos.getY() < lvl.getSeaLevel() - 5;
+    }
+
+    private static byte tipoBloque(Block b) {
+        revisarCache();
+        return BLOQUES.computeIfAbsent(b, k -> {
+            ResourceLocation id = ForgeRegistries.BLOCKS.getKey(k);
+            if (id == null) return AMBIENTE;
+            String s = id.toString();
+            KitConfig.Ajustes a = KitConfig.settings();
+            if (algunoCoincide(s, a.comida_bloques_congelador)) return CONGELADOR;
+            if (algunoCoincide(s, a.comida_bloques_refri)) return REFRI;
+            if (algunoCoincide(s, a.comida_bloques_hielera)) return HIELERA;
+            return AMBIENTE;
+        });
+    }
+
+    private static boolean algunoCoincide(String id, List<String> patrones) {
+        if (patrones == null) return false;
+        for (String p : patrones) if (coincide(id, p)) return true;
+        return false;
+    }
+
+    private static boolean coincide(String id, String patron) {
+        try {
+            return PATRONES.computeIfAbsent(patron, Pattern::compile).matcher(id).matches();
+        } catch (Exception ex) {
+            return false;
+        }
+    }
+
+    private static Info info(ServerLevel lvl, ItemStack st) {
+        revisarCache();
+        return INFO.computeIfAbsent(st.getItem(), it -> clasificar(lvl, st));
+    }
+
+    private static Info clasificar(ServerLevel lvl, ItemStack st) {
+        KitConfig.Ajustes a = KitConfig.settings();
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(st.getItem());
+        String full = id == null ? "" : id.toString(), path = id == null ? "" : id.getPath();
+        FoodProperties fp = st.getFoodProperties(null);
+        boolean pescado = st.is(ItemTags.FISHES) || PESCADO.matcher(path).find();
+        boolean carne = !pescado && ((fp != null && fp.isMeat()) || CARNE.matcher(path).find());
+        if (a.comida_dias_excepciones != null) {
+            for (String r : a.comida_dias_excepciones) {
+                int k = r.lastIndexOf('=');
+                if (k <= 0) continue;
+                String pat = r.substring(0, k).trim();
+                boolean ok = pat.startsWith("#") ? st.is(ItemTags.create(new ResourceLocation(pat.substring(1)))) : coincide(full, pat);
+                if (!ok) continue;
+                try {
+                    return new Info((int) Math.round(Double.parseDouble(r.substring(k + 1).trim()) * DIA), pescado || carne);
+                } catch (NumberFormatException ex) {
+                    return new Info(0, false);
+                }
+            }
+        }
+        double dias;
+        if (pescado || carne) {
+            boolean crudo = CRUDO.matcher(path).find() || seCocina(lvl, st);
+            dias = pescado ? (crudo ? a.comida_dias_pescado_crudo : a.comida_dias_pescado_cocido)
+                    : (crudo ? a.comida_dias_carne_cruda : a.comida_dias_carne_cocida);
+        } else if (st.getItem() instanceof BowlFoodItem || st.getItem() instanceof SuspiciousStewItem || GUISO.matcher(path).find()) {
+            dias = a.comida_dias_guiso;
+        } else if (PAN.matcher(path).find()) {
+            dias = a.comida_dias_pan;
+        } else if (DULCE.matcher(path).find()) {
+            dias = a.comida_dias_dulce;
+        } else if (st.is(FRUTAS) || FRUTA.matcher(path).find()) {
+            dias = a.comida_dias_fruta;
+        } else if (st.is(VERDURAS) || VERDURA.matcher(path).find()) {
+            dias = a.comida_dias_verdura;
+        } else {
+            dias = a.comida_dias_otro;
+        }
+        return new Info((int) Math.round(dias * DIA), pescado || carne);
+    }
+
+    /** ¿Se puede cocinar en el horno y sale comida? (así se sabe que está cruda, para cualquier mod). */
+    private static boolean seCocina(ServerLevel lvl, ItemStack st) {
+        try {
+            return lvl.getRecipeManager().getRecipeFor(RecipeType.SMELTING, new SimpleContainer(st.copyWithCount(1)), lvl)
+                    .map(r -> r.getResultItem(lvl.registryAccess()).isEdible()).orElse(false);
+        } catch (Exception ex) {
+            return false;
+        }
+    }
+
+    // ------------------------------------------------------------------ descripción (cliente)
+
+    /** Parte de su vida que ya pasó (0 = recién hecha, 1 = echada a perder); -1 si no se echa a perder. */
+    public static double fraccion(ItemStack st, long ahora) {
+        CompoundTag t = st.getTagElement(TAG);
+        if (t == null) return -1;
+        int v = t.getInt("v");
+        if (v <= 0) return -1;
+        double m = t.contains("m") ? t.getDouble("m") : 1.0;
+        return Math.max(0, (ahora - t.getLong("c")) * m / v);
+    }
+
+    public static void descripcion(ItemStack st, List<Component> out, long ahora) {
+        double f = fraccion(st, ahora);
+        if (f < 0) return;
+        CompoundTag t = st.getTagElement(TAG);
+        double desde = KitConfig.settings().comida_pasada_desde;
+        String txt;
+        ChatFormatting col;
+        if (f >= 1) {
+            txt = "Echada a perder";
+            col = ChatFormatting.DARK_RED;
+        } else if (f >= desde) {
+            txt = "Pasada";
+            col = ChatFormatting.GOLD;
+        } else if (f >= desde * 0.6) {
+            txt = "Todavía buena";
+            col = ChatFormatting.YELLOW;
+        } else {
+            txt = "Fresca";
+            col = ChatFormatting.GREEN;
+        }
+        String donde = switch (t.getByte("s")) {
+            case REFRI -> " · en el refri";
+            case CONGELADOR -> " · congelada";
+            case HIELERA -> " · en la hielera";
+            case FRIO -> " · en lugar fresco";
+            default -> "";
+        };
+        out.add(Component.literal(txt).withStyle(col)
+                .append(Component.literal(donde + (t.getBoolean("d") ? " · descongelada" : "")).withStyle(ChatFormatting.GRAY)));
+    }
+
+    /** La comida echada a perder sirve para la composta. */
+    @Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
+    public static final class Arranque {
+        @SubscribeEvent
+        public static void onSetup(FMLCommonSetupEvent e) {
+            e.enqueueWork(() -> ComposterBlock.COMPOSTABLES.put(ModItems.COMIDA_PODRIDA.get(), 0.65F));
+        }
+
+        private Arranque() {}
+    }
+
+    private Comida() {}
+}

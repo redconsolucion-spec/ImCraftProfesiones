@@ -56,6 +56,7 @@ public final class ModItems {
     public static RegistryObject<Item> MANGO_CORTO, MANGO_LARGO, MANGO_FORRADO;
     /** 5.0: duela de arco, culata de ballesta y tendón (se saca al destazar). */
     public static RegistryObject<Item> DUELA, CULATA, TENDON;
+    public static RegistryObject<Item> COMIDA_PODRIDA;
     /** 5.1: vara de caña y tela acolchada (forro de armadura). */
     public static RegistryObject<Item> VARA, ACOLCHADO;
     /** 5.2: mango de hueso, cuerda de fibra y piedra de afilar. */
@@ -135,6 +136,7 @@ public final class ModItems {
         DUELA = ITEMS.register("duela", () -> new TallaItem("duela", new Item.Properties().stacksTo(16)));
         CULATA = ITEMS.register("culata", () -> new TallaItem("culata", new Item.Properties().stacksTo(16)));
         TENDON = ITEMS.register("tendon", () -> new Item(new Item.Properties()));
+        COMIDA_PODRIDA = ITEMS.register("comida_echada_a_perder", () -> new Item(new Item.Properties()));
         VARA = ITEMS.register("vara", () -> new TallaItem("vara", new Item.Properties().stacksTo(16)));
         ACOLCHADO = ITEMS.register("acolchado", () -> new Item(new Item.Properties()));
         MANGO_HUESO = ITEMS.register("mango_hueso", () -> new MangoItem("hueso", new Item.Properties().stacksTo(16)));
