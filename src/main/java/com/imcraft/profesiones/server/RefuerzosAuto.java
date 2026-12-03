@@ -147,7 +147,7 @@ public final class RefuerzosAuto {
 
     private static final Map<UUID, Trabajo> TRABAJOS = new ConcurrentHashMap<>();
 
-    @SubscribeEvent(priority = EventPriority.HIGH)
+    @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onInteract(PlayerInteractEvent.EntityInteract event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || event.getHand() != InteractionHand.MAIN_HAND) return;
         Entity auto = event.getTarget();
