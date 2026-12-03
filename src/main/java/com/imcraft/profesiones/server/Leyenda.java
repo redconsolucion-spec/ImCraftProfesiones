@@ -13,6 +13,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
@@ -166,6 +167,7 @@ public final class Leyenda {
         p.sendSystemMessage(Component.literal(nombreHab + " sube a nivel 11: Leyenda. Mientras vivas, nadie más podrá alcanzarlo. "
                 + "Tus obras llevarán tu nombre.").withStyle(ChatFormatting.GOLD));
         refrescarNombre(p);
+        refrescarComandos(p);
         PlayerData.sync(p);
     }
 
@@ -194,6 +196,7 @@ public final class Leyenda {
         }
         d.setDirty();
         refrescarNombre(p);
+        refrescarComandos(p);
     }
 
     // ------------------------------------------------------------------ títulos
@@ -241,7 +244,10 @@ public final class Leyenda {
 
     @SubscribeEvent
     public static void onReaparecer(PlayerEvent.PlayerRespawnEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p) refrescarNombre(p);
+        if (e.getEntity() instanceof ServerPlayer p) {
+            refrescarNombre(p);
+            refrescarComandos(p);
+        }
     }
 
     // ------------------------------------------------------------------ diario de la leyenda (4.22.1)
@@ -360,6 +366,112 @@ public final class Leyenda {
             else dis = "Discípulo de " + c.getString("leyenda");
         }
         return suc != null ? suc : dis;
+    }
+
+    // ------------------------------------------------------------------ bautizar obras (4.22.2)
+
+    /** NBT en el objeto: ya lo bautizó su leyenda (una vez por objeto). */
+    public static final String BAUTIZO = "imcraft_bautizo";
+
+    /** Solo la ven las leyendas vivas (el comando no aparece para nadie más: el 11 sigue oculto). */
+    @SubscribeEvent
+    public static void onComandos(net.minecraftforge.event.RegisterCommandsEvent e) {
+        e.getDispatcher().register(net.minecraft.commands.Commands.literal("bautizar")
+                .requires(src -> src.getEntity() instanceof ServerPlayer sp && !habilidadesDe(sp).isEmpty())
+                .then(net.minecraft.commands.Commands.argument("nombre", com.mojang.brigadier.arguments.StringArgumentType.greedyString())
+                        .executes(ctx -> {
+                            ServerPlayer sp = ctx.getSource().getPlayerOrException();
+                            bautizar(sp, com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "nombre"));
+                            return 1;
+                        })));
+    }
+
+    /** Vuelve a mandar los comandos (para que aparezca o desaparezca /bautizar). */
+    private static void refrescarComandos(ServerPlayer p) {
+        if (p.getServer() != null) p.getServer().getCommands().sendCommands(p);
+    }
+
+    /**
+     * La leyenda bautiza una obra suya (en la mano): nombre propio dorado «<nombre> — obra de <leyenda>», legendaria
+     * (3 propiedades mayores, Rareza.hacerLegendaria) y 1 rasgo único (los de Temperamentos.RASGOS). Una vez por objeto;
+     * "leyenda_bautizos" por reinado. No con objetos que tengan temperamento.
+     */
+    public static void bautizar(ServerPlayer p, String nombre) {
+        ItemStack st = p.getMainHandItem();
+        CompoundTag tag = st.getTag();
+        String n = nombre == null ? "" : nombre.replace("§", "").trim();
+        if (st.isEmpty() || tag == null || !tag.contains(OBRA)) {
+            aviso(p, "Toma en la mano una obra tuya para bautizarla.");
+            return;
+        }
+        CompoundTag cr = tag.getCompound(Rareza.CREADOR);
+        if (!cr.hasUUID("uuid") || !cr.getUUID("uuid").equals(p.getUUID())) {
+            aviso(p, "Solo puedes bautizar tus propias obras.");
+            return;
+        }
+        String hab = com.imcraft.profesiones.data.Temas.tema(com.imcraft.profesiones.data.Temas.de(st)).habilidad;
+        if (!es(p, hab)) {
+            aviso(p, "Esta obra es de un oficio del que no eres leyenda.");
+            return;
+        }
+        if (tag.getBoolean(BAUTIZO)) {
+            aviso(p, "Esta obra ya tiene nombre.");
+            return;
+        }
+        if (Temperamentos.temple(st) != null) {
+            aviso(p, "Esta obra no se deja bautizar.");
+            return;
+        }
+        if (n.isEmpty() || n.length() > 32) {
+            aviso(p, "El nombre debe tener de 1 a 32 letras.");
+            return;
+        }
+        Data d = data(p);
+        CompoundTag reino = d.vivas.get(hab);
+        int max = Math.max(0, KitConfig.settings().leyenda_bautizos);
+        if (reino.getInt("bautizos") >= max) {
+            aviso(p, "Ya bautizaste las " + max + " obras que te tocan como leyenda " + de(hab) + ".");
+            return;
+        }
+        reino.putInt("bautizos", reino.getInt("bautizos") + 1);
+        d.setDirty();
+
+        net.minecraft.util.RandomSource r = p.getRandom();
+        Rareza.hacerLegendaria(st, r);
+        CompoundTag tg = st.getOrCreateTagElement(Temperamentos.TAG);
+        tg.putString("t", "leyenda"); // sin temperamento: solo lleva el rasgo (despierto = activo)
+        tg.putUUID("id", UUID.randomUUID());
+        tg.putBoolean("despierto", true);
+        tg.putString("rasgo", Temperamentos.RASGOS.get(r.nextInt(Temperamentos.RASGOS.size())));
+        tg.putString("nombre", n);
+        tag.putBoolean(BAUTIZO, true);
+        String completo = n + " — obra de " + p.getGameProfile().getName();
+        Rareza.ponerNombreFijo(st, completo, ChatFormatting.GOLD);
+
+        MinecraftServer s = p.getServer();
+        s.getPlayerList().broadcastSystemMessage(Component.literal("✦ " + p.getGameProfile().getName()
+                + " bautizó su obra: «" + n + "» ✦").withStyle(ChatFormatting.GOLD), false);
+        for (ServerPlayer o : s.getPlayerList().getPlayers())
+            o.playNotifySound(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.MASTER, 0.8F, 1.2F);
+        int quedan = max - reino.getInt("bautizos");
+        p.sendSystemMessage(Component.literal("«" + n + "» despierta legendaria. "
+                + (quedan > 0 ? "Te quedan " + quedan + " bautizos." : "Ya no te quedan bautizos.")).withStyle(ChatFormatting.YELLOW));
+    }
+
+    private static void aviso(ServerPlayer p, String m) {
+        p.sendSystemMessage(Component.literal(m).withStyle(ChatFormatting.YELLOW));
+    }
+
+    /** Rasgo del legendario para la descripción de las obras bautizadas (en los temperamentos sigue oculto). Sirve en el cliente. */
+    public static String textoRasgo(String rasgo) {
+        return switch (rasgo) {
+            case "renacer" -> "Renacer — se repara sola, muy despacio";
+            case "brasa" -> "Brasa — prende fuego a los no muertos";
+            case "sangre_viva" -> "Sangre viva — te cura al matar";
+            case "inquebrantable" -> "Inquebrantable — nunca se parte ni se zafa";
+            case "ojos_buho" -> "Ojos de búho — visión nocturna al usarla";
+            default -> "";
+        };
     }
 
     /** Para la pantalla «Mi personaje»: claves «leyenda:<habilidad>» que se mandan solo a la leyenda. */

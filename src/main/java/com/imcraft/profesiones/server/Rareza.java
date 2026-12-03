@@ -43,7 +43,7 @@ import java.util.*;
 /**
  * Maestría y rareza (4.21). Al fabricar algo con durabilidad o que se equipa:
  *  - maestría: nivel 9 de la habilidad del oficio = 35 % de 1 encantamiento propio; nivel 10 = 1 seguro y 25 % de otro;
- *  - rareza: común / poco común / raro / épico (legendario solo para obras de una leyenda, más adelante), con propiedades
+ *  - rareza: común / poco común / raro / épico (legendario: obras bautizadas por una leyenda, 4.22.2, o temperamentos que despiertan), con propiedades
  *    (daño, ataque, desgaste, minado, botín, armadura, empuje, caminar), más experiencia y nombre automático.
  * NBT: "imcraft_rareza" {nivel, props[{t, v, mayor}], serio, burla}, "imcraft_maestro" (nombre), "imcraft_creador" {nombre, uuid},
  * "imcraft_tirada" (ya se tiró; no se vuelve a tirar al incrustar, mejorar o cambiar mango).
@@ -610,6 +610,12 @@ public final class Rareza {
                     .withStyle(ChatFormatting.RED));
         }
         CompoundTag tag = st.getTag();
+        CompoundTag tp = st.getTagElement(Temperamentos.TAG);
+        if (tp != null && "leyenda".equals(tp.getString("t"))) {
+            String rs = tp.getString("rasgo");
+            abajo.add(Component.literal("Rasgo: " + Leyenda.textoRasgo(rs))
+                    .withStyle(ChatFormatting.GOLD));
+        }
         if (tag != null && tag.contains(Leyenda.OBRA))
             abajo.add(Component.literal("Obra de la leyenda " + tag.getString(Leyenda.OBRA)).withStyle(ChatFormatting.GOLD));
         else if (tag != null && tag.contains(MAESTRO))

@@ -107,6 +107,8 @@ public final class KitConfig {
                 com.imcraft.profesiones.data.Skills.DEFAULT_XP_PER_LEVEL).boxed().toList());
         /** 4.22: experiencia por encima del nivel 10 para el nivel secreto 11 (Leyenda; 1 por habilidad en el servidor). */
         public double experiencia_leyenda = 7350;
+        /** 4.22.2: obras que cada leyenda puede bautizar (legendarias) mientras viva. */
+        public int leyenda_bautizos = 3;
         /** Multiplica la experiencia normal de Minecraft (la barra verde). */
         public double multiplicador_experiencia_minecraft = 1.0;
         /** Multiplica los bonos pequeños de los libros. */
@@ -376,7 +378,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 16;
+    public static final int AJUSTES_VERSION = 17;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
