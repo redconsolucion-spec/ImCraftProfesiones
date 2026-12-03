@@ -20,13 +20,20 @@ import net.minecraftforge.registries.ForgeRegistries;
  * Tallado (4.21, entrega 2), en el banco de carpintero:
  *  - hacha + 1 tronco = 2 mangos cortos de esa madera;
  *  - hacha + 2 troncos de la misma madera = 1 mango largo;
- *  - mango corto + cuero = mango forrado (conserva madera y calidad).
- * El hacha se gasta 1. La calidad la pone Componentes al fabricarlo (habilidad de carpintería).
+ *  - mango corto + cuero = mango forrado (conserva madera y calidad);
+ *  - 4.24: hacha + mango largo = lanza de madera (estaca afilada; la calidad es la del mango).
+ * En vez del hacha sirve el cuchillo (4.24). El hacha o el cuchillo se gastan 1. La calidad la pone Componentes al fabricarlo (habilidad de carpintería).
  */
 public class TalladoRecipe extends CustomRecipe {
 
     public TalladoRecipe(ResourceLocation id, CraftingBookCategory cat) {
         super(id, cat);
+    }
+
+    /** Hacha o cuchillo: lo que sirve para tallar. */
+    static boolean esCorte(ItemStack st) {
+        return st.getItem() instanceof AxeItem
+                || (st.getItem() instanceof com.imcraft.profesiones.item.ArmaItem a && a.tipo.equals("cuchillo"));
     }
 
     static boolean esTronco(ItemStack st) {
@@ -59,7 +66,7 @@ public class TalladoRecipe extends CustomRecipe {
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack st = inv.getItem(i);
             if (st.isEmpty()) continue;
-            if (st.getItem() instanceof AxeItem) {
+            if (esCorte(st)) {
                 if (!hacha.isEmpty()) return ItemStack.EMPTY;
                 hacha = st;
             } else if (esTronco(st)) {
@@ -67,7 +74,7 @@ public class TalladoRecipe extends CustomRecipe {
                 if (madera != null && !madera.equals(m)) return ItemStack.EMPTY;
                 madera = m;
                 troncos++;
-            } else if (st.getItem() instanceof MangoItem mi && mi.tipo.equals("corto")) {
+            } else if (st.getItem() instanceof MangoItem mi && (mi.tipo.equals("corto") || mi.tipo.equals("largo"))) {
                 if (!mango.isEmpty()) return ItemStack.EMPTY;
                 mango = st;
             } else if (st.is(Items.LEATHER)) {
@@ -75,6 +82,10 @@ public class TalladoRecipe extends CustomRecipe {
             } else {
                 return ItemStack.EMPTY;
             }
+        }
+        if (mango.getItem() instanceof MangoItem ml && ml.tipo.equals("largo")) {
+            if (hacha.isEmpty() || cueros > 0 || troncos > 0) return ItemStack.EMPTY;
+            return lanzaMadera(mango);
         }
         if (!mango.isEmpty()) {
             if (cueros != 1 || troncos > 0 || !hacha.isEmpty()) return ItemStack.EMPTY;
@@ -85,6 +96,17 @@ public class TalladoRecipe extends CustomRecipe {
         if (hacha.isEmpty() || cueros > 0 || troncos < 1 || troncos > 2) return ItemStack.EMPTY;
         ItemStack out = troncos == 1 ? new ItemStack(ModItems.MANGO_CORTO.get(), 2) : new ItemStack(ModItems.MANGO_LARGO.get());
         MangoItem.poner(out, madera, -1);
+        return out;
+    }
+
+    /** Estaca afilada: la punta y el asta son el mismo mango largo. */
+    private static ItemStack lanzaMadera(ItemStack mango) {
+        ItemStack out = new ItemStack(ModItems.ARMAS.get("lanza_madera").get());
+        String madera = MangoItem.madera(mango);
+        int cal = MangoItem.calidad(mango) < 0 ? 2 : MangoItem.calidad(mango);
+        EnsambleRecipe.aplicarCalidad(out, cal);
+        Componentes.escribir(out, "madera", cal, "normal", "largo", madera, cal, 0, null);
+        out.getTagElement(Componentes.TAG).getCompound("hoja").putString("madera", madera);
         return out;
     }
 
@@ -104,7 +126,7 @@ public class TalladoRecipe extends CustomRecipe {
         NonNullList<ItemStack> r = NonNullList.withSize(inv.getContainerSize(), ItemStack.EMPTY);
         for (int i = 0; i < r.size(); i++) {
             ItemStack st = inv.getItem(i);
-            if (st.getItem() instanceof AxeItem) {
+            if (esCorte(st)) {
                 ItemStack h = st.copyWithCount(1);
                 if (h.isDamageableItem()) {
                     h.setDamageValue(h.getDamageValue() + 1);

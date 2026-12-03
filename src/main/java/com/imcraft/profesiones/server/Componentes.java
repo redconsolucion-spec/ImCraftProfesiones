@@ -145,6 +145,7 @@ public final class Componentes {
             d *= 1 - (cm - 2) * 0.075; // calidad del mango: ±15 %
             d *= maderaDe(c).desg();
         }
+        d *= Armas.desgasteRefuerzo(c.getCompound("hoja").getString("refuerzo")); // 4.24: garrote con clavos o púas
         return d;
     }
 
@@ -330,8 +331,21 @@ public final class Componentes {
         CompoundTag h = c.getCompound("hoja");
         int ch = Math.max(0, Math.min(4, h.getInt("cal")));
         String temple = h.getString("temple");
-        String hoja = (Fragua.METALES.containsKey(h.getString("mat")) ? "Hoja: " : "Cabeza: ") + nombreHoja(h) + ", " + Fragua.CALIDAD[ch]
-                + ("templada".equals(temple) ? ", templada" : "");
+        com.imcraft.profesiones.item.ArmaItem arma = st.getItem() instanceof com.imcraft.profesiones.item.ArmaItem a ? a : null;
+        if (arma != null && (arma.tipo.equals("garrote") || arma.mat.equals("madera"))) {
+            // 4.24: garrote y lanza de madera: todo es el mismo palo
+            out.add(Component.literal((arma.tipo.equals("garrote") ? "Garrote" : "Estaca") + " de " + nombreHoja(h) + ", " + Fragua.CALIDAD[ch])
+                    .withStyle(ChatFormatting.GRAY));
+            String ref = h.getString("refuerzo");
+            if (!ref.isEmpty()) out.add(Component.literal("Con " + (ref.equals("puas") ? "púas" : "clavos") + ": daño +"
+                    + Armas.danoRefuerzo(ref) + ", desgaste ×" + Armas.desgasteRefuerzo(ref)).withStyle(ChatFormatting.GRAY));
+            Madera md = maderaDe(c);
+            if (!md.efecto().isEmpty()) out.add(Component.literal(md.efecto()).withStyle(ChatFormatting.DARK_GRAY));
+            return;
+        }
+        String parte = arma != null ? arma.parte() : Fragua.METALES.containsKey(h.getString("mat")) ? "Hoja" : "Cabeza";
+        String hoja = parte + ": " + ("cuchillo".equals(h.getString("forma")) ? "cuchillo amarrado de " + nombreHoja(h).toLowerCase() : nombreHoja(h)) + ", "
+                + Fragua.CALIDAD[ch] + ("templada".equals(temple) ? ", templada" : "");
         if (!(st.getItem() instanceof SwordItem) && ch != 2) hoja += " (minado " + pct((ch - 2) * 0.10) + ")";
         out.add(Component.literal(hoja).withStyle(ChatFormatting.GRAY));
         if (fragil(c)) out.add(Component.literal("  Frágil: se puede partir al usarla").withStyle(ChatFormatting.RED));
@@ -341,6 +355,7 @@ public final class Componentes {
             case "improvisado" -> "Mango improvisado (" + Math.max(1, c.getCompound("mango").getInt("palos")) + " palos)";
             case "tallado" -> "Mango tallado de " + maderaDe(c).nombre() + " (" + Fragua.CALIDAD[Math.max(0, Math.min(4, c.getCompound("mango").getInt("cal")))] + ")";
             case "forrado" -> "Mango forrado de " + maderaDe(c).nombre() + " (" + Fragua.CALIDAD[Math.max(0, Math.min(4, c.getCompound("mango").getInt("cal")))] + ")";
+            case "largo" -> "Mango largo de " + maderaDe(c).nombre() + " (" + Fragua.CALIDAD[Math.max(0, Math.min(4, c.getCompound("mango").getInt("cal")))] + ")";
             case "hueso" -> "Mango de hueso";
             default -> "Mango: " + mt;
         };

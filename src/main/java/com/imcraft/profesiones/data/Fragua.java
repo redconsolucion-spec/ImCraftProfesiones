@@ -82,6 +82,11 @@ public final class Fragua {
         FORMAS.put("tubo", 100);
         FORMAS.put("eslabones", 100);
         FORMAS.put("pua", 100);
+        // 4.24: armas
+        FORMAS.put("machete", 200);
+        FORMAS.put("cuchillo", 100);
+        FORMAS.put("mazo", 400);
+        FORMAS.put("punta", 100);
     }
 
     /** Formas que salen como pieza al rojo vivo (se templan y van al yunque), con cuántas salen. */
@@ -93,6 +98,7 @@ public final class Fragua {
         PIEZA.put("varilla", 4);
         PIEZA.put("tubo", 1);
         PIEZA.put("pua", 4);
+        for (String f : List.of("machete", "cuchillo", "mazo", "punta")) PIEZA.put(f, 1);
     }
 
     /** Formas que salen como objeto ya listo: id (o "" = depende del metal) y cantidad. */
@@ -115,7 +121,8 @@ public final class Fragua {
             Map.entry("azada", "cabeza de azada"), Map.entry("placa", "placa"), Map.entry("lingote", "lingote"),
             Map.entry("clavos", "clavos"), Map.entry("remaches", "remaches"), Map.entry("varilla_delgada", "varilla delgada"),
             Map.entry("pepitas", "pepitas"), Map.entry("varilla", "varilla"), Map.entry("tubo", "tubo"),
-            Map.entry("eslabones", "cadena"), Map.entry("pua", "púa"));
+            Map.entry("eslabones", "cadena"), Map.entry("pua", "púa"), Map.entry("machete", "hoja de machete"),
+            Map.entry("cuchillo", "hoja de cuchillo"), Map.entry("mazo", "cabeza de mazo"), Map.entry("punta", "punta de lanza"));
 
     /** Lingote que sale de cada metal. */
     public static final Map<String, String> LINGOTE = Map.of("hierro", "minecraft:iron_ingot", "acero", "mcore:steel_ingot",
@@ -128,6 +135,14 @@ public final class Fragua {
     /** Herramienta por forma. */
     public static final Map<String, String> HERRAMIENTA = Map.of("espada", "sword", "hacha", "axe", "pico", "pickaxe",
             "pala", "shovel", "azada", "hoe");
+
+    /** 4.24: arma por forma (machete_<metal>, cuchillo_<metal>, mazo_<metal>, lanza_<metal>). */
+    public static final Map<String, String> ARMA = Map.of("machete", "machete", "cuchillo", "cuchillo", "mazo", "mazo", "punta", "lanza");
+
+    /** Forma que da una hoja o cabeza para herramienta o arma (no placas, varillas ni púas). */
+    public static boolean esHoja(String forma) {
+        return HERRAMIENTA.containsKey(forma) || ARMA.containsKey(forma);
+    }
 
     /** Armadura por número de placas. */
     public static final Map<Integer, String> ARMADURA = Map.of(5, "helmet", 8, "chestplate", 7, "leggings", 4, "boots");

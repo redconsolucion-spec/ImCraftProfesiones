@@ -12,6 +12,7 @@ Una línea por script, sacada de su descripción inicial. Casi todo es Python 3 
 |---|---|
 | `ambiente.py` | Bloques de ambientación (3.4.0): decoración para casas especiales, túneles y el edificio de bandidos. |
 | `amueblar.py` | Amuebla una casa importada (tools/importar.py) que venía vacía: busca los cuartos, pone puertas en los |
+| `armas_recursos.py` | Recursos de las armas nuevas (4.24): modelos provisionales (texturas vanilla y modelos de moldes/piezas existentes), recetas de moldes e idiomas. |
 | `autos_recursos.py` | Recursos de los refuerzos de autos y chasis: íconos, recetas con cantidades, revistas «Reforzando tu nave», |
 | `barricadas.py` | Barricadas del cerco y láminas para techos: texturas (dibujadas aquí), modelos, estados, botín, recetas, |
 | `barricadas_preview.py` | Imágenes de las barricadas, láminas y tramos del cerco (usa el render de muebles3d). |

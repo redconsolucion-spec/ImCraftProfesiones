@@ -61,7 +61,7 @@ public final class Forja {
             if (it == null || it == Items.AIR) it = mi.forma.equals("pepitas") ? Items.IRON_NUGGET : Items.IRON_INGOT;
             salida = new ItemStack(it, simple.cantidad());
         } else {
-            boolean herramienta = Fragua.HERRAMIENTA.containsKey(mi.forma);
+            boolean herramienta = Fragua.esHoja(mi.forma);
             if (herramienta && Fragua.PREFIJO.getOrDefault(be.metal, "").isEmpty()) {
                 p.displayClientMessage(Component.literal("Con " + metal.nombre().toLowerCase() + " no se hacen herramientas.")
                         .withStyle(ChatFormatting.YELLOW), true);

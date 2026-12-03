@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class Temas {
 
-    public static final int VERSION = 8;
+    public static final int VERSION = 9;
 
     public static class Tema {
         public String nombre;
@@ -92,12 +92,14 @@ public final class Temas {
                 "minecraft:iron_leggings", "minecraft:iron_boots", "minecraft:golden_helmet", "minecraft:golden_chestplate",
                 "minecraft:golden_leggings", "minecraft:golden_boots", "minecraft:chainmail_*"));
         c.put("herramientas_metal", new Categoria("Herramientas y armas de metal", "herreria", "minecraft:iron_*", "minecraft:golden_*",
-                "minecraft:shears", "imcraftprof:desarmador", "imcraftprof:cizalla"));
+                "minecraft:shears", "imcraftprof:desarmador", "imcraftprof:cizalla", "imcraftprof:machete_*", "imcraftprof:cuchillo_*",
+                "imcraftprof:mazo_*", "imcraftprof:lanza_hierro", "imcraftprof:lanza_acero", "imcraftprof:lanza_oro", "imcraftprof:lanza_netherita"));
         c.put("cubetas", new Categoria("Cubetas, calderos y cadenas", "herreria", "minecraft:bucket", "minecraft:cauldron", "minecraft:hopper",
                 "minecraft:chain", "minecraft:iron_bars", "minecraft:lantern", "minecraft:anvil"));
         c.put("municion", new Categoria("Recarga de munición", "armas", "tacz:ammo*", "*:*bullet*", "*:*shell*", "*:*cartridge*"));
         c.put("armas_fuego", new Categoria("Armas de fuego", "armas", "tacz:*", "marbledsarsenal:*"));
-        c.put("tallado", new Categoria("Tallado", "carpinteria", "imcraftprof:mango_*", "imcraftprof:cabeza_madera_*"));
+        c.put("tallado", new Categoria("Tallado", "carpinteria", "imcraftprof:mango_*", "imcraftprof:cabeza_madera_*", "imcraftprof:garrote",
+                "imcraftprof:lanza_madera", "imcraftprof:lanza_pedernal"));
         c.put("muebles", new Categoria("Muebles sencillos", "carpinteria", "*:*chair*", "*:*table*", "*:*stool*", "*:*bench*", "*:*shelf*",
                 "*:*drawer*", "*:*cabinet*", "*:*desk*", "*:*sofa*", "*:*couch*", "*:*bed", "*:*_bed_*", "*:*wardrobe*", "*:*nightstand*"));
         c.put("puertas", new Categoria("Puertas, cercas y ventanas", "carpinteria", "*:*door*", "*:*window*", "*:*shutter*", "*:*gate*",

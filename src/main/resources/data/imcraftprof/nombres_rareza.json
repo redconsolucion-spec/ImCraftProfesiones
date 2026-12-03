@@ -3,11 +3,12 @@
   "tipos": {
     "sword": ["Espada", "f"], "axe": ["Hacha", "f"], "pickaxe": ["Pico", "m"], "shovel": ["Pala", "f"], "hoe": ["Azada", "f"],
     "helmet": ["Casco", "m"], "chestplate": ["Peto", "m"], "leggings": ["Pantalón", "m"], "boots": ["Botas", "fp"],
-    "bow": ["Arco", "m"], "crossbow": ["Ballesta", "f"], "shield": ["Escudo", "m"], "fishing_rod": ["Caña", "f"]
+    "bow": ["Arco", "m"], "crossbow": ["Ballesta", "f"], "shield": ["Escudo", "m"], "fishing_rod": ["Caña", "f"],
+    "garrote": ["Garrote", "m"], "lanza": ["Lanza", "f"], "machete": ["Machete", "m"], "cuchillo": ["Cuchillo", "m"], "mazo": ["Mazo", "m"]
   },
   "materiales": {
     "hierro": "Hierro", "acero": "Acero", "oro": "Oro", "netherita": "Netherita", "diamante": "Diamante", "cobre": "Cobre",
-    "cuero": "Cuero", "malla": "Malla", "madera": "Madera", "piedra": "Piedra"
+    "cuero": "Cuero", "malla": "Malla", "madera": "Madera", "piedra": "Piedra", "pedernal": "Pedernal"
   },
   "articulos": {"m": "el", "f": "la", "mp": "los", "fp": "las"},
   "adjetivos": {

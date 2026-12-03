@@ -404,6 +404,7 @@ public final class Rareza {
     }
 
     public static String tipoClave(ItemStack st) {
+        if (st.getItem() instanceof com.imcraft.profesiones.item.ArmaItem a) return a.tipo; // 4.24
         ResourceLocation rl = ForgeRegistries.ITEMS.getKey(st.getItem());
         String p = rl == null ? "" : rl.getPath();
         for (String k : List.of("pickaxe", "sword", "axe", "shovel", "hoe", "helmet", "chestplate", "leggings", "boots", "crossbow",

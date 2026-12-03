@@ -42,7 +42,7 @@ public class PiezaItem extends Item {
     public static final String TAG = "imcraft_pieza";
 
     public PiezaItem(String forma, Properties props) {
-        super(props.stacksTo(com.imcraft.profesiones.data.Fragua.HERRAMIENTA.containsKey(forma) ? 1 : 16));
+        super(props.stacksTo(com.imcraft.profesiones.data.Fragua.esHoja(forma) ? 1 : 16));
         this.forma = forma;
     }
 

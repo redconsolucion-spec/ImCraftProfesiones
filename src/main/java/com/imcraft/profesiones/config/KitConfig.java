@@ -378,7 +378,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 18;
+    public static final int AJUSTES_VERSION = 19;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -531,6 +531,15 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 19 && d.mesas_recetas != null) {
+            // 4.24.0: armas nuevas (las de metal en la fragua; garrote y lanza de madera en el banco de carpintero)
+            List<String> fr = d.mesas_recetas.computeIfAbsent("fragua", k -> new ArrayList<>());
+            for (String x : List.of("imcraftprof:machete_*", "imcraftprof:cuchillo_*", "imcraftprof:mazo_*", "imcraftprof:lanza_hierro",
+                    "imcraftprof:lanza_acero", "imcraftprof:lanza_oro", "imcraftprof:lanza_netherita"))
+                if (!fr.contains(x)) fr.add(x);
+            List<String> bc = d.mesas_recetas.computeIfAbsent("banco_carpintero", k -> new ArrayList<>());
+            for (String x : List.of("imcraftprof:garrote", "imcraftprof:lanza_madera")) if (!bc.contains(x)) bc.add(x);
         }
         if (v < 15 && d.mesas_recetas != null) {
             // 4.21.1: tallado de mangos en el banco de carpintero

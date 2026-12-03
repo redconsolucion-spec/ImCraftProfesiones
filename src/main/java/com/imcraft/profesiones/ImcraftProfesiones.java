@@ -40,6 +40,7 @@ public class ImcraftProfesiones {
     }
 
     private void addToCreativeTabs(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.COMBAT) ModItems.ARMAS.values().forEach(event::accept);
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ModItems.DIARIO);
             event.accept(ModItems.TRAPO);
