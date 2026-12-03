@@ -438,5 +438,10 @@
  "item.imcraftprof.cabeza_madera_pala": "Carved wooden shovel head",
  "item.imcraftprof.cabeza_pedernal_pala": "Knapped flint shovel head",
  "item.imcraftprof.cabeza_madera_azada": "Carved wooden hoe head",
- "item.imcraftprof.cabeza_pedernal_azada": "Knapped flint hoe head"
+ "item.imcraftprof.cabeza_pedernal_azada": "Knapped flint hoe head",
+ "item.imcraftprof.cabeza_piedra_espada": "Carved stone sword blade",
+ "item.imcraftprof.cabeza_piedra_hacha": "Carved stone axe head",
+ "item.imcraftprof.cabeza_piedra_pico": "Carved stone pickaxe head",
+ "item.imcraftprof.cabeza_piedra_pala": "Carved stone shovel head",
+ "item.imcraftprof.cabeza_piedra_azada": "Carved stone hoe head"
 }

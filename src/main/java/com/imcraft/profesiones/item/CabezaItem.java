@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 /**
- * Cabeza de herramienta de madera o piedra (4.23, entrega 3): madera tallada, pedernal desbastado (y piedra labrada, 4.23.1).
+ * Cabeza de herramienta de madera o piedra (4.23, entrega 3): madera tallada, pedernal desbastado y piedra labrada (4.23.3).
  * Se ensambla con 1-2 palos o un mango tallado (+ amarre) en la mesa de trabajo (EnsambleRecipe).
  * NBT "imcraft_cabeza" {madera, cal}. La calidad se pone al fabricarla (Componentes.alFabricar).
  */

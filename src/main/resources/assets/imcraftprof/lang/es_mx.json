@@ -438,5 +438,10 @@
  "item.imcraftprof.cabeza_madera_pala": "Cabeza de pala de madera tallada",
  "item.imcraftprof.cabeza_pedernal_pala": "Cabeza de pala de pedernal",
  "item.imcraftprof.cabeza_madera_azada": "Cabeza de azada de madera tallada",
- "item.imcraftprof.cabeza_pedernal_azada": "Cabeza de azada de pedernal"
+ "item.imcraftprof.cabeza_pedernal_azada": "Cabeza de azada de pedernal",
+ "item.imcraftprof.cabeza_piedra_espada": "Hoja de espada de piedra labrada",
+ "item.imcraftprof.cabeza_piedra_hacha": "Cabeza de hacha de piedra labrada",
+ "item.imcraftprof.cabeza_piedra_pico": "Cabeza de pico de piedra labrada",
+ "item.imcraftprof.cabeza_piedra_pala": "Cabeza de pala de piedra labrada",
+ "item.imcraftprof.cabeza_piedra_azada": "Cabeza de azada de piedra labrada"
 }

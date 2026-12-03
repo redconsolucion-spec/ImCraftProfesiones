@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class Temas {
 
-    public static final int VERSION = 7;
+    public static final int VERSION = 8;
 
     public static class Tema {
         public String nombre;
@@ -135,7 +135,7 @@ public final class Temas {
         c.put("medicamentos", new Categoria("Medicamentos", "medicina", "firstaid:morphine*", "firstaid:painkillers", "firstaid:adrenaline_injector",
                 "imcraftprof:gotas_*", "imcraftprof:inhalador", "imcraftprof:pomada_*", "imcraftprof:antibioticos", "imcraftprof:carbon_activado",
                 "imcraftprof:analgesicos", "imcraftprof:complejo_b", "imcraftprof:te_tila"));
-        c.put("piedra", new Categoria("Piedra labrada", "albanileria", "*:*polished*", "*:*chiseled*", "*:cut_*", "*:*stone*", "*:*wall"));
+        c.put("piedra", new Categoria("Piedra labrada", "albanileria", "imcraftprof:cabeza_piedra_*", "*:*polished*", "*:*chiseled*", "*:cut_*", "*:*stone*", "*:*wall"));
         return c;
     }
 

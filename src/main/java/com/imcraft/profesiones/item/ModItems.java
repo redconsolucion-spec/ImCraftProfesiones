@@ -123,7 +123,7 @@ public final class ModItems {
         MANGO_CORTO = ITEMS.register("mango_corto", () -> new MangoItem("corto", new Item.Properties()));
         MANGO_LARGO = ITEMS.register("mango_largo", () -> new MangoItem("largo", new Item.Properties().stacksTo(16)));
         MANGO_FORRADO = ITEMS.register("mango_forrado", () -> new MangoItem("forrado", new Item.Properties()));
-        for (String mat : new String[]{"madera", "pedernal"})
+        for (String mat : new String[]{"madera", "pedernal", "piedra"})
             for (String forma : new String[]{"espada", "hacha", "pico", "pala", "azada"})
                 CABEZAS.put(mat + "_" + forma, ITEMS.register("cabeza_" + mat + "_" + forma,
                         () -> new CabezaItem(mat, forma, new Item.Properties().stacksTo(16))));
