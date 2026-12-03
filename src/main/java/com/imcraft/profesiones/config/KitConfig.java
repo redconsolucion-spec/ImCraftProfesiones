@@ -381,6 +381,9 @@ public final class KitConfig {
         /** 5.6: salada (carne o pescado + sal) y seca (secadero al sol) se echan a perder así de lento (se multiplican). */
         public double comida_ritmo_salada = 0.08;
         public double comida_ritmo_seca = 0.05;
+        /** 5.7: ahumada (ahumador casero) y cuánto tarda en ahumarse (18000 = 3/4 de día). */
+        public double comida_ritmo_ahumada = 0.05;
+        public int comida_ahumado_ticks = 18000;
         /** Ticks de sol directo que tarda en secarse algo en el secadero (12000 = medio día). */
         public int comida_secado_ticks = 12000;
         /** Desde qué parte de su vida está «pasada» (0 a 1). */

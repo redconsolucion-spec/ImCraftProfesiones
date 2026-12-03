@@ -1,0 +1,10 @@
+{
+ "variants": {
+  "prendido=false": {
+   "model": "imcraftprof:block/ahumador"
+  },
+  "prendido=true": {
+   "model": "imcraftprof:block/ahumador"
+  }
+ }
+}

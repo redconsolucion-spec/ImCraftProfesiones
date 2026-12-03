@@ -1,0 +1,18 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:barrel"
+  },
+  {
+   "item": "minecraft:iron_bars"
+  },
+  {
+   "item": "minecraft:campfire"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:ahumador"
+ }
+}

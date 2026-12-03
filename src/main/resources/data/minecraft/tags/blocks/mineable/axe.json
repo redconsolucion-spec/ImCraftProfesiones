@@ -17,6 +17,7 @@
   "imcraftprof:costura",
   "imcraftprof:medicina",
   "imcraftprof:banco_electronica",
-  "imcraftprof:secadero"
+  "imcraftprof:secadero",
+  "imcraftprof:ahumador"
  ]
 }

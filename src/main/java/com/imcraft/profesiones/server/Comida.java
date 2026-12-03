@@ -145,6 +145,23 @@ public final class Comida {
         return t != null && t.getBoolean("sa");
     }
 
+    public static boolean ahumada(ItemStack st) {
+        CompoundTag t = st.getTagElement(TAG);
+        return t != null && (t.getBoolean("ah") || t.getBoolean("qm"));
+    }
+
+    /** Pone una bandera (sa salada, se seca, ah ahumada, qm quemada) y pide volver a calcular. */
+    public static void marcar(ItemStack st, String bandera) {
+        CompoundTag t = st.getOrCreateTagElement(TAG);
+        t.putBoolean(bandera, true);
+        t.putBoolean("rc", true);
+    }
+
+    /** Revisa ya (aplica banderas pendientes); devuelve la pila o lo que la reemplaza si se echó a perder. */
+    public static ItemStack revisarYa(ServerLevel lvl, ItemStack st, List<ItemStack> sobras) {
+        return revisar(lvl, st, AMBIENTE, -1, false, sobras);
+    }
+
     public static boolean seca(ItemStack st) {
         CompoundTag t = st.getTagElement(TAG);
         return t != null && t.getBoolean("se");
@@ -196,7 +213,7 @@ public final class Comida {
         double f = fraccion(st, ahora);
         boolean pasada = f >= a.comida_pasada_desde;
         return Math.min(0.9, Math.max(0, t.getByte("d") - 1) * a.comida_descongelada_llena_menos + t.getDouble("n")
-                + (pasada ? a.comida_pasada_llena_menos : 0));
+                + (pasada ? a.comida_pasada_llena_menos : 0) + (t.getBoolean("qm") ? 0.4 : 0));
     }
 
     /** Comer: lo pasado llena menos y puede intoxicar; lo descongelado perdió nutrientes. */
@@ -577,6 +594,7 @@ public final class Comida {
         double f = 1;
         if (t.getBoolean("sa")) f *= a.comida_ritmo_salada;
         if (t.getBoolean("se")) f *= a.comida_ritmo_seca;
+        if (t.getBoolean("ah")) f *= a.comida_ritmo_ahumada;
         return Math.max(1e-4, f);
     }
 
@@ -798,7 +816,7 @@ public final class Comida {
             default -> "";
         };
         out.add(Component.literal(txt).withStyle(col)
-                .append(Component.literal((t.getBoolean("sa") ? " · salada" : "") + (t.getBoolean("se") ? " · seca" : "")
+                .append(Component.literal((t.getBoolean("sa") ? " · salada" : "") + (t.getBoolean("se") ? " · seca" : "") + (t.getBoolean("ah") ? " · ahumada" : "") + (t.getBoolean("qm") ? " · quemada" : "")
                         + donde + descongelada(t.getByte("d"))).withStyle(ChatFormatting.GRAY)));
     }
 

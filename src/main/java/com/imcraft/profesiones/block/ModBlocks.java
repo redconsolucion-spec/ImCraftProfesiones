@@ -112,6 +112,13 @@ public final class ModBlocks {
     public static final RegistryObject<BlockEntityType<com.imcraft.profesiones.block.secadero.SecaderoBlockEntity>> SECADERO_BE =
             BLOCK_ENTITIES.register("secadero", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.secadero.SecaderoBlockEntity::new, SECADERO.get()).build(null));
     public static final RegistryObject<Item> SECADERO_ITEM = item("secadero", SECADERO);
+    /** 5.7: ahumador casero. */
+    public static final RegistryObject<Block> AHUMADOR = BLOCKS.register("ahumador", () -> new com.imcraft.profesiones.block.ahumador.AhumadorBlock(
+            net.minecraft.world.level.block.state.BlockBehaviour.Properties.copy(net.minecraft.world.level.block.Blocks.BARREL)
+                    .lightLevel(s -> s.getValue(com.imcraft.profesiones.block.ahumador.AhumadorBlock.PRENDIDO) ? 7 : 0)));
+    public static final RegistryObject<BlockEntityType<com.imcraft.profesiones.block.ahumador.AhumadorBlockEntity>> AHUMADOR_BE =
+            BLOCK_ENTITIES.register("ahumador", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.ahumador.AhumadorBlockEntity::new, AHUMADOR.get()).build(null));
+    public static final RegistryObject<Item> AHUMADOR_ITEM = item("ahumador", AHUMADOR);
 
     private static RegistryObject<Item> item(String name, RegistryObject<Block> b) {
         return ModItems.ITEMS.register(name, () -> new BlockItem(b.get(), new Item.Properties()));
