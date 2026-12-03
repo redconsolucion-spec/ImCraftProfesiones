@@ -91,6 +91,20 @@ public final class Sal {
         return out;
     }
 
+    /** Los ~3 bloques de sal pura del centro: el centro y dos vecinos al azar (siempre los mismos). */
+    static List<BlockPos> centro(Yacimiento y) {
+        BlockPos c = new BlockPos(y.x(), y.y(), y.z());
+        Random r = new Random(y.x() * 31L + y.z() * 17L + y.y());
+        net.minecraft.core.Direction[] dirs = net.minecraft.core.Direction.values();
+        List<BlockPos> out = new ArrayList<>(List.of(c));
+        int extra = 1 + r.nextInt(3); // 2 a 4 en total
+        while (out.size() < 1 + extra) {
+            BlockPos q = out.get(r.nextInt(out.size())).relative(dirs[r.nextInt(dirs.length)]);
+            if (!out.contains(q)) out.add(q);
+        }
+        return out;
+    }
+
     private static long hash(int x, int y, int z) {
         long h = x * 3129871L ^ z * 116129781L ^ y;
         h = h * h * 42317861L + h * 11L;
@@ -127,6 +141,14 @@ public final class Sal {
                             lvl.setBlock(p, (d < 0.4 ? rica : d < 0.7 ? media : pobre).defaultBlockState(), 2);
                             algo = true;
                         }
+                // 5.5.1: en el centro, unos 3 bloques de sal pura (bloque de sal de Butchery; si no está, roca rica)
+                Block pura = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("butchery", "salt_block"));
+                if (pura == null || pura == net.minecraft.world.level.block.Blocks.AIR) pura = rica;
+                for (BlockPos c : centro(y)) {
+                    if (c.getX() < x0 || c.getX() > x0 + 15 || c.getZ() < z0 || c.getZ() > z0 + 15) continue;
+                    lvl.setBlock(c, pura.defaultBlockState(), 2);
+                    algo = true;
+                }
             }
             return algo;
         }
