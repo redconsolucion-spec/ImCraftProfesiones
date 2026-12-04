@@ -152,7 +152,7 @@ def main():
     os.makedirs(os.path.join(A, 'textures', 'item'), exist_ok=True)
     for f in FORMAS:
         if f in PIEZA: gen('pieza_' + f, forma(f))
-        gen(f'molde_{f}_barro', molde(f, False)); gen(f'molde_{f}_metal', molde(f, True))
+        # 5.12.1: los modelos de los moldes los hace tools/componentes3d.py (3D realista)
         w(os.path.join(R, f'molde_{f}_barro.json'), {'type': 'minecraft:crafting_shaped', 'category': 'misc', 'pattern': PATRON_BARRO[f],
             'key': {'C': {'item': 'minecraft:clay_ball'}, 'S': {'item': 'minecraft:stick'}}, 'result': {'item': f'imcraftprof:molde_{f}_barro'}})
         w(os.path.join(R, f'molde_{f}_metal.json'), {'type': 'minecraft:crafting_shapeless', 'category': 'misc',

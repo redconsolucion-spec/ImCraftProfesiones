@@ -1,5 +1,5 @@
 """Lote 1 de gráficos (5.11): componentes en 3D realista con relieve (núcleo: tools/real3d_core.py).
-Mangos, cabezas talladas/pedernal/piedra, armas nuevas, piezas de tiro, piezas de molde y moldes nuevos.
+Mangos, cabezas talladas/pedernal/piedra, armas nuevas, piezas de tiro, piezas de molde y todos los moldes (5.12.1: también los viejos).
 Las herramientas largas se modelan de pie (mango abajo, grosor en z alrededor de 8) y se giran -45° en Z.
 Uso:
   python3 tools/componentes3d.py vista salida.html   -> visor 3D (no toca el mod)
@@ -265,6 +265,22 @@ HUECOS = {
     'tijera': [(4, 3, 5.5, 12), (10.5, 3, 12, 12), (3.4, 12, 6.1, 13.6), (9.9, 12, 12.6, 13.6)],
     'anzuelo': [(3, 3, 4, 9), (3, 9, 6, 10), (5, 7.5, 6, 9), (9, 3, 10, 9), (9, 9, 12, 10), (11, 7.5, 12, 9)],
     'chispero': [(3, 4, 13, 6), (3, 9, 13, 11)],
+    # 5.12.1: los moldes viejos de la fragua (mismos huecos que tenían en tools/forja3d.py)
+    'espada': [(7, 2, 9, 11), (5, 11, 11, 12), (7.5, 12, 8.5, 14)],
+    'hacha': [(4, 3, 10, 9), (10, 5, 12, 7)],
+    'pico': [(2, 5, 14, 7), (7, 7, 9, 9)],
+    'pala': [(5, 3, 11, 10), (7, 10, 9, 12)],
+    'azada': [(4, 4, 11, 6), (4, 6, 6, 9)],
+    'placa': [(3, 3, 13, 13)],
+    'lingote': [(4, 5, 12, 11)],
+    'clavos': [(3 + i * 2, 3, 3.6 + i * 2, 12) for i in range(5)] + [(2.6 + i * 2, 3, 4 + i * 2, 4) for i in range(5)],
+    'remaches': [(3 + (i % 4) * 3, 3 + (i // 4) * 3, 4.6 + (i % 4) * 3, 4.6 + (i // 4) * 3) for i in range(16)],
+    'varilla_delgada': [(3 + i * 1.5, 2.5, 3.6 + i * 1.5, 13.5) for i in range(7)],
+    'pepitas': [(3 + (i % 3) * 3.5, 3 + (i // 3) * 3.5, 5 + (i % 3) * 3.5, 5 + (i // 3) * 3.5) for i in range(9)],
+    'varilla': [(3 + i * 3, 2.5, 4.4 + i * 3, 13.5) for i in range(4)],
+    'tubo': [(6, 2.5, 10, 13.5)],
+    'eslabones': [(4, 3 + i * 2.6, 12, 4 + i * 2.6) for i in range(4)] + [(4, 3, 5, 12.8), (11, 3, 12, 12.8)],
+    'pua': [(3, 3, 6, 6), (10, 3, 13, 6), (3, 10, 6, 13), (10, 10, 13, 13), (7, 7, 9, 9)],
 }
 
 
@@ -329,7 +345,11 @@ N_MET = {'hierro': 'hierro', 'acero': 'acero', 'oro': 'oro', 'netherita': 'nethe
 N_FORMA = {'pico': 'pico', 'hacha': 'hacha', 'pala': 'pala', 'azada': 'azada', 'espada': 'espada'}
 N_MAT = {'madera': 'tallada', 'pedernal': 'de pedernal', 'piedra': 'de piedra labrada'}
 N_MOLDE = {'machete': 'machete', 'cuchillo': 'cuchillo', 'mazo': 'mazo', 'lata': 'latas', 'punta': 'puntas', 'tijera': 'hojas de tijera',
-           'anzuelo': 'anzuelos', 'chispero': 'eslabón de chispa'}
+           'anzuelo': 'anzuelos', 'chispero': 'eslabón de chispa',
+           'espada': 'hoja de espada', 'hacha': 'cabeza de hacha', 'pico': 'cabeza de pico', 'pala': 'cabeza de pala',
+           'azada': 'cabeza de azada', 'placa': 'placa', 'lingote': 'lingote', 'clavos': 'clavos', 'remaches': 'remaches',
+           'varilla_delgada': 'varilla delgada', 'pepitas': 'pepitas', 'varilla': 'varillas', 'tubo': 'tubo',
+           'eslabones': 'cadena', 'pua': 'púas'}
 
 
 def grupos():
@@ -363,7 +383,7 @@ def grupos():
     for f in HUECOS:
         mo.append((f'molde_{f}_barro', f'Molde de barro: {N_MOLDE[f]}', molde(f, False), D_PISO))
         mo.append((f'molde_{f}_metal', f'Molde de metal: {N_MOLDE[f]}', molde(f, True), D_PISO))
-    g.append(('Moldes nuevos', mo))
+    g.append(('Moldes', mo))
     return g
 
 

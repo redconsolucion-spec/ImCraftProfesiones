@@ -1,7 +1,7 @@
 """Moldes de la fragua y piezas chicas en 3D (cajas en píxeles, cubo 0..16).
 Uso:
   python3 tools/forja3d.py vista salida.html   -> vista 3D (plantilla de tools/mesas_vista)
-  python3 tools/forja3d.py modelos             -> models/item/molde_<forma>_<barro|metal>.json, piezas chicas 3D
+  python3 tools/forja3d.py modelos             -> piezas chicas 3D (los moldes, desde 5.12.1, en componentes3d.py)
                                                   y montoncitos models/item/monton/<pieza>_<1|2|3>.json (4.20)
 """
 import json, os, sys
@@ -231,9 +231,7 @@ def hexrgb(h):
 def modelos():
     from PIL import Image
     todos = {}
-    for f in FORMAS:
-        todos[f'molde_{f}_barro'] = molde(f, False)
-        todos[f'molde_{f}_metal'] = molde(f, True)
+    # 5.12.1: los moldes ya no se escriben aquí (los hace tools/componentes3d.py en 3D realista)
     for k, fn in PIEZAS3D.items(): todos[k] = fn()
     for k, fn in MONTONES.items():
         for n in (1, 2, 3): todos[f'monton/{k}_{n}'] = fn(n)
