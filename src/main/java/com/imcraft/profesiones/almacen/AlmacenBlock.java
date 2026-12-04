@@ -166,7 +166,8 @@ public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBl
             else h.shrink(tablones ? 2 : 1);
             if (tablones || placa) gastar(p, clavo, 4);
         }
-        com.imcraft.profesiones.server.SkillData.addXp(p, madera ? "carpinteria" : "mecanica", sebo ? 1 : 3);
+        if (p instanceof net.minecraft.server.level.ServerPlayer sp)
+            com.imcraft.profesiones.server.SkillData.addXp(sp, madera ? "carpinteria" : "mecanica", sebo ? 1 : 3);
         lvl.playSound(null, donde, sebo ? net.minecraft.sounds.SoundEvents.HONEY_BLOCK_PLACE : madera
                 ? net.minecraft.sounds.SoundEvents.WOOD_PLACE : net.minecraft.sounds.SoundEvents.ANVIL_USE,
                 net.minecraft.sounds.SoundSource.BLOCKS, 0.7f, 1.2f);
