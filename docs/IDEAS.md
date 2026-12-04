@@ -26,4 +26,6 @@
    9. **Niebla y noches cerradas:** días de niebla y noches sin luna; sin linterna no ves. (chico)
    10. **Escondites de otros supervivientes:** en sótanos, áticos o tras muros falsos, con notas a mano que cuentan su historia y llevan a otro escondite. (medio)
 
+9f. **Posibilidad, no pendiente (usuario, 3-dic): tiendas nuevas en las ciudades** con su botín: **tienda de deportes** (mochilas de hidratación y excursionista, cantimploras, bates, ropa deportiva), **materiales de construcción**, **herrería** y **tiendas rurales de agricultura** (semillas, abono, herramientas de campo, costales), etc. Hoy sus mochilas salen en supermercado, motel y retén; al hacerlas, mover ahí ese botín. Va con las ciudades (fase C, reparto por tipo).
+
 - Desguazar lo que ya existe en el mundo (autos, postes, muebles): idea del usuario 1-dic, en `docs/HISTORIAL.md` §7.
