@@ -1,0 +1,25 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "tag": "minecraft:planks",
+   "count": 24
+  },
+  {
+   "tag": "minecraft:logs",
+   "count": 4
+  },
+  {
+   "pieza": "varilla",
+   "metal": "hierro",
+   "count": 2
+  },
+  {
+   "item": "minecraft:iron_ingot",
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:rueda_hidraulica"
+ }
+}

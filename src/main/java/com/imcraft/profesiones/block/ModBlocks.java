@@ -350,6 +350,25 @@ public final class ModBlocks {
             BLOCK_ENTITIES.register("prensa_tornillo", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.aceite.PrensaBlockEntity::new,
                     PRENSA_TORNILLO.get()).build(null));
 
+    // 5.15.3b: rueda hidráulica y molino de aceite de piedras
+    public static final RegistryObject<Block> RUEDA_HIDRAULICA = BLOCKS.register("rueda_hidraulica", () -> new com.imcraft.profesiones.block.aceite.RuedaBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2f, 3f).sound(SoundType.WOOD).noOcclusion()));
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<com.imcraft.profesiones.block.aceite.RuedaBlockEntity>> RUEDA_HIDRAULICA_BE =
+            BLOCK_ENTITIES.register("rueda_hidraulica", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.aceite.RuedaBlockEntity::new,
+                    RUEDA_HIDRAULICA.get()).build(null));
+    public static final RegistryObject<Block> MOLINO_ACEITE = BLOCKS.register("molino_aceite", () -> new com.imcraft.profesiones.block.aceite.MolinoAceiteBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(3f, 6f).sound(SoundType.STONE).noOcclusion()));
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<com.imcraft.profesiones.block.aceite.MolinoAceiteBlockEntity>> MOLINO_ACEITE_BE =
+            BLOCK_ENTITIES.register("molino_aceite", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.aceite.MolinoAceiteBlockEntity::new,
+                    MOLINO_ACEITE.get()).build(null));
+
+    static {
+        ENERGIA_ITEMS.add(ModItems.ITEMS.register("rueda_hidraulica", () -> new BlockItem(RUEDA_HIDRAULICA.get(), new Item.Properties().stacksTo(1))));
+        ENERGIA_ITEMS.add(ModItems.ITEMS.register("molino_aceite", () -> new BlockItem(MOLINO_ACEITE.get(), new Item.Properties().stacksTo(1))));
+    }
+
     static {
         ENERGIA_ITEMS.add(ModItems.ITEMS.register("prensa_tornillo", () -> new BlockItem(PRENSA_TORNILLO.get(), new Item.Properties())));
         for (String id : new String[]{"aceite", "aceite_usado", "biodiesel", "glicerina"})

@@ -44,10 +44,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * disyuntor, horas de uso y transferencia automática. Entra a la red como un generador más (RedElectrica.deGeneradores):
  * da hasta {@link #potencia()} u/s y gasta combustible según lo que entrega.
  */
-public class GeneradorBlockEntity extends BlockEntity {
-
-    /** Generadores cargados por mundo (para que RedElectrica los encuentre sin recorrer chunks). */
-    private static final Map<ResourceKey<Level>, Set<Long>> CARGADOS = new ConcurrentHashMap<>();
+public class GeneradorBlockEntity extends BlockEntity implements com.imcraft.profesiones.block.energia.FuenteRed {
 
     public static final int TANQUE = 20000;   // mB (20 L); el tanque extra lo duplica
 
@@ -80,27 +77,23 @@ public class GeneradorBlockEntity extends BlockEntity {
 
     // ------------------------------------------------------------------ lo que ve RedElectrica
 
-    public static List<GeneradorBlockEntity> de(ServerLevel l) {
-        List<GeneradorBlockEntity> out = new ArrayList<>();
-        Set<Long> s = CARGADOS.get(l.dimension());
-        if (s == null) return out;
-        for (Long k : new HashSet<>(s)) {
-            BlockPos p = BlockPos.of(k);
-            if (l.isLoaded(p) && l.getBlockEntity(p) instanceof GeneradorBlockEntity g) out.add(g);
-            else s.remove(k);
-        }
-        return out;
+    @Override
+    public BlockPos posicion() {
+        return worldPosition;
     }
 
+    @Override
     public void pedir(double u) {
         pedido += u;
     }
 
+    @Override
     public void entregar(double u) {
         entregado += u;
     }
 
     /** ¿Da corriente ahora? */
+    @Override
     public boolean funcionando() {
         return encendido && !disyuntor && combustible > 0 && piezasOk();
     }
@@ -115,6 +108,7 @@ public class GeneradorBlockEntity extends BlockEntity {
     }
 
     /** u/s que puede dar (aunque esté apagado). */
+    @Override
     public double potencia() {
         KitConfig.Ajustes a = a();
         int m = nivel(Casilla.MOTOR);
@@ -570,16 +564,13 @@ public class GeneradorBlockEntity extends BlockEntity {
     public void onLoad() {
         super.onLoad();
         if (level instanceof ServerLevel sl && !getBlockState().getValue(GeneradorBlock.COLA))
-            CARGADOS.computeIfAbsent(sl.dimension(), k -> ConcurrentHashMap.newKeySet()).add(worldPosition.asLong());
+            com.imcraft.profesiones.block.energia.FuenteRed.agregar(sl, worldPosition);
     }
 
     @Override
     public void setRemoved() {
         super.setRemoved();
-        if (level instanceof ServerLevel sl) {
-            Set<Long> s = CARGADOS.get(sl.dimension());
-            if (s != null) s.remove(worldPosition.asLong());
-        }
+        if (level instanceof ServerLevel sl) com.imcraft.profesiones.block.energia.FuenteRed.quitar(sl, worldPosition);
     }
 
     @Override
@@ -588,6 +579,6 @@ public class GeneradorBlockEntity extends BlockEntity {
     }
 
     public static void limpiar() {
-        CARGADOS.clear();
+        com.imcraft.profesiones.block.energia.FuenteRed.CARGADAS.clear();
     }
 }

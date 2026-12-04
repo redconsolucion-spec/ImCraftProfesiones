@@ -1,0 +1,29 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "minecraft:smooth_stone",
+   "count": 8
+  },
+  {
+   "item": "minecraft:stone",
+   "count": 4
+  },
+  {
+   "tag": "minecraft:logs",
+   "count": 2
+  },
+  {
+   "pieza": "varilla",
+   "metal": "hierro",
+   "count": 1
+  },
+  {
+   "item": "minecraft:iron_ingot",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:molino_aceite"
+ }
+}

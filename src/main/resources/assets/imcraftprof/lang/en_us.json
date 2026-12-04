@@ -630,5 +630,9 @@
  "item.imcraftprof.glicerina": "Glycerin",
  "item.imcraftprof.garrafa_biodiesel": "Biodiesel jerrycan (10 L)",
  "item.imcraftprof.prensa_tornillo": "Screw press",
- "block.imcraftprof.prensa_tornillo": "Screw press"
+ "block.imcraftprof.prensa_tornillo": "Screw press",
+ "item.imcraftprof.rueda_hidraulica": "Water wheel",
+ "item.imcraftprof.molino_aceite": "Stone oil mill",
+ "block.imcraftprof.rueda_hidraulica": "Water wheel",
+ "block.imcraftprof.molino_aceite": "Stone oil mill"
 }

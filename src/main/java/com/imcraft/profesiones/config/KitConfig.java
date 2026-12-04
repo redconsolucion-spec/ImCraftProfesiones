@@ -544,6 +544,10 @@ public final class KitConfig {
         public List<String> aceite_estufas = new ArrayList<>(List.of("farmersdelight:stove", ".*:.*(stove|oven|fryer|cooktop|grill).*"));
         /** Litros de aceite usado por estufa (una vez): casa y cocina de restaurante (2+ estufas a 6 bloques). */
         public int aceite_casa_min = 1, aceite_casa_max = 2, aceite_restaurante_min = 3, aceite_restaurante_max = 6;
+        /** 5.15.3b: rueda hidráulica: u/s con alternador y toda la fuerza; litros por segundo que exprime el molino de piedras; rendimiento de las piedras. */
+        public double rueda_us = 8;
+        public double rueda_aceite_ls = 0.06;
+        public double aceite_piedras = 0.75;
         /** Consumo de los muebles de otros mods: "expresión del id del bloque=u/s" (la primera que coincide gana). */
         public List<String> energia_consumos = new ArrayList<>(List.of(
                 ".*(freezer|congelador).*=1.5", ".*(fridge|refri|nevera|refrigerator).*=1",
@@ -583,7 +587,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 37;
+    public static final int AJUSTES_VERSION = 38;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -736,6 +740,14 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 38 && d.mesas_recetas != null) {
+            // 5.15.3b: rueda hidráulica (carpintero) y molino de aceite de piedras (mesa de trabajo)
+            for (var e : java.util.Map.of("banco_carpintero", List.of("imcraftprof:rueda_hidraulica"),
+                    "mesa_trabajo", List.of("imcraftprof:molino_aceite")).entrySet()) {
+                List<String> l = d.mesas_recetas.computeIfAbsent(e.getKey(), k -> new ArrayList<>());
+                for (String x : e.getValue()) if (!l.contains(x)) l.add(0, x);
+            }
         }
         if (v < 37 && d.mesas_recetas != null) {
             // 5.15.3a: biodiésel a mano en la cocina; prensa de tornillo en el banco de carpintero

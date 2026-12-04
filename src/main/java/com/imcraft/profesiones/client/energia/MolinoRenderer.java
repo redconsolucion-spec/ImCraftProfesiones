@@ -197,6 +197,8 @@ public class MolinoRenderer implements BlockEntityRenderer<EnergiaBlockEntity> {
             event.registerBlockEntityRenderer(ModBlocks.ANEMOMETRO_BE.get(), AnemometroRenderer::new);   // 5.15.1
             event.registerBlockEntityRenderer(ModBlocks.GENERADOR_BE.get(), GeneradorRenderer::new);   // 5.15.2
             event.registerBlockEntityRenderer(ModBlocks.PRENSA_TORNILLO_BE.get(), PrensaRenderer::new);   // 5.15.3a
+            event.registerBlockEntityRenderer(ModBlocks.RUEDA_HIDRAULICA_BE.get(), RuedaRenderer::new);   // 5.15.3b
+            event.registerBlockEntityRenderer(ModBlocks.MOLINO_ACEITE_BE.get(), RuedaRenderer::new);
         }
 
         @SubscribeEvent
@@ -209,6 +211,9 @@ public class MolinoRenderer implements BlockEntityRenderer<EnergiaBlockEntity> {
             event.register(AnemometroRenderer.CAZOLETAS);
             for (String n : GeneradorRenderer.MODELOS) event.register(GeneradorRenderer.rl(n));   // 5.15.2
             event.register(PrensaRenderer.TORNILLO);   // 5.15.3a
+            event.register(RuedaRenderer.RUEDA);   // 5.15.3b
+            event.register(RuedaRenderer.ALTERNADOR);
+            event.register(RuedaRenderer.CORREDERA);
         }
 
         @SubscribeEvent

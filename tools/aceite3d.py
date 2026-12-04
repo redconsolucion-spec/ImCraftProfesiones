@@ -1,11 +1,12 @@
 """Aceite y biodiésel (5.15.3a) en 3D realista (núcleo: tools/real3d_core.py; diseño en docs/PROPUESTA_ENERGIA.md).
 Uso:
   python3 tools/aceite3d.py mod   -> al mod: botellas (aceite, aceite usado, biodiésel, glicerina), garrafa de biodiésel,
-                                     prensa de tornillo (bloque, manivela que gira y objeto), recetas, etiqueta, botín e idiomas
+                                     prensa de tornillo (bloque, manivela que gira y objeto), recetas, etiqueta, botín e idiomas;
+                                     5.15.3b: rueda hidráulica (soportes, rueda que gira, alternador) y molino de aceite de piedras
 """
 import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from real3d_core import caja as C, MATERIALES, escribir_modelo, A
+from real3d_core import caja as C, MATERIALES, escribir_modelo, A, girar
 import generador3d as G
 
 MATERIALES.update({
@@ -71,10 +72,77 @@ def prensa_manivela():
     return cs
 
 
+# ------------------------------------------------------------------ 5.15.3b: rueda hidráulica y molino de piedras
+R = 20   # radio de la rueda (px); eje en (8, 8, 8), a lo largo de x; la rueda en el plano y-z
+
+
+def rueda_giro():
+    """Rueda de madera: llanta octagonal (8 tablas), 8 paletas, rayos dobles, cubo de fierro y eje."""
+    m = R * 0.414
+    aro = [C((4, 8 + R - 2, 8 - m), (12, 8 + R, 8 + m), 'madera'), C((4, 8 - R, 8 - m), (12, 8 - R + 2, 8 + m), 'madera'),
+           C((4, 8 - m, 8 + R - 2), (12, 8 + m, 8 + R), 'madera'), C((4, 8 - m, 8 - R), (12, 8 + m, 8 - R + 2), 'madera')]
+    pal = [C((3.4, 8 + R - 1, 7.3), (12.6, 8 + R + 3, 8.7), 'madera_clara'), C((3.4, 8 - R - 3, 7.3), (12.6, 8 - R + 1, 8.7), 'madera_clara'),
+           C((3.4, 7.3, 8 + R - 1), (12.6, 8.7, 8 + R + 3), 'madera_clara'), C((3.4, 7.3, 8 - R - 3), (12.6, 8.7, 8 - R + 1), 'madera_clara')]
+    ray = []
+    for x0 in (4.6, 10.4):
+        ray += [C((x0, 8 - R + 1, 7.3), (x0 + 1, 8 + R - 1, 8.7), 'madera_oscura'), C((x0, 7.3, 8 - R + 1), (x0 + 1, 8.7, 8 + R - 1), 'madera_oscura')]
+    cs = aro + pal + ray
+    cs += girar(aro + pal + ray, ('x', 45, (8, 8, 8)))
+    cs += [C((3, 5, 5), (13, 11, 11), 'fierro_negro'), C((2.6, 6, 6), (13.4, 10, 10), 'fierro_negro'),
+           C((-6, 7, 7), (22, 9, 9), 'acero')]
+    for x in (4, 12):   # flejes del aro
+        cs += [C((x - 0.3, 8 + R - 2.2, 8 - m), (x + 0.3, 8 + R + 0.2, 8 + m), 'fierro_negro'), C((x - 0.3, 8 - R - 0.2, 8 - m), (x + 0.3, 8 - R + 2.2, 8 + m), 'fierro_negro')]
+    return cs
+
+
+def rueda_fija():
+    """Soportes: dos postes en A a los lados con chumaceras, plantados en el lecho."""
+    cs = []
+    for x0 in (-1.0, 14.6):
+        cs += [C((x0, -16, 2.0), (x0 + 2.4, 6.6, 4.4), 'madera_oscura', rot=('x', -22.5, (x0 + 1.2, -16, 3.2))),
+               C((x0, -16, 11.6), (x0 + 2.4, 6.6, 14.0), 'madera_oscura', rot=('x', 22.5, (x0 + 1.2, -16, 12.8))),
+               C((x0 - 0.2, 5.6, 5.4), (x0 + 2.6, 10.6, 10.6), 'fierro_negro'),                      # chumacera
+               C((x0, -4, 3.6), (x0 + 2.4, -2.6, 12.4), 'madera')]                                   # travesaño
+    return cs
+
+
+def rueda_alternador():
+    """Alternador al final del eje (lado x+), con su base y cable."""
+    return [C((19, 4.2, 4.6), (25, 11.8, 11.4), 'pintura_motor'), C((19, 4.8, 4.0), (25, 11.2, 12.0), 'pintura_motor'),
+            C((22.2, 4.4, 4.0), (24.6, 11.6, 4.1), 'fierro_negro'), C((18.4, 6.6, 6.6), (19.0, 9.4, 9.4), 'acero'),
+            C((19.4, 2.0, 5.0), (24.6, 4.2, 11.0), 'madera_oscura'), C((24.4, 8.0, 11.2), (25.2, 8.6, 13.4), 'rojo')]
+
+
+def molino_base():
+    """Molino de aceite de piedras: pila redonda de piedra con canal, poste central, engrane cónico que toma la fuerza
+    del eje de la rueda (lado x-) y caño al frente (norte) con su cubeta."""
+    cs = redondo_y(8, 8, 7.6, 0, 5.2, 'piedra') + redondo_y(8, 8, 6.6, 4.4, 5.4, 'pulpa')
+    cs += [C((7.2, 5.2, 7.2), (8.8, 15.0, 8.8), 'madera_oscura'), C((6.4, 13.2, 6.4), (9.6, 14.6, 9.6), 'fierro_negro'),
+           C((0, 13.4, 7.4), (6.4, 14.6, 8.6), 'acero'), C((-0.6, 12.6, 6.6), (0.6, 15.4, 9.4), 'fierro_negro')]   # eje y acople
+    cs += [C((7.2, 2.6, -0.2), (8.8, 3.6, 0.6), 'piedra'), C((7.5, 3.0, -0.2), (8.5, 3.5, 0.6), 'aceite_dorado'),
+           C((6.0, 0, -2.6), (10.0, 2.4, -0.4), 'hierro'), C((6.4, 1.8, -2.2), (9.6, 2.2, -0.8), 'aceite_dorado')]    # caño y cubeta
+    cs += [C((0.4, 15.0, 0.4), (15.6, 15.6, 1.4), 'madera'), C((0.4, 15.0, 14.6), (15.6, 15.6, 15.6), 'madera'),
+           C((0.4, 0, 0.4), (1.4, 15.0, 1.4), 'madera'), C((14.6, 0, 0.4), (15.6, 15.0, 1.4), 'madera'),
+           C((0.4, 0, 14.6), (1.4, 15.0, 15.6), 'madera'), C((14.6, 0, 14.6), (15.6, 15.0, 15.6), 'madera'),
+           C((7.0, 15.0, 0.4), (9.0, 15.6, 15.6), 'madera')]                                                     # marco y viga
+    return cs
+
+
+def molino_corredera():
+    """Dos muelas de canto que ruedan en la pila (giran en el eje 8, *, 8) con su brazo."""
+    cs = []
+    for x0 in (2.6, 11.2):
+        cs += [C((x0, 5.6, 5.0), (x0 + 2.2, 11.4, 11.0), 'piedra_filo'), C((x0, 5.0, 5.6), (x0 + 2.2, 12.0, 10.4), 'piedra_filo'),
+               C((x0 - 0.1, 7.9, 7.9), (x0 + 2.3, 8.7, 8.7), 'fierro_negro')]
+    cs += [C((4.8, 8.0, 7.7), (11.2, 8.6, 8.3), 'madera_oscura'), C((6.8, 7.4, 6.8), (9.2, 9.2, 9.2), 'fierro_negro')]
+    return cs
+
+
 NOMBRES = {'aceite': ('Aceite vegetal (1 L)', 'Vegetable oil (1 L)'), 'aceite_usado': ('Aceite usado (1 L)', 'Used cooking oil (1 L)'),
            'biodiesel': ('Biodiésel (1 L)', 'Biodiesel (1 L)'), 'glicerina': ('Glicerina', 'Glycerin'),
            'garrafa_biodiesel': ('Garrafa de biodiésel (10 L)', 'Biodiesel jerrycan (10 L)'),
-           'prensa_tornillo': ('Prensa de tornillo', 'Screw press')}
+           'prensa_tornillo': ('Prensa de tornillo', 'Screw press'),
+           'rueda_hidraulica': ('Rueda hidráulica', 'Water wheel'), 'molino_aceite': ('Molino de aceite de piedras', 'Stone oil mill')}
 
 
 def _j(ruta, d):
@@ -96,6 +164,20 @@ def mod():
     for fc, rot in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
         vs[f'facing={fc}'] = {'model': 'imcraftprof:block/aceite/prensa_tornillo', 'y': rot}
     _j(os.path.join(A, 'blockstates', 'prensa_tornillo.json'), {'variants': vs})
+    # 5.15.3b
+    escribir_modelo('aceite/rueda_fija', rueda_fija(), None, 'ace3d', carpeta_modelo='block')
+    escribir_modelo('aceite/rueda_giro', rueda_giro(), None, 'ace3d', carpeta_modelo='block')
+    escribir_modelo('aceite/rueda_alternador', rueda_alternador(), None, 'ace3d', carpeta_modelo='block')
+    escribir_modelo('aceite/molino_aceite', molino_base(), None, 'ace3d', carpeta_modelo='block')
+    escribir_modelo('aceite/molino_aceite_corredera', molino_corredera(), None, 'ace3d', carpeta_modelo='block')
+    D_GRANDE = dict(D_BLOQUE, gui={'rotation': [20, 225, 0], 'translation': [0, 0, 0], 'scale': [0.3, 0.3, 0.3]})
+    escribir_modelo('rueda_hidraulica', rueda_fija() + rueda_giro(), D_GRANDE, 'ace3d')
+    escribir_modelo('molino_aceite', molino_base() + molino_corredera(), D_BLOQUE, 'ace3d')
+    for bid, mod in (('rueda_hidraulica', 'rueda_fija'), ('molino_aceite', 'molino_aceite')):
+        vs = {}
+        for fc, rot in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
+            vs[f'facing={fc}'] = {'model': 'imcraftprof:block/aceite/' + mod, 'y': rot}
+        _j(os.path.join(A, 'blockstates', bid + '.json'), {'variants': vs})
     P = 'imcraftprof:'
     _j(os.path.join(D, 'tags', 'items', 'aceites.json'), {'values': [P + 'aceite', P + 'aceite_usado']})
     _j(os.path.join(D, 'recipes', 'biodiesel.json'), {'type': 'imcraftprof:con_cantidades', 'ingredientes': [
@@ -109,13 +191,22 @@ def mod():
     _j(os.path.join(D, 'recipes', 'aceite_de_oliva.json'), {'conditions': [{'type': 'forge:mod_loaded', 'modid': 'croptopia'}],
         'type': 'minecraft:crafting_shapeless', 'category': 'misc',
         'ingredients': [{'item': 'croptopia:olive_oil'}] * 4, 'result': {'item': P + 'aceite'}})
+    _j(os.path.join(D, 'recipes', 'rueda_hidraulica.json'), {'type': 'imcraftprof:con_cantidades', 'ingredientes': [
+        {'tag': 'minecraft:planks', 'count': 24}, {'tag': 'minecraft:logs', 'count': 4}, {'pieza': 'varilla', 'metal': 'hierro', 'count': 2},
+        {'item': 'minecraft:iron_ingot', 'count': 2}], 'result': {'item': P + 'rueda_hidraulica'}})
+    _j(os.path.join(D, 'recipes', 'molino_aceite.json'), {'type': 'imcraftprof:con_cantidades', 'ingredientes': [
+        {'item': 'minecraft:smooth_stone', 'count': 8}, {'item': 'minecraft:stone', 'count': 4}, {'tag': 'minecraft:logs', 'count': 2},
+        {'pieza': 'varilla', 'metal': 'hierro', 'count': 1}, {'item': 'minecraft:iron_ingot', 'count': 1}], 'result': {'item': P + 'molino_aceite'}})
+    for b in ('rueda_hidraulica', 'molino_aceite'):
+        _j(os.path.join(D, 'loot_tables', 'blocks', b + '.json'), {'type': 'minecraft:block', 'pools': [{'rolls': 1,
+            'entries': [{'type': 'minecraft:item', 'name': P + b}], 'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
     _j(os.path.join(D, 'loot_tables', 'blocks', 'prensa_tornillo.json'), {'type': 'minecraft:block', 'pools': [{'rolls': 1,
         'entries': [{'type': 'minecraft:item', 'name': P + 'prensa_tornillo'}], 'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
     for idioma, k in (('es_mx', 0), ('es_es', 0), ('en_us', 1)):
         ruta = os.path.join(A, 'lang', idioma + '.json')
         datos = json.load(open(ruta, encoding='utf-8'))
         for i, n in NOMBRES.items(): datos['item.imcraftprof.' + i] = n[k]
-        datos['block.imcraftprof.prensa_tornillo'] = NOMBRES['prensa_tornillo'][k]
+        for b in ('prensa_tornillo', 'rueda_hidraulica', 'molino_aceite'): datos['block.imcraftprof.' + b] = NOMBRES[b][k]
         _j(ruta, datos)
     print('aceite 5.15.3a: modelos, recetas, etiqueta e idiomas')
 

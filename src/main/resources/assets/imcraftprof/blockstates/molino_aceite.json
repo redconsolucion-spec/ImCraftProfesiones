@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/aceite/molino_aceite",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/aceite/molino_aceite",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/aceite/molino_aceite",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/aceite/molino_aceite",
+   "y": 270
+  }
+ }
+}

@@ -247,13 +247,13 @@ public final class RedElectrica {
             c.ok = ok;
         }
         // 5.15.2: lo que les sobra a los generadores armados encendidos carga las baterías cercanas
-        for (var g : com.imcraft.profesiones.block.generador.GeneradorBlockEntity.de(l)) {
+        for (var g : com.imcraft.profesiones.block.energia.FuenteRed.de(l)) {
             if (!g.funcionando()) continue;
-            long k = g.getBlockPos().asLong();
+            long k = g.posicion().asLong();
             double queda = gens.containsKey(k) ? gens.get(k) : g.potencia();
             List<EnergiaBlockEntity> bs = new ArrayList<>();
             for (EnergiaBlockEntity b : bat)
-                if (b.desgaste < 100 && b.total() < b.capacidad() && b.getBlockPos().distSqr(g.getBlockPos()) <= r2) bs.add(b);
+                if (b.desgaste < 100 && b.total() < b.capacidad() && b.getBlockPos().distSqr(g.posicion()) <= r2) bs.add(b);
             bs.sort((x, y) -> Double.compare(x.total(), y.total()));
             for (EnergiaBlockEntity b : bs) {
                 if (queda <= 1e-9) break;
@@ -283,7 +283,7 @@ public final class RedElectrica {
         for (BlockPos g : cerca) {
             if (falta <= 1e-9) break;
             // 5.15.2: el generador armado da su potencia y anota lo pedido y lo entregado (gasta combustible por eso)
-            var ga = l.getBlockEntity(g) instanceof com.imcraft.profesiones.block.generador.GeneradorBlockEntity x ? x : null;
+            var ga = l.getBlockEntity(g) instanceof com.imcraft.profesiones.block.energia.FuenteRed x ? x : null;
             double queda = gens.containsKey(g.asLong()) ? gens.get(g.asLong()) : ga != null ? ga.potencia() : a.energia_generador;
             if (ga != null) ga.pedir(falta);
             double q = Math.min(falta, queda);
@@ -299,7 +299,7 @@ public final class RedElectrica {
         KitConfig.Ajustes a = KitConfig.settings();
         double s = 0;
         for (BlockPos g : generadoresCerca(l, pos, a.corte_radio_generador)) s += generadores(l).containsKey(g.asLong()) ? generadores(l).get(g.asLong())
-                : l.getBlockEntity(g) instanceof com.imcraft.profesiones.block.generador.GeneradorBlockEntity x ? x.potencia() : a.energia_generador;
+                : l.getBlockEntity(g) instanceof com.imcraft.profesiones.block.energia.FuenteRed x ? x.potencia() : a.energia_generador;
         return s;
     }
 
@@ -325,8 +325,8 @@ public final class RedElectrica {
                 }
             }
         // 5.15.2: generadores armados funcionando
-        for (var g : com.imcraft.profesiones.block.generador.GeneradorBlockEntity.de(level))
-            if (g.funcionando() && g.getBlockPos().distSqr(pos) <= r2) out.add(g.getBlockPos());
+        for (var g : com.imcraft.profesiones.block.energia.FuenteRed.de(level))
+            if (g.funcionando() && g.posicion().distSqr(pos) <= r2) out.add(g.posicion());
         return out;
     }
 
@@ -350,7 +350,7 @@ public final class RedElectrica {
         List<BlockPos> lg = generadoresCerca(l, pos, KitConfig.settings().corte_radio_generador);
         int ng = lg.size();
         double gen = 0;
-        for (BlockPos g : lg) gen += l.getBlockEntity(g) instanceof com.imcraft.profesiones.block.generador.GeneradorBlockEntity x ? x.potencia()
+        for (BlockPos g : lg) gen += l.getBlockEntity(g) instanceof com.imcraft.profesiones.block.energia.FuenteRed x ? x.potencia()
                 : KitConfig.settings().energia_generador;
         double cons = 0;
         int nc = 0, sin = 0;
