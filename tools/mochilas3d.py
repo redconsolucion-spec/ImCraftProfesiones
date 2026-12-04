@@ -519,8 +519,47 @@ def modelos(que=('retales', 'mochilas')):
     print(n, 'modelos')
 
 
+D_MOCH_MOD = dict(D_MOCH, **{
+    'thirdperson_righthand': {'rotation': [0, 180, 0], 'translation': [0, 1.5, 1.5], 'scale': [0.55, 0.55, 0.55]},
+    'thirdperson_lefthand': {'rotation': [0, 180, 0], 'translation': [0, 1.5, 1.5], 'scale': [0.55, 0.55, 0.55]},
+    'firstperson_righthand': {'rotation': [0, 200, 0], 'translation': [1, 2, 0], 'scale': [0.5, 0.5, 0.5]},
+    'firstperson_lefthand': {'rotation': [0, 160, 0], 'translation': [1, 2, 0], 'scale': [0.5, 0.5, 0.5]},
+    'ground': {'rotation': [0, 0, 0], 'translation': [0, 2, 0], 'scale': [0.45, 0.45, 0.45]},
+    'fixed': {'rotation': [0, 180, 0], 'translation': [0, 0, 0], 'scale': [0.8, 0.8, 0.8]}})
+
+
+def a_cuerpo(cs):
+    """Coordenadas del personaje del visor -> modelo sobre la parte 'body' (el renderer escala -1, -1, 1):
+    M = (16 - x, y - 16, z); al voltear x se invierten los giros en 'y' y 'z'."""
+    out = []
+    for c in cs:
+        xa, xb = sorted((16 - c['a'][0], 16 - c['b'][0]))
+        r = None
+        if c['r']:
+            ax, ang, o = c['r']
+            r = (ax, ang if ax == 'x' else -ang, (16 - o[0], o[1] - 16, o[2]))
+        out.append(dict(c, a=[xa, c['a'][1] - 16, c['a'][2]], b=[xb, c['b'][1] - 16, c['b'][2]], r=r))
+    return out
+
+
 def modelos_mochilas():
-    pass   # 5.13.1
+    """Por mochila: models/item/mochila_<id> (objeto), item/mochila/<id>_puesta (sobre el cuerpo, Curios)
+    e item/mochila/<id>_piso (en el suelo, misma textura que el objeto, con la base en y=0)."""
+    import json
+    from real3d_core import A
+    base = len(personaje())
+    for i, _, _, _, fn in MOCHILAS:
+        escribir_modelo(f'mochila_{i}', suelta(fn), D_MOCH_MOD, 'moch3d')
+        escribir_modelo(f'mochila/{i}_puesta', a_cuerpo(puesta(fn, i)[base:]), None, 'moch3d')
+        pm = os.path.join(A, 'models', 'item', f'mochila_{i}.json')
+        m = json.load(open(pm, encoding='utf-8'))
+        dy = -min(e['from'][1] for e in m['elements'])
+        for e in m['elements']:
+            e['from'][1] = round(e['from'][1] + dy, 4); e['to'][1] = round(e['to'][1] + dy, 4)
+            if 'rotation' in e: e['rotation']['origin'][1] = round(e['rotation']['origin'][1] + dy, 4)
+        m.pop('display', None)
+        with open(os.path.join(A, 'models', 'item', 'mochila', f'{i}_piso.json'), 'w', encoding='utf-8') as fh:
+            json.dump(m, fh, indent=1)
 
 
 if __name__ == '__main__':

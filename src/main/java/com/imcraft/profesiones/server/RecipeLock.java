@@ -145,6 +145,7 @@ public final class RecipeLock {
         for (int i = 1; i <= (menu instanceof InventoryMenu ? 4 : 9) && i < menu.slots.size(); i++) grid58.add(menu.getSlot(i).getItem());
         if (!(stack.getItem() instanceof com.imcraft.profesiones.item.EnlatadoItem) && Enlatar.esAbrir(grid58)) return;
         if (Retales.esCortar(grid58)) return; // 5.13.0: cortar ropa
+        if (com.imcraft.profesiones.mochila.MochilaRecipe.es(grid58)) return; // 5.13.1: parchar o llenar la mochila
 
         com.imcraft.profesiones.data.Mesas.Mesa otraMesa = MesaReglas.noAqui(menu, stack);
         KitConfig.RecipeRule rule = otraMesa == null ? blocking(player, stack) : null;
@@ -161,6 +162,18 @@ public final class RecipeLock {
                 && (SkillData.level(player, "mecanica") < 10 || SkillData.level(player, "herreria") < 10)) {
             soldar = "necesitas Mecánica 10 y Herrería 10 (tienes " + SkillData.level(player, "mecanica") + " y "
                     + SkillData.level(player, "herreria") + ").";
+        }
+        if (otraMesa == null && rule == null && impide == null && soldar == null && !player.getAbilities().instabuild
+                && stack.getItem() instanceof com.imcraft.profesiones.mochila.MochilaItem mi
+                && !com.imcraft.profesiones.mochila.MochilaRecipe.es(grid58)) {
+            // 5.13.1: algunas mochilas piden la máquina de coser y un nivel de Costura
+            if (mi.def.maquina()) {
+                var be = menu instanceof com.imcraft.profesiones.block.mesa.MesaMenu mm2
+                        ? com.imcraft.profesiones.block.mesa.MesaBlock.datos(player.level(), mm2.pos) : null;
+                if (be == null || !be.tieneEspecial("nivel_alto")) soldar = "necesitas la máquina de coser puesta en la mesa de costura.";
+            }
+            if (soldar == null && SkillData.level(player, "costura") < mi.def.costura())
+                soldar = "necesitas Costura " + mi.def.costura() + " (tienes " + SkillData.level(player, "costura") + ").";
         }
         if (otraMesa == null && rule == null && impide == null && soldar == null) {
             // No está bloqueada, pero si no sabes bien el tema, avisa (sin quitar el resultado)
@@ -199,7 +212,8 @@ public final class RecipeLock {
             LAST_HINT.put(player.getUUID(), now);
             if (soldar != null) {
                 Network.sendTo(player, new LockHintPacket(stack.getHoverName().getString(), soldar,
-                        stack.getItem() instanceof com.imcraft.profesiones.item.ChasisItem ? "Todavía no: " : "No puedes soldar: "));
+                        stack.getItem() instanceof com.imcraft.profesiones.item.ChasisItem
+                                || stack.getItem() instanceof com.imcraft.profesiones.mochila.MochilaItem ? "Todavía no: " : "No puedes soldar: "));
             } else Network.sendTo(player, otraMesa != null
                     ? new LockHintPacket(nombre, "Se hace en: " + otraMesa.nombre() + ".", "Aquí no se hace: ")
                     : rule != null

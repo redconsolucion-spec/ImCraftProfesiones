@@ -58,6 +58,8 @@ public class EnsambleRecipe extends CustomRecipe {
             SERIALIZERS.register("abrir_lata", () -> new SimpleCraftingRecipeSerializer<>(AbrirLataRecipe::new));
     public static final RegistryObject<RecipeSerializer<RetalRecipe>> RETAL =
             SERIALIZERS.register("retal", () -> new SimpleCraftingRecipeSerializer<>(RetalRecipe::new));
+    public static final RegistryObject<RecipeSerializer<com.imcraft.profesiones.mochila.MochilaRecipe>> MOCHILA =
+            SERIALIZERS.register("mochila", () -> new SimpleCraftingRecipeSerializer<>(com.imcraft.profesiones.mochila.MochilaRecipe::new));
 
     public static final String CALIDAD = "imcraft_calidad";
 

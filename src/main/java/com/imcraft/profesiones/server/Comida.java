@@ -532,6 +532,26 @@ public final class Comida {
     }
 
     /** Revisa cada casilla; devuelve cuántas se echaron a perder. */
+    /** 5.13.1: la comida dentro de una mochila (la térmica es como hielera). Devuelve cuántas se echaron a perder. */
+    public static int revisarMochila(ServerLevel lvl, com.imcraft.profesiones.mochila.MochilaInventario inv, boolean termica,
+                                     List<ItemStack> sobras) {
+        if (!activa()) return 0;
+        int podridas = 0;
+        boolean comida = false;
+        for (int i = 0; i < inv.getSlots(); i++) {
+            ItemStack it = inv.getStackInSlot(i);
+            if (it.isEmpty() || !it.isEdible()) continue;
+            comida = true;
+            ItemStack r = revisar(lvl, it, termica ? HIELERA : AMBIENTE, -1, false, sobras);
+            if (r != it) {
+                inv.setStackInSlot(i, r);
+                podridas++;
+            }
+        }
+        if (comida) inv.guardar();
+        return podridas;
+    }
+
     private static int revisarTodo(ServerLevel lvl, Container c, byte nuevo, boolean sinLuz, boolean botin, List<ItemStack> sobras) {
         int podridas = 0;
         long corte = sinLuz ? WorldServices.powerOutSince(lvl) : -1;

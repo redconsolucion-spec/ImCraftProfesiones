@@ -498,7 +498,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 27;
+    public static final int AJUSTES_VERSION = 28;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -651,6 +651,19 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 28 && d.mesas_recetas != null) {
+            // 5.13.1: mochilas (costura; el huacal en el banco de carpintero; la bolsa de trapos a mano)
+            List<String> co = d.mesas_recetas.computeIfAbsent("costura", k -> new ArrayList<>());
+            for (String x : List.of("imcraftprof:mochila_morral", "imcraftprof:mochila_lona", "imcraftprof:mochila_cuero",
+                    "imcraftprof:mochila_herramientas", "imcraftprof:mochila_excursionista", "imcraftprof:mochila_montanismo"))
+                if (!co.contains(x)) co.add(x);
+            List<String> bc = d.mesas_recetas.computeIfAbsent("banco_carpintero", k -> new ArrayList<>());
+            if (!bc.contains("imcraftprof:mochila_huacal")) bc.add(0, "imcraftprof:mochila_huacal");
+            if (d.a_mano != null && !d.a_mano.isEmpty() && !d.a_mano.contains("imcraftprof:mochila_bolsa_trapos")) {
+                d.a_mano = new ArrayList<>(d.a_mano);
+                d.a_mano.add("imcraftprof:mochila_bolsa_trapos");
+            }
         }
         if (v < 27 && d.a_mano != null && !d.a_mano.isEmpty() && !d.a_mano.contains("imcraftprof:retal_*")) {
             // 5.13.0: los retales se cortan a mano (tijeras o cuchillo)

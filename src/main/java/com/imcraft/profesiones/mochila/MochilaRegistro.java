@@ -1,0 +1,50 @@
+package com.imcraft.profesiones.mochila;
+
+import com.imcraft.profesiones.block.ModBlocks;
+import com.imcraft.profesiones.data.Mochilas;
+import com.imcraft.profesiones.item.ModItems;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+import net.minecraftforge.common.extensions.IForgeMenuType;
+import net.minecraftforge.registries.RegistryObject;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/** Registro de las mochilas (5.13.1): un objeto por mochila, el bloque del piso y la ventana. */
+public final class MochilaRegistro {
+
+    public static final Map<String, RegistryObject<Item>> ITEMS = new LinkedHashMap<>();
+
+    static {
+        for (Mochilas.Mochila m : Mochilas.TODAS.values()) {
+            Item.Properties pr = new Item.Properties();
+            if (m.id().equals("militar_grande")) pr = pr.rarity(Rarity.UNCOMMON);
+            final Item.Properties props = pr;
+            ITEMS.put(m.id(), ModItems.ITEMS.register(m.itemId(), () -> new MochilaItem(m, props)));
+        }
+    }
+
+    public static final RegistryObject<Block> BLOQUE = ModBlocks.BLOCKS.register("mochila_piso",
+            () -> new MochilaBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(0.4f).sound(SoundType.WOOL)
+                    .noOcclusion().pushReaction(PushReaction.DESTROY)));
+
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<MochilaBlockEntity>> BE = ModBlocks.BLOCK_ENTITIES.register("mochila_piso",
+            () -> BlockEntityType.Builder.of(MochilaBlockEntity::new, BLOQUE.get()).build(null));
+
+    public static final RegistryObject<MenuType<MochilaMenu>> MENU = ModBlocks.MENUS.register("mochila",
+            () -> IForgeMenuType.create(MochilaMenu::client));
+
+    /** Carga la clase (y con ella los registros) desde el constructor del mod. */
+    public static void init() {}
+
+    private MochilaRegistro() {}
+}

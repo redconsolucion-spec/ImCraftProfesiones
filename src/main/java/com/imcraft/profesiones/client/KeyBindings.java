@@ -26,10 +26,24 @@ public final class KeyBindings {
             GLFW.GLFW_KEY_R,
             "key.categories.imcraftprof");
 
+    /** 5.13.1: abrir la mochila puesta (B) y beber de la de hidratación (N). */
+    public static final KeyMapping MOCHILA = new KeyMapping(
+            "key.imcraftprof.mochila",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_B,
+            "key.categories.imcraftprof");
+    public static final KeyMapping BEBER = new KeyMapping(
+            "key.imcraftprof.beber",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_N,
+            "key.categories.imcraftprof");
+
     @SubscribeEvent
     public static void onRegister(RegisterKeyMappingsEvent event) {
         event.register(OPEN_CHARACTER);
         event.register(HABILIDAD);
+        event.register(MOCHILA);
+        event.register(BEBER);
     }
 
     private KeyBindings() {}

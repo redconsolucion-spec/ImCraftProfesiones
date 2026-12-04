@@ -45,6 +45,16 @@ public final class ClientEvents {
             }
         }
 
+        while (KeyBindings.MOCHILA.consumeClick()) {
+            if (mc.player != null && mc.screen == null)
+                com.imcraft.profesiones.network.Network.sendToServer(new com.imcraft.profesiones.network.MochilaPacket(
+                        com.imcraft.profesiones.mochila.MochilaEventos.ABRIR));
+        }
+        while (KeyBindings.BEBER.consumeClick()) {
+            if (mc.player != null && mc.screen == null)
+                com.imcraft.profesiones.network.Network.sendToServer(new com.imcraft.profesiones.network.MochilaPacket(
+                        com.imcraft.profesiones.mochila.MochilaEventos.BEBER));
+        }
         while (KeyBindings.HABILIDAD.consumeClick()) {
             if (mc.player != null && mc.screen == null)
                 com.imcraft.profesiones.network.Network.sendToServer(new com.imcraft.profesiones.network.HabilidadPacket());

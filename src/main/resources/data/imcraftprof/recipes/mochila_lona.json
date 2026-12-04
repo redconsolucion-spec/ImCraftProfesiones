@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "CLC",
+  "L L",
+  "LLL"
+ ],
+ "key": {
+  "C": {
+   "item": "minecraft:leather"
+  },
+  "L": {
+   "item": "imcraftprof:retal_lona"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:mochila_lona"
+ }
+}

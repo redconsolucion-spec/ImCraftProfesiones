@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "SMS",
+  "M M",
+  "MMM"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:string"
+  },
+  "M": {
+   "item": "imcraftprof:retal_mezclilla"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:mochila_morral"
+ }
+}

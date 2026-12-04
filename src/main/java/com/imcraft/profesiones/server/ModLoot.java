@@ -171,6 +171,27 @@ public final class ModLoot {
         mas("edificio/gasolinera", d(P + "alternador", 1), d(P + "bateria_auto", 3));
         mas("edificio/ferreteria", d(P + "diy_energia", 2), d(P + "regulador_carga", 1));
         mas("bodega", d(P + "bateria_auto", 1), d(P + "diy_energia", 1));
+        // 5.13.1: mochilas (no hay tiendas de deporte ni bases militares: supermercado, motel y retén hacen las veces)
+        String M = P + "mochila_";
+        mas("edificio/escuela", d(M + "escolar", 2));
+        mas("edificio/libreria", d(M + "escolar", 1));
+        mas("recamara", d(M + "escolar", 1), d(M + "morral", 1));
+        mas("edificio/supermercado", d(M + "hidratacion", 1), d(M + "termica", 1), d(M + "excursionista", 1));
+        mas("edificio/bomberos", d(M + "hidratacion", 1), d(M + "medico", 1));
+        mas("edificio/ferreteria", d(M + "herramientas", 1));
+        mas("cochera", d(M + "herramientas", 1));
+        mas("edificio/hospital", d(M + "medico", 1));
+        mas("edificio/hospital_locker", d(M + "medico", 1));
+        mas("edificio/bar", d(M + "termica", 1));
+        mas("cocina", d(M + "termica", 1));
+        mas("edificio/policia_locker", d(M + "policiaca", 2));
+        mas("edificio/policia", d(M + "policiaca", 1));
+        mas("edificio/reten", d(M + "policiaca", 1), d(M + "tactica", 1), d(M + "militar_grande", 1));
+        mas("edificio/policia_armeria", d(M + "tactica", 1));
+        mas("edificio/armas", d(M + "tactica", 1));
+        mas("armeria", d(M + "tactica", 1));
+        mas("edificio/motel", d(M + "excursionista", 1));
+        mas("bodega", d(M + "lona", 1));
     }
 
     private static void add(String table, int empty, Drop... drops) {

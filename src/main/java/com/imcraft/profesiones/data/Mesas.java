@@ -114,7 +114,9 @@ public final class Mesas {
                             "#minecraft:beds", "minecraft:leather_*", "minecraft:bundle", "minecraft:loom", "minecraft:painting",
                             "minecraft:item_frame", "imcraftprof:guantes_*", "imcraftprof:mandil_cuero",
                             "imcraftprof:delantal_cocina", "imcraftprof:bata", "imcraftprof:gorro_cocina", "imcraftprof:manopla",
-                            "imcraftprof:orejeras", "sophisticatedbackpacks:*")),
+                            "imcraftprof:orejeras", "sophisticatedbackpacks:*", "imcraftprof:mochila_morral", "imcraftprof:mochila_lona",
+                            "imcraftprof:mochila_cuero", "imcraftprof:mochila_herramientas", "imcraftprof:mochila_excursionista",
+                            "imcraftprof:mochila_montanismo")),
             new Mesa("medicina", "Medicina", 1, false,
                     List.of("imcraftprof:jabon", "imcraftprof:solvente"), "imcraftprof:instrumental",
                     "¡Te picaste con instrumental sucio!", "nada",
@@ -136,7 +138,7 @@ public final class Mesas {
                             "minecraft:armor_stand", "imcraftprof:mesa_trabajo", "imcraftprof:ventanas_madera",
                             "imcraftprof:costados_madera", "imcraftprof:defensa_vigas", "imcraftprof:estacas",
                             "imcraftprof:mango_*", "imcraftprof:cabeza_madera_*", "imcraftprof:garrote", "imcraftprof:lanza_madera",
-                            "imcraftprof:duela", "imcraftprof:culata", "imcraftprof:vara")),
+                            "imcraftprof:duela", "imcraftprof:culata", "imcraftprof:vara", "imcraftprof:mochila_huacal")),
             // 5.10: molino de mano (muelas de piedra con manivela): moler hueso y bloque de hueso (Huerto)
             new Mesa("molino", "Molino", 1, false,
                     List.of("imcraftprof:trapo", "imcraftprof:cepillo_alambre"), "imcraftprof:refacciones",
@@ -153,7 +155,7 @@ public final class Mesas {
     public static final List<String> A_MANO_DEFECTO = List.of("#minecraft:planks", "minecraft:stick", "minecraft:torch",
             "minecraft:soul_torch", "#minecraft:buttons", "minecraft:*_dye", "minecraft:bone_meal", "minecraft:paper",
             "minecraft:wheat", "minecraft:*_nugget", "minecraft:crafting_table", "imcraftprof:mesa_trabajo",
-            "imcraftprof:trapo", "imcraftprof:retal_*", "imcraftprof:cubrebocas", "imcraftprof:cabeza_pedernal_*", "imcraftprof:aguja", "minecraft:string", "minecraft:white_wool", "imcraftprof:cuerda_fibra",
+            "imcraftprof:trapo", "imcraftprof:retal_*", "imcraftprof:mochila_bolsa_trapos", "imcraftprof:cubrebocas", "imcraftprof:cabeza_pedernal_*", "imcraftprof:aguja", "minecraft:string", "minecraft:white_wool", "imcraftprof:cuerda_fibra",
             "minecraft:snowball", "minecraft:melon_seeds", "minecraft:pumpkin_seeds", "minecraft:book",
             "minecraft:writable_book", "minecraft:map", "minecraft:flower_banner_pattern",
             // limpieza y repuestos: a mano, para poder arreglar la mesa aunque sea la única

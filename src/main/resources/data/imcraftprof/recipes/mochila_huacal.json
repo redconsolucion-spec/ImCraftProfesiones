@@ -1,0 +1,28 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "PCP",
+  "PTP",
+  "TTT"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:stick"
+  },
+  "C": [
+   {
+    "item": "minecraft:string"
+   },
+   {
+    "item": "imcraftprof:cuerda_fibra"
+   }
+  ],
+  "T": {
+   "tag": "minecraft:planks"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:mochila_huacal"
+ }
+}

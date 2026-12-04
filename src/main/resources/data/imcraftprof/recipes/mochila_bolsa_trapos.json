@@ -1,0 +1,30 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "imcraftprof:trapo"
+  },
+  {
+   "item": "imcraftprof:trapo"
+  },
+  {
+   "item": "imcraftprof:trapo"
+  },
+  {
+   "item": "imcraftprof:trapo"
+  },
+  {
+   "item": "imcraftprof:trapo"
+  },
+  {
+   "item": "imcraftprof:trapo"
+  },
+  {
+   "item": "minecraft:string"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:mochila_bolsa_trapos"
+ }
+}

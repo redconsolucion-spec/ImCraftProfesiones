@@ -1,0 +1,20 @@
+{
+ "replace": false,
+ "values": [
+  "imcraftprof:mochila_bolsa_trapos",
+  "imcraftprof:mochila_huacal",
+  "imcraftprof:mochila_morral",
+  "imcraftprof:mochila_hidratacion",
+  "imcraftprof:mochila_escolar",
+  "imcraftprof:mochila_lona",
+  "imcraftprof:mochila_cuero",
+  "imcraftprof:mochila_herramientas",
+  "imcraftprof:mochila_medico",
+  "imcraftprof:mochila_termica",
+  "imcraftprof:mochila_policiaca",
+  "imcraftprof:mochila_excursionista",
+  "imcraftprof:mochila_tactica",
+  "imcraftprof:mochila_montanismo",
+  "imcraftprof:mochila_militar_grande"
+ ]
+}
