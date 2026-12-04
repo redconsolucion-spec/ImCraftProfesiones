@@ -3,10 +3,11 @@ Cada mochila se dibuja suelta (objeto) y puesta en un personaje (vista de cómo 
 Coordenadas locales de una mochila: x centrado en 0, y de 0 (abajo) hacia arriba, z de 0 (pegada a la espalda) hacia afuera.
 Uso:
   python3 tools/mochilas3d.py vista salida.html   -> visor 3D (no toca el mod)
+  python3 tools/mochilas3d.py modelos [retales|mochilas]   -> escribe al mod (texturas en textures/item/moch3d/)
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from real3d_core import caja as C, vista_html, MATERIALES
+from real3d_core import caja as C, vista_html, MATERIALES, escribir_modelo
 
 MATERIALES.update({
     'trapo': ((196, 184, 160), 'cuero', 0.10), 'trapo_b': ((160, 120, 96), 'cuero', 0.10), 'trapo_c': ((130, 150, 160), 'cuero', 0.10),
@@ -507,7 +508,25 @@ def grupos():
     return g
 
 
+def modelos(que=('retales', 'mochilas')):
+    n = 0
+    if 'retales' in que:   # el de tela es el trapo (ya tiene su modelo)
+        for i, _, m, _ in RETALES:
+            if i == 'trapo': continue
+            escribir_modelo(f'retal_{i}', retal(m), D_PISO, 'moch3d'); n += 1
+    if 'mochilas' in que:
+        modelos_mochilas(); n += len(MOCHILAS) * 2
+    print(n, 'modelos')
+
+
+def modelos_mochilas():
+    pass   # 5.13.1
+
+
 if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] == 'modelos':
+        modelos(tuple(sys.argv[2:]) or ('retales', 'mochilas'))
+        sys.exit()
     if len(sys.argv) > 1 and sys.argv[1] == 'mejoras':   # visor aparte, solo las mejoras (más ligero para el celular)
         sal = sys.argv[2] if len(sys.argv) > 2 else 'mejoras_mochila.html'
         g = [x for x in grupos() if x[0].startswith('Mejoras')]

@@ -144,6 +144,7 @@ public final class RecipeLock {
         java.util.List<ItemStack> grid58 = new java.util.ArrayList<>();
         for (int i = 1; i <= (menu instanceof InventoryMenu ? 4 : 9) && i < menu.slots.size(); i++) grid58.add(menu.getSlot(i).getItem());
         if (!(stack.getItem() instanceof com.imcraft.profesiones.item.EnlatadoItem) && Enlatar.esAbrir(grid58)) return;
+        if (Retales.esCortar(grid58)) return; // 5.13.0: cortar ropa
 
         com.imcraft.profesiones.data.Mesas.Mesa otraMesa = MesaReglas.noAqui(menu, stack);
         KitConfig.RecipeRule rule = otraMesa == null ? blocking(player, stack) : null;

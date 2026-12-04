@@ -15,6 +15,11 @@ Plan viejo del HISTORIAL («4, Peso + mochilas + costura»). Ya hecho: la mesa d
 - Todas las mejoras aprobadas. **Las de peso no ocupan espacio de mejora.** Armazón de aluminio −35 % (aguanta más peso y caminatas largas), **sin espacios extra**.
 - Armazón como el **ALICE** (foto del usuario): tubos a los lados en arco, varilla central, 2 travesaños, **charola perforada abajo donde descansa la mochila**, riñonera acolchada. Negro en la militar grande, aluminio en las demás.
 
+## Con el almacenamiento (decidido 3-dic, al dar la luz verde: «dos tandas»)
+- Lo de adentro de la mochila es un inventario estándar de Forge (`IItemHandler`, capacidad del ItemStack); la mochila en el piso también lo expone. Así el succionador, las terminales y las tolvas la leen como un cofre. Los espacios especiales respetan sus filtros desde fuera (`isItemValid`). El peso se calcula leyendo ese inventario.
+- **Candado:** la mochila guarda el UUID del dueño. **Solo el dueño y SU sistema de almacenamiento** sacan cosas; cada bloque de la red guarda el UUID de quien lo puso.
+- **El succionador solo saca, nunca mete.** Un aparato que meta con filtros (p. ej. alimentar la fragua) queda como idea del almacenamiento; la mochila ya acepta inserción desde fuera.
+
 ## Retales (6)
 Tela (trapo; a mano), mezclilla, lona, militar (camuflaje), nylon y cuero (tijeras o cuchillo). Salen al rasgar según el material de la prenda, también ropa de otros mods (por nombre/etiqueta).
 

@@ -45,6 +45,7 @@ public class ImcraftProfesiones {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ModItems.DIARIO);
             event.accept(ModItems.TRAPO);
+            ModItems.RETALES.values().forEach(event::accept);
             event.accept(ModItems.AGUJA);
             for (var pieza : ModItems.PROTECCION.values()) event.accept(pieza);
             for (var it : ModItems.MANTENIMIENTO.values()) event.accept(it);

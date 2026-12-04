@@ -249,6 +249,10 @@ public final class Conocimiento {
         if (Armaduras.aplica(hecho) && ArmaduraRecipe.esAjuste(grid)) return; // 5.1: forro, correas o reajuste no es fabricar
         // 5.8: abrir no es fabricar; sellar ya tiró su falla (botulismo escondido) en Enlatar.alFabricar
         if (hecho.getItem() instanceof com.imcraft.profesiones.item.EnlatadoItem || Enlatar.esAbrir(grid)) return;
+        if (Retales.esCortar(grid)) { // 5.13.0: cortar ropa no es fabricar; da un poco de costura
+            SkillData.addXp(p, "costura", 4);
+            return;
+        }
         String taller = TallerRecipe.tipo(grid); // 5.2: desarmar, afilar y enmangar no es fabricar
         if (taller != null) {
             if (taller.equals("desarmar")) {

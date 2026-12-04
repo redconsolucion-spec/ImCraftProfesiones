@@ -31,7 +31,7 @@ import java.util.function.Consumer;
 
 /**
  * Una pieza de ropa de un conjunto.
- * Clic derecho: ponérsela. Shift + clic derecho (2 s): rasgarla y obtener trapos.
+ * Clic derecho: ponérsela. Shift + clic derecho (2 s): rasgarla y obtener trapos o retales de su material (5.13.0).
  */
 public class OutfitArmorItem extends ArmorItem implements GeoItem {
 
@@ -107,15 +107,25 @@ public class OutfitArmorItem extends ArmorItem implements GeoItem {
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         if (!level.isClientSide && entity instanceof Player player) {
-            int rags = Math.max(1, Math.round(RAGS[piece] * OutfitHelper.condition(stack)));
+            // 5.13.0: con tijeras o cuchillo salen retales de su material; a mano, solo trapos
+            String mat = com.imcraft.profesiones.server.Retales.material(stack);
+            ItemStack herr = com.imcraft.profesiones.server.Retales.herramienta(player);
+            ItemStack sale = com.imcraft.profesiones.server.Retales.resultado(stack, !herr.isEmpty());
+            if (sale.isEmpty()) sale = new ItemStack(ModItems.TRAPO.get(), Math.max(1, Math.round(RAGS[piece] * OutfitHelper.condition(stack))));
+            boolean retal = !sale.is(ModItems.TRAPO.get());
             stack.shrink(1);
-            ItemHandlerHelper.giveItemToPlayer(player, new ItemStack(ModItems.TRAPO.get(), rags));
+            if (retal) herr.hurtAndBreak(1, player, x -> {});
+            int n = sale.getCount();
+            String nombre = sale.getHoverName().getString();
+            ItemHandlerHelper.giveItemToPlayer(player, sale);
             if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
                 com.imcraft.profesiones.server.SkillData.addXp(sp, "costura", 4);
             }
-            level.playSound(null, player.blockPosition(), SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 1.0F, 0.8F);
-            player.displayClientMessage(Component.literal("Obtuviste " + rags + (rags == 1 ? " trapo" : " trapos"))
-                    .withStyle(ChatFormatting.GRAY), true);
+            level.playSound(null, player.blockPosition(), retal ? SoundEvents.SHEEP_SHEAR : SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 1.0F, 0.8F);
+            String msg = "Obtuviste " + n + " × " + nombre;
+            if (!retal && mat != null && !mat.equals("tela"))
+                msg += " (con tijeras o cuchillo habrías sacado retales de " + com.imcraft.profesiones.server.Retales.NOMBRE.get(mat) + ")";
+            player.displayClientMessage(Component.literal(msg).withStyle(ChatFormatting.GRAY), true);
         }
         return stack;
     }
@@ -134,6 +144,12 @@ public class OutfitArmorItem extends ArmorItem implements GeoItem {
         } else {
             tooltip.add(Component.literal("Estado: " + pct + "%").withStyle(pct < 50 ? ChatFormatting.YELLOW : ChatFormatting.GRAY));
         }
-        tooltip.add(Component.literal("Shift + clic derecho: rasgar para obtener trapos").withStyle(ChatFormatting.DARK_GRAY));
+        String mat = com.imcraft.profesiones.server.Retales.material(stack);
+        if (mat == null || mat.equals("tela")) {
+            tooltip.add(Component.literal("Shift + clic derecho: rasgar para obtener trapos").withStyle(ChatFormatting.DARK_GRAY));
+        } else {
+            tooltip.add(Component.literal("Shift + clic derecho: rasgar (con tijeras o cuchillo: retales de "
+                    + com.imcraft.profesiones.server.Retales.NOMBRE.get(mat) + "; a mano: trapos)").withStyle(ChatFormatting.DARK_GRAY));
+        }
     }
 }

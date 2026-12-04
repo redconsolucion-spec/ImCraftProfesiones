@@ -56,6 +56,7 @@ public final class MesaReglas {
         }
         if (taller != null) return null;
         if (!(stack.getItem() instanceof com.imcraft.profesiones.item.EnlatadoItem) && Enlatar.esAbrir(grid)) return null; // 5.8: abrir
+        if (Retales.esCortar(grid)) return null; // 5.13.0: cortar ropa en retales, en cualquier lado
         if (MolerRecipe.esMoler(grid)) {
             // 5.10: moler huesos y bloques de hueso solo en el molino
             Mesas.Mesa mo = Mesas.get("molino");

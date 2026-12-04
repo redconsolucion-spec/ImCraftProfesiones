@@ -76,6 +76,9 @@ public final class ModItems {
     public static RegistryObject<Item> ETANOL, CENIZA, LEJIA, SEBO, CAL_VIVA, CEMENTO, SALITRE, AZUFRE;
     public static RegistryObject<Item> TANQUE_VACIO, TANQUE_OXIGENO, TANQUE_ACETILENO, TANQUE_GAS, CARBURO;
 
+    /** 5.13.0: retales por material ("mezclilla", "lona", "militar", "nylon", "cuero"; el de tela es el TRAPO). */
+    public static final Map<String, RegistryObject<Item>> RETALES = new LinkedHashMap<>();
+
     /** Medicinas para los padecimientos. Clave: id. */
     public static final Map<String, RegistryObject<Item>> MEDICINAS = new LinkedHashMap<>();
 
@@ -145,6 +148,8 @@ public final class ModItems {
         ROCA_SALINA_MOLIDA = ITEMS.register("roca_salina_molida", () -> new Item(new Item.Properties()));
         BRUJULA_SAL = ITEMS.register("brujula_sal", () -> new BrujulaSalItem(new Item.Properties().durability(100)));
         COMPOSTA = ITEMS.register("composta", () -> new CompostaItem(new Item.Properties()));
+        for (String m : new String[]{"mezclilla", "lona", "militar", "nylon", "cuero"})
+            RETALES.put(m, ITEMS.register("retal_" + m, () -> new Item(new Item.Properties())));
         FRASCO = ITEMS.register("frasco", () -> new Item(new Item.Properties().stacksTo(16)));
         LATA_VACIA = ITEMS.register("lata_vacia", () -> new Item(new Item.Properties()));
         LATA_ABIERTA = ITEMS.register("lata_abierta", () -> new Item(new Item.Properties()));
