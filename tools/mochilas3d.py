@@ -85,10 +85,34 @@ def rollo_x(x0, x1, cy, cz, r, m):
             C((x1 - 1.6, cy - r - 0.05, cz - r - 0.05), (x1 - 1.2, cy + r + 0.05, cz + r + 0.05), 'correa')]
 
 
-def armazon(w, h):
-    return [C((-w / 2 - 0.15, -0.8, -0.7), (-w / 2 + 0.45, h + 1.2, -0.1), 'aluminio'),
-            C((w / 2 - 0.45, -0.8, -0.7), (w / 2 + 0.15, h + 1.2, -0.1), 'aluminio'),
-            C((-w / 2 - 0.15, h + 0.7, -0.7), (w / 2 + 0.15, h + 1.2, -0.1), 'aluminio')]
+def _tubo_y(x, z, y0, y1, r, m):
+    k = r * 0.62
+    return [C((x - r, y0, z - k), (x + r, y1, z + k), m), C((x - k, y0, z - r), (x + k, y1, z + r), m)]
+
+
+def armazon(w, h, d, m='aluminio'):
+    """Armazón tipo ALICE: tubos a los lados que se curvan en arco arriba, varilla al centro, dos travesaños,
+    charola perforada abajo donde descansa la mochila (con su pestaña) y riñonera acolchada."""
+    xa, z = w / 2 + 0.35, -0.6
+    y0, y1 = -2.7, h + 0.9
+    cs = _tubo_y(-xa, z, y0, y1 - 0.6, 0.32, m) + _tubo_y(xa, z, y0, y1 - 0.6, 0.32, m)
+    cs += [C((-xa + 0.5, y1 - 0.32, z - 0.2), (xa - 0.5, y1 + 0.32, z + 0.2), m), C((-xa + 0.5, y1 - 0.2, z - 0.32), (xa - 0.5, y1 + 0.2, z + 0.32), m),
+           C((-xa - 0.15, y1 - 0.75, z - 0.25), (-xa + 0.6, y1 + 0.05, z + 0.25), m), C((xa - 0.6, y1 - 0.75, z - 0.25), (xa + 0.15, y1 + 0.05, z + 0.25), m)]   # arco
+    cs += [C((-0.3, y0 + 0.4, z - 0.12), (0.3, y1, z + 0.12), m)]                                  # varilla central
+    for y in (h * 0.25, h * 0.62):
+        cs.append(C((-xa, y, z - 0.18), (xa, y + 0.7, z + 0.18), m))                               # travesaños (fleje)
+    cs += [C((-xa - 0.1, -0.35, z - 0.3), (xa + 0.1, 0, d + 0.4), m),                               # charola
+           C((-xa - 0.1, -0.35, d + 0.3), (xa + 0.1, 0.5, d + 0.45), m)]                            # pestaña del frente
+    for i in range(5):                                                                              # perforaciones
+        for j in range(2):
+            x = -xa + 0.9 + i * (2 * xa - 1.8) / 4
+            zz = 0.6 + j * (d - 1.0)
+            cs.append(C((x - 0.3, -0.37, zz - 0.3), (x + 0.3, 0.01, zz + 0.3), 'negro', caras=['up', 'down']))
+    for sx in (-1, 1):                                                                              # escuadras de la charola
+        cs.append(C((sx * xa - 0.08, -1.6, z - 0.2), (sx * xa + 0.08, -0.35, d * 0.6), m))
+    cs += [C((-xa + 0.4, -2.6, z - 0.75), (xa - 0.4, -1.3, z - 0.3), 'lona_verde'),                # riñonera acolchada
+           C((-xa + 0.6, -2.45, z - 0.85), (xa - 0.6, -1.45, z - 0.75), 'lona_verde')]
+    return cs
 
 
 # ------------------------------------------------------------------ las mochilas
@@ -177,12 +201,12 @@ def medico():
 def excursionista():
     w, h, d = 8, 11, 4.0
     cs = cuerpo(w, h, d, 'nylon_naranja') + tapa(w, h, d, 'nylon_negro', 0.25) + hebillas(w, h, d, 0.25, 'correa', 'nylon_negro')
-    cs += laterales(w, 1.0, 5.6, d, 1.1, 'nylon_negro') + armazon(w, h)
-    cs += rollo_x(-w / 2 - 0.4, w / 2 + 0.4, -0.9, d * 0.55, 1.4, 'nylon_verde')   # saco de dormir abajo
+    cs += laterales(w, 1.0, 5.6, d, 1.1, 'nylon_negro') + armazon(w, h, d)
+    cs += rollo_x(-w / 2 - 0.4, w / 2 + 0.4, -1.9, d * 0.55, 1.4, 'nylon_verde')   # saco de dormir bajo la charola
     for y in (3.0, 6.5):   # correas de compresión
         cs += [C((-w / 2 - 0.05, y, 0.6), (-w / 2 + 0.05, y + 0.5, d - 0.6), 'correa'), C((w / 2 - 0.05, y, 0.6), (w / 2 + 0.05, y + 0.5, d - 0.6), 'correa')]
     cs += bolsillo(5.6, 1.4, 5.4, d, 1.0, 'nylon_naranja')
-    return cs, h, 'nylon_negro', 13.5
+    return cs, h, 'nylon_negro', 12.2
 
 
 def tactica():
@@ -200,7 +224,7 @@ def tactica():
 
 def montanismo():
     w, h, d = 8, 12.5, 4.5
-    cs = cuerpo(w, h, d, 'nylon_rojo') + armazon(w, h)
+    cs = cuerpo(w, h, d, 'nylon_rojo') + armazon(w, h, d)
     cs += [C((-w / 2 + 0.4, h - 0.4, 2.2), (w / 2 - 0.4, h + 2.4, d - 0.2), 'nylon_rojo'),   # extensión arriba (detrás de la cabeza)
            C((-w / 2 + 0.2, h + 2.0, 2.0), (w / 2 - 0.2, h + 2.9, d + 0.2), 'nylon_negro')]
     for y in (2.5, 5.5, 8.5):
@@ -210,7 +234,7 @@ def montanismo():
         cs += [C((-r, 5.2 - r, d + 0.1), (r, 5.2 - r + g, d + 0.7), 'cuerda'), C((-r, 5.2 + r - g, d + 0.1), (r, 5.2 + r, d + 0.7), 'cuerda'),
                C((-r, 5.2 - r, d + 0.1), (-r + g, 5.2 + r, d + 0.7), 'cuerda'), C((r - g, 5.2 - r, d + 0.1), (r, 5.2 + r, d + 0.7), 'cuerda')]
     cs += [C((-w / 2 + 0.6, 0, 0.6), (w / 2 - 0.6, 1.0, d - 0.6), 'nylon_negro')]
-    return cs, h, 'nylon_negro', 11.6
+    return cs, h, 'nylon_negro', 10.6
 
 
 def termica():
@@ -240,17 +264,17 @@ def policiaca():
 def militar_grande():
     """Mochila militar grande (de las «chonchas»): verde olivo, bolsas por fuera, armazón, colchoneta abajo y cantimplora."""
     w, h, d = 9, 12.5, 5.5
-    cs = cuerpo(w, h, d, 'lona_verde') + armazon(w, h) + tapa(w, h, d, 'lona_verde', 0.3) + hebillas(w, h, d, 0.3, 'correa', 'fierro_negro')
+    cs = cuerpo(w, h, d, 'lona_verde') + armazon(w, h, d, 'fierro_negro') + tapa(w, h, d, 'lona_verde', 0.3) + hebillas(w, h, d, 0.3, 'correa', 'fierro_negro')
     cs += [C((-w / 2 + 0.5, h - 0.4, 2.4), (w / 2 - 0.5, h + 2.0, d - 0.3), 'lona_verde')]   # se desborda arriba (detrás de la cabeza)
     for x in (-3.0, 0.0, 3.0):   # tres bolsas al frente con su solapa y hebilla
         cs += [C((x - 1.3, 0.8, d), (x + 1.3, 5.0, d + 1.4), 'lona_verde'), C((x - 1.4, 4.2, d), (x + 1.4, 5.3, d + 1.55), 'lona_oscura'),
                C((x - 0.3, 3.4, d + 1.4), (x + 0.3, 4.6, d + 1.65), 'fierro_negro')]
     cs += laterales(w, 1.0, 7.0, d, 1.5, 'lona_verde')
     cs += [C((w / 2 + 1.5, 1.5, d * 0.35), (w / 2 + 3.0, 5.0, d * 0.75), 'nylon_verde'), C((w / 2 + 1.9, 5.0, d * 0.45), (w / 2 + 2.6, 5.8, d * 0.65), 'nylon_negro')]   # cantimplora
-    cs += rollo_x(-w / 2 - 0.3, w / 2 + 0.3, -1.1, d * 0.5, 1.6, 'hule')   # colchoneta enrollada abajo
+    cs += rollo_x(-w / 2 - 0.3, w / 2 + 0.3, -2.2, d * 0.5, 1.5, 'hule')   # colchoneta enrollada bajo la charola
     for y in (2.2, 6.0, 9.5):
         cs += [C((-w / 2 - 0.05, y, 0.6), (-w / 2 + 0.05, y + 0.6, d - 0.6), 'correa'), C((w / 2 - 0.05, y, 0.6), (w / 2 + 0.05, y + 0.6, d - 0.6), 'correa')]
-    return cs, h, 'lona_verde', 11.8
+    return cs, h, 'lona_verde', 10.6
 
 
 MOCHILAS = [
@@ -316,7 +340,8 @@ def puesta(fn, ident):
             tir += [C((x0, 23.6, 5.7), (x0 + 1.0, 24.3, 10.3), 'cuerda'), C((x0, 15.0, 5.6), (x0 + 1.0, 24.0, 6.0), 'cuerda')]
         tir += [C((4.2, 30.0, 3.7), (11.8, 30.8, 4.0), 'correa_cafe')]      # mecapal en la frente
         return personaje() + tir + mover(cs, 8, y_ab, 10.0)
-    return personaje() + tirantes_puestos(m_tir, y_ab) + mover(cs, 8, y_ab, 10.0)
+    z_es = 11.0 if ident in CON_ARMAZON else 10.0   # el armazón va entre la espalda y la mochila
+    return personaje() + tirantes_puestos(m_tir, y_ab) + mover(cs, 8, y_ab, z_es)
 
 
 def suelta(fn):
@@ -348,7 +373,8 @@ def retal(m):
 
 # ------------------------------------------------------------------ mejoras (vistas sobre la militar grande)
 MATERIALES.update({'fieltro': ((150, 150, 146), 'cuero', 0.08), 'bolsa_seca': ((236, 196, 40), 'liso', 0.05)})
-MG = dict(w=9, h=12.5, d=5.5, y=11.8)   # medidas de la militar grande y su altura puesta
+MG = dict(w=9, h=12.5, d=5.5, y=10.6)
+CON_ARMAZON = ('excursionista', 'montanismo', 'militar_grande')   # medidas de la militar grande y su altura puesta
 
 
 def _rifle(x0, z0):
@@ -443,7 +469,7 @@ def militar_con(mejoras, puesta_=True):
         if cambio: cs = [dict(c, m=cambio.get(c['m'], c['m'])) for c in cs]
     if not puesta_:
         return mover(cs + tirantes_atras(9, h, m_tir), 8, 8 - h / 2, 6.5)
-    return personaje() + tirantes_puestos(m_tir, y_ab) + glob + mover(cs, 8, y_ab, 10.0)
+    return personaje() + tirantes_puestos(m_tir, y_ab) + glob + mover(cs, 8, y_ab, 11.0)
 
 
 # ------------------------------------------------------------------ vistas
@@ -457,7 +483,8 @@ def grupos():
     g.append(('Mochilas (objeto)', [(f'mochila_{i}', f'{n}: {e} espacios — {o}', suelta(fn), D_MOCH) for i, n, e, o, fn in MOCHILAS]))
     g.insert(0, ('Mejoras en la militar grande', [('mg_base', 'Militar grande sin mejoras', militar_con([]), D_PJ)] +
               [(f'mg_{i}', t, militar_con([i]) if i != 'armazon' else militar_con([]), D_PJ) for i, t in MEJORAS] +
-              [('mg_varias', 'Con varias a la vez', militar_con(VARIAS), D_PJ), ('mg_varias_suelta', 'Con varias, suelta', militar_con(VARIAS, False), D_MOCH)]))
+              [('mg_armazon_suelto', 'Armazón (pieza suelta)', mover(armazon(9, 12.5, 5.5, 'fierro_negro') + [C((-3.4, 2, -1.3), (-2.2, 12, -0.9), 'lona_verde'), C((2.2, 2, -1.3), (3.4, 12, -0.9), 'lona_verde')], 8, 4.5, 6), D_MOCH),
+               ('mg_varias', 'Con varias a la vez', militar_con(VARIAS), D_PJ), ('mg_varias_suelta', 'Con varias, suelta', militar_con(VARIAS, False), D_MOCH)]))
     g.append(('Mochilas puestas', [(f'puesta_{i}', f'{n} puesta ({e} espacios)', puesta(fn, i), D_PJ) for i, n, e, o, fn in MOCHILAS]))
     return g
 
