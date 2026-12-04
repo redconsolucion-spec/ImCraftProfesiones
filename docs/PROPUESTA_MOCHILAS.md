@@ -1,6 +1,6 @@
 # Mochilas propias (diseño con el usuario, 3-dic-2026; sin codear)
 
-**Estado:** luz verde el 3-dic, en **dos tandas**. Tanda 1 hecha y compilada (5.13.0 retales, 5.13.1 las 15 mochilas, 5.13.2 peso de carga + las 3 mejoras de peso). Tanda 2 pendiente (5.13.3 y 5.13.4), después de que el usuario pruebe.
+**Estado:** TODO HECHO y compilado el 3-dic (5.13.0 retales, 5.13.1 mochilas, 5.13.2 peso de carga + mejoras de peso, 5.13.3 mochila rota y bulto, 5.13.4 las 16 mejoras, 5.13.5 teclas, linterna, ruido y cantimplora). Falta que el usuario lo pruebe.
 
 - Visor de mochilas y retales: https://claude.ai/artifact/WNL1aSJTvCWqSWb5tXTA3e
 - Visor de mejoras sobre la militar grande: https://claude.ai/artifact/PcNcWwu7mE3sVzVowxw5Sw
@@ -22,7 +22,7 @@ Visor: https://claude.ai/artifact/7iEE8JajAVkg385QdJgswV (`tools/mochilas3d.py b
 - Mochila rota + bolsa o sábana (a mano) → **bulto** (bolsa negra amarrada o sábana blanca amarrada). **Envuelta no se abre** y no pierde cosas.
 - El bulto va **solo en la mano principal o secundaria** (no espalda ni inventario: al cambiar de casilla pasa a la otra mano si está libre; si no, cae al piso). **Pesa completo, sin reducción**. **Si pesa más que tu límite, ocupa las dos manos.**
 - Desenvolver: el bulto solo en la cuadrícula del inventario → mochila rota (con todo) + la bolsa o la sábana. Luego se repara aparte con retales + hilo.
-- Las mejoras se recorren: 5.13.4 espacio y protección, 5.13.5 acceso rápido.
+- Las mejoras quedaron en 5.13.4 (espacio y protección) y 5.13.5 (acceso rápido).
 
 ## Con el almacenamiento (decidido 3-dic, al dar la luz verde: «dos tandas»)
 - Lo de adentro de la mochila es un inventario estándar de Forge (`IItemHandler`, capacidad del ItemStack); la mochila en el piso también lo expone. Así el succionador, las terminales y las tolvas la leen como un cofre. Los espacios especiales respetan sus filtros desde fuera (`isItemValid`). El peso se calcula leyendo ese inventario.

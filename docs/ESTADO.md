@@ -1,6 +1,6 @@
 # ImCraft: estado del proyecto (para continuar en un chat nuevo)
 
-Última actualización: 3-dic-2026 (22:30). Versión en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **5.13.4** (compila; falta probar en el juego, igual que todo desde la 4.19.x). **Mochilas: el usuario pidió acabar todo en esta entrega (3-dic): 5.13.3 y 5.13.4 hechas; falta 5.13.5 (teclas, linterna, ruido, cantimplora).**
+Última actualización: 3-dic-2026 (22:30). Versión en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **5.13.5** (compila; falta probar en el juego, igual que todo desde la 4.19.x). **Mochilas TERMINADAS (5.13.0-5.13.5, 3-dic); falta que el usuario las pruebe.**
 
 > **Para Claude en el chat nuevo:** lee ESTADO completo (corto) y `CLAUDE.md`. Lo siguiente está en `docs/PROPUESTA_MOCHILAS.md` (léelo completo si toca mochilas). El detalle de todo lo hecho (versiones 4.19 a 5.12, rutas y generadores, pendientes viejos, datos técnicos) está en `docs/HISTORIAL.md` (lo de 4.18 y antes, en `docs/archivo/HISTORIAL_viejo.md`): **no lo leas entero**, búscalo con `grep -n` por versión o palabra clave (§3b = dónde está cada cosa en detalle; §4 = cada versión; §6b ciudades; §7 pendientes viejos; §8 datos técnicos). Diseños: `docs/PROPUESTA_MOCHILAS.md`, `docs/PROPUESTA_ALMACENAMIENTO.md`; ideas posibles en `docs/IDEAS.md` (la propuesta de componentes ya cerrada está en `docs/archivo/`). Herramientas: `tools/LEEME.md`.
 
@@ -62,6 +62,7 @@
 ## 4. Lo hecho recientemente (una línea por versión; detalle completo en HISTORIAL §4)
 
 Todo compila; **nada de esto se ha probado en el juego** (el usuario va probando; preguntar y marcar).
+- **5.13.5** teclas: V bolsa rápida y mosquetones, H portaarma, J linterna (`mochila/Linterna`: bloque de luz invisible delante, gasta **pilas**), N bebe también del portacantimplora; ruido al correr con latas o herramientas sin forro silencioso (`MochilaEventos.ruido` atrae monstruos).
 - **5.13.4** las 16 mejoras de mochila (`data/Mochilas.MEJORAS`; espacios con clave estable `grupo.i` en `MochilaInventario`; candado con dueño = quien lo cose, se rompe con cizalla o palanca con ruido; doble fondo oculto al revisar la tirada ajena; camuflaje/reflejantes cambian la visibilidad; impermeable; fondo; térmica por espacio; descoser pide sus espacios vacíos); modelos `mochila/<id>_m_<clave>`, `<id>_camo`, `mej_rapido`, `mej_linterna` (`modelos_mejoras2`).
 - **5.13.3** mochila rota: se abre y cada 30 s 25 % de que se caiga una pila; bolsa de plástico negra y sábana (botín; sábana en costura) para envolverla en un **bulto** (`mochila/BultoItem`: no se abre, solo en las manos —`MochilaEventos.manos`—, dos si pesa más que tu límite, pesa completo, pose de abrazo `client/mochila/BultoPose`); se desenvuelve solo en la cuadrícula (`MochilaRecipe`).
 - **5.13.2** peso de lo que cargas (límite según músculo, peso corporal y rasgos; lento, cansado, caídas, sin correr) y 3 mejoras de peso de la mochila.
@@ -81,7 +82,7 @@ Fases A y B hechas y compiladas, sin probar. Pendientes C (reparto por tipo, emb
 
 ## 6. Pendientes, en orden
 
-1. **Mochilas propias (EN CURSO, luz verde 3-dic, «dos tandas»):** tanda 1 HECHA (5.13.0 retales, 5.13.1 mochilas, 5.13.2 peso de carga + mejoras de peso); **falta que el usuario la pruebe**. **5.13.3 mochila rota + bulto: HECHA** (diseño en `PROPUESTA_MOCHILAS.md` «Mochila rota»). Tanda 2 recorrida: 5.13.4 (mejoras de espacio y protección: las 16 que faltan, incluido el candado con UUID) y 5.13.5 (acceso rápido: teclas, mosquetones, linterna, forro silencioso). Qué revisar al probar: B y N, Shift + clic (ponérsela / piso), espacios especiales, hidratación, térmica, parches, máquina de coser, botín, carga en «Mi personaje». Decisiones de candado y almacenamiento en `docs/PROPUESTA_MOCHILAS.md` (inventario `IItemHandler`, UUID del dueño, succionador solo saca).
+1. **Mochilas propias: HECHAS (5.13.0-5.13.5).** Falta que el usuario las pruebe. Qué revisar: B, N, V, H, J; Shift + clic (ponérsela / piso); espacios especiales y de mejoras; hidratación; térmica; mochila rota (pérdidas, bulto en las manos, dos manos, desenvolver); parches; candado (cizalla/palanca) y doble fondo; máquina de coser; botín; carga en «Mi personaje». Números para afinar en `data/Mochilas`, `server/Carga`, `MochilaEventos` (PERDIDA_*), `Linterna`. Tiendas nuevas como posibilidad en `docs/IDEAS.md` 9f.
 2. **Almacenamiento estilo Tom's** (diseñado, después de las mochilas): `docs/PROPUESTA_ALMACENAMIENTO.md`.
 3. **Pruebas en el juego (el usuario).** Orden sugerido: 4.21.x (fabricar épicas; `/give` no sirve) → 4.20.x → 4.19.x → comida 5.3-5.10 → 5.11-5.12 → lo viejo (HISTORIAL §7). Ajustar lo que pida. Números míos para afinar en casi todo.
 4. **Cotejar en el juego** la olla y la tabla de Farmer's Delight y la palangana de Butchery (enganchadas sin verificar; HISTORIAL 5.3.3 y 5.5.0).
