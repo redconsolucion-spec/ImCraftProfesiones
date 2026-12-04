@@ -16,68 +16,106 @@ N_GRUPO = {'carne': 'carne', 'pescado': 'pescado', 'guiso': 'guiso', 'fruta': 'f
 Z45 = ('z', -45, (8, 8, 8))
 
 
-def redondo_y(cx, cz, r, y0, y1, m):
-    """Cilindro de pie sin giros: cuadrado con esquinas recortadas y dos franjas en cruz."""
-    k, a = r * 0.8, r * 0.52
+def redondo_y(cx, cz, r, y0, y1, m, ancho=0.52):
+    """Cilindro de pie sin giros: cuadrado con esquinas recortadas y dos franjas en cruz (ancho = media franja / r)."""
+    k, a = r * 0.8, r * ancho
     return [C((cx - k, y0, cz - k), (cx + k, y1, cz + k), m), C((cx - r, y0, cz - a), (cx + r, y1, cz + a), m),
             C((cx - a, y0, cz - r), (cx + a, y1, cz + r), m)]
 
 
+def tono(mat, f):
+    """El mismo material más oscuro (f < 1) o más claro."""
+    import real3d_core
+    base, tipo, var = real3d_core.MATERIALES[mat] if isinstance(mat, str) else mat
+    return (tuple(max(0, min(255, int(v * f))) for v in base), tipo, var)
+
+
+OXIDO_CAFE = ((98, 60, 36), 'piedra', 0.18)
+
+
 # ================================================================== LOTE 2: latas
 def pictograma(g, z, y0=3.0):
-    """Dibujo del grupo en relieve sobre la etiqueta (cara sur, z = frente)."""
-    zz = (z, z + 0.08)
-    def p(x0, y0_, x1, y1, m): return C((x0, y0_, zz[0]), (x1, y1, zz[1]), m)
-    if g == 'carne':
-        return [p(6.6, y0, 9.6, y0 + 2.0, 'rojo'), p(9.6, y0 + 0.4, 10.2, y0 + 1.6, 'rojo'), p(7.6, y0 + 0.6, 8.6, y0 + 1.4, 'blanco')]
-    if g == 'pescado':
-        return [p(6.6, y0 + 0.5, 9.4, y0 + 1.7, 'azul'), p(9.4, y0 + 0.2, 10.2, y0 + 2.0, 'azul'), p(6.9, y0 + 1.1, 7.3, y0 + 1.5, 'blanco')]
-    if g == 'guiso':
-        return [p(6.4, y0, 9.6, y0 + 0.9, 'cafe'), p(6.9, y0 + 0.9, 9.1, y0 + 1.3, 'naranja'), p(7.4, y0 + 1.5, 7.7, y0 + 2.4, 'blanco'),
-                p(8.3, y0 + 1.6, 8.6, y0 + 2.5, 'blanco')]
-    if g == 'fruta':
-        return [p(7.0, y0, 9.0, y0 + 2.0, 'naranja'), p(6.8, y0 + 0.4, 9.2, y0 + 1.6, 'naranja'), p(8.0, y0 + 2.0, 8.9, y0 + 2.5, 'verde')]
-    if g == 'verdura':
-        return [p(7.7, y0, 8.3, y0 + 2.0, 'naranja'), p(7.4, y0 + 1.2, 8.6, y0 + 2.0, 'naranja'), p(7.3, y0 + 2.0, 8.7, y0 + 2.7, 'verde')]
-    if g == 'pan':
-        return [p(6.6, y0, 9.4, y0 + 1.4, 'cafe'), p(7.0, y0 + 1.4, 9.0, y0 + 1.9, 'cafe'), p(7.4, y0 + 1.5, 7.7, y0 + 1.9, 'amarillo')]
-    return []
+    """Dibujo del grupo en una ventanita blanca, en relieve, sobre la etiqueta (z = cara de enfrente o de atrás)."""
+    fr = z > 8
+    z0, z1 = (z, z + 0.06) if fr else (z - 0.06, z)          # ventana
+    p0, p1 = (z + 0.06, z + 0.16) if fr else (z - 0.16, z - 0.06)   # dibujo, encima de la ventana
+    c = [C((6.0, y0 - 0.3, z0), (10.0, y0 + 3.3, z1), 'blanco')]
+    def p(x0, ya, x1, yb, m): return C((x0, ya, p0), (x1, yb, p1), m)
+    y = y0
+    if g == 'carne':      # pierna asada con su hueso
+        asada, dorada, hueso = ((150, 74, 38), 'liso', 0.06), ((196, 112, 56), 'liso', 0.05), ((246, 242, 232), 'liso', 0.02)
+        c += [p(6.3, y + 0.9, 8.5, y + 3.0, asada), p(6.6, y + 0.5, 8.2, y + 3.2, asada), p(6.7, y + 2.1, 7.6, y + 2.8, dorada),
+              p(8.5, y + 1.5, 9.4, y + 2.1, hueso), p(9.2, y + 1.0, 9.8, y + 1.6, hueso), p(9.2, y + 2.0, 9.8, y + 2.6, hueso)]
+    elif g == 'pescado':  # pez gris azulado con cola y ojo
+        c += [p(6.3, y + 0.7, 8.9, y + 2.3, ((70, 100, 140), 'liso', 0.05)), p(8.9, y + 0.3, 9.8, y + 2.7, ((70, 100, 140), 'liso', 0.05)),
+              p(6.6, y + 1.5, 7.0, y + 1.9, 'negro'), p(7.4, y + 0.9, 8.6, y + 1.1, ((150, 180, 210), 'liso', 0.03))]
+    elif g == 'guiso':    # plato con caldo y vapor
+        c += [p(6.2, y, 9.8, y + 1.0, ((110, 70, 40), 'liso', 0.05)), p(6.6, y + 1.0, 9.4, y + 1.5, ((200, 110, 40), 'liso', 0.05)),
+              p(7.0, y + 1.8, 7.3, y + 3.0, ((170, 170, 170), 'liso', 0.02)), p(8.6, y + 1.8, 8.9, y + 3.0, ((170, 170, 170), 'liso', 0.02))]
+    elif g == 'fruta':    # durazno con hoja
+        c += [p(6.6, y + 0.2, 9.4, y + 2.4, ((232, 130, 50), 'liso', 0.05)), p(6.9, y + 2.4, 9.1, y + 2.7, ((232, 130, 50), 'liso', 0.05)),
+              p(8.2, y + 2.6, 9.4, y + 3.1, ((60, 140, 60), 'liso', 0.05)), p(7.0, y + 1.6, 7.5, y + 2.1, ((250, 190, 130), 'liso', 0.02))]
+    elif g == 'verdura':  # zanahoria
+        c += [p(7.6, y, 8.4, y + 0.8, ((230, 120, 30), 'liso', 0.05)), p(7.2, y + 0.8, 8.8, y + 2.3, ((230, 120, 30), 'liso', 0.05)),
+              p(7.0, y + 2.3, 7.6, y + 3.1, ((50, 140, 50), 'liso', 0.05)), p(8.0, y + 2.3, 8.6, y + 3.2, ((50, 140, 50), 'liso', 0.05))]
+    elif g == 'pan':      # pan con cortes
+        c += [p(6.3, y + 0.3, 9.7, y + 2.0, ((180, 110, 50), 'liso', 0.05)), p(6.7, y + 2.0, 9.3, y + 2.6, ((180, 110, 50), 'liso', 0.05)),
+              p(7.2, y + 1.8, 7.5, y + 2.5, ((240, 210, 150), 'liso', 0.02)), p(8.4, y + 1.8, 8.7, y + 2.5, ((240, 210, 150), 'liso', 0.02))]
+    else:
+        c += [p(6.6, y + 1.0, 9.4, y + 1.4, ((150, 150, 150), 'liso', 0.02)), p(6.6, y + 1.8, 9.0, y + 2.2, ((150, 150, 150), 'liso', 0.02))]
+    return c
 
 
 def lata(g=None, estado='buena', vacia=False, abierta=False):
-    """Lata de pie, frente al sur. estado: buena, abollada, abombada, oxidada."""
-    c = redondo_y(8, 8, 3.2, 0.5, 8.5, 'hojalata')
-    c += redondo_y(8, 8, 3.4, 0.0, 0.5, 'hojalata_oscura') + redondo_y(8, 8, 3.4, 8.5, 9.0, 'hojalata_oscura')   # rebordes
+    """Lata de pie, con el dibujo al frente y atrás. estado: buena, abollada, abombada, oxidada."""
+    met, met_o = ('hojalata', 'hojalata_oscura')
+    if estado == 'oxidada': met, met_o = tono(OXIDO_CAFE, 1.35), OXIDO_CAFE
+    c = redondo_y(8, 8, 3.2, 0.5, 8.5, 'hojalata', 0.66)
+    c += redondo_y(8, 8, 3.4, 0.0, 0.5, met_o, 0.66) + redondo_y(8, 8, 3.4, 8.5, 9.0, met_o, 0.66)   # rebordes
     for y in (2.0, 7.0):
-        c += redondo_y(8, 8, 3.28, y, y + 0.25, 'hojalata_oscura')                                       # nervios
+        c += redondo_y(8, 8, 3.28, y, y + 0.25, met_o, 0.66)                                          # nervios
     if g and not vacia:
         et = 'et_' + g
-        if estado == 'oxidada': et = ((lambda col: tuple(int(v * 0.75 + 140 * 0.25) for v in col))(__import__('real3d_core').MATERIALES[et][0]), 'liso', 0.08)
-        c += redondo_y(8, 8, 3.25, 2.3, 6.9, et)
-        for z in (11.25, 4.67):                                                                         # dibujo y franja del nombre, frente y atrás
-            c += pictograma(g, z, 3.4) + [C((7.0, 5.6, z), (9.0, 6.2, z + 0.08), 'blanco')]
+        if estado == 'oxidada': et = (_mezcla(et, (120, 86, 60), 0.45), 'liso', 0.10)
+        c += redondo_y(8, 8, 3.25, 2.3, 6.9, et, 0.66)
+        for z in (11.25, 4.75):
+            c += pictograma(g, z, 3.0)
     if abierta:
         c = [x for x in c if not (x['a'][1] >= 8.5)]
-        c += redondo_y(8, 8, 2.9, 8.4, 8.5, 'negro')
+        c += redondo_y(8, 8, 2.9, 8.4, 8.5, 'negro', 0.66)
         c += [C((5.5, 8.5, 4.8), (10.5, 8.7, 9.0), 'hojalata', ('x', -45, (8, 8.5, 4.8)))]              # tapa doblada hacia arriba
     elif vacia:
-        c = [x for x in c if not (x['a'][1] >= 8.5)] + redondo_y(8, 8, 2.9, 8.4, 8.5, 'negro')
+        c = [x for x in c if not (x['a'][1] >= 8.5)] + redondo_y(8, 8, 2.9, 8.4, 8.5, 'negro', 0.66)
     else:
-        c += redondo_y(8, 8, 2.9, 9.0, 9.1, 'hojalata')                                                 # tapa
+        c += redondo_y(8, 8, 2.9, 9.0, 9.1, met, 0.66)                                                 # tapa
     if estado == 'abollada':
-        for z in (11.25, 4.67):
-            c += [C((8.4, 6.9, z), (9.6, 8.4, z + 0.06), 'hojalata_oscura'), C((8.7, 7.2, z + 0.02), (9.3, 8.0, z + 0.08), 'grieta')]
-        c += [C((10.6, 7.6, 7.0), (11.3, 8.5, 9.0), 'hojalata_oscura')]
+        # zona hundida bien oscura (arriba a la derecha, frente y atrás) con brillo en la orilla de arriba
+        for z, d in ((11.25, 1), (4.75, -1)):
+            zz = (z, z + 0.05) if d > 0 else (z - 0.05, z)
+            c += [C((8.6, 5.4, zz[0]), (10.1, 8.4, zz[1]), ((70, 72, 76), 'metal', 0.06)),
+                  C((8.9, 6.0, zz[0] + 0.01 * d), (9.8, 7.8, zz[1] + 0.01 * d), ((40, 40, 44), 'metal', 0.05)),
+                  C((8.6, 8.4, zz[0]), (10.1, 8.6, zz[1]), ((235, 238, 240), 'metal', 0.02))]
+        c += [C((11.15, 5.4, 6.6), (11.25, 8.4, 9.4), ((70, 72, 76), 'metal', 0.06)), C((4.75, 3.0, 6.8), (4.85, 5.6, 9.0), ((70, 72, 76), 'metal', 0.06))]
     elif estado == 'abombada':
         c += redondo_y(8, 8, 2.4, 9.1, 9.7, 'hojalata') + redondo_y(8, 8, 1.4, 9.7, 10.1, 'hojalata')
         c += [C((8.0, -0.6, 6.6), (9.4, 0.0, 9.4), 'hojalata')]
     elif estado == 'oxidada':
         r = random.Random(7)
-        for _ in range(9):
-            x = 4.8 + r.random() * 6; y = r.random() * 8.4; w = 0.6 + r.random() * 1.1
-            c.append(C((x, y, 11.22), (x + w, y + 0.5 + r.random(), 11.36), 'oxido'))
-        c += [C((4.6, 0.0, 4.6), (6.4, 0.6, 6.0), 'oxido'), C((9.0, 8.5, 4.8), (11.2, 9.05, 6.2), 'oxido')]
+        for z, d in ((11.25, 1), (4.75, -1)):
+            for _ in range(7):
+                x = 5.0 + r.random() * 5; y = r.random() * 8.0; w = 0.9 + r.random() * 1.6; h = 0.8 + r.random() * 1.6
+                zz = (z, z + 0.07) if d > 0 else (z - 0.07, z)
+                c.append(C((x, y, zz[0]), (min(11, x + w), min(9, y + h), zz[1]), OXIDO_CAFE if r.random() < 0.6 else tono(OXIDO_CAFE, 0.75)))
+        for _ in range(5):
+            x = 5.6 + r.random() * 4; z = 5.6 + r.random() * 4
+            c.append(C((x, 9.1, z), (x + 1.2, 9.18, z + 1.0), OXIDO_CAFE))
     return c
+
+
+def _mezcla(mat, col, t):
+    import real3d_core
+    base = real3d_core.MATERIALES[mat][0]
+    return tuple(int(base[i] * (1 - t) + col[i] * t) for i in range(3))
 
 
 # ================================================================== LOTE 2: frascos
