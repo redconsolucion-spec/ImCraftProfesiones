@@ -346,21 +346,13 @@ public class AlmacenBlockEntity extends BlockEntity {
         var a = com.imcraft.profesiones.config.KitConfig.settings();
         boolean estabaApagada = apagadaDesde >= 0;
         if (camara) {
-            double gd = gastoDia();
-            int disp = com.imcraft.profesiones.server.Energia.disponible(sl, worldPosition);
-            if (disp == Integer.MAX_VALUE) apagadaDesde = -1;   // red, generador o fuente casera
-            else {
+            // 5.15.0: se cuenta en la red cada segundo (RedElectrica); aquí solo se renueva y se ve si tiene luz
+            boolean luz = com.imcraft.profesiones.server.RedElectrica.consumir(sl, worldPosition, gastoDia() / 1200.0, 6000,
+                    getBlockState().getBlock(), false, congelador ? "Cámara fría y congelador" : "Cámara fría");
+            if (luz) apagadaDesde = -1;
+            else if (apagadaDesde < 0) {
                 long corte = com.imcraft.profesiones.world.WorldServices.powerOutSince(sl);
-                long inicio = Math.max(desde, corte >= 0 ? corte : desde);
-                if (apagadaDesde >= 0) inicio = Math.max(inicio, apagadaDesde);
-                double falta = gd * Math.max(0, ahora - inicio) / 24000.0;
-                if (disp >= falta) {
-                    if (falta >= 1) com.imcraft.profesiones.server.Energia.gastar(sl, worldPosition, (int) Math.ceil(falta));
-                    apagadaDesde = -1;
-                } else {
-                    if (disp > 0) com.imcraft.profesiones.server.Energia.gastar(sl, worldPosition, disp);
-                    if (apagadaDesde < 0) apagadaDesde = inicio + (long) (gd > 0 ? disp / gd * 24000 : 0);
-                }
+                apagadaDesde = Math.max(desde, corte >= 0 ? corte : desde);
             }
             if (encendida() && level.random.nextDouble() < 0.3)
                 level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.BEACON_AMBIENT, net.minecraft.sounds.SoundSource.BLOCKS, 0.25f, 0.6f);

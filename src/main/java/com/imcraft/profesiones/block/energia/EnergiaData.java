@@ -39,6 +39,13 @@ public final class EnergiaData extends SavedData {
         if (pos.remove(p.asLong())) setDirty();
     }
 
+    /** 5.15.0: todas las posiciones registradas. */
+    public List<BlockPos> todas() {
+        List<BlockPos> out = new ArrayList<>(pos.size());
+        for (long l : pos) out.add(BlockPos.of(l));
+        return out;
+    }
+
     /** Fuentes a menos de {@code radio} bloques (distancia euclidiana). */
     public List<BlockPos> cerca(BlockPos centro, double radio) {
         List<BlockPos> out = new ArrayList<>();

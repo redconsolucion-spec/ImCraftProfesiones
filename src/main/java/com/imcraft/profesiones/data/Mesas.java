@@ -89,7 +89,7 @@ public final class Mesas {
                     List.of("imcraftprof:solvente"), "imcraftprof:cables",
                     "¡Corto circuito! Te saltó una chispa.", "chispa",
                     List.of(g("manos", GUANTES), g("ojos", VISTA)),
-                    List.of("minecraft:repeater", "imcraftprof:bobina_cobre", "imcraftprof:manometro", "imcraftprof:camara_fria", "imcraftprof:equipo_congelador", "minecraft:comparator", "minecraft:piston", "minecraft:sticky_piston",
+                    List.of("minecraft:repeater", "imcraftprof:bobina_cobre", "imcraftprof:manometro", "imcraftprof:camara_fria", "imcraftprof:equipo_congelador", "imcraftprof:multimetro", "minecraft:comparator", "minecraft:piston", "minecraft:sticky_piston",
                             "minecraft:observer", "minecraft:daylight_detector", "minecraft:redstone_lamp", "minecraft:dispenser",
                             "minecraft:dropper", "minecraft:redstone_torch", "minecraft:target",
                             "minecraft:lever", "minecraft:tripwire_hook", "minecraft:note_block", "minecraft:jukebox",

@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class Temas {
 
-    public static final int VERSION = 16;
+    public static final int VERSION = 17;
 
     public static class Tema {
         public String nombre;
@@ -141,7 +141,7 @@ public final class Temas {
                 "minecraft:observer", "minecraft:dispenser", "minecraft:dropper"));
         c.put("energia", new Categoria("Energía casera", "electronica", "imcraftprof:panel_solar", "imcraftprof:molino_viento",
                 "imcraftprof:generador_pedal", "imcraftprof:banco_baterias", "imcraftprof:kit_*", "imcraftprof:celda_solar",
-                "imcraftprof:regulador_carga", "imcraftprof:inversor"));
+                "imcraftprof:regulador_carga", "imcraftprof:inversor", "imcraftprof:multimetro"));
         c.put("vendas", new Categoria("Vendas y curitas", "medicina", "firstaid:bandage", "firstaid:plaster", "imcraftprof:ferula"));
         c.put("medicamentos", new Categoria("Medicamentos", "medicina", "firstaid:morphine*", "firstaid:painkillers", "firstaid:adrenaline_injector",
                 "imcraftprof:gotas_*", "imcraftprof:inhalador", "imcraftprof:pomada_*", "imcraftprof:antibioticos", "imcraftprof:carbon_activado",

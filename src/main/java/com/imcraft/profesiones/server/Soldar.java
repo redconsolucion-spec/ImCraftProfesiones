@@ -44,7 +44,7 @@ public final class Soldar {
         if (sinSoldar(result) || p.getAbilities().instabuild) return null;
         String t = tipo(be);
         if (t.equals("electrica")) {
-            if (!Energia.hay(p.serverLevel(), be.getBlockPos(), GASTO_INVERTER)) return "Sin corriente: red, generador o baterías/fuente casera a 12 bloques.";
+            if (!Energia.hay(p.serverLevel(), be.getBlockPos(), com.imcraft.profesiones.config.KitConfig.settings().energia_inversor)) return "Sin corriente: red, generador o baterías/fuente casera a 12 bloques.";
             if (buscar(p.getInventory(), ModItems.ELECTRODOS.get(), false) < 0) return "Te faltan electrodos.";
             return null;
         }
@@ -64,7 +64,7 @@ public final class Soldar {
         String t = tipo(be);
         boolean malCordon = false;
         if (t.equals("electrica")) {
-            Energia.gastar(p.serverLevel(), be.getBlockPos(), GASTO_INVERTER);
+            Energia.gastar(p.serverLevel(), be.getBlockPos(), com.imcraft.profesiones.config.KitConfig.settings().energia_inversor);
             int i = buscar(inv, ModItems.ELECTRODOS.get(), true);
             if (i < 0) i = buscar(inv, ModItems.ELECTRODOS.get(), false);
             if (i >= 0) {

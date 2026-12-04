@@ -26,6 +26,8 @@ public final class ModItems {
     /** Trapo: se obtiene rasgando ropa; sirve para parchar y para vendas. */
     public static final RegistryObject<Item> TRAPO = ITEMS.register("trapo",
             () -> new LimpiezaItem(LimpiezaItem.Modo.LIMPIAR, true, new Item.Properties()));
+    /** 5.15.0: multímetro (cuenta de potencia de la zona). */
+    public static final RegistryObject<Item> MULTIMETRO = ITEMS.register("multimetro", () -> new MultimetroItem(new Item.Properties().stacksTo(1)));
     /** Aguja: repara ropa con trapo + hilo. */
     public static final RegistryObject<Item> AGUJA = ITEMS.register("aguja",
             () -> new NeedleItem(new Item.Properties().durability(64)));

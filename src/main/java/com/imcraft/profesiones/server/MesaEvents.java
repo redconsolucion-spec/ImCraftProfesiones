@@ -103,6 +103,8 @@ public final class MesaEvents {
         float des = (float) ((m.peligrosa() ? 0.6 : 0.3) * mult * be.mult("desgaste"));
         if (m.id().equals("fragua")) suc *= 0.3F;   // en la fragua la escoria sale al fundir
         int antes = s >= 90 ? 3 : s >= 75 ? 2 : s >= 50 ? 1 : 0;
+        if (be.energia == 1 && (be.tieneEspecial("electrica") || be.tieneEspecial("motor")))   // 5.15.0: lo eléctrico gasta al fabricar
+            Energia.gastar(p.serverLevel(), be.getBlockPos(), KitConfig.settings().energia_mesa);
         be.gastarMejoras(p); // 5.11: antes de ensuciarse (cuenta como estaba la mesa)
         be.cambiar(suc, des);
         int ahora = be.suciedad >= 90 ? 3 : be.suciedad >= 75 ? 2 : be.suciedad >= 50 ? 1 : 0;

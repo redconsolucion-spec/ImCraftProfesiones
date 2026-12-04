@@ -53,15 +53,17 @@ public final class ServiceBlocker {
         compile(set);
         boolean needsPower = matches(power, name), needsWater = matches(water, name);
         if (!needsPower && !needsWater) return;
-        boolean noPower = needsPower && WorldServices.powerOut(level);
+        // 5.15.0: el aparato se cuenta en la red (gasta lo que diga energia_consumos); sin corte siempre tiene luz
+        boolean conLuz = !needsPower || com.imcraft.profesiones.server.RedElectrica.usarMueble(level, pos, state, false);
+        boolean noPower = needsPower && WorldServices.powerOut(level) && !conLuz;
         boolean noWater = needsWater && WorldServices.waterOut(level);
         if (!noPower && !noWater) return;
         // Apagar sí se puede: lámparas y apagadores prendidos.
         if (noPower && !noWater && (isTrue(state, "lit") || isTrue(state, "powered") || isTrue(state, "on"))) return;
-        if (noPower && !noWater && generatorNear(level, pos, set.corte_radio_generador)) return;
         event.setCanceled(true);
         event.setCancellationResult(InteractionResult.FAIL);
-        tell(event.getEntity(), level, noWater ? "No sale agua: se cortó el servicio." : "No hay luz. Necesitas un generador encendido cerca.");
+        tell(event.getEntity(), level, noWater ? "No sale agua: se cortó el servicio."
+                : "No hay luz: no alcanza lo de los generadores, fuentes caseras o baterías cerca (revísalo con el multímetro).");
     }
 
     private static void compile(KitConfig.Ajustes set) {

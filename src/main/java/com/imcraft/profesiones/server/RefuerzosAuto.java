@@ -254,7 +254,7 @@ public final class RefuerzosAuto {
         if (tiene(inv, "imcraftprof:soplete") && hayGas(inv)) return null;
         if (tiene(inv, "imcraftprof:mejora_soldadora_inversora")) {
             if (!tiene(inv, "imcraftprof:electrodos")) return "Te faltan electrodos para la soldadora.";
-            if (!Energia.hay(p.serverLevel(), auto.blockPosition(), GASTO_SOLDADORA)) return "Sin corriente para la soldadora: red, generador o baterías/fuente casera a 12 bloques.";
+            if (!Energia.hay(p.serverLevel(), auto.blockPosition(), com.imcraft.profesiones.config.KitConfig.settings().energia_soldadora_auto)) return "Sin corriente para la soldadora: red, generador o baterías/fuente casera a 12 bloques.";
             return null;
         }
         return "Necesitas un soplete con oxígeno y acetileno, o la soldadora inverter con electrodos.";
@@ -411,7 +411,7 @@ public final class RefuerzosAuto {
             return;
         }
         // soldadora inverter: corriente y electrodos
-        Energia.gastar(p.serverLevel(), p.blockPosition(), GASTO_SOLDADORA);
+        Energia.gastar(p.serverLevel(), p.blockPosition(), com.imcraft.profesiones.config.KitConfig.settings().energia_soldadora_auto);
         for (int k = 0; k < nivel * 2; k++) {
             int e = buscar(inv, "imcraftprof:electrodos");
             if (e >= 0) inv.getItem(e).shrink(1);

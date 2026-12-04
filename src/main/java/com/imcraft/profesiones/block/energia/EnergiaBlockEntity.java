@@ -32,8 +32,15 @@ public class EnergiaBlockEntity extends BlockEntity {
 
     public int carga = 0;
     public int desgaste = 0;
-    /** Lo que produjo en el último segundo (no se guarda). */
-    public int produccion = 0;
+    /** Lo que produjo en el último segundo (no se guarda). 5.15.0: con decimales (sol, viento, polvo). */
+    public double produccion = 0;
+    /** 5.15.0: lo que le sobró de lo producido tras alimentar aparatos y cargar baterías (RedElectrica). */
+    public double sobrante = 0;
+    /** 5.15.0: batería: fracción de unidad guardada además de {@link #carga}. Panel: polvo acumulado (0-60 %). */
+    public double fraccion = 0, polvo = 0;
+    /** 5.15.0: molino: factor del lugar (bioma y obstáculos), recalculado cada 30 s. */
+    private double lugar = -1;
+    private long lugarHasta;
     /** Pedal: hasta qué tick produce, y hasta cuándo debe seguir el jugador pedaleando. */
     public long pedalHasta = 0, pedalPersonaHasta = 0;
     public UUID pedalero;
@@ -80,11 +87,12 @@ public class EnergiaBlockEntity extends BlockEntity {
             setChanged();
             return;
         }
-        int p = 0;
+        double p = 0;
         if (desgaste < 100) {
             switch (t) {
-                case PANEL_SOLAR -> {
-                    if (lvl.isDay() && !lvl.isRaining() && lvl.canSeeSky(worldPosition.above())) p = mej ? 8 : 2;
+                case PANEL_SOLAR -> {   // 5.15.0: según el sol, nubes y polvo
+                    polvo = Math.min(60, polvo + com.imcraft.profesiones.config.KitConfig.settings().energia_panel_polvo_dia / 1200.0);
+                    p = (mej ? 8 : 2) * sol(lvl, worldPosition) * (1 - polvo / 100.0);
                 }
                 case MOLINO_VIENTO -> {
                     if (lvl.isThundering()) {
@@ -101,7 +109,7 @@ public class EnergiaBlockEntity extends BlockEntity {
                     } else {
                         double v = viento(lvl, worldPosition);
                         if (mej) v = Math.max(0.3, v);
-                        p = (int) Math.round((mej ? 9 : 3) * v);
+                        p = Math.min(mej ? 12 : 4, (mej ? 9 : 3) * v * lugar(lvl) * (lvl.isRainingAt(worldPosition.above(8)) ? 1.2 : 1));   // 5.15.0
                     }
                 }
                 case GENERADOR_PEDAL -> p = pedal(lvl, mej);
@@ -109,9 +117,8 @@ public class EnergiaBlockEntity extends BlockEntity {
             }
         }
         if (p > 0 && desgaste < 100 && lvl.random.nextInt(mej ? 900 : 300) == 0) desgaste++;
-        produccion = p;
-        if (p > 0) cargar(lvl, p);
-        boolean activo = p > 0;
+        produccion = p;   // 5.15.0: lo reparte RedElectrica (aparatos primero, luego baterías)
+        boolean activo = p > 0.01;
         if (getBlockState().getValue(EnergiaBlock.ACTIVO) != activo)
             lvl.setBlock(worldPosition, getBlockState().setValue(EnergiaBlock.ACTIVO, activo), 3);
         setChanged();
@@ -151,6 +158,82 @@ public class EnergiaBlockEntity extends BlockEntity {
         pedalPersonaHasta = ahora + 200;
         pedalHasta = ahora + (mejorado() ? 400 : 200);
         return "Pedaleando (10 s): no te alejes.";
+    }
+
+    /** 5.15.0: fracción del sol (0 de noche; 30 % al salir y al ponerse, 100 % al mediodía; nublado 20 %; tormenta 0). */
+    public static double sol(ServerLevel lvl, BlockPos pos) {
+        if (!lvl.canSeeSky(pos.above()) || lvl.dimensionType().hasFixedTime()) return 0;
+        long t = Math.floorMod(lvl.getDayTime(), 24000L);
+        if (t >= 12500 && t < 23500) return 0;
+        double x = t >= 23500 ? (t - 23500) / 13000.0 : (t + 500) / 13000.0;   // 0..1 del amanecer al ocaso
+        double f = 0.3 + 0.7 * Math.sin(Math.PI * Math.max(0, Math.min(1, x)));
+        if (lvl.isThundering()) return 0;
+        if (lvl.isRainingAt(pos.above()) || lvl.isRaining()) f *= 0.2;
+        return f;
+    }
+
+    /** 5.15.0: viento del lugar: bioma (abierto ×1.3, bosque ×0.6) y obstáculos a 3 bloques (−5 % cada uno, máx. −80 %). */
+    public double lugar(ServerLevel lvl) {
+        long ahora = lvl.getGameTime();
+        if (lugar >= 0 && ahora < lugarHasta) return lugar;
+        var b = lvl.getBiome(worldPosition);
+        double f = 1;
+        if (b.is(net.minecraftforge.common.Tags.Biomes.IS_PLAINS) || b.is(net.minecraft.tags.BiomeTags.IS_BEACH)
+                || b.is(net.minecraft.tags.BiomeTags.IS_MOUNTAIN) || b.is(net.minecraftforge.common.Tags.Biomes.IS_DESERT)) f = 1.3;
+        else if (b.is(net.minecraft.tags.BiomeTags.IS_FOREST) || b.is(net.minecraft.tags.BiomeTags.IS_JUNGLE)
+                || b.is(net.minecraft.tags.BiomeTags.IS_TAIGA)) f = 0.6;
+        int obst = 0;
+        BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
+        for (int dx = -3; dx <= 3; dx++)
+            for (int dz = -3; dz <= 3; dz++)
+                for (int dy = 0; dy <= 8; dy += 2) {
+                    if (dx == 0 && dz == 0) continue;
+                    q.set(worldPosition.getX() + dx, worldPosition.getY() + dy, worldPosition.getZ() + dz);
+                    if (lvl.isLoaded(q) && lvl.getBlockState(q).isSolidRender(lvl, q)) obst++;
+                }
+        lugar = f * Math.max(0.2, 1 - obst * 0.05);
+        lugarHasta = ahora + 600;
+        return lugar;
+    }
+
+    public int obstaculos(ServerLevel lvl) {
+        return (int) Math.round((1 - Math.min(1, lugar(lvl) / bioma(lvl))) / 0.05);
+    }
+
+    public double bioma(ServerLevel lvl) {
+        var b = lvl.getBiome(worldPosition);
+        if (b.is(net.minecraftforge.common.Tags.Biomes.IS_PLAINS) || b.is(net.minecraft.tags.BiomeTags.IS_BEACH)
+                || b.is(net.minecraft.tags.BiomeTags.IS_MOUNTAIN) || b.is(net.minecraftforge.common.Tags.Biomes.IS_DESERT)) return 1.3;
+        if (b.is(net.minecraft.tags.BiomeTags.IS_FOREST) || b.is(net.minecraft.tags.BiomeTags.IS_JUNGLE)
+                || b.is(net.minecraft.tags.BiomeTags.IS_TAIGA)) return 0.6;
+        return 1;
+    }
+
+    /** 5.15.0: unidades que tiene la batería (con la fracción). */
+    public double total() {
+        return carga + fraccion;
+    }
+
+    /** 5.15.0: saca hasta u de la batería; devuelve lo sacado. */
+    public double sacar(double u) {
+        double q = Math.min(u, total());
+        if (q <= 0) return 0;
+        double t = total() - q;
+        carga = (int) Math.floor(t);
+        fraccion = t - carga;
+        setChanged();
+        return q;
+    }
+
+    /** 5.15.0: mete hasta u; devuelve lo que entró. */
+    public double meter(double u) {
+        double q = Math.min(u, capacidad() - total());
+        if (q <= 0) return 0;
+        double t = total() + q;
+        carga = (int) Math.floor(t);
+        fraccion = t - carga;
+        setChanged();
+        return q;
     }
 
     /** Reparte lo producido entre los bancos de baterías cercanos, primero el menos lleno. */
@@ -213,7 +296,9 @@ public class EnergiaBlockEntity extends BlockEntity {
         StringBuilder s = new StringBuilder(tipo().nombre).append(mejorado() ? " (mejorado)" : " (básico)");
         if (desgaste >= 100) s.append(": DESCOMPUESTO");
         if (tipo() == EnergiaTipo.BANCO_BATERIAS) s.append(". Carga: ").append(carga).append("/").append(capacidad());
-        else s.append(". Produce: ").append(produccion).append("/s");
+        else s.append(". Produce: ").append(String.format(java.util.Locale.ROOT, "%.1f", produccion)).append(" u/s");
+        if (tipo() == EnergiaTipo.PANEL_SOLAR && level instanceof ServerLevel sl0)
+            s.append(String.format(java.util.Locale.ROOT, ". Sol: %.0f %%. Polvo: %.0f %%", sol(sl0, worldPosition) * 100, polvo));
         if (tipo() == EnergiaTipo.MOLINO_VIENTO && level instanceof ServerLevel sl)
             s.append(". Viento: ").append(sl.isThundering() ? "tormenta" : Math.round(viento(sl, worldPosition) * 100) + " %");
         return s.append(". Desgaste: ").append(desgaste).append(" %.").toString();
@@ -238,6 +323,8 @@ public class EnergiaBlockEntity extends BlockEntity {
         super.saveAdditional(t);
         t.putInt("carga", carga);
         t.putInt("desgaste", desgaste);
+        if (polvo > 0) t.putDouble("polvo", polvo);
+        if (fraccion > 0) t.putDouble("frac", fraccion);
     }
 
     @Override
@@ -245,5 +332,7 @@ public class EnergiaBlockEntity extends BlockEntity {
         super.load(t);
         carga = t.getInt("carga");
         desgaste = t.getInt("desgaste");
+        polvo = t.getDouble("polvo");
+        fraccion = t.getDouble("frac");
     }
 }

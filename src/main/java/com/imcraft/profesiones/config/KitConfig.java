@@ -505,6 +505,22 @@ public final class KitConfig {
         public double almacen_comida_estado_50 = 1.5;
         public double almacen_comida_estado_25 = 2.0;
 
+        /** 5.15.0: cuenta de potencia (u/s). Lo que da cada generador de Refurbished encendido. */
+        public double energia_generador = 30;
+        /** Polvo que junta el panel solar por día de juego (%; tope 60). Se limpia con un trapo. */
+        public double energia_panel_polvo_dia = 1.43;
+        /** Gastos de una vez: soldar con inversor (por pieza), soldadora del auto (por refuerzo), fabricar en mesa eléctrica o con motor. */
+        public int energia_inversor = 15;
+        public int energia_soldadora_auto = 30;
+        public int energia_mesa = 20;
+        /** Consumo de los muebles de otros mods: "expresión del id del bloque=u/s" (la primera que coincide gana). */
+        public List<String> energia_consumos = new ArrayList<>(List.of(
+                ".*(freezer|congelador).*=1.5", ".*(fridge|refri|nevera|refrigerator).*=1",
+                ".*microwave.*=5", ".*oven.*=5", ".*(stove|stovetop|grill|cooktop).*=4", ".*(toaster|blender).*=3",
+                ".*(dishwasher|washing_machine|washer|dryer).*=4", ".*(television|tv).*=1", ".*(stereo|gramophone|radio).*=0.5",
+                ".*(computer|printer|laptop).*=1.5", ".*(digital_clock|fire_alarm|alarm).*=0.05", ".*gas_pump.*=3",
+                ".*(lamp|light|pendant|lantern|switch|foco).*=0.5", ".*=1"));
+
         /** Vehículos abandonados (Vehicle Restored) en calles, gasolineras, cocheras, granjas y retenes. */
         public boolean vehiculos_abandonados = true;
         /** Probabilidad de que un tramo de calle tenga un vehículo (0 a 1). */
@@ -536,7 +552,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 33;
+    public static final int AJUSTES_VERSION = 34;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -689,6 +705,11 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 34 && d.mesas_recetas != null) {
+            // 5.15.0: multímetro
+            List<String> l = d.mesas_recetas.computeIfAbsent("banco_electronica", k -> new ArrayList<>());
+            if (!l.contains("imcraftprof:multimetro")) l.add(0, "imcraftprof:multimetro");
         }
         if (v < 33 && d.mesas_recetas != null) {
             // 5.14.5: equipos de frío del almacenamiento

@@ -1,0 +1,28 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "minecraft:glass_pane",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:cables",
+   "count": 1
+  },
+  {
+   "item": "minecraft:redstone",
+   "count": 1
+  },
+  {
+   "tag": "minecraft:stone_buttons",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:multimetro"
+ }
+}

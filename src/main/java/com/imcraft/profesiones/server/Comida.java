@@ -511,7 +511,8 @@ public final class Comida {
             byte tipo = tipoBloque(lvl.getBlockState(q).getBlock());
             byte ambiente = esFrio(lvl, q) ? FRIO : AMBIENTE;
             byte nuevo = tipo == AMBIENTE ? ambiente : tipo;
-            boolean sinLuz = (tipo == REFRI || tipo == CONGELADOR) && !Energia.hay(lvl, q);
+            boolean sinLuz = (tipo == REFRI || tipo == CONGELADOR)   // 5.15.0: el refri se cuenta en la red
+                    && !RedElectrica.usarMueble(lvl, q, lvl.getBlockState(q), true);
             if (sinLuz) nuevo = ambiente;
             boolean primera = !be.getPersistentData().getBoolean(VISTO);
             List<ItemStack> sobras = new ArrayList<>();

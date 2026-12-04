@@ -116,10 +116,23 @@ public class EnergiaBlock extends BaseEntityBlock {
         ItemStack mano = p.getItemInHand(hand);
         boolean alambre = mano.is(ModItems.ALAMBRE_COBRE.get());
         String kit = kitDe(mano);
-        if (!mano.isEmpty() && !alambre && kit == null) return InteractionResult.PASS;
+        boolean trapo = tipo == EnergiaTipo.PANEL_SOLAR && mano.is(ModItems.TRAPO.get());   // 5.15.0: limpiar el polvo
+        if (!mano.isEmpty() && !alambre && kit == null && !trapo) return InteractionResult.PASS;
         if (lvl.isClientSide) return InteractionResult.SUCCESS;
         if (!(lvl.getBlockEntity(pos) instanceof EnergiaBlockEntity be) || !(p instanceof ServerPlayer sp)) return InteractionResult.CONSUME;
-        if (alambre) reparar(sp, be, mano);
+        if (trapo) {
+            if (be.polvo < 1) msg(sp, "Ya está limpio.", ChatFormatting.GRAY);
+            else {
+                be.polvo = 0;
+                be.setChanged();
+                if (!p.getAbilities().instabuild) {
+                    if (mano.isDamageableItem()) mano.hurtAndBreak(1, p, x -> x.broadcastBreakEvent(hand));
+                    else if (lvl.random.nextInt(4) == 0) mano.shrink(1);
+                }
+                lvl.playSound(null, pos, SoundEvents.BRUSH_GENERIC, SoundSource.BLOCKS, 0.8F, 1.2F);
+                msg(sp, "Limpiaste el panel: vuelve a dar todo.", ChatFormatting.GREEN);
+            }
+        } else if (alambre) reparar(sp, be, mano);
         else if (kit != null) instalar(sp, be, st, mano, kit);
         else if (tipo == EnergiaTipo.GENERADOR_PEDAL && !p.isShiftKeyDown())
             msg(sp, be.pedalear(sp) + " " + be.estadoTexto(), ChatFormatting.GRAY);
