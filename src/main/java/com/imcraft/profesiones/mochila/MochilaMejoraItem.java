@@ -27,6 +27,7 @@ public class MochilaMejoraItem extends Item {
         tip.add(Component.literal(mejora.espacio() ? "Ocupa un espacio de mejora" : "No ocupa espacio de mejora").withStyle(ChatFormatting.DARK_GRAY));
         tip.add(Component.literal("Se cose en la mesa de costura (mochila + mejora)" + (mejora.maquina() ? " con máquina de coser" : ""))
                 .withStyle(ChatFormatting.DARK_GRAY));
-        tip.add(Component.literal("Mochila + tijeras: descoser la última mejora (se recupera a veces)").withStyle(ChatFormatting.DARK_GRAY));
+        tip.add(Component.literal("Mochila + tijeras: descoser la última mejora (se recupera a veces; sus espacios deben estar vacíos)")
+                .withStyle(ChatFormatting.DARK_GRAY));
     }
 }

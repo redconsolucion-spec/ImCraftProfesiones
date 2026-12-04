@@ -78,6 +78,60 @@ public final class MochilaEventos {
                 .withStyle(ChatFormatting.GOLD), true);
     }
 
+    // ------------------------------------------------------------------ 5.13.4: efectos de las mejoras
+
+    /** Candado y doble fondo: la mochila es de quien les cosió la mejora. */
+    @SubscribeEvent
+    public static void onFabricar(net.minecraftforge.event.entity.player.PlayerEvent.ItemCraftedEvent e) {
+        ItemStack st = e.getCrafting();
+        if (!(st.getItem() instanceof MochilaItem) || e.getEntity().level().isClientSide) return;
+        List<String> mej = MochilaItem.mejoras(st);
+        if ((mej.contains("candado") || mej.contains("doble_fondo")) && MochilaItem.dueno(st) == null)
+            MochilaItem.datos(st).putUUID("dueno", e.getEntity().getUUID());
+    }
+
+    /** Camuflaje: te ven menos; reflejantes: te ven más. */
+    @SubscribeEvent
+    public static void onVisibilidad(net.minecraftforge.event.entity.living.LivingEvent.LivingVisibilityEvent e) {
+        if (!(e.getEntity() instanceof Player p)) return;
+        ItemStack m = MochilaItem.puesta(p);
+        if (m.isEmpty()) return;
+        if (MochilaItem.tieneMejora(m, "camuflaje")) e.modifyVisibility(0.75);
+        if (MochilaItem.tieneMejora(m, "reflejantes")) e.modifyVisibility(p.level().isNight() ? 1.4 : 1.1);
+    }
+
+    @SubscribeEvent
+    public static void onMejoras(TickEvent.PlayerTickEvent e) {
+        if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p) || p.tickCount % 40 != 10) return;
+        ItemStack m = MochilaItem.puesta(p);
+        if (m.isEmpty()) return;
+        // reflejantes: de noche te ven (brillan) tus compañeros
+        if (MochilaItem.tieneMejora(m, "reflejantes") && p.level().isNight())
+            p.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 60, 0, false, false));
+        // sin forro impermeable, bajo el agua se mojan los papeles
+        if (p.isUnderWater() && !MochilaItem.tieneMejora(m, "impermeable") && !(p.containerMenu instanceof MochilaMenu mm && mm.es(m))) {
+            MochilaInventario inv = MochilaInventario.de(m, null);
+            int n = 0;
+            for (int i = 0; i < inv.getSlots(); i++) {
+                ItemStack x = inv.getStackInSlot(i);
+                if (!x.isEmpty() && MochilaInventario.esPapel(x) && p.getRandom().nextFloat() < 0.5F) {
+                    inv.setStackInSlot(i, ItemStack.EMPTY);
+                    n++;
+                }
+            }
+            if (n > 0) p.displayClientMessage(Component.literal("Se mojaron los papeles de tu mochila y se echaron a perder.")
+                    .withStyle(ChatFormatting.GOLD), true);
+        }
+    }
+
+    /** Ruido que atrae a los monstruos cercanos (van a ver qué fue). */
+    public static void ruido(net.minecraft.world.level.Level lvl, net.minecraft.core.BlockPos pos, double radio) {
+        var caja = new net.minecraft.world.phys.AABB(pos).inflate(radio);
+        for (var mob : lvl.getEntitiesOfClass(net.minecraft.world.entity.monster.Monster.class, caja)) {
+            if (mob.getTarget() == null) mob.getNavigation().moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 1.0);
+        }
+    }
+
     // ------------------------------------------------------------------ 5.13.3: rota pierde cosas; el bulto va en las manos
 
     /** Cada 30 s, 25 % de que a una mochila rota que cargas se le caiga una pila al azar. */

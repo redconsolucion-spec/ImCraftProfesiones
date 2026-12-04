@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "imcraftprof:retal_nylon"
+  },
+  {
+   "item": "imcraftprof:retal_nylon"
+  },
+  {
+   "tag": "minecraft:wool"
+  },
+  {
+   "item": "minecraft:iron_nugget"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:bolsa_termica"
+ }
+}

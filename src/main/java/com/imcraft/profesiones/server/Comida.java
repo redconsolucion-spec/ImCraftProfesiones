@@ -542,7 +542,8 @@ public final class Comida {
             ItemStack it = inv.getStackInSlot(i);
             if (it.isEmpty() || !it.isEdible()) continue;
             comida = true;
-            ItemStack r = revisar(lvl, it, termica ? HIELERA : AMBIENTE, -1, false, sobras);
+            boolean frio = termica || inv.tipo(i) == com.imcraft.profesiones.data.Mochilas.Esp.TERMICA; // 5.13.4: bolsa térmica
+            ItemStack r = revisar(lvl, it, frio ? HIELERA : AMBIENTE, -1, false, sobras);
             if (r != it) {
                 inv.setStackInSlot(i, r);
                 podridas++;

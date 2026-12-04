@@ -15,7 +15,15 @@ public final class Mochilas {
         HERRAMIENTA("Solo herramientas", 0x8A6A3A),
         MEDICINA("Solo medicinas", 0xB03A3A),
         ARMA_CORTA("Solo armas cortas y cargadores", 0x4A5A7A),
-        MUNICION("Solo munición y cargadores", 0x6A7A3A);
+        MUNICION("Solo munición y cargadores", 0x6A7A3A),
+        // 5.13.4: los que agregan las mejoras
+        PAPEL("Compartimento de papeles: solo papel, libros, revistas y mapas", 0xC8C0A0),
+        TERMICA("Bolsa térmica: la comida dura como en hielera", 0x6A9AC0),
+        RAPIDO("Bolsa de acceso rápido (tecla V)", 0xB07A30),
+        ARMA_LARGA("Portaarma: un arma larga por fuera (tecla H)", 0x505050),
+        MOSQUETON("Mosquetón: una herramienta por fuera (tecla V)", 0x9A9AA8),
+        CANTIMPLORA("Portacantimplora: agua o bebida (tecla N)", 0x3A7A9A),
+        OCULTO("Doble fondo: no lo ve quien revise la mochila tirada", 0x402828);
 
         public final String texto;
         public final int color;
@@ -81,7 +89,15 @@ public final class Mochilas {
         return TODAS.get(id);
     }
 
-    // ------------------------------------------------------------------ mejoras (5.13.2: las de peso)
+    /** Un espacio: su tipo y su clave estable en el NBT ("b.0" base, "x.0" especial, "bolsillos.2", "molle2.1"...). */
+    public record Espacio(Esp tipo, String clave) {
+        public String grupo() {
+            int i = clave.indexOf('.');
+            return i < 0 ? clave : clave.substring(0, i);
+        }
+    }
+
+    // ------------------------------------------------------------------ mejoras (5.13.2 peso; 5.13.4 las demás)
 
     /**
      * @param id       id del objeto ("correas_acolchadas")
@@ -90,15 +106,24 @@ public final class Mochilas {
      * @param espacio  ocupa espacio de mejora
      * @param grandes  solo en las grandes (3 espacios de mejora)
      * @param maquina  se cose con la máquina de coser
+     * @param solo     mochilas en que se puede (vacía = todas)
+     * @param max      cuántas veces (MOLLE: 2)
+     * @param choca    otra mejora con la que no se puede (mismo lado), o ""
+     * @param tipo     espacios que agrega (o null) y cuántos ({@code n})
      */
     public record Mejora(String id, String clave, String nombre, double menos, boolean espacio, boolean grandes, boolean maquina,
-                         String texto) {}
+                         String texto, List<String> solo, int max, String choca, Esp tipo, int n) {}
 
     public static final Map<String, Mejora> MEJORAS = new LinkedHashMap<>();
 
     private static void mej(String id, String clave, String nombre, double menos, boolean espacio, boolean grandes, boolean maquina,
                             String texto) {
-        MEJORAS.put(clave, new Mejora(id, clave, nombre, menos, espacio, grandes, maquina, texto));
+        MEJORAS.put(clave, new Mejora(id, clave, nombre, menos, espacio, grandes, maquina, texto, List.of(), 1, "", null, 0));
+    }
+
+    private static void mej(String id, String clave, String nombre, boolean maquina, String texto, Esp tipo, int n,
+                            List<String> solo, int max, String choca) {
+        MEJORAS.put(clave, new Mejora(id, clave, nombre, 0, true, false, maquina, texto, solo, max, choca, tipo, n));
     }
 
     static {
@@ -106,6 +131,31 @@ public final class Mochilas {
         mej("cinturon_cadera", "cinturon", "Cinturón de cadera", 0.25, false, true, true, "−25 % del peso; solo mochilas grandes");
         mej("armazon_aluminio", "armazon", "Armazón de aluminio", 0.35, false, false, true,
                 "−35 % del peso; aguanta caminatas largas (excursionista, montañismo y militar grande lo traen)");
+        List<String> T = List.of();
+        mej("bolsillos_extra", "bolsillos", "Bolsillos extra", false, "+3 espacios", Esp.NORMAL, 3, T, 1, "");
+        mej("bolsa_molle", "molle", "Bolsa MOLLE", false, "+2 espacios (hasta 2 bolsas; táctica, militar grande y policiaca)",
+                Esp.NORMAL, 2, List.of("tactica", "militar_grande", "policiaca"), 2, "");
+        mej("compartimento_papeles", "papeles", "Compartimento de papeles", false, "+4 espacios solo para papel, libros, revistas y mapas",
+                Esp.PAPEL, 4, T, 1, "");
+        mej("bolsa_termica", "termica", "Bolsa térmica", false, "+4 espacios donde la comida dura como en hielera", Esp.TERMICA, 4, T, 1, "");
+        mej("forro_impermeable", "impermeable", "Forro impermeable", false, "Lo de adentro no se moja al nadar", null, 0, T, 1, "");
+        mej("fondo_reforzado", "fondo", "Fondo reforzado", false, "La mochila se gasta la mitad", null, 0, T, 1, "");
+        mej("candado_mochila", "candado", "Candado", false, "Solo tú y tu almacenamiento sacan cosas; se rompe con cizalla o palanca",
+                null, 0, T, 1, "");
+        mej("forro_silencioso", "silencioso", "Forro silencioso", false, "Lo de adentro ya no hace ruido al correr", null, 0, T, 1, "");
+        mej("funda_camuflaje", "camuflaje", "Funda de camuflaje", false, "Los zombies te ven menos", null, 0, T, 1, "reflejantes");
+        mej("tiras_reflejantes", "reflejantes", "Tiras reflejantes", false, "De noche te ven tus compañeros… y los zombies", null, 0, T, 1,
+                "camuflaje");
+        mej("bolsa_rapida", "rapido", "Bolsa de acceso rápido", false, "+3 espacios; la tecla V te pasa el siguiente a la mano",
+                Esp.RAPIDO, 3, T, 1, "");
+        mej("portaarma", "portaarma", "Portaarma lateral", false, "Un arma larga por fuera; la tecla H la saca o la guarda",
+                Esp.ARMA_LARGA, 1, T, 1, "cantimplora");
+        mej("mosquetones", "mosquetones", "Mosquetones", false, "2 herramientas por fuera (entran en la tecla V)", Esp.MOSQUETON, 2, T, 1, "");
+        mej("portacantimplora", "cantimplora", "Portacantimplora", false, "Una botella o cantimplora por fuera; bebes con la tecla N",
+                Esp.CANTIMPLORA, 1, T, 1, "portaarma");
+        mej("linterna_tirante", "linterna", "Linterna en el tirante", false, "Alumbra al frente (tecla J); gasta pilas", null, 0, T, 1, "");
+        mej("doble_fondo", "doble_fondo", "Doble fondo", true, "+2 espacios ocultos para quien revise la mochila tirada", Esp.OCULTO, 2,
+                T, 1, "");
     }
 
     public static Mejora mejoraPorItem(String itemId) {

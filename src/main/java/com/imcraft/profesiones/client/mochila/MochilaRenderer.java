@@ -20,6 +20,10 @@ import top.theillusivec4.curios.api.client.ICurioRenderer;
 /** Dibuja la mochila puesta sobre la espalda (modelo item/mochila/&lt;id&gt;_puesta de tools/mochilas3d.py). */
 public final class MochilaRenderer implements ICurioRenderer {
 
+    /** Mejoras que se dibujan según el tamaño de cada mochila (tools/mochilas3d.py, LOCALES). */
+    public static final java.util.List<String> LOCALES = java.util.List.of("bolsillos", "molle", "papeles", "termica", "impermeable",
+            "fondo", "candado", "silencioso", "reflejantes", "portaarma", "mosquetones", "cantimplora", "doble_fondo");
+
     public static ResourceLocation modelo(String id, String parte) {
         return new ResourceLocation(ImcraftProfesiones.MODID, "item/mochila/" + id + "_" + parte);
     }
@@ -32,9 +36,13 @@ public final class MochilaRenderer implements ICurioRenderer {
         if (!(parent.getModel() instanceof HumanoidModel<?> model) || !model.body.visible) return;
         Minecraft mc = Minecraft.getInstance();
         java.util.List<ResourceLocation> partes = new java.util.ArrayList<>();
-        partes.add(modelo(item.def.id(), "puesta"));
-        // 5.13.2: mejoras que se ven
         java.util.List<String> mej = MochilaItem.mejoras(stack);
+        // 5.13.4: con funda de camuflaje se dibuja la versión camuflada
+        partes.add(modelo(item.def.id(), mej.contains("camuflaje") && !item.def.id().equals("bolsa_trapos") ? "camo" : "puesta"));
+        for (String k : LOCALES) if (mej.contains(k)) partes.add(modelo(item.def.id(), "m_" + k));
+        if (mej.contains("rapido")) partes.add(new ResourceLocation(ImcraftProfesiones.MODID, "item/mochila/mej_rapido"));
+        if (mej.contains("linterna")) partes.add(new ResourceLocation(ImcraftProfesiones.MODID, "item/mochila/mej_linterna"));
+        // 5.13.2: mejoras de peso que se ven
         if (mej.contains("correas")) partes.add(new ResourceLocation(ImcraftProfesiones.MODID, "item/mochila/mej_correas"));
         if (mej.contains("cinturon")) partes.add(new ResourceLocation(ImcraftProfesiones.MODID, "item/mochila/mej_cinturon"));
         if (mej.contains("armazon") && !item.def.armazon()) partes.add(modelo(item.def.id(), "armazon"));

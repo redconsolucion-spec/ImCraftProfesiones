@@ -199,6 +199,15 @@ public final class ModLoot {
         mas("recamara", d(P + "sabana", 3));
         mas("edificio/motel", d(P + "sabana", 3));
         mas("edificio/hospital", d(P + "sabana", 2));
+        // 5.13.4: mejoras de mochila
+        mas("edificio/ferreteria", d(P + "mosquetones", 2), d(P + "candado_mochila", 2), d(P + "linterna_tirante", 1), d(P + "tiras_reflejantes", 1));
+        mas("bodega", d(P + "candado_mochila", 1), d(P + "mosquetones", 1));
+        mas("cochera", d(P + "linterna_tirante", 1));
+        mas("edificio/bomberos", d(P + "tiras_reflejantes", 2), d(P + "linterna_tirante", 1));
+        mas("edificio/reten", d(P + "bolsa_molle", 2), d(P + "funda_camuflaje", 1), d(P + "portaarma", 1));
+        mas("edificio/policia_armeria", d(P + "bolsa_molle", 1), d(P + "portaarma", 1));
+        mas("edificio/supermercado", d(P + "bolsa_termica", 1), d(P + "portacantimplora", 1));
+        mas("edificio/libreria", d(P + "compartimento_papeles", 1));
     }
 
     private static void add(String table, int empty, Drop... drops) {

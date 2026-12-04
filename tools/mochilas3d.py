@@ -517,7 +517,7 @@ def modelos(que=('retales', 'mochilas')):
     if 'mochilas' in que:
         modelos_mochilas(); n += len(MOCHILAS) * 2
     if 'mejoras' in que:
-        n += modelos_mejoras()
+        n += modelos_mejoras() + modelos_mejoras2()
     if 'bultos' in que:
         escribir_modelo('bolsa_plastico', bolsa_plastico(), D_PISO, 'moch3d')
         escribir_modelo('sabana', sabana(), D_PISO, 'moch3d')
@@ -660,6 +660,59 @@ def encuadrar(cs, lado=14.0):
 
 # Mejoras que se ven sobre la mochila puesta (5.13.2: las de peso)
 MEJORAS_MOD = {'correas': 'correas_acolchadas', 'cinturon': 'cinturon_cadera', 'armazon': 'armazon_aluminio'}
+
+
+# 5.13.4: el resto de las mejoras (clave -> id del objeto)
+MEJORAS_ITEM = {'bolsillos': 'bolsillos_extra', 'molle': 'bolsa_molle', 'papeles': 'compartimento_papeles', 'termica': 'bolsa_termica',
+                'impermeable': 'forro_impermeable', 'fondo': 'fondo_reforzado', 'candado': 'candado_mochila',
+                'silencioso': 'forro_silencioso', 'camuflaje': 'funda_camuflaje', 'reflejantes': 'tiras_reflejantes',
+                'rapido': 'bolsa_rapida', 'portaarma': 'portaarma', 'mosquetones': 'mosquetones', 'cantimplora': 'portacantimplora',
+                'linterna': 'linterna_tirante', 'doble_fondo': 'doble_fondo'}
+LOCALES = ['bolsillos', 'molle', 'papeles', 'termica', 'impermeable', 'fondo', 'candado', 'silencioso', 'reflejantes',
+           'portaarma', 'mosquetones', 'cantimplora', 'doble_fondo']
+SOLO_MOLLE = ('tactica', 'militar_grande', 'policiaca')
+TELAS = ('lona', 'nylon', 'mezclilla', 'trapo', 'camuflaje', 'cuero', 'playera')
+
+
+def _medidas(fn):
+    cs, h, _, y_ab = fn()
+    xs = [v for c in cs for v in (c['a'][0], c['b'][0])]
+    zs = [v for c in cs for v in (c['a'][2], c['b'][2])]
+    return max(xs) - min(xs), h, max(zs), y_ab
+
+
+def modelos_mejoras2():
+    """Íconos de las 16 mejoras y lo que se ve de cada una sobre cada mochila puesta:
+    item/mochila/<mochila>_m_<clave> (locales, según el tamaño de la mochila), item/mochila/mej_<clave> (rápida y linterna,
+    sobre el cuerpo) e item/mochila/<mochila>_camo (la mochila puesta con funda de camuflaje)."""
+    global MG
+    n = 0
+    base_mg = dict(MG)
+    for k, item in MEJORAS_ITEM.items():
+        if k == 'camuflaje':
+            cs = retal('camuflaje')
+        else:
+            L, G, _ = mejora(k)
+            cs = L or G
+        escribir_modelo(item, encuadrar(cs), D_PISO, 'moch3d'); n += 1
+    for k in ('rapido', 'linterna'):
+        _, G, _ = mejora(k)
+        escribir_modelo(f'mochila/mej_{k}', a_cuerpo(G), None, 'moch3d'); n += 1
+    pj = len(personaje())
+    for i, _, _, _, fn in MOCHILAS:
+        if i == 'bolsa_trapos': continue
+        w, h, d, y_ab = _medidas(fn)
+        MG.update(w=w, h=h, d=d)
+        x0 = 11.0 if i == 'morral' else 8.0
+        z0 = 11.0 if i in CON_ARMAZON else 10.0
+        for k in LOCALES:
+            if k == 'molle' and i not in SOLO_MOLLE: continue
+            L, _, _ = mejora(k)
+            escribir_modelo(f'mochila/{i}_m_{k}', a_cuerpo(mover(L, x0, y_ab, z0)), None, 'moch3d'); n += 1
+        camo = [dict(c, m='camuflaje') if any(c['m'].startswith(t) for t in TELAS) else c for c in puesta(fn, i)[pj:]]
+        escribir_modelo(f'mochila/{i}_camo', a_cuerpo(camo), None, 'moch3d'); n += 1
+    MG.clear(); MG.update(base_mg)
+    return n
 
 
 def modelos_mejoras():

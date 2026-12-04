@@ -30,7 +30,16 @@ public final class MochilaClient {
             event.register(MochilaRenderer.modelo(m.id(), "puesta"));
             event.register(MochilaRenderer.modelo(m.id(), "piso"));
             if (!m.armazon()) event.register(MochilaRenderer.modelo(m.id(), "armazon"));
+            if (m.id().equals("bolsa_trapos")) continue;
+            event.register(MochilaRenderer.modelo(m.id(), "camo"));
+            for (String k : MochilaRenderer.LOCALES) {
+                Mochilas.Mejora mj = Mochilas.MEJORAS.get(k);
+                if (mj != null && !mj.solo().isEmpty() && !mj.solo().contains(m.id())) continue;
+                event.register(MochilaRenderer.modelo(m.id(), "m_" + k));
+            }
         }
+        event.register(new net.minecraft.resources.ResourceLocation(ImcraftProfesiones.MODID, "item/mochila/mej_rapido"));
+        event.register(new net.minecraft.resources.ResourceLocation(ImcraftProfesiones.MODID, "item/mochila/mej_linterna"));
         event.register(new net.minecraft.resources.ResourceLocation(ImcraftProfesiones.MODID, "item/mochila/mej_correas"));
         event.register(new net.minecraft.resources.ResourceLocation(ImcraftProfesiones.MODID, "item/mochila/mej_cinturon"));
     }

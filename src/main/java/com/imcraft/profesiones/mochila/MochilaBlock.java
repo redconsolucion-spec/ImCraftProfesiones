@@ -83,9 +83,25 @@ public class MochilaBlock extends HorizontalDirectionalBlock implements EntityBl
     public InteractionResult use(BlockState st, Level lvl, BlockPos pos, Player p, InteractionHand hand, BlockHitResult hit) {
         if (!(lvl.getBlockEntity(pos) instanceof MochilaBlockEntity be)) return InteractionResult.PASS;
         if (lvl.isClientSide) return InteractionResult.SUCCESS;
+        // 5.13.4: romper el candado con cizalla o palanca (hace ruido)
+        ItemStack h = p.getItemInHand(hand);
+        String hid = String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(h.getItem()));
+        if (MochilaItem.tieneMejora(be.mochila(), "candado") && !MochilaItem.puedeSacar(be.mochila(), p.getUUID())
+                && (h.is(com.imcraft.profesiones.item.ModItems.CIZALLA.get()) || hid.contains("crowbar") || hid.contains("palanca"))) {
+            java.util.List<String> l = MochilaItem.mejoras(be.mochila());
+            l.remove("candado");
+            MochilaItem.ponerMejoras(be.mochila(), l);
+            be.cambio();
+            h.hurtAndBreak(3, p, x -> x.broadcastBreakEvent(hand));
+            lvl.playSound(null, pos, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 1.2f, 1.4f);
+            MochilaEventos.ruido(lvl, pos, 16);
+            p.displayClientMessage(net.minecraft.network.chat.Component.literal("Rompiste el candado (hizo mucho ruido).")
+                    .withStyle(net.minecraft.ChatFormatting.GOLD), true);
+            return InteractionResult.CONSUME;
+        }
         if (p.isShiftKeyDown() && p.getItemInHand(hand).isEmpty()) {
             if (!MochilaItem.puedeSacar(be.mochila(), p.getUUID())) {
-                p.displayClientMessage(net.minecraft.network.chat.Component.literal("Tiene candado.")
+                p.displayClientMessage(net.minecraft.network.chat.Component.literal("Tiene candado: rómpelo con una cizalla o una palanca.")
                         .withStyle(net.minecraft.ChatFormatting.GRAY), true);
                 return InteractionResult.CONSUME;
             }

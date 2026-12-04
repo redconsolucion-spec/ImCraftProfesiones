@@ -505,7 +505,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 29;
+    public static final int AJUSTES_VERSION = 30;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -658,6 +658,12 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 30 && d.mesas_recetas != null) {
+            // 5.13.4: mejoras de mochila en costura
+            List<String> co = d.mesas_recetas.computeIfAbsent("costura", k -> new ArrayList<>());
+            for (String x : List.of("imcraftprof:bolsillos_extra", "imcraftprof:bolsa_molle", "imcraftprof:compartimento_papeles", "imcraftprof:bolsa_termica", "imcraftprof:forro_impermeable", "imcraftprof:fondo_reforzado", "imcraftprof:forro_silencioso", "imcraftprof:funda_camuflaje", "imcraftprof:tiras_reflejantes", "imcraftprof:bolsa_rapida", "imcraftprof:portaarma", "imcraftprof:portacantimplora", "imcraftprof:doble_fondo"))
+                if (!co.contains(x)) co.add(x);
         }
         if (v < 29 && d.mesas_recetas != null) {
             // 5.13.3: la sábana se cose en costura

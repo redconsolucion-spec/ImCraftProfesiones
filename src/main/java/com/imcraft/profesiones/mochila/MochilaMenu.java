@@ -1,5 +1,6 @@
 package com.imcraft.profesiones.mochila;
 
+import com.imcraft.profesiones.data.Mochilas;
 import com.imcraft.profesiones.data.Mochilas.Esp;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -56,19 +57,19 @@ public class MochilaMenu extends AbstractContainerMenu {
         byte fuente = buf.readByte();
         BlockPos pos = fuente == PISO ? buf.readBlockPos() : null;
         int n = buf.readVarInt();
-        Esp[] layout = new Esp[n];
-        for (int i = 0; i < n; i++) layout[i] = Esp.values()[buf.readByte()];
+        Mochilas.Espacio[] layout = new Mochilas.Espacio[n];
+        for (int i = 0; i < n; i++) layout[i] = new Mochilas.Espacio(Esp.values()[buf.readByte()], buf.readUtf(40));
         return new MochilaMenu(id, pinv, fuente, pos, ItemStack.EMPTY, new MochilaInventario(null, layout, null));
     }
 
     // ------------------------------------------------------------------ acomodo
 
-    /** Filas de 9; cada grupo de espacios del mismo tipo empieza en su propia fila. */
-    public static int[][] posiciones(Esp[] layout) {
+    /** Filas de 9; cada grupo de espacios (base, especiales, cada mejora) empieza en su propia fila. */
+    public static int[][] posiciones(Mochilas.Espacio[] layout) {
         int[][] out = new int[layout.length][2];
         int fila = 0, col = 0;
         for (int i = 0; i < layout.length; i++) {
-            if (i > 0 && (layout[i] != layout[i - 1] || col == 9)) {
+            if (i > 0 && (!layout[i].grupo().equals(layout[i - 1].grupo()) || col == 9)) {
                 fila++;
                 col = 0;
             }
@@ -79,7 +80,7 @@ public class MochilaMenu extends AbstractContainerMenu {
         return out;
     }
 
-    public static int filas(Esp[] layout) {
+    public static int filas(Mochilas.Espacio[] layout) {
         int[][] p = posiciones(layout);
         return layout.length == 0 ? 1 : (p[layout.length - 1][1] - 18) / 18 + 1;
     }
@@ -133,14 +134,24 @@ public class MochilaMenu extends AbstractContainerMenu {
             if (fuente == ESPALDA) p.displayClientMessage(Component.literal("No traes mochila puesta.").withStyle(ChatFormatting.GRAY), true);
             return;
         }
-        MochilaInventario inv = MochilaInventario.de(st, alCambiar).quien(p.getUUID());
+        // 5.13.4: el doble fondo no se ve en una mochila tirada que no es tuya
+        java.util.UUID dueno = MochilaItem.dueno(st);
+        boolean ocultos = fuente != PISO || dueno == null || dueno.equals(p.getUUID());
+        if (fuente == PISO && !MochilaItem.puedeSacar(st, p.getUUID())) {
+            p.displayClientMessage(Component.literal("Tiene candado: rómpelo con una cizalla o una palanca.").withStyle(ChatFormatting.GRAY), true);
+            return;
+        }
+        MochilaInventario inv = new MochilaInventario(st, MochilaItem.layout(st, ocultos), alCambiar).quien(p.getUUID());
         final ItemStack mochila = st;
         NetworkHooks.openScreen(p, new SimpleMenuProvider((id, pinv, pl) -> new MochilaMenu(id, pinv, fuente, pos, mochila, inv),
                 st.getHoverName()), buf -> {
             buf.writeByte(fuente);
             if (fuente == PISO) buf.writeBlockPos(pos);
             buf.writeVarInt(inv.getSlots());
-            for (Esp e : inv.layout()) buf.writeByte(e.ordinal());
+            for (Mochilas.Espacio e : inv.layout()) {
+                buf.writeByte(e.tipo().ordinal());
+                buf.writeUtf(e.clave(), 40);
+            }
         });
         p.level().playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_LEATHER, SoundSource.PLAYERS, 0.6f, 1.2f);
     }

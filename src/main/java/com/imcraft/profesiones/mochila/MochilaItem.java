@@ -66,25 +66,46 @@ public class MochilaItem extends Item implements ICurioItem {
         return st.getItem() instanceof MochilaItem m ? m.def : null;
     }
 
-    /** Tipo de cada espacio (normales primero, luego los especiales). Las mejoras (5.13.3) agregan aquí. */
-    public static Esp[] layout(ItemStack st) {
+    /** Los espacios: normales ("b.i"), especiales ("x.i") y los de las mejoras, en el orden de {@link Mochilas#MEJORAS}. */
+    public static Mochilas.Espacio[] layout(ItemStack st) {
+        return layout(st, true);
+    }
+
+    /** {@code ocultos} = false: sin los del doble fondo (quien revisa una mochila tirada que no es suya). */
+    public static Mochilas.Espacio[] layout(ItemStack st, boolean ocultos) {
         Mochila d = def(st);
-        if (d == null) return new Esp[0];
-        List<Esp> l = new ArrayList<>();
-        for (int i = 0; i < d.espacios(); i++) l.add(Esp.NORMAL);
-        for (int i = 0; i < d.extra(); i++) l.add(d.tipoExtra());
-        return l.toArray(new Esp[0]);
+        if (d == null) return new Mochilas.Espacio[0];
+        List<Mochilas.Espacio> l = new ArrayList<>();
+        for (int i = 0; i < d.espacios(); i++) l.add(new Mochilas.Espacio(Esp.NORMAL, "b." + i));
+        for (int i = 0; i < d.extra(); i++) l.add(new Mochilas.Espacio(d.tipoExtra(), "x." + i));
+        List<String> mej = mejoras(st);
+        for (Mochilas.Mejora m : Mochilas.MEJORAS.values()) {
+            if (m.tipo() == null || (m.tipo() == Esp.OCULTO && !ocultos)) continue;
+            int veces = 0;
+            for (String x : mej) if (x.equals(m.clave())) veces++;
+            for (int v = 1; v <= veces; v++) {
+                String g = m.max() > 1 ? m.clave() + v : m.clave();
+                for (int i = 0; i < m.n(); i++) l.add(new Mochilas.Espacio(m.tipo(), g + "." + i));
+            }
+        }
+        return l.toArray(new Mochilas.Espacio[0]);
     }
 
     public static CompoundTag datos(ItemStack st) {
         return st.getOrCreateTagElement(MochilaInventario.TAG);
     }
 
-    /** Candado (5.13.3): solo el dueño y su red sacan cosas. Sin candado, cualquiera. */
+    /** Candado (5.13.4): solo el dueño y su red (que pasa el UUID del dueño) sacan cosas. Sin candado, cualquiera. */
     public static boolean puedeSacar(ItemStack st, @Nullable UUID quien) {
         CompoundTag t = st.getTagElement(MochilaInventario.TAG);
-        if (t == null || !t.getBoolean("candado") || !t.hasUUID("dueno")) return true;
+        if (t == null || !t.hasUUID("dueno") || !mejoras(st).contains("candado")) return true;
         return quien != null && quien.equals(t.getUUID("dueno"));
+    }
+
+    @Nullable
+    public static UUID dueno(ItemStack st) {
+        CompoundTag t = st.getTagElement(MochilaInventario.TAG);
+        return t != null && t.hasUUID("dueno") ? t.getUUID("dueno") : null;
     }
 
     public static boolean rota(ItemStack st) {
@@ -94,6 +115,7 @@ public class MochilaItem extends Item implements ICurioItem {
     /** Se gasta sin desaparecer: al llegar al tope queda rota (no se abre) hasta que la parchen. */
     public static void gastar(ItemStack st, int n, @Nullable Player p) {
         if (!st.isDamageableItem() || n <= 0) return;
+        if (tieneMejora(st, "fondo") && (p == null || p.getRandom().nextBoolean())) return; // 5.13.4: se gasta la mitad
         boolean antes = rota(st);
         st.setDamageValue(Math.min(st.getMaxDamage() - 1, st.getDamageValue() + n));
         if (!antes && rota(st) && p != null) {
@@ -158,8 +180,13 @@ public class MochilaItem extends Item implements ICurioItem {
         Mochila d = def(st);
         if (d == null) return "no es mochila";
         if (d.mejoras() == 0) return "la bolsa de trapos no admite mejoras";
-        if (tieneMejora(st, m.clave())) return "ya la tiene";
+        int veces = 0;
+        for (String x : mejoras(st)) if (x.equals(m.clave())) veces++;
+        if (veces >= m.max() || (m.clave().equals("armazon") && d.armazon())) return "ya la tiene";
         if (m.grandes() && d.mejoras() < 3) return "solo va en mochilas grandes";
+        if (!m.solo().isEmpty() && !m.solo().contains(d.id())) return "no va en esta mochila";
+        if (!m.choca().isEmpty() && tieneMejora(st, m.choca()))
+            return "choca con " + Mochilas.MEJORAS.get(m.choca()).nombre().toLowerCase() + " (van del mismo lado)";
         if (m.espacio()) {
             int usados = 0;
             for (String x : mejoras(st)) {

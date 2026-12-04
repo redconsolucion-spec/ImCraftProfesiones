@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "equipment",
+ "ingredients": [
+  {
+   "item": "imcraftprof:retal_militar"
+  },
+  {
+   "item": "imcraftprof:retal_militar"
+  },
+  {
+   "item": "minecraft:string"
+  },
+  {
+   "item": "minecraft:iron_nugget"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:bolsa_molle"
+ }
+}

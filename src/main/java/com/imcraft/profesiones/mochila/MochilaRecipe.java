@@ -113,6 +113,14 @@ public class MochilaRecipe extends CustomRecipe {
             List<String> l = MochilaItem.mejoras(out);
             if (tijeras != 1 || otros != 1 || l.isEmpty()) return null;
             String quita = l.remove(l.size() - 1);
+            Mochilas.Mejora qm = Mochilas.MEJORAS.get(quita);
+            if (qm != null && qm.tipo() != null) {
+                // sus espacios tienen que estar vacíos (5.13.4)
+                int veces = 0;
+                for (String x : l) if (x.equals(quita)) veces++;
+                String grupo = qm.max() > 1 ? quita + (veces + 1) : quita;
+                if (!MochilaInventario.grupoVacio(moch, grupo)) return null;
+            }
             MochilaItem.ponerMejoras(out, l);
             return new Res("descoser", moch, out, Mochilas.MEJORAS.get(quita));
         }

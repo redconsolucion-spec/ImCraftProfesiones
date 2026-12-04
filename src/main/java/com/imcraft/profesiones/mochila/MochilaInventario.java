@@ -41,28 +41,41 @@ public class MochilaInventario implements IItemHandlerModifiable {
     public static final String TAG = "imcraft_moch";
 
     @Nullable private final ItemStack mochila;
-    private final Esp[] layout;
+    private final Mochilas.Espacio[] layout;
     private final NonNullList<ItemStack> items;
     @Nullable private final Runnable alCambiar;
-    /** Quién saca (para el candado, 5.13.3): null = desconocido. */
+    /** Quién saca (para el candado): null = desconocido. */
     @Nullable private UUID quien;
 
-    public MochilaInventario(@Nullable ItemStack mochila, Esp[] layout, @Nullable Runnable alCambiar) {
+    public MochilaInventario(@Nullable ItemStack mochila, Mochilas.Espacio[] layout, @Nullable Runnable alCambiar) {
         this.mochila = mochila;
         this.layout = layout;
         this.alCambiar = alCambiar;
         this.items = NonNullList.withSize(layout.length, ItemStack.EMPTY);
         if (mochila != null) {
-            CompoundTag t = mochila.getTagElement(TAG);
-            CompoundTag inv = t == null ? null : t.getCompound("inv");
-            if (inv != null) for (int i = 0; i < layout.length; i++)
-                if (inv.contains(String.valueOf(i))) items.set(i, ItemStack.of(inv.getCompound(String.valueOf(i))));
+            CompoundTag inv = inv(mochila);
+            for (int i = 0; i < layout.length; i++) {
+                String k = layout[i].clave();
+                if (inv.contains(k)) items.set(i, ItemStack.of(inv.getCompound(k)));
+                else if (k.startsWith("b.") && inv.contains(k.substring(2))) items.set(i, ItemStack.of(inv.getCompound(k.substring(2)))); // 5.13.1-5.13.3
+            }
         }
     }
 
-    /** Inventario de una mochila de verdad (ItemStack). */
+    private static CompoundTag inv(ItemStack mochila) {
+        CompoundTag t = mochila.getTagElement(TAG);
+        return t == null ? new CompoundTag() : t.getCompound("inv");
+    }
+
+    /** Inventario de una mochila de verdad (ItemStack), con todos sus espacios. */
     public static MochilaInventario de(ItemStack mochila, @Nullable Runnable alCambiar) {
         return new MochilaInventario(mochila, MochilaItem.layout(mochila), alCambiar);
+    }
+
+    /** Lo que hay en un grupo de espacios ("molle2", "papeles"...). */
+    public static boolean grupoVacio(ItemStack mochila, String grupo) {
+        for (String k : inv(mochila).getAllKeys()) if (k.startsWith(grupo + ".")) return false;
+        return true;
     }
 
     public MochilaInventario quien(@Nullable UUID quien) {
@@ -71,19 +84,23 @@ public class MochilaInventario implements IItemHandlerModifiable {
     }
 
     public Esp tipo(int slot) {
-        return layout[slot];
+        return layout[slot].tipo();
     }
 
-    public Esp[] layout() {
+    public Mochilas.Espacio[] layout() {
         return layout;
     }
 
-    /** Guarda en el NBT de la mochila. */
+    /** Guarda en el NBT de la mochila (solo sus espacios: los ocultos que no ve se quedan como estaban). */
     public void guardar() {
         if (mochila != null) {
-            CompoundTag inv = new CompoundTag();
-            for (int i = 0; i < items.size(); i++)
-                if (!items.get(i).isEmpty()) inv.put(String.valueOf(i), items.get(i).save(new CompoundTag()));
+            CompoundTag inv = inv(mochila).copy();
+            for (String k : new java.util.ArrayList<>(inv.getAllKeys())) if (!k.contains(".")) inv.remove(k); // claves viejas
+            for (int i = 0; i < items.size(); i++) {
+                String k = layout[i].clave();
+                if (items.get(i).isEmpty()) inv.remove(k);
+                else inv.put(k, items.get(i).save(new CompoundTag()));
+            }
             mochila.getOrCreateTagElement(TAG).put("inv", inv);
         }
         if (alCambiar != null) alCambiar.run();
@@ -149,7 +166,7 @@ public class MochilaInventario implements IItemHandlerModifiable {
     @Override
     public boolean isItemValid(int slot, @NotNull ItemStack stack) {
         if (slot < 0 || slot >= layout.length) return false;
-        return cabe(layout[slot], stack);
+        return cabe(layout[slot].tipo(), stack);
     }
 
     // ------------------------------------------------------------------ filtros
@@ -180,6 +197,11 @@ public class MochilaInventario implements IItemHandlerModifiable {
             case ARMA_CORTA -> st.is(etiqueta("arma_corta")) || esPistola(st) || esMunicion(st)
                     || (st.getItem() instanceof ArmaItem a && a.tipo.equals("cuchillo"));
             case MUNICION -> esMunicion(st);
+            case PAPEL -> esPapel(st);
+            case TERMICA, RAPIDO, OCULTO -> true;
+            case ARMA_LARGA -> esArmaLarga(st);
+            case MOSQUETON -> esHerramienta(st);
+            case CANTIMPLORA -> esBebida(st);
         };
     }
 
@@ -202,6 +224,33 @@ public class MochilaInventario implements IItemHandlerModifiable {
     public static boolean esMunicion(ItemStack st) {
         if (st.is(etiqueta("municion")) || st.getItem() instanceof ArrowItem) return true;
         return tiene(id(st), Mochilas.PALABRAS_MUNICION);
+    }
+
+    public static boolean esPapel(ItemStack st) {
+        if (st.is(etiqueta("papel"))) return true;
+        Item it = st.getItem();
+        if (it instanceof net.minecraft.world.item.BookItem || it instanceof net.minecraft.world.item.WritableBookItem
+                || it instanceof net.minecraft.world.item.WrittenBookItem || it instanceof net.minecraft.world.item.MapItem
+                || it instanceof net.minecraft.world.item.EmptyMapItem || it instanceof com.imcraft.profesiones.item.LibritoItem
+                || it instanceof com.imcraft.profesiones.item.MagazineItem || it instanceof com.imcraft.profesiones.item.SkillBookItem) return true;
+        return tiene(id(st), java.util.List.of("paper", "papel", "book", "libro", "revista", "magazine", "map", "mapa", "diy_", "nota", "note"));
+    }
+
+    public static boolean esArmaLarga(ItemStack st) {
+        Item it = st.getItem();
+        if (st.is(etiqueta("arma_larga"))) return true;
+        if (id(st).equals("tacz:modern_kinetic_gun")) return !esPistola(st);
+        if (it instanceof net.minecraft.world.item.BowItem || it instanceof net.minecraft.world.item.CrossbowItem
+                || it instanceof net.minecraft.world.item.TridentItem) return true;
+        if (it instanceof ArmaItem a) return a.tipo.equals("lanza") || a.tipo.equals("machete") || a.tipo.equals("mazo") || a.tipo.equals("garrote");
+        return it instanceof net.minecraft.world.item.SwordItem || tiene(id(st), java.util.List.of("rifle", "shotgun", "escopeta", "bat", "bate"));
+    }
+
+    public static boolean esBebida(ItemStack st) {
+        Item it = st.getItem();
+        if (st.is(etiqueta("bebida")) || it instanceof net.minecraft.world.item.PotionItem
+                || it instanceof net.minecraft.world.item.HoneyBottleItem || it instanceof net.minecraft.world.item.MilkBucketItem) return true;
+        return tiene(id(st), java.util.List.of("canteen", "cantimplora", "water", "agua", "bottle", "botella", "juice", "jugo", "drink"));
     }
 
     /** Pistola de TaCZ (por su GunId) o de otro mod (por el id). */
