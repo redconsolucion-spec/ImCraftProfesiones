@@ -5,6 +5,7 @@ Lote 3: bloques (roca salina pobre/media/rica, secadero, ahumador apagado/prendi
 Lote 4: mejoras de las demás mesas en estilo realista y su versión rota; ícono de peso de «Mi personaje».
 Uso:
   python3 tools/lotes234_3d.py vista salida.html
+  python3 tools/lotes234_3d.py modelos   -> escribe todo al mod (correr DESPUÉS de enlatar_recursos, compostera_recursos y mejoras3d)
 """
 import math, os, random, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -154,9 +155,9 @@ def lata(g=None, estado='buena', vacia=False, abierta=False):
     if g and not vacia:
         fr = ('img', etiqueta(g, estado)); ld = ('img', etiqueta(g, estado, True))
         kk = (R_ + 0.05) * 0.8
-        c += [C((cx - kk, 1.8, cz - R_ - 0.05), (cx + kk, 8.2, cz + R_ + 0.05), 'et_' + g, res=10,
-                mats={'south': fr, 'north': fr, 'east': ld, 'west': ld}),
-              C((cx - R_ - 0.05, 1.8, cz - kk), (cx + R_ + 0.05, 8.2, cz + kk), 'et_' + g, res=10,
+        c += [C((cx - kk, 1.8, cz - R_ - 0.05), (cx + kk, 8.2, cz + R_ + 0.05), 'et_' + g, res=10, caras=['south', 'north'],
+                mats={'south': fr, 'north': fr}),
+              C((cx - R_ - 0.05, 1.8, cz - kk), (cx + R_ + 0.05, 8.2, cz + kk), 'et_' + g, res=5,
                 mats={'east': ld, 'west': ld, 'north': ld, 'south': ld})]
     if abierta:
         c = [x for x in c if not (x['a'][1] >= 9.6)]
@@ -471,7 +472,94 @@ def grupos():
     return g
 
 
-if __name__ == '__main__':
+if __name__ == '__main__' and not (len(sys.argv) > 1 and sys.argv[1] == 'modelos'):
     sal = sys.argv[2] if len(sys.argv) > 2 else 'lotes234.html'
     print(vista_html(grupos(), sal, 'Lotes 2, 3 y 4 en 3D',
                      'Vista previa: nada está en el mod todavía. Toca el nombre de un grupo para ver su galería.'), 'piezas ->', sal)
+
+
+# ================================================================== al mod
+def _disp(gui, mano=0.5, piso=0.5):
+    return {
+        'gui': gui,
+        'ground': {'rotation': [0, 0, 0], 'translation': [0, 2, 0], 'scale': [piso] * 3},
+        'fixed': {'rotation': [0, 180, 0], 'translation': [0, 0, 0], 'scale': [0.8] * 3},
+        'thirdperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 2, 1], 'scale': [mano] * 3},
+        'thirdperson_lefthand': {'rotation': [0, 225, 0], 'translation': [0, 2, 1], 'scale': [mano] * 3},
+        'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 2, 0], 'scale': [mano] * 3},
+        'firstperson_lefthand': {'rotation': [0, 225, 0], 'translation': [0, 2, 0], 'scale': [mano] * 3}}
+
+
+def modelos():
+    import json
+    from real3d_core import escribir_modelo, A
+    from componentes3d import d_diag
+    from molino3d import D_MEJORA, D_BLOQUE_ITEM
+    T = 'comida3d'
+    PIE = _disp(D_PIE['gui'], 0.55); PISO = _disp(D_PISO['gui'], 0.45); MONTON = _disp(D_MONTON['gui'], 0.45)
+    revista_d = json.load(open(os.path.join(A, 'models', 'item', 'revista_conservas.json'), encoding='utf-8'))['display']
+    n = 0
+    def w(nombre, cajas, disp, **kw):
+        nonlocal n; escribir_modelo(nombre, cajas, disp, T, **kw); n += 1
+    def overrides(nombre, lista):
+        p = os.path.join(A, 'models', 'item', nombre + '.json')
+        m = json.load(open(p, encoding='utf-8')); m['overrides'] = lista
+        json.dump(m, open(p, 'w', encoding='utf-8'), indent=1)
+    # latas: grupo × estado (propiedades imcraftprof:grupo_lata 0-6 e imcraftprof:estado_lata 0-3)
+    ESTADOS = ['buena', 'abollada', 'abombada', 'oxidada']
+    ov = []
+    for gi, g in enumerate(GRUPOS):
+        for ei, e in enumerate(ESTADOS):
+            w(f'lata_llena_{g}_{e}', lata(g, e), PIE)
+            if gi or ei: ov.append({'predicate': {'imcraftprof:grupo_lata': gi, 'imcraftprof:estado_lata': ei}, 'model': f'imcraftprof:item/lata_llena_{g}_{e}'})
+    w('lata_llena', lata('carne', 'buena'), PIE); overrides('lata_llena', ov)
+    ov = []
+    for gi, g in enumerate(GRUPOS):
+        w(f'frasco_lleno_{g}', frasco(g), PIE, translucido=True)
+        w(f'frasco_lleno_{g}_botado', frasco(g, True), PIE, translucido=True)
+        if gi: ov.append({'predicate': {'imcraftprof:grupo_lata': gi}, 'model': f'imcraftprof:item/frasco_lleno_{g}'})
+        ov.append({'predicate': {'imcraftprof:grupo_lata': gi, 'imcraftprof:estado_lata': 2}, 'model': f'imcraftprof:item/frasco_lleno_{g}_botado'})
+    w('frasco_lleno', frasco('carne'), PIE, translucido=True); overrides('frasco_lleno', ov)
+    w('frasco', frasco(), PIE, translucido=True)
+    w('lata_vacia', lata(vacia=True), PIE); w('lata_abierta', lata(abierta=True), PIE)
+    w('abrelatas', abrelatas(), d_diag(1.0)); w('bascula', bascula(), PISO); w('brujula_sal', brujula_sal(), PISO)
+    w('roca_salina_molida', monton('sal_rosa', ('sal',), 38, 5, 4.6, 2.6), MONTON)
+    w('composta', monton('composta', ('paja', 'tierra'), 40, 9, 5, 3), MONTON)
+    w('comida_echada_a_perder', echada_a_perder(), MONTON)
+    for nom, tipo in (('revista_conservas', 'revista'), ('diy_conservas', 'librito')):
+        w(nom, revista(tipo), revista_d)
+        p = os.path.join(A, 'models', 'item', nom + '.json'); m = json.load(open(p)); m['gui_light'] = 'front'; json.dump(m, open(p, 'w'), indent=1)
+    # bloques
+    for i, nv in enumerate(('pobre', 'media', 'rica')):
+        d = os.path.join(A, 'textures', 'block'); os.makedirs(d, exist_ok=True)
+        tex_roca(i).save(os.path.join(d, f'roca_salina_{nv}.png'))
+        json.dump({'parent': 'minecraft:block/cube_all', 'textures': {'all': f'imcraftprof:block/roca_salina_{nv}'}},
+                  open(os.path.join(A, 'models', 'block', f'roca_salina_{nv}.json'), 'w'), indent=1)
+    escribir_modelo('secadero', secadero(), D_BLOQUE_ITEM, 'bloques3d', 'block')
+    escribir_modelo('ahumador', ahumador(False), D_BLOQUE_ITEM, 'bloques3d', 'block')
+    escribir_modelo('ahumador_prendido', ahumador(True), D_BLOQUE_ITEM, 'bloques3d', 'block')
+    json.dump({'variants': {'prendido=false': {'model': 'imcraftprof:block/ahumador'}, 'prendido=true': {'model': 'imcraftprof:block/ahumador_prendido'}}},
+              open(os.path.join(A, 'blockstates', 'ahumador.json'), 'w'), indent=1)
+    base = compostera(0)
+    escribir_modelo('compostera', base, D_BLOQUE_ITEM, 'bloques3d', 'block')
+    partes = [{'apply': {'model': 'imcraftprof:block/compostera'}}]
+    for nv in range(1, 9):
+        escribir_modelo(f'compostera_nivel_{nv}', compostera(nv)[len(base):], None, 'bloques3d', 'block')
+        partes.append({'when': {'nivel': str(nv)}, 'apply': {'model': f'imcraftprof:block/compostera_nivel_{nv}'}})
+    json.dump({'multipart': partes}, open(os.path.join(A, 'blockstates', 'compostera.json'), 'w'), indent=1)
+    json.dump({'parent': 'imcraftprof:block/compostera'}, open(os.path.join(A, 'models', 'item', 'compostera.json'), 'w'), indent=1)
+    # mejoras de las mesas (las del molino las escribe molino3d.py) y su versión rota
+    import mejoras3d
+    for mid in mejoras3d.FORMAS:
+        escribir_modelo(f'mejora_{mid}_rota', mejora(mid, True), D_MEJORA, 'mejoras3d')
+        escribir_modelo(f'mejora_{mid}', mejora(mid), D_MEJORA, 'mejoras3d')
+        overrides(f'mejora_{mid}', [{'predicate': {'imcraftprof:rota': 1}, 'model': f'imcraftprof:item/mejora_{mid}_rota'}])
+        n += 2
+    # ícono de peso (16×16, pantalla «Mi personaje»)
+    d = os.path.join(A, 'textures', 'gui'); os.makedirs(d, exist_ok=True)
+    icono_peso().save(os.path.join(d, 'peso.png'))
+    print(n, 'modelos de objeto, bloques: rocas, secadero, ahumador (2), compostera (1 + 8 niveles); ícono de peso')
+
+
+if __name__ == '__main__' and len(sys.argv) > 1 and sys.argv[1] == 'modelos':
+    modelos()

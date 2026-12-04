@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:block/cube_all",
  "textures": {
-  "all": "minecraft:block/calcite"
+  "all": "imcraftprof:block/roca_salina_media"
  }
 }

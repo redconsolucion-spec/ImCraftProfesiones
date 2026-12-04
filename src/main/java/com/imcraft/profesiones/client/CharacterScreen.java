@@ -162,8 +162,11 @@ public class CharacterScreen extends Screen {
             ChatFormatting pc = pr == com.imcraft.profesiones.server.Peso.NORMAL ? ChatFormatting.GREEN
                     : pr == com.imcraft.profesiones.server.Peso.DESNUTRIDO || pr == com.imcraft.profesiones.server.Peso.OBESO ? ChatFormatting.RED : ChatFormatting.GOLD;
             String flecha = ClientCache.pesoTendencia > 0 ? " ↑" : ClientCache.pesoTendencia < 0 ? " ↓" : "";
+            // 5.11: ícono de peso (pesa) antes del texto
+            g.blit(new net.minecraft.resources.ResourceLocation(com.imcraft.profesiones.ImcraftProfesiones.MODID, "textures/gui/peso.png"),
+                    x, y - 1, 9, 9, 0, 0, 16, 16, 16, 16);
             g.drawString(this.font, Component.literal("Peso: ").withStyle(ChatFormatting.GRAY)
-                    .append(Component.literal(com.imcraft.profesiones.server.Peso.RANGOS[pr] + flecha).withStyle(pc)), x, y, 0xFFFFFFFF);
+                    .append(Component.literal(com.imcraft.profesiones.server.Peso.RANGOS[pr] + flecha).withStyle(pc)), x + 11, y, 0xFFFFFFFF);
             y += 10;
         }
 

@@ -41,6 +41,21 @@ public class EnlatadoItem extends Item {
         return t == null ? BUENA : t.getByte("e");
     }
 
+    /** 5.11: grupos con etiqueta propia (orden = valor de la propiedad imcraftprof:grupo_lata); «dulce» usa la de pan. */
+    public static final java.util.List<String> GRUPOS = java.util.List.of("carne", "pescado", "guiso", "fruta", "verdura", "pan", "otro");
+    private static final java.util.Map<net.minecraft.world.item.Item, Integer> GRUPO_CACHE = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Índice del grupo de lo que trae (6 = otro, también si no trae nada). */
+    public static int grupo(ItemStack st) {
+        ItemStack c = contenido(st);
+        if (c.isEmpty()) return GRUPOS.size() - 1;
+        return GRUPO_CACHE.computeIfAbsent(c.getItem(), it -> {
+            String g = com.imcraft.profesiones.server.Comida.grupoBasico(c);
+            int i = GRUPOS.indexOf("dulce".equals(g) ? "pan" : g);
+            return i < 0 ? GRUPOS.size() - 1 : i;
+        });
+    }
+
     /** La comida de adentro (vacía si es del botín y aún no se llena). */
     public static ItemStack contenido(ItemStack st) {
         CompoundTag t = datos(st);

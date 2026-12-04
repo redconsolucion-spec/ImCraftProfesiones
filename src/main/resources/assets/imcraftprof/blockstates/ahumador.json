@@ -4,7 +4,7 @@
    "model": "imcraftprof:block/ahumador"
   },
   "prendido=true": {
-   "model": "imcraftprof:block/ahumador"
+   "model": "imcraftprof:block/ahumador_prendido"
   }
  }
 }

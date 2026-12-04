@@ -2,7 +2,7 @@
  "multipart": [
   {
    "apply": {
-    "model": "minecraft:block/composter"
+    "model": "imcraftprof:block/compostera"
    }
   },
   {
@@ -10,7 +10,7 @@
     "nivel": "1"
    },
    "apply": {
-    "model": "minecraft:block/composter_contents1"
+    "model": "imcraftprof:block/compostera_nivel_1"
    }
   },
   {
@@ -18,7 +18,7 @@
     "nivel": "2"
    },
    "apply": {
-    "model": "minecraft:block/composter_contents2"
+    "model": "imcraftprof:block/compostera_nivel_2"
    }
   },
   {
@@ -26,7 +26,7 @@
     "nivel": "3"
    },
    "apply": {
-    "model": "minecraft:block/composter_contents3"
+    "model": "imcraftprof:block/compostera_nivel_3"
    }
   },
   {
@@ -34,7 +34,7 @@
     "nivel": "4"
    },
    "apply": {
-    "model": "minecraft:block/composter_contents4"
+    "model": "imcraftprof:block/compostera_nivel_4"
    }
   },
   {
@@ -42,7 +42,7 @@
     "nivel": "5"
    },
    "apply": {
-    "model": "minecraft:block/composter_contents5"
+    "model": "imcraftprof:block/compostera_nivel_5"
    }
   },
   {
@@ -50,7 +50,7 @@
     "nivel": "6"
    },
    "apply": {
-    "model": "minecraft:block/composter_contents6"
+    "model": "imcraftprof:block/compostera_nivel_6"
    }
   },
   {
@@ -58,7 +58,7 @@
     "nivel": "7"
    },
    "apply": {
-    "model": "minecraft:block/composter_contents7"
+    "model": "imcraftprof:block/compostera_nivel_7"
    }
   },
   {
@@ -66,7 +66,7 @@
     "nivel": "8"
    },
    "apply": {
-    "model": "minecraft:block/composter_contents_ready"
+    "model": "imcraftprof:block/compostera_nivel_8"
    }
   }
  ]

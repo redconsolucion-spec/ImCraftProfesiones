@@ -741,6 +741,20 @@ public final class Comida {
         }
     }
 
+    /** 5.11: grupo de una comida solo por su id y etiquetas (sirve en el cliente: etiqueta de las latas y color de los frascos). */
+    public static String grupoBasico(ItemStack st) {
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(st.getItem());
+        String path = id == null ? "" : id.getPath();
+        FoodProperties fp = st.getFoodProperties(null);
+        boolean pescado = st.is(ItemTags.FISHES) || PESCADO.matcher(path).find();
+        boolean carne = !pescado && ((fp != null && fp.isMeat()) || CARNE.matcher(path).find());
+        return pescado ? "pescado" : carne ? "carne"
+                : (st.getItem() instanceof BowlFoodItem || st.getItem() instanceof SuspiciousStewItem || GUISO.matcher(path).find()) ? "guiso"
+                : PAN.matcher(path).find() ? "pan" : DULCE.matcher(path).find() ? "dulce"
+                : (st.is(FRUTAS) || FRUTA.matcher(path).find()) ? "fruta"
+                : (st.is(VERDURAS) || VERDURA.matcher(path).find()) ? "verdura" : "otro";
+    }
+
     private static Info info(ServerLevel lvl, ItemStack st) {
         revisarCache();
         return INFO.computeIfAbsent(st.getItem(), it -> clasificar(lvl, st));
@@ -753,11 +767,7 @@ public final class Comida {
         FoodProperties fp = st.getFoodProperties(null);
         boolean pescado = st.is(ItemTags.FISHES) || PESCADO.matcher(path).find();
         boolean carne = !pescado && ((fp != null && fp.isMeat()) || CARNE.matcher(path).find());
-        String grupo = pescado ? "pescado" : carne ? "carne"
-                : (st.getItem() instanceof BowlFoodItem || st.getItem() instanceof SuspiciousStewItem || GUISO.matcher(path).find()) ? "guiso"
-                : PAN.matcher(path).find() ? "pan" : DULCE.matcher(path).find() ? "dulce"
-                : (st.is(FRUTAS) || FRUTA.matcher(path).find()) ? "fruta"
-                : (st.is(VERDURAS) || VERDURA.matcher(path).find()) ? "verdura" : "otro";
+        String grupo = grupoBasico(st);
         if (a.comida_dias_excepciones != null) {
             for (String r : a.comida_dias_excepciones) {
                 int k = r.lastIndexOf('=');

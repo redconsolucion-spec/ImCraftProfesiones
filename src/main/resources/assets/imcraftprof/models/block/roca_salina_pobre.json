@@ -1,6 +1,6 @@
 {
  "parent": "minecraft:block/cube_all",
  "textures": {
-  "all": "minecraft:block/diorite"
+  "all": "imcraftprof:block/roca_salina_pobre"
  }
 }

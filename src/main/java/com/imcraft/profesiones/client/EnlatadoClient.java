@@ -15,12 +15,15 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 public final class EnlatadoClient {
 
     public static final ResourceLocation ESTADO = new ResourceLocation(ImcraftProfesiones.MODID, "estado_lata");
+    public static final ResourceLocation GRUPO = new ResourceLocation(ImcraftProfesiones.MODID, "grupo_lata");
 
     @SubscribeEvent
     public static void onSetup(FMLClientSetupEvent e) {
         e.enqueueWork(() -> {
-            for (var it : java.util.List.of(ModItems.LATA_LLENA, ModItems.FRASCO_LLENO))
+            for (var it : java.util.List.of(ModItems.LATA_LLENA, ModItems.FRASCO_LLENO)) {
                 ItemProperties.register(it.get(), ESTADO, (st, lvl, ent, seed) -> EnlatadoItem.estado(st));
+                ItemProperties.register(it.get(), GRUPO, (st, lvl, ent, seed) -> EnlatadoItem.grupo(st));   // 5.11: etiqueta por grupo
+            }
         });
     }
 
