@@ -1,0 +1,35 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "imcraftprof:alternador",
+   "count": 1
+  },
+  {
+   "pieza": "placa",
+   "count": 4,
+   "metal": "acero"
+  },
+  {
+   "pieza": "varilla",
+   "count": 2,
+   "metal": "acero"
+  },
+  {
+   "pieza": "tubo",
+   "count": 2,
+   "metal": "acero"
+  },
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 4
+  },
+  {
+   "item": "minecraft:yellow_dye",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:turbina_rio"
+ }
+}

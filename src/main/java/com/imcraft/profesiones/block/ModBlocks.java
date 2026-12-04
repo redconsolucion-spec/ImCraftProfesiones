@@ -384,6 +384,25 @@ public final class ModBlocks {
             BLOCK_ENTITIES.register("planta_biodiesel", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.aceite.PlantaBlockEntity::new,
                     PLANTA.values().stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
 
+    // 5.15.4: turbina de río, termopar y caldera de vapor
+    public static final java.util.Map<com.imcraft.profesiones.block.fuente.FuenteTipo, RegistryObject<Block>> FUENTES = new java.util.EnumMap<>(
+            com.imcraft.profesiones.block.fuente.FuenteTipo.class);
+
+    static {
+        for (var t : com.imcraft.profesiones.block.fuente.FuenteTipo.values()) {
+            RegistryObject<Block> b = BLOCKS.register(t.id, () -> new com.imcraft.profesiones.block.fuente.FuenteBlock(t,
+                    BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3f, 6f).sound(SoundType.METAL).noOcclusion()
+                            .lightLevel(st -> st.getValue(com.imcraft.profesiones.block.fuente.FuenteBlock.LIT) ? 10 : 0)));
+            FUENTES.put(t, b);
+            ENERGIA_ITEMS.add(ModItems.ITEMS.register(t.id, () -> new BlockItem(b.get(), new Item.Properties())));
+        }
+    }
+
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<com.imcraft.profesiones.block.fuente.FuenteBlockEntity>> FUENTE_BE =
+            BLOCK_ENTITIES.register("fuente_red", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.fuente.FuenteBlockEntity::new,
+                    FUENTES.values().stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
+
     // 5.15.3c: depósito grande
     public static final RegistryObject<Block> DEPOSITO = BLOCKS.register("deposito_grande", () -> new com.imcraft.profesiones.block.aceite.DepositoBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(4f, 8f).sound(SoundType.METAL).noOcclusion()));

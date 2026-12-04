@@ -644,5 +644,11 @@
  "block.imcraftprof.reactor_biodiesel": "Biodiesel reactor",
  "block.imcraftprof.decantador": "Settling tank",
  "item.imcraftprof.deposito_grande": "Large fuel tank (4,000 L)",
- "block.imcraftprof.deposito_grande": "Large fuel tank (4,000 L)"
+ "block.imcraftprof.deposito_grande": "Large fuel tank (4,000 L)",
+ "item.imcraftprof.turbina_rio": "River turbine",
+ "block.imcraftprof.turbina_rio": "River turbine",
+ "item.imcraftprof.termopar": "Campfire thermocouple",
+ "block.imcraftprof.termopar": "Campfire thermocouple",
+ "item.imcraftprof.caldera_vapor": "Steam boiler",
+ "block.imcraftprof.caldera_vapor": "Steam boiler"
 }

@@ -22,7 +22,7 @@ public final class ShiftUso {
         Block b = e.getLevel().getBlockState(e.getPos()).getBlock();
         if (b instanceof com.imcraft.profesiones.block.energia.EnergiaBlock || b instanceof com.imcraft.profesiones.block.generador.GeneradorBlock
                 || b instanceof com.imcraft.profesiones.block.aceite.DepositoBlock || b instanceof com.imcraft.profesiones.block.aceite.RuedaBlock
-                || b instanceof com.imcraft.profesiones.block.aceite.PlantaBlock)
+                || b instanceof com.imcraft.profesiones.block.aceite.PlantaBlock || b instanceof com.imcraft.profesiones.block.fuente.FuenteBlock)
             e.setUseBlock(Event.Result.ALLOW);
     }
 }

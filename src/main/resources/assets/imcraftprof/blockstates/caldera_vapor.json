@@ -1,0 +1,68 @@
+{
+ "variants": {
+  "facing=north,lit=false,waterlogged=false": {
+   "model": "imcraftprof:block/fuente/caldera_vapor",
+   "y": 0
+  },
+  "facing=north,lit=false,waterlogged=true": {
+   "model": "imcraftprof:block/fuente/caldera_vapor",
+   "y": 0
+  },
+  "facing=north,lit=true,waterlogged=false": {
+   "model": "imcraftprof:block/fuente/caldera_vapor_encendida",
+   "y": 0
+  },
+  "facing=north,lit=true,waterlogged=true": {
+   "model": "imcraftprof:block/fuente/caldera_vapor_encendida",
+   "y": 0
+  },
+  "facing=east,lit=false,waterlogged=false": {
+   "model": "imcraftprof:block/fuente/caldera_vapor",
+   "y": 90
+  },
+  "facing=east,lit=false,waterlogged=true": {
+   "model": "imcraftprof:block/fuente/caldera_vapor",
+   "y": 90
+  },
+  "facing=east,lit=true,waterlogged=false": {
+   "model": "imcraftprof:block/fuente/caldera_vapor_encendida",
+   "y": 90
+  },
+  "facing=east,lit=true,waterlogged=true": {
+   "model": "imcraftprof:block/fuente/caldera_vapor_encendida",
+   "y": 90
+  },
+  "facing=south,lit=false,waterlogged=false": {
+   "model": "imcraftprof:block/fuente/caldera_vapor",
+   "y": 180
+  },
+  "facing=south,lit=false,waterlogged=true": {
+   "model": "imcraftprof:block/fuente/caldera_vapor",
+   "y": 180
+  },
+  "facing=south,lit=true,waterlogged=false": {
+   "model": "imcraftprof:block/fuente/caldera_vapor_encendida",
+   "y": 180
+  },
+  "facing=south,lit=true,waterlogged=true": {
+   "model": "imcraftprof:block/fuente/caldera_vapor_encendida",
+   "y": 180
+  },
+  "facing=west,lit=false,waterlogged=false": {
+   "model": "imcraftprof:block/fuente/caldera_vapor",
+   "y": 270
+  },
+  "facing=west,lit=false,waterlogged=true": {
+   "model": "imcraftprof:block/fuente/caldera_vapor",
+   "y": 270
+  },
+  "facing=west,lit=true,waterlogged=false": {
+   "model": "imcraftprof:block/fuente/caldera_vapor_encendida",
+   "y": 270
+  },
+  "facing=west,lit=true,waterlogged=true": {
+   "model": "imcraftprof:block/fuente/caldera_vapor_encendida",
+   "y": 270
+  }
+ }
+}

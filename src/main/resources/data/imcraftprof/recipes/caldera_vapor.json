@@ -1,0 +1,34 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "minecraft:bricks",
+   "count": 6
+  },
+  {
+   "pieza": "placa",
+   "count": 10,
+   "metal": "acero"
+  },
+  {
+   "pieza": "tubo",
+   "count": 4,
+   "metal": "acero"
+  },
+  {
+   "item": "imcraftprof:electrodos",
+   "count": 8
+  },
+  {
+   "item": "imcraftprof:alternador",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:manometro",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:caldera_vapor"
+ }
+}

@@ -644,5 +644,11 @@
  "block.imcraftprof.reactor_biodiesel": "Reactor de biodiésel",
  "block.imcraftprof.decantador": "Decantador",
  "item.imcraftprof.deposito_grande": "Depósito grande de combustible (4 000 L)",
- "block.imcraftprof.deposito_grande": "Depósito grande de combustible (4 000 L)"
+ "block.imcraftprof.deposito_grande": "Depósito grande de combustible (4 000 L)",
+ "item.imcraftprof.turbina_rio": "Turbina de río",
+ "block.imcraftprof.turbina_rio": "Turbina de río",
+ "item.imcraftprof.termopar": "Termopar de fogata",
+ "block.imcraftprof.termopar": "Termopar de fogata",
+ "item.imcraftprof.caldera_vapor": "Caldera de vapor",
+ "block.imcraftprof.caldera_vapor": "Caldera de vapor"
 }

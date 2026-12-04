@@ -1,0 +1,24 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "minecraft:copper_ingot",
+   "count": 2
+  },
+  {
+   "item": "minecraft:iron_ingot",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 4
+  },
+  {
+   "item": "minecraft:redstone",
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:termopar"
+ }
+}

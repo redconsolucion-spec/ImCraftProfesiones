@@ -551,6 +551,8 @@ public final class KitConfig {
         /** Planta: u/s de la prensa eléctrica y del reactor, L/s que exprime la prensa, segundos de un lote (agitador: la mitad) y L/s que decanta. */
         public double planta_prensa_us = 3, planta_reactor_us = 5, planta_prensa_ls = 0.12, planta_decanta_ls = 0.5;
         public int planta_lote_s = 120;
+        /** 5.15.4: u/s de la turbina de río (con toda el agua), del termopar y de la caldera (a tope de presión); suciedad de la turbina por día (%); litros de la caldera; ruido. */
+        public double turbina_us = 12, termopar_us = 0.5, caldera_us = 15, turbina_sucio_dia = 1, caldera_agua_l = 40, caldera_ruido = 16;
         /** Consumo de los muebles de otros mods: "expresión del id del bloque=u/s" (la primera que coincide gana). */
         public List<String> energia_consumos = new ArrayList<>(List.of(
                 ".*(freezer|congelador).*=1.5", ".*(fridge|refri|nevera|refrigerator).*=1",
@@ -590,7 +592,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 40;
+    public static final int AJUSTES_VERSION = 41;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -743,6 +745,14 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 41 && d.mesas_recetas != null) {
+            // 5.15.4: turbina (taller), termopar (electrónica), caldera (soldadura)
+            for (var e : java.util.Map.of("taller_mecanico", List.of("imcraftprof:turbina_rio"), "banco_electronica", List.of("imcraftprof:termopar"),
+                    "soldadura", List.of("imcraftprof:caldera_vapor")).entrySet()) {
+                List<String> l = d.mesas_recetas.computeIfAbsent(e.getKey(), k -> new ArrayList<>());
+                for (String x : e.getValue()) if (!l.contains(x)) l.add(0, x);
+            }
         }
         if (v < 40 && d.mesas_recetas != null) {
             // 5.15.3c: depósito grande
