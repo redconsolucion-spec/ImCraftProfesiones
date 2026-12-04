@@ -437,6 +437,171 @@ def modelos():
     print(len(bloques), 'bloques,', len(PIEZAS3D), 'piezas,', len(RECETAS), 'recetas, idiomas')
 
 
+# ------------------------------------------------------------------ 5.14.1 (propuesta): revista, librito y juegos de ampliación
+from PIL import Image, ImageDraw
+
+D_PLANO = {'gui': {'rotation': [0, 0, 0], 'translation': [0, 0, 0], 'scale': [1.1, 1.1, 1.1]},
+           'ground': {'rotation': [0, 0, 0], 'translation': [0, 2, 0], 'scale': [0.5, 0.5, 0.5]},
+           'fixed': {'rotation': [0, 180, 0], 'translation': [0, 0, 0], 'scale': [0.9, 0.9, 0.9]},
+           'thirdperson_righthand': {'rotation': [0, 0, 0], 'translation': [0, 3, 1], 'scale': [0.55, 0.55, 0.55]},
+           'firstperson_righthand': {'rotation': [0, -90, 25], 'translation': [1.13, 3.2, 1.13], 'scale': [0.68, 0.68, 0.68]},
+           'firstperson_lefthand': {'rotation': [0, 90, -25], 'translation': [1.13, 3.2, 1.13], 'scale': [0.68, 0.68, 0.68]}}
+
+
+def _ruido(im, amp, semilla):
+    import random
+    r = random.Random(semilla); px = im.load()
+    for y in range(im.size[1]):
+        for x in range(im.size[0]):
+            c = px[x, y]
+            if c[3] == 0: continue
+            f = 1 + (r.random() * 2 - 1) * amp
+            px[x, y] = (min(255, int(c[0] * f)), min(255, int(c[1] * f)), min(255, int(c[2] * f)), c[3])
+    return im
+
+
+def portada_revista():
+    """Portada 40×56 de «Bodegas y almacenes»: cabecera de acero azul con letras claras, foto de una bodega con el contenedor
+    acanalado, un arcón y una tarima, franja de aviso y textos de portada."""
+    im = Image.new('RGBA', (40, 56), (236, 232, 222, 255)); d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, 39, 12), fill=(38, 64, 94, 255))                       # cabecera
+    for i, x in enumerate(range(3, 37, 4)):                                   # «BODEGAS» (letras como bloques)
+        d.rectangle((x, 3, x + 2, 7), fill=(236, 232, 222, 255))
+        if i % 3 == 1: d.point((x + 1, 5), fill=(38, 64, 94, 255))
+    d.line((3, 10, 24, 10), fill=(228, 180, 40, 255))                         # «y almacenes» en amarillo
+    d.rectangle((30, 9, 36, 11), fill=(228, 180, 40, 255))                    # número
+    # foto: piso de concreto, pared, contenedor azul acanalado, arcón y tarima
+    d.rectangle((2, 14, 37, 41), fill=(150, 152, 150, 255))
+    d.rectangle((2, 14, 37, 30), fill=(176, 178, 172, 255))
+    d.rectangle((3, 20, 22, 37), fill=(52, 88, 126, 255))
+    for x in range(4, 22, 2): d.line((x, 21, x, 36), fill=(38, 64, 94, 255))
+    d.rectangle((3, 20, 5, 22), fill=(160, 166, 176, 255)); d.rectangle((20, 20, 22, 22), fill=(160, 166, 176, 255))
+    d.rectangle((24, 28, 35, 37), fill=(168, 122, 74, 255))                    # arcón
+    for y in (30, 33, 36): d.line((24, y, 35, y), fill=(120, 84, 48, 255))
+    d.rectangle((24, 28, 25, 29), fill=(200, 204, 210, 255)); d.rectangle((34, 28, 35, 29), fill=(200, 204, 210, 255))
+    d.rectangle((24, 38, 36, 39), fill=(150, 106, 62, 255))                    # tarima
+    d.rectangle((27, 31, 31, 34), fill=(190, 194, 200, 255))                   # terminal
+    d.rectangle((2, 14, 37, 41), outline=(70, 72, 74, 255))
+    for i in range(0, 36, 4):                                                 # franja de aviso
+        d.polygon([(2 + i, 43), (4 + i, 43), (2 + i + 2, 45), (2 + i, 45)], fill=(228, 180, 40, 255))
+    d.rectangle((2, 43, 37, 45), outline=(34, 34, 36, 255))
+    for y, w in ((48, 30), (51, 22), (54, 26)): d.line((3, y, 3 + w, y), fill=(90, 92, 96, 255))   # textos
+    d.rectangle((30, 47, 37, 53), fill=(200, 40, 36, 255)); d.point((33, 50), fill=(255, 255, 255, 255))   # sello «nuevo»
+    return _ruido(im, 0.035, 1)
+
+
+def contraportada():
+    im = Image.new('RGBA', (40, 56), (226, 222, 210, 255)); d = ImageDraw.Draw(im)
+    d.rectangle((4, 6, 35, 30), fill=(200, 196, 186, 255), outline=(150, 146, 138, 255))   # anuncio
+    d.rectangle((10, 12, 29, 25), fill=(110, 116, 110, 255))
+    for y in range(36, 52, 3): d.line((4, y, 35, y), fill=(150, 146, 138, 255))
+    d.rectangle((26, 50, 36, 54), fill=(30, 30, 32, 255))                     # código de barras
+    for x in range(27, 36, 2): d.line((x, 50, x, 54), fill=(236, 232, 222, 255))
+    return _ruido(im, 0.03, 2)
+
+
+def portada_librito():
+    """Librito «Hágalo usted mismo: Almacenes»: portada crema con franja verde y el dibujo del arcón con su toma."""
+    im = Image.new('RGBA', (32, 44), (232, 220, 190, 255)); d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, 31, 8), fill=(40, 90, 60, 255))
+    d.rectangle((3, 2, 12, 6), fill=(250, 246, 236, 255))
+    d.rectangle((15, 3, 28, 5), fill=(170, 200, 176, 255))
+    # dibujo a línea del arcón (vista 3/4) con la toma
+    tinta = (70, 60, 48, 255)
+    d.polygon([(8, 18), (20, 14), (26, 17), (14, 21)], outline=tinta)
+    d.line((8, 18, 8, 32), fill=tinta); d.line((14, 21, 14, 36), fill=tinta); d.line((26, 17, 26, 31), fill=tinta)
+    d.line((8, 32, 14, 36), fill=tinta); d.line((14, 36, 26, 31), fill=tinta)
+    for k in (25, 29): d.line((14, k, 26, k - 4), fill=(150, 130, 100, 255))
+    d.rectangle((17, 23, 21, 27), outline=(60, 100, 150, 255))                 # la toma en azul
+    d.line((22, 25, 28, 22), fill=(60, 100, 150, 255)); d.point((29, 21), fill=(60, 100, 150, 255))   # flecha de cota
+    for y in (39, 41): d.line((4, y, 27, y), fill=(120, 110, 90, 255))
+    return _ruido(im, 0.03, 3)
+
+
+def revista_bodegas():
+    w, h = 10, 14
+    x0, y0 = 8 - w / 2, 8 - h / 2
+    c = [C((x0 + 0.2, y0 + 0.15, 7.62), (x0 + w - 0.1, y0 + h - 0.15, 8.38), 'papel'),                  # hojas (con orilla)
+         C((x0, y0, 8.38), (x0 + w, y0 + h, 8.5), ('img', portada_revista()), caras=['south']),
+         C((x0, y0, 7.5), (x0 + w, y0 + h, 7.62), ('img', contraportada()), caras=['north'])]
+    c += [C((x0 - 0.12, y0, 7.5), (x0 + 0.3, y0 + h, 8.5), (( 38, 64, 94), 'liso', 0.04))]               # lomo azul
+    for y in (y0 + 3, y0 + h - 3): c.append(C((x0 + 0.05, y - 0.6, 8.5), (x0 + 0.35, y + 0.6, 8.56), 'hierro'))   # grapas
+    for k in range(3): c.append(C((x0 + w - 0.1, y0 + 0.4 + k * 0.2, 7.7 + k * 0.22), (x0 + w + 0.05, y0 + h - 0.4, 7.82 + k * 0.22), 'papel'))
+    return c
+
+
+def librito_almacen():
+    w, h = 8, 11
+    x0, y0 = 8 - w / 2, 8 - h / 2
+    return [C((x0 + 0.15, y0 + 0.15, 7.7), (x0 + w - 0.1, y0 + h - 0.15, 8.3), 'papel'),
+            C((x0, y0, 8.3), (x0 + w, y0 + h, 8.4), ('img', portada_librito()), caras=['south']),
+            C((x0, y0, 7.6), (x0 + w, y0 + h, 7.7), 'papel', caras=['north']),
+            C((x0 - 0.1, y0, 7.6), (x0 + 0.3, y0 + h, 8.4), 'cuero'),
+            C((x0 - 0.15, y0 + 2, 8.0), (x0 + 0.05, y0 + h - 2, 8.1), 'cuerda')]                         # costura del lomo
+
+
+def _fleje(cs, xs, z0, z1, y0, y1, m='acero_filo', w=0.6):
+    """Flejes (bandas delgadas) que abrazan el bulto: por el frente, por arriba y por atrás, en cada x de xs."""
+    for x in xs:
+        cs = cs + [C((x, y0, z0 - 0.15), (x + w, y1, z0), m), C((x, y0, z1), (x + w, y1, z1 + 0.15), m),
+                   C((x, y1, z0 - 0.15), (x + w, y1 + 0.15, z1 + 0.15), m)]
+    return cs
+
+
+def etiqueta(x, y, z):
+    return [C((x, y, z), (x + 2.6, y + 1.8, z + 0.1), 'papel'), C((x + 0.3, y + 1.1, z + 0.1), (x + 2.2, y + 1.3, z + 0.12), 'negro'),
+            C((x - 0.6, y + 1.5, z), (x, y + 1.7, z + 0.08), 'cuerda')]
+
+
+def juego_mediano():
+    """Para pasar del arcón al gabinete: 4 placas de hierro, el marco de varillas desarmado (atado) y una bolsa de remaches."""
+    cs = []
+    for k in range(4): cs.append(C((2, 1 + k * 0.6, 3.5), (14, 1.5 + k * 0.6, 12.5), 'hierro'))              # placas
+    for k in range(6): cs.append(C((2.4, 3.6, 4.5 + k * 1.2), (13.6, 4.5, 5.4 + k * 1.2), 'fierro_negro'))     # varillas
+    cs = _fleje(cs, (5, 10), 3.5, 12.5, 1, 4.5, 'cuerda', 1.0)
+    cs += [C((9, 4.6, 8), (13, 7.4, 11.5), 'cuero'), C((10.3, 7.4, 9.3), (11.7, 8.0, 10.2), 'cuerda')]     # bolsa de remaches
+    cs += etiqueta(3, 4.6, 12.6)
+    return cs
+
+
+def juego_grande():
+    """Para pasar del gabinete al contenedor: láminas acanaladas apiladas, esquineros y barras de cierre, con fleje de acero."""
+    cs = []
+    for k in range(3):
+        y = 1 + k * 1.1
+        cs.append(C((1.5, y, 3), (14.5, y + 0.5, 13), 'acero'))
+        for z in range(4, 13, 2): cs.append(C((1.5, y + 0.5, z), (14.5, y + 0.9, z + 1), 'acero_filo'))
+    cs += [C((2, 4.4, 4), (4.5, 6.9, 6.5), 'acero'), C((2, 4.4, 9.5), (4.5, 6.9, 12), 'acero')]        # esquineros
+    cs += [C((5.5, 4.4, 5), (14, 5.1, 5.7), 'acero_filo'), C((5.5, 4.4, 10.3), (14, 5.1, 11), 'acero_filo')]   # barras
+    cs = _fleje(cs, (4.8, 10.4), 3, 13, 1, 4.4, 'fierro_negro')
+    cs += etiqueta(9, 5.2, 7.5)
+    return cs
+
+
+def juego_industrial():
+    """Para pasar del contenedor a la bóveda: sobre una tarima, el motor con su bobina, la prensa, el manómetro y placas de acero."""
+    cs = [C((1, 0, 2), (15, 0.8, 14), 'madera')]
+    for x in (1, 7.25, 13.5): cs.append(C((x, 0.8, 2), (x + 1.5, 1.8, 14), 'madera_oscura'))
+    cs += [C((1, 1.8, 2), (15, 2.4, 14), 'madera')]
+    for k in range(3): cs.append(C((1.5, 2.4 + k * 0.5, 2.5), (14.5, 2.85 + k * 0.5, 13.5), 'acero'))       # placas
+    cs += [C((2.5, 3.9, 3.5), (8.5, 8.5, 8), 'pintura_motor'), C((3, 3.9, 3), (8, 8, 8.5), 'pintura_motor')]  # motor
+    for k in range(3): cs.append(C((3.4 + k * 1.6, 8.5, 4), (4.4 + k * 1.6, 9.2, 7.5), 'cobre'))
+    cs += [C((9.5, 3.9, 3.5), (14, 5, 8), 'acero'), C((10, 5, 4.5), (11.5, 7.5, 7), 'pintura_motor'), C((12, 5, 4.5), (13.5, 7.5, 7), 'pintura_motor'),
+           C((9.5, 7.5, 3.5), (14, 8.3, 8), 'acero')]                                                      # prensa
+    cs += [C((10, 3.9, 9.5), (13, 6.9, 10.6), 'laton'), C((10.4, 4.3, 10.6), (12.6, 6.5, 10.7), 'blanco')]   # manómetro
+    cs = _fleje(cs, (5.6, 11.4), 2.5, 13.5, 2.4, 3.9, 'fierro_negro')
+    cs += etiqueta(3, 4.5, 13.7)
+    return cs
+
+
+def grupos_5141():
+    return [('Revista y librito', [('revista_almacenes', 'Revista «Bodegas y almacenes»', revista_bodegas(), D_PLANO),
+                                   ('diy_almacenes', 'Hágalo usted mismo: Almacenes', librito_almacen(), D_PLANO)]),
+            ('Juegos de ampliación', [('ampliacion_mediano', 'Juego de ampliación: a gabinete (mediano)', juego_mediano(), D_PIEZA),
+                                      ('ampliacion_grande', 'Juego de ampliación: a contenedor (grande)', juego_grande(), D_PIEZA),
+                                      ('ampliacion_industrial', 'Juego de ampliación: a bóveda (industrial)', juego_industrial(), D_PIEZA)])]
+
+
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'vista':
         sal = sys.argv[2] if len(sys.argv) > 2 else 'almacen3d.html'
@@ -445,6 +610,12 @@ if __name__ == '__main__':
                 'manivela y charola. Botón «Interfaz» = cómo se vería su ventana (se puede usar).')
         n = vista_html(grupos(), sal, 'Almacenamiento propio (propuesta 5.14)', nota)
         con_interfaz(sal)
+        print(n, 'piezas ->', sal)
+    elif len(sys.argv) > 1 and sys.argv[1] == 'vista5141':
+        sal = sys.argv[2] if len(sys.argv) > 2 else 'almacen5141.html'
+        n = vista_html(grupos_5141(), sal, 'Almacenamiento 5.14.1 (propuesta)',
+                       'Propuesta: nada está en el mod. Revista «Bodegas y almacenes» (portada y contraportada), librito DIY y los '
+                       'tres juegos de ampliación (mejoran el contenedor sin vaciarlo). Gira el modelo; «Como en el inventario» = el ícono.')
         print(n, 'piezas ->', sal)
     elif len(sys.argv) > 1 and sys.argv[1] == 'modelos':
         modelos()
