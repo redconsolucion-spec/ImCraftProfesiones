@@ -134,5 +134,16 @@ Fases A (plano) y B (calles, caminos, ríos, lagos, reparto por lote, `CiudadPla
    8. **Maestro y aprendiz:** trabajar cerca de alguien de más nivel en la misma habilidad da XP extra a los dos. (chico)
    9. **Forja con golpes:** minijuego opcional en el yunque, ventana más ancha con más nivel; se apaga en ajustes. (grande)
    10. **Herencia:** cofre de herencia con pocos objetos para el siguiente personaje (descendiente). (chico)
+9e. **Posibilidades independientes, no pendientes (propuestas de Claude, 3-dic; no dependen de lo hecho).** Mi recomendación: 3, 7 y 9 (chicas); la 1 si se quiere ambiente.
+   1. **Radio y tele de emergencia:** avisos, clima de mañana, rumores de zonas seguras; las estaciones se apagan con los días hasta quedar en estática. (medio)
+   2. **Eventos que atraen hordas:** helicóptero que pasa y jala zombies, alarmas de casas/autos, disparos lejanos. (medio)
+   3. **«Así moriste»:** pantalla al morir con días, zombies muertos, km, mejor obra y causa; ranking opcional. (chico)
+   4. **Escenarios de inicio:** Invierno eterno, Cuarentena (sin luz desde el día 1), Brote lento, Ciudad tomada. (medio)
+   5. **Zombies con oficio:** bombero, policía, obrero, corredor; se reconocen por la ropa y pelean distinto. (medio-grande)
+   6. **Perro compañero:** se domestica con comida, ladra si hay zombies, se lastima y hay que cuidarlo. (medio)
+   7. **Marcas en las paredes:** pintura o gis: «limpio», «infectado», «botín», flechas. (chico)
+   8. **Bengalas y señales de humo:** para encontrarse entre jugadores; también llaman zombies. (chico)
+   9. **Niebla y noches cerradas:** días de niebla y noches sin luna; sin linterna no ves. (chico)
+   10. **Escondites de otros supervivientes:** en sótanos, áticos o tras muros falsos, con notas a mano que cuentan su historia y llevan a otro escondite. (medio)
 9c. **Molino: hecho en 5.11.1** (modelo y animación); falta probarlo en el juego. Lo que se hizo: propiedad `moliendo` del bloque; partículas de trocitos de hueso en la junta y en las cuchillas, y polvo cayendo por la canaleta a la charola o la criba (con criba, polvo fino que se cuela); muela de arriba girando con la manivela o la flecha del motor (renderer; el motor 4× más rápido, las muelas labradas 25 %); sonido de piedra rozando. Va junto con meter el molino al mod.
 10. Que el usuario corra `/profesion exportar` (IDs de Saros, Handcrafted, Another Furniture, Macaw's, Chipped y FramedBlocks).
