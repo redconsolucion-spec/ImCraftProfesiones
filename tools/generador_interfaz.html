@@ -1,0 +1,194 @@
+<!-- Maqueta de la ventana del generador armado (propuesta 5.15.2). La inyecta tools/generador3d.py en el visor. -->
+<style>
+#uiVelo{display:none;position:fixed;inset:0;z-index:20;background:#15171bf2;overflow:auto;padding:10px 6px 30px;box-sizing:border-box}
+#uiVelo.on{display:block}
+#gTop{max-width:430px;margin:0 auto 8px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+#gTop button{background:#323842;color:#ddd;border:1px solid #4a525e;border-radius:6px;padding:6px 8px;font-size:12px;cursor:pointer}
+#gTop .der{margin-left:auto}
+#gP{max-width:430px;margin:0 auto;position:relative;box-sizing:border-box;padding:12px 10px 10px;border-radius:7px;
+ background:repeating-linear-gradient(0deg,#5f666f 0 1px,#5a616a 1px 3px),#5c636c;
+ box-shadow:inset 0 2px 0 #8a929c,inset 0 -3px 0 #2f3338,inset 2px 0 0 #7b838d,inset -2px 0 0 #353a40,0 8px 30px #000a;
+ font-family:system-ui,sans-serif;color:#e9e5d8;user-select:none;-webkit-user-select:none}
+#gChapa{margin:0 30px 8px;padding:5px 10px 4px;border-radius:4px;text-align:center;background:linear-gradient(#e3c46e,#b8913c 55%,#9c7a2e);
+ box-shadow:inset 0 1px 0 #f4e3a6,inset 0 -1px 0 #6e5520,0 2px 3px #0007;color:#3a2a0c;font-weight:700;letter-spacing:2px;font-size:13px}
+#gTablero{display:flex;gap:6px;margin-bottom:8px}
+#gLcd{flex:1;background:#1c2a20;border:2px solid #111;border-radius:4px;padding:5px 7px;font:12px/1.45 ui-monospace,monospace;color:#8fe0a0;
+ box-shadow:inset 0 0 8px #000}
+#gLcd .rojo{color:#ff7a66}#gLcd .amb{color:#ffd36a}
+#gBtns{display:flex;flex-direction:column;gap:4px;width:118px}
+#gBtns button{font-size:11px;padding:5px 4px;border-radius:5px;border:1px solid #222;cursor:pointer;color:#fff;font-weight:600}
+#gArr{background:linear-gradient(#4f9a4a,#2f6b2c)}#gParo{background:linear-gradient(#d2412e,#8c2418)}#gDis{background:linear-gradient(#4a5662,#2c343c)}
+#gCarga{display:flex;align-items:center;gap:6px;font-size:11px;color:#d9cfae;margin:0 2px 6px}
+#gCarga input{flex:1}
+#gCont{position:relative;height:216px;background:#2a2e34;border-radius:5px;box-shadow:inset 0 2px 6px #000a;margin-bottom:8px;overflow:hidden}
+#gCont svg{position:absolute;inset:0;width:100%;height:100%}
+.gS{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:4px;background:#2e3238ee;box-sizing:border-box;
+ border:3px solid #c8442e;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.gS.azul{border-color:#3d8fe0}.gS.verde{border-color:#4fb04a}.gS.vacia{border-style:dashed}
+.gS.sel{box-shadow:0 0 0 2px #ffe39a}
+.gS svg{position:static;width:24px;height:24px}
+.gS .vida{position:absolute;left:3px;right:3px;bottom:2px;height:2px;background:#111}.gS .vida i{display:block;height:100%;background:#7cd36a}
+.gS .pasos{position:absolute;top:-7px;right:-6px;font-size:9px;background:#15171b;border-radius:6px;padding:0 3px;color:#cfd3d8}
+.gL{position:absolute;transform:translateX(-50%);font-size:9px;color:#aeb5be;white-space:nowrap;pointer-events:none;text-shadow:0 1px 1px #000}
+#gComb{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:11px;color:#d9cfae}
+#gComb .gS{position:relative;margin:0;flex:none;border-color:#c9a24c}
+#gMed{flex:1;height:10px;background:#1d2024;border-radius:3px;overflow:hidden}#gMed i{display:block;height:100%;background:linear-gradient(90deg,#d8b43a,#4fa04a)}
+#gInvT{font-size:11px;color:#d9cfae;margin:2px 2px 4px}
+#gInv{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;background:#24272c;padding:3px;border-radius:4px}
+#gInv div{aspect-ratio:1;background:#2e3238;border:1px solid #15171a;border-right-color:#4b5159;border-bottom-color:#4b5159;display:flex;align-items:center;
+ justify-content:center;cursor:pointer;position:relative}
+#gInv div.sel{background:#6b5a2c}#gInv svg{width:80%;height:80%}#gInv em{position:absolute;right:2px;bottom:0;font-size:9px;font-style:normal}
+#gInfo{min-height:30px;font-size:11px;color:#e9e5d8;margin-top:6px;background:#3a3f46;border-radius:4px;padding:5px 7px}
+#gLey{display:flex;gap:10px;font-size:10px;color:#cfd3d8;margin:0 2px 6px}#gLey b{display:inline-block;width:9px;height:9px;border:2px solid;border-radius:2px;margin-right:3px;vertical-align:-2px}
+</style>
+<div id="uiVelo">
+ <div id="gTop"><button id="gTodo">Armar todo</button><button id="gVaciar">Vaciar</button><button id="gCerrar" class="der">✕ Volver al 3D</button></div>
+ <div id="gP">
+  <div id="gChapa">GENERADOR</div>
+  <div id="gTablero"><div id="gLcd"></div>
+   <div id="gBtns"><button id="gArr">▶ Arrancar</button><button id="gParo">■ Paro de emergencia</button><button id="gDis">↺ Restablecer disyuntor</button></div></div>
+  <div id="gCarga">Carga pedida <input id="gCargaR" type="range" min="0" max="45" value="12"><b id="gCargaV">12 u/s</b></div>
+  <div id="gLey"><span><b style="border-color:#c8442e"></b>Obligatoria</span><span><b style="border-color:#3d8fe0"></b>Acepta mejora</span><span><b style="border-color:#4fb04a"></b>Al máximo</span></div>
+  <div id="gCont"><svg viewBox="0 0 410 216" preserveAspectRatio="none">
+   <g fill="#353a41" stroke="#8d96a1" stroke-width="1.5" stroke-dasharray="4 3">
+    <rect x="8" y="176" width="394" height="22" rx="2"/><rect x="40" y="198" width="26" height="8"/><rect x="330" y="198" width="26" height="8"/>
+    <rect x="18" y="44" width="76" height="132" rx="2"/>
+    <rect x="98" y="86" width="56" height="84" rx="16"/>
+    <rect x="158" y="22" width="13" height="154"/>
+    <rect x="176" y="64" width="118" height="110" rx="4"/>
+    <circle cx="196" cy="56" r="20"/>
+    <rect x="226" y="14" width="12" height="50"/>
+    <rect x="304" y="28" width="86" height="148" rx="2"/>
+    <rect x="186" y="150" width="70" height="24"/>
+   </g>
+   <g stroke="#6c747e" stroke-width="1" fill="none"><path d="M312 40h70M312 52h70M312 64h70M312 76h70M312 88h70M312 100h70M312 112h70M312 124h70M312 136h70M312 148h70M312 160h70"/>
+    <path d="M106 96v64M114 96v64M122 96v64M130 96v64M138 96v64M146 96v64"/></g>
+  </svg></div>
+  <div id="gComb"><span>Combustible</span><div class="gS" id="gCombS"></div><div id="gMed"><i></i></div><span id="gCombT"></span></div>
+  <div id="gInvT">Tu inventario (toca una pieza y luego su casilla; toca una casilla puesta para quitar lo último)</div>
+  <div id="gInv"></div>
+  <div id="gInfo">Toca una pieza de tu inventario.</div>
+ </div>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+// iconos (dibujos chicos)
+const IC={
+ motor_vr:'<rect x="3" y="8" width="17" height="11" fill="#808488"/><rect x="5" y="5" width="13" height="4" fill="#c4241e"/><rect x="20" y="11" width="2" height="5" fill="#333"/>',
+ motor_diesel:'<rect x="2" y="7" width="20" height="13" fill="#2a2b2e"/><rect x="4" y="4" width="16" height="4" fill="#3e4044"/><g fill="#c6d0dc"><rect x="5" y="2" width="1.5" height="3"/><rect x="9" y="2" width="1.5" height="3"/><rect x="13" y="2" width="1.5" height="3"/><rect x="17" y="2" width="1.5" height="3"/></g>',
+ turbo:'<circle cx="11" cy="12" r="7" fill="#5c6064"/><circle cx="11" cy="12" r="4" fill="#bcc0c4"/><circle cx="11" cy="12" r="1.6" fill="#222"/><rect x="17" y="9" width="5" height="4" fill="#808488"/>',
+ alternador:'<rect x="3" y="5" width="18" height="14" rx="5" fill="#d6621a"/><g fill="#2a2b2e"><rect x="6" y="8" width="1.5" height="8"/><rect x="9" y="8" width="1.5" height="8"/><rect x="12" y="8" width="1.5" height="8"/><rect x="15" y="8" width="1.5" height="8"/></g>',
+ devanado:'<rect x="3" y="5" width="18" height="14" rx="5" fill="#d6621a"/><g fill="#be7046"><rect x="6" y="8" width="1.5" height="8"/><rect x="9" y="8" width="1.5" height="8"/><rect x="12" y="8" width="1.5" height="8"/><rect x="15" y="8" width="1.5" height="8"/></g>',
+ radiador:'<rect x="4" y="2" width="16" height="20" fill="#2a2b2e"/><g stroke="#55585c"><path d="M6 5h12M6 8h12M6 11h12M6 14h12M6 17h12M6 20h12"/></g>',
+ ventilador:'<circle cx="12" cy="12" r="9" fill="#5c6064"/><path d="M12 3v18M3 12h18" stroke="#c6cace" stroke-width="2.5" transform="rotate(30 12 12)"/><circle cx="12" cy="12" r="2" fill="#222"/>',
+ centralita:'<rect x="4" y="2" width="16" height="20" fill="#d6621a"/><rect x="6" y="4" width="12" height="6" fill="#222"/><rect x="7" y="5" width="7" height="3" fill="#58aa6e"/><circle cx="12" cy="15" r="3" fill="#c4241e"/><rect x="8" y="19" width="8" height="2" fill="#2a2b2e"/>',
+ transferencia:'<rect x="5" y="3" width="14" height="18" fill="#808488"/><circle cx="9" cy="7" r="1.6" fill="#4fb04a"/><circle cx="14" cy="7" r="1.6" fill="#e4b428"/><rect x="7" y="11" width="10" height="7" fill="#1c2a20"/>',
+ tanque:'<rect x="2" y="7" width="20" height="10" rx="3" fill="#a8481a"/><rect x="5" y="6" width="2" height="12" fill="#3e3e42"/><rect x="17" y="6" width="2" height="12" fill="#3e3e42"/>',
+ toma:'<rect x="4" y="9" width="10" height="7" fill="#c4a04a"/><rect x="14" y="10.5" width="7" height="4" fill="#1e1e20"/><rect x="6" y="5" width="7" height="3" fill="#c4241e"/>',
+ filtro:'<circle cx="12" cy="12" r="9" fill="#2a2b2e"/><circle cx="12" cy="12" r="3" fill="#c4241e"/>',
+ filtro2:'<circle cx="12" cy="14" r="8" fill="#2a2b2e"/><rect x="7" y="2" width="10" height="6" fill="#b8d4dc"/><circle cx="12" cy="14" r="2.6" fill="#c4241e"/>',
+ silenciador:'<rect x="3" y="8" width="16" height="8" rx="3" fill="#808488"/><rect x="19" y="11" width="3" height="2" fill="#8c522e"/>',
+ silenciador2:'<rect x="2" y="7" width="18" height="10" rx="3" fill="#bcc0c4"/><rect x="10" y="7" width="1" height="10" fill="#5c6064"/><rect x="20" y="11" width="3" height="2" fill="#8c522e"/>',
+ arranque:'<rect x="2" y="9" width="9" height="11" fill="#222428"/><rect x="13" y="9" width="9" height="11" fill="#222428"/><rect x="3" y="7" width="2" height="2" fill="#c4241e"/><rect x="14" y="7" width="2" height="2" fill="#c4241e"/>',
+ carcasa:'<rect x="2" y="4" width="20" height="16" fill="#d6621a"/><g fill="#2e3034"><rect x="4" y="7" width="7" height="1"/><rect x="4" y="9" width="7" height="1"/><rect x="13" y="7" width="7" height="1"/><rect x="13" y="9" width="7" height="1"/></g><rect x="9" y="13" width="1" height="3" fill="#ddd"/>',
+ gasolina:'<rect x="6" y="5" width="12" height="17" rx="1" fill="#b2281f"/><rect x="9" y="2" width="5" height="4" fill="#b2281f"/><rect x="8" y="11" width="8" height="5" fill="#eee"/>',
+ diesel:'<rect x="6" y="5" width="12" height="17" rx="1" fill="#d6aa28"/><rect x="9" y="2" width="5" height="4" fill="#d6aa28"/><rect x="8" y="11" width="8" height="5" fill="#eee"/>',
+ biodiesel:'<rect x="6" y="5" width="12" height="17" rx="1" fill="#46823c"/><rect x="9" y="2" width="5" height="4" fill="#46823c"/><rect x="8" y="11" width="8" height="5" fill="#eee"/>',
+ integrado:'<rect x="3" y="9" width="18" height="8" fill="#a8481a"/><rect x="15" y="6" width="3" height="3" fill="#3e3e42"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24">${IC[k]||''}</svg>`;
+const NOM={motor_vr:'Motor de Vehicle Restored',motor_diesel:'Motor diésel',turbo:'Turbocompresor',alternador:'Alternador',devanado:'Devanado de cobre reforzado',
+ radiador:'Radiador',ventilador:'Ventilador eléctrico',centralita:'Centralita',transferencia:'Transferencia automática',integrado:'Depósito integrado',
+ tanque:'Tanque extra',toma:'Toma para depósito grande',filtro:'Filtro de aire',filtro2:'Filtro de doble etapa',silenciador:'Silenciador',
+ silenciador2:'Silenciador residencial',arranque:'Baterías + motor de arranque',carcasa:'Carcasa insonorizada',
+ gasolina:'Garrafa de gasolina',diesel:'Garrafa de diésel',biodiesel:'Garrafa de biodiésel'};
+// casillas: posición en el contorno (px del svg 410×216), obligatoria, pasos
+const S=[
+ {id:'cen',n:'Centralita',x:56,y:110,req:1,p:['centralita','transferencia']},
+ {id:'alt',n:'Alternador',x:126,y:128,req:1,p:['alternador','devanado']},
+ {id:'mot',n:'Motor',x:248,y:100,req:1,p:['motor_vr','motor_diesel','turbo']},
+ {id:'rad',n:'Refrigeración',x:347,y:102,req:1,p:['radiador','ventilador']},
+ {id:'fil',n:'Filtro de aire',x:196,y:56,req:0,p:['filtro','filtro2']},
+ {id:'esc',n:'Salida de gases',x:268,y:30,req:0,p:['silenciador','silenciador2']},
+ {id:'arr',n:'Puesta en marcha',x:212,y:160,req:0,p:['arranque']},
+ {id:'dep',n:'Depósito',x:120,y:187,req:0,p:['integrado','tanque','toma'],fijo:1},
+ {id:'car',n:'Carcasa',x:382,y:18,req:0,p:['carcasa']}];
+const est={};S.forEach(s=>est[s.id]={lv:s.fijo?1:0,vida:100});
+const INV0=['motor_vr','motor_diesel','turbo','alternador','devanado','radiador','ventilador','centralita','transferencia','tanque','toma',
+ 'filtro','filtro2','silenciador','silenciador2','arranque','carcasa',['gasolina',4],['diesel',3],['biodiesel',3]];
+let inv=[],sel=-1,comb={t:null,l:0},on=false,disy=false,temp=25,horas=0,carga=12;
+function reiniciarInv(){inv=INV0.map(x=>Array.isArray(x)?{k:x[0],c:x[1]}:{k:x,c:1});while(inv.length<27)inv.push(null)}
+function color(s){const e=est[s.id];if(e.lv===0)return s.req?'':' azul vacia';return e.lv<s.p.length?' azul':' verde'}
+function cap(){return est.dep.lv>=3?Infinity:est.dep.lv>=2?40:20}
+function diesel(){return est.mot.lv>=2}
+function potencia(){const m=est.mot.lv;let p=m===0?0:m===1?20:30;if(m>=3)p*=1.25;if(est.alt.lv>=2)p*=1.15;return Math.round(p*10)/10}
+function listo(){return S.every(s=>!s.req||est[s.id].lv>0)}
+function ruido(){let r=100;if(est.esc.lv===1)r-=30;if(est.esc.lv===2)r-=50;if(est.car.lv)r-=30;return Math.max(5,r)}
+function info(t){$('gInfo').innerHTML=t}
+function pintar(){
+ const C=$('gCont');C.querySelectorAll('.gS,.gL').forEach(x=>x.remove());
+ const W=C.clientWidth/410,H=C.clientHeight/216;
+ S.forEach(s=>{const e=est[s.id];const d=document.createElement('div');d.className='gS'+color(s);d.style.left=s.x*W+'px';d.style.top=s.y*H+'px';
+  d.innerHTML=(e.lv?svg(s.p[e.lv-1]):'')+(e.lv?`<span class="vida"><i style="width:${e.vida}%"></i></span>`:'')+`<span class="pasos">${e.lv}/${s.p.length}</span>`;
+  d.title=s.n;d.onclick=()=>casilla(s);C.appendChild(d);
+  const l=document.createElement('div');l.className='gL';l.textContent=s.n;l.style.left=s.x*W+'px';l.style.top=(s.y*H+19)+'px';C.appendChild(l)});
+ const cs=$('gCombS');cs.innerHTML=comb.t?svg(comb.t):'';cs.onclick=()=>combustible();
+ const c=cap();$('gMed').firstElementChild.style.width=(c===Infinity?100:comb.l/c*100)+'%';
+ $('gCombT').textContent=c===Infinity?'del depósito grande':`${comb.l.toFixed(1)} / ${c} L`+(comb.t?'':(diesel()?' (diésel o biodiésel)':' (gasolina)'));
+ const I=$('gInv');I.innerHTML='';inv.forEach((o,i)=>{const d=document.createElement('div');if(i===sel)d.className='sel';
+  if(o){d.innerHTML=svg(o.k)+(o.c>1?`<em>${o.c}</em>`:'');d.title=NOM[o.k];d.onclick=()=>{sel=sel===i?-1:i;info(sel<0?'Toca una pieza de tu inventario.':'<b>'+NOM[o.k]+'</b>: ahora toca su casilla'+(o.k in {gasolina:1,diesel:1,biodiesel:1}?' (la de combustible).':'.'));pintar()}}
+  I.appendChild(d)});
+ lcd()}
+function lcd(){const p=potencia();const falta=S.filter(s=>s.req&&!est[s.id].lv).map(s=>s.n);
+ let l=[];l.push(on?(disy?'<span class="amb">EN MARCHA · DISYUNTOR ABIERTO</span>':'EN MARCHA'):'<span class="rojo">APAGADO</span>');
+ l.push(`Potencia: ${on&&!disy?Math.min(p,carga):0} / ${p} u/s · pedida ${carga}`);
+ l.push(`Temp.: <span class="${temp>95?'rojo':temp>80?'amb':''}">${Math.round(temp)} °C</span> · Horas: ${horas.toFixed(1)}`);
+ l.push(`Ruido: ${ruido()} % (zombies a ${Math.round(ruido()*0.48)} bloques)`);
+ if(falta.length)l.push('<span class="rojo">Falta: '+falta.join(', ')+'</span>');
+ $('gLcd').innerHTML=l.join('<br>')}
+function sacarInv(i){const o=inv[i];o.c--;if(!o.c)inv[i]=null;sel=-1}
+function darInv(k){const j=inv.findIndex(o=>o&&o.k===k&&o.c<64&&k in {gasolina:1,diesel:1,biodiesel:1});if(j>=0){inv[j].c++;return}
+ const v=inv.findIndex(o=>!o);if(v>=0)inv[v]={k,c:1}}
+function casilla(s){const e=est[s.id];
+ if(sel<0){if(e.lv>(s.fijo?1:0)){if(on&&s.req){info('Apágalo antes de quitar piezas obligatorias.');return}
+   const k=s.p[e.lv-1];e.lv--;if(k==='motor_diesel'){e.lv=0;darInv('motor_diesel');darInv('motor_vr');info('Quitaste el motor diésel (y el de Vehicle Restored regresó también).')}
+   else{darInv(k);info('Quitaste: '+NOM[k])}
+   if(s.id==='mot'&&comb.t){const ok=diesel()?comb.t!=='gasolina':comb.t==='gasolina';if(!ok){comb={t:null,l:0};info('Se vació el depósito: el combustible no sirve para este motor.')}}
+   if(s.req&&!e.lv)on=false;pintar()}else info(`<b>${s.n}</b>: `+(s.req?'obligatoria, sin ella no arranca. ':'opcional. ')+'Lleva: '+s.p.filter(k=>k!=='integrado').map(k=>NOM[k]).join(' → '));return}
+ const o=inv[sel];const sig=s.p[e.lv];
+ if(o.k!==sig){info(e.lv>=s.p.length?`<b>${s.n}</b> ya está al máximo.`:`En <b>${s.n}</b> va ahora: ${NOM[sig]}.`);return}
+ if(sig==='motor_diesel'){darInv('motor_vr');if(comb.t==='gasolina'){comb={t:null,l:0}}info('Pusiste el <b>motor diésel</b>: el de Vehicle Restored regresó a tu inventario. Ahora quema diésel o biodiésel.')}
+ else info('Pusiste: <b>'+NOM[sig]+'</b>'+(e.lv+1<s.p.length?' (todavía acepta mejora: azul)':' (al máximo: verde)'));
+ e.lv++;e.vida=100;sacarInv(inv.indexOf(o));pintar()}
+function combustible(){if(sel<0){info('Toca una garrafa y luego esta casilla para llenar.');return}
+ const o=inv[sel];if(!(o.k in {gasolina:1,diesel:1,biodiesel:1})){info('Aquí solo va combustible.');return}
+ if(!est.mot.lv){info('Primero ponle motor: según el motor es el combustible.');return}
+ const ok=diesel()?o.k!=='gasolina':o.k==='gasolina';if(!ok){info(diesel()?'El motor diésel no quema gasolina.':'El motor de Vehicle Restored es de gasolina.');return}
+ if(cap()===Infinity){info('Tiene la toma: jala del depósito grande, no hace falta llenarlo.');return}
+ if(comb.t&&comb.t!==o.k&&o.k!=='gasolina'&&comb.t!=='gasolina'){}
+ comb.t=o.k;comb.l=Math.min(cap(),comb.l+20);sacarInv(sel);info('Llenaste con '+NOM[o.k]+' (20 L).');pintar()}
+$('gArr').onclick=()=>{if(on){info('Ya está en marcha.');return}if(!listo()){info('No arranca: faltan piezas obligatorias (casillas rojas).');return}
+ if(cap()!==Infinity&&comb.l<=0){info('No tiene combustible.');return}if(disy){info('Restablece el disyuntor primero.')}
+ if(!est.arr.lv&&Math.random()<0.35){info('Jalaste la cuerda… no prendió. Inténtalo otra vez (con baterías y marcha arranca siempre).');return}
+ on=true;info(est.arr.lv?'Arrancó con la marcha eléctrica.':'¡Jalaste la cuerda y arrancó!');pintar()};
+$('gParo').onclick=()=>{on=false;info('Paro de emergencia: se apagó.');pintar()};
+$('gDis').onclick=()=>{if(!disy){info('El disyuntor está bien.');return}if(carga>potencia()){info('Volvería a saltar: baja la carga pedida.');return}disy=false;info('Restableciste el disyuntor.');pintar()};
+$('gCargaR').oninput=e=>{carga=+e.target.value;$('gCargaV').textContent=carga+' u/s';lcd()};
+$('gTodo').onclick=()=>{S.forEach(s=>{est[s.id].lv=s.p.length;est[s.id].vida=100});reiniciarInv();inv=inv.map(o=>o&&o.k in {gasolina:1,diesel:1,biodiesel:1}?o:null);comb={t:'diesel',l:0};info('Todo al máximo (verde). Con la toma jala del depósito grande.');pintar()};
+$('gVaciar').onclick=()=>{S.forEach(s=>est[s.id]={lv:s.fijo?1:0,vida:100});reiniciarInv();comb={t:null,l:0};on=false;disy=false;temp=25;horas=0;info('Bastidor vacío: las casillas rojas son las obligatorias.');pintar()};
+$('gCerrar').onclick=()=>$('uiVelo').classList.remove('on');
+$('bui').onclick=()=>{$('uiVelo').classList.add('on');$('uiVelo').scrollTop=0;setTimeout(pintar,0)};
+// simulación: 1 s = 1 min de motor
+setInterval(()=>{if(!$('uiVelo').classList.contains('on'))return;
+ const p=potencia();let meta=25;
+ if(on){if(cap()!==Infinity){const g=(diesel()?0.06:0.09)*(est.mot.lv>=3?1.15:1)*(0.3+Math.min(carga,p)/Math.max(1,p));comb.l=Math.max(0,comb.l-g);if(comb.l<=0){on=false;info('Se acabó el combustible: se apagó.')}}
+  if(carga>p&&!disy){disy=true;info('¡Saltó el disyuntor! Pediste más de lo que da. Baja la carga y restablécelo.')}
+  meta=70+(disy?0:Math.min(carga,p)/Math.max(1,p))*(est.rad.lv>=2?22:38);horas+=1/60;
+  S.forEach(s=>{const e=est[s.id];if(e.lv&&!s.fijo)e.vida=Math.max(0,e.vida-(s.id==='mot'&&!est.fil.lv?0.25:s.id==='mot'&&est.fil.lv===1?0.12:0.05))})}
+ temp+=(meta-temp)*0.15;if(on&&temp>104){on=false;info('Se sobrecalentó y se apagó. El ventilador eléctrico ayuda con cargas altas.')}
+ pintar()},1000);
+window.addEventListener('resize',()=>$('uiVelo').classList.contains('on')&&pintar());
+reiniciarInv();
+if(location.hash==='#interfaz'){$('uiVelo').classList.add('on');setTimeout(pintar,0)}
+})();
+</script>
