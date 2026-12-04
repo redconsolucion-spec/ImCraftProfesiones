@@ -182,6 +182,17 @@ def pintar(mat, w, h, largo_horizontal, rng):
                 k = (s + t) % paso
                 f = (1.12 if k == 0 else 0.86 if k == paso - 1 else 1) * ruido[t][s]
                 put(s, t, _c(base, f))
+    elif tipo == 'camuflaje':   # 5.13: manchas de 3 tonos sobre la base, con trama de tela
+        tonos = [_c(base, 0.72), _c((126, 112, 72), 1), _c((52, 50, 38), 1)]
+        mapa = [[base] * L for _ in range(T)]
+        for _ in range(max(3, L * T // 18)):
+            cx, cy, r, col = rng.random() * L, rng.random() * T, 1.5 + rng.random() * 2.5, rng.choice(tonos)
+            for t in range(T):
+                for s in range(L):
+                    if ((s - cx) / (r * 1.6)) ** 2 + ((t - cy) / r) ** 2 < 1: mapa[t][s] = col
+        for t in range(T):
+            for s in range(L):
+                put(s, t, _c(mapa[t][s], ruido[t][s] * (0.93 if (s + t) % 4 == 0 else 1)))
     elif tipo == 'vidrio':
         for t in range(T):
             for s in range(L):
