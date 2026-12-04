@@ -22,7 +22,7 @@ import net.minecraftforge.common.ForgeHooks;
  * Horno de la fragua: 3 espacios de metal, combustible, molde, pieza (salida), 3 mejoras y atizador.
  * Las posiciones coinciden con la textura de client/mesa/FraguaScreen.
  */
-public class FraguaMenu extends AbstractContainerMenu {
+public class FraguaMenu extends AbstractContainerMenu implements com.imcraft.profesiones.almacen.PanelRed.ConRed {
 
     public static final int ANCHO = 268, ALTO = 232;
     public static final int INV_X = 50, INV_Y = 150;
@@ -32,6 +32,8 @@ public class FraguaMenu extends AbstractContainerMenu {
     public final BlockPos pos;
     public final ContainerData datos;
     private final ContainerLevelAccess acceso;
+    /** 5.18: panel de la red de tubos (fragua conectada). */
+    private final com.imcraft.profesiones.almacen.PanelRed panel;
 
     public FraguaMenu(int id, Inventory inv, MesaBlockEntity be) {
         this(id, inv, be.getBlockPos(), ContainerLevelAccess.create(inv.player.level(), be.getBlockPos()), be.horno, be.extras, be.datos);
@@ -42,6 +44,7 @@ public class FraguaMenu extends AbstractContainerMenu {
         this.pos = pos;
         this.acceso = acceso;
         this.datos = datos;
+        this.panel = new com.imcraft.profesiones.almacen.PanelRed(pos);
         for (int i = 0; i < 3; i++) {
             addSlot(new Slot(horno, i, 22 + i * 20, 46) {
                 @Override
@@ -141,5 +144,23 @@ public class FraguaMenu extends AbstractContainerMenu {
 
     public String metal() {
         return MesaBlockEntity.metalDe(datos.get(6));
+    }
+
+    // ------------------------------------------------------------------ 5.18: fragua conectada a la red
+
+    @Override
+    public com.imcraft.profesiones.almacen.PanelRed panelRed() {
+        return panel;
+    }
+
+    @Override
+    public int ventana() {
+        return containerId;
+    }
+
+    /** Shift + clic en el panel: metal y fundente a los crisoles, combustible a su espacio, molde al suyo. */
+    @Override
+    public void aDestino(ItemStack st) {
+        moveItemStackTo(st, METAL, MOLDE + 1, false);
     }
 }

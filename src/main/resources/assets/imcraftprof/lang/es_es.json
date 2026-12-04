@@ -664,5 +664,10 @@
  "block.imcraftprof.compresor_aire": "Compresor de aire",
  "item.imcraftprof.fuelle_pedal": "Fuelle de pedal",
  "block.imcraftprof.fuelle_pedal": "Fuelle de pedal",
- "item.imcraftprof.juntas_tubo": "Juntas para tubo"
+ "item.imcraftprof.juntas_tubo": "Juntas para tubo",
+ "item.imcraftprof.terminal_red": "Terminal de red",
+ "block.imcraftprof.terminal_red": "Terminal de red",
+ "item.imcraftprof.succionador": "Succionador",
+ "block.imcraftprof.succionador": "Succionador",
+ "item.imcraftprof.terminal_mano": "Terminal de mano"
 }

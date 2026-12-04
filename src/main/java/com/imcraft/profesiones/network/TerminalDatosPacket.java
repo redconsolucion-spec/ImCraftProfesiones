@@ -26,9 +26,12 @@ public final class TerminalDatosPacket {
     /** 0 sin cámara, 1 encendida, 2 sin luz. */
     public final byte camara;
     public final List<TerminalMenu.Entrada> lista, frio;
+    /** 5.16.1: aviso de la red. */
+    public final String aviso;
 
     private TerminalDatosPacket(int ventana, double usados, float estado, boolean ratas, List<TerminalMenu.Entrada> lista,
-                                double usadosFrio, long capacidad, long capFrio, byte camara, List<TerminalMenu.Entrada> frio) {
+                                double usadosFrio, long capacidad, long capFrio, byte camara, List<TerminalMenu.Entrada> frio, String aviso) {
+        this.aviso = aviso;
         this.ventana = ventana;
         this.usados = usados;
         this.estado = estado;
@@ -53,13 +56,33 @@ public final class TerminalDatosPacket {
                 1, Long.MAX_VALUE / 2));   // 5.14.4: la rata se asoma (la más reciente)
         byte cam = (byte) (!be.camara() ? 0 : be.encendida() ? 1 : 2);
         return new TerminalDatosPacket(ventana, be.usados(), (float) be.estadoActual(), be.ratas() > 0, l,
-                be.usadosFrio(), be.capacidad(), be.capFrio(), cam, lista(be.frio(), 0));
+                be.usadosFrio(), be.capacidad(), be.capFrio(), cam, lista(be.frio(), 0), "");
+    }
+
+    /** 5.16.1: lo de toda la red (terminal de red y terminal de mano). */
+    public static TerminalDatosPacket deRed(int ventana, net.minecraft.world.level.Level l, com.imcraft.profesiones.almacen.RedTubos.Red r, String aviso) {
+        double usados = 0, usadosFrio = 0, estado = 100;
+        long cap = 0, capFrio = 0;
+        boolean ratas = false, camara = false, luz = false;
+        for (AlmacenBlockEntity be : r.utiles(l)) {
+            usados += be.usados();
+            usadosFrio += be.usadosFrio();
+            cap += be.capacidad();
+            capFrio += be.capFrio();
+            estado = Math.min(estado, be.estadoActual());
+            ratas |= be.ratas() > 0;
+            camara |= be.camara();
+            luz |= be.camara() && be.encendida();
+        }
+        byte cam = (byte) (!camara ? 0 : luz ? 1 : 2);
+        return new TerminalDatosPacket(ventana, usados, (float) estado, ratas, com.imcraft.profesiones.almacen.RedTubos.lista(l, r, false),
+                usadosFrio, cap, capFrio, cam, com.imcraft.profesiones.almacen.RedTubos.lista(l, r, true), aviso);
     }
 
     private static List<TerminalMenu.Entrada> leer(FriendlyByteBuf buf) {
         int n = buf.readVarInt();
         List<TerminalMenu.Entrada> l = new ArrayList<>(n);
-        for (int i = 0; i < n; i++) l.add(new TerminalMenu.Entrada(buf.readItem(), buf.readVarLong(), buf.readVarLong()));
+        for (int i = 0; i < n; i++) l.add(new TerminalMenu.Entrada(buf.readItem(), buf.readVarLong(), buf.readVarLong(), buf.readUtf()));
         return l;
     }
 
@@ -69,6 +92,7 @@ public final class TerminalDatosPacket {
             buf.writeItem(e.st());
             buf.writeVarLong(e.n());
             buf.writeVarLong(e.orden());
+            buf.writeUtf(e.donde());
         }
     }
 
@@ -83,6 +107,7 @@ public final class TerminalDatosPacket {
         this.capFrio = buf.readVarLong();
         this.camara = buf.readByte();
         this.frio = leer(buf);
+        this.aviso = buf.readUtf();
     }
 
     public void encode(FriendlyByteBuf buf) {
@@ -96,6 +121,7 @@ public final class TerminalDatosPacket {
         buf.writeVarLong(capFrio);
         buf.writeByte(camara);
         escribir(buf, frio);
+        buf.writeUtf(aviso);
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {

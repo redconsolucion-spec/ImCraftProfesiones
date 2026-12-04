@@ -504,6 +504,22 @@ public class AlmacenBlockEntity extends BlockEntity {
             } else if (sinComer >= 4 && !agujero) muertas(ratas);   // atrapadas sin comida
             if (ratas > 0 && r.nextDouble() < 0.35) Ratas.chillido(level, worldPosition, false);
         }
+        // 5.16.3: por los tubos se pasan a otro contenedor de la red (cualquiera, también de metal)
+        if (ratas > 0 && a.ratas_por_tubos > 0 && level instanceof net.minecraft.server.level.ServerLevel sl && RedTubos.conectado(level, worldPosition)
+                && r.nextDouble() < tirada(a.ratas_por_tubos, dias)) {
+            RedTubos.Red red = RedTubos.de(sl, worldPosition);
+            List<BlockPos> otros = new ArrayList<>(red.contenedores);
+            otros.remove(worldPosition);
+            if (!otros.isEmpty() && level.getBlockEntity(otros.get(r.nextInt(otros.size()))) instanceof AlmacenBlockEntity o
+                    && o.ratas < Math.max(1, a.ratas_max) && o.veneno == 0) {
+                ratas--;
+                o.ratas++;
+                o.sinComer = 0;
+                o.estado();
+                o.cambio();
+                Ratas.chillido(level, o.worldPosition, false);
+            }
+        }
         if (ratas == 0) parto = 0;
         if (antes != ratas) cambio();
         setChanged();
@@ -843,6 +859,17 @@ public class AlmacenBlockEntity extends BlockEntity {
         @Override
         public @NotNull ItemStack insertItem(int slot, @NotNull ItemStack st, boolean simulate) {
             if (st.isEmpty() || atorado()) return st;
+            // 5.16.2: tolva conectada: lo que entra a un contenedor de una red con luz se reparte por la red
+            if (!simulate && level instanceof net.minecraft.server.level.ServerLevel sl && RedTubos.conectado(level, worldPosition)) {
+                RedTubos.Red r = RedTubos.de(sl, worldPosition);
+                if (r.luz && r.alAlcance(worldPosition)) {
+                    RedTubos.Metido m = RedTubos.meter(sl, r, st, st.getCount(), null);
+                    if (m.n() > 0) {
+                        if (m.a() != null && !m.a().equals(worldPosition)) RedTubos.viaje(sl, r, worldPosition, m.a(), st);
+                        return m.n() >= st.getCount() ? ItemStack.EMPTY : st.copyWithCount((int) (st.getCount() - m.n()));
+                    }
+                }
+            }
             long k = meter(st, st.getCount(), simulate);
             if (k <= 0) return st;
             return k >= st.getCount() ? ItemStack.EMPTY : st.copyWithCount((int) (st.getCount() - k));

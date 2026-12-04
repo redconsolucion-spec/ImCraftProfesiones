@@ -13,7 +13,10 @@ MATERIALES.update({
     'vidrio_tubo': ((206, 232, 238), 'vidrio', 0.03), 'esmerilado': ((226, 232, 234), 'esmerilado', 0.05),
     'rojo_comp': ((176, 34, 30), 'metal', 0.05), 'rojo_comp_osc': ((128, 24, 22), 'metal', 0.05),
     'motor_azul': ((52, 78, 120), 'metal', 0.05), 'aluminio': ((196, 200, 204), 'metal', 0.04),
-    'empaque': ((40, 40, 42), 'piedra', 0.06), 'gris_caja': ((112, 118, 124), 'liso', 0.05),
+    'empaque': ((40, 40, 42), 'piedra', 0.06),
+    'vidrio_sucio1': ((170, 160, 128), 'vidrio', 0.08), 'vidrio_sucio2': ((112, 98, 72), 'esmerilado', 0.10),
+    'esm_sucio1': ((196, 188, 164), 'esmerilado', 0.08), 'esm_sucio2': ((118, 104, 78), 'esmerilado', 0.10),
+    'pantalla': ((34, 52, 44), 'liso', 0.04), 'led_verde': ((90, 230, 110), 'liso', 0.03), 'tela_moch': ((70, 84, 58), 'cuero', 0.08), 'gris_caja': ((112, 118, 124), 'liso', 0.05),
 })
 D_BLOQUE = {'gui': {'rotation': [30, 225, 0], 'translation': [0, 0, 0], 'scale': [0.625, 0.625, 0.625]},
             'ground': {'rotation': [0, 0, 0], 'translation': [0, 3, 0], 'scale': [0.25, 0.25, 0.25]},
@@ -33,10 +36,18 @@ TUBOS = {'metal': ('galvanizado', 'galv_oscuro', 'fierro_negro'), 'vidrio': ('vi
 LADOS = ('east', 'west', 'up', 'down')
 
 
-def brazo(t):
+SUCIOS = {'vidrio': ('vidrio_sucio1', 'vidrio_sucio2'), 'esmerilado': ('esm_sucio1', 'esm_sucio2')}
+
+
+def _cuerpo(t, sucio=0):
+    return TUBOS[t][0] if sucio == 0 else SUCIOS[t][sucio - 1]
+
+
+def brazo(t, sucio=0):
     """Tramo hacia el norte (z 0..5): cuerpo sin tapas (se une con el vecino y con el centro) y brida con empaque y tornillos
     en la punta (se junta con la brida del tubo de al lado)."""
-    cuerpo, brida, torn = TUBOS[t]
+    _, brida, torn = TUBOS[t]
+    cuerpo = _cuerpo(t, sucio)
     cs = [C((5, 5, 1.4), (11, 11, 5), cuerpo, caras=list(LADOS)),
           C((4.3, 4.3, 0), (11.7, 11.7, 1.0), brida, caras=['south', 'east', 'west', 'up', 'down']),
           C((4.6, 4.6, 1.0), (11.4, 11.4, 1.4), 'empaque', caras=['south', 'east', 'west', 'up', 'down'])]
@@ -47,9 +58,9 @@ def brazo(t):
     return cs
 
 
-def tapa(t):
+def tapa(t, sucio=0):
     """La cara norte del centro (5..11) cuando no hay tubo de ese lado."""
-    cuerpo = TUBOS[t][0]
+    cuerpo = _cuerpo(t, sucio)
     return [C((5, 5, 5), (11, 11, 5), cuerpo, caras=['north'])]
 
 
@@ -130,9 +141,65 @@ def juntas():
     return cs
 
 
+def terminal_red():
+    """Pupitre de estación neumática: gabinete de acero con remaches, cubierta inclinada con chapa de latón, ventanilla
+    con contador de rodillos, manómetro, manivela, buzón de llegada (tubo vertical con compuerta de latón) atrás."""
+    cs = [C((2, 0, 4), (14, 9, 14), 'acero'), C((1.6, 0, 3.6), (14.4, 0.8, 14.4), 'fierro_negro'),
+          C((2.6, 1.2, 3.8), (13.4, 8.0, 4.0), 'galv_oscuro')]                                                         # gabinete y puerta
+    for x, y in ((3.0, 1.6), (12.6, 1.6), (3.0, 7.2), (12.6, 7.2)): cs.append(C((x, y, 3.7), (x + 0.5, y + 0.5, 3.8), 'clavo'))
+    cs += [C((9.8, 4.0, 3.6), (10.6, 5.2, 3.8), 'laton')]                                                             # manija
+    tapa = [C((1.6, 8.6, 2.0), (14.4, 9.8, 12.0), 'acero'), C((3.0, 9.8, 3.0), (13.0, 10.2, 6.0), 'laton'),
+            C((3.6, 9.8, 6.6), (12.4, 10.0, 10.6), 'vidrio'), C((4.2, 9.6, 7.2), (11.8, 9.9, 10.0), 'blanco')]
+    for k in range(6): tapa.append(C((4.6 + k * 1.2, 9.85, 7.6), (5.4 + k * 1.2, 9.95, 9.6), 'negro'))                   # rodillos
+    cs += [dict(c, r=('x', -22.5, (8, 9, 12))) for c in tapa]
+    cs += [C((14.4, 7.0, 6.0), (15.0, 8.0, 7.0), 'acero'), C((15.0, 4.0, 6.2), (15.6, 8.0, 6.8), 'acero'),
+           C((15.0, 3.4, 6.0), (16.0, 4.2, 7.0), 'madera_oscura')]                                                    # manivela
+    cs += [C((5.6, 9.0, 12.2), (10.4, 16.0, 15.8), 'laton'), C((6.2, 9.0, 11.8), (9.8, 15.4, 12.2), 'vidrio'),
+           C((5.2, 15.4, 11.8), (10.8, 16.0, 16.0), 'laton'), C((7.4, 12.0, 11.7), (8.6, 12.6, 11.8), 'fierro_negro')]   # buzón
+    cs += [C((1.0, 6.0, 9.0), (2.0, 8.4, 11.4), 'laton'), C((0.9, 6.3, 9.3), (1.0, 8.1, 11.1), 'blanco'),
+           C((0.8, 7.1, 10.1), (0.9, 7.4, 10.6), 'rojo')]                                                             # manómetro al costado
+    cs += [C((7, 4, 14), (9, 6, 16), 'laton')]                                                                         # toma de tubo
+    return cs
+
+
+def succionador():
+    """Succionador: caja de acero con rejilla, motor atrás, embudo de boca al norte con faldón de hule, toma de tubo
+    arriba y casilla con correas para una mochila."""
+    cs = [C((3, 3, 4), (13, 13, 13), 'acero'), C((2.6, 2.6, 6.0), (13.4, 13.4, 6.6), 'fierro_negro'),
+          C((2.6, 2.6, 10.4), (13.4, 13.4, 11.0), 'fierro_negro')]
+    for k in range(4): cs.append(C((13.0, 5.0 + k * 1.6, 6.8), (13.2, 5.8 + k * 1.6, 10.2), 'negro'))                     # rejilla
+    cs += [C((4.6, 4.6, 13.0), (11.4, 11.4, 15.6), 'motor_azul'), C((5.6, 5.6, 15.6), (10.4, 10.4, 16.0), 'fierro_negro')]
+    cs += [C((2.0, 2.0, 2.4), (14.0, 14.0, 4.0), 'galvanizado'), C((1.0, 1.0, 0.6), (15.0, 15.0, 2.4), 'galvanizado', caras=['north', 'south', 'east', 'west', 'up', 'down']),
+           C((1.2, 1.2, 0.0), (14.8, 14.8, 0.6), 'hule'), C((3.0, 3.0, 0.55), (13.0, 13.0, 0.6), 'negro')]               # embudo y boca
+    cs += [C((6.4, 13.0, 7.0), (9.6, 16.0, 10.2), 'laton'), C((6.0, 15.2, 6.6), (10.0, 16.0, 10.6), 'laton')]              # toma arriba
+    cs += [C((3.6, 12.4, 11.2), (5.0, 13.4, 12.4), 'led_verde')]
+    return cs
+
+
+def succionador_mochila():
+    """La mochila puesta en la casilla (al costado oeste) con sus correas."""
+    return [C((0.2, 4.0, 5.0), (3.0, 12.0, 11.0), 'tela_moch'), C((0.0, 9.0, 5.4), (0.4, 11.4, 10.6), 'tela_moch'),
+            C((0.6, 4.6, 6.0), (3.2, 5.2, 6.6), 'cuero_oscuro'), C((0.6, 4.6, 9.4), (3.2, 5.2, 10.0), 'cuero_oscuro'),
+            C((0.6, 10.8, 6.0), (3.2, 11.4, 6.6), 'cuero_oscuro'), C((0.6, 10.8, 9.4), (3.2, 11.4, 10.0), 'cuero_oscuro'),
+            C((-0.1, 6.0, 7.4), (0.2, 8.0, 8.6), 'laton')]
+
+
+def terminal_mano():
+    """Terminal de mano: carcasa con agarre de hule, ventanilla con rodillos, botones, antena de bobina y pila."""
+    cs = [C((5, 1, 7), (11, 13, 9.4), 'galv_oscuro'), C((5.2, 1, 9.4), (10.8, 6, 9.8), 'hule'),
+          C((5.8, 8.2, 6.8), (10.2, 12.0, 7.0), 'pantalla'), C((6.2, 9.4, 6.7), (9.8, 10.8, 6.8), 'blanco')]
+    for k in range(4): cs.append(C((6.5 + k * 0.85, 9.6, 6.65), (7.1 + k * 0.85, 10.6, 6.7), 'negro'))
+    for r in range(2):
+        for c in range(3): cs.append(C((6.0 + c * 1.4, 4.6 + r * 1.6, 6.7), (7.0 + c * 1.4, 5.6 + r * 1.6, 7.0), 'laton'))
+    cs += [C((9.6, 13, 7.8), (10.4, 16, 8.6), 'cobre'), C((9.4, 15.6, 7.6), (10.6, 16.2, 8.8), 'rojo'),
+           C((5.6, 12.0, 6.9), (6.4, 12.8, 7.0), 'led_verde')]
+    return cs
+
+
 NOMBRES = {'tubo_metal': ('Tubo de metal', 'Metal tube'), 'tubo_vidrio': ('Tubo de vidrio', 'Glass tube'),
            'tubo_esmerilado': ('Tubo de vidrio esmerilado', 'Frosted glass tube'),
-           'compresor_aire': ('Compresor de aire', 'Air compressor'), 'fuelle_pedal': ('Fuelle de pedal', 'Foot bellows')}
+           'compresor_aire': ('Compresor de aire', 'Air compressor'), 'fuelle_pedal': ('Fuelle de pedal', 'Foot bellows'),
+           'terminal_red': ('Terminal de red', 'Network terminal'), 'succionador': ('Succionador', 'Vacuum intake')}
 
 
 def _j(ruta, d):
@@ -152,15 +219,36 @@ def mod():
         escribir_modelo(f'tubo/{t}_tapa', tapa(t), None, 'tub3d', carpeta_modelo='block', translucido=tr)
         escribir_modelo('tubo_' + t, tubo_objeto(t), D_BLOQUE, 'tub3d', translucido=tr)
         partes = []
-        for cara, r in ROT.items():
-            partes.append({'when': {cara: 'true'}, 'apply': dict({'model': f'{P}block/tubo/{t}_brazo'}, **r)})
-            partes.append({'when': {cara: 'false'}, 'apply': dict({'model': f'{P}block/tubo/{t}_tapa'}, **r)})
+        niveles = (0, 1, 2) if tr else (None,)
+        for sc in niveles:
+            suf = '' if not sc else f'_s{sc}'
+            if sc: 
+                escribir_modelo(f'tubo/{t}_brazo{suf}', brazo(t, sc), None, 'tub3d', carpeta_modelo='block', translucido=True)
+                escribir_modelo(f'tubo/{t}_tapa{suf}', tapa(t, sc), None, 'tub3d', carpeta_modelo='block', translucido=True)
+            for cara, r in ROT.items():
+                w1, w0 = {cara: 'true'}, {cara: 'false'}
+                if sc is not None: w1['sucio'] = w0['sucio'] = str(sc)
+                partes.append({'when': w1, 'apply': dict({'model': f'{P}block/tubo/{t}_brazo{suf}'}, **r)})
+                partes.append({'when': w0, 'apply': dict({'model': f'{P}block/tubo/{t}_tapa{suf}'}, **r)})
         _j(os.path.join(A, 'blockstates', 'tubo_' + t + '.json'), {'multipart': partes})
     escribir_modelo('tubo/compresor_aire', compresor(), None, 'tub3d', carpeta_modelo='block')
     escribir_modelo('tubo/fuelle_pedal', fuelle(), None, 'tub3d', carpeta_modelo='block')
     escribir_modelo('compresor_aire', compresor(), D_BLOQUE, 'tub3d')
     escribir_modelo('fuelle_pedal', fuelle(), D_BLOQUE, 'tub3d')
     escribir_modelo('juntas_tubo', juntas(), D_OBJ, 'tub3d')
+    escribir_modelo('tubo/terminal_red', terminal_red(), None, 'tub3d', carpeta_modelo='block')
+    escribir_modelo('terminal_red', terminal_red(), D_BLOQUE, 'tub3d')
+    escribir_modelo('tubo/succionador', succionador(), None, 'tub3d', carpeta_modelo='block')
+    escribir_modelo('tubo/succionador_mochila', succionador_mochila(), None, 'tub3d', carpeta_modelo='block')
+    escribir_modelo('succionador', succionador(), D_BLOQUE, 'tub3d')
+    escribir_modelo('terminal_mano', terminal_mano(), D_OBJ, 'tub3d')
+    _j(os.path.join(A, 'blockstates', 'terminal_red.json'), {'variants': {f'facing={fc}': {'model': f'{P}block/tubo/terminal_red', 'y': rot}
+        for fc, rot in (('north', 0), ('east', 90), ('south', 180), ('west', 270))}})
+    partes = []
+    for fc, r in ROT.items():
+        partes.append({'when': {'facing': fc}, 'apply': dict({'model': f'{P}block/tubo/succionador'}, **r)})
+        partes.append({'when': {'facing': fc, 'mochila': 'true'}, 'apply': dict({'model': f'{P}block/tubo/succionador_mochila'}, **r)})
+    _j(os.path.join(A, 'blockstates', 'succionador.json'), {'multipart': partes})
     for bid in ('compresor_aire', 'fuelle_pedal'):
         vs = {}
         for fc, rot in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
@@ -179,6 +267,12 @@ def mod():
            'tubo_esmerilado': ([it('tubo_vidrio', 4), it('minecraft:sand')], 4),
            'compresor_aire': ([it('vehicle_restored:servo_motor'), pz('placa', 'acero', 4), pz('tubo', 'acero'), it('manometro'),
                                it('alambre_cobre', 4), it('resortes'), it('juntas_tubo', 2)], 1),
+           'terminal_red': ([pz('placa', 'hierro', 4), it('minecraft:glass_pane'), it('contador_rodillos'), it('fichero'), it('manometro'),
+                             it('juntas_tubo', 2), it('remaches', 8)], 1),
+           'succionador': ([it('vehicle_restored:servo_motor'), pz('tubo', 'acero'), pz('placa', 'acero', 2), it('bobina_cobre'),
+                            it('juntas_tubo', 2), it('minecraft:hopper')], 1),
+           'terminal_mano': ([it('vehicle_restored:circuit_board'), it('minecraft:glass_pane'), pz('placa', 'hierro'), it('alambre_cobre', 2),
+                              it('contador_rodillos')], 1),
            'fuelle_pedal': ([it('minecraft:leather', 6), {'tag': 'minecraft:planks', 'count': 4}, pz('tubo'), it('resortes', 2),
                              it('juntas_tubo'), it('clavos', 8)], 1)}
     for k, (ing, n) in rec.items():
@@ -187,7 +281,7 @@ def mod():
         _j(os.path.join(D, 'recipes', k + '.json'), d)
     pico = os.path.join(A, '..', '..', 'data', 'minecraft', 'tags', 'blocks', 'mineable', 'pickaxe.json')
     tg = json.load(open(pico, encoding='utf-8'))
-    for b in ('imcraftprof:tubo_metal', 'imcraftprof:compresor_aire'):
+    for b in ('imcraftprof:tubo_metal', 'imcraftprof:compresor_aire', 'imcraftprof:terminal_red', 'imcraftprof:succionador'):
         if b not in tg['values']: tg['values'].append(b)
     _j(pico, tg)
     hacha = os.path.join(A, '..', '..', 'data', 'minecraft', 'tags', 'blocks', 'mineable', 'axe.json')
@@ -201,6 +295,7 @@ def mod():
             datos['item.imcraftprof.' + i] = n[k]
             datos['block.imcraftprof.' + i] = n[k]
         datos['item.imcraftprof.juntas_tubo'] = ('Juntas para tubo', 'Pipe flanges')[k]
+        datos['item.imcraftprof.terminal_mano'] = ('Terminal de mano', 'Handheld terminal')[k]
         _j(ruta, datos)
     print('tubos 5.16.0: modelos, blockstates, botín, recetas, etiquetas e idiomas')
 

@@ -203,6 +203,30 @@ public final class AlmacenRegistro {
             () -> BlockEntityType.Builder.of(NeumaticoBlockEntity::new, NEUMATICOS.values().stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
     public static final RegistryObject<Item> JUNTAS = ModItems.ITEMS.register("juntas_tubo", () -> new Item(new Item.Properties()));
 
+    /** 5.16.1: terminal de red y su ventana; 5.16.2: succionador; 5.18: terminal de mano. */
+    public static final RegistryObject<Block> TERMINAL_RED = ModBlocks.BLOCKS.register("terminal_red",
+            () -> new TerminalRedBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3f, 6f).sound(SoundType.METAL).noOcclusion()));
+    public static final RegistryObject<Block> SUCCIONADOR = ModBlocks.BLOCKS.register("succionador",
+            () -> new SuccionadorBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3f, 6f).sound(SoundType.METAL).noOcclusion()));
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<SuccionadorBlockEntity>> SUCCIONADOR_BE = ModBlocks.BLOCK_ENTITIES.register("succionador",
+            () -> BlockEntityType.Builder.of(SuccionadorBlockEntity::new, SUCCIONADOR.get()).build(null));
+    public static final RegistryObject<MenuType<RedMenu>> RED_MENU = ModBlocks.MENUS.register("terminal_red",
+            () -> IForgeMenuType.create(RedMenu::client));
+    public static final RegistryObject<Item> TERMINAL_MANO = ModItems.ITEMS.register("terminal_mano",
+            () -> new TerminalManoItem(new Item.Properties().stacksTo(1)));
+
+    static {
+        RED_ITEMS.add(ModItems.ITEMS.register("terminal_red", () -> new ObjetoRed(TERMINAL_RED.get(), new Item.Properties(),
+                "Pegada a la red de tubos: muestra todo lo de los contenedores al alcance y en cuál está.",
+                "No gasta luz: necesita presión. Lo que metes se reparte solo (con luz). Shift + clic con la terminal de mano: ligarla.")));
+        RED_ITEMS.add(ModItems.ITEMS.register("succionador", () -> new ObjetoRed(SUCCIONADOR.get(), new Item.Properties(),
+                "Su boca va contra un cofre o mueble: lo vacía a la red, una pila a la vez (o la mochila de su casilla).",
+                "Necesita luz y presión, hace ruido; solo saca y nunca de nuestros contenedores.")));
+        RED_ITEMS.add(TERMINAL_MANO);
+    }
+
+
     /** Objeto de un bloque de la red con dos líneas de ayuda. */
     public static class ObjetoRed extends net.minecraft.world.item.BlockItem {
         private final String a, b;
@@ -250,6 +274,9 @@ public final class AlmacenRegistro {
         REQUISITOS.put("tubo_vidrio", Map.of("mecanica", 2));
         REQUISITOS.put("compresor_aire", orden("mecanica", 5, "electronica", 2));
         REQUISITOS.put("fuelle_pedal", Map.of("carpinteria", 2));
+        REQUISITOS.put("terminal_red", Map.of("mecanica", 4));   // 5.16.1
+        REQUISITOS.put("succionador", orden("mecanica", 5, "electronica", 3));   // 5.16.2
+        REQUISITOS.put("terminal_mano", orden("electronica", 5, "mecanica", 3));   // 5.18
         // 5.14.1: los juegos piden lo mismo que el contenedor al que llevan
         REQUISITOS.put("ampliacion_mediano", REQUISITOS.get("gabinete_mediano"));
         REQUISITOS.put("ampliacion_grande", REQUISITOS.get("contenedor_grande"));

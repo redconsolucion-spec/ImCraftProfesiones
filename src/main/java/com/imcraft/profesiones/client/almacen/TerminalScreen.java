@@ -164,6 +164,8 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
             if (e.st().is(com.imcraft.profesiones.almacen.AlmacenRegistro.RATA.get()))   // 5.14.4: la rata de burla
                 t.add(Component.literal("Te está viendo. Intenta sacarla…").withStyle(ChatFormatting.RED));
             else t.add(Component.literal("Guardados: " + miles(e.n())).withStyle(ChatFormatting.GOLD));
+            if (!e.donde().isEmpty())   // 5.16.1: terminal de red: en qué contenedores está
+                for (String d : e.donde().split("\n")) t.add(Component.literal(d).withStyle(ChatFormatting.DARK_AQUA));
             t.add(Component.literal("Clic: pila · Clic der.: media · Shift: al inventario · Ctrl: uno").withStyle(ChatFormatting.DARK_GRAY));
             g.renderComponentTooltip(font, t, mx, my);
         } else if (mx >= leftPos + 8 && mx < leftPos + 103 && my >= topPos + 48 && my < topPos + 61 && !buscar.isFocused()) {
@@ -300,6 +302,11 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
             g.drawString(font, frioTab ? "Congelador vacío: Shift + clic" : "Vacío: mete cosas con Shift + clic", x + 18,
                     y + TerminalMenu.REJ_Y + 38, frioTab ? 0xFF8FC8E8 : 0xFF8A919B, false);
         if (menu.ratas) rasgunos(g, x + w - 44, y + 23);
+        if (!menu.aviso.isEmpty()) {   // 5.16.1: aviso de la red
+            int ax = x + TerminalMenu.REJ_X - 1, ay = y + TerminalMenu.REJ_Y + TerminalMenu.FILAS * 18 - 12;
+            g.fill(ax, ay, ax + TerminalMenu.COLS * 18, ay + 12, 0xDD1A1C20);
+            g.drawString(font, menu.aviso, ax + TerminalMenu.COLS * 9 - font.width(menu.aviso) / 2, ay + 2, 0xFFFF8A5A, false);
+        }
     }
 
     @Override

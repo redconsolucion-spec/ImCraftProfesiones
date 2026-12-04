@@ -39,7 +39,12 @@ public class TerminalMenu extends AbstractContainerMenu {
     private boolean enFrio;
 
     // ------------------------------------------------------------------ lo que ve el cliente
-    public record Entrada(ItemStack st, long n, long orden) {}
+    /** 5.16.1: {@code donde} = en qué contenedores está (terminal de red), una línea por contenedor. */
+    public record Entrada(ItemStack st, long n, long orden, String donde) {
+        public Entrada(ItemStack st, long n, long orden) {
+            this(st, n, orden, "");
+        }
+    }
 
     public List<Entrada> lista = new ArrayList<>();
     public double usados;
@@ -51,9 +56,16 @@ public class TerminalMenu extends AbstractContainerMenu {
     public long capacidad, capFrio;
     public byte camara;
     public int cambios;
+    /** 5.16.1: aviso de la red (sin presión, congelador lleno…), arriba de la rejilla. */
+    public String aviso = "";
 
     public TerminalMenu(int id, Inventory pinv, BlockPos pos, BlockPos terminal, AlmacenRegistro.Tamano tamano) {
-        super(AlmacenRegistro.MENU.get(), id);
+        this(AlmacenRegistro.MENU.get(), id, pinv, pos, terminal, tamano);
+    }
+
+    /** 5.16.1: también para la terminal de red ({@link RedMenu}). */
+    protected TerminalMenu(net.minecraft.world.inventory.MenuType<?> tipo, int id, Inventory pinv, BlockPos pos, BlockPos terminal, AlmacenRegistro.Tamano tamano) {
+        super(tipo, id);
         this.pos = pos;
         this.terminal = terminal;
         this.tamano = tamano;
@@ -215,6 +227,7 @@ public class TerminalMenu extends AbstractContainerMenu {
         this.capacidad = d.capacidad;
         this.capFrio = d.capFrio;
         this.camara = d.camara;
+        this.aviso = d.aviso;
         this.cambios++;
     }
 }

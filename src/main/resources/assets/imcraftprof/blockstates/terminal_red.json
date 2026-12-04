@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/tubo/terminal_red",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/tubo/terminal_red",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/tubo/terminal_red",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/tubo/terminal_red",
+   "y": 270
+  }
+ }
+}

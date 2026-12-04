@@ -21,7 +21,7 @@ import net.minecraft.world.item.ItemStack;
  * La ventana de crafteo de una mesa propia: la cuadrícula 3x3 de vanilla (con libro de recetas) más un panel con
  * 3 espacios de mejoras y uno de limpieza. Qué se puede hacer aquí lo decide RecipeLock.
  */
-public class MesaMenu extends CraftingMenu {
+public class MesaMenu extends CraftingMenu implements com.imcraft.profesiones.almacen.PanelRed.ConRed {
 
     /** Posición del panel (a la derecha de la ventana de vanilla). */
     public static final int PANEL_X = 180;
@@ -32,6 +32,8 @@ public class MesaMenu extends CraftingMenu {
     public final BlockPos pos;
     public final ContainerData datos;
     private final ContainerLevelAccess acceso;
+    /** 5.17: panel de la red de tubos (si la mesa está pegada a un tubo). */
+    private final com.imcraft.profesiones.almacen.PanelRed panel;
 
     public MesaMenu(int id, Inventory inv, String mesa, BlockPos pos, MesaBlockEntity be) {
         this(id, inv, mesa, pos, ContainerLevelAccess.create(inv.player.level(), pos), be.extras, be.datos);
@@ -43,6 +45,7 @@ public class MesaMenu extends CraftingMenu {
         this.pos = pos;
         this.acceso = acceso;
         this.datos = datos;
+        this.panel = new com.imcraft.profesiones.almacen.PanelRed(pos);
         for (int i = 0; i < 3; i++) {
             final int espacio = i;
             addSlot(new Slot(extras, i, PANEL_X + 8 + i * 22, MEJORA_Y) {
@@ -119,5 +122,38 @@ public class MesaMenu extends CraftingMenu {
         if (st.isEmpty()) s.setByPlayer(ItemStack.EMPTY);
         else s.setChanged();
         return copia;
+    }
+
+    // ------------------------------------------------------------------ 5.17: mesa conectada a la red
+
+    @Override
+    public com.imcraft.profesiones.almacen.PanelRed panelRed() {
+        return panel;
+    }
+
+    @Override
+    public int ventana() {
+        return containerId;
+    }
+
+    /** Shift + clic en el panel: a la cuadrícula (junta con lo igual o en un espacio vacío). */
+    @Override
+    public void aDestino(ItemStack st) {
+        moveItemStackTo(st, 1, 10, false);
+        slotsChanged(slots.get(1).container);
+    }
+
+    /** Al cerrar: lo que quedó en la cuadrícula regresa a la red (si se puede); lo demás, a tu inventario como siempre. */
+    @Override
+    public void removed(Player p) {
+        if (p instanceof net.minecraft.server.level.ServerPlayer sp && panel.conectado()) {
+            for (int i = 1; i < 10; i++) {
+                ItemStack st = slots.get(i).getItem();
+                if (st.isEmpty()) continue;
+                panel.devolver(sp, st);
+                slots.get(i).set(st.isEmpty() ? ItemStack.EMPTY : st);
+            }
+        }
+        super.removed(p);
     }
 }

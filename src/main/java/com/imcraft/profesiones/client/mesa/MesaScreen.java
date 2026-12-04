@@ -36,6 +36,7 @@ public class MesaScreen extends CraftingScreen {
     @Override
     protected void init() {
         super.init();
+        addRenderableWidget(red.crearBuscador(font));
         if (menu.mesa.equals("fragua")) {
             addRenderableWidget(Button.builder(Component.literal("← Horno"),
                             b -> Network.sendToServer(new MesaAccionPacket(menu.pos, MesaAccionPacket.HORNO)))
@@ -55,6 +56,9 @@ public class MesaScreen extends CraftingScreen {
     @Override
     protected void renderBg(GuiGraphics g, float partial, int mx, int my) {
         g.blit(fondo, leftPos - OX, topPos - OY, 0, 0, TW, TH, TW, TH);
+        red.lugar(leftPos - OX - com.imcraft.profesiones.client.almacen.PanelRedVista.ANCHO - 2, topPos - OY, TH,
+                getRecipeBookComponent().isVisible());
+        red.dibujar(g, font, mx, my);
         // Siluetas de las mejoras que faltan
         RenderSystem.enableBlend();
         for (int i = 0; i < 3; i++) {
@@ -102,6 +106,7 @@ public class MesaScreen extends CraftingScreen {
     @Override
     protected void renderTooltip(GuiGraphics g, int mx, int my) {
         super.renderTooltip(g, mx, my);
+        if (red.ayuda(g, font, mx, my)) return;
         if (!menu.getCarried().isEmpty()) return;
         for (int i = 0; i < 3; i++) {
             int x = leftPos + MesaMenu.PANEL_X + 8 + i * 22, y = topPos + MesaMenu.MEJORA_Y;
@@ -116,6 +121,34 @@ public class MesaScreen extends CraftingScreen {
     @Override
     protected boolean hasClickedOutside(double x, double y, int left, int top, int button) {
         boolean enPanel = x >= left + 176 && x < left + MesaMenu.PANEL_X + 90 && y >= top && y < top + 166;
-        return super.hasClickedOutside(x, y, left, top, button) && !enPanel;
+        return super.hasClickedOutside(x, y, left, top, button) && !enPanel && !red.dentro(x, y);
+    }
+
+    // ------------------------------------------------------------------ 5.17/5.18: panel de la red de tubos
+
+    private final com.imcraft.profesiones.client.almacen.PanelRedVista red = new com.imcraft.profesiones.client.almacen.PanelRedVista(this);
+
+    @Override
+    public boolean mouseClicked(double mx, double my, int boton) {
+        if (red.clic(mx, my, boton)) return true;
+        return super.mouseClicked(mx, my, boton);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mx, double my, double delta) {
+        if (red.rueda(mx, my, delta)) return true;
+        return super.mouseScrolled(mx, my, delta);
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scan, int mods) {
+        if (red.tecla(key, scan, mods)) return true;
+        return super.keyPressed(key, scan, mods);
+    }
+
+    @Override
+    public boolean charTyped(char c, int mods) {
+        if (red.letra(c, mods)) return true;
+        return super.charTyped(c, mods);
     }
 }

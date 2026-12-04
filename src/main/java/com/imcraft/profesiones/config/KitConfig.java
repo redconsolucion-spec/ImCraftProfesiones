@@ -560,6 +560,20 @@ public final class KitConfig {
         public double compresor_us = 10, compresor_llenado = 4, compresor_arranque = 70, compresor_presion_min = 30, compresor_ruido = 14;
         public double compresor_fuga_base = 0.1, compresor_fuga_tubo = 0.005, fuelle_llenado = 8, fuelle_perdida = 4;
         public int compresor_alcance = 64, fuelle_alcance = 16, fuelle_segundos = 10;
+        /** 5.16.1: ticks por tubo de lo que viaja (con compresor / solo fuelle) y tope de ticks de un viaje. */
+        public int red_ticks_tubo = 1, fuelle_ticks_tubo = 4, red_ticks_max = 200;
+        /** 5.16.2: succionador (u/s trabajando, ruido, ticks entre pila y pila). Reparto: expresiones de id (o #etiqueta) que van
+         *  siempre al congelador, al refri o a los normales (lo demás se decide solo por la comida). */
+        public double succionador_us = 6, succionador_ruido = 10;
+        public int succionador_ticks = 20;
+        public List<String> reparto_congelador = new ArrayList<>(List.of("minecraft:ice", "minecraft:packed_ice", "minecraft:snowball"));
+        public List<String> reparto_refri = new ArrayList<>(List.of("minecraft:milk_bucket", ".*:.*(milk|leche|cheese|queso|butter|mantequilla|yogurt|crema|cream).*"));
+        public List<String> reparto_normal = new ArrayList<>(List.of("minecraft:honey_bottle", "minecraft:sugar", ".*:.*(salt|sal_|flour|harina|rice|arroz|bean|frijol).*"));
+        /** 5.16.3: días promedio para que un tubo tenga fuga / se tape / el vidrio se ensucie un nivel; % de presión por segundo por fuga;
+         *  probabilidad por día de que una rata se pase por los tubos a otro contenedor. */
+        public double tubo_fuga_dias = 200, tubo_tapon_dias = 400, vidrio_sucio_dias = 12, tubo_fuga_presion = 1.0, ratas_por_tubos = 0.25;
+        /** 5.18: terminal de mano (bloques hasta la terminal de red ligada, aperturas por pila). */
+        public int terminal_mano_distancia = 64, terminal_mano_usos_pila = 40;
         /** Consumo de los muebles de otros mods: "expresión del id del bloque=u/s" (la primera que coincide gana). */
         public List<String> energia_consumos = new ArrayList<>(List.of(
                 ".*(freezer|congelador).*=1.5", ".*(fridge|refri|nevera|refrigerator).*=1",
@@ -599,7 +613,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 43;
+    public static final int AJUSTES_VERSION = 44;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -752,6 +766,13 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 44 && d.mesas_recetas != null) {
+            // 5.16.2-5.18: succionador (taller) y terminal de mano (electrónica); la terminal de red va en la mesa de trabajo
+            for (var e : java.util.Map.of("taller_mecanico", List.of("imcraftprof:succionador"), "banco_electronica", List.of("imcraftprof:terminal_mano")).entrySet()) {
+                List<String> l = d.mesas_recetas.computeIfAbsent(e.getKey(), k -> new ArrayList<>());
+                for (String x : e.getValue()) if (!l.contains(x)) l.add(0, x);
+            }
         }
         if (v < 43 && d.mesas_recetas != null) {
             // 5.16.0: red de tubos: compresor (taller), tubo de metal (soldadura), fuelle (carpintero); juntas y vidrio en la mesa de trabajo

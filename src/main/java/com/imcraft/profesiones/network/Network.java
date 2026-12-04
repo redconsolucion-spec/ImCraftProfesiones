@@ -10,7 +10,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class Network {
 
-    private static final String PROTOCOL = "13";
+    private static final String PROTOCOL = "14";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(ImcraftProfesiones.MODID, "main"),
@@ -88,6 +88,22 @@ public final class Network {
                 .encoder(TerminalAccionPacket::encode)
                 .decoder(TerminalAccionPacket::new)
                 .consumerMainThread(TerminalAccionPacket::handle)
+                .add();
+        // 5.16.1-5.17: viajes por los tubos y panel de la red en las mesas
+        CHANNEL.messageBuilder(ViajePacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(ViajePacket::encode)
+                .decoder(ViajePacket::new)
+                .consumerMainThread(ViajePacket::handle)
+                .add();
+        CHANNEL.messageBuilder(RedPanelPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(RedPanelPacket::encode)
+                .decoder(RedPanelPacket::new)
+                .consumerMainThread(RedPanelPacket::handle)
+                .add();
+        CHANNEL.messageBuilder(RedPanelAccionPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(RedPanelAccionPacket::encode)
+                .decoder(RedPanelAccionPacket::new)
+                .consumerMainThread(RedPanelAccionPacket::handle)
                 .add();
         // 5.15.2b: ventana del generador armado
         CHANNEL.messageBuilder(GeneradorAccionPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)

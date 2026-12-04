@@ -18,7 +18,10 @@ public final class AlmacenClient {
 
     @SubscribeEvent
     public static void onSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> MenuScreens.register(AlmacenRegistro.MENU.get(), TerminalScreen::new));
+        event.enqueueWork(() -> {
+            MenuScreens.register(AlmacenRegistro.MENU.get(), TerminalScreen::new);
+            MenuScreens.<TerminalMenu, TerminalScreen>register(AlmacenRegistro.RED_MENU.get(), TerminalScreen::new);   // 5.16.1
+        });
     }
 
     /** Llegó la lista del contenedor de la terminal abierta. */

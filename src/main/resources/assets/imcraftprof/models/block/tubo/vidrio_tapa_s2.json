@@ -1,0 +1,32 @@
+{
+ "textures": {
+  "t": "imcraftprof:item/tub3d/tubo_vidrio_tapa_s2",
+  "particle": "imcraftprof:item/tub3d/tubo_vidrio_tapa_s2"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    5,
+    5
+   ],
+   "to": [
+    11,
+    11,
+    5.01
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ],
+ "render_type": "minecraft:translucent"
+}

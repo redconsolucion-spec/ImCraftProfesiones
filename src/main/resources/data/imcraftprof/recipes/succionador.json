@@ -1,0 +1,40 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "vehicle_restored"
+  }
+ ],
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "vehicle_restored:servo_motor",
+   "count": 1
+  },
+  {
+   "pieza": "tubo",
+   "count": 1,
+   "metal": "acero"
+  },
+  {
+   "pieza": "placa",
+   "count": 2,
+   "metal": "acero"
+  },
+  {
+   "item": "imcraftprof:bobina_cobre",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:juntas_tubo",
+   "count": 2
+  },
+  {
+   "item": "minecraft:hopper",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:succionador"
+ }
+}

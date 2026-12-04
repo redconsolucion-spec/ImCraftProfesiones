@@ -34,6 +34,7 @@ public class FraguaScreen extends AbstractContainerScreen<FraguaMenu> {
     @Override
     protected void init() {
         super.init();
+        addRenderableWidget(red.crearBuscador(font));
         addRenderableWidget(Button.builder(Component.literal("Vaciar"),
                 b -> Network.sendToServer(new MesaAccionPacket(menu.pos, MesaAccionPacket.VACIAR))).bounds(leftPos + 152, topPos + 110, 42, 16).build());
         addRenderableWidget(Button.builder(Component.literal("Yunque →"),
@@ -43,6 +44,8 @@ public class FraguaScreen extends AbstractContainerScreen<FraguaMenu> {
     @Override
     protected void renderBg(GuiGraphics g, float partial, int mx, int my) {
         g.blit(FONDO, leftPos - OX, topPos - OY, 0, 0, TW, TH, TW, TH);
+        red.lugar(leftPos - OX - com.imcraft.profesiones.client.almacen.PanelRedVista.ANCHO - 2, topPos - OY, TH, false);
+        red.dibujar(g, font, mx, my);
         // Metal fundido en el crisol
         int fundido = menu.fundido();
         if (fundido > 0) {
@@ -115,6 +118,7 @@ public class FraguaScreen extends AbstractContainerScreen<FraguaMenu> {
         renderBackground(g);
         super.render(g, mx, my, partial);
         renderTooltip(g, mx, my);
+        if (red.ayuda(g, font, mx, my)) return;
         if (menu.getCarried().isEmpty()) {
             int tx = leftPos + TX0, ty = topPos + TY0;
             if (mx >= tx && mx < leftPos + TX1 && my >= ty && my < topPos + TY1) {
@@ -133,5 +137,38 @@ public class FraguaScreen extends AbstractContainerScreen<FraguaMenu> {
                 }
             }
         }
+    }
+
+    // ------------------------------------------------------------------ 5.17/5.18: panel de la red de tubos
+
+    private final com.imcraft.profesiones.client.almacen.PanelRedVista red = new com.imcraft.profesiones.client.almacen.PanelRedVista(this);
+
+    @Override
+    public boolean mouseClicked(double mx, double my, int boton) {
+        if (red.clic(mx, my, boton)) return true;
+        return super.mouseClicked(mx, my, boton);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mx, double my, double delta) {
+        if (red.rueda(mx, my, delta)) return true;
+        return super.mouseScrolled(mx, my, delta);
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scan, int mods) {
+        if (red.tecla(key, scan, mods)) return true;
+        return super.keyPressed(key, scan, mods);
+    }
+
+    @Override
+    public boolean charTyped(char c, int mods) {
+        if (red.letra(c, mods)) return true;
+        return super.charTyped(c, mods);
+    }
+
+    @Override
+    protected boolean hasClickedOutside(double x, double y, int left, int top, int button) {
+        return super.hasClickedOutside(x, y, left, top, button) && !red.dentro(x, y);
     }
 }

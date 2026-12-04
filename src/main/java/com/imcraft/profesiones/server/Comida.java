@@ -214,6 +214,38 @@ public final class Comida {
         return st.isEdible() && !seca(st) && (st.getTagElement(TAG) != null || info(lvl, st).vida > 0);
     }
 
+    /**
+     * 5.16.2: a dónde la manda el reparto de la red de tubos: 0 normal, 1 refri, 2 congelador. Primero las listas de los
+     * ajustes ({@code reparto_normal}, {@code reparto_congelador}, {@code reparto_refri}); luego: lo que no es comida, lo
+     * salado, seco o ahumado y lo que no se echa a perder → normal; carne y pescado crudos → congelador; lo demás → refri.
+     */
+    public static byte reparto(ServerLevel lvl, ItemStack st) {
+        KitConfig.Ajustes a = KitConfig.settings();
+        ResourceLocation id = ForgeRegistries.ITEMS.getKey(st.getItem());
+        String full = id == null ? "" : id.toString(), path = id == null ? "" : id.getPath();
+        if (enLista(a.reparto_normal, st, full)) return 0;
+        if (enLista(a.reparto_congelador, st, full)) return 2;
+        if (enLista(a.reparto_refri, st, full)) return 1;
+        if (!st.isEdible() || salada(st) || seca(st) || ahumada(st) || path.contains("rotten")) return 0;
+        Info i = info(lvl, st);
+        if (i.vida <= 0) return 0;
+        if (i.carne) {
+            boolean crudo = CRUDO.matcher(path).find() || st.is(CARNE_CRUDA) || st.is(PESCADO_CRUDO) || seCocina(lvl, st);
+            return crudo ? (byte) 2 : (byte) 1;
+        }
+        return 1;
+    }
+
+    private static boolean enLista(List<String> l, ItemStack st, String full) {
+        if (l == null) return false;
+        for (String pat : l) {
+            if (pat == null || pat.isBlank()) continue;
+            pat = pat.trim();
+            if (pat.startsWith("#") ? st.is(ItemTags.create(new ResourceLocation(pat.substring(1)))) : coincide(full, pat)) return true;
+        }
+        return false;
+    }
+
     /** Grupo de la comida (carne, pescado, guiso, pan, dulce, fruta, verdura, otro), para las calorías y macros del peso. */
     public static String grupo(ServerLevel lvl, ItemStack st) {
         return info(lvl, st).grupo;

@@ -30,7 +30,7 @@ public class NeumaticoBlockEntity extends BlockEntity {
     private boolean encendido = true, motor, sinLuz;
     @Nullable private UUID dueno, pedalero;
     private long pedalHasta, pedalPersonaHasta;
-    private int tubos, cuenta;
+    private int tubos, fugas, cuenta;
 
     public NeumaticoBlockEntity(BlockPos pos, BlockState st) {
         super(AlmacenRegistro.NEUMATICO_BE.get(), pos, st);
@@ -81,12 +81,14 @@ public class NeumaticoBlockEntity extends BlockEntity {
     private void segundo(ServerLevel l, BlockState st) {
         KitConfig.Ajustes a = a();
         if (cuenta-- <= 0) {   // tamaño de la red cada 5 s
-            tubos = RedTubos.de(l, worldPosition).tubos;
+            RedTubos.Red r = RedTubos.de(l, worldPosition);
+            tubos = r.tubos;
+            fugas = r.fugas;
             cuenta = 4;
         }
         double antes = presion;
         boolean trabaja;
-        double fuga = a.compresor_fuga_base + tubos * a.compresor_fuga_tubo;
+        double fuga = a.compresor_fuga_base + tubos * a.compresor_fuga_tubo + fugas * a.tubo_fuga_presion;   // 5.16.3: fugas
         if (tipo() == NeumaticoTipo.COMPRESOR) {
             if (!encendido) motor = false;
             else if (presion < a.compresor_arranque) motor = true;

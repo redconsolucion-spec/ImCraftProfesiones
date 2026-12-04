@@ -42,6 +42,8 @@
   "imcraftprof:boveda_industrial",
   "imcraftprof:terminal_directa",
   "imcraftprof:tubo_metal",
-  "imcraftprof:compresor_aire"
+  "imcraftprof:compresor_aire",
+  "imcraftprof:terminal_red",
+  "imcraftprof:succionador"
  ]
 }

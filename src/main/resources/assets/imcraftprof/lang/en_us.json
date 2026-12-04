@@ -664,5 +664,10 @@
  "block.imcraftprof.compresor_aire": "Air compressor",
  "item.imcraftprof.fuelle_pedal": "Foot bellows",
  "block.imcraftprof.fuelle_pedal": "Foot bellows",
- "item.imcraftprof.juntas_tubo": "Pipe flanges"
+ "item.imcraftprof.juntas_tubo": "Pipe flanges",
+ "item.imcraftprof.terminal_red": "Network terminal",
+ "block.imcraftprof.terminal_red": "Network terminal",
+ "item.imcraftprof.succionador": "Vacuum intake",
+ "block.imcraftprof.succionador": "Vacuum intake",
+ "item.imcraftprof.terminal_mano": "Handheld terminal"
 }

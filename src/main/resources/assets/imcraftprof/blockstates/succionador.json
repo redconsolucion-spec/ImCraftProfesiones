@@ -1,0 +1,116 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/succionador"
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "mochila": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/succionador_mochila"
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/succionador",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "mochila": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/succionador_mochila",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/succionador",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "mochila": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/succionador_mochila",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/succionador",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "mochila": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/succionador_mochila",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "up"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/succionador",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "up",
+    "mochila": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/succionador_mochila",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "down"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/succionador",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "down",
+    "mochila": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/succionador_mochila",
+    "x": 90
+   }
+  }
+ ]
+}

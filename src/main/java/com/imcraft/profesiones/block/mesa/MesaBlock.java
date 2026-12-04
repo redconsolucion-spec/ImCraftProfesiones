@@ -37,7 +37,14 @@ import org.jetbrains.annotations.Nullable;
  * Mesa de trabajo propia. Las de 2 bloques tienen una mitad "lado" (sin modelo) a la derecha de quien la mira de frente.
  * ESTADO: 0 limpia, 1 sucia (50 %), 2 muy sucia o dañada (90 %).
  */
-public class MesaBlock extends HorizontalDirectionalBlock implements EntityBlock {
+public class MesaBlock extends HorizontalDirectionalBlock implements EntityBlock, com.imcraft.profesiones.almacen.NodoTubo {
+
+    /** 5.17: las mesas se conectan a la red de tubos (panel lateral con lo de la red); el aire no sigue de largo. */
+    @Override
+    public boolean dejaPasar() {
+        return false;
+    }
+
 
     public static final BooleanProperty LADO = BooleanProperty.create("lado");
     public static final IntegerProperty ESTADO = IntegerProperty.create("estado", 0, 2);
