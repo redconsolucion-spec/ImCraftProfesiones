@@ -1,0 +1,17 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "imcraftprof:tubo_vidrio",
+   "count": 4
+  },
+  {
+   "item": "minecraft:sand",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:tubo_esmerilado",
+  "count": 4
+ }
+}

@@ -57,6 +57,8 @@ public class ImcraftProfesiones {
             event.accept(com.imcraft.profesiones.almacen.AlmacenRegistro.TERMINAL_ITEM);
             event.accept(com.imcraft.profesiones.almacen.AlmacenRegistro.CANDADO);
             com.imcraft.profesiones.almacen.AlmacenRegistro.PIEZA.values().forEach(event::accept);
+            com.imcraft.profesiones.almacen.AlmacenRegistro.RED_ITEMS.forEach(event::accept);   // 5.16.0
+            event.accept(com.imcraft.profesiones.almacen.AlmacenRegistro.JUNTAS);
             event.accept(ModItems.AGUJA);
             for (var pieza : ModItems.PROTECCION.values()) event.accept(pieza);
             for (var it : ModItems.MANTENIMIENTO.values()) event.accept(it);

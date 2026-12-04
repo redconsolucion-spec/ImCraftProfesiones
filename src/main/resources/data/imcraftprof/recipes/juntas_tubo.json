@@ -1,0 +1,18 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "count": 1,
+   "metal": "hierro"
+  },
+  {
+   "item": "minecraft:leather",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:juntas_tubo",
+  "count": 8
+ }
+}

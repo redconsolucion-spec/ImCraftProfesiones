@@ -167,6 +167,60 @@ public final class AlmacenRegistro {
         }
     });
 
+    /** 5.16.0: red de tubos. Tres tubos, compresor de aire, fuelle de pedal y juntas para armar los tubos. */
+    public static final Map<TuboTipo, RegistryObject<Block>> TUBOS = new java.util.EnumMap<>(TuboTipo.class);
+    public static final Map<NeumaticoTipo, RegistryObject<Block>> NEUMATICOS = new java.util.EnumMap<>(NeumaticoTipo.class);
+    /** Objetos de la red (para la pestaña del creativo). */
+    public static final List<RegistryObject<Item>> RED_ITEMS = new java.util.ArrayList<>();
+
+    static {
+        for (TuboTipo t : TuboTipo.values()) {
+            BlockBehaviour.Properties pr = t == TuboTipo.METAL
+                    ? BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.5f, 6f).sound(SoundType.METAL).noOcclusion()
+                    : BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(t == TuboTipo.VIDRIO ? 0.5f : 0.8f, 0.6f)
+                    .sound(SoundType.GLASS).noOcclusion();
+            RegistryObject<Block> b = ModBlocks.BLOCKS.register(t.id, () -> new TuboBlock(t, pr));
+            TUBOS.put(t, b);
+            RED_ITEMS.add(ModItems.ITEMS.register(t.id, () -> new ObjetoRed(b.get(), new Item.Properties(), t.ayuda,
+                    "Se une solo con tubos, compresores, fuelles y contenedores que tenga al lado.")));
+        }
+        for (NeumaticoTipo t : NeumaticoTipo.values()) {
+            BlockBehaviour.Properties pr = t == NeumaticoTipo.COMPRESOR
+                    ? BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.5f, 8f).sound(SoundType.METAL).noOcclusion()
+                    : BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(1.5f, 3f).sound(SoundType.WOOD).noOcclusion();
+            RegistryObject<Block> b = ModBlocks.BLOCKS.register(t.id, () -> new NeumaticoBlock(t, pr));
+            NEUMATICOS.put(t, b);
+            RED_ITEMS.add(ModItems.ITEMS.register(t.id, () -> t == NeumaticoTipo.COMPRESOR
+                    ? new ObjetoRed(b.get(), new Item.Properties().stacksTo(1), "Empuja el aire de la red de tubos: con luz, arranca solo al bajar la presión.",
+                    "Llega a unos 64 tubos. Hace ruido al correr. Clic: estado · Shift + mano vacía: prender/apagar.")
+                    : new ObjetoRed(b.get(), new Item.Properties().stacksTo(1), "Sin luz: sube la presión mientras pedaleas (cansa).",
+                    "Llega a unos 16 tubos y la pierde rápido. Clic: pedalear · Shift + mano vacía: estado.")));
+        }
+    }
+
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<NeumaticoBlockEntity>> NEUMATICO_BE = ModBlocks.BLOCK_ENTITIES.register("neumatico",
+            () -> BlockEntityType.Builder.of(NeumaticoBlockEntity::new, NEUMATICOS.values().stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
+    public static final RegistryObject<Item> JUNTAS = ModItems.ITEMS.register("juntas_tubo", () -> new Item(new Item.Properties()));
+
+    /** Objeto de un bloque de la red con dos líneas de ayuda. */
+    public static class ObjetoRed extends net.minecraft.world.item.BlockItem {
+        private final String a, b;
+
+        public ObjetoRed(Block bl, Item.Properties p, String a, String b) {
+            super(bl, p);
+            this.a = a;
+            this.b = b;
+        }
+
+        @Override
+        public void appendHoverText(ItemStack st, @Nullable net.minecraft.world.level.Level lvl, List<net.minecraft.network.chat.Component> l,
+                                    net.minecraft.world.item.TooltipFlag f) {
+            l.add(net.minecraft.network.chat.Component.literal(a).withStyle(net.minecraft.ChatFormatting.GRAY));
+            l.add(net.minecraft.network.chat.Component.literal(b).withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+        }
+    }
+
     /** Lo que pide cada cosa: habilidad -> nivel (además de la mesa, que va en Mesas/mesas_recetas). */
     public static final Map<String, Map<String, Integer>> REQUISITOS = new LinkedHashMap<>();
 
@@ -190,6 +244,12 @@ public final class AlmacenRegistro {
         REQUISITOS.put("trampa_ratas", Map.of("mecanica", 1));   // 5.14.4
         REQUISITOS.put("camara_fria", orden("electronica", 4, "mecanica", 3));   // 5.14.5
         REQUISITOS.put("equipo_congelador", orden("electronica", 5, "mecanica", 4));
+        // 5.16.0: red de tubos
+        REQUISITOS.put("juntas_tubo", Map.of("mecanica", 1));
+        REQUISITOS.put("tubo_metal", Map.of("herreria", 2));
+        REQUISITOS.put("tubo_vidrio", Map.of("mecanica", 2));
+        REQUISITOS.put("compresor_aire", orden("mecanica", 5, "electronica", 2));
+        REQUISITOS.put("fuelle_pedal", Map.of("carpinteria", 2));
         // 5.14.1: los juegos piden lo mismo que el contenedor al que llevan
         REQUISITOS.put("ampliacion_mediano", REQUISITOS.get("gabinete_mediano"));
         REQUISITOS.put("ampliacion_grande", REQUISITOS.get("contenedor_grande"));

@@ -201,6 +201,13 @@ def pintar(mat, w, h, largo_horizontal, rng):
                 if (x + y) % 9 == 0: a = 120     # reflejos
                 px[x, y] = (*_c(base, ruido[t][s]), a)
         return img
+    elif tipo == 'esmerilado':   # 5.16.0: vidrio esmerilado (lechoso, granulado, casi opaco)
+        for t in range(T):
+            for s in range(L):
+                x, y = (s, t) if largo_horizontal else (t, s)
+                a = 215 if (x == 0 or y == 0 or x == w - 1 or y == h - 1) else 168 + rng.randrange(-14, 15)
+                px[x, y] = (*_c(base, ruido[t][s] * (0.96 + rng.random() * 0.08)), a)
+        return img
     else:
         for t in range(T):
             for s in range(L):

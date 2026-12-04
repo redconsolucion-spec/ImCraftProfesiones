@@ -1,0 +1,36 @@
+{
+ "variants": {
+  "facing=north,lit=false": {
+   "model": "imcraftprof:block/tubo/compresor_aire",
+   "y": 0
+  },
+  "facing=north,lit=true": {
+   "model": "imcraftprof:block/tubo/compresor_aire",
+   "y": 0
+  },
+  "facing=east,lit=false": {
+   "model": "imcraftprof:block/tubo/compresor_aire",
+   "y": 90
+  },
+  "facing=east,lit=true": {
+   "model": "imcraftprof:block/tubo/compresor_aire",
+   "y": 90
+  },
+  "facing=south,lit=false": {
+   "model": "imcraftprof:block/tubo/compresor_aire",
+   "y": 180
+  },
+  "facing=south,lit=true": {
+   "model": "imcraftprof:block/tubo/compresor_aire",
+   "y": 180
+  },
+  "facing=west,lit=false": {
+   "model": "imcraftprof:block/tubo/compresor_aire",
+   "y": 270
+  },
+  "facing=west,lit=true": {
+   "model": "imcraftprof:block/tubo/compresor_aire",
+   "y": 270
+  }
+ }
+}

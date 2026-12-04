@@ -653,5 +653,16 @@
  "block.imcraftprof.caldera_vapor": "Steam boiler",
  "item.imcraftprof.generador_biogas": "Biogas generator",
  "block.imcraftprof.generador_biogas": "Biogas generator",
- "item.imcraftprof.pinzas_bateria": "Jumper cables"
+ "item.imcraftprof.pinzas_bateria": "Jumper cables",
+ "item.imcraftprof.tubo_metal": "Metal tube",
+ "block.imcraftprof.tubo_metal": "Metal tube",
+ "item.imcraftprof.tubo_vidrio": "Glass tube",
+ "block.imcraftprof.tubo_vidrio": "Glass tube",
+ "item.imcraftprof.tubo_esmerilado": "Frosted glass tube",
+ "block.imcraftprof.tubo_esmerilado": "Frosted glass tube",
+ "item.imcraftprof.compresor_aire": "Air compressor",
+ "block.imcraftprof.compresor_aire": "Air compressor",
+ "item.imcraftprof.fuelle_pedal": "Foot bellows",
+ "block.imcraftprof.fuelle_pedal": "Foot bellows",
+ "item.imcraftprof.juntas_tubo": "Pipe flanges"
 }

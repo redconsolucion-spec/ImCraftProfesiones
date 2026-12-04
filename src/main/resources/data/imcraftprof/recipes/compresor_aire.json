@@ -1,0 +1,44 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "vehicle_restored"
+  }
+ ],
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "vehicle_restored:servo_motor",
+   "count": 1
+  },
+  {
+   "pieza": "placa",
+   "count": 4,
+   "metal": "acero"
+  },
+  {
+   "pieza": "tubo",
+   "count": 1,
+   "metal": "acero"
+  },
+  {
+   "item": "imcraftprof:manometro",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 4
+  },
+  {
+   "item": "imcraftprof:resortes",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:juntas_tubo",
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:compresor_aire"
+ }
+}

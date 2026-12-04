@@ -1,0 +1,110 @@
+{
+ "multipart": [
+  {
+   "when": {
+    "north": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/metal_brazo"
+   }
+  },
+  {
+   "when": {
+    "north": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/metal_tapa"
+   }
+  },
+  {
+   "when": {
+    "east": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/metal_brazo",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "east": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/metal_tapa",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "south": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/metal_brazo",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "south": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/metal_tapa",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "west": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/metal_brazo",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "west": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/metal_tapa",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "up": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/metal_brazo",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "up": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/metal_tapa",
+    "x": 270
+   }
+  },
+  {
+   "when": {
+    "down": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/metal_brazo",
+    "x": 90
+   }
+  },
+  {
+   "when": {
+    "down": "false"
+   },
+   "apply": {
+    "model": "imcraftprof:block/tubo/metal_tapa",
+    "x": 90
+   }
+  }
+ ]
+}

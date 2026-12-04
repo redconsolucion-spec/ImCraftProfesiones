@@ -555,6 +555,11 @@ public final class KitConfig {
         public double turbina_us = 12, termopar_us = 0.5, caldera_us = 15, turbina_sucio_dia = 1, caldera_agua_l = 40, caldera_ruido = 16;
         /** 5.15.5: generador de biogás (u/s, segundos por unidad de gas a tope, ruido) y auto con pinzas (u/s, mB de gasolina por u y en ralentí, distancia). */
         public double biogas_us = 8, biogas_unidad_s = 20, biogas_ruido = 12, auto_us = 6, auto_mb_u = 0.6, auto_ralenti_mb = 1.5, auto_distancia = 8;
+        /** 5.16.0: red de tubos. Compresor: u/s con el motor en marcha, % de presión que sube por segundo, arranca bajo este %, empuja desde este %, ruido, tubos a los que llega.
+         *  Fuga de la red: % por segundo fijo y por cada tubo. Fuelle: % que sube por segundo pedaleando, % extra que pierde quieto, segundos por clic, tubos a los que llega. */
+        public double compresor_us = 10, compresor_llenado = 4, compresor_arranque = 70, compresor_presion_min = 30, compresor_ruido = 14;
+        public double compresor_fuga_base = 0.1, compresor_fuga_tubo = 0.005, fuelle_llenado = 8, fuelle_perdida = 4;
+        public int compresor_alcance = 64, fuelle_alcance = 16, fuelle_segundos = 10;
         /** Consumo de los muebles de otros mods: "expresión del id del bloque=u/s" (la primera que coincide gana). */
         public List<String> energia_consumos = new ArrayList<>(List.of(
                 ".*(freezer|congelador).*=1.5", ".*(fridge|refri|nevera|refrigerator).*=1",
@@ -594,7 +599,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 42;
+    public static final int AJUSTES_VERSION = 43;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -747,6 +752,14 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 43 && d.mesas_recetas != null) {
+            // 5.16.0: red de tubos: compresor (taller), tubo de metal (soldadura), fuelle (carpintero); juntas y vidrio en la mesa de trabajo
+            for (var e : java.util.Map.of("taller_mecanico", List.of("imcraftprof:compresor_aire"), "soldadura", List.of("imcraftprof:tubo_metal"),
+                    "banco_carpintero", List.of("imcraftprof:fuelle_pedal")).entrySet()) {
+                List<String> l = d.mesas_recetas.computeIfAbsent(e.getKey(), k -> new ArrayList<>());
+                for (String x : e.getValue()) if (!l.contains(x)) l.add(0, x);
+            }
         }
         if (v < 42 && d.mesas_recetas != null) {
             // 5.15.5: generador de biogás (taller) y pinzas de batería (electrónica)

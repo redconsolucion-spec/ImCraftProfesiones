@@ -653,5 +653,16 @@
  "block.imcraftprof.caldera_vapor": "Caldera de vapor",
  "item.imcraftprof.generador_biogas": "Generador de biogás",
  "block.imcraftprof.generador_biogas": "Generador de biogás",
- "item.imcraftprof.pinzas_bateria": "Pinzas de batería"
+ "item.imcraftprof.pinzas_bateria": "Pinzas de batería",
+ "item.imcraftprof.tubo_metal": "Tubo de metal",
+ "block.imcraftprof.tubo_metal": "Tubo de metal",
+ "item.imcraftprof.tubo_vidrio": "Tubo de vidrio",
+ "block.imcraftprof.tubo_vidrio": "Tubo de vidrio",
+ "item.imcraftprof.tubo_esmerilado": "Tubo de vidrio esmerilado",
+ "block.imcraftprof.tubo_esmerilado": "Tubo de vidrio esmerilado",
+ "item.imcraftprof.compresor_aire": "Compresor de aire",
+ "block.imcraftprof.compresor_aire": "Compresor de aire",
+ "item.imcraftprof.fuelle_pedal": "Fuelle de pedal",
+ "block.imcraftprof.fuelle_pedal": "Fuelle de pedal",
+ "item.imcraftprof.juntas_tubo": "Juntas para tubo"
 }

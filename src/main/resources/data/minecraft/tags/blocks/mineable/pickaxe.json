@@ -40,6 +40,8 @@
   "imcraftprof:gabinete_mediano",
   "imcraftprof:contenedor_grande",
   "imcraftprof:boveda_industrial",
-  "imcraftprof:terminal_directa"
+  "imcraftprof:terminal_directa",
+  "imcraftprof:tubo_metal",
+  "imcraftprof:compresor_aire"
  ]
 }

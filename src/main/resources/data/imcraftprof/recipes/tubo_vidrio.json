@@ -1,0 +1,17 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "minecraft:glass",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:juntas_tubo",
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:tubo_vidrio",
+  "count": 4
+ }
+}

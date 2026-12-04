@@ -29,7 +29,13 @@ import java.util.Locale;
  * Contenedor (5.14.0). No tiene ventana: se usa con la terminal pegada a su toma (el frente, FACING). Al romperlo se
  * queda con lo de adentro (botín con copy_nbt) y pesa lo que carga.
  */
-public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBlock {
+public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBlock, NodoTubo {
+
+    /** 5.16.0: los tubos se le pegan por cualquier cara, pero el aire no sigue de largo por el contenedor. */
+    @Override
+    public boolean dejaPasar() {
+        return false;
+    }
 
     /** 5.14.2: candado puesto y marca de que lo forzaron (se ven en el bloque). */
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty CANDADO =

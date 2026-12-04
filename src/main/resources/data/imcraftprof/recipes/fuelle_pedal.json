@@ -1,0 +1,32 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "minecraft:leather",
+   "count": 6
+  },
+  {
+   "tag": "minecraft:planks",
+   "count": 4
+  },
+  {
+   "pieza": "tubo",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:resortes",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:juntas_tubo",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:clavos",
+   "count": 8
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:fuelle_pedal"
+ }
+}

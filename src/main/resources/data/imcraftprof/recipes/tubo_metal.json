@@ -1,0 +1,21 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "tubo",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:juntas_tubo",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:electrodos",
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:tubo_metal",
+  "count": 4
+ }
+}

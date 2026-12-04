@@ -1,0 +1,31 @@
+{
+ "textures": {
+  "t": "imcraftprof:item/tub3d/tubo_metal_tapa",
+  "particle": "imcraftprof:item/tub3d/tubo_metal_tapa"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    5,
+    5
+   ],
+   "to": [
+    11,
+    11,
+    5.01
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0.0,
+      0.0,
+      12.0,
+      12.0
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}
