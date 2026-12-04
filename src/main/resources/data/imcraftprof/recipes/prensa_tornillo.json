@@ -1,0 +1,30 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "tag": "minecraft:planks",
+   "count": 6
+  },
+  {
+   "tag": "minecraft:logs",
+   "count": 2
+  },
+  {
+   "pieza": "varilla",
+   "metal": "hierro",
+   "count": 1
+  },
+  {
+   "pieza": "placa",
+   "metal": "hierro",
+   "count": 2
+  },
+  {
+   "item": "minecraft:iron_ingot",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:prensa_tornillo"
+ }
+}

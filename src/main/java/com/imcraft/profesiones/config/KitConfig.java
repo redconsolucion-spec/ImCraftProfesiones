@@ -530,6 +530,20 @@ public final class KitConfig {
         public double generador_diesel_mb = 0.7;
         /** Radio del ruido que atrae monstruos (silenciador ×0.7, residencial ×0.45, carcasa ×0.6). */
         public double generador_ruido = 32;
+        /** 5.15.3a: de qué sale aceite: "id=objetos por litro" con la prensa eléctrica (la de la rueda 75 %, a mano {@link #aceite_mano}). */
+        public List<String> aceite_fuentes = new ArrayList<>(List.of(
+                "supplementaries:flax_seeds=32", "farmersdelight:cabbage_seeds=32", "minecraft:sunflower=12", "minecraft:cocoa_beans=16",
+                "minecraft:pumpkin_seeds=48", "minecraft:melon_seeds=64", "farmersdelight:tomato_seeds=128", "farmersdelight:rice=128",
+                "minecraft:wheat_seeds=256", "minecraft:beetroot_seeds=256", "imcraftprof:sebo=4", "butchery:animal_fat=4",
+                "farmersdelight:bacon=12", "croptopia:peanut=24", "croptopia:olive=48", "croptopia:soybean=64", "croptopia:corn=128",
+                "croptopia:mustard_seed=32", "croptopia:almond=20", "croptopia:walnut=20", "croptopia:pecan=20", "croptopia:cashew=24",
+                "croptopia:coconut=6", "croptopia:avocado=12", "croptopia:roasted_sunflower_seeds=24"));
+        /** Parte que saca la prensa de tornillo a mano. */
+        public double aceite_mano = 0.5;
+        /** Bloques que dan aceite usado con una botella (expresiones del id). */
+        public List<String> aceite_estufas = new ArrayList<>(List.of("farmersdelight:stove", ".*:.*(stove|oven|fryer|cooktop|grill).*"));
+        /** Litros de aceite usado por estufa (una vez): casa y cocina de restaurante (2+ estufas a 6 bloques). */
+        public int aceite_casa_min = 1, aceite_casa_max = 2, aceite_restaurante_min = 3, aceite_restaurante_max = 6;
         /** Consumo de los muebles de otros mods: "expresión del id del bloque=u/s" (la primera que coincide gana). */
         public List<String> energia_consumos = new ArrayList<>(List.of(
                 ".*(freezer|congelador).*=1.5", ".*(fridge|refri|nevera|refrigerator).*=1",
@@ -569,7 +583,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 36;
+    public static final int AJUSTES_VERSION = 37;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -722,6 +736,14 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 37 && d.mesas_recetas != null) {
+            // 5.15.3a: biodiésel a mano en la cocina; prensa de tornillo en el banco de carpintero
+            for (var e : java.util.Map.of("cocina", List.of("imcraftprof:biodiesel"),
+                    "banco_carpintero", List.of("imcraftprof:prensa_tornillo")).entrySet()) {
+                List<String> l = d.mesas_recetas.computeIfAbsent(e.getKey(), k -> new ArrayList<>());
+                for (String x : e.getValue()) if (!l.contains(x)) l.add(0, x);
+            }
         }
         if (v < 36 && d.mesas_recetas != null) {
             // 5.15.2: generador armado y sus piezas

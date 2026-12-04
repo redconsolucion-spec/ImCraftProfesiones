@@ -1,0 +1,125 @@
+"""Aceite y biodiésel (5.15.3a) en 3D realista (núcleo: tools/real3d_core.py; diseño en docs/PROPUESTA_ENERGIA.md).
+Uso:
+  python3 tools/aceite3d.py mod   -> al mod: botellas (aceite, aceite usado, biodiésel, glicerina), garrafa de biodiésel,
+                                     prensa de tornillo (bloque, manivela que gira y objeto), recetas, etiqueta, botín e idiomas
+"""
+import os, sys, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from real3d_core import caja as C, MATERIALES, escribir_modelo, A
+import generador3d as G
+
+MATERIALES.update({
+    'aceite_dorado': ((214, 168, 40), 'liso', 0.04), 'aceite_usado': ((96, 62, 24), 'liso', 0.06),
+    'biodiesel_ambar': ((232, 196, 72), 'liso', 0.03), 'glicerina': ((232, 226, 206), 'liso', 0.03),
+    'vidrio_botella': ((206, 226, 222), 'vidrio', 0.03), 'corcho': ((176, 132, 86), 'piedra', 0.08),
+    'pulpa': ((120, 96, 52), 'piedra', 0.16), 'mancha_aceite': ((70, 52, 26), 'piedra', 0.10),
+})
+D_OBJ = {'gui': {'rotation': [30, 225, 0], 'translation': [0, 0, 0], 'scale': [0.9, 0.9, 0.9]},
+         'ground': {'rotation': [0, 0, 0], 'translation': [0, 2, 0], 'scale': [0.4, 0.4, 0.4]},
+         'fixed': {'rotation': [0, 180, 0], 'translation': [0, 0, 0], 'scale': [0.7, 0.7, 0.7]},
+         'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.4, 0.4, 0.4]},
+         'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 2, 0], 'scale': [0.45, 0.45, 0.45]},
+         'firstperson_lefthand': {'rotation': [0, 225, 0], 'translation': [0, 2, 0], 'scale': [0.45, 0.45, 0.45]}}
+D_BLOQUE = {'gui': {'rotation': [30, 225, 0], 'translation': [0, 0, 0], 'scale': [0.625, 0.625, 0.625]},
+            'ground': {'rotation': [0, 0, 0], 'translation': [0, 3, 0], 'scale': [0.25, 0.25, 0.25]},
+            'fixed': {'rotation': [0, 0, 0], 'translation': [0, 0, 0], 'scale': [0.5, 0.5, 0.5]},
+            'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.375, 0.375, 0.375]},
+            'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 0, 0], 'scale': [0.4, 0.4, 0.4]},
+            'firstperson_lefthand': {'rotation': [0, 225, 0], 'translation': [0, 0, 0], 'scale': [0.4, 0.4, 0.4]}}
+
+
+def redondo_y(cx, cz, r, y0, y1, m, ancho=0.52):
+    """Cilindro de pie sin giros (como en lotes234_3d)."""
+    k, a = r * 0.8, r * ancho
+    return [C((cx - k, y0, cz - k), (cx + k, y1, cz + k), m), C((cx - r, y0, cz - a), (cx + r, y1, cz + a), m),
+            C((cx - a, y0, cz - r), (cx + a, y1, cz + r), m)]
+
+
+def botella(liquido, nivel=8.6, etiqueta=None, turbio=False):
+    """Botella de vidrio de 1 L (translúcida): el líquido se ve por dentro; cuello, corcho y etiqueta de papel."""
+    cs = redondo_y(8, 8, 2.5, 0.3, nivel, liquido)
+    if turbio: cs += redondo_y(8, 8, 2.55, 0.3, 1.3, 'mancha_aceite')
+    cs += redondo_y(8, 8, 2.9, 0.0, 9.4, 'vidrio') + redondo_y(8, 8, 2.0, 9.4, 10.4, 'vidrio')
+    cs += redondo_y(8, 8, 1.1, 10.4, 13.0, 'vidrio') + redondo_y(8, 8, 1.3, 12.6, 13.2, 'vidrio')
+    cs += redondo_y(8, 8, 0.9, 13.2, 14.6, 'corcho')
+    if etiqueta: cs += [C((5.4, 3.0, 10.9), (10.6, 7.0, 10.95), etiqueta), C((5.4, 3.6, 10.95), (10.6, 4.0, 11.0), 'blanco')]
+    return cs
+
+
+def prensa_fija():
+    """Prensa de tornillo de madera: base, bandeja de lámina con pico al frente (norte), dos postes, travesaño con tuerca,
+    plato de presión y pasta debajo."""
+    cs = [C((1, 0, 1), (15, 1.6, 15), 'madera_oscura'), C((2, 1.6, 2), (14, 2.0, 14), 'madera')]
+    cs += [C((3, 2.0, 3), (13, 4.2, 13), 'hierro'), C((3.6, 3.6, 3.6), (12.4, 3.9, 12.4), 'aceite_dorado'),      # bandeja
+           C((7, 2.6, 1.2), (9, 3.6, 3), 'hierro'), C((7.4, 3.0, 1.2), (8.6, 3.5, 3), 'aceite_dorado')]           # pico
+    for x0 in (1.2, 12.8):
+        cs += [C((x0, 1.6, 6.6), (x0 + 2, 15.4, 9.4), 'madera'), C((x0 - 0.2, 1.6, 6.4), (x0 + 2.2, 3.0, 9.6), 'madera_oscura')]
+    cs += [C((1, 12.8, 6.2), (15, 15.6, 9.8), 'madera_oscura'),                                                     # travesaño
+           C((6.6, 15.6, 6.6), (9.4, 16.4, 9.4), 'fierro_negro'),                                                   # tuerca
+           C((4.0, 6.6, 4.0), (12.0, 7.6, 12.0), 'hierro'), C((4.6, 4.2, 4.6), (11.4, 6.6, 11.4), 'pulpa')]        # plato y pasta
+    for x, z in ((1.6, 7.4), (14.4, 7.4)): cs.append(C((x - 0.3, 14.0, z - 0.3), (x + 0.3, 14.6, z + 0.3), 'acero_filo'))
+    return cs
+
+
+def prensa_manivela():
+    """Tornillo y manivela (giran en el eje 8, *, 8)."""
+    cs = [C((7.4, 7.6, 7.4), (8.6, 18.2, 8.6), 'acero')]
+    for k in range(6): cs.append(C((7.2, 9.0 + k * 1.4, 7.2), (8.8, 9.4 + k * 1.4, 8.8), 'acero_filo'))           # rosca
+    cs += [C((6.8, 18.2, 6.8), (9.2, 19.2, 9.2), 'fierro_negro'),
+           C((1.6, 18.4, 7.6), (14.4, 19.0, 8.4), 'hierro'),                                                        # barra
+           C((0.8, 18.0, 7.2), (1.8, 19.4, 8.8), 'madera'), C((14.2, 18.0, 7.2), (15.2, 19.4, 8.8), 'madera')]     # perillas
+    return cs
+
+
+NOMBRES = {'aceite': ('Aceite vegetal (1 L)', 'Vegetable oil (1 L)'), 'aceite_usado': ('Aceite usado (1 L)', 'Used cooking oil (1 L)'),
+           'biodiesel': ('Biodiésel (1 L)', 'Biodiesel (1 L)'), 'glicerina': ('Glicerina', 'Glycerin'),
+           'garrafa_biodiesel': ('Garrafa de biodiésel (10 L)', 'Biodiesel jerrycan (10 L)'),
+           'prensa_tornillo': ('Prensa de tornillo', 'Screw press')}
+
+
+def _j(ruta, d):
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    with open(ruta, 'w', encoding='utf-8') as fh: json.dump(d, fh, indent=1, ensure_ascii=False)
+
+
+def mod():
+    D = os.path.join(A, '..', '..', 'data', 'imcraftprof')
+    escribir_modelo('aceite', botella('aceite_dorado', etiqueta='verde'), D_OBJ, 'ace3d', translucido=True)
+    escribir_modelo('aceite_usado', botella('aceite_usado', 7.6, turbio=True), D_OBJ, 'ace3d', translucido=True)
+    escribir_modelo('biodiesel', botella('biodiesel_ambar', etiqueta='amarillo'), D_OBJ, 'ace3d', translucido=True)
+    escribir_modelo('glicerina', botella('glicerina', 6.0), D_OBJ, 'ace3d', translucido=True)
+    escribir_modelo('garrafa_biodiesel', G.garrafa('garrafa_verde'), D_OBJ, 'ace3d')
+    escribir_modelo('aceite/prensa_tornillo', prensa_fija(), None, 'ace3d', carpeta_modelo='block')
+    escribir_modelo('aceite/prensa_tornillo_manivela', prensa_manivela(), None, 'ace3d', carpeta_modelo='block')
+    escribir_modelo('prensa_tornillo', prensa_fija() + prensa_manivela(), D_BLOQUE, 'ace3d')
+    vs = {}
+    for fc, rot in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
+        vs[f'facing={fc}'] = {'model': 'imcraftprof:block/aceite/prensa_tornillo', 'y': rot}
+    _j(os.path.join(A, 'blockstates', 'prensa_tornillo.json'), {'variants': vs})
+    P = 'imcraftprof:'
+    _j(os.path.join(D, 'tags', 'items', 'aceites.json'), {'values': [P + 'aceite', P + 'aceite_usado']})
+    _j(os.path.join(D, 'recipes', 'biodiesel.json'), {'type': 'imcraftprof:con_cantidades', 'ingredientes': [
+        {'tag': P + 'aceites', 'count': 4}, {'item': P + 'etanol', 'count': 1}, {'item': P + 'lejia', 'count': 1}],
+        'result': {'item': P + 'biodiesel', 'count': 4}})
+    _j(os.path.join(D, 'recipes', 'prensa_tornillo.json'), {'type': 'imcraftprof:con_cantidades', 'ingredientes': [
+        {'tag': 'minecraft:planks', 'count': 6}, {'tag': 'minecraft:logs', 'count': 2}, {'pieza': 'varilla', 'metal': 'hierro', 'count': 1},
+        {'pieza': 'placa', 'metal': 'hierro', 'count': 2}, {'item': 'minecraft:iron_ingot', 'count': 1}], 'result': {'item': P + 'prensa_tornillo'}})
+    _j(os.path.join(D, 'recipes', 'jabon_glicerina.json'), {'type': 'minecraft:crafting_shapeless', 'category': 'misc', 'ingredients': [
+        {'item': P + 'glicerina'}, {'item': P + 'glicerina'}, {'item': P + 'lejia'}], 'result': {'item': P + 'jabon', 'count': 8}})
+    _j(os.path.join(D, 'recipes', 'aceite_de_oliva.json'), {'conditions': [{'type': 'forge:mod_loaded', 'modid': 'croptopia'}],
+        'type': 'minecraft:crafting_shapeless', 'category': 'misc',
+        'ingredients': [{'item': 'croptopia:olive_oil'}] * 4, 'result': {'item': P + 'aceite'}})
+    _j(os.path.join(D, 'loot_tables', 'blocks', 'prensa_tornillo.json'), {'type': 'minecraft:block', 'pools': [{'rolls': 1,
+        'entries': [{'type': 'minecraft:item', 'name': P + 'prensa_tornillo'}], 'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
+    for idioma, k in (('es_mx', 0), ('es_es', 0), ('en_us', 1)):
+        ruta = os.path.join(A, 'lang', idioma + '.json')
+        datos = json.load(open(ruta, encoding='utf-8'))
+        for i, n in NOMBRES.items(): datos['item.imcraftprof.' + i] = n[k]
+        datos['block.imcraftprof.prensa_tornillo'] = NOMBRES['prensa_tornillo'][k]
+        _j(ruta, datos)
+    print('aceite 5.15.3a: modelos, recetas, etiqueta e idiomas')
+
+
+if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] == 'mod': mod()
+    else: print(__doc__)

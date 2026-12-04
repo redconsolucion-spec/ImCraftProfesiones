@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/aceite/prensa_tornillo",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/aceite/prensa_tornillo",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/aceite/prensa_tornillo",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/aceite/prensa_tornillo",
+   "y": 270
+  }
+ }
+}

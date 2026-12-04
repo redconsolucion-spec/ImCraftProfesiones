@@ -180,7 +180,8 @@ public class GeneradorBlock extends BaseEntityBlock {
     /** Combustible con lo que traigas (mano o cursor): null si no es combustible. */
     @Nullable
     public static String combustible(ServerPlayer p, GeneradorBlockEntity be, ItemStack st, java.util.function.Consumer<ItemStack> poner, boolean shift) {
-        if (id(st).equals("imcraftprof:garrafa_diesel")) return diesel(p, be, st);
+        if (id(st).equals("imcraftprof:garrafa_diesel")) return diesel(p, be, st, false);
+        if (id(st).equals("imcraftprof:garrafa_biodiesel")) return diesel(p, be, st, true);   // 5.15.3a
         if (id(st).equals("imcraftprof:garrafa")) return shift ? sacarDiesel(p, be, st) : "La garrafa está vacía (Shift = sacar 10 L de diésel del tanque).";
         if (st.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent()) return gasolina(p, be, st, poner, shift);
         return null;
@@ -214,25 +215,27 @@ public class GeneradorBlock extends BaseEntityBlock {
     }
 
     /** Garrafa de diésel (10 L): se vacía completa en el tanque y queda la garrafa. */
-    private static String diesel(ServerPlayer p, GeneradorBlockEntity be, ItemStack mano) {
+    private static String diesel(ServerPlayer p, GeneradorBlockEntity be, ItemStack mano, boolean bio) {
         if (be.capacidad() - be.combustible < 10000) return "No caben 10 L en el tanque.";
         String[] err = {""};
         if (be.meter("diesel", 10000, err) < 0) return err[0];
+        if (bio) be.bio += 10000;
         if (!p.getAbilities().instabuild) {
             mano.shrink(1);
             GeneradorBlockEntity.dar(p, new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("imcraftprof", "garrafa"))));
         }
         p.serverLevel().playSound(null, be.getBlockPos(), SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.8F, 0.9F);
         be.sync();
-        return String.format(java.util.Locale.ROOT, "Le echaste 10 L de diésel (%.1f / %d L).", be.combustible / 1000, be.capacidad() / 1000);
+        return String.format(java.util.Locale.ROOT, "Le echaste 10 L de %s (%.1f / %d L).", bio ? "biodiésel" : "diésel", be.combustible / 1000, be.capacidad() / 1000);
     }
 
     /** Shift + garrafa vacía: saca 10 L de diésel del tanque. */
     private static String sacarDiesel(ServerPlayer p, GeneradorBlockEntity be, ItemStack mano) {
         if (!"diesel".equals(be.tipoComb) || be.combustible < 10000) return "El tanque no tiene 10 L de diésel.";
+        boolean bio = be.bio > be.combustible / 2;
         be.sacar(10000);
         mano.shrink(1);
-        GeneradorBlockEntity.dar(p, new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("imcraftprof", "garrafa_diesel"))));
+        GeneradorBlockEntity.dar(p, new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation("imcraftprof", bio ? "garrafa_biodiesel" : "garrafa_diesel"))));
         be.sync();
         return "Llenaste la garrafa con 10 L de diésel.";
     }

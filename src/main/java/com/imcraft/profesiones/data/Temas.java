@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class Temas {
 
-    public static final int VERSION = 19;   // 18: anemómetro y mejoras de energía (5.15.1); 19: generador armado (5.15.2)
+    public static final int VERSION = 20;   // 18: anemómetro y mejoras (5.15.1); 19: generador armado (5.15.2); 20: biodiésel (5.15.3a)
 
     public static class Tema {
         public String nombre;
@@ -127,6 +127,7 @@ public final class Temas {
         c.put("cemento", new Categoria("Cal, cemento y concreto", "albanileria", "imcraftprof:cal_viva", "imcraftprof:cemento", "*:*concrete*"));
         c.put("hornos", new Categoria("Hornos", "albanileria", "minecraft:furnace", "minecraft:smoker", "minecraft:blast_furnace"));
         c.put("jabon", new Categoria("Jabón y lejía", "quimica", "imcraftprof:jabon", "imcraftprof:lejia", "imcraftprof:sebo"));
+        c.put("biodiesel", new Categoria("Biodiésel", "quimica", "imcraftprof:biodiesel", "imcraftprof:glicerina", "imcraftprof:garrafa_biodiesel"));
         c.put("etanol", new Categoria("Etanol casero", "quimica", "imcraftprof:alambique", "imcraftprof:etanol"));
         c.put("pociones", new Categoria("Pociones", "quimica", "minecraft:brewing_stand", "minecraft:fermented_spider_eye",
                 "minecraft:glistering_melon_slice", "minecraft:magma_cream", "minecraft:blaze_powder", "minecraft:golden_carrot"));

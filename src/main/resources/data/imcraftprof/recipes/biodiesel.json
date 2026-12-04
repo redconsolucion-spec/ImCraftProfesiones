@@ -1,0 +1,21 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "tag": "imcraftprof:aceites",
+   "count": 4
+  },
+  {
+   "item": "imcraftprof:etanol",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:lejia",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:biodiesel",
+  "count": 4
+ }
+}

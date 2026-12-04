@@ -196,6 +196,7 @@ public class MolinoRenderer implements BlockEntityRenderer<EnergiaBlockEntity> {
             event.registerBlockEntityRenderer(ModBlocks.ENERGIA_BE.get(), MolinoRenderer::new);
             event.registerBlockEntityRenderer(ModBlocks.ANEMOMETRO_BE.get(), AnemometroRenderer::new);   // 5.15.1
             event.registerBlockEntityRenderer(ModBlocks.GENERADOR_BE.get(), GeneradorRenderer::new);   // 5.15.2
+            event.registerBlockEntityRenderer(ModBlocks.PRENSA_TORNILLO_BE.get(), PrensaRenderer::new);   // 5.15.3a
         }
 
         @SubscribeEvent
@@ -207,6 +208,7 @@ public class MolinoRenderer implements BlockEntityRenderer<EnergiaBlockEntity> {
                     "freno_pinza", "volante", "regulador"}) event.register(mej(n));
             event.register(AnemometroRenderer.CAZOLETAS);
             for (String n : GeneradorRenderer.MODELOS) event.register(GeneradorRenderer.rl(n));   // 5.15.2
+            event.register(PrensaRenderer.TORNILLO);   // 5.15.3a
         }
 
         @SubscribeEvent

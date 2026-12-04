@@ -227,7 +227,8 @@ public class GeneradorScreen extends AbstractContainerScreen<GeneradorMenu> {
         g.fill(fx - 1, fy - 1, fx + 19, fy + 19, AMBAR);
         g.fill(fx, fy, fx + 18, fy + 18, 0xFF15191E);
         int tipo = menu.datos.get(GeneradorMenu.D_TIPO);
-        var icono = ForgeRegistries.ITEMS.getValue(tipo == 2 ? new net.minecraft.resources.ResourceLocation("imcraftprof", "garrafa_diesel")
+        var icono = ForgeRegistries.ITEMS.getValue(tipo == 3 ? new net.minecraft.resources.ResourceLocation("imcraftprof", "garrafa_biodiesel")
+                : tipo == 2 ? new net.minecraft.resources.ResourceLocation("imcraftprof", "garrafa_diesel")
                 : new net.minecraft.resources.ResourceLocation("vehicle_restored", "jerry_can"));
         if (icono != null && icono != net.minecraft.world.item.Items.AIR) g.renderItem(new ItemStack(icono), fx + 1, fy + 1);
         double litros = menu.datos.get(GeneradorMenu.D_COMB) / 10.0;
@@ -236,7 +237,7 @@ public class GeneradorScreen extends AbstractContainerScreen<GeneradorMenu> {
         g.fill(mx0 - 1, fy + 1, mx1 + 1, fy + 9, 0xFF111111);
         g.fill(mx0, fy + 2, mx1, fy + 8, 0xFF1D2024);
         g.fillGradient(mx0, fy + 2, mx0 + (int) Math.round((mx1 - mx0) * Math.min(1, litros / cap)), fy + 8, 0xFFD8B43A, 0xFF4FA04A);
-        String t = String.format(Locale.ROOT, "%.1f / %d L %s", litros, cap, tipo == 2 ? "diésel" : tipo == 1 ? "gasolina" : "");
+        String t = String.format(Locale.ROOT, "%.1f / %d L %s", litros, cap, tipo == 3 ? "biodiésel" : tipo == 2 ? "diésel" : tipo == 1 ? "gasolina" : "");
         g.drawString(font, t, mx0, fy + 10, 0xFFE9E5D8, true);
         // marco del inventario
         g.fill(x + GeneradorMenu.INV_X - 2, y + GeneradorMenu.INV_Y - 2, x + GeneradorMenu.INV_X + 164, y + GeneradorMenu.BARRA_Y + 20, SOMBRA);

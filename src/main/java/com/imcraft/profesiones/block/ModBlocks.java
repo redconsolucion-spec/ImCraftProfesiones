@@ -342,6 +342,22 @@ public final class ModBlocks {
             MENUS.register("generador", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(
                     com.imcraft.profesiones.block.generador.GeneradorMenu::client));
 
+    // ------------------------------------------------------------------ 5.15.3a: aceite y biodiésel
+    public static final RegistryObject<Block> PRENSA_TORNILLO = BLOCKS.register("prensa_tornillo", () -> new com.imcraft.profesiones.block.aceite.PrensaBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2f, 3f).sound(SoundType.WOOD).noOcclusion()));
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<com.imcraft.profesiones.block.aceite.PrensaBlockEntity>> PRENSA_TORNILLO_BE =
+            BLOCK_ENTITIES.register("prensa_tornillo", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.aceite.PrensaBlockEntity::new,
+                    PRENSA_TORNILLO.get()).build(null));
+
+    static {
+        ENERGIA_ITEMS.add(ModItems.ITEMS.register("prensa_tornillo", () -> new BlockItem(PRENSA_TORNILLO.get(), new Item.Properties())));
+        for (String id : new String[]{"aceite", "aceite_usado", "biodiesel", "glicerina"})
+            ENERGIA_ITEMS.add(ModItems.ITEMS.register(id, () -> new Item(new Item.Properties().stacksTo(16)
+                    .craftRemainder(id.equals("glicerina") ? net.minecraft.world.item.Items.GLASS_BOTTLE : null))));
+        ENERGIA_ITEMS.add(ModItems.ITEMS.register("garrafa_biodiesel", () -> new Item(new Item.Properties().stacksTo(1))));
+    }
+
     static {
         ENERGIA_ITEMS.add(ModItems.ITEMS.register("generador", () -> new BlockItem(GENERADOR.get(), new Item.Properties().stacksTo(1)) {
             @Override
@@ -369,7 +385,7 @@ public final class ModBlocks {
                                 .withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
                 }
             }));
-        ENERGIA_ITEMS.add(ModItems.ITEMS.register("garrafa", () -> new Item(new Item.Properties().stacksTo(16))));
+        ENERGIA_ITEMS.add(ModItems.ITEMS.register("garrafa", () -> new com.imcraft.profesiones.item.GarrafaItem(new Item.Properties().stacksTo(16))));
         ENERGIA_ITEMS.add(ModItems.ITEMS.register("garrafa_diesel", () -> new Item(new Item.Properties().stacksTo(1))));
     }
 

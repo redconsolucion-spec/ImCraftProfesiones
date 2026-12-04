@@ -623,5 +623,12 @@
  "item.imcraftprof.carcasa_insonorizada": "Soundproof enclosure",
  "item.imcraftprof.garrafa": "Empty jerrycan",
  "item.imcraftprof.garrafa_diesel": "Diesel jerrycan (10 L)",
- "block.imcraftprof.generador": "Assembled generator"
+ "block.imcraftprof.generador": "Assembled generator",
+ "item.imcraftprof.aceite": "Vegetable oil (1 L)",
+ "item.imcraftprof.aceite_usado": "Used cooking oil (1 L)",
+ "item.imcraftprof.biodiesel": "Biodiesel (1 L)",
+ "item.imcraftprof.glicerina": "Glycerin",
+ "item.imcraftprof.garrafa_biodiesel": "Biodiesel jerrycan (10 L)",
+ "item.imcraftprof.prensa_tornillo": "Screw press",
+ "block.imcraftprof.prensa_tornillo": "Screw press"
 }

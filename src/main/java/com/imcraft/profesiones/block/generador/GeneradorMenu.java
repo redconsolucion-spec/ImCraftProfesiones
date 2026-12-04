@@ -68,7 +68,7 @@ public class GeneradorMenu extends AbstractContainerMenu {
                 return switch (i) {
                     case D_COMB -> (int) Math.round(be.combustible / 100);
                     case D_CAP -> be.capacidad() / 1000;
-                    case D_TIPO -> tipo(be.tipoComb.isEmpty() ? be.combustibleMotor() : be.tipoComb);
+                    case D_TIPO -> tipo(be.tipoComb.isEmpty() ? be.combustibleMotor() : be.tipoComb) + (be.bio > be.combustible / 2 && be.bio > 0 ? 1 : 0);
                     case D_TEMP -> (int) Math.round(be.temp);
                     case D_DADO -> (int) Math.round(be.dado * 10);
                     case D_POT -> (int) Math.round(be.potencia() * 10);

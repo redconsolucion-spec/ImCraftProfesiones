@@ -1,0 +1,27 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "croptopia"
+  }
+ ],
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "croptopia:olive_oil"
+  },
+  {
+   "item": "croptopia:olive_oil"
+  },
+  {
+   "item": "croptopia:olive_oil"
+  },
+  {
+   "item": "croptopia:olive_oil"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:aceite"
+ }
+}

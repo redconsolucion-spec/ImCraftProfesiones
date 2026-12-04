@@ -623,5 +623,12 @@
  "item.imcraftprof.carcasa_insonorizada": "Carcasa insonorizada",
  "item.imcraftprof.garrafa": "Garrafa vacía",
  "item.imcraftprof.garrafa_diesel": "Garrafa de diésel (10 L)",
- "block.imcraftprof.generador": "Generador armado"
+ "block.imcraftprof.generador": "Generador armado",
+ "item.imcraftprof.aceite": "Aceite vegetal (1 L)",
+ "item.imcraftprof.aceite_usado": "Aceite usado (1 L)",
+ "item.imcraftprof.biodiesel": "Biodiésel (1 L)",
+ "item.imcraftprof.glicerina": "Glicerina",
+ "item.imcraftprof.garrafa_biodiesel": "Garrafa de biodiésel (10 L)",
+ "item.imcraftprof.prensa_tornillo": "Prensa de tornillo",
+ "block.imcraftprof.prensa_tornillo": "Prensa de tornillo"
 }

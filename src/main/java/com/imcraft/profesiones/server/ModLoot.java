@@ -139,6 +139,9 @@ public final class ModLoot {
         mas("edificio/gasolinera", d(P + "garrafa_diesel", 3), d(P + "garrafa", 2));
         mas("cochera", d(P + "garrafa_diesel", 1), d(P + "garrafa", 1));
         mas("edificio/reten", d(P + "garrafa_diesel", 2));
+        // 5.15.3a: aceite usado de cocina (casas y el bar)
+        mas("cocina", d(P + "aceite_usado", 3, 1, 2));
+        mas("edificio/bar", d(P + "aceite_usado", 4, 2, 4));
         mas("edificio/ferreteria", d(P + "manguera", 1));
         // 4.9.0: revistas de refuerzos
         mas("edificio/ferreteria", d(P + "revista_refuerzos_1", 1));

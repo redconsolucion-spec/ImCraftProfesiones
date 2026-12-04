@@ -58,6 +58,8 @@ public class GeneradorBlockEntity extends BlockEntity {
     public double combustible = 0;
     /** "", "gasolina" o "diesel". */
     public String tipoComb = "";
+    /** 5.15.3a: mB de biodiésel dentro del diésel del tanque (ensucia más el filtro). */
+    public double bio = 0;
     public boolean encendido, disyuntor, recalentado, auto;
     public double temp = 20;
     public long segundos = 0;
@@ -155,7 +157,9 @@ public class GeneradorBlockEntity extends BlockEntity {
                 return;
             }
             boolean diesel = "diesel".equals(tipoComb);
-            combustible -= (diesel ? a.generador_diesel_mb : a.generador_gasolina_mb) * dado + (diesel ? 1.2 : 2.0);
+            double gasto = (diesel ? a.generador_diesel_mb : a.generador_gasolina_mb) * dado + (diesel ? 1.2 : 2.0);
+            if (bio > 0 && combustible > 0) bio = Math.max(0, bio - gasto * bio / combustible);
+            combustible -= gasto;
             if (combustible <= 0) {
                 combustible = 0;
                 apagar(l, "Se le acabó el combustible al generador.");
@@ -204,7 +208,7 @@ public class GeneradorBlockEntity extends BlockEntity {
                 case ALTERNADOR -> 150;
                 case REFRIGERACION -> temp > 95 ? 40 : 120;
                 case CENTRALITA -> 300;
-                case FILTRO -> 90;
+                case FILTRO -> bio > combustible / 2 ? 60 : 90;   // 5.15.3a: el biodiésel ensucia más
                 case ESCAPE -> 200;
                 case CARCASA -> 600;
                 default -> 0;
@@ -424,6 +428,12 @@ public class GeneradorBlockEntity extends BlockEntity {
         return t.equals("diesel") ? "diésel" : t.equals("gasolina") ? "gasolina" : "nada";
     }
 
+    /** Nombre de lo que tiene el tanque (diésel, biodiésel o mezcla). */
+    public String nombreTanque() {
+        if (!"diesel".equals(tipoComb) || bio < 1) return nombreComb(tipoComb.isEmpty() ? combustibleMotor() : tipoComb);
+        return bio > combustible * 0.95 ? "biodiésel" : "diésel con biodiésel";
+    }
+
     /** Mete combustible; devuelve lo que entró (mB) o -1 si no es compatible (con el motivo en {@code err[0]}). */
     public int meter(String tipo, int mb, String[] err) {
         String motor = combustibleMotor();
@@ -449,9 +459,11 @@ public class GeneradorBlockEntity extends BlockEntity {
     public int sacar(int mb) {
         int q = (int) Math.min(mb, Math.floor(combustible));
         combustible -= q;
+        if (bio > 0) bio = Math.max(0, bio - q * (combustible + q > 0 ? bio / (combustible + q) : 1));
         if (combustible < 1) {
             combustible = 0;
             tipoComb = "";
+            bio = 0;
         }
         setChanged();
         return q;
@@ -464,7 +476,7 @@ public class GeneradorBlockEntity extends BlockEntity {
         out.add(String.format(Locale.ROOT, "Generador armado: %s%s. Da %.1f de %.0f u/s (piden %.1f).",
                 encendido ? "ENCENDIDO" : "apagado", disyuntor ? ", DISYUNTOR SALTADO" : "", dado, potencia(), pedidoUltimo));
         out.add(String.format(Locale.ROOT, "Combustible: %.1f / %d L de %s. Temperatura: %.0f °C. Uso: %d h %02d min.",
-                combustible / 1000, capacidad() / 1000, nombreComb(tipoComb.isEmpty() ? combustibleMotor() : tipoComb), temp,
+                combustible / 1000, capacidad() / 1000, nombreTanque(), temp,
                 segundos / 3600, (segundos / 60) % 60));
         StringBuilder s = new StringBuilder();
         for (Casilla c : Casilla.values()) {
@@ -515,6 +527,7 @@ public class GeneradorBlockEntity extends BlockEntity {
         t.putString("motorVR", motorVR);
         t.putDouble("comb", combustible);
         t.putString("tipo", tipoComb);
+        t.putDouble("bio", bio);
         t.putBoolean("on", encendido);
         t.putBoolean("disy", disyuntor);
         t.putBoolean("recal", recalentado);
@@ -534,6 +547,7 @@ public class GeneradorBlockEntity extends BlockEntity {
         motorVR = t.getString("motorVR");
         combustible = t.getDouble("comb");
         tipoComb = t.getString("tipo");
+        bio = t.getDouble("bio");
         encendido = t.getBoolean("on");
         disyuntor = t.getBoolean("disy");
         recalentado = t.getBoolean("recal");
