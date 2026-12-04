@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class Temas {
 
-    public static final int VERSION = 13;
+    public static final int VERSION = 14;
 
     public static class Tema {
         public String nombre;
@@ -78,6 +78,12 @@ public final class Temas {
     /** Categorías por defecto (también definen los libritos que existen). En orden: la primera que coincide gana. */
     public static Map<String, Categoria> categoriasDefecto() {
         Map<String, Categoria> c = new LinkedHashMap<>();
+        // 5.14.1: almacenamiento (contenedores, terminal, piezas y juegos de ampliación)
+        c.put("almacenes", new Categoria("Almacenes", "almacenes", "imcraftprof:arcon_chico", "imcraftprof:gabinete_mediano",
+                "imcraftprof:contenedor_grande", "imcraftprof:boveda_industrial", "imcraftprof:terminal_directa", "imcraftprof:toma_almacen",
+                "imcraftprof:escuadras_hierro", "imcraftprof:marco_varillas", "imcraftprof:lamina_acanalada", "imcraftprof:esquinero_fundicion",
+                "imcraftprof:barra_cierre", "imcraftprof:bobina_cobre", "imcraftprof:prensa_compactadora", "imcraftprof:manometro",
+                "imcraftprof:contador_rodillos", "imcraftprof:fichero", "imcraftprof:ampliacion_*"));
         c.put("abono", new Categoria("Abono y composta", "huerto", "minecraft:bone_meal", "minecraft:composter", "imcraftprof:biodigestor"));
         c.put("tintes", new Categoria("Tintes naturales", "huerto", "minecraft:*_dye"));
         c.put("carbon_vegetal", new Categoria("Carbón vegetal", "carbon", "minecraft:charcoal", "imcraftprof:carbonera", "imcraftprof:ceniza"));
@@ -200,6 +206,7 @@ public final class Temas {
         t.put("herreria_avanzada", new Tema("Herrería avanzada (diamante y netherita)", "herreria", "", 3, "manos", 0.15F,
                 l("imcraftprof:guantes_cuero"), "herreria_avanzada"));
         t.put("mecanica", new Tema("Mecánica", "mecanica", "", 2, "dedos", 0.12F, GUANTES, "mecanica", "refuerzos_1", "refuerzos_2"));
+        t.put("almacenes", new Tema("Bodegas y almacenes", "mecanica", "herreria", 2, "dedos", 0.10F, GUANTES, "almacenes"));
         t.put("quimica", new Tema("Química casera", "quimica", "", 2, "intoxicacion", 0.15F, l("imcraftprof:guantes_nitrilo",
                 "imcraftprof:cubrebocas", "imcraftprof:respirador"), "quimica"));
         t.put("electronica", new Tema("Electrónica", "electronica", "", 3, "manos", 0.12F, GUANTES, "electronica"));

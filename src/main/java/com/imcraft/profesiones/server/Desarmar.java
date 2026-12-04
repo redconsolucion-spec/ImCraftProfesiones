@@ -68,6 +68,11 @@ public final class Desarmar {
             p.displayClientMessage(Component.literal("Esto no se desarma; pícalo normal.").withStyle(ChatFormatting.GRAY), true);
             return;
         }
+        if (p.level().getBlockEntity(pos) instanceof com.imcraft.profesiones.almacen.AlmacenBlockEntity alm && !alm.datos().isEmpty()) {
+            // 5.14.1: un contenedor se desarma vacío (si no, se perdería lo de adentro)
+            p.displayClientMessage(Component.literal(g.nombre + ": vacíalo antes de desarmarlo.").withStyle(ChatFormatting.GOLD), true);
+            return;
+        }
         Trabajo actual = TRABAJOS.get(p.getUUID());
         if (actual != null && actual.pos.equals(pos)) return;
         String h = Desguace.herramienta(g, mano);

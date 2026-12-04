@@ -365,6 +365,13 @@ NOMBRES = {  # id: (español, inglés)
     'bobina_cobre': ('Bobina de cobre', 'Copper coil'), 'prensa_compactadora': ('Prensa compactadora', 'Compacting press'),
     'manometro': ('Manómetro', 'Pressure gauge'), 'contador_rodillos': ('Contador de rodillos', 'Drum counter'), 'fichero': ('Fichero', 'Card index'),
 }
+NOMBRES.update({
+    'revista_almacenes': ('Revista: Bodegas y almacenes', 'Magazine: Warehouses and storage'),
+    'diy_almacenes': ('Hágalo usted mismo: Almacenes', 'Do it yourself: Storage'),
+    'ampliacion_mediano': ('Juego de ampliación: a gabinete (mediano)', 'Upgrade kit: to cabinet (medium)'),
+    'ampliacion_grande': ('Juego de ampliación: a contenedor (grande)', 'Upgrade kit: to container (large)'),
+    'ampliacion_industrial': ('Juego de ampliación: a bóveda (industrial)', 'Upgrade kit: to vault (industrial)'),
+})
 BLOQUES = ('arcon_chico', 'gabinete_mediano', 'contenedor_grande', 'boveda_industrial', 'terminal_directa')
 
 
@@ -397,6 +404,14 @@ RECETAS = {  # id: (ingredientes, cantidad que sale, condición de mod)
 }
 
 
+RECETAS.update({   # 5.14.1: juegos de ampliación (lo del contenedor nuevo menos la toma y parte del cuerpo)
+    'ampliacion_mediano': ([I(P_ + 'marco_varillas'), P('placa', 'hierro', 4), I(P_ + 'remaches', 24)], 1, None),
+    'ampliacion_grande': ([I(P_ + 'lamina_acanalada', 4), I(P_ + 'esquinero_fundicion', 8), I(P_ + 'barra_cierre', 2), I(P_ + 'remaches', 48)], 1, None),
+    'ampliacion_industrial': ([P('placa', 'acero', 8), I('vehicle_restored:servo_motor'), I(P_ + 'bobina_cobre'), I(P_ + 'prensa_compactadora'),
+                               I(P_ + 'manometro'), I(P_ + 'remaches', 48)], 1, 'vehicle_restored'),
+})
+
+
 def _json(ruta, datos):
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
     with open(ruta, 'w', encoding='utf-8') as fh:
@@ -424,6 +439,10 @@ def modelos():
         _json(os.path.join(D, 'loot_tables', 'blocks', i + '.json'), {'type': 'minecraft:block', 'pools': [pool]})
     for i, _, fn in PIEZAS3D:
         escribir_modelo(i, fn(), D_PIEZA, 'alm3d')
+    for _, items in grupos_5141():   # 5.14.1: revista, librito y juegos de ampliación
+        for i, _, cajas, disp in items:
+            escribir_modelo(i, cajas, disp, 'alm3d')
+    _json(os.path.join(D, 'recipes', 'ampliar_almacen.json'), {'type': 'imcraftprof:ampliar_almacen', 'category': 'misc'})
     for i, (ings, n, mod) in RECETAS.items():
         r = {'type': 'imcraftprof:con_cantidades', 'ingredientes': ings, 'result': dict({'item': P_ + i}, **({'count': n} if n > 1 else {}))}
         if mod: r = dict({'conditions': [{'type': 'forge:mod_loaded', 'modid': mod}]}, **r)

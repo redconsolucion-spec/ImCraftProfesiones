@@ -1,0 +1,21 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "imcraftprof:marco_varillas",
+   "count": 1
+  },
+  {
+   "pieza": "placa",
+   "metal": "hierro",
+   "count": 4
+  },
+  {
+   "item": "imcraftprof:remaches",
+   "count": 24
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:ampliacion_mediano"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "imcraftprof:lamina_acanalada",
+   "count": 4
+  },
+  {
+   "item": "imcraftprof:esquinero_fundicion",
+   "count": 8
+  },
+  {
+   "item": "imcraftprof:barra_cierre",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:remaches",
+   "count": 48
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:ampliacion_grande"
+ }
+}

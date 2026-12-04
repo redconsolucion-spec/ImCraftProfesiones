@@ -505,7 +505,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 31;
+    public static final int AJUSTES_VERSION = 32;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -658,6 +658,14 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 32 && d.mesas_recetas != null) {
+            // 5.14.1: juegos de ampliación del almacenamiento
+            for (var e : java.util.Map.of("soldadura", List.of("imcraftprof:ampliacion_mediano", "imcraftprof:ampliacion_grande"),
+                    "taller_mecanico", List.of("imcraftprof:ampliacion_industrial")).entrySet()) {
+                List<String> l = d.mesas_recetas.computeIfAbsent(e.getKey(), k -> new ArrayList<>());
+                for (String x : e.getValue()) if (!l.contains(x)) l.add(0, x);
+            }
         }
         if (v < 31 && d.mesas_recetas != null) {
             // 5.14.0: almacenamiento (contenedores, terminal y sus piezas)

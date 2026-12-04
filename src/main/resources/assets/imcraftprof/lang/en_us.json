@@ -585,5 +585,10 @@
  "item.imcraftprof.prensa_compactadora": "Compacting press",
  "item.imcraftprof.manometro": "Pressure gauge",
  "item.imcraftprof.contador_rodillos": "Drum counter",
- "item.imcraftprof.fichero": "Card index"
+ "item.imcraftprof.fichero": "Card index",
+ "item.imcraftprof.revista_almacenes": "Magazine: Warehouses and storage",
+ "item.imcraftprof.diy_almacenes": "Do it yourself: Storage",
+ "item.imcraftprof.ampliacion_mediano": "Upgrade kit: to cabinet (medium)",
+ "item.imcraftprof.ampliacion_grande": "Upgrade kit: to container (large)",
+ "item.imcraftprof.ampliacion_industrial": "Upgrade kit: to vault (industrial)"
 }

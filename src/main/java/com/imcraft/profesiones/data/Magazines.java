@@ -28,7 +28,8 @@ public final class Magazines {
             new Magazine("quimica", "Química casera", "Jabón, lejía, salitre, alambique y pociones"),
             new Magazine("refuerzos_1", "Reforzando tu nave I", "Refuerzos improvisados para autos: madera y lámina"),
             new Magazine("conservas", "Conservas caseras", "Enlatar bien: frascos, latas y baño María (menos botulismo)"),
-            new Magazine("refuerzos_2", "Reforzando tu nave II", "Refuerzos de acero para autos: reja, placas, tubo, púas y pala en V")
+            new Magazine("refuerzos_2", "Reforzando tu nave II", "Refuerzos de acero para autos: reja, placas, tubo, púas y pala en V"),
+            new Magazine("almacenes", "Bodegas y almacenes", "Contenedores, terminal y sus piezas; ampliar sin vaciar")
     );
 
     public static Magazine get(String id) {

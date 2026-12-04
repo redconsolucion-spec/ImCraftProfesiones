@@ -44,6 +44,17 @@ public final class AlmacenRegistro {
             this.lugares = lugares;
             this.kg = kg;
         }
+
+        /** El tamaño siguiente (para ampliar), o null si ya es el más grande. */
+        @Nullable
+        public Tamano siguiente() {
+            return ordinal() + 1 < values().length ? values()[ordinal() + 1] : null;
+        }
+
+        /** Id del juego de ampliación que lleva A este tamaño (ampliacion_mediano...). */
+        public String juego() {
+            return "ampliacion_" + name().toLowerCase(java.util.Locale.ROOT);
+        }
     }
 
     public static final Map<Tamano, RegistryObject<Block>> BLOQUES = new LinkedHashMap<>();
@@ -85,6 +96,14 @@ public final class AlmacenRegistro {
         }
     }
 
+    /** 5.14.1: juegos de ampliación (a mediano, grande e industrial): el contenedor + su juego = el siguiente, con todo adentro. */
+    public static final Map<Tamano, RegistryObject<Item>> JUEGOS = new LinkedHashMap<>();
+
+    static {
+        for (Tamano t : Tamano.values())
+            if (t != Tamano.CHICO) JUEGOS.put(t, ModItems.ITEMS.register(t.juego(), () -> new Item(new Item.Properties().stacksTo(1))));
+    }
+
     /** Lo que pide cada cosa: habilidad -> nivel (además de la mesa, que va en Mesas/mesas_recetas). */
     public static final Map<String, Map<String, Integer>> REQUISITOS = new LinkedHashMap<>();
 
@@ -104,6 +123,10 @@ public final class AlmacenRegistro {
         REQUISITOS.put("contenedor_grande", orden("herreria", 6, "mecanica", 4));
         REQUISITOS.put("boveda_industrial", orden("mecanica", 7, "herreria", 6, "electronica", 4));
         REQUISITOS.put("terminal_directa", Map.of("mecanica", 3));
+        // 5.14.1: los juegos piden lo mismo que el contenedor al que llevan
+        REQUISITOS.put("ampliacion_mediano", REQUISITOS.get("gabinete_mediano"));
+        REQUISITOS.put("ampliacion_grande", REQUISITOS.get("contenedor_grande"));
+        REQUISITOS.put("ampliacion_industrial", REQUISITOS.get("boveda_industrial"));
     }
 
     private static Map<String, Integer> orden(Object... kv) {
@@ -137,7 +160,9 @@ public final class AlmacenRegistro {
     }
 
     /** Carga la clase (y con ella los registros) desde el constructor del mod. */
-    public static void init() {}
+    public static void init() {
+        AmpliarRecipe.SERIALIZER.getId();
+    }
 
     private AlmacenRegistro() {}
 }

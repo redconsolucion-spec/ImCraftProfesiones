@@ -253,6 +253,10 @@ public final class Conocimiento {
             SkillData.addXp(p, "costura", 2);
             return;
         }
+        if (com.imcraft.profesiones.almacen.AmpliarRecipe.es(grid)) { // 5.14.1: ampliar no falla (no se pierde lo de adentro)
+            SkillData.addXp(p, "mecanica", 6);
+            return;
+        }
         if (Retales.esCortar(grid)) { // 5.13.0: cortar ropa no es fabricar; da un poco de costura
             SkillData.addXp(p, "costura", 4);
             return;

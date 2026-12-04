@@ -585,5 +585,10 @@
  "item.imcraftprof.prensa_compactadora": "Prensa compactadora",
  "item.imcraftprof.manometro": "Manómetro",
  "item.imcraftprof.contador_rodillos": "Contador de rodillos",
- "item.imcraftprof.fichero": "Fichero"
+ "item.imcraftprof.fichero": "Fichero",
+ "item.imcraftprof.revista_almacenes": "Revista: Bodegas y almacenes",
+ "item.imcraftprof.diy_almacenes": "Hágalo usted mismo: Almacenes",
+ "item.imcraftprof.ampliacion_mediano": "Juego de ampliación: a gabinete (mediano)",
+ "item.imcraftprof.ampliacion_grande": "Juego de ampliación: a contenedor (grande)",
+ "item.imcraftprof.ampliacion_industrial": "Juego de ampliación: a bóveda (industrial)"
 }

@@ -159,6 +159,11 @@ public final class ModLoot {
         mas("edificio/granja", d(P + "mejora_criba", 2), d(P + "mejora_muelas_labradas", 1), d(P + "mejora_motor_molino", 1), d(P + "composta", 3, 2, 6));
         mas("edificio/ferreteria", d(P + "mejora_criba", 1), d(P + "mejora_motor_molino", 1), d(P + "mejora_cuchilla_molino", 1));
         mas("edificio/granja", d(P + "mejora_cuchilla_molino", 1));
+        // 5.14.1: revista y librito de almacenes
+        mas("edificio/ferreteria", d(P + "revista_almacenes", 2), d(P + "diy_almacenes", 2));
+        mas("edificio/libreria", d(P + "revista_almacenes", 1), d(P + "diy_almacenes", 1));
+        mas("bodega", d(P + "revista_almacenes", 1), d(P + "diy_almacenes", 1));
+        mas("cochera", d(P + "diy_almacenes", 1));
         // 5.8.1: revista y librito de conservas
         mas("cocina", d(P + "revista_conservas", 1), d(P + "diy_conservas", 2));
         mas("edificio/supermercado", d(P + "revista_conservas", 1));

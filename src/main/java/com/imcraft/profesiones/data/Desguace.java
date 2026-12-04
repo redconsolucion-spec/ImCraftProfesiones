@@ -242,8 +242,41 @@ public final class Desguace {
         return c == NINGUNO ? null : c;
     }
 
+    /** 5.14.1: los contenedores propios se desarman (vacíos) aunque el mod esté excluido. */
+    private static final Map<String, Grupo> PROPIOS = new LinkedHashMap<>();
+
+    private static Grupo propio(String id, String nombre, String herr, int seg, String hab, int ruido, String riesgo, Salida... sal) {
+        Grupo x = new Grupo();
+        x.id = id;
+        x.nombre = nombre;
+        x.herramientas = new ArrayList<>(List.of(herr.split(" ")));
+        x.segundos = seg;
+        x.habilidad = hab;
+        x.ruido = ruido;
+        x.riesgo = riesgo;
+        x.salidas = new ArrayList<>(List.of(sal));
+        PROPIOS.put(P + id, x);
+        return x;
+    }
+
+    static {
+        Salida toma = new Salida(P + "toma_almacen", 1, 1, 0.7F);
+        propio("arcon_chico", "Arcón de tablones", "martillo", 8, "carpinteria", 10, "dedos",
+                new Salida("tablones", 4, 7, 1F), new Salida(P + "escuadras_hierro", 2, 5, 1F), new Salida(P + "clavos", 6, 14, 1F), toma);
+        propio("gabinete_mediano", "Gabinete de lámina", "llave soplete", 12, "mecanica", 14, "dedos",
+                new Salida(P + "marco_varillas", 1, 1, 0.5F), new Salida("pieza:placa", 2, 4, 1F), new Salida(P + "remaches", 8, 16, 1F), toma);
+        propio("contenedor_grande", "Contenedor de acero", "llave soplete", 16, "mecanica", 16, "manos",
+                new Salida(P + "lamina_acanalada", 1, 3, 1F), new Salida(P + "esquinero_fundicion", 3, 6, 1F),
+                new Salida(P + "barra_cierre", 0, 2, 1F), new Salida(P + "remaches", 16, 32, 1F), toma);
+        propio("boveda_industrial", "Bóveda compactadora", "llave soplete", 20, "mecanica", 18, "manos",
+                new Salida(P + "bobina_cobre", 1, 1, 0.7F), new Salida(P + "prensa_compactadora", 1, 1, 0.5F),
+                new Salida(P + "manometro", 1, 1, 0.6F), new Salida(MOTOR, 1, 1, 0.6F), new Salida(P + "remaches", 16, 32, 1F), toma);
+    }
+
     @Nullable
     private static Grupo buscar(Data d, ResourceLocation rl, BlockState st) {
+        Grupo suyo = PROPIOS.get(rl.toString());
+        if (suyo != null) return suyo;
         if (d.excluir_mods.contains(rl.getNamespace())) return null;
         String path = "_" + rl.getPath().replace('/', '_') + "_";
         Grupo madera = null, metal = null;
