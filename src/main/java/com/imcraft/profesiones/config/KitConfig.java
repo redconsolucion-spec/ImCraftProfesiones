@@ -467,6 +467,13 @@ public final class KitConfig {
         /** Comer siempre lo mismo: desde la 3.ª vez en las últimas 10 comidas llena 15 % menos por vez (máx. 60 %). */
         public boolean peso_cansancio_comida = true;
 
+        /** 5.13.2: peso de lo que cargas (inventario, ropa puesta a la mitad y mochilas). */
+        public boolean carga_activa = true;
+        /** Lo que aguanta un personaje normal sin cansarse de más (kg); cambia con el músculo, el peso corporal y los rasgos. */
+        public double carga_limite = 20;
+        /** Pesos propios por pieza: "expresión del id=kg" (la primera que coincide gana). */
+        public List<String> carga_pesos = new ArrayList<>(List.of("minecraft:anvil=40", "minecraft:.*_bucket=6", "minecraft:bucket=0.5"));
+
         /** Vehículos abandonados (Vehicle Restored) en calles, gasolineras, cocheras, granjas y retenes. */
         public boolean vehiculos_abandonados = true;
         /** Probabilidad de que un tramo de calle tenga un vehículo (0 a 1). */
@@ -656,8 +663,11 @@ public final class KitConfig {
             // 5.13.1: mochilas (costura; el huacal en el banco de carpintero; la bolsa de trapos a mano)
             List<String> co = d.mesas_recetas.computeIfAbsent("costura", k -> new ArrayList<>());
             for (String x : List.of("imcraftprof:mochila_morral", "imcraftprof:mochila_lona", "imcraftprof:mochila_cuero",
-                    "imcraftprof:mochila_herramientas", "imcraftprof:mochila_excursionista", "imcraftprof:mochila_montanismo"))
+                    "imcraftprof:mochila_herramientas", "imcraftprof:mochila_excursionista", "imcraftprof:mochila_montanismo",
+                    "imcraftprof:correas_acolchadas", "imcraftprof:cinturon_cadera"))
                 if (!co.contains(x)) co.add(x);
+            List<String> so = d.mesas_recetas.computeIfAbsent("soldadura", k -> new ArrayList<>());
+            if (!so.contains("imcraftprof:armazon_aluminio")) so.add(0, "imcraftprof:armazon_aluminio");
             List<String> bc = d.mesas_recetas.computeIfAbsent("banco_carpintero", k -> new ArrayList<>());
             if (!bc.contains("imcraftprof:mochila_huacal")) bc.add(0, "imcraftprof:mochila_huacal");
             if (d.a_mano != null && !d.a_mano.isEmpty() && !d.a_mano.contains("imcraftprof:mochila_bolsa_trapos")) {

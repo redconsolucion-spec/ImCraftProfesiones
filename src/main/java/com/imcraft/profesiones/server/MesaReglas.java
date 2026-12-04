@@ -57,7 +57,13 @@ public final class MesaReglas {
         if (taller != null) return null;
         if (!(stack.getItem() instanceof com.imcraft.profesiones.item.EnlatadoItem) && Enlatar.esAbrir(grid)) return null; // 5.8: abrir
         if (Retales.esCortar(grid)) return null; // 5.13.0: cortar ropa en retales, en cualquier lado
-        if (com.imcraft.profesiones.mochila.MochilaRecipe.es(grid)) return null; // 5.13.1: parchar o llenar la mochila
+        String mochila = com.imcraft.profesiones.mochila.MochilaRecipe.tipo(grid); // 5.13.1: parchar, llenar; 5.13.2: mejoras
+        if ("mejora".equals(mochila)) {
+            Mesas.Mesa co = Mesas.get("costura");
+            String aqui = menu instanceof MesaMenu mm ? mm.mesa : "mesa_trabajo";
+            return menu instanceof InventoryMenu || !co.id().equals(aqui) ? co : null;
+        }
+        if (mochila != null) return null;
         if (MolerRecipe.esMoler(grid)) {
             // 5.10: moler huesos y bloques de hueso solo en el molino
             Mesas.Mesa mo = Mesas.get("molino");

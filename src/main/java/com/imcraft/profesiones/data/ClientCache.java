@@ -13,6 +13,9 @@ public final class ClientCache {
     public static volatile boolean chosen = false;
     /** 5.4: rango de peso (-1 = sin dato) y tendencia (-1, 0, 1). */
     public static volatile int pesoRango = -1, pesoTendencia = 0;
+    /** 5.13.2: lo que cargas y lo que aguantas (kg); nivel 0 bien, 1 cargado, 2 muy cargado, 3 sobrecargado; -1 apagado. */
+    public static volatile float cargaKg = 0, cargaLimite = 20;
+    public static volatile int cargaNivel = -1;
     public static volatile String profession = "";
     public static volatile List<String> traits = new ArrayList<>();
     public static volatile List<String> books = new ArrayList<>();

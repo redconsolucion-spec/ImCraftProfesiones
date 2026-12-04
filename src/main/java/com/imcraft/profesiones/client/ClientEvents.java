@@ -34,6 +34,18 @@ public final class ClientEvents {
                 + "): Generosidad. Te sana a costa de su propia vida.").withStyle(ChatFormatting.GOLD));
     }
 
+    /** 5.13.2: cuánto pesa cada cosa (las mochilas, con lo de adentro). */
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOW)
+    public static void onTooltipPeso(net.minecraftforge.event.entity.player.ItemTooltipEvent e) {
+        if (e.getEntity() == null || !com.imcraft.profesiones.server.Carga.activa() || e.getItemStack().isEmpty()) return;
+        net.minecraft.world.item.ItemStack st = e.getItemStack();
+        double kg = com.imcraft.profesiones.server.Carga.kg(st);
+        String txt = st.getCount() > 1 && !(st.getItem() instanceof com.imcraft.profesiones.mochila.MochilaItem)
+                ? String.format(java.util.Locale.ROOT, "Peso: %.2f kg (%.2f c/u)", kg, kg / st.getCount())
+                : String.format(java.util.Locale.ROOT, "Peso: %.2f kg", kg);
+        e.getToolTip().add(Component.literal(txt).withStyle(ChatFormatting.DARK_GRAY));
+    }
+
     @SubscribeEvent
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;

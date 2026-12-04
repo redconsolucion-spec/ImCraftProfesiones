@@ -542,5 +542,8 @@
  "item.imcraftprof.mochila_militar_grande": "Large military rucksack",
  "key.imcraftprof.mochila": "Open worn backpack",
  "key.imcraftprof.beber": "Drink from hydration pack",
- "block.imcraftprof.mochila_piso": "Backpack on the floor"
+ "block.imcraftprof.mochila_piso": "Backpack on the floor",
+ "item.imcraftprof.correas_acolchadas": "Padded straps",
+ "item.imcraftprof.cinturon_cadera": "Hip belt",
+ "item.imcraftprof.armazon_aluminio": "Aluminium frame"
 }

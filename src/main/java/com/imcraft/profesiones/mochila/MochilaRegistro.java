@@ -32,6 +32,14 @@ public final class MochilaRegistro {
         }
     }
 
+    /** 5.13.2: mejoras de mochila. Clave: la corta ("correas"). */
+    public static final Map<String, RegistryObject<Item>> MEJORAS = new LinkedHashMap<>();
+
+    static {
+        for (Mochilas.Mejora m : Mochilas.MEJORAS.values())
+            MEJORAS.put(m.clave(), ModItems.ITEMS.register(m.id(), () -> new MochilaMejoraItem(m, new Item.Properties())));
+    }
+
     public static final RegistryObject<Block> BLOQUE = ModBlocks.BLOCKS.register("mochila_piso",
             () -> new MochilaBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(0.4f).sound(SoundType.WOOL)
                     .noOcclusion().pushReaction(PushReaction.DESTROY)));

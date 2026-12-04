@@ -31,13 +31,22 @@ public final class MochilaRenderer implements ICurioRenderer {
         if (!(stack.getItem() instanceof MochilaItem item)) return;
         if (!(parent.getModel() instanceof HumanoidModel<?> model) || !model.body.visible) return;
         Minecraft mc = Minecraft.getInstance();
-        BakedModel baked = mc.getModelManager().getModel(modelo(item.def.id(), "puesta"));
-        if (baked == null || baked == mc.getModelManager().getMissingModel()) return;
+        java.util.List<ResourceLocation> partes = new java.util.ArrayList<>();
+        partes.add(modelo(item.def.id(), "puesta"));
+        // 5.13.2: mejoras que se ven
+        java.util.List<String> mej = MochilaItem.mejoras(stack);
+        if (mej.contains("correas")) partes.add(new ResourceLocation(ImcraftProfesiones.MODID, "item/mochila/mej_correas"));
+        if (mej.contains("cinturon")) partes.add(new ResourceLocation(ImcraftProfesiones.MODID, "item/mochila/mej_cinturon"));
+        if (mej.contains("armazon") && !item.def.armazon()) partes.add(modelo(item.def.id(), "armazon"));
         pose.pushPose();
         model.body.translateAndRotate(pose);
         // el modelo está guardado con x e y volteadas (ver tools/mochilas3d.py, a_cuerpo)
         pose.scale(-1F, -1F, 1F);
-        mc.getItemRenderer().render(stack, ItemDisplayContext.NONE, false, pose, buffers, light, OverlayTexture.NO_OVERLAY, baked);
+        for (ResourceLocation loc : partes) {
+            BakedModel baked = mc.getModelManager().getModel(loc);
+            if (baked == null || baked == mc.getModelManager().getMissingModel()) continue;
+            mc.getItemRenderer().render(stack, ItemDisplayContext.NONE, false, pose, buffers, light, OverlayTexture.NO_OVERLAY, baked);
+        }
         pose.popPose();
     }
 }

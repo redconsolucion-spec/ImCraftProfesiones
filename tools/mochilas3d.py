@@ -3,7 +3,7 @@ Cada mochila se dibuja suelta (objeto) y puesta en un personaje (vista de cómo 
 Coordenadas locales de una mochila: x centrado en 0, y de 0 (abajo) hacia arriba, z de 0 (pegada a la espalda) hacia afuera.
 Uso:
   python3 tools/mochilas3d.py vista salida.html   -> visor 3D (no toca el mod)
-  python3 tools/mochilas3d.py modelos [retales|mochilas]   -> escribe al mod (texturas en textures/item/moch3d/)
+  python3 tools/mochilas3d.py modelos [retales|mochilas|mejoras]   -> escribe al mod (texturas en textures/item/moch3d/)
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -516,6 +516,8 @@ def modelos(que=('retales', 'mochilas')):
             escribir_modelo(f'retal_{i}', retal(m), D_PISO, 'moch3d'); n += 1
     if 'mochilas' in que:
         modelos_mochilas(); n += len(MOCHILAS) * 2
+    if 'mejoras' in que:
+        n += modelos_mejoras()
     print(n, 'modelos')
 
 
@@ -562,9 +564,42 @@ def modelos_mochilas():
             json.dump(m, fh, indent=1)
 
 
+def encuadrar(cs, lado=14.0):
+    """Escala y centra unas cajas para que quepan en un ícono (lado máximo en px)."""
+    lo = [min(min(c['a'][k], c['b'][k]) for c in cs) for k in range(3)]
+    hi = [max(max(c['a'][k], c['b'][k]) for c in cs) for k in range(3)]
+    f = min(1.0, lado / max(hi[k] - lo[k] for k in range(3)))
+    cen = [(lo[k] + hi[k]) / 2 for k in range(3)]
+    t = lambda v: [round(8 + (v[k] - cen[k]) * f, 4) for k in range(3)]
+    return [dict(c, a=t(c['a']), b=t(c['b']), r=(c['r'][0], c['r'][1], tuple(t(c['r'][2]))) if c['r'] else None) for c in cs]
+
+
+# Mejoras que se ven sobre la mochila puesta (5.13.2: las de peso)
+MEJORAS_MOD = {'correas': 'correas_acolchadas', 'cinturon': 'cinturon_cadera', 'armazon': 'armazon_aluminio'}
+
+
+def modelos_mejoras():
+    """Íconos de las mejoras (models/item/<id>) y lo que se dibuja encima de la mochila puesta:
+    item/mochila/mej_<n> (correas y cinturón, sobre el cuerpo) e item/mochila/<mochila>_armazon (armazón según su tamaño)."""
+    n = 0
+    for k in ('correas', 'cinturon'):
+        _, G, _ = mejora(k)
+        escribir_modelo(f'mochila/mej_{k}', a_cuerpo(G), None, 'moch3d'); n += 1
+        escribir_modelo(MEJORAS_MOD[k], encuadrar(G), D_PISO, 'moch3d'); n += 1
+    escribir_modelo('armazon_aluminio', encuadrar(armazon(9, 12.5, 5.5, 'aluminio')), D_MOCH, 'moch3d'); n += 1
+    for i, _, _, _, fn in MOCHILAS:
+        if i in CON_ARMAZON: continue
+        cs, h, _, y_ab = fn()
+        xs = [v for c in cs for v in (c['a'][0], c['b'][0])]
+        zs = [v for c in cs for v in (c['a'][2], c['b'][2])]
+        w, d = max(xs) - min(xs), max(zs)
+        escribir_modelo(f'mochila/{i}_armazon', a_cuerpo(mover(armazon(w, h, d, 'aluminio'), 8, y_ab, 10.9)), None, 'moch3d'); n += 1
+    return n
+
+
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'modelos':
-        modelos(tuple(sys.argv[2:]) or ('retales', 'mochilas'))
+        modelos(tuple(sys.argv[2:]) or ('retales', 'mochilas', 'mejoras'))
         sys.exit()
     if len(sys.argv) > 1 and sys.argv[1] == 'mejoras':   # visor aparte, solo las mejoras (más ligero para el celular)
         sal = sys.argv[2] if len(sys.argv) > 2 else 'mejoras_mochila.html'

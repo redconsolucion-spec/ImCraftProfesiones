@@ -48,6 +48,7 @@ public class ImcraftProfesiones {
             event.accept(ModItems.TRAPO);
             ModItems.RETALES.values().forEach(event::accept);
             com.imcraft.profesiones.mochila.MochilaRegistro.ITEMS.values().forEach(event::accept);
+            com.imcraft.profesiones.mochila.MochilaRegistro.MEJORAS.values().forEach(event::accept);
             event.accept(ModItems.AGUJA);
             for (var pieza : ModItems.PROTECCION.values()) event.accept(pieza);
             for (var it : ModItems.MANTENIMIENTO.values()) event.accept(it);

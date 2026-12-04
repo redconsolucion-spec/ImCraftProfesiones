@@ -26,10 +26,13 @@ public final class MochilaClient {
 
     @SubscribeEvent
     public static void onModels(ModelEvent.RegisterAdditional event) {
-        for (String id : Mochilas.TODAS.keySet()) {
-            event.register(MochilaRenderer.modelo(id, "puesta"));
-            event.register(MochilaRenderer.modelo(id, "piso"));
+        for (Mochilas.Mochila m : Mochilas.TODAS.values()) {
+            event.register(MochilaRenderer.modelo(m.id(), "puesta"));
+            event.register(MochilaRenderer.modelo(m.id(), "piso"));
+            if (!m.armazon()) event.register(MochilaRenderer.modelo(m.id(), "armazon"));
         }
+        event.register(new net.minecraft.resources.ResourceLocation(ImcraftProfesiones.MODID, "item/mochila/mej_correas"));
+        event.register(new net.minecraft.resources.ResourceLocation(ImcraftProfesiones.MODID, "item/mochila/mej_cinturon"));
     }
 
     @SubscribeEvent

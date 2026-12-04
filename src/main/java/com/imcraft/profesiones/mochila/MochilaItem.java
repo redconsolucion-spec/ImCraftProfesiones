@@ -129,6 +129,55 @@ public class MochilaItem extends Item implements ICurioItem {
         return entra;
     }
 
+    // ------------------------------------------------------------------ mejoras (5.13.2)
+
+    public static List<String> mejoras(ItemStack st) {
+        List<String> l = new ArrayList<>();
+        CompoundTag t = st.getTagElement(MochilaInventario.TAG);
+        if (t == null) return l;
+        net.minecraft.nbt.ListTag lt = t.getList("mej", net.minecraft.nbt.Tag.TAG_STRING);
+        for (int i = 0; i < lt.size(); i++) l.add(lt.getString(i));
+        return l;
+    }
+
+    public static void ponerMejoras(ItemStack st, List<String> l) {
+        net.minecraft.nbt.ListTag lt = new net.minecraft.nbt.ListTag();
+        for (String x : l) lt.add(net.minecraft.nbt.StringTag.valueOf(x));
+        datos(st).put("mej", lt);
+    }
+
+    public static boolean tieneMejora(ItemStack st, String clave) {
+        Mochila d = def(st);
+        if (d != null && d.armazon() && clave.equals("armazon")) return true;
+        return mejoras(st).contains(clave);
+    }
+
+    /** ¿Se le puede coser esta mejora? null = sí; si no, por qué. */
+    @Nullable
+    public static String noAdmite(ItemStack st, Mochilas.Mejora m) {
+        Mochila d = def(st);
+        if (d == null) return "no es mochila";
+        if (d.mejoras() == 0) return "la bolsa de trapos no admite mejoras";
+        if (tieneMejora(st, m.clave())) return "ya la tiene";
+        if (m.grandes() && d.mejoras() < 3) return "solo va en mochilas grandes";
+        if (m.espacio()) {
+            int usados = 0;
+            for (String x : mejoras(st)) {
+                Mochilas.Mejora mm = Mochilas.MEJORAS.get(x);
+                if (mm != null && mm.espacio()) usados++;
+            }
+            if (usados >= d.mejoras()) return "ya no tiene espacios de mejora";
+        }
+        return null;
+    }
+
+    /** Lo que pesa la mochila puesta se multiplica por esto (las de peso se combinan multiplicando). */
+    public static double factorPeso(ItemStack st) {
+        double f = 1;
+        for (Mochilas.Mejora m : Mochilas.MEJORAS.values()) if (m.menos() > 0 && tieneMejora(st, m.clave())) f *= 1 - m.menos();
+        return f;
+    }
+
     // ------------------------------------------------------------------ calidad y durabilidad
 
     @Override
@@ -271,6 +320,12 @@ public class MochilaItem extends Item implements ICurioItem {
         tip.add(Component.literal("Espacios: " + esp + " · ocupados " + ocupados(st)).withStyle(ChatFormatting.GRAY));
         if (def.mejoras() > 0) tip.add(Component.literal("Espacios de mejora: " + def.mejoras()).withStyle(ChatFormatting.DARK_GRAY));
         if (def.armazon()) tip.add(Component.literal("Armazón de aluminio de fábrica").withStyle(ChatFormatting.DARK_GRAY));
+        for (String x : mejoras(st)) {
+            Mochilas.Mejora m = Mochilas.MEJORAS.get(x);
+            if (m != null) tip.add(Component.literal("+ " + m.nombre()).withStyle(ChatFormatting.DARK_AQUA));
+        }
+        double f = factorPeso(st);
+        if (f < 0.999) tip.add(Component.literal("Puesta pesa " + Math.round((1 - f) * 100) + " % menos").withStyle(ChatFormatting.DARK_AQUA));
         if (!def.nota().isEmpty()) tip.add(Component.literal(def.nota()).withStyle(ChatFormatting.DARK_GRAY));
         if (def.id().equals("hidratacion")) {
             int a = agua(st);

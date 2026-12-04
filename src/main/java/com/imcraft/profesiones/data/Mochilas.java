@@ -81,6 +81,38 @@ public final class Mochilas {
         return TODAS.get(id);
     }
 
+    // ------------------------------------------------------------------ mejoras (5.13.2: las de peso)
+
+    /**
+     * @param id       id del objeto ("correas_acolchadas")
+     * @param clave    clave corta en el NBT de la mochila y en los modelos ("correas")
+     * @param menos    cuánto le quita al peso de la mochila puesta (0.15 = −15 %); se combinan multiplicando
+     * @param espacio  ocupa espacio de mejora
+     * @param grandes  solo en las grandes (3 espacios de mejora)
+     * @param maquina  se cose con la máquina de coser
+     */
+    public record Mejora(String id, String clave, String nombre, double menos, boolean espacio, boolean grandes, boolean maquina,
+                         String texto) {}
+
+    public static final Map<String, Mejora> MEJORAS = new LinkedHashMap<>();
+
+    private static void mej(String id, String clave, String nombre, double menos, boolean espacio, boolean grandes, boolean maquina,
+                            String texto) {
+        MEJORAS.put(clave, new Mejora(id, clave, nombre, menos, espacio, grandes, maquina, texto));
+    }
+
+    static {
+        mej("correas_acolchadas", "correas", "Correas acolchadas", 0.15, false, false, false, "−15 % del peso de la mochila puesta");
+        mej("cinturon_cadera", "cinturon", "Cinturón de cadera", 0.25, false, true, true, "−25 % del peso; solo mochilas grandes");
+        mej("armazon_aluminio", "armazon", "Armazón de aluminio", 0.35, false, false, true,
+                "−35 % del peso; aguanta caminatas largas (excursionista, montañismo y militar grande lo traen)");
+    }
+
+    public static Mejora mejoraPorItem(String itemId) {
+        for (Mejora m : MEJORAS.values()) if (m.id().equals(itemId)) return m;
+        return null;
+    }
+
     /** Tragos del depósito de la de hidratación. */
     public static final int TRAGOS = 8;
 

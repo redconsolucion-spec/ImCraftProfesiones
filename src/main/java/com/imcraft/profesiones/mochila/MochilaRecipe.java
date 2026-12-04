@@ -23,6 +23,8 @@ import java.util.List;
  * 5.13.1, en la cuadrícula y en cualquier lado (no es fabricar):
  *  - Parchar: mochila gastada + 1 hilo + 1 a 4 retales de su material (trapos, palos en el huacal) → 25 % por retal.
  *  - Llenar la de hidratación: + botellas de agua (2 tragos cada una; la sin purificar ensucia todo el depósito).
+ *  - 5.13.2: coser una mejora (mochila + mejora; en la mesa de costura, algunas con máquina) y descoserla (+ tijeras;
+ *    la última que se cosió; se recupera el 60 % de las veces).
  */
 public class MochilaRecipe extends CustomRecipe {
 
@@ -48,10 +50,14 @@ public class MochilaRecipe extends CustomRecipe {
         return -1;
     }
 
-    /** {mochila, resultado} o null. */
-    private static ItemStack[] resolver(List<ItemStack> grid) {
+    /** Resultado: tipo ("parchar", "llenar", "mejora", "descoser"), la mochila, la nueva y la mejora que interviene. */
+    public record Res(String tipo, ItemStack moch, ItemStack out, @org.jetbrains.annotations.Nullable Mochilas.Mejora mejora) {}
+
+    private static Res resolver(List<ItemStack> grid) {
         ItemStack moch = ItemStack.EMPTY;
-        int parches = 0, hilos = 0, puras = 0, sucias = 0;
+        int parches = 0, hilos = 0, puras = 0, sucias = 0, tijeras = 0;
+        Mochilas.Mejora mej = null;
+        int mejs = 0;
         for (ItemStack st : grid) {
             if (st.isEmpty()) continue;
             if (st.getItem() instanceof MochilaItem) {
@@ -67,30 +73,63 @@ public class MochilaRecipe extends CustomRecipe {
             else if (st.is(Items.STRING)) hilos++;
             else if (agua(st) == 1) puras++;
             else if (agua(st) == 0) sucias++;
-            else return null;
+            else if (st.is(Items.SHEARS)) tijeras++;
+            else if (st.getItem() instanceof MochilaMejoraItem mi) {
+                mej = mi.mejora;
+                mejs++;
+            } else return null;
         }
         ItemStack out = moch.copy();
+        int otros = parches + hilos + puras + sucias + tijeras + mejs;
+        if (mejs > 0) {
+            if (mejs != 1 || otros != 1 || MochilaItem.noAdmite(moch, mej) != null) return null;
+            List<String> l = MochilaItem.mejoras(out);
+            l.add(mej.clave());
+            MochilaItem.ponerMejoras(out, l);
+            return new Res("mejora", moch, out, mej);
+        }
+        if (tijeras > 0) {
+            List<String> l = MochilaItem.mejoras(out);
+            if (tijeras != 1 || otros != 1 || l.isEmpty()) return null;
+            String quita = l.remove(l.size() - 1);
+            MochilaItem.ponerMejoras(out, l);
+            return new Res("descoser", moch, out, Mochilas.MEJORAS.get(quita));
+        }
         if (parches > 0) {
             if (puras + sucias > 0 || hilos != 1 || parches > 4 || moch.getDamageValue() <= 0) return null;
             int max = moch.getMaxDamage();
             out.setDamageValue(Math.max(0, moch.getDamageValue() - (int) Math.ceil(max * 0.25 * parches)));
-            return new ItemStack[]{moch, out};
+            return new Res("parchar", moch, out, null);
         }
         if (puras + sucias > 0) {
             if (hilos > 0 || !m.def.id().equals("hidratacion")) return null;
             int tragos = 2 * (puras + sucias);
             if (MochilaItem.agua(moch) + tragos > Mochilas.TRAGOS + 1) return null;
             MochilaItem.llenar(out, tragos, sucias == 0);
-            return new ItemStack[]{moch, out};
+            return new Res("llenar", moch, out, null);
         }
         return null;
+    }
+
+    /** "parchar", "llenar", "mejora", "descoser" o null. */
+    @org.jetbrains.annotations.Nullable
+    public static String tipo(List<ItemStack> grid) {
+        Res r = resolver(grid);
+        return r == null ? null : r.tipo();
+    }
+
+    /** Coser una mejora: la mejora (para pedir la máquina de coser), o null. */
+    @org.jetbrains.annotations.Nullable
+    public static Mochilas.Mejora mejoraACoser(List<ItemStack> grid) {
+        Res r = resolver(grid);
+        return r != null && r.tipo().equals("mejora") ? r.mejora() : null;
     }
 
     private static List<ItemStack> grid(CraftingContainer inv) {
         return inv.getItems();
     }
 
-    /** ¿Es parchar o llenar? (no es fabricar: en cualquier lado, sin fallas) */
+    /** ¿Es parchar, llenar, coser o descoser una mejora? (no es fabricar: sin fallas; coser pide la mesa de costura) */
     public static boolean es(List<ItemStack> grid) {
         return resolver(grid) != null;
     }
@@ -102,15 +141,29 @@ public class MochilaRecipe extends CustomRecipe {
 
     @Override
     public ItemStack assemble(CraftingContainer inv, RegistryAccess access) {
-        ItemStack[] r = resolver(grid(inv));
-        return r == null ? ItemStack.EMPTY : r[1];
+        Res r = resolver(grid(inv));
+        return r == null ? ItemStack.EMPTY : r.out();
     }
 
     @Override
     public NonNullList<ItemStack> getRemainingItems(CraftingContainer inv) {
         NonNullList<ItemStack> l = NonNullList.withSize(inv.getContainerSize(), ItemStack.EMPTY);
-        for (int i = 0; i < inv.getContainerSize(); i++)
-            if (agua(inv.getItem(i)) >= 0) l.set(i, new ItemStack(Items.GLASS_BOTTLE));
+        Res r = resolver(grid(inv));
+        for (int i = 0; i < inv.getContainerSize(); i++) {
+            ItemStack st = inv.getItem(i);
+            if (agua(st) >= 0) l.set(i, new ItemStack(Items.GLASS_BOTTLE));
+            else if (st.is(Items.SHEARS)) {
+                ItemStack h = st.copyWithCount(1);
+                if (h.getDamageValue() + 1 < h.getMaxDamage()) {
+                    h.setDamageValue(h.getDamageValue() + 1);
+                    l.set(i, h);
+                }
+            } else if (st.getItem() instanceof MochilaItem && r != null && r.tipo().equals("descoser") && r.mejora() != null
+                    && java.util.concurrent.ThreadLocalRandom.current().nextDouble() < 0.6) {
+                // se recupera la mejora (a veces se echa a perder al descoserla)
+                l.set(i, new ItemStack(MochilaRegistro.MEJORAS.get(r.mejora().clave()).get()));
+            }
+        }
         return l;
     }
 

@@ -68,6 +68,11 @@ public final class Network {
                 .decoder(HabilidadPacket::new)
                 .consumerMainThread(HabilidadPacket::handle)
                 .add();
+        CHANNEL.messageBuilder(CargaPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(CargaPacket::encode)
+                .decoder(CargaPacket::new)
+                .consumerMainThread(CargaPacket::handle)
+                .add();
         CHANNEL.messageBuilder(MochilaPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
                 .encoder(MochilaPacket::encode)
                 .decoder(MochilaPacket::new)

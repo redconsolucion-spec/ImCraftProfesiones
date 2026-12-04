@@ -169,6 +169,16 @@ public class CharacterScreen extends Screen {
                     .append(Component.literal(com.imcraft.profesiones.server.Peso.RANGOS[pr] + flecha).withStyle(pc)), x + 11, y, 0xFFFFFFFF);
             y += 10;
         }
+        int cn = ClientCache.cargaNivel;
+        if (cn >= 0 && cn < com.imcraft.profesiones.server.Carga.NIVELES.length) {
+            // 5.13.2: lo que cargas
+            ChatFormatting cc = cn == 0 ? ChatFormatting.GREEN : cn == 1 ? ChatFormatting.YELLOW : cn == 2 ? ChatFormatting.GOLD : ChatFormatting.RED;
+            g.drawString(this.font, Component.literal("Carga: ").withStyle(ChatFormatting.GRAY)
+                    .append(Component.literal(String.format(java.util.Locale.ROOT, "%.1f / %.0f kg", ClientCache.cargaKg, ClientCache.cargaLimite))
+                            .withStyle(ChatFormatting.WHITE))
+                    .append(Component.literal(" (" + com.imcraft.profesiones.server.Carga.NIVELES[cn] + ")").withStyle(cc)), x + 11, y, 0xFFFFFFFF);
+            y += 10;
+        }
 
         y += 4;
         int colW = (w - 8) / 2;

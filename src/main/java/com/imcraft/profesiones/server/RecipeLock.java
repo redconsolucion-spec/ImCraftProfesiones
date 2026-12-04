@@ -145,7 +145,8 @@ public final class RecipeLock {
         for (int i = 1; i <= (menu instanceof InventoryMenu ? 4 : 9) && i < menu.slots.size(); i++) grid58.add(menu.getSlot(i).getItem());
         if (!(stack.getItem() instanceof com.imcraft.profesiones.item.EnlatadoItem) && Enlatar.esAbrir(grid58)) return;
         if (Retales.esCortar(grid58)) return; // 5.13.0: cortar ropa
-        if (com.imcraft.profesiones.mochila.MochilaRecipe.es(grid58)) return; // 5.13.1: parchar o llenar la mochila
+        String mochilaTipo = com.imcraft.profesiones.mochila.MochilaRecipe.tipo(grid58); // 5.13.1: parchar o llenar la mochila
+        if (mochilaTipo != null && !mochilaTipo.equals("mejora")) return;
 
         com.imcraft.profesiones.data.Mesas.Mesa otraMesa = MesaReglas.noAqui(menu, stack);
         KitConfig.RecipeRule rule = otraMesa == null ? blocking(player, stack) : null;
@@ -164,15 +165,15 @@ public final class RecipeLock {
                     + SkillData.level(player, "herreria") + ").";
         }
         if (otraMesa == null && rule == null && impide == null && soldar == null && !player.getAbilities().instabuild
-                && stack.getItem() instanceof com.imcraft.profesiones.mochila.MochilaItem mi
-                && !com.imcraft.profesiones.mochila.MochilaRecipe.es(grid58)) {
-            // 5.13.1: algunas mochilas piden la máquina de coser y un nivel de Costura
-            if (mi.def.maquina()) {
+                && stack.getItem() instanceof com.imcraft.profesiones.mochila.MochilaItem mi) {
+            // 5.13.1: algunas mochilas piden la máquina de coser y un nivel de Costura; 5.13.2: y algunas mejoras
+            var mj = com.imcraft.profesiones.mochila.MochilaRecipe.mejoraACoser(grid58);
+            if (mj != null ? mj.maquina() : mi.def.maquina()) {
                 var be = menu instanceof com.imcraft.profesiones.block.mesa.MesaMenu mm2
                         ? com.imcraft.profesiones.block.mesa.MesaBlock.datos(player.level(), mm2.pos) : null;
                 if (be == null || !be.tieneEspecial("nivel_alto")) soldar = "necesitas la máquina de coser puesta en la mesa de costura.";
             }
-            if (soldar == null && SkillData.level(player, "costura") < mi.def.costura())
+            if (soldar == null && mj == null && SkillData.level(player, "costura") < mi.def.costura())
                 soldar = "necesitas Costura " + mi.def.costura() + " (tienes " + SkillData.level(player, "costura") + ").";
         }
         if (otraMesa == null && rule == null && impide == null && soldar == null) {

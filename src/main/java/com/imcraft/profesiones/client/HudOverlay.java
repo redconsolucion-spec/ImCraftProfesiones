@@ -26,6 +26,19 @@ public final class HudOverlay {
             g.fill(4, 4, 4 + w, 16, 0x80000000);
             g.drawString(mc.font, text, 8, 6, 0xFFE8E0C8, false);
         });
+        // 5.13.2: aviso de carga (solo cuando pasas tu límite)
+        event.registerAboveAll("carga", (gui, g, partialTick, width, height) -> {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.player == null || mc.options.hideGui || mc.options.renderDebug) return;
+            int n = com.imcraft.profesiones.data.ClientCache.cargaNivel;
+            if (n <= 0 || n >= com.imcraft.profesiones.server.Carga.NIVELES.length) return;
+            String text = String.format(java.util.Locale.ROOT, "%s · %.1f/%.0f kg", com.imcraft.profesiones.server.Carga.NIVELES[n],
+                    com.imcraft.profesiones.data.ClientCache.cargaKg, com.imcraft.profesiones.data.ClientCache.cargaLimite);
+            int col = n == 1 ? 0xFFF0D060 : n == 2 ? 0xFFF0A040 : 0xFFF05050;
+            int w = mc.font.width(text) + 8;
+            g.fill(4, 18, 4 + w, 30, 0x80000000);
+            g.drawString(mc.font, text, 8, 20, col, false);
+        });
     }
 
     private HudOverlay() {}

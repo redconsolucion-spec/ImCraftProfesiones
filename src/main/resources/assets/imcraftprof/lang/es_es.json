@@ -542,5 +542,8 @@
  "item.imcraftprof.mochila_militar_grande": "Mochila militar grande",
  "key.imcraftprof.mochila": "Abrir la mochila puesta",
  "key.imcraftprof.beber": "Beber de la mochila de hidratación",
- "block.imcraftprof.mochila_piso": "Mochila en el piso"
+ "block.imcraftprof.mochila_piso": "Mochila en el piso",
+ "item.imcraftprof.correas_acolchadas": "Correas acolchadas",
+ "item.imcraftprof.cinturon_cadera": "Cinturón de cadera",
+ "item.imcraftprof.armazon_aluminio": "Armazón de aluminio"
 }
