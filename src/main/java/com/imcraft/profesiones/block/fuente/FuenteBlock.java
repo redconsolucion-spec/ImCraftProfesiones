@@ -119,7 +119,30 @@ public class FuenteBlock extends BaseEntityBlock implements SimpleWaterloggedBlo
         ItemStack mano = p.getItemInHand(hand);
         String id = String.valueOf(ForgeRegistries.ITEMS.getKey(mano.getItem()));
         String r;
-        if (mano.isEmpty()) {
+        if (mano.isEmpty() && tipo == FuenteTipo.BIOGAS && !p.isShiftKeyDown()) {   // 5.15.5: arrancar / apagar
+            if (be.encendido) {
+                be.encendido = false;
+                r = "Apagaste el generador de biogás.";
+            } else if (be.gas < 0.05) r = "No tiene gas: pégalo a un biodigestor o dale clic con un tanque de gas.";
+            else if (be.vida <= 0) r = "Está descompuesto: refacciones.";
+            else {
+                be.encendido = true;
+                l.playSound(null, pos, SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 0.5F, 0.6F);
+                r = "¡Arrancó el generador de biogás!";
+            }
+            be.sync();
+        } else if (tipo == FuenteTipo.BIOGAS && mano.getItem() instanceof com.imcraft.profesiones.item.TanqueItem t && t.gas.equals("gas")) {
+            int hay = mano.getMaxDamage() - mano.getDamageValue();
+            int q = (int) Math.min(hay, Math.floor(32 - be.gas));
+            if (q <= 0) r = "El depósito de gas está lleno.";
+            else {
+                be.gas += q;
+                p.setItemInHand(hand, com.imcraft.profesiones.item.TanqueItem.gastar(mano, q));
+                be.sync();
+                l.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.4F, 1.6F);
+                r = be.estado();
+            }
+        } else if (mano.isEmpty()) {
             if (tipo == FuenteTipo.CALDERA && p.isShiftKeyDown() && be.quema > 0) {
                 be.quema = 0;
                 be.quemados = 0;

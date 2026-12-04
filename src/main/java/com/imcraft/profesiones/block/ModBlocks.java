@@ -375,6 +375,7 @@ public final class ModBlocks {
             PLANTA.put(t, b);
             ENERGIA_ITEMS.add(ModItems.ITEMS.register(t.id, () -> new BlockItem(b.get(), new Item.Properties().stacksTo(1))));
         }
+        ENERGIA_ITEMS.add(ModItems.ITEMS.register("pinzas_bateria", () -> new com.imcraft.profesiones.item.PinzasItem(new Item.Properties().stacksTo(1))));
         for (String id : new String[]{"agitador_reactor", "tanque_grande_reactor"})
             ENERGIA_ITEMS.add(ModItems.ITEMS.register(id, () -> new Item(new Item.Properties().stacksTo(1))));
     }

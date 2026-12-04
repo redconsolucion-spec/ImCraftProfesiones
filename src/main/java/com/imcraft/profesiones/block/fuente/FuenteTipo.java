@@ -4,7 +4,8 @@ package com.imcraft.profesiones.block.fuente;
 public enum FuenteTipo {
     TURBINA("turbina_rio", "Turbina de río"),
     TERMOPAR("termopar", "Termopar de fogata"),
-    CALDERA("caldera_vapor", "Caldera de vapor");
+    CALDERA("caldera_vapor", "Caldera de vapor"),
+    BIOGAS("generador_biogas", "Generador de biogás");
 
     public final String id, nombre;
 

@@ -553,6 +553,8 @@ public final class KitConfig {
         public int planta_lote_s = 120;
         /** 5.15.4: u/s de la turbina de río (con toda el agua), del termopar y de la caldera (a tope de presión); suciedad de la turbina por día (%); litros de la caldera; ruido. */
         public double turbina_us = 12, termopar_us = 0.5, caldera_us = 15, turbina_sucio_dia = 1, caldera_agua_l = 40, caldera_ruido = 16;
+        /** 5.15.5: generador de biogás (u/s, segundos por unidad de gas a tope, ruido) y auto con pinzas (u/s, mB de gasolina por u y en ralentí, distancia). */
+        public double biogas_us = 8, biogas_unidad_s = 20, biogas_ruido = 12, auto_us = 6, auto_mb_u = 0.6, auto_ralenti_mb = 1.5, auto_distancia = 8;
         /** Consumo de los muebles de otros mods: "expresión del id del bloque=u/s" (la primera que coincide gana). */
         public List<String> energia_consumos = new ArrayList<>(List.of(
                 ".*(freezer|congelador).*=1.5", ".*(fridge|refri|nevera|refrigerator).*=1",
@@ -592,7 +594,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 41;
+    public static final int AJUSTES_VERSION = 42;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -745,6 +747,13 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 42 && d.mesas_recetas != null) {
+            // 5.15.5: generador de biogás (taller) y pinzas de batería (electrónica)
+            for (var e : java.util.Map.of("taller_mecanico", List.of("imcraftprof:generador_biogas"), "banco_electronica", List.of("imcraftprof:pinzas_bateria")).entrySet()) {
+                List<String> l = d.mesas_recetas.computeIfAbsent(e.getKey(), k -> new ArrayList<>());
+                for (String x : e.getValue()) if (!l.contains(x)) l.add(0, x);
+            }
         }
         if (v < 41 && d.mesas_recetas != null) {
             // 5.15.4: turbina (taller), termopar (electrónica), caldera (soldadura)

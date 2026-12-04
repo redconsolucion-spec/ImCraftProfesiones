@@ -1,5 +1,6 @@
 """Fuentes de la 5.15.4 en 3D realista (núcleo: tools/real3d_core.py): turbina de río (con hélice aparte, gira),
 termopar de fogata y caldera de vapor (apagada y encendida; volante aparte, gira). Frente al norte (z chico).
+5.15.5: generador de biogás (volante aparte), cable rojo de las pinzas y pinzas de batería.
 Uso:
   python3 tools/fuentes3d.py mod   -> modelos, blockstates, recetas, botín de bloques e idiomas
 """
@@ -81,8 +82,49 @@ def caldera_volante():
     return cs
 
 
+MATERIALES.update({'verde_motor': ((64, 108, 70), 'metal', 0.05), 'cable_rojo2': ((190, 40, 32), 'piedra', 0.05),
+                   'pinza_roja': ((200, 36, 30), 'liso', 0.04), 'pinza_negra': ((34, 34, 36), 'liso', 0.04)})
+
+
+def biogas():
+    """Generador de biogás: bastidor, motor verde de un cilindro con cabeza y bujía, regulador de gas con manguera amarilla,
+    alternador, escape atrás (el volante va aparte, en x+)."""
+    cs = [C((1, 0, 3), (15, 1.4, 13), 'fierro_negro'), C((1.6, 1.4, 4), (2.6, 2.6, 12), 'fierro_negro'), C((13.4, 1.4, 4), (14.4, 2.6, 12), 'fierro_negro')]
+    cs += [C((6.0, 1.4, 4.6), (12.4, 8.0, 11.4), 'verde_motor'), C((6.4, 8.0, 5.4), (12.0, 9.4, 10.6), 'verde_motor'),
+           C((7.0, 9.4, 6.2), (11.4, 10.4, 9.8), 'fierro_negro')]
+    for k in range(4): cs.append(C((6.0, 3.0 + k * 1.2, 4.2), (12.4, 3.5 + k * 1.2, 4.6), 'verde_motor'))      # aletas
+    cs += [C((8.8, 10.4, 7.6), (9.4, 11.6, 8.2), 'blanco'), C((8.9, 11.6, 7.7), (9.3, 12.0, 8.1), 'negro')]          # bujía
+    cs += [C((1.8, 1.4, 5.0), (5.8, 6.6, 11.0), 'naranja'), C((2.2, 6.6, 6.0), (5.4, 7.0, 10.0), 'fierro_negro')]     # alternador
+    cs += [C((9.0, 4.0, 1.6), (11.4, 6.4, 4.6), 'laton'), C((9.6, 6.4, 2.4), (10.8, 7.4, 3.6), 'rojo'),              # regulador
+           C((9.8, 1.4, 1.0), (10.6, 4.0, 1.8), 'amarillo'), C((9.8, 0.6, 1.0), (10.6, 1.4, 0.2), 'amarillo')]        # manguera de gas
+    cs += [C((7.6, 6.0, 11.4), (9.0, 7.4, 14.4), 'acero'), C((6.8, 5.4, 13.0), (9.8, 8.0, 15.4), 'acero'),
+           C((7.8, 8.0, 14.0), (8.8, 9.6, 15.0), 'oxido')]                                                            # escape
+    return cs
+
+
+def biogas_volante():
+    """Volante del motor de biogás (gira en x; centro y=6, z=8) del lado x+."""
+    r = 3.6
+    aro = [C((14.0, 6 + r - 0.9, 8 - 1.5), (14.9, 6 + r, 8 + 1.5), 'fierro_negro'), C((14.0, 6 - r, 8 - 1.5), (14.9, 6 - r + 0.9, 8 + 1.5), 'fierro_negro'),
+           C((14.0, 6 - 1.5, 8 + r - 0.9), (14.9, 6 + 1.5, 8 + r), 'fierro_negro'), C((14.0, 6 - 1.5, 8 - r), (14.9, 6 + 1.5, 8 - r + 0.9), 'fierro_negro')]
+    return aro + girar(aro, ('x', 45, (14.45, 6, 8))) + [C((12.4, 5.4, 7.4), (14.2, 6.6, 8.6), 'acero'),
+                                                         C((14.9, 8.4, 7.6), (15.1, 9.2, 8.4), 'rojo')]
+
+
+def pinzas():
+    """Par de pinzas de batería (roja y negra) con sus cables enrollados."""
+    cs = [C((3.0, 2.0, 7.0), (6.0, 4.0, 9.0), 'pinza_roja'), C((3.0, 4.4, 7.0), (6.0, 5.6, 9.0), 'pinza_roja'),
+          C((1.6, 3.6, 7.6), (3.0, 4.6, 8.4), 'cobre'),
+          C((10.0, 2.0, 7.0), (13.0, 4.0, 9.0), 'pinza_negra'), C((10.0, 4.4, 7.0), (13.0, 5.6, 9.0), 'pinza_negra'),
+          C((13.0, 3.6, 7.6), (14.4, 4.6, 8.4), 'cobre')]
+    for k in range(4):
+        cs += [C((5.4 + k * 0.6, 6.0 + k * 1.2, 7.4), (8.0, 6.8 + k * 1.2, 8.2), 'cable_rojo2'),
+               C((8.0, 6.0 + k * 1.2, 7.8), (10.6 - k * 0.6, 6.8 + k * 1.2, 8.6), 'pinza_negra')]
+    return cs
+
+
 NOMBRES = {'turbina_rio': ('Turbina de río', 'River turbine'), 'termopar': ('Termopar de fogata', 'Campfire thermocouple'),
-           'caldera_vapor': ('Caldera de vapor', 'Steam boiler')}
+           'caldera_vapor': ('Caldera de vapor', 'Steam boiler'), 'generador_biogas': ('Generador de biogás', 'Biogas generator')}
 
 
 def _j(ruta, d):
@@ -102,6 +144,16 @@ def mod():
     escribir_modelo('turbina_rio', turbina() + turbina_helice(), D_BLOQUE, 'fue3d')
     escribir_modelo('termopar', termopar(), D_BLOQUE, 'fue3d')
     escribir_modelo('caldera_vapor', caldera() + caldera_volante(), dict(D_BLOQUE, gui={'rotation': [30, 225, 0], 'translation': [0, -2, 0], 'scale': [0.5, 0.5, 0.5]}), 'fue3d')
+    escribir_modelo('fuente/generador_biogas', biogas(), None, 'fue3d', carpeta_modelo='block')
+    escribir_modelo('fuente/biogas_volante', biogas_volante(), None, 'fue3d', carpeta_modelo='block')
+    escribir_modelo('generador_biogas', biogas() + biogas_volante(), D_BLOQUE, 'fue3d')
+    escribir_modelo('energia/mejora/cable_rojo', [C((7.4, 7.4, 0), (8.6, 8.6, 16), 'cable_rojo2')], None, 'fue3d', carpeta_modelo='block')
+    D_OBJ = {'gui': {'rotation': [30, 225, 0], 'translation': [0, 0, 0], 'scale': [0.9, 0.9, 0.9]},
+             'ground': {'rotation': [0, 0, 0], 'translation': [0, 2, 0], 'scale': [0.4, 0.4, 0.4]},
+             'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.4, 0.4, 0.4]},
+             'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 2, 0], 'scale': [0.45, 0.45, 0.45]},
+             'firstperson_lefthand': {'rotation': [0, 225, 0], 'translation': [0, 2, 0], 'scale': [0.45, 0.45, 0.45]}}
+    escribir_modelo('pinzas_bateria', pinzas(), D_OBJ, 'fue3d')
     for bid in NOMBRES:
         vs = {}
         for fc, rot in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
@@ -118,15 +170,20 @@ def mod():
                            it('minecraft:yellow_dye')],
            'termopar': [it('minecraft:copper_ingot', 2), it('minecraft:iron_ingot'), it('alambre_cobre', 4), it('minecraft:redstone', 2)],
            'caldera_vapor': [it('minecraft:bricks', 6), pz('placa', 'acero', 10), pz('tubo', 'acero', 4), it('electrodos', 8), it('alternador'),
-                             it('imcraftprof:manometro')]}
+                             it('imcraftprof:manometro')],
+           'generador_biogas': [it('vehicle_restored:iron_small_engine'), it('alternador'), pz('placa', 'acero', 2), pz('tubo', None, 1), it('manguera')],
+           'pinzas_bateria': [it('alambre_cobre', 6), it('minecraft:iron_ingot', 2), it('minecraft:red_dye'), it('minecraft:black_dye')]}
     for k, ing in rec.items():
-        _j(os.path.join(D, 'recipes', k + '.json'), {'type': 'imcraftprof:con_cantidades', 'ingredientes': ing, 'result': {'item': P + k}})
+        d = {'type': 'imcraftprof:con_cantidades', 'ingredientes': ing, 'result': {'item': P + k}}
+        if any('vehicle_restored' in i.get('item', '') for i in ing): d = {'conditions': [{'type': 'forge:mod_loaded', 'modid': 'vehicle_restored'}], **d}
+        _j(os.path.join(D, 'recipes', k + '.json'), d)
     for idioma, k in (('es_mx', 0), ('es_es', 0), ('en_us', 1)):
         ruta = os.path.join(A, 'lang', idioma + '.json')
         datos = json.load(open(ruta, encoding='utf-8'))
         for i, n in NOMBRES.items():
             datos['item.imcraftprof.' + i] = n[k]
             datos['block.imcraftprof.' + i] = n[k]
+        datos['item.imcraftprof.pinzas_bateria'] = ('Pinzas de batería', 'Jumper cables')[k]
         _j(ruta, datos)
     print('fuentes 5.15.4: modelos, blockstates, recetas e idiomas')
 

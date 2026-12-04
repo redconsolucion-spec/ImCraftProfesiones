@@ -52,6 +52,10 @@ public class EnergiaBlockEntity extends BlockEntity {
     /** Solo en el cliente: giro del volante de inercia y del sensor del seguidor solar. */
     public float anguloVolante;
     public long ultimoTickVolante;
+    /** 5.15.5: auto conectado con pinzas (banco de baterías) y su id de entidad para el cliente (cable). */
+    @org.jetbrains.annotations.Nullable
+    public UUID auto;
+    public int autoId;
     public float ultimoPtVolante;
 
     public EnergiaBlockEntity(BlockPos pos, BlockState st) {
@@ -100,6 +104,7 @@ public class EnergiaBlockEntity extends BlockEntity {
             if (carga > cap) carga = cap;
             // el básico se descarga solo; ambos se gastan poco a poco mientras guardan carga
             // 5.15.1: con regulador de carga no se descarga sola y se gasta la mitad
+            if (auto != null) cargarConAuto(lvl);   // 5.15.5
             boolean reg = tiene(MejoraEnergia.REGULADOR);
             if (!mej && !reg && carga > 0 && lvl.random.nextInt(10) == 0) carga--;
             if (carga > 0 && desgaste < 100 && lvl.random.nextInt((mej ? 1800 : 600) * (reg ? 2 : 1)) == 0) desgaste++;
@@ -188,6 +193,53 @@ public class EnergiaBlockEntity extends BlockEntity {
         pedalPersonaHasta = ahora + 200;
         pedalHasta = ahora + 200 + inercia(mejorado());
         return "Pedaleando (10 s): no te alejes.";
+    }
+
+    // ------------------------------------------------------------------ 5.15.5: auto con pinzas
+
+    public void conectarAuto(net.minecraft.world.entity.Entity e) {
+        auto = e.getUUID();
+        autoId = e.getId();
+        setChanged();
+        if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+    }
+
+    /** Suelta las pinzas (caen junto al banco). */
+    public void soltarAuto(ServerLevel lvl, @org.jetbrains.annotations.Nullable String porque) {
+        if (auto == null) return;
+        auto = null;
+        autoId = 0;
+        setChanged();
+        lvl.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        var it = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new net.minecraft.resources.ResourceLocation("imcraftprof", "pinzas_bateria"));
+        if (it != null) net.minecraft.world.level.block.Block.popResource(lvl, worldPosition.above(), new net.minecraft.world.item.ItemStack(it));
+        lvl.playSound(null, worldPosition, SoundEvents.CHAIN_BREAK, SoundSource.BLOCKS, 0.8F, 1.2F);
+        if (porque != null) avisarCerca(lvl, porque);
+    }
+
+    private void cargarConAuto(ServerLevel lvl) {
+        var a = com.imcraft.profesiones.config.KitConfig.settings();
+        var e = lvl.getEntity(auto);
+        if (e == null) return;   // descargado: se queda conectado
+        if (e.distanceToSqr(worldPosition.getCenter()) > a.auto_distancia * a.auto_distancia) {
+            soltarAuto(lvl, "El auto se alejó y se soltaron las pinzas.");
+            return;
+        }
+        float g = com.imcraft.profesiones.server.Autos.gasolina(e);
+        if (g <= 0) {
+            soltarAuto(lvl, "Al auto se le acabó la gasolina: se soltaron las pinzas.");
+            return;
+        }
+        if (autoId != e.getId()) {
+            autoId = e.getId();
+            lvl.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
+        double q = meter(a.auto_us);
+        com.imcraft.profesiones.server.Autos.ponerGasolina(e, (float) (g - q * a.auto_mb_u - a.auto_ralenti_mb));
+        var atras = e.position().subtract(e.getLookAngle().scale(1.8));
+        lvl.sendParticles(ParticleTypes.SMOKE, atras.x, e.getY() + 0.4, atras.z, 2, 0.05, 0.03, 0.05, 0.01);
+        if (lvl.random.nextInt(2) == 0) lvl.playSound(null, e.blockPosition(), SoundEvents.MINECART_RIDING, SoundSource.NEUTRAL, 0.35F, 0.55F);
+        if (lvl.getGameTime() % 80 < 20) com.imcraft.profesiones.mochila.MochilaEventos.ruido(lvl, e.blockPosition(), 20);
     }
 
     /** 5.15.0: fracción del sol (0 de noche; 30 % al salir y al ponerse, 100 % al mediodía; nublado 20 %; tormenta 0). */
@@ -342,6 +394,7 @@ public class EnergiaBlockEntity extends BlockEntity {
     @Override
     public AABB getRenderBoundingBox() {
         if (tipo() == EnergiaTipo.MOLINO_VIENTO) return new AABB(worldPosition).inflate(1.5, 0, 1.5).expandTowards(0, 8, 0);
+        if (autoId != 0) return new AABB(worldPosition).inflate(9);   // 5.15.5: el cable al auto
         return new AABB(worldPosition).inflate(1, 0, 1).expandTowards(0, 2, 0);   // 5.15.1: mejoras y modelos de 2 bloques
     }
 
@@ -360,6 +413,7 @@ public class EnergiaBlockEntity extends BlockEntity {
         if (polvo > 0) t.putDouble("polvo", polvo);
         if (fraccion > 0) t.putDouble("frac", fraccion);
         if (mejoras != 0) t.putInt("mejoras", mejoras);
+        if (auto != null) t.putUUID("auto", auto);
     }
 
     /** 5.15.1: al cliente solo le hacen falta las mejoras (para dibujarlas). */
@@ -367,6 +421,11 @@ public class EnergiaBlockEntity extends BlockEntity {
     public CompoundTag getUpdateTag() {
         CompoundTag t = super.getUpdateTag();
         t.putInt("mejoras", mejoras);
+        if (level instanceof ServerLevel sl && auto != null) {
+            var e = sl.getEntity(auto);
+            if (e != null) autoId = e.getId();
+        }
+        t.putInt("autoId", auto != null ? autoId : 0);
         return t;
     }
 
@@ -383,5 +442,7 @@ public class EnergiaBlockEntity extends BlockEntity {
         polvo = t.getDouble("polvo");
         fraccion = t.getDouble("frac");
         mejoras = t.getInt("mejoras");
+        auto = t.hasUUID("auto") ? t.getUUID("auto") : null;
+        if (t.contains("autoId")) autoId = t.getInt("autoId");
     }
 }

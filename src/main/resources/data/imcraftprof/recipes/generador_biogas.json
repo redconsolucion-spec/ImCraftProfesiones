@@ -1,0 +1,35 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "vehicle_restored"
+  }
+ ],
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "vehicle_restored:iron_small_engine",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:alternador",
+   "count": 1
+  },
+  {
+   "pieza": "placa",
+   "count": 2,
+   "metal": "acero"
+  },
+  {
+   "pieza": "tubo",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:manguera",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:generador_biogas"
+ }
+}

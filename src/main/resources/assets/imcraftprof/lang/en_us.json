@@ -650,5 +650,8 @@
  "item.imcraftprof.termopar": "Campfire thermocouple",
  "block.imcraftprof.termopar": "Campfire thermocouple",
  "item.imcraftprof.caldera_vapor": "Steam boiler",
- "block.imcraftprof.caldera_vapor": "Steam boiler"
+ "block.imcraftprof.caldera_vapor": "Steam boiler",
+ "item.imcraftprof.generador_biogas": "Biogas generator",
+ "block.imcraftprof.generador_biogas": "Biogas generator",
+ "item.imcraftprof.pinzas_bateria": "Jumper cables"
 }

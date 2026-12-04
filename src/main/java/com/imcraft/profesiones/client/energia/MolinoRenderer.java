@@ -52,6 +52,9 @@ public class MolinoRenderer implements BlockEntityRenderer<EnergiaBlockEntity> {
         return new ResourceLocation(ImcraftProfesiones.MODID, "block/energia/mejora/" + n);
     }
 
+    /** 5.15.5: cable rojo de las pinzas (el negro es la manguera del generador). */
+    static final ResourceLocation CABLE_ROJO = new ResourceLocation(ImcraftProfesiones.MODID, "block/energia/mejora/cable_rojo");
+
     /** Dónde va el sensor del seguidor (px del modelo, centro de su base) en el básico y el mejorado (energia3d.SENSOR). */
     private static final float[][] SENSOR = {{5.0F, 5.6F, 14.6F}, {4.5F, 8.6F, 8.25F}};
 
@@ -59,6 +62,18 @@ public class MolinoRenderer implements BlockEntityRenderer<EnergiaBlockEntity> {
     public void render(EnergiaBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int luz, int overlay) {
         BlockState st = be.getBlockState();
         if (!(st.getBlock() instanceof EnergiaBlock b) || be.getLevel() == null) return;
+        if (b.tipo == EnergiaTipo.BANCO_BATERIAS && be.autoId != 0) {   // 5.15.5: pinzas al auto (cable rojo y negro)
+            var e = be.getLevel().getEntity(be.autoId);
+            if (e != null) {
+                var mm = Minecraft.getInstance().getModelManager();
+                ModelBlockRenderer r = Minecraft.getInstance().getBlockRenderer().getModelRenderer();
+                var o = be.getBlockPos();
+                var frente = e.getPosition(pt).add(e.getLookAngle().scale(1.6)).add(0, 0.7, 0).subtract(o.getX(), o.getY(), o.getZ());
+                var lado = new net.minecraft.world.phys.Vec3(-e.getLookAngle().z, 0, e.getLookAngle().x).scale(0.12);
+                Cable.dibujar(ps, buf, r, st, mm.getModel(CABLE_ROJO), luz, new net.minecraft.world.phys.Vec3(0.35, 1.2, 0.5), frente.add(lado));
+                Cable.dibujar(ps, buf, r, st, mm.getModel(GeneradorRenderer.rl("manguera")), luz, new net.minecraft.world.phys.Vec3(0.65, 1.2, 0.5), frente.subtract(lado));
+            }
+        }
         if (b.tipo != EnergiaTipo.MOLINO_VIENTO) {
             if (be.mejoras != 0) mejoras(be, b.tipo, st, pt, ps, buf, luz);
             return;
@@ -222,6 +237,8 @@ public class MolinoRenderer implements BlockEntityRenderer<EnergiaBlockEntity> {
             event.register(DepositoRenderer.NIVEL);
             event.register(FuenteRenderer.HELICE);   // 5.15.4
             event.register(FuenteRenderer.VOLANTE);
+            event.register(FuenteRenderer.VOLANTE_BIOGAS);   // 5.15.5
+            event.register(CABLE_ROJO);
         }
 
         @SubscribeEvent

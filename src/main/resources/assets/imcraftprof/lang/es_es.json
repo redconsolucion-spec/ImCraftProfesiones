@@ -650,5 +650,8 @@
  "item.imcraftprof.termopar": "Termopar de fogata",
  "block.imcraftprof.termopar": "Termopar de fogata",
  "item.imcraftprof.caldera_vapor": "Caldera de vapor",
- "block.imcraftprof.caldera_vapor": "Caldera de vapor"
+ "block.imcraftprof.caldera_vapor": "Caldera de vapor",
+ "item.imcraftprof.generador_biogas": "Generador de biogás",
+ "block.imcraftprof.generador_biogas": "Generador de biogás",
+ "item.imcraftprof.pinzas_bateria": "Pinzas de batería"
 }

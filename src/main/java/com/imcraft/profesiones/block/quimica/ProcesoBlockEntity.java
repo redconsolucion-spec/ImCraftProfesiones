@@ -150,6 +150,15 @@ public class ProcesoBlockEntity extends BlockEntity {
                 || b.is(Blocks.LAVA);
     }
 
+    /** 5.15.5: el generador de biogás pegado saca gas del biodigestor. */
+    public int sacarGas(int n) {
+        if (alambique()) return 0;
+        int q = Math.min(n, gas);
+        gas -= q;
+        if (q > 0) setChanged();
+        return q;
+    }
+
     public static void tick(Level lvl, BlockPos pos, BlockState st, ProcesoBlockEntity be) {
         boolean activo;
         if (be.alambique()) {

@@ -45,6 +45,9 @@ public class FuenteBlockEntity extends BlockEntity implements FuenteRed {
     public double fuerza, sucio, agua, presion, quema, dadoUltimo;
     public int vida = 100, ceniza, quemados;
     public boolean trabajando;
+    /** 5.15.5 biogás: unidades de gas (como las de los tanques) y si está en marcha. */
+    public double gas;
+    public boolean encendido;
     /** Caldera: combustible guardado. */
     public ItemStack lena = ItemStack.EMPTY;
     private double dado;
@@ -75,6 +78,7 @@ public class FuenteBlockEntity extends BlockEntity implements FuenteRed {
             case TURBINA -> a().turbina_us * fuerza * (1 - sucio / 100) * (vida < 25 ? 0.7 : 1);
             case TERMOPAR -> fuerza > 0 ? a().termopar_us : 0;
             case CALDERA -> agua > 0.1 ? a().caldera_us * Math.max(0, Math.min(1, (presion - 40) / 50)) : 0;
+            case BIOGAS -> encendido && gas > 0 ? a().biogas_us * (vida < 25 ? 0.7 : 1) : 0;
         };
     }
 
@@ -107,12 +111,13 @@ public class FuenteBlockEntity extends BlockEntity implements FuenteRed {
             case TURBINA -> be.turbina(sl);
             case TERMOPAR -> be.fuerza = fogata(sl, pos) ? 1 : 0;
             case CALDERA -> be.caldera(sl);
+            case BIOGAS -> be.biogas(sl);
         }
-        be.trabajando = be.potencia() > 0.05 || (be.tipo() == FuenteTipo.CALDERA && be.quema > 0);
+        be.trabajando = be.potencia() > 0.05 || (be.tipo() == FuenteTipo.CALDERA && be.quema > 0) || (be.tipo() == FuenteTipo.BIOGAS && be.encendido);
         be.setChanged();
         if (antes != be.trabajando || sl.getGameTime() % 100 < 20) be.sync();
-        if (be.tipo() == FuenteTipo.CALDERA && st.getValue(FuenteBlock.LIT) != be.quema > 0)
-            sl.setBlock(pos, st.setValue(FuenteBlock.LIT, be.quema > 0), 3);
+        boolean lit = be.tipo() == FuenteTipo.CALDERA ? be.quema > 0 : be.tipo() == FuenteTipo.BIOGAS && be.encendido;
+        if (st.getValue(FuenteBlock.LIT) != lit) sl.setBlock(pos, st.setValue(FuenteBlock.LIT, lit), 3);
     }
 
     private void turbina(ServerLevel l) {
@@ -183,6 +188,44 @@ public class FuenteBlockEntity extends BlockEntity implements FuenteRed {
             l.sendParticles(ParticleTypes.CLOUD, worldPosition.getX() + 0.5, worldPosition.getY() + 1.1, worldPosition.getZ() + 0.5, 4, 0.1, 0.1, 0.1, 0.02);
             presion = 92;
         }
+    }
+
+    /** 5.15.5: generador de biogás: toma gas del biodigestor pegado; gasta 1 unidad cada {@code biogas_unidad_s} a tope. */
+    private void biogas(ServerLevel l) {
+        if (gas < 31)
+            for (Direction d : Direction.values())
+                if (l.getBlockEntity(worldPosition.relative(d)) instanceof com.imcraft.profesiones.block.quimica.ProcesoBlockEntity b) {
+                    gas += b.sacarGas(1);
+                    break;
+                }
+        if (!encendido) return;
+        if (gas <= 0 || vida <= 0) {
+            encendido = false;
+            l.playSound(null, worldPosition, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.6F, 0.7F);
+            return;
+        }
+        double carga = Math.min(1, dadoUltimo / Math.max(0.1, a().biogas_us));
+        gas = Math.max(0, gas - (0.15 + 0.85 * carga) / a().biogas_unidad_s);
+        if (vida > 0 && l.random.nextInt(700) == 0) vida--;
+        if (l.getGameTime() % 80 < 20) com.imcraft.profesiones.mochila.MochilaEventos.ruido(l, worldPosition, a().biogas_ruido);
+        if (l.random.nextInt(3) == 0) l.playSound(null, worldPosition, SoundEvents.MINECART_RIDING, SoundSource.BLOCKS, 0.3F, 0.8F);
+        Direction f = getBlockState().getValue(FuenteBlock.FACING);
+        l.sendParticles(ParticleTypes.SMOKE, worldPosition.getX() + 0.5 - f.getStepX() * 0.35, worldPosition.getY() + 0.95,
+                worldPosition.getZ() + 0.5 - f.getStepZ() * 0.35, 1, 0.02, 0.02, 0.02, 0.005);
+        // fuga: muy lleno y con fuego al lado
+        if (gas >= 28 && l.random.nextInt(200) == 0 && fuegoCerca(l, worldPosition)) {
+            l.removeBlock(worldPosition, false);
+            l.explode(null, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5, 2F, true, Level.ExplosionInteraction.BLOCK);
+        }
+    }
+
+    private static boolean fuegoCerca(Level l, BlockPos pos) {
+        for (BlockPos q : BlockPos.betweenClosed(pos.offset(-2, -1, -2), pos.offset(2, 1, 2))) {
+            BlockState b = l.getBlockState(q);
+            if (b.is(net.minecraft.tags.BlockTags.FIRE) || b.is(net.minecraft.world.level.block.Blocks.LAVA)
+                    || (b.getBlock() instanceof CampfireBlock && b.getValue(CampfireBlock.LIT))) return true;
+        }
+        return false;
     }
 
     // ------------------------------------------------------------------ caldera: combustible
@@ -277,6 +320,8 @@ public class FuenteBlockEntity extends BlockEntity implements FuenteRed {
             case CALDERA -> String.format(Locale.ROOT, "Caldera: %s · presión %.0f %% · agua %.0f / %.0f L · combustible %s · ceniza %d · da %.1f u/s%s.",
                     quema > 0 ? "encendida" : "apagada", presion, agua, a().caldera_agua_l,
                     lena.isEmpty() ? "nada" : lena.getCount() + " " + lena.getHoverName().getString().toLowerCase(), ceniza, potencia(), v);
+            case BIOGAS -> String.format(Locale.ROOT, "Generador de biogás: %s · gas %.1f / 32 · da %.1f u/s%s.", encendido ? "EN MARCHA" : "apagado",
+                    gas, potencia(), v);
         };
     }
 
@@ -326,6 +371,8 @@ public class FuenteBlockEntity extends BlockEntity implements FuenteRed {
         t.putInt("ceniza", ceniza);
         t.putInt("quemados", quemados);
         t.putBoolean("trab", trabajando);
+        t.putDouble("gas", gas);
+        t.putBoolean("on", encendido);
         if (!lena.isEmpty()) t.put("lena", lena.save(new CompoundTag()));
     }
 
@@ -341,6 +388,8 @@ public class FuenteBlockEntity extends BlockEntity implements FuenteRed {
         ceniza = t.getInt("ceniza");
         quemados = t.getInt("quemados");
         trabajando = t.getBoolean("trab");
+        gas = t.getDouble("gas");
+        encendido = t.getBoolean("on");
         lena = t.contains("lena") ? ItemStack.of(t.getCompound("lena")) : ItemStack.EMPTY;
     }
 

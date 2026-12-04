@@ -122,6 +122,11 @@ public class EnergiaBlock extends BaseEntityBlock {
         if (!mano.isEmpty() && !alambre && kit == null && !trapo && mejora == null && !llave) return InteractionResult.PASS;
         if (lvl.isClientSide) return InteractionResult.SUCCESS;
         if (!(lvl.getBlockEntity(pos) instanceof EnergiaBlockEntity be) || !(p instanceof ServerPlayer sp)) return InteractionResult.CONSUME;
+        if (mano.isEmpty() && p.isShiftKeyDown() && be.auto != null) {   // 5.15.5: soltar las pinzas del auto
+            be.soltarAuto(sp.serverLevel(), null);
+            msg(sp, "Soltaste las pinzas del auto.", ChatFormatting.YELLOW);
+            return InteractionResult.CONSUME;
+        }
         if (llave) quitarMejora(sp, be);
         else if (mejora != null) ponerMejora(sp, be, mano, mejora);
         else if (trapo) {

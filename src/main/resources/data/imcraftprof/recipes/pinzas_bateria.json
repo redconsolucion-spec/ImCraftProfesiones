@@ -1,0 +1,24 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 6
+  },
+  {
+   "item": "minecraft:iron_ingot",
+   "count": 2
+  },
+  {
+   "item": "minecraft:red_dye",
+   "count": 1
+  },
+  {
+   "item": "minecraft:black_dye",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:pinzas_bateria"
+ }
+}
