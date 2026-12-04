@@ -1,0 +1,30 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "count": 10,
+   "metal": "acero"
+  },
+  {
+   "pieza": "tubo",
+   "count": 3,
+   "metal": "acero"
+  },
+  {
+   "item": "imcraftprof:electrodos",
+   "count": 6
+  },
+  {
+   "item": "imcraftprof:bobina_cobre",
+   "count": 2
+  },
+  {
+   "item": "minecraft:glass_pane",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:reactor_biodiesel"
+ }
+}

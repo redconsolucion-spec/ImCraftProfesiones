@@ -1,0 +1,31 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "count": 8,
+   "metal": "acero"
+  },
+  {
+   "pieza": "tubo",
+   "count": 3,
+   "metal": "acero"
+  },
+  {
+   "pieza": "varilla",
+   "count": 4,
+   "metal": "acero"
+  },
+  {
+   "item": "imcraftprof:electrodos",
+   "count": 4
+  },
+  {
+   "item": "minecraft:glass_pane",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:decantador"
+ }
+}

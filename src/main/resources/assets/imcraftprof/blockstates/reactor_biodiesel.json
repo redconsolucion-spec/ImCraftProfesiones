@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "imcraftprof:block/aceite/reactor_biodiesel",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/aceite/reactor_biodiesel",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "imcraftprof:block/aceite/reactor_biodiesel",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/aceite/reactor_biodiesel",
+   "y": 270
+  }
+ }
+}

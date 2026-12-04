@@ -634,5 +634,13 @@
  "item.imcraftprof.rueda_hidraulica": "Water wheel",
  "item.imcraftprof.molino_aceite": "Stone oil mill",
  "block.imcraftprof.rueda_hidraulica": "Water wheel",
- "block.imcraftprof.molino_aceite": "Stone oil mill"
+ "block.imcraftprof.molino_aceite": "Stone oil mill",
+ "item.imcraftprof.prensa_electrica": "Electric oil press",
+ "item.imcraftprof.reactor_biodiesel": "Biodiesel reactor",
+ "item.imcraftprof.decantador": "Settling tank",
+ "item.imcraftprof.agitador_reactor": "Reactor agitator",
+ "item.imcraftprof.tanque_grande_reactor": "Large reactor tank",
+ "block.imcraftprof.prensa_electrica": "Electric oil press",
+ "block.imcraftprof.reactor_biodiesel": "Biodiesel reactor",
+ "block.imcraftprof.decantador": "Settling tank"
 }

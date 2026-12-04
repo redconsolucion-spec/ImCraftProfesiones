@@ -1,0 +1,26 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "imcraftprof:bobina_cobre",
+   "count": 2
+  },
+  {
+   "pieza": "varilla",
+   "count": 2,
+   "metal": "acero"
+  },
+  {
+   "pieza": "placa",
+   "count": 1,
+   "metal": "acero"
+  },
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 4
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:agitador_reactor"
+ }
+}

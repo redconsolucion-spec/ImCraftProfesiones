@@ -548,6 +548,9 @@ public final class KitConfig {
         public double rueda_us = 8;
         public double rueda_aceite_ls = 0.06;
         public double aceite_piedras = 0.75;
+        /** Planta: u/s de la prensa eléctrica y del reactor, L/s que exprime la prensa, segundos de un lote (agitador: la mitad) y L/s que decanta. */
+        public double planta_prensa_us = 3, planta_reactor_us = 5, planta_prensa_ls = 0.12, planta_decanta_ls = 0.5;
+        public int planta_lote_s = 120;
         /** Consumo de los muebles de otros mods: "expresión del id del bloque=u/s" (la primera que coincide gana). */
         public List<String> energia_consumos = new ArrayList<>(List.of(
                 ".*(freezer|congelador).*=1.5", ".*(fridge|refri|nevera|refrigerator).*=1",
@@ -587,7 +590,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 38;
+    public static final int AJUSTES_VERSION = 39;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -740,6 +743,14 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 39 && d.mesas_recetas != null) {
+            // 5.15.3b: planta de biodiésel
+            for (var e : java.util.Map.of("soldadura", List.of("imcraftprof:reactor_biodiesel", "imcraftprof:decantador", "imcraftprof:tanque_grande_reactor"),
+                    "taller_mecanico", List.of("imcraftprof:prensa_electrica", "imcraftprof:agitador_reactor")).entrySet()) {
+                List<String> l = d.mesas_recetas.computeIfAbsent(e.getKey(), k -> new ArrayList<>());
+                for (String x : e.getValue()) if (!l.contains(x)) l.add(0, x);
+            }
         }
         if (v < 38 && d.mesas_recetas != null) {
             // 5.15.3b: rueda hidráulica (carpintero) y molino de aceite de piedras (mesa de trabajo)

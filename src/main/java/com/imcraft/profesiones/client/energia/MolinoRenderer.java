@@ -199,6 +199,7 @@ public class MolinoRenderer implements BlockEntityRenderer<EnergiaBlockEntity> {
             event.registerBlockEntityRenderer(ModBlocks.PRENSA_TORNILLO_BE.get(), PrensaRenderer::new);   // 5.15.3a
             event.registerBlockEntityRenderer(ModBlocks.RUEDA_HIDRAULICA_BE.get(), RuedaRenderer::new);   // 5.15.3b
             event.registerBlockEntityRenderer(ModBlocks.MOLINO_ACEITE_BE.get(), RuedaRenderer::new);
+            event.registerBlockEntityRenderer(ModBlocks.PLANTA_BE.get(), PlantaRenderer::new);
         }
 
         @SubscribeEvent
@@ -214,6 +215,8 @@ public class MolinoRenderer implements BlockEntityRenderer<EnergiaBlockEntity> {
             event.register(RuedaRenderer.RUEDA);   // 5.15.3b
             event.register(RuedaRenderer.ALTERNADOR);
             event.register(RuedaRenderer.CORREDERA);
+            for (var m : new ResourceLocation[]{PlantaRenderer.POLEA, PlantaRenderer.AGITADOR, PlantaRenderer.AGITADOR_GIRO, PlantaRenderer.TANQUE,
+                    PlantaRenderer.NIVEL}) event.register(m);
         }
 
         @SubscribeEvent

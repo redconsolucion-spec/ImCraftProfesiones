@@ -1,0 +1,30 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "count": 6,
+   "metal": "acero"
+  },
+  {
+   "pieza": "tubo",
+   "count": 2,
+   "metal": "acero"
+  },
+  {
+   "item": "imcraftprof:bobina_cobre",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:refacciones",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 6
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:prensa_electrica"
+ }
+}

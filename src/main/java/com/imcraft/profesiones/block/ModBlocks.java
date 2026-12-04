@@ -364,6 +364,26 @@ public final class ModBlocks {
             BLOCK_ENTITIES.register("molino_aceite", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.aceite.MolinoAceiteBlockEntity::new,
                     MOLINO_ACEITE.get()).build(null));
 
+    // 5.15.3b: planta de biodiésel (prensa eléctrica, reactor, decantador)
+    public static final java.util.Map<com.imcraft.profesiones.block.aceite.PlantaTipo, RegistryObject<Block>> PLANTA = new java.util.EnumMap<>(
+            com.imcraft.profesiones.block.aceite.PlantaTipo.class);
+
+    static {
+        for (var t : com.imcraft.profesiones.block.aceite.PlantaTipo.values()) {
+            RegistryObject<Block> b = BLOCKS.register(t.id, () -> new com.imcraft.profesiones.block.aceite.PlantaBlock(t,
+                    BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3f, 6f).sound(SoundType.METAL).noOcclusion()));
+            PLANTA.put(t, b);
+            ENERGIA_ITEMS.add(ModItems.ITEMS.register(t.id, () -> new BlockItem(b.get(), new Item.Properties().stacksTo(1))));
+        }
+        for (String id : new String[]{"agitador_reactor", "tanque_grande_reactor"})
+            ENERGIA_ITEMS.add(ModItems.ITEMS.register(id, () -> new Item(new Item.Properties().stacksTo(1))));
+    }
+
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<com.imcraft.profesiones.block.aceite.PlantaBlockEntity>> PLANTA_BE =
+            BLOCK_ENTITIES.register("planta_biodiesel", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.aceite.PlantaBlockEntity::new,
+                    PLANTA.values().stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
+
     static {
         ENERGIA_ITEMS.add(ModItems.ITEMS.register("rueda_hidraulica", () -> new BlockItem(RUEDA_HIDRAULICA.get(), new Item.Properties().stacksTo(1))));
         ENERGIA_ITEMS.add(ModItems.ITEMS.register("molino_aceite", () -> new BlockItem(MOLINO_ACEITE.get(), new Item.Properties().stacksTo(1))));

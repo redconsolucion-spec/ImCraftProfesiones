@@ -138,11 +138,87 @@ def molino_corredera():
     return cs
 
 
+# ------------------------------------------------------------------ 5.15.3b: planta de biodiésel (frente al norte, z chico)
+MATERIALES.update({'verde_maquina': ((70, 112, 86), 'metal', 0.05), 'inox': ((196, 202, 208), 'metal', 0.04),
+                   'inox_os': ((150, 156, 162), 'metal', 0.05), 'aislante': ((214, 206, 180), 'piedra', 0.06),
+                   'gris_caja': ((112, 118, 124), 'liso', 0.05), 'aluminio': ((188, 192, 196), 'metal', 0.04)})
+
+
+def prensa_electrica():
+    """Prensa expeller: bastidor, motor verde con caja de engranes, barril horizontal con tolva, charola y salida de aceite."""
+    cs = [C((1, 0, 3), (15, 1.4, 13), 'fierro_negro'), C((1.6, 1.4, 3.6), (2.6, 3.0, 12.4), 'fierro_negro'), C((13.4, 1.4, 3.6), (14.4, 3.0, 12.4), 'fierro_negro')]
+    cs += [C((2.2, 3.0, 5.0), (6.6, 9.0, 11.0), 'verde_maquina'), C((2.0, 3.6, 5.6), (6.8, 8.4, 10.4), 'verde_maquina'),     # motor
+           C((6.6, 3.0, 4.6), (9.0, 9.6, 11.4), 'verde_maquina'), C((3.0, 9.0, 6.6), (5.8, 9.6, 9.4), 'gris_caja')]         # caja y bornera
+    cs += [C((9.0, 5.0, 6.6), (15.2, 8.0, 9.4), 'inox'), C((9.4, 4.6, 7.0), (14.8, 8.4, 9.0), 'inox')]                    # barril
+    for x in (10.0, 11.6, 13.2): cs.append(C((x, 4.4, 6.4), (x + 0.4, 8.6, 9.6), 'inox_os'))                               # anillos
+    cs += [C((10.2, 8.0, 6.0), (13.8, 9.0, 10.0), 'inox'), C((9.6, 9.0, 5.4), (14.4, 13.0, 10.6), 'inox_os'),
+           C((10.0, 12.6, 5.8), (14.0, 13.0, 10.2), 'pulpa')]                                                              # tolva con semillas
+    cs += [C((9.4, 1.4, 5.6), (15.0, 2.6, 10.4), 'inox'), C((9.8, 2.2, 6.0), (14.6, 2.5, 10.0), 'aceite_dorado'),
+           C((11.6, 1.6, 1.0), (12.6, 2.4, 5.6), 'inox'), C((11.8, 1.9, 1.0), (12.4, 2.3, 1.2), 'aceite_dorado'),          # charola y caño
+           C((15.2, 5.6, 7.2), (15.8, 7.4, 8.8), 'inox_os'), C((15.0, 3.0, 6.0), (15.8, 5.0, 10.0), 'pulpa')]              # salida de torta
+    return cs
+
+
+def prensa_polea():
+    """Polea del motor (gira en el eje x, y=6, z=8)."""
+    return [C((0.4, 3.4, 5.4), (1.4, 8.6, 10.6), 'fierro_negro'), C((0.4, 2.6, 6.2), (1.4, 9.4, 9.8), 'fierro_negro'),
+            C((0.2, 5.4, 7.4), (1.6, 6.6, 8.6), 'acero_filo'), C((0.3, 8.0, 7.6), (1.5, 9.0, 8.4), 'amarillo')]
+
+
+def reactor():
+    """Reactor por lotes: tanque de acero con chaqueta de calentamiento, aislante, patas, tapa, termómetro, mirilla y tubos."""
+    cs = [C((3, 0, 3), (4, 2, 4), 'acero'), C((12, 0, 3), (13, 2, 4), 'acero'), C((3, 0, 12), (4, 2, 13), 'acero'), C((12, 0, 12), (13, 2, 13), 'acero')]
+    cs += redondo_y(8, 8, 6.2, 2, 14, 'inox') + redondo_y(8, 8, 6.5, 3, 7, 'aislante')
+    cs += [C((5.0, 14.0, 5.0), (11.0, 15.0, 11.0), 'inox_os'), C((4.4, 13.6, 4.4), (11.6, 14.2, 11.6), 'inox_os')]
+    cs += [C((6.8, 2.6, 1.4), (9.2, 13.0, 1.8), 'inox_os'), C((7.2, 3.0, 1.3), (8.8, 12.0, 1.5), 'vidrio')]                 # mirilla
+    cs += [C((10.6, 9.4, 1.6), (12.6, 11.4, 2.0), 'blanco'), C((11.4, 10.2, 1.5), (11.8, 11.2, 1.6), 'rojo')]               # termómetro
+    cs += [C((13.8, 4.0, 7.4), (16.0, 5.2, 8.6), 'cobre'), C((0.0, 11.0, 7.4), (2.2, 12.2, 8.6), 'inox'),                    # entrada y vapor
+           C((7.4, 1.0, 2.0), (8.6, 2.0, 4.0), 'inox'), C((7.0, 0.6, 1.0), (9.0, 1.6, 2.0), 'pintura_roja')]               # válvula de salida
+    return cs
+
+
+def reactor_agitador():
+    return [C((6.4, 15.0, 6.4), (9.6, 15.6, 9.6), 'fierro_negro'), C((6.0, 15.6, 6.0), (10.0, 19.4, 10.0), 'verde_maquina'),
+            C((6.8, 19.4, 6.8), (9.2, 20.0, 9.2), 'fierro_negro'), C((9.8, 17.0, 7.4), (10.6, 18.2, 8.6), 'rojo')]
+
+
+def reactor_agitador_giro():
+    """Ventilador del motor del agitador, arriba (gira en el eje y)."""
+    return [C((5.4, 20.0, 7.6), (10.6, 20.4, 8.4), 'aluminio'), C((7.6, 20.0, 5.4), (8.4, 20.4, 10.6), 'aluminio'),
+            C((7.4, 20.0, 7.4), (8.6, 20.8, 8.6), 'acero_filo')]
+
+
+def reactor_tanque():
+    """Tanque grande: el cuerpo sube 8 px más (con su tapa)."""
+    return redondo_y(8, 8, 6.2, 14, 22, 'inox') + [C((5.0, 22.0, 5.0), (11.0, 23.0, 11.0), 'inox_os'), C((4.4, 21.6, 4.4), (11.6, 22.2, 11.6), 'inox_os'),
+                                                    C((3.0, 14.6, 3.0), (13.0, 15.0, 13.0), 'fierro_negro')]
+
+
+def decantador():
+    """Decantador de fondo cónico en 4 patas: cuerpo, conos, tapa, mirilla, válvula roja (glicerina, abajo) y amarilla (biodiésel)."""
+    cs = []
+    for x, z in ((2.6, 2.6), (12.4, 2.6), (2.6, 12.4), (12.4, 12.4)): cs.append(C((x - 0.5, 0, z - 0.5), (x + 0.5, 8, z + 0.5), 'acero'))
+    cs += redondo_y(8, 8, 2.0, 2.0, 3.6, 'inox') + redondo_y(8, 8, 3.6, 3.6, 5.0, 'inox') + redondo_y(8, 8, 5.2, 5.0, 6.4, 'inox')
+    cs += redondo_y(8, 8, 6.4, 6.4, 14.6, 'inox') + [C((5.0, 14.6, 5.0), (11.0, 15.4, 11.0), 'inox_os')]
+    cs += [C((6.8, 5.6, 1.4), (9.2, 14.4, 1.8), 'inox_os'), C((7.2, 6.0, 1.3), (8.8, 14.0, 1.5), 'vidrio')]                 # mirilla
+    cs += [C((7.4, 0.6, 7.4), (8.6, 2.0, 8.6), 'inox'), C((6.6, 0.4, 6.6), (9.4, 1.0, 9.4), 'pintura_roja'),             # válvula glicerina
+           C((13.8, 8.0, 7.4), (16.0, 9.2, 8.6), 'inox'), C((15.0, 9.2, 7.2), (15.6, 10.4, 8.8), 'amarillo')]             # salida biodiésel
+    return cs
+
+
+def planta_nivel():
+    """Columna de líquido en la mirilla (el renderer la escala en y)."""
+    return [C((7.3, 0, 1.25), (8.7, 16, 1.32), 'biodiesel_ambar')]
+
+
 NOMBRES = {'aceite': ('Aceite vegetal (1 L)', 'Vegetable oil (1 L)'), 'aceite_usado': ('Aceite usado (1 L)', 'Used cooking oil (1 L)'),
            'biodiesel': ('Biodiésel (1 L)', 'Biodiesel (1 L)'), 'glicerina': ('Glicerina', 'Glycerin'),
            'garrafa_biodiesel': ('Garrafa de biodiésel (10 L)', 'Biodiesel jerrycan (10 L)'),
            'prensa_tornillo': ('Prensa de tornillo', 'Screw press'),
-           'rueda_hidraulica': ('Rueda hidráulica', 'Water wheel'), 'molino_aceite': ('Molino de aceite de piedras', 'Stone oil mill')}
+           'rueda_hidraulica': ('Rueda hidráulica', 'Water wheel'), 'molino_aceite': ('Molino de aceite de piedras', 'Stone oil mill'),
+           'prensa_electrica': ('Prensa de aceite eléctrica', 'Electric oil press'), 'reactor_biodiesel': ('Reactor de biodiésel', 'Biodiesel reactor'),
+           'decantador': ('Decantador', 'Settling tank'), 'agitador_reactor': ('Agitador del reactor', 'Reactor agitator'),
+           'tanque_grande_reactor': ('Tanque grande del reactor', 'Large reactor tank')}
 
 
 def _j(ruta, d):
@@ -173,7 +249,19 @@ def mod():
     D_GRANDE = dict(D_BLOQUE, gui={'rotation': [20, 225, 0], 'translation': [0, 0, 0], 'scale': [0.3, 0.3, 0.3]})
     escribir_modelo('rueda_hidraulica', rueda_fija() + rueda_giro(), D_GRANDE, 'ace3d')
     escribir_modelo('molino_aceite', molino_base() + molino_corredera(), D_BLOQUE, 'ace3d')
-    for bid, mod in (('rueda_hidraulica', 'rueda_fija'), ('molino_aceite', 'molino_aceite')):
+    planta = {'prensa_electrica': prensa_electrica, 'reactor_biodiesel': reactor, 'decantador': decantador}
+    for k, f in planta.items(): escribir_modelo('aceite/' + k, f(), None, 'ace3d', carpeta_modelo='block')
+    for k, f in (('prensa_electrica_polea', prensa_polea), ('reactor_agitador', reactor_agitador), ('reactor_agitador_giro', reactor_agitador_giro),
+                 ('reactor_tanque_grande', reactor_tanque), ('planta_nivel', planta_nivel)):
+        escribir_modelo('aceite/' + k, f(), None, 'ace3d', carpeta_modelo='block')
+    escribir_modelo('prensa_electrica', prensa_electrica() + prensa_polea(), D_BLOQUE, 'ace3d')
+    escribir_modelo('reactor_biodiesel', reactor(), D_BLOQUE, 'ace3d')
+    escribir_modelo('decantador', decantador(), D_BLOQUE, 'ace3d')
+    import generador3d as G2
+    escribir_modelo('agitador_reactor', G2.como_objeto(reactor_agitador() + reactor_agitador_giro()), D_OBJ, 'ace3d')
+    escribir_modelo('tanque_grande_reactor', G2.como_objeto(reactor_tanque()), D_OBJ, 'ace3d')
+    for bid, mod in (('rueda_hidraulica', 'rueda_fija'), ('molino_aceite', 'molino_aceite'), ('prensa_electrica', 'prensa_electrica'),
+                     ('reactor_biodiesel', 'reactor_biodiesel'), ('decantador', 'decantador')):
         vs = {}
         for fc, rot in (('north', 0), ('east', 90), ('south', 180), ('west', 270)):
             vs[f'facing={fc}'] = {'model': 'imcraftprof:block/aceite/' + mod, 'y': rot}
@@ -197,7 +285,16 @@ def mod():
     _j(os.path.join(D, 'recipes', 'molino_aceite.json'), {'type': 'imcraftprof:con_cantidades', 'ingredientes': [
         {'item': 'minecraft:smooth_stone', 'count': 8}, {'item': 'minecraft:stone', 'count': 4}, {'tag': 'minecraft:logs', 'count': 2},
         {'pieza': 'varilla', 'metal': 'hierro', 'count': 1}, {'item': 'minecraft:iron_ingot', 'count': 1}], 'result': {'item': P + 'molino_aceite'}})
-    for b in ('rueda_hidraulica', 'molino_aceite'):
+    def pz(p, m=None, n=1): return dict({'pieza': p, 'count': n}, **({'metal': m} if m else {}))
+    def it(i, n=1): return {'item': i if ':' in i else P + i, 'count': n}
+    rec = {'prensa_electrica': [pz('placa', 'acero', 6), pz('tubo', 'acero', 2), it('bobina_cobre', 2), it('refacciones', 2), it('alambre_cobre', 6)],
+           'reactor_biodiesel': [pz('placa', 'acero', 10), pz('tubo', 'acero', 3), it('electrodos', 6), it('bobina_cobre', 2), it('minecraft:glass_pane', 1)],
+           'decantador': [pz('placa', 'acero', 8), pz('tubo', 'acero', 3), pz('varilla', 'acero', 4), it('electrodos', 4), it('minecraft:glass_pane', 1)],
+           'agitador_reactor': [it('bobina_cobre', 2), pz('varilla', 'acero', 2), pz('placa', 'acero', 1), it('alambre_cobre', 4)],
+           'tanque_grande_reactor': [pz('placa', 'acero', 8), it('electrodos', 4)]}
+    for k, ing in rec.items():
+        _j(os.path.join(D, 'recipes', k + '.json'), {'type': 'imcraftprof:con_cantidades', 'ingredientes': ing, 'result': {'item': P + k}})
+    for b in ('rueda_hidraulica', 'molino_aceite', 'prensa_electrica', 'reactor_biodiesel', 'decantador'):
         _j(os.path.join(D, 'loot_tables', 'blocks', b + '.json'), {'type': 'minecraft:block', 'pools': [{'rolls': 1,
             'entries': [{'type': 'minecraft:item', 'name': P + b}], 'conditions': [{'condition': 'minecraft:survives_explosion'}]}]})
     _j(os.path.join(D, 'loot_tables', 'blocks', 'prensa_tornillo.json'), {'type': 'minecraft:block', 'pools': [{'rolls': 1,
@@ -206,7 +303,8 @@ def mod():
         ruta = os.path.join(A, 'lang', idioma + '.json')
         datos = json.load(open(ruta, encoding='utf-8'))
         for i, n in NOMBRES.items(): datos['item.imcraftprof.' + i] = n[k]
-        for b in ('prensa_tornillo', 'rueda_hidraulica', 'molino_aceite'): datos['block.imcraftprof.' + b] = NOMBRES[b][k]
+        for b in ('prensa_tornillo', 'rueda_hidraulica', 'molino_aceite', 'prensa_electrica', 'reactor_biodiesel', 'decantador'):
+            datos['block.imcraftprof.' + b] = NOMBRES[b][k]
         _j(ruta, datos)
     print('aceite 5.15.3a: modelos, recetas, etiqueta e idiomas')
 
