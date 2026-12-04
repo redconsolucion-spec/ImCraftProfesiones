@@ -15,6 +15,15 @@ Plan viejo del HISTORIAL («4, Peso + mochilas + costura»). Ya hecho: la mesa d
 - Todas las mejoras aprobadas. **Las de peso no ocupan espacio de mejora.** Armazón de aluminio −35 % (aguanta más peso y caminatas largas), **sin espacios extra**.
 - Armazón como el **ALICE** (foto del usuario): tubos a los lados en arco, varilla central, 2 travesaños, **charola perforada abajo donde descansa la mochila**, riñonera acolchada. Negro en la militar grande, aluminio en las demás.
 
+## Mochila rota (5.13.3, decidido 3-dic; gráficos en visor, falta su visto bueno y el «dale»)
+Visor: https://claude.ai/artifact/7iEE8JajAVkg385QdJgswV (`tools/mochilas3d.py bultos salida.html`).
+- Rota **sí se abre**; cargándola (puesta, mano o inventario), cada 30 s 25 % de que se caiga una pila al azar, con mensaje. En el piso no pierde.
+- Ítems nuevos: **bolsa de plástico negra** (botín: cocina, supermercado, bodega; pila de 16) y **sábana blanca** (botín: recámara, motel, hospital; costura: 6 trapos o 3 lanas blancas).
+- Mochila rota + bolsa o sábana (a mano) → **bulto** (bolsa negra amarrada o sábana blanca amarrada). **Envuelta no se abre** y no pierde cosas.
+- El bulto va **solo en la mano principal o secundaria** (no espalda ni inventario: al cambiar de casilla pasa a la otra mano si está libre; si no, cae al piso). **Pesa completo, sin reducción**. **Si pesa más que tu límite, ocupa las dos manos.**
+- Desenvolver: el bulto solo en la cuadrícula del inventario → mochila rota (con todo) + la bolsa o la sábana. Luego se repara aparte con retales + hilo.
+- Las mejoras se recorren: 5.13.4 espacio y protección, 5.13.5 acceso rápido.
+
 ## Con el almacenamiento (decidido 3-dic, al dar la luz verde: «dos tandas»)
 - Lo de adentro de la mochila es un inventario estándar de Forge (`IItemHandler`, capacidad del ItemStack); la mochila en el piso también lo expone. Así el succionador, las terminales y las tolvas la leen como un cofre. Los espacios especiales respetan sus filtros desde fuera (`isItemValid`). El peso se calcula leyendo ese inventario.
 - **Candado:** la mochila guarda el UUID del dueño. **Solo el dueño y SU sistema de almacenamiento** sacan cosas; cada bloque de la red guarda el UUID de quien lo puso.

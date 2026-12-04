@@ -564,6 +564,84 @@ def modelos_mochilas():
             json.dump(m, fh, indent=1)
 
 
+# ------------------------------------------------------------------ 5.13.3 (propuesta): bolsa, sábana y bultos
+MATERIALES.update({'plastico_negro': ((30, 31, 35), 'liso', 0.07), 'plastico_brillo': ((92, 94, 102), 'liso', 0.05),
+                   'sabana': ((236, 234, 226), 'cuero', 0.05), 'sabana_sombra': ((196, 194, 186), 'cuero', 0.05),
+                   'sabana_orilla': ((214, 212, 204), 'cuerda', 0.05)})
+
+
+def _bulto_cuerpo(m, sombra):
+    """Bulto redondeado y abultado (lo de adentro hace bolas)."""
+    cs = [C((2.0, 0.4, 2.6), (14.0, 9.4, 13.4), m), C((2.6, 0.0, 3.2), (13.4, 10.0, 12.8), m),
+          C((2.4, 0.7, 2.2), (13.6, 9.0, 13.8), m), C((3.4, 0.6, 3.4), (12.6, 9.6, 12.6), m, rot=('y', 22.5, (8, 5, 8))),
+          C((1.6, 2.0, 4.0), (3.0, 7.0, 9.5), m), C((12.8, 1.5, 6.0), (14.4, 6.5, 11.5), m),   # bolas de lo de adentro
+          C((5.0, 1.2, 1.6), (10.5, 6.0, 2.6), m), C((6.0, 2.5, 13.4), (12.0, 8.0, 14.4), m)]
+    for x0, z0, rot in ((4.2, 13.6, 0), (10.4, 1.9, 0)):   # pliegues
+        cs.append(C((x0, 1.5, z0), (x0 + 0.35, 8.8, z0 + 0.35), sombra))
+    return cs
+
+
+def bulto_bolsa():
+    m = 'plastico_negro'
+    cs = _bulto_cuerpo(m, 'plastico_brillo')
+    cs += [C((6.4, 9.8, 6.4), (9.6, 11.6, 9.6), m),                                            # cuello fruncido
+           C((6.8, 11.4, 6.6), (9.2, 12.9, 9.4), m),                                           # nudo
+           C((4.4, 11.8, 7.2), (7.4, 12.4, 8.8), m, rot=('z', 22.5, (7.2, 12.1, 8))),          # orejas del nudo
+           C((8.6, 11.8, 7.2), (11.6, 12.4, 8.8), m, rot=('z', -22.5, (8.8, 12.1, 8))),
+           C((3.2, 3.0, 13.82), (3.6, 8.4, 13.9), 'plastico_brillo'), C((9.5, 2.0, 13.82), (9.8, 6.5, 13.9), 'plastico_brillo'),
+           C((13.62, 2.5, 4.5), (13.7, 7.5, 4.8), 'plastico_brillo')]                          # brillos
+    cs += [C((13.4, 0.8, 7.0), (15.0, 1.6, 8.2), 'correa'), C((14.6, 0.2, 7.0), (15.2, 1.6, 8.2), 'correa')]   # tirante que asoma
+    return cs
+
+
+def bulto_sabana():
+    m = 'sabana'
+    cs = _bulto_cuerpo(m, 'sabana_sombra')
+    cs += [C((6.2, 9.8, 6.2), (9.8, 11.2, 9.8), m), C((6.6, 11.0, 6.6), (9.4, 12.6, 9.4), 'sabana_sombra'),   # cuello y nudo
+           C((8.6, 12.0, 7.3), (12.4, 12.6, 8.7), 'sabana_orilla', rot=('z', -22.5, (8.6, 12.3, 8))),           # 4 puntas
+           C((3.6, 12.0, 7.3), (7.4, 12.6, 8.7), 'sabana_orilla', rot=('z', 22.5, (7.4, 12.3, 8))),
+           C((7.3, 12.0, 8.6), (8.7, 12.6, 12.0), 'sabana_orilla', rot=('x', 22.5, (8, 12.3, 8.6))),
+           C((7.3, 12.0, 4.0), (8.7, 12.6, 7.4), 'sabana_orilla', rot=('x', -22.5, (8, 12.3, 7.4)))]
+    for x in (4.0, 8.0, 12.0):                                                                  # pliegues que bajan del nudo
+        cs.append(C((x - 0.2, 4.0, 13.8), (x + 0.2, 9.4, 14.0), 'sabana_sombra'))
+        cs.append(C((x - 0.2, 4.0, 2.0), (x + 0.2, 9.4, 2.2), 'sabana_sombra'))
+    cs += [C((1.6, 0.6, 8.0), (2.4, 3.2, 9.0), 'correa_cafe')]                                  # tirante que asoma
+    return cs
+
+
+def bolsa_plastico():
+    m = 'plastico_negro'
+    return [C((4.0, 0.0, 4.5), (12.0, 0.7, 11.5), m), C((4.3, 0.7, 4.8), (11.7, 1.1, 11.2), m),          # doblada
+            C((4.2, 1.1, 7.8), (11.8, 1.2, 8.2), 'plastico_brillo'),                                         # doblez
+            C((5.5, 0.5, 11.5), (7.0, 0.9, 13.0), m), C((9.0, 0.5, 11.5), (10.5, 0.9, 13.0), m),               # asas
+            C((5.0, 1.12, 5.4), (8.5, 1.18, 5.8), 'plastico_brillo')]
+
+
+def sabana():
+    cs = []
+    for i, (dx, m) in enumerate(((0, 'sabana'), (0.25, 'sabana'), (-0.15, 'sabana'))):
+        y = i * 1.1
+        cs += [C((3.0 + dx, y, 4.0), (13.0 + dx, y + 1.05, 12.0), m),
+               C((3.0 + dx, y + 0.45, 3.9), (13.0 + dx, y + 0.6, 4.0), 'sabana_sombra')]              # orilla doblada
+    cs += [C((12.95, 0, 4.4), (13.4, 3.3, 11.6), 'sabana_orilla')]                                     # costado doblado
+    return cs
+
+
+def en_brazos(cs):
+    """El bulto cargado al frente, a la altura del pecho (en el juego los brazos lo abrazan)."""
+    return personaje() + mover([dict(c) for c in cs], 0, 11.5, -10.5)
+
+
+def grupos_bultos():
+    return [('Bolsa, sábana y bultos (5.13.3, propuesta)', [
+        ('bolsa_plastico', 'Bolsa de plástico negra (doblada)', bolsa_plastico(), D_PISO),
+        ('sabana', 'Sábana blanca (doblada)', sabana(), D_PISO),
+        ('bulto_bolsa', 'Bulto: mochila rota envuelta en bolsa negra', bulto_bolsa(), D_MOCH),
+        ('bulto_sabana', 'Bulto: mochila rota envuelta en sábana', bulto_sabana(), D_MOCH),
+        ('pj_bulto_bolsa', 'Cargando el bulto de bolsa (al frente)', en_brazos(bulto_bolsa()), D_PJ),
+        ('pj_bulto_sabana', 'Cargando el bulto de sábana (al frente)', en_brazos(bulto_sabana()), D_PJ)])]
+
+
 def encuadrar(cs, lado=14.0):
     """Escala y centra unas cajas para que quepan en un ícono (lado máximo en px)."""
     lo = [min(min(c['a'][k], c['b'][k]) for c in cs) for k in range(3)]
@@ -600,6 +678,11 @@ def modelos_mejoras():
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'modelos':
         modelos(tuple(sys.argv[2:]) or ('retales', 'mochilas', 'mejoras'))
+        sys.exit()
+    if len(sys.argv) > 1 and sys.argv[1] == 'bultos':
+        sal = sys.argv[2] if len(sys.argv) > 2 else 'bultos.html'
+        print(vista_html(grupos_bultos(), sal, 'Mochila rota: bolsa, sábana y bultos (propuesta 5.13.3)',
+                         'Propuesta: nada está en el mod. Gira el modelo. En el juego los brazos abrazan el bulto.'), 'piezas ->', sal)
         sys.exit()
     if len(sys.argv) > 1 and sys.argv[1] == 'mejoras':   # visor aparte, solo las mejoras (más ligero para el celular)
         sal = sys.argv[2] if len(sys.argv) > 2 else 'mejoras_mochila.html'
