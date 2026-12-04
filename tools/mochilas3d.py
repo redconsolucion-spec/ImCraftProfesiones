@@ -523,7 +523,8 @@ def modelos(que=('retales', 'mochilas')):
         escribir_modelo('sabana', sabana(), D_PISO, 'moch3d')
         escribir_modelo('bulto_bolsa', bulto_bolsa(), D_MOCH_MOD, 'moch3d')
         escribir_modelo('bulto_sabana', bulto_sabana(), D_MOCH_MOD, 'moch3d')
-        n += 4
+        escribir_modelo('pilas', pilas(), D_PISO, 'moch3d')
+        n += 5
     print(n, 'modelos')
 
 
@@ -630,6 +631,16 @@ def sabana():
         cs += [C((3.0 + dx, y, 4.0), (13.0 + dx, y + 1.05, 12.0), m),
                C((3.0 + dx, y + 0.45, 3.9), (13.0 + dx, y + 0.6, 4.0), 'sabana_sombra')]              # orilla doblada
     cs += [C((12.95, 0, 4.4), (13.4, 3.3, 11.6), 'sabana_orilla')]                                     # costado doblado
+    return cs
+
+
+def pilas():
+    """Dos pilas AA acostadas (5.13.5)."""
+    cs = []
+    for i, z in enumerate((6.2, 8.4)):
+        cs += [C((3.5, 0, z), (10.5, 2.0, z + 2.0), 'negro'), C((10.5, 0, z), (12.0, 2.0, z + 2.0), 'cobre'),
+               C((12.0, 0.6, z + 0.6), (12.6, 1.4, z + 1.4), 'hierro'), C((3.0, 0.3, z + 0.3), (3.5, 1.7, z + 1.7), 'hierro'),
+               C((5.0, 2.0, z + 0.6), (9.0, 2.05, z + 1.4), 'cobre')]
     return cs
 
 

@@ -46,6 +46,9 @@ public final class MochilaRegistro {
     public static final RegistryObject<Item> BULTO_BOLSA = ModItems.ITEMS.register("bulto_bolsa", () -> new BultoItem("bolsa", new Item.Properties()));
     public static final RegistryObject<Item> BULTO_SABANA = ModItems.ITEMS.register("bulto_sabana", () -> new BultoItem("sabana", new Item.Properties()));
 
+    /** 5.13.5: pilas para la linterna del tirante. */
+    public static final RegistryObject<Item> PILAS = ModItems.ITEMS.register("pilas", () -> new Item(new Item.Properties().stacksTo(16)));
+
     public static final RegistryObject<Block> BLOQUE = ModBlocks.BLOCKS.register("mochila_piso",
             () -> new MochilaBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(0.4f).sound(SoundType.WOOL)
                     .noOcclusion().pushReaction(PushReaction.DESTROY)));

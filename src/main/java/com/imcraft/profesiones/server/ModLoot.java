@@ -208,6 +208,11 @@ public final class ModLoot {
         mas("edificio/policia_armeria", d(P + "bolsa_molle", 1), d(P + "portaarma", 1));
         mas("edificio/supermercado", d(P + "bolsa_termica", 1), d(P + "portacantimplora", 1));
         mas("edificio/libreria", d(P + "compartimento_papeles", 1));
+        // 5.13.5: pilas para la linterna
+        mas("edificio/supermercado", d(P + "pilas", 3, 1, 4));
+        mas("edificio/ferreteria", d(P + "pilas", 3, 1, 4));
+        mas("cochera", d(P + "pilas", 1, 1, 2));
+        mas("recamara", d(P + "pilas", 1, 1, 2));
     }
 
     private static void add(String table, int empty, Drop... drops) {

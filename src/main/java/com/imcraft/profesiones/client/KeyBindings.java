@@ -38,8 +38,16 @@ public final class KeyBindings {
             GLFW.GLFW_KEY_N,
             "key.categories.imcraftprof");
 
+    /** 5.13.5: bolsa rápida (V), portaarma (H) y linterna del tirante (J). */
+    public static final KeyMapping RAPIDO = new KeyMapping("key.imcraftprof.rapido", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, "key.categories.imcraftprof");
+    public static final KeyMapping PORTAARMA = new KeyMapping("key.imcraftprof.portaarma", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, "key.categories.imcraftprof");
+    public static final KeyMapping LINTERNA = new KeyMapping("key.imcraftprof.linterna", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, "key.categories.imcraftprof");
+
     @SubscribeEvent
     public static void onRegister(RegisterKeyMappingsEvent event) {
+        event.register(RAPIDO);
+        event.register(PORTAARMA);
+        event.register(LINTERNA);
         event.register(OPEN_CHARACTER);
         event.register(HABILIDAD);
         event.register(MOCHILA);

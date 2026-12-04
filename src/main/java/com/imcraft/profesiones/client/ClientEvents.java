@@ -67,6 +67,14 @@ public final class ClientEvents {
                 com.imcraft.profesiones.network.Network.sendToServer(new com.imcraft.profesiones.network.MochilaPacket(
                         com.imcraft.profesiones.mochila.MochilaEventos.BEBER));
         }
+        for (Object[] k : new Object[][]{{KeyBindings.RAPIDO, com.imcraft.profesiones.mochila.MochilaEventos.RAPIDO},
+                {KeyBindings.PORTAARMA, com.imcraft.profesiones.mochila.MochilaEventos.ARMA},
+                {KeyBindings.LINTERNA, com.imcraft.profesiones.mochila.MochilaEventos.LINTERNA}}) {
+            while (((net.minecraft.client.KeyMapping) k[0]).consumeClick()) {
+                if (mc.player != null && mc.screen == null)
+                    com.imcraft.profesiones.network.Network.sendToServer(new com.imcraft.profesiones.network.MochilaPacket((byte) k[1]));
+            }
+        }
         while (KeyBindings.HABILIDAD.consumeClick()) {
             if (mc.player != null && mc.screen == null)
                 com.imcraft.profesiones.network.Network.sendToServer(new com.imcraft.profesiones.network.HabilidadPacket());

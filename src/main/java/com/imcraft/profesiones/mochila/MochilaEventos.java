@@ -15,6 +15,7 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
@@ -30,14 +31,104 @@ import java.util.List;
 public final class MochilaEventos {
 
     /** Tecla (cliente → servidor). */
-    public static final byte ABRIR = 0, BEBER = 1;
+    public static final byte ABRIR = 0, BEBER = 1, RAPIDO = 2, ARMA = 3, LINTERNA = 4;
 
     public static void accion(ServerPlayer p, byte accion) {
-        if (accion == ABRIR) {
-            MochilaMenu.abrir(p, MochilaMenu.ESPALDA, null);
-        } else if (accion == BEBER) {
-            beber(p);
+        switch (accion) {
+            case ABRIR -> MochilaMenu.abrir(p, MochilaMenu.ESPALDA, null);
+            case BEBER -> beber(p);
+            case RAPIDO -> rapido(p);
+            case ARMA -> arma(p);
+            case LINTERNA -> Linterna.prender(p);
+            default -> {
+            }
         }
+    }
+
+    // ------------------------------------------------------------------ 5.13.5: acceso rápido
+
+    /** V: pasa a la mano el siguiente objeto de la bolsa rápida o de los mosquetones (lo de la mano se guarda en su lugar). */
+    private static void rapido(ServerPlayer p) {
+        ItemStack m = MochilaItem.puesta(p);
+        if (m.isEmpty() || (!MochilaItem.tieneMejora(m, "rapido") && !MochilaItem.tieneMejora(m, "mosquetones"))) {
+            aviso(p, "Tu mochila no tiene bolsa rápida ni mosquetones.");
+            return;
+        }
+        if (p.containerMenu instanceof MochilaMenu mm && mm.es(m)) return;
+        MochilaInventario inv = MochilaInventario.de(m, null);
+        List<Integer> lugares = new ArrayList<>();
+        for (int i = 0; i < inv.getSlots(); i++)
+            if (inv.tipo(i) == com.imcraft.profesiones.data.Mochilas.Esp.RAPIDO || inv.tipo(i) == com.imcraft.profesiones.data.Mochilas.Esp.MOSQUETON)
+                lugares.add(i);
+        CompoundTag t = MochilaItem.datos(m);
+        int desde = t.getInt("rp");
+        ItemStack mano = p.getMainHandItem();
+        for (int k = 1; k <= lugares.size(); k++) {
+            int i = lugares.get((desde + k) % lugares.size());
+            ItemStack x = inv.getStackInSlot(i);
+            if (x.isEmpty()) continue;
+            if (!mano.isEmpty() && !inv.isItemValid(i, mano)) continue;
+            inv.setStackInSlot(i, mano.copy());
+            p.setItemInHand(InteractionHand.MAIN_HAND, x.copy());
+            MochilaItem.datos(m).putInt("rp", (desde + k) % lugares.size());
+            p.level().playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_LEATHER, SoundSource.PLAYERS, 0.6f, 1.4f);
+            return;
+        }
+        // nada que sacar: guarda lo de la mano si cabe
+        if (!mano.isEmpty()) for (int i : lugares) {
+            if (inv.getStackInSlot(i).isEmpty() && inv.isItemValid(i, mano)) {
+                inv.setStackInSlot(i, mano.copy());
+                p.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+                p.level().playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_LEATHER, SoundSource.PLAYERS, 0.6f, 1.2f);
+                return;
+            }
+        }
+        aviso(p, "No hay nada en la bolsa rápida.");
+    }
+
+    /** H: saca el arma larga del portaarma o guarda la de la mano. */
+    private static void arma(ServerPlayer p) {
+        ItemStack m = MochilaItem.puesta(p);
+        if (m.isEmpty() || !MochilaItem.tieneMejora(m, "portaarma")) {
+            aviso(p, "Tu mochila no tiene portaarma.");
+            return;
+        }
+        if (p.containerMenu instanceof MochilaMenu mm && mm.es(m)) return;
+        MochilaInventario inv = MochilaInventario.de(m, null);
+        for (int i = 0; i < inv.getSlots(); i++) {
+            if (inv.tipo(i) != com.imcraft.profesiones.data.Mochilas.Esp.ARMA_LARGA) continue;
+            ItemStack x = inv.getStackInSlot(i), mano = p.getMainHandItem();
+            if (!mano.isEmpty() && !inv.isItemValid(i, mano)) {
+                aviso(p, "Eso no va en el portaarma.");
+                return;
+            }
+            if (x.isEmpty() && mano.isEmpty()) {
+                aviso(p, "El portaarma está vacío.");
+                return;
+            }
+            inv.setStackInSlot(i, mano.copy());
+            p.setItemInHand(InteractionHand.MAIN_HAND, x.copy());
+            p.level().playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_IRON, SoundSource.PLAYERS, 0.7f, 1.1f);
+            return;
+        }
+    }
+
+    /** Sin forro silencioso, una mochila con latas o herramientas suena al correr y atrae a los zombies. */
+    private static void sonar(ServerPlayer p, ItemStack m) {
+        if (!p.isSprinting() || MochilaItem.tieneMejora(m, "silencioso") || (p.containerMenu instanceof MochilaMenu mm && mm.es(m))) return;
+        MochilaInventario inv = MochilaInventario.de(m, null);
+        int n = 0;
+        for (int i = 0; i < inv.getSlots(); i++) {
+            ItemStack x = inv.getStackInSlot(i);
+            if (x.isEmpty()) continue;
+            String id = String.valueOf(ForgeRegistries.ITEMS.getKey(x.getItem()));
+            if (x.getItem() instanceof com.imcraft.profesiones.item.EnlatadoItem || id.contains("lata") || id.contains("_can")
+                    || MochilaInventario.esHerramienta(x) || id.contains("ingot") || id.contains("nugget") || id.contains("ammo"))
+                n += Math.min(4, x.getCount());
+        }
+        if (n < 4) return;
+        p.level().playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_CHAIN, SoundSource.PLAYERS, 0.8f, 0.9f + p.getRandom().nextFloat() * 0.3f);
+        ruido(p.level(), p.blockPosition(), Math.min(14, 4 + n / 2.0));
     }
 
     // ------------------------------------------------------------------ golpes
@@ -105,6 +196,7 @@ public final class MochilaEventos {
         if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p) || p.tickCount % 40 != 10) return;
         ItemStack m = MochilaItem.puesta(p);
         if (m.isEmpty()) return;
+        sonar(p, m);
         // reflejantes: de noche te ven (brillan) tus compañeros
         if (MochilaItem.tieneMejora(m, "reflejantes") && p.level().isNight())
             p.addEffect(new MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 60, 0, false, false));
@@ -219,7 +311,11 @@ public final class MochilaEventos {
         ItemStack m = MochilaItem.puesta(p);
         Mochilas.Mochila d = MochilaItem.def(m);
         if (d == null || !d.id().equals("hidratacion")) {
-            p.displayClientMessage(Component.literal("No traes puesta la mochila de hidratación.").withStyle(ChatFormatting.GRAY), true);
+            if (!m.isEmpty() && MochilaItem.tieneMejora(m, "cantimplora")) {
+                cantimplora(p, m);
+                return;
+            }
+            p.displayClientMessage(Component.literal("No traes mochila de hidratación ni portacantimplora.").withStyle(ChatFormatting.GRAY), true);
             return;
         }
         CompoundTag t = MochilaItem.datos(m);
@@ -240,6 +336,32 @@ public final class MochilaEventos {
         p.displayClientMessage(Component.literal("Bebiste de la manguera (" + (agua - 1) + "/" + Mochilas.TRAGOS + ")"
                 + (pura ? "" : " — agua sin purificar") + (tan ? "" : " (sin Tough As Nails no hay sed)"))
                 .withStyle(pura ? ChatFormatting.AQUA : ChatFormatting.GOLD), true);
+    }
+
+    /** N con portacantimplora: te tomas lo que traigas ahí (como si lo bebieras de la mano). */
+    private static void cantimplora(ServerPlayer p, ItemStack m) {
+        if (p.containerMenu instanceof MochilaMenu mm && mm.es(m)) return;
+        MochilaInventario inv = MochilaInventario.de(m, null);
+        for (int i = 0; i < inv.getSlots(); i++) {
+            if (inv.tipo(i) != com.imcraft.profesiones.data.Mochilas.Esp.CANTIMPLORA) continue;
+            ItemStack x = inv.getStackInSlot(i);
+            if (x.isEmpty()) {
+                aviso(p, "El portacantimplora está vacío.");
+                return;
+            }
+            ItemStack uno = x.copyWithCount(1);
+            ItemStack queda = uno.finishUsingItem(p.level(), p);
+            ItemStack resto = x.copy();
+            resto.shrink(1);
+            if (resto.isEmpty()) inv.setStackInSlot(i, queda.isEmpty() || !inv.isItemValid(i, queda) ? ItemStack.EMPTY : queda.copy());
+            else {
+                inv.setStackInSlot(i, resto);
+                if (!queda.isEmpty() && !p.getInventory().add(queda)) p.drop(queda, false);
+            }
+            if (resto.isEmpty() && !queda.isEmpty() && !inv.isItemValid(i, queda) && !p.getInventory().add(queda)) p.drop(queda, false);
+            p.level().playSound(null, p.blockPosition(), SoundEvents.GENERIC_DRINK, SoundSource.PLAYERS, 0.8f, 1f);
+            return;
+        }
     }
 
     /** Tough As Nails sin depender de él al compilar. */
