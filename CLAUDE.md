@@ -13,7 +13,7 @@ Mod de Minecraft **Forge 1.20.1** (paquete `com.imcraft.profesiones`, modid `imc
 ## Reglas del usuario (resumen; las completas están en ESTADO.md §1)
 - **No codear sin permiso** ("dale", "ok", "sí", "avanza" lo dan; "no codees" o "solo responde" = solo contestar).
 - **No usar el servidor de prueba** (`prueba.yml`). Se compila con `build.yml` y el usuario prueba en el juego.
-- **Gráficos y modelos 3D solo cuando el usuario los pide.** Para diseños nuevos quiere verlos antes en el visor 3D publicado (ligero, que cargue en el celular); para gráficos de algo ya decidido, directo al mod. Si no está claro, preguntar (ESTADO §1).
+- **Gráficos y modelos 3D:** siempre 3D realistas (revistas incluidas) y **directo al mod, sin presentárselos** (pedido del usuario, 4-dic); visor solo si él lo pide (ESTADO §1).
 - Español de México, respuestas cortas y claras. Si algo no es seguro, verificarlo o decirlo.
 - Entregas chicas que compilen; planes antes de proyectos grandes.
 
