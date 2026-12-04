@@ -38,7 +38,7 @@ Una línea por script, sacada de su descripción inicial. Casi todo es Python 3 
 | `almacen3d.py` | Almacenamiento propio (propuesta 5.14): 4 contenedores, terminal de acceso directo y la terminal pegada, en 3D realista; el visor lleva la maqueta usable de la ventana (`almacen_interfaz.html`). Por ahora solo `vista salida.html`. |
 | `molino3d.py` | Molino (5.10) y sus mejoras en 3D realista (estados, mejoras puestas, objetos de mejora y su versión rota). `vista salida.html`. |
 | `lotes234_3d.py` | Lotes 2-4 de gráficos (5.11): latas/frascos por grupo de comida, objetos de comida, rocas salinas, secadero, ahumador, compostera, mejoras realistas y rotas, ícono de peso. `vista salida.html` o `modelos` (escribe al mod: correrlo DESPUÉS de enlatar_recursos, compostera_recursos y mejoras3d, que escriben modelos provisionales de lo mismo). |
-| `energia3d.py` | Fuentes de energía en 3D (cajas en píxeles; 16 = 1 bloque): panel solar, molino de viento casero, |
+| `energia3d.py` | Energía 5.15 en 3D realista: `modelos` (multímetro) y `mejoras` (5.15.1: anemómetro de poste y de mano, seguidor solar, aspas de fibra, freno de tormenta, volante de inercia, regulador; recetas e idiomas). Las funciones viejas de los bloques (panel, molino…) ya no están aquí, por eso `energia_recursos.py` no corre. |
 | `energia_recursos.py` | Recursos de la energía casera: modelos de bloque (paleta), blockstates, objetos (piezas y kits en 3D desde `energia_piezas3d.py`), recetas, botín de bloques e idiomas. |
 | `energia_piezas3d.py` | Modelos realistas (cajas) de las piezas y kits de energía; `vista` genera el visor 3D. |
 | `especiales.py` | Casas especiales (3.3.0): 12 casas (4 por tipo de lugar) y el edificio tomado por bandidos. |
