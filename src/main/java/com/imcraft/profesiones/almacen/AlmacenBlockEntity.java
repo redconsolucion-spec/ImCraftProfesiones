@@ -79,6 +79,12 @@ public class AlmacenBlockEntity extends BlockEntity {
     // 5.14.3: deterioro (100 = nuevo, 0 = la toma se atora), último repaso y protección con sebo
     private double estado = 100;
     private long repaso, tratadoHasta, ultimoArreglo;
+    // 5.14.4: ratas adentro, agujero, parto pendiente, lo que les falta por roer, días sin comer, trampa y veneno
+    private int ratas;
+    private boolean agujero;
+    private long parto, veneno;
+    private double hambre, sinComer;
+    private byte trampa;
 
     public AlmacenBlockEntity(BlockPos pos, BlockState st) {
         super(AlmacenRegistro.BE.get(), pos, st);
@@ -188,8 +194,15 @@ public class AlmacenBlockEntity extends BlockEntity {
         BlockState st = getBlockState();
         if (!(st.getBlock() instanceof AlmacenBlock)) return;
         int dg = estado >= 60 ? 0 : estado >= 25 ? 1 : 2;
-        BlockState nuevo = st.setValue(AlmacenBlock.CANDADO, candado).setValue(AlmacenBlock.FORZADO, forzado).setValue(AlmacenBlock.DESGASTE, dg);
+        BlockState nuevo = st.setValue(AlmacenBlock.CANDADO, candado).setValue(AlmacenBlock.FORZADO, forzado).setValue(AlmacenBlock.DESGASTE, dg)
+                .setValue(AlmacenBlock.AGUJERO, agujero);
         if (nuevo != st) level.setBlock(worldPosition, nuevo, 3);
+        // 5.14.4: rasguños en la terminal pegada al frente
+        Direction f = st.getValue(AlmacenBlock.FACING);
+        BlockPos tp = worldPosition.relative(f);
+        BlockState ts = level.getBlockState(tp);
+        if (ts.getBlock() instanceof TerminalBlock && ts.getValue(TerminalBlock.FACING) == f && ts.getValue(TerminalBlock.RASGUNOS) != (ratas > 0))
+            level.setBlock(tp, ts.setValue(TerminalBlock.RASGUNOS, ratas > 0), 3);
     }
 
     // ------------------------------------------------------------------ deterioro y mantenimiento (5.14.3)
@@ -249,11 +262,163 @@ public class AlmacenBlockEntity extends BlockEntity {
         boolean exp = expuesto();
         double vel = desgasteBase(tamano()) * (exp ? (level.isRainingAt(worldPosition.above()) ? 6 : 3) : 1);
         if (ahora < tratadoHasta) vel *= 0.5;
+        if (ratas > 0) vel += com.imcraft.profesiones.config.KitConfig.settings().ratas_orin * ratas * (esMadera() ? 1 : 2);   // 5.14.4: orín
         double antes = estado;
         estado = Math.max(0, estado - vel * dias);
         if (estado < 50 && exp) mojar(dias);
+        ratas(dias, ahora);
         if (Math.floor(antes) != Math.floor(estado)) cambio();
         estado();
+    }
+
+    // ------------------------------------------------------------------ ratas (5.14.4)
+
+    public int ratas() {
+        return ratas;
+    }
+
+    public boolean agujero() {
+        return agujero;
+    }
+
+    public byte trampa() {
+        return trampa;
+    }
+
+    public boolean envenenado() {
+        return veneno > 0;
+    }
+
+    public void ponerTrampa(boolean cebo) {
+        trampa = cebo ? Ratas.CON_CEBO : Ratas.ARMADA;
+        setChanged();
+    }
+
+    public void quitarTrampa() {
+        trampa = Ratas.SIN_TRAMPA;
+        setChanged();
+    }
+
+    public void ponerVeneno() {
+        if (level != null) veneno = level.getGameTime();
+        setChanged();
+    }
+
+    /** Se tapó el agujero (tablones y clavos): si hay ratas, quedan atrapadas. */
+    public void taparAgujero() {
+        agujero = false;
+        estado();
+    }
+
+    private static double tirada(double porDia, double dias) {
+        return 1 - Math.pow(1 - Math.max(0, Math.min(0.99, porDia)), dias);
+    }
+
+    /** El tiempo que pasó, para las ratas: entrar, parir, caer en la trampa, morir por el veneno, roer, irse o morir de hambre. */
+    private void ratas(double dias, long ahora) {
+        var a = com.imcraft.profesiones.config.KitConfig.settings();
+        if (!a.ratas_activas) return;
+        var r = level.random;
+        int antes = ratas;
+        if (veneno > 0) {
+            if (ratas > 0 && ahora - veneno >= 12000) muertas(ratas);
+            if (ahora - veneno > 24000L * a.ratas_veneno_dias) veneno = 0;
+        }
+        if (ratas == 0) {
+            parto = 0;
+            hambre = 0;
+            sinComer = 0;
+            if (esMadera() && veneno == 0) {
+                boolean comida = hayComida();
+                if (agujero || estado < 50 || comida) {
+                    double pd = a.ratas_entrada * (estado < 50 ? 2 : 1) * (comida ? 2 : 1) * (agujero ? 2 : 1);
+                    if (r.nextDouble() < tirada(pd, dias)) {
+                        ratas = 1;
+                        agujero = true;
+                        if (r.nextDouble() < a.ratas_prenada) parto = ahora + (long) (24000 * (3 + 2 * r.nextDouble()));
+                    }
+                }
+            }
+            if (ratas == 0) {
+                if (antes != 0) estado();
+                return;
+            }
+        }
+        if (parto > 0 && ahora >= parto) {   // nacen las crías
+            ratas = Math.min(Math.max(1, a.ratas_max), ratas + 3 + r.nextInt(4));
+            parto = 0;
+            Ratas.chillido(level, worldPosition, true);
+        } else if (parto == 0 && ratas >= 2 && ratas < a.ratas_max && r.nextDouble() < tirada(0.08, dias))
+            parto = ahora + (long) (24000 * (3 + 2 * r.nextDouble()));
+        if ((trampa == Ratas.ARMADA || trampa == Ratas.CON_CEBO) && r.nextDouble() < tirada(trampa == Ratas.CON_CEBO ? 0.9 : 0.5, dias)) {
+            ratas--;
+            trampa = Ratas.ATRAPO;
+            Ratas.chillido(level, worldPosition, true);
+            level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.TRIPWIRE_CLICK_ON, net.minecraft.sounds.SoundSource.BLOCKS, 0.9f, 0.8f);
+        }
+        if (ratas > 0) {
+            hambre += dias * a.ratas_come * ratas;
+            int k = (int) Math.min(5000, Math.floor(hambre));
+            hambre -= k;
+            if (k > 0) {
+                int comido = roer(k);
+                if (comido == 0) sinComer += dias;
+                else sinComer = 0;
+            }
+            if (sinComer >= 1 && agujero && r.nextDouble() < 0.5) {   // nada que comer: se van (el agujero se queda)
+                ratas = 0;
+                parto = 0;
+                sinComer = 0;
+            } else if (sinComer >= 4 && !agujero) muertas(ratas);   // atrapadas sin comida
+            if (ratas > 0 && r.nextDouble() < 0.35) Ratas.chillido(level, worldPosition, false);
+        }
+        if (ratas == 0) parto = 0;
+        if (antes != ratas) cambio();
+        setChanged();
+    }
+
+    private boolean hayComida() {
+        for (Clave c : datos.keySet()) if (Ratas.comida(c.st)) return true;
+        return false;
+    }
+
+    /** Roe k unidades al azar de lo que se puede roer; devuelve cuántas. */
+    private int roer(int k) {
+        List<Clave> l = new ArrayList<>();
+        for (Clave c : datos.keySet()) if (Ratas.roible(c.st)) l.add(c);
+        int n = 0;
+        while (n < k && !l.isEmpty()) {
+            int i = level.random.nextInt(l.size());
+            Clave c = l.get(i);
+            Cuenta q = datos.get(c);
+            if (q == null) {
+                l.remove(i);
+                continue;
+            }
+            long quiero = Math.min(q.n, Math.max(1, (k - n) / Math.max(1, l.size())));
+            ItemStack fuera = sacar(c.st, quiero, false);
+            n += fuera.getCount();
+            if (fuera.isEmpty() || !datos.containsKey(c)) l.remove(i);
+        }
+        return n;
+    }
+
+    /** Mueren todas: quedan adentro como ratas muertas (aunque esté lleno). */
+    private void muertas(int n) {
+        if (n <= 0) return;
+        ratas = 0;
+        parto = 0;
+        sinComer = 0;
+        ItemStack m = new ItemStack(AlmacenRegistro.RATA_MUERTA.get());
+        Clave c = new Clave(m);
+        Cuenta q = datos.get(c);
+        if (q == null) datos.put(c, new Cuenta(n, ++siguiente));
+        else {
+            q.n += n;
+            q.orden = ++siguiente;
+        }
+        usados += lugares(m, n);
+        cambio();
     }
 
     /** Lo delicado se moja: se pierde una parte (los electrodos quedan mojados). */
@@ -304,6 +469,7 @@ public class AlmacenBlockEntity extends BlockEntity {
     public static void comoNuevo(CompoundTag almacen) {
         almacen.putDouble("est", 100);
         almacen.remove("ut");
+        almacen.remove("ag");   // 5.14.4: cuerpo nuevo sin agujero; las ratas que había quedan atrapadas adentro
     }
 
     /** Cuántos de este objeto caben todavía. */
@@ -395,6 +561,13 @@ public class AlmacenBlockEntity extends BlockEntity {
         t.putDouble("est", estado);
         if (repaso != 0) t.putLong("ut", repaso);
         if (tratadoHasta != 0) t.putLong("trat", tratadoHasta);
+        if (ratas > 0) t.putInt("rat", ratas);
+        if (agujero) t.putBoolean("ag", true);
+        if (parto != 0) t.putLong("parto", parto);
+        if (veneno != 0) t.putLong("ven", veneno);
+        if (trampa != 0) t.putByte("tram", trampa);
+        if (hambre != 0) t.putDouble("ham", hambre);
+        if (sinComer != 0) t.putDouble("sinc", sinComer);
         return t;
     }
 
@@ -420,6 +593,13 @@ public class AlmacenBlockEntity extends BlockEntity {
         estado = t.contains("est") ? t.getDouble("est") : 100;
         repaso = t.getLong("ut");
         tratadoHasta = t.getLong("trat");
+        ratas = t.getInt("rat");
+        agujero = t.getBoolean("ag");
+        parto = t.getLong("parto");
+        veneno = t.getLong("ven");
+        trampa = t.getByte("tram");
+        hambre = t.getDouble("ham");
+        sinComer = t.getDouble("sinc");
         recalcular();
         version++;
     }

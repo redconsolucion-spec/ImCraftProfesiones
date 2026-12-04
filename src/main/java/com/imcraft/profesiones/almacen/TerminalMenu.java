@@ -33,6 +33,8 @@ public class TerminalMenu extends AbstractContainerMenu {
     private final Player jugador;
     private int enviada = Integer.MIN_VALUE;
     private long ultimoEnvio;
+    /** 5.14.4 (servidor): la rata se asoma en la lista, de burla; se va al querer sacarla. */
+    private boolean burla, reenviar;
 
     // ------------------------------------------------------------------ lo que ve el cliente
     public record Entrada(ItemStack st, long n, long orden) {}
@@ -40,6 +42,7 @@ public class TerminalMenu extends AbstractContainerMenu {
     public List<Entrada> lista = new ArrayList<>();
     public double usados;
     public float estado = 100;
+    public boolean ratas;
     public int cambios;
 
     public TerminalMenu(int id, Inventory pinv, BlockPos pos, BlockPos terminal, AlmacenRegistro.Tamano tamano) {
@@ -87,12 +90,24 @@ public class TerminalMenu extends AbstractContainerMenu {
         super.broadcastChanges();
         if (!(jugador instanceof ServerPlayer sp)) return;
         AlmacenBlockEntity be = be();
-        if (be == null || be.version() == enviada) return;
+        if (be == null) return;
         long t = sp.level().getGameTime();
+        // 5.14.4: con ratas adentro, a veces se asoma una en la lista (al abrir o cada ~10 s)
+        if (be.ratas() > 0 && !burla && (enviada == Integer.MIN_VALUE ? sp.getRandom().nextDouble() < 0.35
+                : t % 200 == 0 && sp.getRandom().nextDouble() < 0.12)) {
+            burla = true;
+            reenviar = true;
+        }
+        if (burla && be.ratas() <= 0) {
+            burla = false;
+            reenviar = true;
+        }
+        if (be.version() == enviada && !reenviar) return;
         if (enviada != Integer.MIN_VALUE && t - ultimoEnvio < 4) return;
         enviada = be.version();
         ultimoEnvio = t;
-        Network.sendTo(sp, TerminalDatosPacket.de(containerId, be));
+        reenviar = false;
+        Network.sendTo(sp, TerminalDatosPacket.de(containerId, be, burla));
     }
 
     // ------------------------------------------------------------------ acciones (servidor)
@@ -100,7 +115,21 @@ public class TerminalMenu extends AbstractContainerMenu {
     public void accion(ServerPlayer p, byte tipo, ItemStack cual, byte modo) {
         AlmacenBlockEntity be = be();
         if (be == null) return;
+        if (cual.is(AlmacenRegistro.RATA.get())) {   // 5.14.4: la rata de burla se escapa (y a veces muerde)
+            if (burla) {
+                burla = false;
+                reenviar = true;
+                Ratas.chillido(p.level(), pos, true);
+                p.displayClientMessage(net.minecraft.network.chat.Component.literal("¡La rata se escapó al fondo!")
+                        .withStyle(net.minecraft.ChatFormatting.GOLD), true);
+                Ratas.morder(p, 0.25);
+                broadcastChanges();
+            }
+            return;
+        }
         ItemStack mano = getCarried();
+        if (tipo == SACAR && be.ratas() > 0) Ratas.morder(p, 0.03);   // meter la mano con ratas adentro
+        if (tipo == SACAR && cual.is(AlmacenRegistro.RATA_MUERTA.get())) Ratas.agarrarMuerta(p);
         if (tipo == METER_MANO || (tipo == SACAR && !mano.isEmpty() && !ItemStack.isSameItemSameTags(mano, cual))) {
             if (mano.isEmpty()) return;
             int quiero = modo == MEDIA || modo == UNO ? 1 : mano.getCount();
@@ -162,10 +191,11 @@ public class TerminalMenu extends AbstractContainerMenu {
     }
 
     /** Cliente: llegó la lista. */
-    public void recibir(List<Entrada> l, double usados, float estado) {
+    public void recibir(List<Entrada> l, double usados, float estado, boolean ratas) {
         this.lista = l;
         this.usados = usados;
         this.estado = estado;
+        this.ratas = ratas;
         this.cambios++;
     }
 }

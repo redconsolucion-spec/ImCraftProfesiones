@@ -591,5 +591,9 @@
  "item.imcraftprof.ampliacion_mediano": "Upgrade kit: to cabinet (medium)",
  "item.imcraftprof.ampliacion_grande": "Upgrade kit: to container (large)",
  "item.imcraftprof.ampliacion_industrial": "Upgrade kit: to vault (industrial)",
- "item.imcraftprof.candado_almacen": "Warehouse padlock"
+ "item.imcraftprof.candado_almacen": "Warehouse padlock",
+ "item.imcraftprof.trampa_ratas": "Rat trap",
+ "item.imcraftprof.veneno_ratas": "Rat poison",
+ "item.imcraftprof.rata_muerta": "Dead rat",
+ "item.imcraftprof.rata": "Rat"
 }

@@ -164,6 +164,11 @@ public final class ModLoot {
         mas("edificio/libreria", d(P + "revista_almacenes", 1), d(P + "diy_almacenes", 1));
         mas("bodega", d(P + "revista_almacenes", 1), d(P + "diy_almacenes", 1));
         mas("cochera", d(P + "diy_almacenes", 1));
+        // 5.14.4: ratas (veneno solo de botín; la trampa también se hace)
+        mas("edificio/ferreteria", d(P + "veneno_ratas", 3), d(P + "trampa_ratas", 2));
+        mas("edificio/supermercado", d(P + "veneno_ratas", 2), d(P + "trampa_ratas", 1));
+        mas("bodega", d(P + "veneno_ratas", 1), d(P + "trampa_ratas", 1));
+        mas("cochera", d(P + "trampa_ratas", 1));
         // 5.8.1: revista y librito de conservas
         mas("cocina", d(P + "revista_conservas", 1), d(P + "diy_conservas", 2));
         mas("edificio/supermercado", d(P + "revista_conservas", 1));

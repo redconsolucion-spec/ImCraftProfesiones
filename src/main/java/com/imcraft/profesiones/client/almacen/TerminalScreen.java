@@ -158,14 +158,31 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
         if (i >= 0 && menu.getCarried().isEmpty()) {
             TerminalMenu.Entrada e = filtrada.get(i);
             List<Component> t = new ArrayList<>(getTooltipFromContainerItem(e.st()));
-            t.add(Component.literal("Guardados: " + miles(e.n())).withStyle(ChatFormatting.GOLD));
+            if (e.st().is(com.imcraft.profesiones.almacen.AlmacenRegistro.RATA.get()))   // 5.14.4: la rata de burla
+                t.add(Component.literal("Te está viendo. Intenta sacarla…").withStyle(ChatFormatting.RED));
+            else t.add(Component.literal("Guardados: " + miles(e.n())).withStyle(ChatFormatting.GOLD));
             t.add(Component.literal("Clic: pila · Clic der.: media · Shift: al inventario · Ctrl: uno").withStyle(ChatFormatting.DARK_GRAY));
             g.renderComponentTooltip(font, t, mx, my);
         } else if (mx >= leftPos + 8 && mx < leftPos + 103 && my >= topPos + 48 && my < topPos + 61 && !buscar.isFocused()) {
             g.renderComponentTooltip(font, List.of(Component.literal("Buscar (varias palabras: todas deben coincidir)").withStyle(ChatFormatting.GOLD),
                     Component.literal("nombre · @mod · #comida #herramienta #arma").withStyle(ChatFormatting.GRAY),
                     Component.literal("#municion #medicina #ropa #bloque · #minecraft:logs").withStyle(ChatFormatting.GRAY)), mx, my);
+        } else if (menu.ratas && mx >= leftPos + imageWidth - 44 && mx < leftPos + imageWidth - 6 && my >= topPos + 22 && my < topPos + 41) {
+            g.renderComponentTooltip(font, List.of(Component.literal("Se oyen rasguños…").withStyle(ChatFormatting.RED),
+                    Component.literal("Hay ratas adentro: trampa o veneno.").withStyle(ChatFormatting.GRAY)), mx, my);
         } else renderTooltip(g, mx, my);
+    }
+
+    /** 5.14.4: rasguños de rata en la lámina (tres zarpazos de tres rayas). */
+    private void rasgunos(GuiGraphics g, int x0, int y0) {
+        int[][] zarpazos = {{0, 0, 14}, {13, 3, 12}, {25, 1, 15}};
+        for (int[] z : zarpazos)
+            for (int k = 0; k < 3; k++)
+                for (int i = 0; i < z[2]; i++) {
+                    int px = x0 + z[0] + k * 3 + i / 3, py = y0 + z[1] + i;
+                    g.fill(px, py, px + 1, py + 1, 0xFF2A2420);
+                    g.fill(px + 1, py, px + 2, py + 1, 0x99E8DCC0);
+                }
     }
 
     @Override
@@ -251,6 +268,7 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
         }
         if (menu.lista.isEmpty())
             g.drawString(font, "Vacío: mete cosas con Shift + clic", x + 18, y + TerminalMenu.REJ_Y + 38, 0xFF8A919B, false);
+        if (menu.ratas) rasgunos(g, x + w - 44, y + 23);
     }
 
     @Override

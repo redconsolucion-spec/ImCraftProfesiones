@@ -194,6 +194,45 @@
     "model": "imcraftprof:block/almacen_desgaste_madera_2",
     "y": 270
    }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "agujero": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_agujero"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "agujero": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_agujero",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "agujero": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_agujero",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "agujero": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_agujero",
+    "y": 270
+   }
   }
  ]
 }

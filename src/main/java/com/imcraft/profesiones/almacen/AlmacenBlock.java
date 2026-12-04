@@ -39,6 +39,9 @@ public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBl
     /** 5.14.3: desgaste visible (0 bien, 1 desgastado, 2 muy dañado: óxido o madera podrida). */
     public static final net.minecraft.world.level.block.state.properties.IntegerProperty DESGASTE =
             net.minecraft.world.level.block.state.properties.IntegerProperty.create("desgaste", 0, 2);
+    /** 5.14.4: agujero de rata (solo se ve en el de madera). */
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty AGUJERO =
+            net.minecraft.world.level.block.state.properties.BooleanProperty.create("agujero");
     /** Golpes de cizalla o palanca para que ceda el candado (uno cada 8 ticks: ~4 s). */
     public static final int GOLPES = 10;
 
@@ -47,12 +50,12 @@ public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBl
     public AlmacenBlock(AlmacenRegistro.Tamano tamano, Properties props) {
         super(props);
         this.tamano = tamano;
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(CANDADO, false).setValue(FORZADO, false).setValue(DESGASTE, 0));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(CANDADO, false).setValue(FORZADO, false).setValue(DESGASTE, 0).setValue(AGUJERO, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-        b.add(FACING, CANDADO, FORZADO, DESGASTE);
+        b.add(FACING, CANDADO, FORZADO, DESGASTE, AGUJERO);
     }
 
     /** Herramienta para forzar candados: cizalla o palanca (de cualquier mod). */
@@ -139,7 +142,7 @@ public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBl
         if (!sebo && !tablones && !placa && !cepillo) return null;
         if (lvl.isClientSide) return InteractionResult.SUCCESS;
         be.revisar();
-        if (be.estadoActual() >= 100 && !sebo) {
+        if (be.estadoActual() >= 100 && !sebo && !(tablones && be.agujero())) {
             p.displayClientMessage(Component.literal("Está como nuevo.").withStyle(ChatFormatting.GRAY), true);
             return InteractionResult.CONSUME;
         }
@@ -160,7 +163,9 @@ public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBl
             return InteractionResult.CONSUME;
         }
         double puntos = sebo ? 3 : cepillo ? Math.min(8, 90 - be.estadoActual()) : 20;
+        boolean tapa = tablones && be.agujero();   // 5.14.4: los tablones tapan el agujero de rata
         if (!be.arreglar(puntos, sebo ? 30 : 0)) return InteractionResult.CONSUME;
+        if (tapa) be.taparAgujero();
         if (!instant) {
             if (cepillo) h.hurtAndBreak(1, p, x -> x.broadcastBreakEvent(hand));
             else h.shrink(tablones ? 2 : 1);
@@ -172,7 +177,9 @@ public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBl
                 ? net.minecraft.sounds.SoundEvents.WOOD_PLACE : net.minecraft.sounds.SoundEvents.ANVIL_USE,
                 net.minecraft.sounds.SoundSource.BLOCKS, 0.7f, 1.2f);
         p.displayClientMessage(Component.literal(String.format(Locale.ROOT, sebo ? "Le pusiste sebo: aguanta más (estado %.0f %%)."
-                : "Lo reparaste: estado %.0f %%.", be.estadoActual())).withStyle(ChatFormatting.GREEN), true);
+                : "Lo reparaste: estado %.0f %%.", be.estadoActual())
+                + (tapa ? (be.ratas() > 0 ? " Tapaste el agujero… con la rata adentro." : " Tapaste el agujero de rata.") : ""))
+                .withStyle(ChatFormatting.GREEN), true);
         return InteractionResult.CONSUME;
     }
 
@@ -239,7 +246,9 @@ public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBl
             if (r != null) return r;
         }
         if (lvl.getBlockEntity(pos) instanceof AlmacenBlockEntity be1 && be1.puede(p)) {
-            InteractionResult r = mantenimiento(be1, p, hand, lvl, pos);   // 5.14.3
+            InteractionResult r = Ratas.usar(be1, p, hand, lvl, pos, false);   // 5.14.4: trampa y veneno
+            if (r != null) return r;
+            r = mantenimiento(be1, p, hand, lvl, pos);   // 5.14.3
             if (r != null) return r;
         }
         if (p.getItemInHand(hand).getItem() instanceof BlockItem) return InteractionResult.PASS;
@@ -253,6 +262,7 @@ public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBl
                     .append(Component.literal(String.format(Locale.ROOT, "Estado %.0f %%%s. ", be.estadoActual(),
                             be.atorado() ? " (atorado: repáralo)" : be.tratado() ? ", con sebo" : ""))
                             .withStyle(be.estadoActual() < 25 ? ChatFormatting.RED : be.estadoActual() < 60 ? ChatFormatting.YELLOW : ChatFormatting.GRAY))
+                    .append(Component.literal(Ratas.senas(be)).withStyle(ChatFormatting.RED))
                     .append(Component.literal(be.candado() ? (be.puede(p) ? "Con tu candado. " : "Tiene candado. ")
                             : be.forzado() ? "Lo forzaron. " : "").withStyle(be.forzado() && !be.candado() ? ChatFormatting.RED : ChatFormatting.GRAY))
                     .append(Component.literal("Se usa con una terminal pegada a la toma del frente.").withStyle(ChatFormatting.GRAY)), true);

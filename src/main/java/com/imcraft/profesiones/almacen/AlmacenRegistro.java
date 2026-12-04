@@ -116,6 +116,36 @@ public final class AlmacenRegistro {
         }
     });
 
+    /** 5.14.4: ratas. Trampa (se pone con clic, con cebo en la otra mano atrapa más rápido) y veneno (botín). */
+    public static final RegistryObject<Item> TRAMPA = ModItems.ITEMS.register("trampa_ratas", () -> new Item(new Item.Properties().stacksTo(16)) {
+        @Override
+        public void appendHoverText(ItemStack st, @Nullable net.minecraft.world.level.Level lvl, List<net.minecraft.network.chat.Component> l,
+                                    net.minecraft.world.item.TooltipFlag f) {
+            l.add(net.minecraft.network.chat.Component.literal("Clic derecho en un contenedor (o su terminal) para ponerla.")
+                    .withStyle(net.minecraft.ChatFormatting.GRAY));
+            l.add(net.minecraft.network.chat.Component.literal("Con comida o semillas en la otra mano lleva cebo. Atrapa una rata a la vez.")
+                    .withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+        }
+    });
+    public static final RegistryObject<Item> VENENO = ModItems.ITEMS.register("veneno_ratas", () -> new Item(new Item.Properties().stacksTo(16)) {
+        @Override
+        public void appendHoverText(ItemStack st, @Nullable net.minecraft.world.level.Level lvl, List<net.minecraft.network.chat.Component> l,
+                                    net.minecraft.world.item.TooltipFlag f) {
+            l.add(net.minecraft.network.chat.Component.literal("Clic derecho en un contenedor (o su terminal): mata a todas las ratas en un día.")
+                    .withStyle(net.minecraft.ChatFormatting.GRAY));
+            l.add(net.minecraft.network.chat.Component.literal("Quedan muertas adentro: sácalas con guantes.").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+        }
+    });
+    public static final RegistryObject<Item> RATA_MUERTA = ModItems.ITEMS.register("rata_muerta", () -> new Item(new Item.Properties().stacksTo(16)) {
+        @Override
+        public void appendHoverText(ItemStack st, @Nullable net.minecraft.world.level.Level lvl, List<net.minecraft.network.chat.Component> l,
+                                    net.minecraft.world.item.TooltipFlag f) {
+            l.add(net.minecraft.network.chat.Component.literal("Agarrarla sin guantes puede infectarte.").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+        }
+    });
+    /** La rata viva: solo se ve en la terminal (de burla) y se escapa al querer sacarla. */
+    public static final RegistryObject<Item> RATA = ModItems.ITEMS.register("rata", () -> new Item(new Item.Properties().stacksTo(1)));
+
     /** Lo que pide cada cosa: habilidad -> nivel (además de la mesa, que va en Mesas/mesas_recetas). */
     public static final Map<String, Map<String, Integer>> REQUISITOS = new LinkedHashMap<>();
 
@@ -136,6 +166,7 @@ public final class AlmacenRegistro {
         REQUISITOS.put("boveda_industrial", orden("mecanica", 7, "herreria", 6, "electronica", 4));
         REQUISITOS.put("terminal_directa", Map.of("mecanica", 3));
         REQUISITOS.put("candado_almacen", Map.of("mecanica", 3));
+        REQUISITOS.put("trampa_ratas", Map.of("mecanica", 1));   // 5.14.4
         // 5.14.1: los juegos piden lo mismo que el contenedor al que llevan
         REQUISITOS.put("ampliacion_mediano", REQUISITOS.get("gabinete_mediano"));
         REQUISITOS.put("ampliacion_grande", REQUISITOS.get("contenedor_grande"));

@@ -1,19 +1,78 @@
 {
- "variants": {
-  "facing=south": {
-   "model": "imcraftprof:block/terminal_directa"
+ "multipart": [
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "imcraftprof:block/terminal_directa"
+   }
   },
-  "facing=west": {
-   "model": "imcraftprof:block/terminal_directa",
-   "y": 90
+  {
+   "when": {
+    "facing": "south",
+    "rasgunos": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/terminal_rasgunos"
+   }
   },
-  "facing=north": {
-   "model": "imcraftprof:block/terminal_directa",
-   "y": 180
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "imcraftprof:block/terminal_directa",
+    "y": 90
+   }
   },
-  "facing=east": {
-   "model": "imcraftprof:block/terminal_directa",
-   "y": 270
+  {
+   "when": {
+    "facing": "west",
+    "rasgunos": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/terminal_rasgunos",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "imcraftprof:block/terminal_directa",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "rasgunos": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/terminal_rasgunos",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "imcraftprof:block/terminal_directa",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "rasgunos": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/terminal_rasgunos",
+    "y": 270
+   }
   }
- }
+ ]
 }

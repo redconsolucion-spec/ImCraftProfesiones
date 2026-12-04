@@ -49,14 +49,18 @@ public class TerminalBlock extends HorizontalDirectionalBlock {
         FORMAS.put(Direction.WEST, Block.box(16 - z1, y0, x0, 16 - z0, y1, x1));
     }
 
+    /** 5.14.4: rasguños de rata (hay ratas en el contenedor). */
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty RASGUNOS =
+            net.minecraft.world.level.block.state.properties.BooleanProperty.create("rasgunos");
+
     public TerminalBlock(Properties props) {
         super(props);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.SOUTH));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.SOUTH).setValue(RASGUNOS, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-        b.add(FACING);
+        b.add(FACING, RASGUNOS);
     }
 
     /** El contenedor al que está pegada (o null si ya no está o no le da la toma). */
@@ -72,10 +76,12 @@ public class TerminalBlock extends HorizontalDirectionalBlock {
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext ctx) {
         Direction f = ctx.getClickedFace();
-        if (f.getAxis().isHorizontal() && contenedor(ctx.getLevel(), ctx.getClickedPos(), f) != null)
-            return defaultBlockState().setValue(FACING, f);
+        AlmacenBlockEntity c;
+        if (f.getAxis().isHorizontal() && (c = contenedor(ctx.getLevel(), ctx.getClickedPos(), f)) != null)
+            return defaultBlockState().setValue(FACING, f).setValue(RASGUNOS, c.ratas() > 0);
         for (Direction d : Direction.Plane.HORIZONTAL)
-            if (contenedor(ctx.getLevel(), ctx.getClickedPos(), d) != null) return defaultBlockState().setValue(FACING, d);
+            if ((c = contenedor(ctx.getLevel(), ctx.getClickedPos(), d)) != null)
+                return defaultBlockState().setValue(FACING, d).setValue(RASGUNOS, c.ratas() > 0);
         if (ctx.getPlayer() != null && !ctx.getLevel().isClientSide)
             ctx.getPlayer().displayClientMessage(Component.literal("La terminal se pega a la toma (el frente) de un contenedor.")
                     .withStyle(ChatFormatting.GRAY), true);
@@ -119,7 +125,9 @@ public class TerminalBlock extends HorizontalDirectionalBlock {
             p.displayClientMessage(Component.literal("Tiene candado: fuérzalo con una cizalla o una palanca.").withStyle(ChatFormatting.GRAY), true);
             return InteractionResult.CONSUME;
         }
-        InteractionResult m = AlmacenBlock.mantenimiento(be, p, hand, lvl, be.getBlockPos());   // 5.14.3: también desde la terminal
+        InteractionResult m = Ratas.usar(be, p, hand, lvl, pos, true);   // 5.14.4: trampa y veneno
+        if (m != null) return m;
+        m = AlmacenBlock.mantenimiento(be, p, hand, lvl, be.getBlockPos());   // 5.14.3: también desde la terminal
         if (m != null) return m;
         be.revisar();
         if (be.atorado()) {

@@ -5,6 +5,7 @@ El visor lleva además la maqueta de la ventana de la terminal (tools/almacen_in
 Uso:
   python3 tools/almacen3d.py vista salida.html   -> visor 3D + interfaz (no toca el mod)
   python3 tools/almacen3d.py modelos             -> escribe al mod (5.14.0): bloques, objetos, piezas, recetas, botín e idiomas
+  python3 tools/almacen3d.py ratas               -> solo lo de las ratas (5.14.4): rata, rata muerta, trampa, veneno, agujero y rasguños
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -700,6 +701,170 @@ def desgaste(material, nivel):
     return cs
 
 
+# ------------------------------------------------------------------ 5.14.4: ratas (rata, rata muerta, trampa, veneno, agujero, rasguños)
+MATERIALES.update({
+    'pelo_rata': ((112, 102, 92), 'cuerda', 0.14), 'pelo_rata_os': ((82, 74, 66), 'cuerda', 0.12),
+    'pelo_rata_claro': ((156, 146, 134), 'cuerda', 0.10), 'piel_rosa': ((206, 148, 142), 'cuero', 0.06),
+    'bolitas_veneno': ((64, 150, 140), 'piedra', 0.12), 'carton_rojo': ((176, 40, 34), 'liso', 0.05),
+    'aserrin': ((214, 176, 120), 'piedra', 0.10), 'excremento': ((44, 34, 28), 'piedra', 0.10),
+})
+NOMBRES.update({
+    'trampa_ratas': ('Trampa para ratas', 'Rat trap'), 'veneno_ratas': ('Veneno para ratas', 'Rat poison'),
+    'rata_muerta': ('Rata muerta', 'Dead rat'), 'rata': ('Rata', 'Rat'),
+})
+RECETAS.update({'trampa_ratas': ([T('minecraft:wooden_slabs'), I(P_ + 'resortes'), I(P_ + 'varilla_delgada')], 1, None)})
+
+
+def rata():
+    """Rata gris de pie, mirando a -x: lomo arqueado, hocico, orejas y patas rosas, cola larga que se enrosca en el piso."""
+    cs = [C((4, 1.6, 6.0), (11, 5.6, 10.0), 'pelo_rata'),                     # cuerpo
+          C((5, 5.6, 6.6), (10.4, 6.3, 9.4), 'pelo_rata'),                    # lomo arqueado
+          C((4.4, 1.4, 6.6), (10.6, 1.6, 9.4), 'pelo_rata_claro'),            # panza
+          C((10.6, 1.9, 6.4), (12.2, 5.2, 9.6), 'pelo_rata_os'),              # ancas
+          C((2.0, 2.4, 6.6), (4.2, 5.4, 9.4), 'pelo_rata'),                   # cabeza
+          C((0.7, 2.6, 7.1), (2.0, 4.4, 8.9), 'pelo_rata_os'),                # hocico
+          C((0.2, 3.2, 7.6), (0.7, 3.9, 8.4), 'piel_rosa'),                   # nariz
+          C((2.9, 5.1, 6.3), (3.9, 6.6, 7.1), 'piel_rosa'), C((2.9, 5.1, 8.9), (3.9, 6.6, 9.7), 'piel_rosa'),   # orejas
+          C((2.2, 4.2, 6.55), (2.8, 4.8, 6.6), 'negro'), C((2.2, 4.2, 9.4), (2.8, 4.8, 9.45), 'negro')]         # ojos
+    for x in (0.6, 0.9):   # bigotes
+        cs += [C((x, 3.3, 6.2), (x + 0.1, 3.4, 7.1), 'blanco'), C((x, 3.3, 8.9), (x + 0.1, 3.4, 9.8), 'blanco')]
+    for x, z in ((4.2, 6.2), (4.2, 8.8), (10.2, 6.0), (10.2, 9.0)):   # patas
+        cs += [C((x, 0, z), (x + 1.0, 1.7, z + 1.0), 'piel_rosa'), C((x - 0.5, 0, z), (x + 1.0, 0.3, z + 1.0), 'piel_rosa')]
+    cs += [C((12.2, 2.2, 7.6), (14.4, 2.8, 8.4), 'piel_rosa'),                # cola: sale, baja y se enrosca
+           C((14.0, 0.2, 7.65), (14.6, 2.4, 8.35), 'piel_rosa'),
+           C((14.0, 0, 8.35), (14.6, 0.5, 12.0), 'piel_rosa'),
+           C((10.8, 0, 11.6), (14.0, 0.45, 12.1), 'piel_rosa'),
+           C((10.4, 0, 10.4), (10.85, 0.4, 12.1), 'piel_rosa')]
+    return cs
+
+
+def rata_muerta():
+    """Rata muerta panza arriba: patas tiesas, ojos cerrados y la cola estirada."""
+    cs = [C((4, 0.4, 6.0), (11, 3.8, 10.0), 'pelo_rata'),
+          C((4.6, 3.8, 6.6), (10.4, 4.4, 9.4), 'pelo_rata_claro'),            # panza arriba
+          C((10.6, 0.6, 6.4), (12.0, 3.4, 9.6), 'pelo_rata_os'),
+          C((2.0, 0.5, 6.6), (4.2, 3.4, 9.4), 'pelo_rata'),
+          C((0.7, 0.8, 7.1), (2.0, 2.6, 8.9), 'pelo_rata_os'),
+          C((0.2, 1.4, 7.6), (0.7, 2.1, 8.4), 'piel_rosa'),
+          C((2.9, 0.2, 6.3), (3.9, 1.6, 7.1), 'piel_rosa'), C((2.9, 0.2, 8.9), (3.9, 1.6, 9.7), 'piel_rosa'),
+          C((2.2, 2.4, 6.55), (2.9, 2.55, 6.6), 'negro'), C((2.2, 2.4, 9.4), (2.9, 2.55, 9.45), 'negro')]      # ojos cerrados
+    for x, z, rz in ((4.6, 6.4, 22.5), (4.6, 8.6, -22.5), (9.6, 6.2, 22.5), (9.6, 8.8, -22.5)):            # patas tiesas
+        cs.append(C((x, 4.0, z), (x + 0.8, 6.4, z + 0.8), 'piel_rosa', rot=('x', rz, (x + 0.4, 4.0, z + 0.4))))
+    cs += [C((12.0, 1.4, 7.7), (15.8, 1.9, 8.3), 'piel_rosa')]               # cola
+    return cs
+
+
+def trampa_ratas():
+    """Trampa de resorte: tabla, resorte, arco de alambre, gatillo de latón y seguro."""
+    cs = [C((4, 0, 1), (12, 1, 15), 'madera_clara'),
+          C((4.6, 1, 7.2), (11.4, 1.4, 8.8), 'acero')]                       # eje
+    for k in range(5): cs.append(C((5.2 + k * 0.4, 1.0, 7.0), (5.5 + k * 0.4, 2.2, 9.0), 'acero_filo'))       # resorte izq.
+    for k in range(5): cs.append(C((9.0 + k * 0.4, 1.0, 7.0), (9.3 + k * 0.4, 2.2, 9.0), 'acero_filo'))       # resorte der.
+    cs += [C((4.4, 1.0, 8.6), (4.8, 1.4, 14.2), 'acero_filo'), C((11.2, 1.0, 8.6), (11.6, 1.4, 14.2), 'acero_filo'),
+           C((4.4, 1.0, 13.8), (11.6, 1.4, 14.2), 'acero_filo')]             # arco (abierto)
+    cs += [C((6.4, 1.0, 2.2), (9.6, 1.35, 5.2), 'laton'),                    # gatillo con cebo
+           C((7.2, 1.35, 3.0), (8.8, 1.9, 4.4), 'amarillo'),                 # queso
+           C((7.8, 1.0, 5.2), (8.2, 1.4, 13.6), 'acero')]                    # seguro
+    for x in (5.0, 11.0): cs.append(C((x - 0.3, 1.0, 2.6), (x + 0.3, 1.3, 3.2), 'clavo'))
+    for x in (4.3, 11.2): cs.append(C((x, 0.2, 1.2), (x + 0.5, 0.8, 14.8), 'madera'))   # orilla
+    return cs
+
+
+def etiqueta_veneno():
+    im = Image.new('RGBA', (32, 36), (176, 40, 34, 255)); d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, 31, 8), fill=(236, 196, 40, 255))                      # franja amarilla
+    for x in range(3, 29, 5): d.rectangle((x, 3, x + 3, 5), fill=(30, 26, 24, 255))   # «RATICIDA»
+    # rata negra de perfil
+    d.ellipse((7, 13, 22, 21), fill=(26, 24, 22, 255)); d.ellipse((3, 14, 10, 19), fill=(26, 24, 22, 255))
+    d.polygon([(3, 16), (0, 17), (3, 18)], fill=(26, 24, 22, 255)); d.ellipse((6, 12, 9, 15), fill=(26, 24, 22, 255))
+    d.line((22, 18, 28, 16), fill=(26, 24, 22, 255)); d.line((28, 16, 30, 12), fill=(26, 24, 22, 255))
+    d.line((7, 23, 25, 11), fill=(236, 230, 214, 255), width=2)               # tachada
+    d.rectangle((2, 26, 29, 34), fill=(240, 236, 226, 255))                   # aviso con calavera
+    d.ellipse((4, 27, 10, 32), fill=(30, 26, 24, 255)); d.point((6, 29), fill=(240, 236, 226, 255)); d.point((8, 29), fill=(240, 236, 226, 255))
+    for y in (28, 31): d.line((13, y, 27, y), fill=(90, 86, 80, 255))
+    return _ruido(im, 0.03, 7)
+
+
+def veneno_ratas():
+    """Caja de raticida de cartón rojo con la tapa abierta y bolitas verdes regadas."""
+    cs = [C((4.5, 0, 6), (11.5, 9, 10), 'carton_rojo', mats={'south': ('img', etiqueta_veneno())}),
+          C((4.5, 9, 6), (11.5, 9.3, 7.6), 'carton_rojo'),                    # tapa fija
+          C((4.5, 9, 4.2), (11.5, 9.3, 6), 'carton_rojo', rot=('x', -45, (8, 9.15, 6))),   # solapa abierta
+          C((5, 8.4, 7.6), (11, 9.0, 9.8), 'bolitas_veneno')]                 # bolitas adentro
+    for x, z in ((2.2, 11.2), (3.4, 12.6), (12.4, 11.0), (13.2, 12.8), (6.4, 12.2), (9.8, 13.4)):
+        cs.append(C((x, 0, z), (x + 0.6, 0.5, z + 0.6), 'bolitas_veneno'))
+    return cs
+
+
+def agujero_rata():
+    """Encima del arcón: agujero roído abajo en el costado este y otro chico atrás, con astillas, aserrín y excremento."""
+    cs = [C((16.02, 0.8, 9.2), (16.1, 3.4, 12.2), 'negro'),                   # agujero
+          C((16.02, 3.4, 9.6), (16.14, 3.9, 11.8), 'madera_clara'), C((16.02, 0.8, 8.7), (16.14, 3.2, 9.2), 'madera_clara'),
+          C((16.02, 0.8, 12.2), (16.14, 2.9, 12.7), 'madera_clara'),           # orilla roída (madera fresca)
+          C((4.0, 0.8, -0.1), (5.6, 2.2, -0.02), 'negro'), C((3.6, 2.2, -0.14), (6.0, 2.6, -0.02), 'madera_clara'),   # atrás
+          C((16, 0, 9.0), (17.4, 0.15, 12.6), 'aserrin'),                     # aserrín en el piso
+          C((16.6, 0, 9.4), (17.4, 0.5, 9.8), 'madera_clara', rot=('y', 22.5, (17, 0.25, 9.6))),   # astillas
+          C((16.4, 0, 11.6), (17.0, 0.4, 11.9), 'madera_clara', rot=('y', -22.5, (16.7, 0.2, 11.75)))]
+    for x, z in ((17.0, 10.4), (17.6, 11.2), (16.4, 13.4), (4.6, -0.8)):
+        cs.append(C((x, 0, z), (x + 0.5, 0.3, z + 0.25), 'excremento'))
+    for y in (4.6, 5.8):   # mordidas en la orilla del tablón del frente (abajo a la izquierda)
+        cs.append(C((1.8, y - 4.4, 16.02), (2.6, y - 3.9, 16.1), 'madera_clara'))
+    return cs
+
+
+def _como_terminal(cs):
+    k = 12.4 / 14
+    ey = lambda y: round(1 + (y - 1) * k, 3)
+    return [dict(c, a=[c['a'][0], ey(c['a'][1]), c['a'][2] + 0.7], b=[c['b'][0], ey(c['b'][1]), c['b'][2] + 0.7]) for c in cs]
+
+
+def rasgunos_terminal():
+    """Encima de la terminal: zarpazos brillantes en el marco y el cuerpo, el puño roído y excremento en la charola."""
+    cs = []
+    for x0, y0, cara_z in ((2.1, 9.0, 3.2), (13.1, 5.0, 3.2), (3.3, 4.4, 1.6)):
+        for k in range(3):
+            x = x0 + k * 0.28
+            cs.append(C((x, y0 + k * 0.2, cara_z), (x + 0.12, y0 + 2.6 + k * 0.2, cara_z + 0.06), 'hierro_filo',
+                        rot=('z', 22.5, (x, y0, cara_z))))
+    for x in (5.0, 8.4, 10.6):   # rayones abajo del contador
+        cs.append(C((x, 4.55, 1.6), (x + 1.6, 4.65, 1.66), 'hierro_filo', rot=('z', -22.5, (x, 4.6, 1.6))))
+    cs += [C((14.85, 12.3, 3.0), (15.1, 12.7, 3.7), 'madera_clara'), C((15.4, 12.6, 3.3), (15.65, 13.0, 3.9), 'madera_clara')]   # puño roído
+    for x, z in ((5.2, 2.2), (6.0, 2.9), (9.4, 2.4), (10.4, 3.0)):
+        cs.append(C((x, 2.4, z), (x + 0.5, 2.7, z + 0.25), 'excremento'))      # en la charola
+    return _como_terminal(cs)
+
+
+def modelos_ratas():
+    D = os.path.join(A, '..', '..', 'data', 'imcraftprof')
+    rot = {'south': 0, 'west': 90, 'north': 180, 'east': 270}
+    for i, fn in (('rata', rata), ('rata_muerta', rata_muerta), ('trampa_ratas', trampa_ratas), ('veneno_ratas', veneno_ratas)):
+        escribir_modelo(i, fn(), D_PIEZA, 'alm3d')
+    escribir_modelo('almacen_agujero', agujero_rata(), None, 'alm3d', 'block')
+    escribir_modelo('terminal_rasgunos', rasgunos_terminal(), None, 'alm3d', 'block')
+    partes = []
+    for f, y in rot.items():
+        r = {'y': y} if y else {}
+        partes.append({'when': {'facing': f}, 'apply': dict({'model': 'imcraftprof:block/terminal_directa'}, **r)})
+        partes.append({'when': {'facing': f, 'rasgunos': 'true'}, 'apply': dict({'model': 'imcraftprof:block/terminal_rasgunos'}, **r)})
+    _json(os.path.join(A, 'blockstates', 'terminal_directa.json'), {'multipart': partes})
+    ruta = os.path.join(A, 'blockstates', 'arcon_chico.json')
+    bs = json.load(open(ruta, encoding='utf-8'))
+    bs['multipart'] = [x for x in bs['multipart'] if 'agujero' not in x['when']]
+    for f, y in rot.items():
+        r = {'y': y} if y else {}
+        bs['multipart'].append({'when': {'facing': f, 'agujero': 'true'}, 'apply': dict({'model': 'imcraftprof:block/almacen_agujero'}, **r)})
+    _json(ruta, bs)
+    ings, n, mod = RECETAS['trampa_ratas']
+    _json(os.path.join(D, 'recipes', 'trampa_ratas.json'), {'type': 'imcraftprof:con_cantidades', 'ingredientes': ings, 'result': {'item': P_ + 'trampa_ratas'}})
+    for idioma, k in (('es_mx', 0), ('es_es', 0), ('en_us', 1)):
+        ruta = os.path.join(A, 'lang', idioma + '.json')
+        datos = json.load(open(ruta, encoding='utf-8'))
+        for i in ('trampa_ratas', 'veneno_ratas', 'rata_muerta', 'rata'):
+            datos['item.imcraftprof.' + i] = NOMBRES[i][k]
+        _json(ruta, datos)
+    print('ratas: 4 objetos, agujero, rasguños, estados, receta e idiomas')
+
+
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'vista':
         sal = sys.argv[2] if len(sys.argv) > 2 else 'almacen3d.html'
@@ -717,5 +882,8 @@ if __name__ == '__main__':
         print(n, 'piezas ->', sal)
     elif len(sys.argv) > 1 and sys.argv[1] == 'modelos':
         modelos()
+        modelos_ratas()
+    elif len(sys.argv) > 1 and sys.argv[1] == 'ratas':
+        modelos_ratas()
     else:
         print(__doc__)

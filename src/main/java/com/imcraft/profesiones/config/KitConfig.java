@@ -474,6 +474,27 @@ public final class KitConfig {
         /** Pesos propios por pieza: "expresión del id=kg" (la primera que coincide gana). */
         public List<String> carga_pesos = new ArrayList<>(List.of("minecraft:anvil=40", "minecraft:.*_bucket=6", "minecraft:bucket=0.5"));
 
+        /** 5.14.4: ratas en los contenedores de madera. */
+        public boolean ratas_activas = true;
+        /** Probabilidad por día de que entre una (×2 con estado bajo 50 %, ×2 con comida o grano adentro, ×2 si ya hay agujero). */
+        public double ratas_entrada = 0.03;
+        /** Probabilidad de que la que entra venga preñada (3 a 6 crías a los 3-5 días). */
+        public double ratas_prenada = 0.25;
+        /** Tope de ratas en un contenedor. */
+        public int ratas_max = 12;
+        /** Unidades que roe cada rata por día (comida, semillas, papel, tela, plástico). */
+        public double ratas_come = 2;
+        /** Desgaste extra por rata y por día por el orín (en los de metal, el doble). */
+        public double ratas_orin = 0.12;
+        /** Vida que quita la mordida y probabilidad de infección (sin y con guantes). */
+        public double ratas_mordida_dano = 2;
+        public double ratas_infeccion = 0.30;
+        public double ratas_infeccion_guantes = 0.10;
+        /** Riesgo de infección al agarrar una rata muerta sin guantes. */
+        public double ratas_infeccion_muerta = 0.06;
+        /** Días que dura el veneno puesto. */
+        public int ratas_veneno_dias = 5;
+
         /** Vehículos abandonados (Vehicle Restored) en calles, gasolineras, cocheras, granjas y retenes. */
         public boolean vehiculos_abandonados = true;
         /** Probabilidad de que un tramo de calle tenga un vehículo (0 a 1). */
