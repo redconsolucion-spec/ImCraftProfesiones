@@ -104,6 +104,18 @@ public final class AlmacenRegistro {
             if (t != Tamano.CHICO) JUEGOS.put(t, ModItems.ITEMS.register(t.juego(), () -> new Item(new Item.Properties().stacksTo(1))));
     }
 
+    /** 5.14.2: candado de bodega (se pone en la toma con Shift + clic). */
+    public static final RegistryObject<Item> CANDADO = ModItems.ITEMS.register("candado_almacen", () -> new Item(new Item.Properties().stacksTo(16)) {
+        @Override
+        public void appendHoverText(ItemStack st, @Nullable net.minecraft.world.level.Level lvl, List<net.minecraft.network.chat.Component> l,
+                                    net.minecraft.world.item.TooltipFlag f) {
+            l.add(net.minecraft.network.chat.Component.literal("Clic derecho en un contenedor (o su terminal): solo tú lo abres.")
+                    .withStyle(net.minecraft.ChatFormatting.GRAY));
+            l.add(net.minecraft.network.chat.Component.literal("Shift + clic con la mano vacía lo quitas. Se fuerza con cizalla o palanca.")
+                    .withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+        }
+    });
+
     /** Lo que pide cada cosa: habilidad -> nivel (además de la mesa, que va en Mesas/mesas_recetas). */
     public static final Map<String, Map<String, Integer>> REQUISITOS = new LinkedHashMap<>();
 
@@ -123,6 +135,7 @@ public final class AlmacenRegistro {
         REQUISITOS.put("contenedor_grande", orden("herreria", 6, "mecanica", 4));
         REQUISITOS.put("boveda_industrial", orden("mecanica", 7, "herreria", 6, "electronica", 4));
         REQUISITOS.put("terminal_directa", Map.of("mecanica", 3));
+        REQUISITOS.put("candado_almacen", Map.of("mecanica", 3));
         // 5.14.1: los juegos piden lo mismo que el contenedor al que llevan
         REQUISITOS.put("ampliacion_mediano", REQUISITOS.get("gabinete_mediano"));
         REQUISITOS.put("ampliacion_grande", REQUISITOS.get("contenedor_grande"));

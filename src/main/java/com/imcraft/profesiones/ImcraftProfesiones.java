@@ -55,6 +55,7 @@ public class ImcraftProfesiones {
             event.accept(com.imcraft.profesiones.mochila.MochilaRegistro.PILAS);
             com.imcraft.profesiones.almacen.AlmacenRegistro.ITEMS.values().forEach(event::accept);
             event.accept(com.imcraft.profesiones.almacen.AlmacenRegistro.TERMINAL_ITEM);
+            event.accept(com.imcraft.profesiones.almacen.AlmacenRegistro.CANDADO);
             com.imcraft.profesiones.almacen.AlmacenRegistro.PIEZA.values().forEach(event::accept);
             event.accept(ModItems.AGUJA);
             for (var pieza : ModItems.PROTECCION.values()) event.accept(pieza);

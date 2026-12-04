@@ -1,0 +1,21 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "metal": "hierro",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:varilla_delgada",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:resortes",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:candado_almacen"
+ }
+}

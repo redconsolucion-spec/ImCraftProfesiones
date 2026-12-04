@@ -31,17 +31,86 @@ import java.util.Locale;
  */
 public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBlock {
 
+    /** 5.14.2: candado puesto y marca de que lo forzaron (se ven en el bloque). */
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty CANDADO =
+            net.minecraft.world.level.block.state.properties.BooleanProperty.create("candado");
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty FORZADO =
+            net.minecraft.world.level.block.state.properties.BooleanProperty.create("forzado");
+    /** Golpes de cizalla o palanca para que ceda el candado (uno cada 8 ticks: ~4 s). */
+    public static final int GOLPES = 10;
+
     public final AlmacenRegistro.Tamano tamano;
 
     public AlmacenBlock(AlmacenRegistro.Tamano tamano, Properties props) {
         super(props);
         this.tamano = tamano;
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(CANDADO, false).setValue(FORZADO, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-        b.add(FACING);
+        b.add(FACING, CANDADO, FORZADO);
+    }
+
+    /** Herramienta para forzar candados: cizalla o palanca (de cualquier mod). */
+    public static boolean esForzador(ItemStack h) {
+        if (h.is(com.imcraft.profesiones.item.ModItems.CIZALLA.get())) return true;
+        String id = String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(h.getItem()));
+        return id.contains("crowbar") || id.contains("palanca");
+    }
+
+    /**
+     * Candado y forzar (lo usan el contenedor y la terminal). Devuelve el resultado si hizo algo, o null para seguir.
+     * Clic con un candado de bodega: ponerlo. Shift + clic con la mano vacía (dueño): quitarlo.
+     * Cizalla o palanca sobre uno ajeno con candado: golpes con ruido hasta que cede (queda la marca de forzado).
+     */
+    @Nullable
+    public static InteractionResult candado(AlmacenBlockEntity be, Player p, InteractionHand hand, Level lvl, BlockPos donde) {
+        ItemStack h = p.getItemInHand(hand);
+        if (h.is(AlmacenRegistro.CANDADO.get())) {
+            if (lvl.isClientSide) return InteractionResult.SUCCESS;
+            if (be.candado()) p.displayClientMessage(Component.literal("Ya tiene candado.").withStyle(ChatFormatting.GRAY), true);
+            else {
+                be.ponerCandado(p.getUUID());
+                if (!p.getAbilities().instabuild) h.shrink(1);
+                lvl.playSound(null, donde, net.minecraft.sounds.SoundEvents.CHAIN_PLACE, net.minecraft.sounds.SoundSource.BLOCKS, 1f, 1.2f);
+                p.displayClientMessage(Component.literal("Le pusiste candado: solo tú lo abres.").withStyle(ChatFormatting.GREEN), true);
+            }
+            return InteractionResult.CONSUME;
+        }
+        if (h.isEmpty() && p.isShiftKeyDown() && be.candado() && p.getUUID().equals(be.candadoDe())) {
+            if (lvl.isClientSide) return InteractionResult.SUCCESS;
+            be.quitarCandado();
+            if (!p.getInventory().add(new ItemStack(AlmacenRegistro.CANDADO.get())))
+                p.drop(new ItemStack(AlmacenRegistro.CANDADO.get()), false);
+            lvl.playSound(null, donde, net.minecraft.sounds.SoundEvents.CHAIN_BREAK, net.minecraft.sounds.SoundSource.BLOCKS, 0.8f, 1.2f);
+            return InteractionResult.CONSUME;
+        }
+        if (be.candado() && !be.puede(p) && esForzador(h)) {
+            if (lvl.isClientSide) return InteractionResult.SUCCESS;
+            long ahora = lvl.getGameTime();
+            int n = be.golpe(ahora);
+            if (n < 0) return InteractionResult.CONSUME;   // muy seguido: no cuenta
+            boolean cede = n >= GOLPES;
+            lvl.playSound(null, donde, net.minecraft.sounds.SoundEvents.CHAIN_HIT, net.minecraft.sounds.SoundSource.BLOCKS, 1.2f, 0.8f + lvl.random.nextFloat() * 0.3f);
+            com.imcraft.profesiones.mochila.MochilaEventos.ruido(lvl, donde, 16);
+            h.hurtAndBreak(1, p, x -> x.broadcastBreakEvent(hand));
+            if (cede) {
+                be.forzar(p.getName().getString());
+                lvl.playSound(null, donde, net.minecraft.sounds.SoundEvents.ANVIL_LAND, net.minecraft.sounds.SoundSource.BLOCKS, 1.0f, 1.5f);
+                p.displayClientMessage(Component.literal("¡Cedió el candado! (hizo mucho ruido)").withStyle(ChatFormatting.GOLD), true);
+            } else p.displayClientMessage(Component.literal("Forzando el candado… " + (be.golpes() * 100 / GOLPES) + " %")
+                    .withStyle(ChatFormatting.YELLOW), true);
+            return InteractionResult.CONSUME;
+        }
+        return null;
+    }
+
+    /** Con candado ajeno no se puede picar: hay que forzarlo primero. */
+    @Override
+    public float getDestroyProgress(BlockState st, Player p, net.minecraft.world.level.BlockGetter lvl, BlockPos pos) {
+        if (lvl.getBlockEntity(pos) instanceof AlmacenBlockEntity be && !be.puede(p)) return 0f;
+        return super.getDestroyProgress(st, p, lvl, pos);
     }
 
     @Nullable
@@ -69,13 +138,19 @@ public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBl
     @Override
     public void setPlacedBy(Level lvl, BlockPos pos, BlockState st, @Nullable LivingEntity quien, ItemStack item) {
         super.setPlacedBy(lvl, pos, st, quien, item);
-        if (!lvl.isClientSide && quien instanceof Player p && lvl.getBlockEntity(pos) instanceof AlmacenBlockEntity be && be.dueno() == null)
-            be.dueno(p.getUUID());
+        if (!lvl.isClientSide && lvl.getBlockEntity(pos) instanceof AlmacenBlockEntity be) {
+            if (quien instanceof Player p && be.dueno() == null) be.dueno(p.getUUID());
+            be.estado();   // 5.14.2: el candado que traía se ve
+        }
     }
 
     /** Sin ventana: dice qué tan lleno va y que le falta la terminal. Con un bloque en la mano, deja ponerlo (la terminal). */
     @Override
     public InteractionResult use(BlockState st, Level lvl, BlockPos pos, Player p, InteractionHand hand, BlockHitResult hit) {
+        if (lvl.getBlockEntity(pos) instanceof AlmacenBlockEntity be0) {
+            InteractionResult r = candado(be0, p, hand, lvl, pos);
+            if (r != null) return r;
+        }
         if (p.getItemInHand(hand).getItem() instanceof BlockItem) return InteractionResult.PASS;
         if (lvl.isClientSide) return InteractionResult.SUCCESS;
         if (lvl.getBlockEntity(pos) instanceof AlmacenBlockEntity be) {
@@ -83,6 +158,8 @@ public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBl
             p.displayClientMessage(Component.literal(String.format(Locale.ROOT, "%s: %.1f %% lleno (%s de %s lugares, %d tipos). ",
                     tamano.nombre, pct, AlmacenItem.miles((long) Math.ceil(be.usados())), AlmacenItem.miles(be.capacidad()), be.datos().size()))
                     .withStyle(ChatFormatting.GOLD)
+                    .append(Component.literal(be.candado() ? (be.puede(p) ? "Con tu candado. " : "Tiene candado. ")
+                            : be.forzado() ? "Lo forzaron. " : "").withStyle(be.forzado() && !be.candado() ? ChatFormatting.RED : ChatFormatting.GRAY))
                     .append(Component.literal("Se usa con una terminal pegada a la toma del frente.").withStyle(ChatFormatting.GRAY)), true);
         }
         return InteractionResult.CONSUME;

@@ -67,16 +67,9 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
     private void filtrar() {
         if (vista == menu.cambios) return;
         vista = menu.cambios;
-        String q = buscar.getValue().trim().toLowerCase(Locale.ROOT);
+        String[] q = buscar.getValue().trim().toLowerCase(Locale.ROOT).split("\\s+");
         List<TerminalMenu.Entrada> l = new ArrayList<>();
-        for (TerminalMenu.Entrada e : menu.lista) {
-            if (!q.isEmpty()) {
-                String n = e.st().getHoverName().getString().toLowerCase(Locale.ROOT);
-                String id = String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(e.st().getItem()));
-                if (q.startsWith("@") ? !id.startsWith(q.substring(1)) : !n.contains(q)) continue;
-            }
-            l.add(e);
-        }
+        for (TerminalMenu.Entrada e : menu.lista) if (cumple(e.st(), q)) l.add(e);
         Comparator<TerminalMenu.Entrada> c = switch (orden) {
             case 1 -> Comparator.comparingLong(TerminalMenu.Entrada::n).reversed();
             case 2 -> Comparator.comparingLong(TerminalMenu.Entrada::orden).reversed();
@@ -85,6 +78,61 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
         l.sort(c);
         filtrada = l;
         fila = Mth.clamp(fila, 0, filasExtra());
+    }
+
+    /** Tipos para buscar con #: comida, herramienta, arma, municion, medicina, ropa, bloque. */
+    static final String[] TIPOS = {"comida", "herramienta", "arma", "municion", "medicina", "ropa", "bloque"};
+
+    /**
+     * 5.14.2: búsqueda con varias palabras (todas deben coincidir). Palabra normal = en el nombre (sin acentos);
+     * @texto = del mod o en el id; #tipo = uno de {@link #TIPOS}; #mod:etiqueta = etiqueta de objetos.
+     */
+    static boolean cumple(ItemStack st, String[] q) {
+        String id = String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(st.getItem()));
+        String nombre = null;
+        for (String w : q) {
+            if (w.isEmpty()) continue;
+            if (w.startsWith("@")) {
+                String m = w.substring(1);
+                if (!id.startsWith(m) && !id.contains(m)) return false;
+            } else if (w.startsWith("#")) {
+                String t = w.substring(1);
+                if (t.contains(":")) {
+                    var rl = net.minecraft.resources.ResourceLocation.tryParse(t);
+                    if (rl == null || !st.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, rl))) return false;
+                } else if (!esTipo(st, id, t)) return false;
+            } else {
+                if (nombre == null) nombre = sinAcentos(st.getHoverName().getString().toLowerCase(Locale.ROOT));
+                if (!nombre.contains(sinAcentos(w))) return false;
+            }
+        }
+        return true;
+    }
+
+    static String sinAcentos(String s) {
+        return java.text.Normalizer.normalize(s, java.text.Normalizer.Form.NFD).replaceAll("\\p{M}", "");
+    }
+
+    static boolean esTipo(ItemStack st, String id, String t) {
+        var it = st.getItem();
+        String p = id.substring(id.indexOf(':') + 1);
+        return switch (sinAcentos(t)) {
+            case "comida" -> st.isEdible() || it instanceof com.imcraft.profesiones.item.EnlatadoItem;
+            case "herramienta", "herramientas" -> it instanceof net.minecraft.world.item.DiggerItem || it instanceof net.minecraft.world.item.ShearsItem
+                    || it instanceof net.minecraft.world.item.FishingRodItem || it instanceof net.minecraft.world.item.FlintAndSteelItem
+                    || p.contains("wrench") || p.contains("hammer") || p.contains("llave") || p.contains("martillo") || p.contains("desarmador")
+                    || p.contains("cizalla") || p.contains("soplete") || p.contains("crowbar");
+            case "arma", "armas" -> it instanceof net.minecraft.world.item.SwordItem || it instanceof net.minecraft.world.item.ProjectileWeaponItem
+                    || it instanceof net.minecraft.world.item.TridentItem || id.startsWith("tacz:modern_kinetic_gun") || p.contains("gun");
+            case "municion" -> it instanceof net.minecraft.world.item.ArrowItem || id.startsWith("tacz:ammo") || p.contains("ammo")
+                    || p.contains("bullet") || p.contains("cartridge") || p.contains("shell") || p.contains("municion") || p.contains("cartucho");
+            case "medicina" -> id.startsWith("firstaid:") || p.contains("venda") || p.contains("bandage") || p.contains("pomada")
+                    || p.contains("antibiot") || p.contains("analges") || p.contains("gotas") || p.contains("medic") || p.contains("curita")
+                    || p.contains("ferula") || p.contains("inhalador") || p.contains("morphine") || p.contains("painkiller") || p.contains("jarabe");
+            case "ropa" -> it instanceof net.minecraft.world.item.ArmorItem || p.startsWith("ropa_") || p.contains("mochila");
+            case "bloque", "bloques" -> it instanceof net.minecraft.world.item.BlockItem;
+            default -> false;
+        };
     }
 
     private int filasExtra() {
@@ -113,6 +161,10 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
             t.add(Component.literal("Guardados: " + miles(e.n())).withStyle(ChatFormatting.GOLD));
             t.add(Component.literal("Clic: pila · Clic der.: media · Shift: al inventario · Ctrl: uno").withStyle(ChatFormatting.DARK_GRAY));
             g.renderComponentTooltip(font, t, mx, my);
+        } else if (mx >= leftPos + 8 && mx < leftPos + 103 && my >= topPos + 48 && my < topPos + 61 && !buscar.isFocused()) {
+            g.renderComponentTooltip(font, List.of(Component.literal("Buscar (varias palabras: todas deben coincidir)").withStyle(ChatFormatting.GOLD),
+                    Component.literal("nombre · @mod · #comida #herramienta #arma").withStyle(ChatFormatting.GRAY),
+                    Component.literal("#municion #medicina #ropa #bloque · #minecraft:logs").withStyle(ChatFormatting.GRAY)), mx, my);
         } else renderTooltip(g, mx, my);
     }
 

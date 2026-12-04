@@ -70,6 +70,12 @@ public class AlmacenBlockEntity extends BlockEntity {
     /** Sube con cada cambio: las terminales abiertas reenvían la lista cuando cambia. */
     private int version;
     @Nullable private UUID dueno;
+    // 5.14.2: candado en la toma y marca de forzado
+    private boolean candado, forzado;
+    @Nullable private UUID candadoDe;
+    private String forzadoPor = "";
+    private int golpes;
+    private long ultimoGolpe;
 
     public AlmacenBlockEntity(BlockPos pos, BlockState st) {
         super(AlmacenRegistro.BE.get(), pos, st);
@@ -107,6 +113,79 @@ public class AlmacenBlockEntity extends BlockEntity {
     @Nullable
     public UUID dueno() {
         return dueno;
+    }
+
+    // ------------------------------------------------------------------ candado (5.14.2)
+
+    public boolean candado() {
+        return candado;
+    }
+
+    public boolean forzado() {
+        return forzado;
+    }
+
+    public String forzadoPor() {
+        return forzadoPor;
+    }
+
+    @Nullable
+    public UUID candadoDe() {
+        return candadoDe;
+    }
+
+    /** Puede abrirlo (terminal), sacar y picarlo: sin candado, el que lo puso, o en creativo. */
+    public boolean puede(net.minecraft.world.entity.player.Player p) {
+        return !candado || p.getAbilities().instabuild || p.getUUID().equals(candadoDe);
+    }
+
+    public void ponerCandado(UUID quien) {
+        candado = true;
+        candadoDe = quien;
+        forzado = false;
+        forzadoPor = "";
+        estado();
+    }
+
+    public void quitarCandado() {
+        candado = false;
+        estado();
+    }
+
+    /** Un golpe de cizalla o palanca: cuántos lleva, o -1 si fue muy seguido (no cuenta). */
+    public int golpe(long ahora) {
+        if (ahora - ultimoGolpe < 8) return -1;
+        if (ahora - ultimoGolpe > 60) golpes = 0;
+        ultimoGolpe = ahora;
+        return ++golpes;
+    }
+
+    public int golpes() {
+        return golpes;
+    }
+
+    public void forzar(String quien) {
+        candado = false;
+        forzado = true;
+        forzadoPor = quien;
+        golpes = 0;
+        estado();
+    }
+
+    /** El dueño ya vio que lo forzaron (se quita la marca al ponerle candado nuevo o al revisarlo él). */
+    public void visto() {
+        forzadoPor = "";
+        setChanged();
+    }
+
+    /** Pone el candado y la marca en el bloque (se ven). */
+    public void estado() {
+        setChanged();
+        if (level == null || level.isClientSide) return;
+        BlockState st = getBlockState();
+        if (!(st.getBlock() instanceof AlmacenBlock)) return;
+        BlockState nuevo = st.setValue(AlmacenBlock.CANDADO, candado).setValue(AlmacenBlock.FORZADO, forzado);
+        if (nuevo != st) level.setBlock(worldPosition, nuevo, 3);
     }
 
     /** Cuántos de este objeto caben todavía. */
@@ -191,6 +270,10 @@ public class AlmacenBlockEntity extends BlockEntity {
         t.putInt("t", datos.size());
         t.putDouble("kg", kgContenido());
         if (dueno != null) t.putUUID("d", dueno);
+        if (candado) t.putBoolean("cand", true);
+        if (candadoDe != null) t.putUUID("cd", candadoDe);
+        if (forzado) t.putBoolean("fz", true);
+        if (!forzadoPor.isEmpty()) t.putString("fzq", forzadoPor);
         return t;
     }
 
@@ -209,6 +292,10 @@ public class AlmacenBlockEntity extends BlockEntity {
         }
         siguiente = t.getLong("s");
         dueno = t.hasUUID("d") ? t.getUUID("d") : null;
+        candado = t.getBoolean("cand");
+        candadoDe = t.hasUUID("cd") ? t.getUUID("cd") : null;
+        forzado = t.getBoolean("fz");
+        forzadoPor = t.getString("fzq");
         recalcular();
         version++;
     }
@@ -286,7 +373,7 @@ public class AlmacenBlockEntity extends BlockEntity {
         @Override
         public @NotNull ItemStack extractItem(int slot, int amount, boolean simulate) {
             List<Clave> l = lista();
-            if (slot < 0 || slot >= l.size() || amount <= 0) return ItemStack.EMPTY;
+            if (candado || slot < 0 || slot >= l.size() || amount <= 0) return ItemStack.EMPTY;   // con candado, las tolvas solo meten
             Clave c = l.get(slot);
             return sacar(c.st, Math.min(amount, c.st.getMaxStackSize()), simulate);
         }

@@ -76,7 +76,7 @@ public class TerminalMenu extends AbstractContainerMenu {
     @Override
     public boolean stillValid(Player p) {
         if (p.level().isClientSide) return true;
-        return be() != null && p.level().getBlockState(terminal).getBlock() instanceof TerminalBlock
+        return be() != null && be().puede(p) && p.level().getBlockState(terminal).getBlock() instanceof TerminalBlock
                 && p.distanceToSqr(terminal.getX() + 0.5, terminal.getY() + 0.5, terminal.getZ() + 0.5) <= 64;
     }
 

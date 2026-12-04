@@ -1,19 +1,121 @@
 {
- "variants": {
-  "facing=south": {
-   "model": "imcraftprof:block/arcon_chico"
+ "multipart": [
+  {
+   "when": {
+    "facing": "south"
+   },
+   "apply": {
+    "model": "imcraftprof:block/arcon_chico"
+   }
   },
-  "facing=west": {
-   "model": "imcraftprof:block/arcon_chico",
-   "y": 90
+  {
+   "when": {
+    "facing": "south",
+    "candado": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_candado"
+   }
   },
-  "facing=north": {
-   "model": "imcraftprof:block/arcon_chico",
-   "y": 180
+  {
+   "when": {
+    "facing": "south",
+    "candado": "false",
+    "forzado": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_forzado"
+   }
   },
-  "facing=east": {
-   "model": "imcraftprof:block/arcon_chico",
-   "y": 270
+  {
+   "when": {
+    "facing": "west"
+   },
+   "apply": {
+    "model": "imcraftprof:block/arcon_chico",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "candado": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_candado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "candado": "false",
+    "forzado": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_forzado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north"
+   },
+   "apply": {
+    "model": "imcraftprof:block/arcon_chico",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "candado": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_candado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "candado": "false",
+    "forzado": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_forzado",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east"
+   },
+   "apply": {
+    "model": "imcraftprof:block/arcon_chico",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "candado": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_candado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "candado": "false",
+    "forzado": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_forzado",
+    "y": 270
+   }
   }
- }
+ ]
 }

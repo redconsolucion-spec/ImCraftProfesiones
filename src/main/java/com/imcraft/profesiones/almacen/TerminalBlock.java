@@ -110,9 +110,20 @@ public class TerminalBlock extends HorizontalDirectionalBlock {
 
     @Override
     public InteractionResult use(BlockState st, Level lvl, BlockPos pos, Player p, InteractionHand hand, BlockHitResult hit) {
-        if (lvl.isClientSide) return InteractionResult.SUCCESS;
+        if (lvl.isClientSide) return InteractionResult.SUCCESS;   // el servidor decide (candado, forzar o abrir)
         AlmacenBlockEntity be = contenedor(lvl, pos, st.getValue(FACING));
         if (be == null) return InteractionResult.PASS;
+        InteractionResult r = AlmacenBlock.candado(be, p, hand, lvl, pos);   // 5.14.2: poner, quitar o forzar el candado
+        if (r != null) return r;
+        if (!be.puede(p)) {
+            p.displayClientMessage(Component.literal("Tiene candado: fuérzalo con una cizalla o una palanca.").withStyle(ChatFormatting.GRAY), true);
+            return InteractionResult.CONSUME;
+        }
+        if (be.forzado() && !be.forzadoPor().isEmpty() && p.getUUID().equals(be.dueno())) {
+            p.sendSystemMessage(Component.literal("¡Forzaron tu " + be.tamano().nombre.toLowerCase(java.util.Locale.ROOT) + "! ("
+                    + be.forzadoPor() + ")").withStyle(ChatFormatting.RED));
+            be.visto();
+        }
         TerminalMenu.abrir((ServerPlayer) p, be.getBlockPos(), pos);
         lvl.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.BLOCKS, 0.5f, 1.4f);
         return InteractionResult.CONSUME;

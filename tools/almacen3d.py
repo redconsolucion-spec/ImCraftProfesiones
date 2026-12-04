@@ -366,6 +366,7 @@ NOMBRES = {  # id: (español, inglés)
     'manometro': ('Manómetro', 'Pressure gauge'), 'contador_rodillos': ('Contador de rodillos', 'Drum counter'), 'fichero': ('Fichero', 'Card index'),
 }
 NOMBRES.update({
+    'candado_almacen': ('Candado de bodega', 'Warehouse padlock'),
     'revista_almacenes': ('Revista: Bodegas y almacenes', 'Magazine: Warehouses and storage'),
     'diy_almacenes': ('Hágalo usted mismo: Almacenes', 'Do it yourself: Storage'),
     'ampliacion_mediano': ('Juego de ampliación: a gabinete (mediano)', 'Upgrade kit: to cabinet (medium)'),
@@ -404,6 +405,7 @@ RECETAS = {  # id: (ingredientes, cantidad que sale, condición de mod)
 }
 
 
+RECETAS.update({'candado_almacen': ([P('placa', 'hierro'), I(P_ + 'varilla_delgada'), I(P_ + 'resortes')], 1, None)})   # 5.14.2
 RECETAS.update({   # 5.14.1: juegos de ampliación (lo del contenedor nuevo menos la toma y parte del cuerpo)
     'ampliacion_mediano': ([I(P_ + 'marco_varillas'), P('placa', 'hierro', 4), I(P_ + 'remaches', 24)], 1, None),
     'ampliacion_grande': ([I(P_ + 'lamina_acanalada', 4), I(P_ + 'esquinero_fundicion', 8), I(P_ + 'barra_cierre', 2), I(P_ + 'remaches', 48)], 1, None),
@@ -425,8 +427,17 @@ def modelos():
     bloques['terminal_directa'] = terminal
     for i, fn in bloques.items():
         escribir_modelo(i, fn(), D_BLOQUE_ITEM, 'alm3d', 'block')
-        _json(os.path.join(A, 'blockstates', i + '.json'),
-              {'variants': {f'facing={f}': dict({'model': f'imcraftprof:block/{i}'}, **({'y': y} if y else {})) for f, y in rot.items()}})
+        if i == 'terminal_directa':
+            _json(os.path.join(A, 'blockstates', i + '.json'),
+                  {'variants': {f'facing={f}': dict({'model': f'imcraftprof:block/{i}'}, **({'y': y} if y else {})) for f, y in rot.items()}})
+        else:   # 5.14.2: con candado puesto o marca de forzado encima
+            partes = []
+            for f, y in rot.items():
+                r = {'y': y} if y else {}
+                partes.append({'when': {'facing': f}, 'apply': dict({'model': f'imcraftprof:block/{i}'}, **r)})
+                partes.append({'when': {'facing': f, 'candado': 'true'}, 'apply': dict({'model': 'imcraftprof:block/almacen_candado'}, **r)})
+                partes.append({'when': {'facing': f, 'candado': 'false', 'forzado': 'true'}, 'apply': dict({'model': 'imcraftprof:block/almacen_forzado'}, **r)})
+            _json(os.path.join(A, 'blockstates', i + '.json'), {'multipart': partes})
         _json(os.path.join(A, 'models', 'item', i + '.json'), {'parent': f'imcraftprof:block/{i}'})
         pool = {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': P_ + i}]}
         if i != 'terminal_directa':   # el contenedor se lleva lo de adentro
@@ -439,6 +450,9 @@ def modelos():
         _json(os.path.join(D, 'loot_tables', 'blocks', i + '.json'), {'type': 'minecraft:block', 'pools': [pool]})
     for i, _, fn in PIEZAS3D:
         escribir_modelo(i, fn(), D_PIEZA, 'alm3d')
+    escribir_modelo('almacen_candado', candado_puesto(), None, 'alm3d', 'block')
+    escribir_modelo('almacen_forzado', forzado(), None, 'alm3d', 'block')
+    escribir_modelo('candado_almacen', candado_obj(), D_PIEZA, 'alm3d')
     for _, items in grupos_5141():   # 5.14.1: revista, librito y juegos de ampliación
         for i, _, cajas, disp in items:
             escribir_modelo(i, cajas, disp, 'alm3d')
@@ -619,6 +633,38 @@ def grupos_5141():
             ('Juegos de ampliación', [('ampliacion_mediano', 'Juego de ampliación: a gabinete (mediano)', juego_mediano(), D_PIEZA),
                                       ('ampliacion_grande', 'Juego de ampliación: a contenedor (grande)', juego_grande(), D_PIEZA),
                                       ('ampliacion_industrial', 'Juego de ampliación: a bóveda (industrial)', juego_industrial(), D_PIEZA)])]
+
+
+# ------------------------------------------------------------------ 5.14.2: candado de bodega
+def candado_obj():
+    """El candado de bodega suelto: cuerpo de latón, arco de acero y bocallave."""
+    return [C((5, 3, 7), (11, 9.5, 9), 'laton'), C((5.4, 3.4, 9), (10.6, 9.1, 9.1), 'laton'),
+            C((6, 9.5, 7.6), (7, 13, 8.4), 'acero_filo'), C((9, 9.5, 7.6), (10, 13, 8.4), 'acero_filo'), C((6, 12.2, 7.6), (10, 13.2, 8.4), 'acero_filo'),
+            C((7.6, 5, 9.1), (8.4, 6.8, 9.15), 'negro'), C((7.8, 4.4, 9.1), (8.2, 5.2, 9.15), 'negro')]
+
+
+def portacandado():
+    """Placa y argolla arriba de la toma (a la derecha de la etiqueta): igual en los cuatro, por encima de la terminal."""
+    return [C((10.7, 14.3, 15.4), (12.9, 15.9, 16.2), 'acero'), remache(11.1, 15.5, 16.2, r=0.25), remache(12.5, 15.5, 16.2, r=0.25)]
+
+
+def candado_puesto():
+    cs = portacandado()
+    cs += [C((11.45, 14.9, 16.2), (12.15, 15.3, 16.9), 'acero_filo')]                              # argolla
+    cs += [C((11.0, 13.5, 16.5), (12.6, 14.8, 17.2), 'laton'), C((11.7, 13.8, 17.2), (11.9, 14.3, 17.25), 'negro'),   # cuerpo
+           C((11.25, 14.8, 16.7), (11.5, 15.5, 17.0), 'acero_filo'), C((12.1, 14.8, 16.7), (12.35, 15.5, 17.0), 'acero_filo'),
+           C((11.25, 15.3, 16.7), (12.35, 15.55, 17.0), 'acero_filo')]                              # arco
+    return cs
+
+
+def forzado():
+    """Lo que queda al forzarlo: argolla doblada, rayones brillantes y la marca de la palanca."""
+    cs = portacandado()
+    cs += [C((11.45, 14.6, 16.2), (12.15, 15.0, 16.9), 'acero_filo', rot=('x', 45, (11.8, 14.8, 16.2)))]   # argolla doblada
+    for k, (x0, y0, w) in enumerate(((9.6, 15.0, 2.0), (10.2, 14.5, 2.6), (12.0, 13.9, 1.6))):
+        cs.append(C((x0, y0, 16.2), (x0 + w, y0 + 0.15, 16.26), 'hierro_filo', rot=('z', 22.5 if k % 2 else -22.5, (x0, y0, 16.2))))
+    cs += [C((10.75, 13.9, 15.9), (11.35, 14.4, 16.25), 'molde_hueco'), C((12.6, 15.0, 15.9), (13.0, 15.6, 16.25), 'oxido')]
+    return cs
 
 
 if __name__ == '__main__':
