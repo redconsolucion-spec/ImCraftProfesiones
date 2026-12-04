@@ -205,8 +205,12 @@ public final class RedElectrica {
             }
             if (c.interruptor) {
                 BooleanProperty on = encendido(st);
-                if (on == null || !st.getValue(on)) {
+                if (on == null) {
                     it.remove();
+                    continue;
+                }
+                if (!st.getValue(on)) {   // apagado: no gasta (se queda registrado para cuando lo prendan)
+                    c.ok = true;
                     continue;
                 }
             }
@@ -322,7 +326,13 @@ public final class RedElectrica {
         double cons = 0;
         int nc = 0, sin = 0;
         for (var e : consumos(l).entrySet()) {
-            if (BlockPos.of(e.getKey()).distSqr(pos) > r2) continue;
+            BlockPos q = BlockPos.of(e.getKey());
+            if (q.distSqr(pos) > r2) continue;
+            if (e.getValue().interruptor && l.isLoaded(q)) {
+                BlockState st = l.getBlockState(q);
+                BooleanProperty on = encendido(st);
+                if (on != null && !st.getValue(on)) continue;
+            }
             cons += e.getValue().us;
             nc++;
             if (!e.getValue().ok) sin++;
