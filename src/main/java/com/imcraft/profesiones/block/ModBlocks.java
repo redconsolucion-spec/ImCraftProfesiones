@@ -322,6 +322,31 @@ public final class ModBlocks {
             BLOCK_ENTITIES.register("energia", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.energia.EnergiaBlockEntity::new,
                     ENERGIA.values().stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
 
+    // ------------------------------------------------------------------ 5.15.1: anemómetro y mejoras de los generadores
+    public static final RegistryObject<Block> ANEMOMETRO = BLOCKS.register("anemometro", () -> new com.imcraft.profesiones.block.energia.AnemometroBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.5f, 4f).sound(SoundType.METAL).noOcclusion()));
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<com.imcraft.profesiones.block.energia.AnemometroBlockEntity>> ANEMOMETRO_BE =
+            BLOCK_ENTITIES.register("anemometro", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.energia.AnemometroBlockEntity::new,
+                    ANEMOMETRO.get()).build(null));
+
+    static {
+        ENERGIA_ITEMS.add(ModItems.ITEMS.register("anemometro", () -> new BlockItem(ANEMOMETRO.get(), new Item.Properties())));
+        ENERGIA_ITEMS.add(ModItems.ITEMS.register("anemometro_mano", () -> new com.imcraft.profesiones.item.AnemometroItem(new Item.Properties().stacksTo(1))));
+        for (var m : com.imcraft.profesiones.block.energia.MejoraEnergia.values())
+            if (!m.item.equals("regulador_carga"))   // el regulador ya existía como pieza
+                ENERGIA_ITEMS.add(ModItems.ITEMS.register(m.item, () -> new Item(new Item.Properties().stacksTo(16)) {
+                    @Override
+                    public void appendHoverText(net.minecraft.world.item.ItemStack st, @org.jetbrains.annotations.Nullable net.minecraft.world.level.Level l,
+                                                java.util.List<net.minecraft.network.chat.Component> tip, net.minecraft.world.item.TooltipFlag f) {
+                        tip.add(net.minecraft.network.chat.Component.literal("Para " + m.tipo.nombre.toLowerCase() + ": " + m.efecto + ".")
+                                .withStyle(net.minecraft.ChatFormatting.GRAY));
+                        tip.add(net.minecraft.network.chat.Component.literal("Clic en el aparato para ponerla; Shift + llave la quita.")
+                                .withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+                    }
+                }));
+    }
+
     // ------------------------------------------------------------------ pieza de fragua puesta (4.19.2)
     public static final RegistryObject<Block> PIEZA_PUESTA = BLOCKS.register("pieza_puesta", () -> new PiezaPuestaBlock(
             BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(0.2f).sound(SoundType.METAL).noOcclusion().noCollission()

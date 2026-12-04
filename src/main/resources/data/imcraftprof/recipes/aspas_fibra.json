@@ -1,0 +1,24 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "minecraft:glass",
+   "count": 4
+  },
+  {
+   "item": "minecraft:slime_ball",
+   "count": 2
+  },
+  {
+   "item": "minecraft:string",
+   "count": 6
+  },
+  {
+   "item": "minecraft:red_dye",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:aspas_fibra"
+ }
+}

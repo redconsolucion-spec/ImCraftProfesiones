@@ -28,6 +28,11 @@
          "source": "desgaste",
          "target": "BlockEntityTag.desgaste",
          "op": "replace"
+        },
+        {
+         "source": "mejoras",
+         "target": "BlockEntityTag.mejoras",
+         "op": "replace"
         }
        ]
       }

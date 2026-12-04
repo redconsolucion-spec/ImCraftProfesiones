@@ -47,6 +47,12 @@ public class EnergiaBlockEntity extends BlockEntity {
     /** Solo en el cliente: giro de las aspas del molino (MolinoRenderer). */
     public float anguloAspas, ultimoPtAspas;
     public long ultimoTickAspas;
+    /** 5.15.1: mejoras puestas (bits de {@link MejoraEnergia}); se mandan al cliente para dibujarlas. */
+    public int mejoras = 0;
+    /** Solo en el cliente: giro del volante de inercia y del sensor del seguidor solar. */
+    public float anguloVolante;
+    public long ultimoTickVolante;
+    public float ultimoPtVolante;
 
     public EnergiaBlockEntity(BlockPos pos, BlockState st) {
         super(ModBlocks.ENERGIA_BE.get(), pos, st);
@@ -58,6 +64,17 @@ public class EnergiaBlockEntity extends BlockEntity {
 
     public boolean mejorado() {
         return getBlockState().getValue(EnergiaBlock.MEJORADO);
+    }
+
+    public boolean tiene(MejoraEnergia m) {
+        return (mejoras & m.bit()) != 0;
+    }
+
+    /** 5.15.1: pone o quita una mejora y avisa al cliente para que la dibuje. */
+    public void ponerMejora(MejoraEnergia m, boolean si) {
+        mejoras = si ? mejoras | m.bit() : mejoras & ~m.bit();
+        setChanged();
+        if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
     }
 
     /** Capacidad del banco de baterías (baja con el desgaste: al 100 % no guarda nada). */
@@ -82,8 +99,10 @@ public class EnergiaBlockEntity extends BlockEntity {
             int cap = capacidad();
             if (carga > cap) carga = cap;
             // el básico se descarga solo; ambos se gastan poco a poco mientras guardan carga
-            if (!mej && carga > 0 && lvl.random.nextInt(10) == 0) carga--;
-            if (carga > 0 && desgaste < 100 && lvl.random.nextInt(mej ? 1800 : 600) == 0) desgaste++;
+            // 5.15.1: con regulador de carga no se descarga sola y se gasta la mitad
+            boolean reg = tiene(MejoraEnergia.REGULADOR);
+            if (!mej && !reg && carga > 0 && lvl.random.nextInt(10) == 0) carga--;
+            if (carga > 0 && desgaste < 100 && lvl.random.nextInt((mej ? 1800 : 600) * (reg ? 2 : 1)) == 0) desgaste++;
             setChanged();
             return;
         }
@@ -93,11 +112,14 @@ public class EnergiaBlockEntity extends BlockEntity {
                 case PANEL_SOLAR -> {   // 5.15.0: según el sol, nubes y polvo
                     polvo = Math.min(60, polvo + com.imcraft.profesiones.config.KitConfig.settings().energia_panel_polvo_dia / 1200.0);
                     p = (mej ? 8 : 2) * sol(lvl, worldPosition) * (1 - polvo / 100.0);
+                    if (tiene(MejoraEnergia.SEGUIDOR)) p *= 1 + ajustes().energia_seguidor;   // 5.15.1
                 }
                 case MOLINO_VIENTO -> {
                     if (lvl.isThundering()) {
                         // el mejorado frena; el básico sigue girando y se puede romper
-                        if (!mej) {
+                        // 5.15.1: con freno de tormenta pliega las aspas y sigue dando un poco, sin romperse
+                        if (tiene(MejoraEnergia.FRENO)) p = mej ? 4 : 1.5;
+                        else if (!mej) {
                             p = 3;
                             if (lvl.random.nextInt(120) == 0) {
                                 desgaste = 100;
@@ -109,7 +131,8 @@ public class EnergiaBlockEntity extends BlockEntity {
                     } else {
                         double v = viento(lvl, worldPosition);
                         if (mej) v = Math.max(0.3, v);
-                        p = Math.min(mej ? 12 : 4, (mej ? 9 : 3) * v * lugar(lvl) * (lvl.isRainingAt(worldPosition.above(8)) ? 1.2 : 1));   // 5.15.0
+                        double fa = tiene(MejoraEnergia.ASPAS) ? 1 + ajustes().energia_aspas : 1;   // 5.15.1
+                        p = Math.min((mej ? 12 : 4) * fa, (mej ? 9 : 3) * fa * v * lugar(lvl) * (lvl.isRainingAt(worldPosition.above(8)) ? 1.2 : 1));   // 5.15.0
                     }
                 }
                 case GENERADOR_PEDAL -> p = pedal(lvl, mej);
@@ -124,8 +147,13 @@ public class EnergiaBlockEntity extends BlockEntity {
         setChanged();
     }
 
+    /** 5.15.1: segundos que sigue girando al dejar de pedalear (kit 10 s, volante de inercia 10 s más). */
+    private int inercia(boolean mej) {
+        return (mej ? 200 : 0) + (tiene(MejoraEnergia.VOLANTE) ? 200 : 0);
+    }
+
     /** Pedal: el jugador pedalea 10 s (cansa y da XP de Atletismo); el mejorado sigue 10 s más por la inercia. */
-    private int pedal(ServerLevel lvl, boolean mej) {
+    private double pedal(ServerLevel lvl, boolean mej) {
         long ahora = lvl.getGameTime();
         if (ahora >= pedalHasta) {
             pedalero = null;
@@ -134,16 +162,18 @@ public class EnergiaBlockEntity extends BlockEntity {
         if (pedalero != null && ahora < pedalPersonaHasta) {
             ServerPlayer pl = lvl.getServer().getPlayerList().getPlayer(pedalero);
             if (pl == null || pl.level() != lvl || pl.distanceToSqr(worldPosition.getCenter()) > 9) {
-                // se fue: el básico se detiene, el mejorado sigue con la inercia
-                pedalHasta = mej ? Math.min(pedalHasta, ahora + 200) : 0;
+                // se fue: el básico se detiene, el mejorado (o con volante) sigue con la inercia
+                int in = inercia(mej);
+                pedalHasta = in > 0 ? Math.min(pedalHasta, ahora + in) : 0;
                 pedalPersonaHasta = 0;
                 pedalero = null;
-                return mej ? 6 : 0;
+                return in > 0 ? (mej ? 6 : 4) : 0;
             }
             pl.causeFoodExhaustion(0.4F);
             SkillData.addXp(pl, "atletismo", 0.5);
             if (lvl.random.nextInt(3) == 0)
                 lvl.playSound(null, worldPosition, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 0.4F, 1.2F);
+            if (tiene(MejoraEnergia.VOLANTE)) return (mej ? 6 : 4) * (1 + ajustes().energia_volante);   // 5.15.1
         }
         return mej ? 6 : 4;
     }
@@ -156,7 +186,7 @@ public class EnergiaBlockEntity extends BlockEntity {
         long ahora = lvl.getGameTime();
         pedalero = pl.getUUID();
         pedalPersonaHasta = ahora + 200;
-        pedalHasta = ahora + (mejorado() ? 400 : 200);
+        pedalHasta = ahora + 200 + inercia(mejorado());
         return "Pedaleando (10 s): no te alejes.";
     }
 
@@ -176,24 +206,23 @@ public class EnergiaBlockEntity extends BlockEntity {
     public double lugar(ServerLevel lvl) {
         long ahora = lvl.getGameTime();
         if (lugar >= 0 && ahora < lugarHasta) return lugar;
-        var b = lvl.getBiome(worldPosition);
-        double f = 1;
-        if (b.is(net.minecraftforge.common.Tags.Biomes.IS_PLAINS) || b.is(net.minecraft.tags.BiomeTags.IS_BEACH)
-                || b.is(net.minecraft.tags.BiomeTags.IS_MOUNTAIN) || b.is(net.minecraftforge.common.Tags.Biomes.IS_DESERT)) f = 1.3;
-        else if (b.is(net.minecraft.tags.BiomeTags.IS_FOREST) || b.is(net.minecraft.tags.BiomeTags.IS_JUNGLE)
-                || b.is(net.minecraft.tags.BiomeTags.IS_TAIGA)) f = 0.6;
+        lugar = lugarEn(lvl, worldPosition);
+        lugarHasta = ahora + 600;
+        return lugar;
+    }
+
+    /** 5.15.1: factor del lugar en cualquier posición (lo usa también el anemómetro). */
+    public static double lugarEn(ServerLevel lvl, BlockPos pos) {
         int obst = 0;
         BlockPos.MutableBlockPos q = new BlockPos.MutableBlockPos();
         for (int dx = -3; dx <= 3; dx++)
             for (int dz = -3; dz <= 3; dz++)
                 for (int dy = 0; dy <= 8; dy += 2) {
                     if (dx == 0 && dz == 0) continue;
-                    q.set(worldPosition.getX() + dx, worldPosition.getY() + dy, worldPosition.getZ() + dz);
+                    q.set(pos.getX() + dx, pos.getY() + dy, pos.getZ() + dz);
                     if (lvl.isLoaded(q) && lvl.getBlockState(q).isSolidRender(lvl, q)) obst++;
                 }
-        lugar = f * Math.max(0.2, 1 - obst * 0.05);
-        lugarHasta = ahora + 600;
-        return lugar;
+        return biomaEn(lvl, pos) * Math.max(0.2, 1 - obst * 0.05);
     }
 
     public int obstaculos(ServerLevel lvl) {
@@ -201,7 +230,11 @@ public class EnergiaBlockEntity extends BlockEntity {
     }
 
     public double bioma(ServerLevel lvl) {
-        var b = lvl.getBiome(worldPosition);
+        return biomaEn(lvl, worldPosition);
+    }
+
+    public static double biomaEn(ServerLevel lvl, BlockPos pos) {
+        var b = lvl.getBiome(pos);
         if (b.is(net.minecraftforge.common.Tags.Biomes.IS_PLAINS) || b.is(net.minecraft.tags.BiomeTags.IS_BEACH)
                 || b.is(net.minecraft.tags.BiomeTags.IS_MOUNTAIN) || b.is(net.minecraftforge.common.Tags.Biomes.IS_DESERT)) return 1.3;
         if (b.is(net.minecraft.tags.BiomeTags.IS_FOREST) || b.is(net.minecraft.tags.BiomeTags.IS_JUNGLE)
@@ -214,13 +247,20 @@ public class EnergiaBlockEntity extends BlockEntity {
         return carga + fraccion;
     }
 
-    /** 5.15.0: saca hasta u de la batería; devuelve lo sacado. */
+    /** 5.15.1: lo que se puede sacar (con regulador de carga queda 10 % de reserva para no dañarla). */
+    public double disponible() {
+        if (!tiene(MejoraEnergia.REGULADOR)) return total();
+        return Math.max(0, total() - capacidad() * ajustes().energia_regulador_reserva);
+    }
+
+    /** 5.15.0: saca hasta u de la batería; devuelve lo sacado. 5.15.1: sin regulador, vaciarla del todo la gasta. */
     public double sacar(double u) {
-        double q = Math.min(u, total());
+        double q = Math.min(u, disponible());
         if (q <= 0) return 0;
         double t = total() - q;
         carga = (int) Math.floor(t);
         fraccion = t - carga;
+        if (t < 0.5 && !tiene(MejoraEnergia.REGULADOR) && desgaste < 100 && level != null && level.random.nextInt(20) == 0) desgaste++;
         setChanged();
         return q;
     }
@@ -260,22 +300,11 @@ public class EnergiaBlockEntity extends BlockEntity {
      * y sopla más fuerte en lo alto (y=64 → ×0.6, y=128 o más → ×1.2).
      */
     public static double viento(ServerLevel lvl, BlockPos pos) {
-        double t = lvl.getGameTime() / 1200.0; // un punto nuevo cada minuto
-        long i = (long) Math.floor(t);
-        double f = t - i;
-        double a = azar(lvl.getSeed(), i), b = azar(lvl.getSeed(), i + 1);
-        double s = f * f * (3 - 2 * f);
-        double v = a + (b - a) * s;
-        double alto = Mth.clamp(0.6 + (pos.getY() - 64) / 64.0 * 0.6, 0.4, 1.2);
-        return Mth.clamp(v * alto, 0, 1);
+        return Viento.ahora(lvl, pos);   // 5.15.1: el cálculo vive en Viento (lo comparte el anemómetro)
     }
 
-    private static double azar(long seed, long i) {
-        long h = seed ^ (i * 0x9E3779B97F4A7C15L);
-        h ^= h >>> 33;
-        h *= 0xff51afd7ed558ccdL;
-        h ^= h >>> 33;
-        return (h >>> 11) / (double) (1L << 53);
+    private static com.imcraft.profesiones.config.KitConfig.Ajustes ajustes() {
+        return com.imcraft.profesiones.config.KitConfig.settings();
     }
 
     private void avisarCerca(ServerLevel lvl, String msg) {
@@ -300,15 +329,20 @@ public class EnergiaBlockEntity extends BlockEntity {
         if (tipo() == EnergiaTipo.PANEL_SOLAR && level instanceof ServerLevel sl0)
             s.append(String.format(java.util.Locale.ROOT, ". Sol: %.0f %%. Polvo: %.0f %%", sol(sl0, worldPosition) * 100, polvo));
         if (tipo() == EnergiaTipo.MOLINO_VIENTO && level instanceof ServerLevel sl)
-            s.append(". Viento: ").append(sl.isThundering() ? "tormenta" : Math.round(viento(sl, worldPosition) * 100) + " %");
-        return s.append(". Desgaste: ").append(desgaste).append(" %.").toString();
+            s.append(". Viento: ").append(sl.isThundering() ? (tiene(MejoraEnergia.FRENO) ? "tormenta (frenado)" : "tormenta")
+                    : Math.round(viento(sl, worldPosition) * 100) + " %");
+        s.append(". Desgaste: ").append(desgaste).append(" %");
+        StringBuilder m = new StringBuilder();
+        for (MejoraEnergia x : MejoraEnergia.values()) if (x.tipo == tipo() && tiene(x)) m.append(m.length() > 0 ? ", " : "").append(x.nombre.toLowerCase());
+        if (m.length() > 0) s.append(". Con ").append(m);
+        return s.append('.').toString();
     }
 
     /** El molino mide ~8 bloques de alto y las aspas salen ~1 bloque a los lados: caja grande para que no desaparezca. */
     @Override
     public AABB getRenderBoundingBox() {
         if (tipo() == EnergiaTipo.MOLINO_VIENTO) return new AABB(worldPosition).inflate(1.5, 0, 1.5).expandTowards(0, 8, 0);
-        return super.getRenderBoundingBox();
+        return new AABB(worldPosition).inflate(1, 0, 1).expandTowards(0, 2, 0);   // 5.15.1: mejoras y modelos de 2 bloques
     }
 
     @Override
@@ -325,6 +359,20 @@ public class EnergiaBlockEntity extends BlockEntity {
         t.putInt("desgaste", desgaste);
         if (polvo > 0) t.putDouble("polvo", polvo);
         if (fraccion > 0) t.putDouble("frac", fraccion);
+        if (mejoras != 0) t.putInt("mejoras", mejoras);
+    }
+
+    /** 5.15.1: al cliente solo le hacen falta las mejoras (para dibujarlas). */
+    @Override
+    public CompoundTag getUpdateTag() {
+        CompoundTag t = super.getUpdateTag();
+        t.putInt("mejoras", mejoras);
+        return t;
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
     }
 
     @Override
@@ -334,5 +382,6 @@ public class EnergiaBlockEntity extends BlockEntity {
         desgaste = t.getInt("desgaste");
         polvo = t.getDouble("polvo");
         fraccion = t.getDouble("frac");
+        mejoras = t.getInt("mejoras");
     }
 }

@@ -5,6 +5,7 @@ import com.imcraft.profesiones.block.ModBlocks;
 import com.imcraft.profesiones.block.energia.EnergiaBlock;
 import com.imcraft.profesiones.block.energia.EnergiaBlockEntity;
 import com.imcraft.profesiones.block.energia.EnergiaTipo;
+import com.imcraft.profesiones.block.energia.MejoraEnergia;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.minecraft.client.Minecraft;
@@ -46,10 +47,22 @@ public class MolinoRenderer implements BlockEntityRenderer<EnergiaBlockEntity> {
         return new ResourceLocation(ImcraftProfesiones.MODID, "block/energia/molino_viento_" + nv + "_" + parte);
     }
 
+    /** 5.15.1: modelos de las mejoras puestas (tools/energia3d.py mejoras). */
+    private static ResourceLocation mej(String n) {
+        return new ResourceLocation(ImcraftProfesiones.MODID, "block/energia/mejora/" + n);
+    }
+
+    /** Dónde va el sensor del seguidor (px del modelo, centro de su base) en el básico y el mejorado (energia3d.SENSOR). */
+    private static final float[][] SENSOR = {{5.0F, 5.6F, 14.6F}, {4.5F, 8.6F, 8.25F}};
+
     @Override
     public void render(EnergiaBlockEntity be, float pt, PoseStack ps, MultiBufferSource buf, int luz, int overlay) {
         BlockState st = be.getBlockState();
-        if (!(st.getBlock() instanceof EnergiaBlock b) || b.tipo != EnergiaTipo.MOLINO_VIENTO || be.getLevel() == null) return;
+        if (!(st.getBlock() instanceof EnergiaBlock b) || be.getLevel() == null) return;
+        if (b.tipo != EnergiaTipo.MOLINO_VIENTO) {
+            if (be.mejoras != 0) mejoras(be, b.tipo, st, pt, ps, buf, luz);
+            return;
+        }
         int m = st.getValue(EnergiaBlock.MEJORADO) ? 1 : 0;
         String nv = m == 1 ? "m" : "b";
         var mm = Minecraft.getInstance().getModelManager();
@@ -76,15 +89,82 @@ public class MolinoRenderer implements BlockEntityRenderer<EnergiaBlockEntity> {
         ps.pushPose();
         ps.translate(0, sube, 0);
         float z = EJE_Z[m] / 16F;
+        int l = LevelRenderer.getLightColor(be.getLevel(), pos.above((int) Math.floor(sube + 0.5)));
+        boolean freno = be.tiene(MejoraEnergia.FRENO);
+        if (freno) modelo(ps, buf, r, st, mm.getModel(mej("freno_pinza")), l);   // 5.15.1: la pinza no gira
         ps.translate(0.5, 0.5, z);
         ps.mulPose(Axis.ZP.rotationDegrees(be.anguloAspas));
         ps.translate(-0.5, -0.5, -z);
-        int l = LevelRenderer.getLightColor(be.getLevel(), pos.above((int) Math.floor(sube + 0.5)));
-        r.renderModel(ps.last(), buf.getBuffer(RenderType.cutout()), st, mm.getModel(rl(nv, "aspas")), 1, 1, 1, l,
+        ResourceLocation aspas = be.tiene(MejoraEnergia.ASPAS) ? mej("aspas_fibra_" + nv) : rl(nv, "aspas");   // 5.15.1
+        r.renderModel(ps.last(), buf.getBuffer(RenderType.cutout()), st, mm.getModel(aspas), 1, 1, 1, l,
                 OverlayTexture.NO_OVERLAY, ModelData.EMPTY, RenderType.cutout());
+        if (freno) modelo(ps, buf, r, st, mm.getModel(mej("freno_disco")), l);
         ps.popPose();
 
         ps.popPose();
+    }
+
+    /** 5.15.1: seguidor solar (con su sensor que sigue al sol), volante de inercia y regulador de carga. */
+    private static void mejoras(EnergiaBlockEntity be, EnergiaTipo tipo, BlockState st, float pt, PoseStack ps, MultiBufferSource buf, int luz) {
+        var mm = Minecraft.getInstance().getModelManager();
+        ModelBlockRenderer r = Minecraft.getInstance().getBlockRenderer().getModelRenderer();
+        int m = st.getValue(EnergiaBlock.MEJORADO) ? 1 : 0;
+        String nv = m == 1 ? "m" : "b";
+        int rot = (int) st.getValue(EnergiaBlock.FACING).toYRot() + 180;
+        ps.pushPose();
+        ps.translate(0.5, 0, 0.5);
+        ps.mulPose(Axis.YP.rotationDegrees(-rot));
+        ps.translate(-0.5, 0, -0.5);
+        switch (tipo) {
+            case PANEL_SOLAR -> {
+                if (be.tiene(MejoraEnergia.SEGUIDOR)) {
+                    modelo(ps, buf, r, st, mm.getModel(mej("seguidor_" + nv)), luz);
+                    // el sensor apunta al sol: este al amanecer, sur a mediodía, oeste al ponerse; de noche espera al este
+                    long t = Math.floorMod(be.getLevel().getDayTime(), 24000L);
+                    float f = t < 12000 ? (t + pt) / 12000F : 0F;
+                    float yaw = 90F - 180F * f;
+                    float[] s = SENSOR[m];
+                    ps.pushPose();
+                    ps.translate((s[0] - 8) / 16F, s[1] / 16F, (s[2] - 8) / 16F);
+                    ps.translate(0.5, 0, 0.5);
+                    ps.mulPose(Axis.YP.rotationDegrees(yaw + rot));
+                    ps.translate(-0.5, 0, -0.5);
+                    modelo(ps, buf, r, st, mm.getModel(mej("seguidor_sensor")), luz);
+                    ps.popPose();
+                }
+            }
+            case GENERADOR_PEDAL -> {
+                if (be.tiene(MejoraEnergia.VOLANTE)) {
+                    long t = be.getLevel().getGameTime();
+                    if (st.getValue(EnergiaBlock.ACTIVO)) be.anguloVolante += (t - be.ultimoTickVolante + pt - be.ultimoPtVolante) * 14F;
+                    be.ultimoTickVolante = t;
+                    be.ultimoPtVolante = pt;
+                    be.anguloVolante %= 360F;
+                    ps.pushPose();
+                    ps.translate(16 / 16F, -1 / 16F, 0);   // centro del volante en (24, 7) px
+                    ps.translate(0.5, 0.5, 0);
+                    ps.mulPose(Axis.ZP.rotationDegrees(-be.anguloVolante));
+                    ps.translate(-0.5, -0.5, 0);
+                    modelo(ps, buf, r, st, mm.getModel(mej("volante")), luz);
+                    ps.popPose();
+                }
+            }
+            case BANCO_BATERIAS -> {
+                if (be.tiene(MejoraEnergia.REGULADOR)) {
+                    ps.pushPose();
+                    ps.translate(m == 1 ? 0 : 1 / 16F, 0, 0);   // pegado al costado oeste (x=1 en el básico, x=0 en el mejorado)
+                    modelo(ps, buf, r, st, mm.getModel(mej("regulador")), luz);
+                    ps.popPose();
+                }
+            }
+            default -> {}
+        }
+        ps.popPose();
+    }
+
+    static void modelo(PoseStack ps, MultiBufferSource buf, ModelBlockRenderer r, BlockState st, BakedModel mod, int luz) {
+        r.renderModel(ps.last(), buf.getBuffer(RenderType.cutout()), st, mod, 1, 1, 1, luz, OverlayTexture.NO_OVERLAY,
+                ModelData.EMPTY, RenderType.cutout());
     }
 
     private static void pieza(PoseStack ps, MultiBufferSource buf, ModelBlockRenderer r, BlockState st, BakedModel mod, int arriba,
@@ -114,12 +194,17 @@ public class MolinoRenderer implements BlockEntityRenderer<EnergiaBlockEntity> {
         @SubscribeEvent
         public static void onRenderers(EntityRenderersEvent.RegisterRenderers event) {
             event.registerBlockEntityRenderer(ModBlocks.ENERGIA_BE.get(), MolinoRenderer::new);
+            event.registerBlockEntityRenderer(ModBlocks.ANEMOMETRO_BE.get(), AnemometroRenderer::new);   // 5.15.1
         }
 
         @SubscribeEvent
         public static void onModels(ModelEvent.RegisterAdditional event) {
             for (String nv : new String[]{"b", "m"})
                 for (String parte : new String[]{"s1", "s2", "aspas"}) event.register(rl(nv, parte));
+            // 5.15.1: mejoras y cabeza del anemómetro
+            for (String n : new String[]{"seguidor_b", "seguidor_m", "seguidor_sensor", "aspas_fibra_b", "aspas_fibra_m", "freno_disco",
+                    "freno_pinza", "volante", "regulador"}) event.register(mej(n));
+            event.register(AnemometroRenderer.CAZOLETAS);
         }
 
         @SubscribeEvent

@@ -598,5 +598,12 @@
  "item.imcraftprof.rata": "Rata",
  "item.imcraftprof.camara_fria": "Equipo de cámara fría",
  "item.imcraftprof.equipo_congelador": "Equipo de congelador",
- "item.imcraftprof.multimetro": "Multímetro"
+ "item.imcraftprof.multimetro": "Multímetro",
+ "item.imcraftprof.anemometro": "Anemómetro de poste",
+ "item.imcraftprof.anemometro_mano": "Anemómetro de mano",
+ "item.imcraftprof.seguidor_solar": "Seguidor solar",
+ "item.imcraftprof.aspas_fibra": "Aspas de fibra de vidrio",
+ "item.imcraftprof.freno_tormenta": "Freno de tormenta",
+ "item.imcraftprof.volante_inercia": "Volante de inercia",
+ "block.imcraftprof.anemometro": "Anemómetro de poste"
 }

@@ -598,5 +598,12 @@
  "item.imcraftprof.rata": "Rat",
  "item.imcraftprof.camara_fria": "Cold room unit",
  "item.imcraftprof.equipo_congelador": "Freezer unit",
- "item.imcraftprof.multimetro": "Multimeter"
+ "item.imcraftprof.multimetro": "Multimeter",
+ "item.imcraftprof.anemometro": "Pole anemometer",
+ "item.imcraftprof.anemometro_mano": "Handheld anemometer",
+ "item.imcraftprof.seguidor_solar": "Solar tracker",
+ "item.imcraftprof.aspas_fibra": "Fiberglass blades",
+ "item.imcraftprof.freno_tormenta": "Storm brake",
+ "item.imcraftprof.volante_inercia": "Flywheel",
+ "block.imcraftprof.anemometro": "Pole anemometer"
 }

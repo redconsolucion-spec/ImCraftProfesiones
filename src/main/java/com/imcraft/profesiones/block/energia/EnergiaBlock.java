@@ -117,10 +117,14 @@ public class EnergiaBlock extends BaseEntityBlock {
         boolean alambre = mano.is(ModItems.ALAMBRE_COBRE.get());
         String kit = kitDe(mano);
         boolean trapo = tipo == EnergiaTipo.PANEL_SOLAR && mano.is(ModItems.TRAPO.get());   // 5.15.0: limpiar el polvo
-        if (!mano.isEmpty() && !alambre && kit == null && !trapo) return InteractionResult.PASS;
+        MejoraEnergia mejora = MejoraEnergia.de(mano);   // 5.15.1
+        boolean llave = p.isShiftKeyDown() && esLlave(mano);
+        if (!mano.isEmpty() && !alambre && kit == null && !trapo && mejora == null && !llave) return InteractionResult.PASS;
         if (lvl.isClientSide) return InteractionResult.SUCCESS;
         if (!(lvl.getBlockEntity(pos) instanceof EnergiaBlockEntity be) || !(p instanceof ServerPlayer sp)) return InteractionResult.CONSUME;
-        if (trapo) {
+        if (llave) quitarMejora(sp, be);
+        else if (mejora != null) ponerMejora(sp, be, mano, mejora);
+        else if (trapo) {
             if (be.polvo < 1) msg(sp, "Ya está limpio.", ChatFormatting.GRAY);
             else {
                 be.polvo = 0;
@@ -179,6 +183,57 @@ public class EnergiaBlock extends BaseEntityBlock {
         p.serverLevel().setBlock(be.getBlockPos(), st.setValue(MEJORADO, true), 3);
         p.serverLevel().playSound(null, be.getBlockPos(), SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 1F, 1F);
         msg(p, "Instalaste el kit: " + tipo.nombre + " mejorado.", ChatFormatting.GREEN);
+    }
+
+    /** 5.15.1: pone una mejora visible. Intento de su tema: si falla, se gasta el aparato (+10 %) y la pieza no se pierde. */
+    private void ponerMejora(ServerPlayer p, EnergiaBlockEntity be, ItemStack mano, MejoraEnergia m) {
+        if (m.tipo != tipo) {
+            msg(p, m.nombre + " no es para " + tipo.nombre.toLowerCase() + ".", ChatFormatting.GOLD);
+            return;
+        }
+        if (be.tiene(m)) {
+            msg(p, "Ya tiene " + m.nombre.toLowerCase() + ".", ChatFormatting.GRAY);
+            return;
+        }
+        if (Conocimiento.intento(p, m.habilidad, -1)) {
+            if (m.habilidad.equals("electronica")) EnergiaBlockEntity.toque(p, be.getBlockPos());
+            else p.hurt(p.serverLevel().damageSources().generic(), 2F);
+            be.desgaste = Math.min(100, be.desgaste + 10);
+            be.setChanged();
+            msg(p, "No quedó bien puesta" + (m.habilidad.equals("electronica") ? " y te dio toque" : " y te machucaste") + " (desgaste "
+                    + be.desgaste + " %). Inténtalo otra vez.", ChatFormatting.RED);
+            return;
+        }
+        if (!p.getAbilities().instabuild) mano.shrink(1);
+        be.ponerMejora(m, true);
+        p.serverLevel().playSound(null, be.getBlockPos(), SoundEvents.SMITHING_TABLE_USE, SoundSource.BLOCKS, 1F, 1.1F);
+        msg(p, "Pusiste " + m.nombre.toLowerCase() + ": " + m.efecto + ".", ChatFormatting.GREEN);
+    }
+
+    /** 5.15.1: Shift + llave quita la última mejora puesta y te la devuelve. */
+    private void quitarMejora(ServerPlayer p, EnergiaBlockEntity be) {
+        MejoraEnergia[] ms = MejoraEnergia.values();
+        for (int i = ms.length - 1; i >= 0; i--) {
+            MejoraEnergia m = ms[i];
+            if (m.tipo != tipo || !be.tiene(m)) continue;
+            be.ponerMejora(m, false);
+            var it = ForgeRegistries.ITEMS.getValue(new ResourceLocation("imcraftprof", m.item));
+            if (it != null) {
+                ItemStack st = new ItemStack(it);
+                if (!p.getInventory().add(st)) p.drop(st, false);
+            }
+            p.serverLevel().playSound(null, be.getBlockPos(), SoundEvents.IRON_TRAPDOOR_OPEN, SoundSource.BLOCKS, 0.8F, 1.2F);
+            msg(p, "Quitaste " + m.nombre.toLowerCase() + ".", ChatFormatting.YELLOW);
+            return;
+        }
+        msg(p, "No tiene mejoras que quitar.", ChatFormatting.GRAY);
+    }
+
+    /** Llaves que sirven (las del desguace): de Vehicle Restored, de Refurbished o la propia. */
+    static boolean esLlave(ItemStack st) {
+        if (st.isEmpty()) return false;
+        ResourceLocation rl = ForgeRegistries.ITEMS.getKey(st.getItem());
+        return rl != null && (rl.getPath().equals("wrench") || rl.toString().equals("imcraftprof:llave"));
     }
 
     @Nullable

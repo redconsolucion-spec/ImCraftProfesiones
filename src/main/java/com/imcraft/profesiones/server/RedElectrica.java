@@ -235,8 +235,8 @@ public final class RedElectrica {
             }
             if (falta > 1e-9) {
                 List<EnergiaBlockEntity> bs = new ArrayList<>();
-                for (EnergiaBlockEntity b : bat) if (b.total() > 0 && b.getBlockPos().distSqr(pos) <= r2) bs.add(b);
-                bs.sort((x, y) -> Double.compare(y.total(), x.total()));
+                for (EnergiaBlockEntity b : bat) if (b.disponible() > 1e-9 && b.getBlockPos().distSqr(pos) <= r2) bs.add(b);
+                bs.sort((x, y) -> Double.compare(y.disponible(), x.disponible()));
                 for (EnergiaBlockEntity b : bs) {
                     if (falta <= 1e-9) break;
                     falta -= b.sacar(falta);

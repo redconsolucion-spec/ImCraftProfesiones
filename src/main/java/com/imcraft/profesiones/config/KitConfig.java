@@ -513,6 +513,12 @@ public final class KitConfig {
         public int energia_inversor = 15;
         public int energia_soldadora_auto = 30;
         public int energia_mesa = 20;
+        /** 5.15.1: mejoras de los generadores: seguidor solar (+25 %), aspas de fibra (+20 %), volante de inercia (+20 % pedaleando)
+         *  y la reserva que guarda el regulador de carga (parte de la capacidad que no se saca). */
+        public double energia_seguidor = 0.25;
+        public double energia_aspas = 0.20;
+        public double energia_volante = 0.20;
+        public double energia_regulador_reserva = 0.10;
         /** Consumo de los muebles de otros mods: "expresión del id del bloque=u/s" (la primera que coincide gana). */
         public List<String> energia_consumos = new ArrayList<>(List.of(
                 ".*(freezer|congelador).*=1.5", ".*(fridge|refri|nevera|refrigerator).*=1",
@@ -552,7 +558,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 34;
+    public static final int AJUSTES_VERSION = 35;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -705,6 +711,15 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 35 && d.mesas_recetas != null) {
+            // 5.15.1: anemómetro y mejoras de los generadores
+            for (var e : java.util.Map.of(
+                    "banco_electronica", List.of("imcraftprof:anemometro", "imcraftprof:anemometro_mano", "imcraftprof:seguidor_solar"),
+                    "taller_mecanico", List.of("imcraftprof:freno_tormenta", "imcraftprof:volante_inercia", "imcraftprof:aspas_fibra")).entrySet()) {
+                List<String> l = d.mesas_recetas.computeIfAbsent(e.getKey(), k -> new ArrayList<>());
+                for (String x : e.getValue()) if (!l.contains(x)) l.add(0, x);
+            }
         }
         if (v < 34 && d.mesas_recetas != null) {
             // 5.15.0: multímetro

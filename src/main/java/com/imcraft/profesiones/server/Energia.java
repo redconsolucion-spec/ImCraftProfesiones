@@ -39,7 +39,7 @@ public final class Energia {
     /** Unidades a la mano ahora: sobrante de las fuentes + generadores + baterías. */
     public static double libre(ServerLevel level, BlockPos pos) {
         double t = RedElectrica.generadoresLibre(level, pos);
-        for (EnergiaBlockEntity b : cerca(level, pos)) t += b.tipo() == EnergiaTipo.BANCO_BATERIAS ? b.total() : b.sobrante;
+        for (EnergiaBlockEntity b : cerca(level, pos)) t += b.tipo() == EnergiaTipo.BANCO_BATERIAS ? b.disponible() : b.sobrante;
         return t;
     }
 
@@ -60,7 +60,7 @@ public final class Energia {
         List<EnergiaBlockEntity> bs = new ArrayList<>();
         for (EnergiaBlockEntity b : cerca(level, pos)) {
             if (b.tipo() == EnergiaTipo.BANCO_BATERIAS) {
-                if (b.total() > 0) bs.add(b);
+                if (b.disponible() > 1e-9) bs.add(b);
                 continue;
             }
             double q = Math.min(falta, b.sobrante);
@@ -70,7 +70,7 @@ public final class Energia {
         if (falta > 1e-9) falta = RedElectrica.deGeneradores(level,
                 RedElectrica.generadoresCerca(level, pos, com.imcraft.profesiones.config.KitConfig.settings().corte_radio_generador), falta,
                 com.imcraft.profesiones.config.KitConfig.settings());
-        bs.sort((a, b) -> Double.compare(b.total(), a.total()));
+        bs.sort((a, b) -> Double.compare(b.disponible(), a.disponible()));
         for (EnergiaBlockEntity b : bs) {
             if (falta <= 1e-9) break;
             falta -= b.sacar(falta);

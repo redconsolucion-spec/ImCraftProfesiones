@@ -1,0 +1,34 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "tubo",
+   "metal": "hierro",
+   "count": 2
+  },
+  {
+   "pieza": "placa",
+   "metal": "hierro",
+   "count": 1
+  },
+  {
+   "item": "minecraft:bowl",
+   "count": 4
+  },
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 2
+  },
+  {
+   "item": "minecraft:redstone",
+   "count": 2
+  },
+  {
+   "item": "minecraft:comparator",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:anemometro"
+ }
+}

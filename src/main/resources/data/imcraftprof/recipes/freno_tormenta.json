@@ -1,0 +1,25 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "metal": "acero",
+   "count": 2
+  },
+  {
+   "item": "minecraft:piston",
+   "count": 1
+  },
+  {
+   "item": "minecraft:red_dye",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:freno_tormenta"
+ }
+}
