@@ -392,8 +392,17 @@ public class GeneradorBlockEntity extends BlockEntity {
 
     /** Refacciones (mecánico) o alambre de cobre (eléctrico): +25 % a la pieza más gastada de su tipo. */
     public String reparar(ServerPlayer p, ItemStack mano, boolean electrico) {
+        return reparar(p, mano, electrico, null);
+    }
+
+    /** {@code solo}: repara esa casilla (desde la ventana); null = la más gastada. */
+    public String reparar(ServerPlayer p, ItemStack mano, boolean electrico, @Nullable Casilla solo) {
+        if (solo != null && (nivel(solo) == 0 || solo == Casilla.DEPOSITO)) return solo.nombre + ": no hay nada que reparar.";
+        if (solo != null && solo.tema.equals("electronica") != electrico)
+            return solo.nombre + " se repara con " + (electrico ? "refacciones" : "alambre de cobre") + ".";
         Casilla peor = null;
         for (Casilla c : Casilla.values()) {
+            if (solo != null && c != solo) continue;
             if (nivel(c) == 0 || c == Casilla.DEPOSITO || c.tema.equals("electronica") != electrico) continue;
             if (vida[c.ordinal()] >= 100) continue;
             if (peor == null || vida[c.ordinal()] < vida[peor.ordinal()]) peor = c;

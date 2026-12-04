@@ -338,6 +338,10 @@ public final class ModBlocks {
             BLOCK_ENTITIES.register("generador", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.generador.GeneradorBlockEntity::new,
                     GENERADOR.get()).build(null));
 
+    public static final RegistryObject<net.minecraft.world.inventory.MenuType<com.imcraft.profesiones.block.generador.GeneradorMenu>> GENERADOR_MENU =
+            MENUS.register("generador", () -> net.minecraftforge.common.extensions.IForgeMenuType.create(
+                    com.imcraft.profesiones.block.generador.GeneradorMenu::client));
+
     static {
         ENERGIA_ITEMS.add(ModItems.ITEMS.register("generador", () -> new BlockItem(GENERADOR.get(), new Item.Properties().stacksTo(1)) {
             @Override

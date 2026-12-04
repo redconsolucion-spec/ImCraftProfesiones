@@ -42,7 +42,7 @@ import org.jetbrains.annotations.Nullable;
 
 /**
  * Generador armado (5.15.2): ocupa 2 bloques como una cama. FACING = hacia dónde ve el frente; la cola va a la izquierda
- * de quien lo mira de frente (x+ del modelo). El bastidor (cola=false) guarda todo. Clic con mano vacía: arrancar/apagar;
+ * de quien lo mira de frente (x+ del modelo). El bastidor (cola=false) guarda todo. Clic con mano vacía: su ventana (5.15.2b);
  * Shift + mano vacía: estado (y restablece el disyuntor); pieza: ponerla; Shift + llave: quitar la última; refacciones o
  * alambre de cobre: reparar; bidón de gasolina o garrafa de diésel: llenar (Shift con el bidón o la garrafa vacía: sacar).
  */
@@ -157,21 +157,13 @@ public class GeneradorBlock extends BaseEntityBlock {
                 for (String s : be.estado()) sp.sendSystemMessage(Component.literal(s).withStyle(ChatFormatting.GRAY));
                 return InteractionResult.CONSUME;
             }
-            if (be.encendido) {
-                be.apagar(sl, null);
-                r = "Apagaste el generador (paro).";
-            } else {
-                r = be.arrancar(sl, sp);
-                if (r == null) r = "¡Arrancó!";
-            }
+            GeneradorMenu.abrir(sp, be);   // 5.15.2b: la ventana (arrancar, paro, casillas)
+            return InteractionResult.CONSUME;
         } else if (p.isShiftKeyDown() && esLlave(mano)) r = be.quitarUltima(sp);
         else if (be.destino(mano) != null) r = be.poner(sp, mano);
         else if (mano.is(ModItems.ALAMBRE_COBRE.get())) r = be.reparar(sp, mano, true);
         else if (id(mano).equals("imcraftprof:refacciones")) r = be.reparar(sp, mano, false);
-        else if (id(mano).equals("imcraftprof:garrafa_diesel")) r = diesel(sp, be, hand, mano);
-        else if (id(mano).equals("imcraftprof:garrafa") && p.isShiftKeyDown()) r = sacarDiesel(sp, be, hand, mano);
-        else if (mano.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent()) r = gasolina(sp, be, hand, mano);
-        else return InteractionResult.PASS;
+        else if ((r = combustible(sp, be, mano, s -> p.setItemInHand(hand, s), p.isShiftKeyDown())) == null) return InteractionResult.PASS;
         if (r != null) msg(sp, r, ChatFormatting.YELLOW);
         return InteractionResult.CONSUME;
     }
@@ -185,18 +177,27 @@ public class GeneradorBlock extends BaseEntityBlock {
         return rl != null && (rl.getPath().equals("wrench") || rl.toString().equals("imcraftprof:llave"));
     }
 
+    /** Combustible con lo que traigas (mano o cursor): null si no es combustible. */
+    @Nullable
+    public static String combustible(ServerPlayer p, GeneradorBlockEntity be, ItemStack st, java.util.function.Consumer<ItemStack> poner, boolean shift) {
+        if (id(st).equals("imcraftprof:garrafa_diesel")) return diesel(p, be, st);
+        if (id(st).equals("imcraftprof:garrafa")) return shift ? sacarDiesel(p, be, st) : "La garrafa está vacía (Shift = sacar 10 L de diésel del tanque).";
+        if (st.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).isPresent()) return gasolina(p, be, st, poner, shift);
+        return null;
+    }
+
     /** Bidón de Vehicle Restored (fuelium): lo vacía en el tanque; con Shift, saca gasolina del tanque al bidón. */
-    private static String gasolina(ServerPlayer p, GeneradorBlockEntity be, InteractionHand hand, ItemStack mano) {
+    private static String gasolina(ServerPlayer p, GeneradorBlockEntity be, ItemStack mano, java.util.function.Consumer<ItemStack> poner, boolean shift) {
         var fluido = ForgeRegistries.FLUIDS.getValue(FUELIUM);
         var h = mano.getCapability(ForgeCapabilities.FLUID_HANDLER_ITEM).resolve().orElse(null);
         if (fluido == null || h == null || mano.getCount() != 1) return "Eso no sirve de combustible.";
-        if (p.isShiftKeyDown()) {
+        if (shift) {
             if (!"gasolina".equals(be.tipoComb) || be.combustible < 1) return "El tanque no tiene gasolina.";
             int cabe = h.fill(new FluidStack(fluido, (int) be.combustible), IFluidHandler.FluidAction.SIMULATE);
             if (cabe <= 0) return "El bidón está lleno.";
             int q = be.sacar(cabe);
             h.fill(new FluidStack(fluido, q), IFluidHandler.FluidAction.EXECUTE);
-            p.setItemInHand(hand, h.getContainer());
+            poner.accept(h.getContainer());
             be.sync();
             return "Sacaste " + q / 1000.0 + " L de gasolina.";
         }
@@ -206,14 +207,14 @@ public class GeneradorBlock extends BaseEntityBlock {
         int q = be.meter("gasolina", hay.getAmount(), err);
         if (q < 0) return err[0];
         h.drain(new FluidStack(fluido, q), IFluidHandler.FluidAction.EXECUTE);
-        p.setItemInHand(hand, h.getContainer());
+        poner.accept(h.getContainer());
         p.serverLevel().playSound(null, be.getBlockPos(), SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 0.8F, 1F);
         be.sync();
         return String.format(java.util.Locale.ROOT, "Le echaste %.1f L de gasolina (%.1f / %d L).", q / 1000.0, be.combustible / 1000, be.capacidad() / 1000);
     }
 
     /** Garrafa de diésel (10 L): se vacía completa en el tanque y queda la garrafa. */
-    private static String diesel(ServerPlayer p, GeneradorBlockEntity be, InteractionHand hand, ItemStack mano) {
+    private static String diesel(ServerPlayer p, GeneradorBlockEntity be, ItemStack mano) {
         if (be.capacidad() - be.combustible < 10000) return "No caben 10 L en el tanque.";
         String[] err = {""};
         if (be.meter("diesel", 10000, err) < 0) return err[0];
@@ -227,7 +228,7 @@ public class GeneradorBlock extends BaseEntityBlock {
     }
 
     /** Shift + garrafa vacía: saca 10 L de diésel del tanque. */
-    private static String sacarDiesel(ServerPlayer p, GeneradorBlockEntity be, InteractionHand hand, ItemStack mano) {
+    private static String sacarDiesel(ServerPlayer p, GeneradorBlockEntity be, ItemStack mano) {
         if (!"diesel".equals(be.tipoComb) || be.combustible < 10000) return "El tanque no tiene 10 L de diésel.";
         be.sacar(10000);
         mano.shrink(1);

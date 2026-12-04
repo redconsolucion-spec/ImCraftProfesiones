@@ -89,6 +89,17 @@ public final class Network {
                 .decoder(TerminalAccionPacket::new)
                 .consumerMainThread(TerminalAccionPacket::handle)
                 .add();
+        // 5.15.2b: ventana del generador armado
+        CHANNEL.messageBuilder(GeneradorAccionPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(GeneradorAccionPacket::encode)
+                .decoder(GeneradorAccionPacket::new)
+                .consumerMainThread(GeneradorAccionPacket::handle)
+                .add();
+        CHANNEL.messageBuilder(GeneradorInfoPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(GeneradorInfoPacket::encode)
+                .decoder(GeneradorInfoPacket::new)
+                .consumerMainThread(GeneradorInfoPacket::handle)
+                .add();
     }
 
     public static void sendTo(ServerPlayer player, Object msg) {

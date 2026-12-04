@@ -211,6 +211,7 @@ public class MolinoRenderer implements BlockEntityRenderer<EnergiaBlockEntity> {
 
         @SubscribeEvent
         public static void onSetup(FMLClientSetupEvent event) {
+            event.enqueueWork(() -> net.minecraft.client.gui.screens.MenuScreens.register(ModBlocks.GENERADOR_MENU.get(), GeneradorScreen::new));   // 5.15.2b
             event.enqueueWork(() -> {
                 ResourceLocation prop = new ResourceLocation(ImcraftProfesiones.MODID, "mejorado");
                 for (var b : ModBlocks.ENERGIA.values())
