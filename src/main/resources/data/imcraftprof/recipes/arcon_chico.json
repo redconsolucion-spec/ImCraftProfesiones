@@ -1,0 +1,28 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "tag": "minecraft:planks",
+   "count": 12
+  },
+  {
+   "tag": "minecraft:logs",
+   "count": 4
+  },
+  {
+   "item": "imcraftprof:escuadras_hierro",
+   "count": 8
+  },
+  {
+   "item": "imcraftprof:clavos",
+   "count": 32
+  },
+  {
+   "item": "imcraftprof:toma_almacen",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:arcon_chico"
+ }
+}

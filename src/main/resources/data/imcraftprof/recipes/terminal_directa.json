@@ -1,0 +1,38 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "metal": "hierro",
+   "count": 2
+  },
+  {
+   "item": "minecraft:glass_pane",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:contador_rodillos",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:fichero",
+   "count": 1
+  },
+  {
+   "pieza": "varilla",
+   "metal": "hierro",
+   "count": 1
+  },
+  {
+   "item": "minecraft:stick",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:remaches",
+   "count": 4
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:terminal_directa"
+ }
+}

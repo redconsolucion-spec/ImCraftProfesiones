@@ -1,0 +1,33 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "imcraftprof:lamina_acanalada",
+   "count": 4
+  },
+  {
+   "pieza": "placa",
+   "metal": "acero",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:esquinero_fundicion",
+   "count": 8
+  },
+  {
+   "item": "imcraftprof:barra_cierre",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:remaches",
+   "count": 64
+  },
+  {
+   "item": "imcraftprof:toma_almacen",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:contenedor_grande"
+ }
+}

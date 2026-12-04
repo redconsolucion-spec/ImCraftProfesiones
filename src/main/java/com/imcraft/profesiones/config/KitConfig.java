@@ -505,7 +505,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 30;
+    public static final int AJUSTES_VERSION = 31;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -658,6 +658,22 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 31 && d.mesas_recetas != null) {
+            // 5.14.0: almacenamiento (contenedores, terminal y sus piezas)
+            for (var e : java.util.Map.of(
+                    "soldadura", List.of("imcraftprof:marco_varillas", "imcraftprof:barra_cierre", "imcraftprof:gabinete_mediano", "imcraftprof:contenedor_grande"),
+                    "fragua", List.of("imcraftprof:escuadras_hierro", "imcraftprof:lamina_acanalada", "imcraftprof:esquinero_fundicion"),
+                    "banco_electronica", List.of("imcraftprof:bobina_cobre", "imcraftprof:manometro"),
+                    "banco_carpintero", List.of("imcraftprof:arcon_chico"),
+                    "taller_mecanico", List.of("imcraftprof:prensa_compactadora", "imcraftprof:boveda_industrial")).entrySet()) {
+                List<String> l = d.mesas_recetas.computeIfAbsent(e.getKey(), k -> new ArrayList<>());
+                for (String x : e.getValue()) if (!l.contains(x)) l.add(0, x);
+            }
+            if (d.a_mano != null && !d.a_mano.isEmpty() && !d.a_mano.contains("imcraftprof:fichero")) {
+                d.a_mano = new ArrayList<>(d.a_mano);
+                d.a_mano.add("imcraftprof:fichero");
+            }
         }
         if (v < 30 && d.mesas_recetas != null) {
             // 5.13.4: mejoras de mochila en costura

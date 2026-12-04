@@ -10,7 +10,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class Network {
 
-    private static final String PROTOCOL = "12";
+    private static final String PROTOCOL = "13";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(ImcraftProfesiones.MODID, "main"),
@@ -77,6 +77,17 @@ public final class Network {
                 .encoder(MochilaPacket::encode)
                 .decoder(MochilaPacket::new)
                 .consumerMainThread(MochilaPacket::handle)
+                .add();
+        // 5.14.0: terminal de almacenamiento
+        CHANNEL.messageBuilder(TerminalDatosPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(TerminalDatosPacket::encode)
+                .decoder(TerminalDatosPacket::new)
+                .consumerMainThread(TerminalDatosPacket::handle)
+                .add();
+        CHANNEL.messageBuilder(TerminalAccionPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(TerminalAccionPacket::encode)
+                .decoder(TerminalAccionPacket::new)
+                .consumerMainThread(TerminalAccionPacket::handle)
                 .add();
     }
 

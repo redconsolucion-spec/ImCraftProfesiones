@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=south": {
+   "model": "imcraftprof:block/terminal_directa"
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/terminal_directa",
+   "y": 90
+  },
+  "facing=north": {
+   "model": "imcraftprof:block/terminal_directa",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/terminal_directa",
+   "y": 270
+  }
+ }
+}

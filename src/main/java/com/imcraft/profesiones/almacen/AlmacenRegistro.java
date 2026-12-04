@@ -1,0 +1,143 @@
+package com.imcraft.profesiones.almacen;
+
+import com.imcraft.profesiones.block.ModBlocks;
+import com.imcraft.profesiones.item.ModItems;
+import com.imcraft.profesiones.server.SkillData;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraftforge.common.extensions.IForgeMenuType;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Almacenamiento propio (5.14.0): cuatro contenedores sin ventana, la terminal de acceso directo (sin corriente) que se
+ * pega a la toma del frente, y las piezas para armarlos. Diseño en docs/PROPUESTA_ALMACENAMIENTO.md.
+ */
+public final class AlmacenRegistro {
+
+    /** Tamaño: id, nombre, lugares (cada objeto ocupa lo que en un cofre; lo que no se apila cuenta 64), kg vacío. */
+    public enum Tamano {
+        CHICO("arcon_chico", "Arcón de tablones", 20736, 18),
+        MEDIANO("gabinete_mediano", "Gabinete de lámina", 62208, 45),
+        GRANDE("contenedor_grande", "Contenedor de acero", 186624, 90),
+        INDUSTRIAL("boveda_industrial", "Bóveda compactadora", 559872, 160);
+
+        public final String id, nombre;
+        public final long lugares;
+        public final double kg;
+
+        Tamano(String id, String nombre, long lugares, double kg) {
+            this.id = id;
+            this.nombre = nombre;
+            this.lugares = lugares;
+            this.kg = kg;
+        }
+    }
+
+    public static final Map<Tamano, RegistryObject<Block>> BLOQUES = new LinkedHashMap<>();
+    public static final Map<Tamano, RegistryObject<Item>> ITEMS = new LinkedHashMap<>();
+
+    static {
+        for (Tamano t : Tamano.values()) {
+            BlockBehaviour.Properties pr = t == Tamano.CHICO
+                    ? BlockBehaviour.Properties.of().mapColor(MapColor.WOOD).strength(2.5f, 6f).sound(SoundType.WOOD)
+                    : BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(t == Tamano.MEDIANO ? 4f : 6f, 12f)
+                    .sound(SoundType.METAL).requiresCorrectToolForDrops();
+            RegistryObject<Block> b = ModBlocks.BLOCKS.register(t.id, () -> new AlmacenBlock(t, pr));
+            BLOQUES.put(t, b);
+            ITEMS.put(t, ModItems.ITEMS.register(t.id, () -> new AlmacenItem(b.get(), t, new Item.Properties().stacksTo(1))));
+        }
+    }
+
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<AlmacenBlockEntity>> BE = ModBlocks.BLOCK_ENTITIES.register("almacen",
+            () -> BlockEntityType.Builder.of(AlmacenBlockEntity::new, BLOQUES.values().stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
+
+    public static final RegistryObject<Block> TERMINAL = ModBlocks.BLOCKS.register("terminal_directa",
+            () -> new TerminalBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2f, 6f).sound(SoundType.METAL).noOcclusion()));
+    public static final RegistryObject<Item> TERMINAL_ITEM = ModItems.ITEMS.register("terminal_directa",
+            () -> new TerminalBlock.Objeto(TERMINAL.get(), new Item.Properties()));
+
+    public static final RegistryObject<MenuType<TerminalMenu>> MENU = ModBlocks.MENUS.register("terminal_directa",
+            () -> IForgeMenuType.create(TerminalMenu::client));
+
+    /** Piezas para armarlos. */
+    public static final List<String> PIEZAS = List.of("toma_almacen", "escuadras_hierro", "marco_varillas", "lamina_acanalada",
+            "esquinero_fundicion", "barra_cierre", "bobina_cobre", "prensa_compactadora", "manometro", "contador_rodillos", "fichero");
+    public static final Map<String, RegistryObject<Item>> PIEZA = new LinkedHashMap<>();
+
+    static {
+        for (String p : PIEZAS) {
+            int pila = p.equals("prensa_compactadora") || p.equals("marco_varillas") ? 4 : p.equals("escuadras_hierro") ? 64 : 16;
+            PIEZA.put(p, ModItems.ITEMS.register(p, () -> new Item(new Item.Properties().stacksTo(pila))));
+        }
+    }
+
+    /** Lo que pide cada cosa: habilidad -> nivel (además de la mesa, que va en Mesas/mesas_recetas). */
+    public static final Map<String, Map<String, Integer>> REQUISITOS = new LinkedHashMap<>();
+
+    static {
+        REQUISITOS.put("toma_almacen", Map.of("mecanica", 2));
+        REQUISITOS.put("escuadras_hierro", Map.of("herreria", 2));
+        REQUISITOS.put("marco_varillas", Map.of("herreria", 3));
+        REQUISITOS.put("lamina_acanalada", Map.of("herreria", 5));
+        REQUISITOS.put("esquinero_fundicion", Map.of("herreria", 5));
+        REQUISITOS.put("barra_cierre", Map.of("herreria", 4));
+        REQUISITOS.put("bobina_cobre", Map.of("electronica", 3));
+        REQUISITOS.put("prensa_compactadora", Map.of("mecanica", 6));
+        REQUISITOS.put("manometro", Map.of("electronica", 2));
+        REQUISITOS.put("contador_rodillos", Map.of("mecanica", 3));
+        REQUISITOS.put("arcon_chico", Map.of("carpinteria", 3));
+        REQUISITOS.put("gabinete_mediano", orden("herreria", 4, "mecanica", 2));
+        REQUISITOS.put("contenedor_grande", orden("herreria", 6, "mecanica", 4));
+        REQUISITOS.put("boveda_industrial", orden("mecanica", 7, "herreria", 6, "electronica", 4));
+        REQUISITOS.put("terminal_directa", Map.of("mecanica", 3));
+    }
+
+    private static Map<String, Integer> orden(Object... kv) {
+        Map<String, Integer> m = new LinkedHashMap<>();
+        for (int i = 0; i < kv.length; i += 2) m.put((String) kv[i], (Integer) kv[i + 1]);
+        return m;
+    }
+
+    /** Si es de esta familia y te falta nivel: el texto de lo que falta; si no, null. */
+    @Nullable
+    public static String requisito(Player p, ItemStack st) {
+        if (p.getAbilities().instabuild) return null;
+        var key = ForgeRegistries.ITEMS.getKey(st.getItem());
+        if (key == null || !key.getNamespace().equals("imcraftprof")) return null;
+        Map<String, Integer> req = REQUISITOS.get(key.getPath());
+        if (req == null) return null;
+        StringBuilder falta = new StringBuilder();
+        for (var e : req.entrySet()) {
+            int tiene = SkillData.level(p, e.getKey());
+            if (tiene >= e.getValue()) continue;
+            var s = com.imcraft.profesiones.data.Skills.get(e.getKey());
+            if (falta.length() > 0) falta.append(", ");
+            falta.append(s != null ? s.name() : e.getKey()).append(' ').append(e.getValue()).append(" (tienes ").append(tiene).append(')');
+        }
+        return falta.length() == 0 ? null : "necesitas " + falta + ".";
+    }
+
+    public static boolean esDeAqui(ItemStack st) {
+        var key = ForgeRegistries.ITEMS.getKey(st.getItem());
+        return key != null && key.getNamespace().equals("imcraftprof") && REQUISITOS.containsKey(key.getPath());
+    }
+
+    /** Carga la clase (y con ella los registros) desde el constructor del mod. */
+    public static void init() {}
+
+    private AlmacenRegistro() {}
+}

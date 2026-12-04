@@ -1,0 +1,17 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "varilla",
+   "metal": "acero",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:remaches",
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:barra_cierre"
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "varilla",
+   "metal": "hierro",
+   "count": 12
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:marco_varillas"
+ }
+}

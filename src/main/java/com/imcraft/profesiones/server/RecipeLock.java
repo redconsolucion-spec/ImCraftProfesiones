@@ -176,6 +176,8 @@ public final class RecipeLock {
             if (soldar == null && mj == null && SkillData.level(player, "costura") < mi.def.costura())
                 soldar = "necesitas Costura " + mi.def.costura() + " (tienes " + SkillData.level(player, "costura") + ").";
         }
+        if (otraMesa == null && rule == null && impide == null && soldar == null)
+            soldar = com.imcraft.profesiones.almacen.AlmacenRegistro.requisito(player, stack);   // 5.14.0: almacenamiento
         if (otraMesa == null && rule == null && impide == null && soldar == null) {
             // No está bloqueada, pero si no sabes bien el tema, avisa (sin quitar el resultado)
             String aviso = Conocimiento.aviso(player, stack);
@@ -214,7 +216,8 @@ public final class RecipeLock {
             if (soldar != null) {
                 Network.sendTo(player, new LockHintPacket(stack.getHoverName().getString(), soldar,
                         stack.getItem() instanceof com.imcraft.profesiones.item.ChasisItem
-                                || stack.getItem() instanceof com.imcraft.profesiones.mochila.MochilaItem ? "Todavía no: " : "No puedes soldar: "));
+                                || stack.getItem() instanceof com.imcraft.profesiones.mochila.MochilaItem
+                                || com.imcraft.profesiones.almacen.AlmacenRegistro.esDeAqui(stack) ? "Todavía no: " : "No puedes soldar: "));
             } else Network.sendTo(player, otraMesa != null
                     ? new LockHintPacket(nombre, "Se hace en: " + otraMesa.nombre() + ".", "Aquí no se hace: ")
                     : rule != null

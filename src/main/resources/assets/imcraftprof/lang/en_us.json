@@ -569,5 +569,21 @@
  "item.imcraftprof.pilas": "Batteries",
  "key.imcraftprof.rapido": "Backpack: next quick item",
  "key.imcraftprof.portaarma": "Backpack: draw or holster long weapon",
- "key.imcraftprof.linterna": "Backpack: toggle flashlight"
+ "key.imcraftprof.linterna": "Backpack: toggle flashlight",
+ "block.imcraftprof.arcon_chico": "Plank chest (small)",
+ "block.imcraftprof.gabinete_mediano": "Sheet-metal cabinet (medium)",
+ "block.imcraftprof.contenedor_grande": "Steel container (large)",
+ "block.imcraftprof.boveda_industrial": "Compacting vault (industrial)",
+ "block.imcraftprof.terminal_directa": "Direct access terminal",
+ "item.imcraftprof.toma_almacen": "Storage port",
+ "item.imcraftprof.escuadras_hierro": "Iron corner brackets",
+ "item.imcraftprof.marco_varillas": "Rod frame",
+ "item.imcraftprof.lamina_acanalada": "Corrugated sheet",
+ "item.imcraftprof.esquinero_fundicion": "Cast corner block",
+ "item.imcraftprof.barra_cierre": "Locking bar",
+ "item.imcraftprof.bobina_cobre": "Copper coil",
+ "item.imcraftprof.prensa_compactadora": "Compacting press",
+ "item.imcraftprof.manometro": "Pressure gauge",
+ "item.imcraftprof.contador_rodillos": "Drum counter",
+ "item.imcraftprof.fichero": "Card index"
 }

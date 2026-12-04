@@ -24,6 +24,7 @@ public class ImcraftProfesiones {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         com.imcraft.profesiones.block.ModBlocks.init();
         com.imcraft.profesiones.mochila.MochilaRegistro.init();
+        com.imcraft.profesiones.almacen.AlmacenRegistro.init();
         com.imcraft.profesiones.block.ModBlocks.BLOCKS.register(modBus);
         com.imcraft.profesiones.block.ModBlocks.BLOCK_ENTITIES.register(modBus);
         com.imcraft.profesiones.block.ModBlocks.MENUS.register(modBus);
@@ -52,6 +53,9 @@ public class ImcraftProfesiones {
             event.accept(com.imcraft.profesiones.mochila.MochilaRegistro.BOLSA);
             event.accept(com.imcraft.profesiones.mochila.MochilaRegistro.SABANA);
             event.accept(com.imcraft.profesiones.mochila.MochilaRegistro.PILAS);
+            com.imcraft.profesiones.almacen.AlmacenRegistro.ITEMS.values().forEach(event::accept);
+            event.accept(com.imcraft.profesiones.almacen.AlmacenRegistro.TERMINAL_ITEM);
+            com.imcraft.profesiones.almacen.AlmacenRegistro.PIEZA.values().forEach(event::accept);
             event.accept(ModItems.AGUJA);
             for (var pieza : ModItems.PROTECCION.values()) event.accept(pieza);
             for (var it : ModItems.MANTENIMIENTO.values()) event.accept(it);

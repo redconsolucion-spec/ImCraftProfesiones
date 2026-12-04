@@ -1,0 +1,14 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "metal": "acero",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:esquinero_fundicion",
+  "count": 2
+ }
+}

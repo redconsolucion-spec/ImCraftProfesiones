@@ -1,0 +1,12 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 8
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:bobina_cobre"
+ }
+}

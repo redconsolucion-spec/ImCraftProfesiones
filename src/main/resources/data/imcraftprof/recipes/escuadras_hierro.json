@@ -1,0 +1,14 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "metal": "hierro",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:escuadras_hierro",
+  "count": 4
+ }
+}

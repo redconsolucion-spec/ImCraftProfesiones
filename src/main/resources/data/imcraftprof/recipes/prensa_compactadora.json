@@ -1,0 +1,22 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "minecraft:piston",
+   "count": 2
+  },
+  {
+   "pieza": "placa",
+   "metal": "acero",
+   "count": 2
+  },
+  {
+   "pieza": "varilla",
+   "metal": "acero",
+   "count": 4
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:prensa_compactadora"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "minecraft:paper",
+   "count": 8
+  },
+  {
+   "tag": "minecraft:planks",
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:fichero"
+ }
+}

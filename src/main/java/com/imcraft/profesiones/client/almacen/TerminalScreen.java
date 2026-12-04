@@ -1,0 +1,324 @@
+package com.imcraft.profesiones.client.almacen;
+
+import com.imcraft.profesiones.almacen.TerminalMenu;
+import com.imcraft.profesiones.network.Network;
+import com.imcraft.profesiones.network.TerminalAccionPacket;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
+import org.lwjgl.glfw.GLFW;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * Ventana de la terminal de acceso directo (5.14.0), con estilo propio y dibujada a mano: placa de acero con remaches,
+ * chapa de latón con el nombre, contador de rodillos, barra de llenado, buscador de papel, palancas para ordenar y la
+ * rejilla del contenedor. Clic = una pila a la mano; clic derecho = media; Shift = directo al inventario; Ctrl = uno.
+ */
+public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
+
+    private static final int ACERO = 0xFF5C636C, ACERO_RAYA = 0xFF575E67, LUZ = 0xFF8A929C, SOMBRA = 0xFF2F3338,
+            HUECO = 0xFF24272C, HUECO_LUZ = 0xFF4B5159, LATON_1 = 0xFFE3C46E, LATON_2 = 0xFF9C7A2E, TINTA = 0xFF3A2A0C,
+            PAPEL = 0xFFEFE7D2, PAPEL_TINTA = 0xFF2A241A, CREMA = 0xFFF2EEE2;
+    private static final String[] ORDEN = {"A-Z", "Cant.", "Rec."};
+    private static int orden = 0;
+    private static String busquedaGuardada = "";
+
+    private EditBox buscar;
+    private int fila;
+    private int vista = -1;
+    private List<TerminalMenu.Entrada> filtrada = new ArrayList<>();
+    private boolean arrastrando;
+
+    public TerminalScreen(TerminalMenu menu, Inventory inv, Component title) {
+        super(menu, inv, title);
+        imageWidth = TerminalMenu.ANCHO;
+        imageHeight = TerminalMenu.ALTO;
+        inventoryLabelY = TerminalMenu.INV_Y - 11;
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        buscar = new EditBox(font, leftPos + 22, topPos + 51, 78, 10, Component.literal("Buscar"));
+        buscar.setBordered(false);
+        buscar.setTextColor(PAPEL_TINTA);
+        buscar.setMaxLength(40);
+        buscar.setValue(busquedaGuardada);
+        buscar.setResponder(s -> {
+            busquedaGuardada = s;
+            fila = 0;
+            vista = -1;
+        });
+        addRenderableWidget(buscar);
+    }
+
+    // ------------------------------------------------------------------ lista
+
+    private void filtrar() {
+        if (vista == menu.cambios) return;
+        vista = menu.cambios;
+        String q = buscar.getValue().trim().toLowerCase(Locale.ROOT);
+        List<TerminalMenu.Entrada> l = new ArrayList<>();
+        for (TerminalMenu.Entrada e : menu.lista) {
+            if (!q.isEmpty()) {
+                String n = e.st().getHoverName().getString().toLowerCase(Locale.ROOT);
+                String id = String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(e.st().getItem()));
+                if (q.startsWith("@") ? !id.startsWith(q.substring(1)) : !n.contains(q)) continue;
+            }
+            l.add(e);
+        }
+        Comparator<TerminalMenu.Entrada> c = switch (orden) {
+            case 1 -> Comparator.comparingLong(TerminalMenu.Entrada::n).reversed();
+            case 2 -> Comparator.comparingLong(TerminalMenu.Entrada::orden).reversed();
+            default -> Comparator.comparing(e -> e.st().getHoverName().getString().toLowerCase(Locale.ROOT));
+        };
+        l.sort(c);
+        filtrada = l;
+        fila = Mth.clamp(fila, 0, filasExtra());
+    }
+
+    private int filasExtra() {
+        return Math.max(0, (filtrada.size() + TerminalMenu.COLS - 1) / TerminalMenu.COLS - TerminalMenu.FILAS);
+    }
+
+    /** La entrada bajo el ratón, o null. -2 = dentro de la rejilla pero en un hueco vacío. */
+    private int indice(double mx, double my) {
+        int x = (int) mx - leftPos - TerminalMenu.REJ_X + 1, y = (int) my - topPos - TerminalMenu.REJ_Y + 1;
+        if (x < 0 || y < 0 || x >= TerminalMenu.COLS * 18 || y >= TerminalMenu.FILAS * 18) return -1;
+        int i = (fila + y / 18) * TerminalMenu.COLS + x / 18;
+        return i < filtrada.size() ? i : -2;
+    }
+
+    // ------------------------------------------------------------------ dibujo
+
+    @Override
+    public void render(GuiGraphics g, int mx, int my, float pt) {
+        filtrar();
+        renderBackground(g);
+        super.render(g, mx, my, pt);
+        int i = indice(mx, my);
+        if (i >= 0 && menu.getCarried().isEmpty()) {
+            TerminalMenu.Entrada e = filtrada.get(i);
+            List<Component> t = new ArrayList<>(getTooltipFromContainerItem(e.st()));
+            t.add(Component.literal("Guardados: " + miles(e.n())).withStyle(ChatFormatting.GOLD));
+            t.add(Component.literal("Clic: pila · Clic der.: media · Shift: al inventario · Ctrl: uno").withStyle(ChatFormatting.DARK_GRAY));
+            g.renderComponentTooltip(font, t, mx, my);
+        } else renderTooltip(g, mx, my);
+    }
+
+    @Override
+    protected void renderBg(GuiGraphics g, float pt, int mx, int my) {
+        int x = leftPos, y = topPos, w = imageWidth, h = imageHeight;
+        // placa de acero con veta y bisel
+        g.fill(x, y, x + w, y + h, SOMBRA);
+        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, ACERO);
+        for (int k = y + 3; k < y + h - 2; k += 3) g.fill(x + 2, k, x + w - 2, k + 1, ACERO_RAYA);
+        g.fill(x + 1, y + 1, x + w - 1, y + 2, LUZ);
+        g.fill(x + 1, y + 1, x + 2, y + h - 1, LUZ);
+        g.fill(x + 1, y + h - 2, x + w - 1, y + h - 1, SOMBRA);
+        g.fill(x + w - 2, y + 1, x + w - 1, y + h - 1, SOMBRA);
+        for (int[] r : new int[][]{{4, 4}, {w - 7, 4}, {4, h - 7}, {w - 7, h - 7}}) remache(g, x + r[0], y + r[1]);
+        // chapa de latón con el nombre
+        int cx0 = x + 16, cx1 = x + w - 16;
+        g.fillGradient(cx0, y + 5, cx1, y + 20, LATON_1, LATON_2);
+        g.fill(cx0, y + 5, cx1, y + 6, 0xFFF4E3A6);
+        g.fill(cx0, y + 19, cx1, y + 20, 0xFF6E5520);
+        String nom = title.getString().toUpperCase(Locale.ROOT);
+        g.drawString(font, nom, x + w / 2 - font.width(nom) / 2, y + 9, TINTA, false);
+        // contador de rodillos
+        long cap = menu.tamano.lugares;
+        long usados = (long) Math.ceil(menu.usados);
+        String dig = String.format(Locale.ROOT, "%06d", Math.min(usados, 999999));
+        int dx = x + 8, dy = y + 25;
+        int ancho = dig.length() * 9 + 6;
+        g.fillGradient(dx, dy, dx + ancho, dy + 14, 0xFFA48238, 0xFF7E6226);
+        for (int k = 0; k < dig.length(); k++) {
+            int ox = dx + 2 + k * 9 + (k >= 3 ? 2 : 0);
+            g.fill(ox, dy + 2, ox + 7, dy + 12, CREMA);
+            g.fill(ox, dy + 2, ox + 7, dy + 3, 0xFFB8B2A2);
+            g.fill(ox, dy + 11, ox + 7, dy + 12, 0xFFB8B2A2);
+            g.drawString(font, String.valueOf(dig.charAt(k)), ox + 1, dy + 3, 0xFF1D1D1D, false);
+        }
+        double pct = menu.usados * 100.0 / cap;
+        g.drawString(font, String.format(Locale.ROOT, "%.1f %% lleno", pct), dx + ancho + 6, dy - 1, 0xFFFFFFFF, true);
+        g.drawString(font, "de " + miles(cap), dx + ancho + 6, dy + 8, 0xFFD2CCB8, false);
+        // barra de llenado (verde -> ámbar -> rojo) con marcas
+        int bx0 = x + 8, bx1 = x + w - 8, by = y + 42;
+        g.fill(bx0, by, bx1, by + 5, 0xFF1D2024);
+        int lleno = (int) Math.round((bx1 - bx0 - 2) * Math.min(1, pct / 100));
+        int col = pct < 70 ? 0xFF4FA04A : pct < 90 ? 0xFFD8B43A : 0xFFC8442E;
+        if (lleno > 0) g.fill(bx0 + 1, by + 1, bx0 + 1 + lleno, by + 4, col);
+        for (int k = bx0 + 10; k < bx1; k += 10) g.fill(k, by + 1, k + 1, by + 4, 0x66000000);
+        // buscador de papel y palancas
+        g.fill(x + 8, y + 48, x + 103, y + 61, PAPEL);
+        g.fill(x + 8, y + 48, x + 103, y + 49, 0xFFB8AE92);
+        g.drawString(font, "⌕", x + 11, y + 51, 0xFF6B5D45, false);
+        if (buscar.getValue().isEmpty() && !buscar.isFocused()) g.drawString(font, "Buscar…", x + 22, y + 51, 0xFF9A8E74, false);
+        for (int k = 0; k < 3; k++) {
+            int px = x + 106 + k * 25, on = orden == k ? 1 : 0;
+            g.fill(px, y + 48, px + 24, y + 61, on == 1 ? 0xFF7A6230 : 0xFF3D4249);
+            g.fill(px, y + 48, px + 24, y + 49, on == 1 ? 0xFFC9A24C : 0xFF6A717A);
+            g.drawString(font, ORDEN[k], px + 12 - font.width(ORDEN[k]) / 2, y + 51, on == 1 ? 0xFFFFD77A : 0xFFCFD3D8, false);
+        }
+        // rejilla del contenedor
+        int rx = x + TerminalMenu.REJ_X - 1, ry = y + TerminalMenu.REJ_Y - 1;
+        g.fill(rx - 2, ry - 2, rx + TerminalMenu.COLS * 18 + 2, ry + TerminalMenu.FILAS * 18 + 2, HUECO);
+        for (int r = 0; r < TerminalMenu.FILAS; r++)
+            for (int c = 0; c < TerminalMenu.COLS; c++) espacio(g, rx + c * 18, ry + r * 18);
+        // barra de desplazamiento
+        int sx = x + w - 12, sy0 = ry - 2, sy1 = ry + TerminalMenu.FILAS * 18 + 2;
+        g.fill(sx, sy0, sx + 6, sy1, 0xFF1A1C20);
+        int extra = filasExtra();
+        int alto = extra == 0 ? sy1 - sy0 : Math.max(12, (sy1 - sy0) * TerminalMenu.FILAS / (TerminalMenu.FILAS + extra));
+        int pos = extra == 0 ? 0 : (sy1 - sy0 - alto) * fila / extra;
+        g.fillGradient(sx, sy0 + pos, sx + 6, sy0 + pos + alto, 0xFFC9A24C, 0xFF8E6E2C);
+        // inventario del jugador
+        int iy = y + TerminalMenu.INV_Y - 1;
+        g.fill(rx - 2, iy - 2, rx + 9 * 18 + 2, iy + 3 * 18 + 2, HUECO);
+        g.fill(rx - 2, y + TerminalMenu.BARRA_Y - 3, rx + 9 * 18 + 2, y + TerminalMenu.BARRA_Y + 19, HUECO);
+        for (Slot s : menu.slots) espacio(g, x + s.x - 1, y + s.y - 1);
+        // lo guardado
+        int base = fila * TerminalMenu.COLS;
+        int sel = indice(mx, my);
+        for (int k = 0; k < TerminalMenu.COLS * TerminalMenu.FILAS && base + k < filtrada.size(); k++) {
+            TerminalMenu.Entrada e = filtrada.get(base + k);
+            int ix = x + TerminalMenu.REJ_X + (k % TerminalMenu.COLS) * 18, iy2 = y + TerminalMenu.REJ_Y + (k / TerminalMenu.COLS) * 18;
+            if (base + k == sel) g.fill(ix, iy2, ix + 16, iy2 + 16, 0x55FFE39A);
+            g.renderItem(e.st(), ix, iy2);
+            g.renderItemDecorations(font, e.st(), ix, iy2, corto(e.n()));
+        }
+        if (menu.lista.isEmpty())
+            g.drawString(font, "Vacío: mete cosas con Shift + clic", x + 18, y + TerminalMenu.REJ_Y + 38, 0xFF8A919B, false);
+    }
+
+    @Override
+    protected void renderLabels(GuiGraphics g, int mx, int my) {
+        g.drawString(font, "Tu inventario", 8, inventoryLabelY, 0xFFD9CFAE, false);
+        String n = miles(filtrada.size()) + (filtrada.size() == 1 ? " tipo" : " tipos");
+        g.drawString(font, n, imageWidth - 8 - font.width(n), inventoryLabelY, 0xFFAEB5BE, false);
+    }
+
+    private static void remache(GuiGraphics g, int x, int y) {
+        g.fill(x, y, x + 3, y + 3, 0xFF6C727A);
+        g.fill(x, y, x + 2, y + 2, 0xFFD4D8DD);
+        g.fill(x + 2, y + 2, x + 3, y + 3, 0xFF3B3F45);
+    }
+
+    private static void espacio(GuiGraphics g, int x, int y) {
+        g.fill(x, y, x + 18, y + 18, 0xFF2E3238);
+        g.fill(x, y, x + 18, y + 1, 0xFF15171A);
+        g.fill(x, y, x + 1, y + 18, 0xFF15171A);
+        g.fill(x + 1, y + 17, x + 18, y + 18, HUECO_LUZ);
+        g.fill(x + 17, y + 1, x + 18, y + 18, HUECO_LUZ);
+    }
+
+    static String miles(long n) {
+        return String.format(Locale.ROOT, "%,d", n).replace(',', ' ');
+    }
+
+    /** Cantidad corta para la esquina: 999, 1.2k, 12k, 1.5M. */
+    static String corto(long n) {
+        if (n < 1000) return String.valueOf(n);
+        if (n < 10000) return String.format(Locale.ROOT, "%.1fk", n / 1000.0).replace(".0k", "k");
+        if (n < 1000000) return (n / 1000) + "k";
+        return String.format(Locale.ROOT, "%.1fM", n / 1000000.0).replace(".0M", "M");
+    }
+
+    // ------------------------------------------------------------------ ratón y teclado
+
+    @Override
+    public boolean mouseClicked(double mx, double my, int boton) {
+        int x = leftPos, y = topPos;
+        // palancas de orden
+        if (my >= y + 48 && my < y + 61)
+            for (int k = 0; k < 3; k++) {
+                int px = x + 106 + k * 25;
+                if (mx >= px && mx < px + 24) {
+                    orden = k;
+                    vista = -1;
+                    return true;
+                }
+            }
+        // barra de desplazamiento
+        if (mx >= x + imageWidth - 12 && mx < x + imageWidth - 6 && my >= y + TerminalMenu.REJ_Y - 3
+                && my < y + TerminalMenu.REJ_Y + TerminalMenu.FILAS * 18 + 1) {
+            arrastrando = true;
+            arrastrar(my);
+            return true;
+        }
+        int i = indice(mx, my);
+        if (i != -1) {
+            buscar.setFocused(false);
+            ItemStack mano = menu.getCarried();
+            if (!mano.isEmpty() && (i < 0 || !ItemStack.isSameItemSameTags(mano, filtrada.get(i).st()))) {
+                enviar(TerminalMenu.METER_MANO, mano, boton == 1 ? TerminalMenu.UNO : TerminalMenu.PILA);
+                return true;
+            }
+            if (i < 0) return true;
+            ItemStack st = filtrada.get(i).st();
+            byte modo = hasShiftDown() ? TerminalMenu.AL_INVENTARIO : hasControlDown() ? TerminalMenu.UNO
+                    : boton == 1 ? TerminalMenu.MEDIA : TerminalMenu.PILA;
+            enviar(TerminalMenu.SACAR, st, modo);
+            return true;
+        }
+        return super.mouseClicked(mx, my, boton);
+    }
+
+    private void enviar(byte tipo, ItemStack st, byte modo) {
+        Network.sendToServer(new TerminalAccionPacket(menu.containerId, tipo, st.copyWithCount(1), modo));
+    }
+
+    private void arrastrar(double my) {
+        int extra = filasExtra();
+        if (extra == 0) return;
+        double t = (my - (topPos + TerminalMenu.REJ_Y)) / (TerminalMenu.FILAS * 18.0);
+        fila = Mth.clamp((int) Math.round(t * extra), 0, extra);
+    }
+
+    @Override
+    public boolean mouseDragged(double mx, double my, int boton, double dx, double dy) {
+        if (arrastrando) {
+            arrastrar(my);
+            return true;
+        }
+        return super.mouseDragged(mx, my, boton, dx, dy);
+    }
+
+    @Override
+    public boolean mouseReleased(double mx, double my, int boton) {
+        arrastrando = false;
+        return super.mouseReleased(mx, my, boton);
+    }
+
+    @Override
+    public boolean mouseScrolled(double mx, double my, double delta) {
+        int extra = filasExtra();
+        if (extra > 0) fila = Mth.clamp(fila - (int) Math.signum(delta), 0, extra);
+        return true;
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scan, int mods) {
+        if (buscar.isFocused() && key != GLFW.GLFW_KEY_ESCAPE) {
+            buscar.keyPressed(key, scan, mods);
+            return true;
+        }
+        return super.keyPressed(key, scan, mods);
+    }
+
+    @Override
+    public boolean charTyped(char c, int mods) {
+        if (buscar.isFocused()) return buscar.charTyped(c, mods);
+        return super.charTyped(c, mods);
+    }
+}

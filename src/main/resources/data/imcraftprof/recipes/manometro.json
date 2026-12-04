@@ -1,0 +1,21 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "minecraft:glass_pane",
+   "count": 1
+  },
+  {
+   "pieza": "placa",
+   "metal": "cobre",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:resortes",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:manometro"
+ }
+}

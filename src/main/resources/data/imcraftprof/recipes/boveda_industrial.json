@@ -1,0 +1,48 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "vehicle_restored"
+  }
+ ],
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "metal": "acero",
+   "count": 8
+  },
+  {
+   "pieza": "varilla",
+   "metal": "acero",
+   "count": 4
+  },
+  {
+   "item": "vehicle_restored:servo_motor",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:bobina_cobre",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:prensa_compactadora",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:manometro",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:remaches",
+   "count": 64
+  },
+  {
+   "item": "imcraftprof:toma_almacen",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:boveda_industrial"
+ }
+}

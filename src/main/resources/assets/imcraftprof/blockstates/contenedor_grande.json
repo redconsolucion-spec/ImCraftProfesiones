@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=south": {
+   "model": "imcraftprof:block/contenedor_grande"
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/contenedor_grande",
+   "y": 90
+  },
+  "facing=north": {
+   "model": "imcraftprof:block/contenedor_grande",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/contenedor_grande",
+   "y": 270
+  }
+ }
+}

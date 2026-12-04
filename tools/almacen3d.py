@@ -4,10 +4,12 @@ bloque pegada a la cara del contenedor, z 0..3.6 de su bloque) y la terminal peg
 El visor lleva además la maqueta de la ventana de la terminal (tools/almacen_interfaz.html).
 Uso:
   python3 tools/almacen3d.py vista salida.html   -> visor 3D + interfaz (no toca el mod)
+  python3 tools/almacen3d.py modelos             -> escribe al mod (5.14.0): bloques, objetos, piezas, recetas, botín e idiomas
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from real3d_core import caja as C, vista_html, MATERIALES
+from real3d_core import caja as C, vista_html, MATERIALES, escribir_modelo, A
+import json
 
 MATERIALES.update({
     'tablon': ((168, 122, 74), 'veta', 0.10), 'tablon_b': ((150, 106, 62), 'veta', 0.10),
@@ -19,6 +21,22 @@ MATERIALES.update({
 })
 
 D_BLOQUE = {'gui': {'rotation': [30, 225, 0], 'translation': [0, 0, 0], 'scale': [0.625, 0.625, 0.625]}}
+D_PIEZA = {
+    'gui': {'rotation': [30, 225, 0], 'translation': [0, 0, 0], 'scale': [0.9, 0.9, 0.9]},
+    'ground': {'rotation': [0, 0, 0], 'translation': [0, 2, 0], 'scale': [0.4, 0.4, 0.4]},
+    'fixed': {'rotation': [0, 180, 0], 'translation': [0, 0, 0], 'scale': [0.7, 0.7, 0.7]},
+    'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.4, 0.4, 0.4]},
+    'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 2, 0], 'scale': [0.45, 0.45, 0.45]},
+    'firstperson_lefthand': {'rotation': [0, 225, 0], 'translation': [0, 2, 0], 'scale': [0.45, 0.45, 0.45]},
+}
+D_BLOQUE_ITEM = {
+    'gui': {'rotation': [30, 225, 0], 'translation': [0, 0, 0], 'scale': [0.6, 0.6, 0.6]},
+    'ground': {'rotation': [0, 0, 0], 'translation': [0, 3, 0], 'scale': [0.25, 0.25, 0.25]},
+    'fixed': {'rotation': [0, 0, 0], 'translation': [0, 0, 0], 'scale': [0.5, 0.5, 0.5]},
+    'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.375, 0.375, 0.375]},
+    'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 0, 0], 'scale': [0.4, 0.4, 0.4]},
+    'firstperson_lefthand': {'rotation': [0, 225, 0], 'translation': [0, 0, 0], 'scale': [0.4, 0.4, 0.4]},
+}
 D_JUNTOS = {'gui': {'rotation': [30, 225, 0], 'translation': [0, -0.5, 0], 'scale': [0.5, 0.5, 0.5]}}
 
 
@@ -214,6 +232,101 @@ def terminal():
     return [dict(c, a=[c['a'][0], ey(c['a'][1]), c['a'][2] + 0.7], b=[c['b'][0], ey(c['b'][1]), c['b'][2] + 0.7]) for c in cs]
 
 
+# ------------------------------------------------------------------ piezas para armarlos (5.14.0)
+def p_toma():
+    cs = [C((2, 2, 7), (14, 14, 8), 'fierro_negro'), C((3, 3, 8), (13, 13, 8.6), 'hierro'), C((5, 7.3, 8.6), (11, 8.7, 8.7), 'molde_hueco')]
+    for x, y in ((4.2, 4.2), (11.8, 4.2), (4.2, 11.8), (11.8, 11.8)): cs.append(remache(x, y, 8.6, r=0.45))
+    return cs
+
+
+def p_escuadras():
+    cs = []
+    for dx, dz in ((0, 0), (2.5, -2)):
+        cs += [C((3 + dx, 3, 7 + dz), (5 + dx, 13, 8 + dz), 'hierro'), C((3 + dx, 3, 7 + dz), (13 + dx, 5, 8 + dz), 'hierro')]
+        for x, y in ((4, 8), (4, 11.5), (8, 4), (11.5, 4)):
+            cs.append(C((x - 0.4 + dx, y - 0.4, 8 + dz), (x + 0.4 + dx, y + 0.4, 8.1 + dz), 'molde_hueco'))
+    return cs
+
+
+def p_marco():
+    a, b, t, m = 3, 13, 1, 'fierro_negro'
+    cs = []
+    for x in (a, b - t):
+        for z in (a, b - t): cs.append(C((x, a, z), (x + t, b, z + t), m))
+    for y in (a, b - t):
+        for z in (a, b - t): cs.append(C((a, y, z), (b, y + t, z + t), m))
+        for x in (a, b - t): cs.append(C((x, y, a), (x + t, y + t, b), m))
+    return cs
+
+
+def p_lamina():
+    cs = [C((2, 2, 7.5), (14, 14, 8), 'acero')]
+    for x in range(3, 14, 2): cs.append(C((x, 2, 8), (x + 1, 14, 8.6), 'acero_filo'))
+    return cs
+
+
+def p_esquinero():
+    cs = [C((4, 4, 4), (12, 12, 12), 'acero')]
+    cs += [C((6.5, 6, 12), (9.5, 10, 12.1), 'molde_hueco'), C((12, 6, 6.5), (12.1, 10, 9.5), 'molde_hueco'), C((6.5, 12, 6), (9.5, 12.1, 10), 'molde_hueco')]
+    return cs
+
+
+def p_barra():
+    return [C((7.5, 1, 7.5), (8.5, 15, 8.5), 'acero_filo'), C((6.6, 3, 7), (9.4, 4, 9), 'acero'), C((6.6, 12, 7), (9.4, 13, 9), 'acero'),
+            C((8.5, 7, 7.7), (11.5, 7.7, 8.3), 'acero'), C((10.8, 7, 7.7), (11.5, 10.5, 8.3), 'acero'), remache(7, 3.5, 9, r=0.35), remache(7, 12.5, 9, r=0.35)]
+
+
+def p_bobina():
+    cs = [C((6.8, 2, 6.8), (9.2, 14, 9.2), 'hierro'), C((4, 2.2, 4), (12, 3.2, 12), 'fierro_negro'), C((4, 12.8, 4), (12, 13.8, 12), 'fierro_negro')]
+    for k in range(8):
+        y = 3.4 + k * 1.15
+        cs.append(C((4.6 + (k % 2) * 0.2, y, 4.6), (11.4 - (k % 2) * 0.2, y + 1.0, 11.4), 'cobre'))
+    cs += [C((11.4, 12, 7.6), (14, 12.6, 8.4), 'cobre'), C((11.4, 3.4, 7.6), (14, 4, 8.4), 'cobre')]
+    return cs
+
+
+def p_prensa():
+    cs = [C((2, 1, 4), (14, 2.5, 12), 'acero'), C((2, 10, 4), (14, 11.5, 12), 'acero')]
+    for x in (3, 10):
+        cs += [C((x, 2.5, 6), (x + 3, 7, 10), 'pintura_motor'), C((x + 1, 7, 7), (x + 2, 10, 9), 'acero_filo')]
+    for x, z in ((2.3, 4.3), (13, 4.3), (2.3, 11), (13, 11)): cs.append(C((x, 2.5, z), (x + 0.7, 10, z + 0.7), 'acero_filo'))
+    return cs
+
+
+def p_manometro():
+    cs = [C((7.3, 1.5, 7.3), (8.7, 4.5, 8.7), 'cobre'), C((4, 5, 7), (12, 11, 8.5), 'laton'), C((5, 4, 7), (11, 12, 8.5), 'laton'),
+          C((5, 5.5, 8.5), (11, 10.5, 8.6), 'blanco')]
+    for x0, x1, m in ((5.4, 7.2, 'verde'), (7.2, 9, 'amarillo'), (9, 10.6, 'rojo')): cs.append(C((x0, 9, 8.6), (x1, 9.8, 8.7), m))
+    cs += [C((7.8, 6.5, 8.7), (8.2, 9.6, 8.8), 'negro', rot=('z', -22.5, (8, 6.5, 8.75))), C((7.6, 6.3, 8.6), (8.4, 7.1, 8.9), 'negro')]
+    return cs
+
+
+def p_contador():
+    cs = [C((2, 5, 6), (14, 11, 9), 'laton')]
+    for k in range(5):
+        x = 2.8 + k * 2.1
+        cs += [C((x, 6, 9), (x + 1.7, 10, 9.3), 'blanco'), C((x + 0.5, 7, 9.3), (x + 1.2, 9, 9.4), 'negro')]
+    cs += [C((14, 7, 7), (15.5, 9, 8.5), 'acero'), C((15.2, 6.5, 7.2), (15.8, 9.5, 8.3), 'madera_oscura')]
+    return cs
+
+
+def p_fichero():
+    cs = [C((3, 2, 4), (13, 8, 12), 'madera'), C((3.6, 2.6, 4.6), (12.4, 8, 11.4), 'madera_oscura')]
+    for k in range(6):
+        z = 5 + k * 1.1
+        cs.append(C((4, 5, z), (12, 10.5, z + 0.6), 'papel'))
+        x = 4.5 + (k % 3) * 2.6
+        cs.append(C((x, 10.5, z), (x + 1.8, 11.4, z + 0.6), 'papel'))
+    return cs
+
+
+PIEZAS3D = [('toma_almacen', 'Toma de almacenamiento', p_toma), ('escuadras_hierro', 'Escuadras de hierro', p_escuadras),
+            ('marco_varillas', 'Marco de varillas', p_marco), ('lamina_acanalada', 'Lámina acanalada', p_lamina),
+            ('esquinero_fundicion', 'Esquinero de fundición', p_esquinero), ('barra_cierre', 'Barra de cierre', p_barra),
+            ('bobina_cobre', 'Bobina de cobre', p_bobina), ('prensa_compactadora', 'Prensa compactadora', p_prensa),
+            ('manometro', 'Manómetro', p_manometro), ('contador_rodillos', 'Contador de rodillos', p_contador), ('fichero', 'Fichero', p_fichero)]
+
+
 CONTENEDORES = [
     ('arcon_chico', 'Arcón de tablones (chico · 20 736)', arcon_chico),
     ('gabinete_mediano', 'Gabinete de lámina (mediano · 62 208)', gabinete_mediano),
@@ -226,7 +339,8 @@ def grupos():
     g1 = [(i, t, fn(), D_BLOQUE) for i, t, fn in CONTENEDORES]
     g2 = [('terminal_directa', 'Terminal de acceso directo (sola)', terminal(), D_BLOQUE)]
     g3 = [(i + '_terminal', t.split(' (')[0] + ' + terminal', fn() + mover(terminal(), 0, 0, 16), D_JUNTOS) for i, t, fn in CONTENEDORES]
-    return [('Contenedores', g1), ('Terminal', g2), ('Terminal pegada', g3)]
+    g4 = [(i, t, fn(), D_PIEZA) for i, t, fn in PIEZAS3D]
+    return [('Contenedores', g1), ('Terminal', g2), ('Terminal pegada', g3), ('Piezas', g4)]
 
 
 def con_interfaz(salida):
@@ -238,6 +352,91 @@ def con_interfaz(salida):
     open(salida, 'w', encoding='utf-8').write(html)
 
 
+# ------------------------------------------------------------------ escribir al mod (5.14.0)
+NOMBRES = {  # id: (español, inglés)
+    'arcon_chico': ('Arcón de tablones (chico)', 'Plank chest (small)'),
+    'gabinete_mediano': ('Gabinete de lámina (mediano)', 'Sheet-metal cabinet (medium)'),
+    'contenedor_grande': ('Contenedor de acero (grande)', 'Steel container (large)'),
+    'boveda_industrial': ('Bóveda compactadora (industrial)', 'Compacting vault (industrial)'),
+    'terminal_directa': ('Terminal de acceso directo', 'Direct access terminal'),
+    'toma_almacen': ('Toma de almacenamiento', 'Storage port'), 'escuadras_hierro': ('Escuadras de hierro', 'Iron corner brackets'),
+    'marco_varillas': ('Marco de varillas', 'Rod frame'), 'lamina_acanalada': ('Lámina acanalada', 'Corrugated sheet'),
+    'esquinero_fundicion': ('Esquinero de fundición', 'Cast corner block'), 'barra_cierre': ('Barra de cierre', 'Locking bar'),
+    'bobina_cobre': ('Bobina de cobre', 'Copper coil'), 'prensa_compactadora': ('Prensa compactadora', 'Compacting press'),
+    'manometro': ('Manómetro', 'Pressure gauge'), 'contador_rodillos': ('Contador de rodillos', 'Drum counter'), 'fichero': ('Fichero', 'Card index'),
+}
+BLOQUES = ('arcon_chico', 'gabinete_mediano', 'contenedor_grande', 'boveda_industrial', 'terminal_directa')
+
+
+def I(item, n=1): return {'item': item, 'count': n}
+def T(tag, n=1): return {'tag': tag, 'count': n}
+def P(forma, metal, n=1): return {'pieza': forma, 'metal': metal, 'count': n}
+
+
+P_ = 'imcraftprof:'
+RECETAS = {  # id: (ingredientes, cantidad que sale, condición de mod)
+    'toma_almacen': ([P('placa', 'hierro'), I(P_ + 'varilla_delgada'), I(P_ + 'remaches', 4)], 1, None),
+    'escuadras_hierro': ([P('placa', 'hierro')], 4, None),
+    'marco_varillas': ([P('varilla', 'hierro', 12)], 1, None),
+    'lamina_acanalada': ([P('placa', 'acero')], 1, None),
+    'esquinero_fundicion': ([P('placa', 'acero')], 2, None),
+    'barra_cierre': ([P('varilla', 'acero'), I(P_ + 'remaches', 2)], 1, None),
+    'bobina_cobre': ([I(P_ + 'alambre_cobre', 8)], 1, None),
+    'prensa_compactadora': ([I('minecraft:piston', 2), P('placa', 'acero', 2), P('varilla', 'acero', 4)], 1, None),
+    'manometro': ([I('minecraft:glass_pane'), P('placa', 'cobre'), I(P_ + 'resortes')], 1, None),
+    'contador_rodillos': ([I(P_ + 'varilla_delgada'), I(P_ + 'resortes', 2), T('minecraft:wooden_buttons', 5)], 1, None),
+    'fichero': ([I('minecraft:paper', 8), T('minecraft:planks', 2)], 1, None),
+    'arcon_chico': ([T('minecraft:planks', 12), T('minecraft:logs', 4), I(P_ + 'escuadras_hierro', 8), I(P_ + 'clavos', 32), I(P_ + 'toma_almacen')], 1, None),
+    'gabinete_mediano': ([I(P_ + 'marco_varillas'), P('placa', 'hierro', 6), I(P_ + 'remaches', 32), I(P_ + 'toma_almacen')], 1, None),
+    'contenedor_grande': ([I(P_ + 'lamina_acanalada', 4), P('placa', 'acero', 2), I(P_ + 'esquinero_fundicion', 8), I(P_ + 'barra_cierre', 2),
+                           I(P_ + 'remaches', 64), I(P_ + 'toma_almacen')], 1, None),
+    'boveda_industrial': ([P('placa', 'acero', 8), P('varilla', 'acero', 4), I('vehicle_restored:servo_motor'), I(P_ + 'bobina_cobre'),
+                           I(P_ + 'prensa_compactadora'), I(P_ + 'manometro'), I(P_ + 'remaches', 64), I(P_ + 'toma_almacen')], 1, 'vehicle_restored'),
+    'terminal_directa': ([P('placa', 'hierro', 2), I('minecraft:glass_pane'), I(P_ + 'contador_rodillos'), I(P_ + 'fichero'),
+                          P('varilla', 'hierro'), I('minecraft:stick'), I(P_ + 'remaches', 4)], 1, None),
+}
+
+
+def _json(ruta, datos):
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    with open(ruta, 'w', encoding='utf-8') as fh:
+        json.dump(datos, fh, indent=1, ensure_ascii=False)
+
+
+def modelos():
+    D = os.path.join(A, '..', '..', 'data', 'imcraftprof')
+    rot = {'south': 0, 'west': 90, 'north': 180, 'east': 270}
+    bloques = {i: fn for i, _, fn in CONTENEDORES}
+    bloques['terminal_directa'] = terminal
+    for i, fn in bloques.items():
+        escribir_modelo(i, fn(), D_BLOQUE_ITEM, 'alm3d', 'block')
+        _json(os.path.join(A, 'blockstates', i + '.json'),
+              {'variants': {f'facing={f}': dict({'model': f'imcraftprof:block/{i}'}, **({'y': y} if y else {})) for f, y in rot.items()}})
+        _json(os.path.join(A, 'models', 'item', i + '.json'), {'parent': f'imcraftprof:block/{i}'})
+        pool = {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': P_ + i}]}
+        if i != 'terminal_directa':   # el contenedor se lleva lo de adentro
+            pool['entries'][0]['functions'] = [
+                {'function': 'minecraft:copy_name', 'source': 'block_entity'},
+                {'function': 'minecraft:copy_nbt', 'source': 'block_entity',
+                 'ops': [{'source': 'Almacen', 'target': 'BlockEntityTag.Almacen', 'op': 'replace'}]}]
+        else:
+            pool['conditions'] = [{'condition': 'minecraft:survives_explosion'}]
+        _json(os.path.join(D, 'loot_tables', 'blocks', i + '.json'), {'type': 'minecraft:block', 'pools': [pool]})
+    for i, _, fn in PIEZAS3D:
+        escribir_modelo(i, fn(), D_PIEZA, 'alm3d')
+    for i, (ings, n, mod) in RECETAS.items():
+        r = {'type': 'imcraftprof:con_cantidades', 'ingredientes': ings, 'result': dict({'item': P_ + i}, **({'count': n} if n > 1 else {}))}
+        if mod: r = dict({'conditions': [{'type': 'forge:mod_loaded', 'modid': mod}]}, **r)
+        _json(os.path.join(D, 'recipes', i + '.json'), r)
+    for idioma, k in (('es_mx', 0), ('es_es', 0), ('en_us', 1)):
+        ruta = os.path.join(A, 'lang', idioma + '.json')
+        datos = json.load(open(ruta, encoding='utf-8'))
+        for i, nombres in NOMBRES.items():
+            datos[('block' if i in BLOQUES else 'item') + '.imcraftprof.' + i] = nombres[k]
+        _json(ruta, datos)
+    print(len(bloques), 'bloques,', len(PIEZAS3D), 'piezas,', len(RECETAS), 'recetas, idiomas')
+
+
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'vista':
         sal = sys.argv[2] if len(sys.argv) > 2 else 'almacen3d.html'
@@ -247,5 +446,7 @@ if __name__ == '__main__':
         n = vista_html(grupos(), sal, 'Almacenamiento propio (propuesta 5.14)', nota)
         con_interfaz(sal)
         print(n, 'piezas ->', sal)
+    elif len(sys.argv) > 1 and sys.argv[1] == 'modelos':
+        modelos()
     else:
         print(__doc__)

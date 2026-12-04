@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=south": {
+   "model": "imcraftprof:block/arcon_chico"
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/arcon_chico",
+   "y": 90
+  },
+  "facing=north": {
+   "model": "imcraftprof:block/arcon_chico",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/arcon_chico",
+   "y": 270
+  }
+ }
+}

@@ -569,5 +569,21 @@
  "item.imcraftprof.pilas": "Pilas",
  "key.imcraftprof.rapido": "Mochila: siguiente de la bolsa rápida",
  "key.imcraftprof.portaarma": "Mochila: sacar o guardar el arma larga",
- "key.imcraftprof.linterna": "Mochila: prender o apagar la linterna"
+ "key.imcraftprof.linterna": "Mochila: prender o apagar la linterna",
+ "block.imcraftprof.arcon_chico": "Arcón de tablones (chico)",
+ "block.imcraftprof.gabinete_mediano": "Gabinete de lámina (mediano)",
+ "block.imcraftprof.contenedor_grande": "Contenedor de acero (grande)",
+ "block.imcraftprof.boveda_industrial": "Bóveda compactadora (industrial)",
+ "block.imcraftprof.terminal_directa": "Terminal de acceso directo",
+ "item.imcraftprof.toma_almacen": "Toma de almacenamiento",
+ "item.imcraftprof.escuadras_hierro": "Escuadras de hierro",
+ "item.imcraftprof.marco_varillas": "Marco de varillas",
+ "item.imcraftprof.lamina_acanalada": "Lámina acanalada",
+ "item.imcraftprof.esquinero_fundicion": "Esquinero de fundición",
+ "item.imcraftprof.barra_cierre": "Barra de cierre",
+ "item.imcraftprof.bobina_cobre": "Bobina de cobre",
+ "item.imcraftprof.prensa_compactadora": "Prensa compactadora",
+ "item.imcraftprof.manometro": "Manómetro",
+ "item.imcraftprof.contador_rodillos": "Contador de rodillos",
+ "item.imcraftprof.fichero": "Fichero"
 }

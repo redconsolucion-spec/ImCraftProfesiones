@@ -36,6 +36,10 @@
   "imcraftprof:banco_municion",
   "imcraftprof:roca_salina_pobre",
   "imcraftprof:roca_salina_media",
-  "imcraftprof:roca_salina_rica"
+  "imcraftprof:roca_salina_rica",
+  "imcraftprof:gabinete_mediano",
+  "imcraftprof:contenedor_grande",
+  "imcraftprof:boveda_industrial",
+  "imcraftprof:terminal_directa"
  ]
 }

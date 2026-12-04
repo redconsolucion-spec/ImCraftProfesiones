@@ -1,0 +1,20 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "imcraftprof:varilla_delgada",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:resortes",
+   "count": 2
+  },
+  {
+   "tag": "minecraft:wooden_buttons",
+   "count": 5
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:contador_rodillos"
+ }
+}

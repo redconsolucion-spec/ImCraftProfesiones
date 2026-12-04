@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=south": {
+   "model": "imcraftprof:block/boveda_industrial"
+  },
+  "facing=west": {
+   "model": "imcraftprof:block/boveda_industrial",
+   "y": 90
+  },
+  "facing=north": {
+   "model": "imcraftprof:block/boveda_industrial",
+   "y": 180
+  },
+  "facing=east": {
+   "model": "imcraftprof:block/boveda_industrial",
+   "y": 270
+  }
+ }
+}
