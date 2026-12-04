@@ -277,10 +277,24 @@ def militar_grande():
     return cs, h, 'lona_verde', 10.6
 
 
+def hidratacion():
+    """Delgada, con depósito de agua adentro (se asoma la boca y el tapón arriba) y manguera que sale por arriba."""
+    w, h, d = 6, 8, 1.9
+    cs = cuerpo(w, h, d, 'nylon_azul') + [C((-w / 2 + 0.3, 0.6, d), (w / 2 - 0.3, 5.0, d + 0.4), 'nylon_negro')]   # red elástica
+    for y in (1.6, 3.0, 4.4):
+        cs.append(C((-w / 2 + 0.3, y, d + 0.4), (w / 2 - 0.3, y + 0.15, d + 0.45), 'correa'))
+    cs += cierre(-w / 2 + 0.4, w / 2 - 0.4, h - 0.3, d * 0.5)
+    cs += [C((-1.2, h, 0.4), (1.2, h + 0.5, 1.5), 'plastico'), C((-0.6, h + 0.5, 0.6), (0.6, h + 0.9, 1.3), 'azul')]   # boca y tapón del depósito
+    cs += [C((-w / 2 + 0.6, h - 0.2, 0.3), (-w / 2 + 1.0, h + 1.6, 0.7), 'hule')]                                       # salida de la manguera
+    cs += [C((-w / 2 + 0.3, 6.0, d - 0.02), (w / 2 - 0.3, 6.3, d + 0.05), 'reflejante')]
+    return cs, h, 'nylon_negro', 16.2
+
+
 MOCHILAS = [
     ('bolsa_trapos', 'Bolsa de trapos', 6, 'A mano: 6 trapos + hilo', bolsa_trapos),
     ('huacal', 'Huacal de carga', 9, 'Banco de carpintero: palos, tablas y cuerda. Lleva bloques y cosas grandes', huacal),
     ('morral', 'Morral de mezclilla', 9, 'Costura: retales de mezclilla + hilo. Va cruzado, al costado', morral),
+    ('hidratacion', 'Mochila de hidratación', 6, 'Depósito de agua (2 L, ~8 tragos) con manguera al tirante: bebes con una tecla sin abrirla. Se rellena con agua; si no está purificada te puede enfermar (Tough As Nails). Tiendas de deporte', hidratacion),
     ('escolar', 'Mochila escolar', 12, 'Botín: papelerías, escuelas, casas', escolar),
     ('lona', 'Mochila de lona', 15, 'Costura: retales de lona + correas de cuero', lona),
     ('cuero', 'Mochila de cuero', 18, 'Costura: cuero + hilo + hebillas. Aguanta más golpes', cuero),
@@ -334,6 +348,10 @@ def puesta(fn, ident):
         tir = [C((7.4, 9.0, 5.55), (8.6, 28.0, 5.95), m_tir, rot=('z', 45, (8, 18.5, 5.75))),
                C((11.4, 23.6, 5.55), (12.0, 24.35, 10.45), m_tir)]
         return personaje() + tir + mover(cs, 8, y_ab, 10.0)
+    if ident == 'hidratacion':   # la manguera sale por arriba, pasa sobre el hombro y baja por el tirante izquierdo
+        mang = [C((5.4, 24.4, 5.8), (5.9, 24.9, 10.9), 'hule'), C((5.4, 20.0, 5.25), (5.9, 24.9, 5.75), 'hule'),
+                C((5.3, 19.4, 5.1), (6.0, 20.1, 5.7), 'azul')]   # válvula de mordida
+        return personaje() + tirantes_puestos(m_tir, y_ab) + mang + mover(cs, 8, y_ab, 10.0)
     if ident == 'huacal':
         tir = []
         for x0 in (5.0, 9.8):
