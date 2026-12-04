@@ -1,0 +1,32 @@
+{
+ "variants": {
+  "cola=false,facing=south": {
+   "model": "imcraftprof:block/generador/bastidor",
+   "y": 0
+  },
+  "cola=true,facing=south": {
+   "model": "imcraftprof:block/generador/vacio"
+  },
+  "cola=false,facing=west": {
+   "model": "imcraftprof:block/generador/bastidor",
+   "y": 90
+  },
+  "cola=true,facing=west": {
+   "model": "imcraftprof:block/generador/vacio"
+  },
+  "cola=false,facing=north": {
+   "model": "imcraftprof:block/generador/bastidor",
+   "y": 180
+  },
+  "cola=true,facing=north": {
+   "model": "imcraftprof:block/generador/vacio"
+  },
+  "cola=false,facing=east": {
+   "model": "imcraftprof:block/generador/bastidor",
+   "y": 270
+  },
+  "cola=true,facing=east": {
+   "model": "imcraftprof:block/generador/vacio"
+  }
+ }
+}

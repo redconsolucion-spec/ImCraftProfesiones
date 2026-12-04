@@ -1,0 +1,26 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "count": 4,
+   "metal": "hierro"
+  },
+  {
+   "pieza": "tubo",
+   "count": 4,
+   "metal": "hierro"
+  },
+  {
+   "item": "minecraft:iron_bars",
+   "count": 2
+  },
+  {
+   "item": "minecraft:copper_ingot",
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:radiador"
+ }
+}

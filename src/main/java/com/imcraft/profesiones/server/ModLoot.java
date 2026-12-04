@@ -135,6 +135,10 @@ public final class ModLoot {
         // 4.11.0: mangueras para sacar gasolina
         mas("cochera", d(P + "manguera", 2));
         mas("edificio/gasolinera", d(P + "manguera", 2));
+        // 5.15.2: diésel para el generador armado (hasta que haya biodiésel) y garrafas vacías
+        mas("edificio/gasolinera", d(P + "garrafa_diesel", 3), d(P + "garrafa", 2));
+        mas("cochera", d(P + "garrafa_diesel", 1), d(P + "garrafa", 1));
+        mas("edificio/reten", d(P + "garrafa_diesel", 2));
         mas("edificio/ferreteria", d(P + "manguera", 1));
         // 4.9.0: revistas de refuerzos
         mas("edificio/ferreteria", d(P + "revista_refuerzos_1", 1));

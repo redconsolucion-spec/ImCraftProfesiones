@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class Temas {
 
-    public static final int VERSION = 18;   // 18: anemómetro y mejoras de energía (5.15.1)
+    public static final int VERSION = 19;   // 18: anemómetro y mejoras de energía (5.15.1); 19: generador armado (5.15.2)
 
     public static class Tema {
         public String nombre;
@@ -142,7 +142,9 @@ public final class Temas {
         c.put("energia", new Categoria("Energía casera", "electronica", "imcraftprof:panel_solar", "imcraftprof:molino_viento",
                 "imcraftprof:generador_pedal", "imcraftprof:banco_baterias", "imcraftprof:kit_*", "imcraftprof:celda_solar",
                 "imcraftprof:regulador_carga", "imcraftprof:inversor", "imcraftprof:multimetro", "imcraftprof:anemometro*",
-                "imcraftprof:seguidor_solar", "imcraftprof:aspas_fibra", "imcraftprof:freno_tormenta", "imcraftprof:volante_inercia"));
+                "imcraftprof:seguidor_solar", "imcraftprof:aspas_fibra", "imcraftprof:freno_tormenta", "imcraftprof:volante_inercia",
+                "imcraftprof:generador", "imcraftprof:devanado_cobre", "imcraftprof:ventilador_electrico", "imcraftprof:centralita",
+                "imcraftprof:transferencia_automatica", "imcraftprof:arranque_electrico"));
         c.put("vendas", new Categoria("Vendas y curitas", "medicina", "firstaid:bandage", "firstaid:plaster", "imcraftprof:ferula"));
         c.put("medicamentos", new Categoria("Medicamentos", "medicina", "firstaid:morphine*", "firstaid:painkillers", "firstaid:adrenaline_injector",
                 "imcraftprof:gotas_*", "imcraftprof:inhalador", "imcraftprof:pomada_*", "imcraftprof:antibioticos", "imcraftprof:carbon_activado",

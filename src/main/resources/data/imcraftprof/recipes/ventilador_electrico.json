@@ -1,0 +1,21 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "count": 2,
+   "metal": "hierro"
+  },
+  {
+   "item": "imcraftprof:bobina_cobre",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 4
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:ventilador_electrico"
+ }
+}

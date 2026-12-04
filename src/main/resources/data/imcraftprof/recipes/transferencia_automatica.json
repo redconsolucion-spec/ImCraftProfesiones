@@ -1,0 +1,30 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "vehicle_restored"
+  }
+ ],
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "vehicle_restored:circuit_board",
+   "count": 1
+  },
+  {
+   "item": "minecraft:repeater",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 6
+  },
+  {
+   "pieza": "placa",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:transferencia_automatica"
+ }
+}

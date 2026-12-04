@@ -1,0 +1,31 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "count": 8,
+   "metal": "acero"
+  },
+  {
+   "pieza": "tubo",
+   "count": 4,
+   "metal": "acero"
+  },
+  {
+   "pieza": "varilla",
+   "count": 4,
+   "metal": "acero"
+  },
+  {
+   "item": "imcraftprof:electrodos",
+   "count": 8
+  },
+  {
+   "item": "minecraft:iron_block",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:generador"
+ }
+}

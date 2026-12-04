@@ -1,0 +1,26 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "tubo",
+   "count": 4,
+   "metal": "acero"
+  },
+  {
+   "pieza": "placa",
+   "count": 4,
+   "metal": "acero"
+  },
+  {
+   "item": "minecraft:white_wool",
+   "count": 4
+  },
+  {
+   "item": "imcraftprof:electrodos",
+   "count": 4
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:silenciador_residencial"
+ }
+}

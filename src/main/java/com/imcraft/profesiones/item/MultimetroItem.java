@@ -49,7 +49,11 @@ public class MultimetroItem extends Item {
     private static void medir(ServerLevel l, ServerPlayer p, BlockPos pos, boolean bloque) {
         l.playSound(null, pos, SoundEvents.NOTE_BLOCK_HAT.value(), SoundSource.PLAYERS, 0.4F, 2F);
         p.sendSystemMessage(Component.literal("— Multímetro —").withStyle(ChatFormatting.GOLD));
-        if (bloque && l.getBlockEntity(pos) instanceof EnergiaBlockEntity b) {
+        if (bloque && l.getBlockState(pos).getBlock() instanceof com.imcraft.profesiones.block.generador.GeneradorBlock
+                && l.getBlockEntity(com.imcraft.profesiones.block.generador.GeneradorBlock.principal(pos, l.getBlockState(pos)))
+                instanceof com.imcraft.profesiones.block.generador.GeneradorBlockEntity g) {   // 5.15.2
+            for (String s : g.estado()) p.sendSystemMessage(Component.literal(s).withStyle(ChatFormatting.AQUA));
+        } else if (bloque && l.getBlockEntity(pos) instanceof EnergiaBlockEntity b) {
             p.sendSystemMessage(Component.literal(b.estadoTexto()).withStyle(ChatFormatting.AQUA));
             if (b.tipo() == EnergiaTipo.MOLINO_VIENTO)
                 p.sendSystemMessage(Component.literal(String.format(Locale.ROOT, "Lugar: bioma ×%.1f, %d obstáculos cerca (×%.2f en total)%s",

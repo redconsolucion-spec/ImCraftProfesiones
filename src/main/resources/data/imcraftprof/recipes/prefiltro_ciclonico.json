@@ -1,0 +1,20 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "minecraft:glass",
+   "count": 2
+  },
+  {
+   "pieza": "placa",
+   "count": 1
+  },
+  {
+   "pieza": "tubo",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:prefiltro_ciclonico"
+ }
+}

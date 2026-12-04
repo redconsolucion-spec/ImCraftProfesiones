@@ -1,0 +1,21 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "count": 12,
+   "metal": "acero"
+  },
+  {
+   "item": "minecraft:white_wool",
+   "count": 8
+  },
+  {
+   "item": "imcraftprof:electrodos",
+   "count": 6
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:carcasa_insonorizada"
+ }
+}

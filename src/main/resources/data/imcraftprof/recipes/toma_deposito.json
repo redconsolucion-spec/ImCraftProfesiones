@@ -1,0 +1,21 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "tubo",
+   "count": 2,
+   "metal": "hierro"
+  },
+  {
+   "pieza": "placa",
+   "count": 1
+  },
+  {
+   "item": "minecraft:copper_ingot",
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:toma_deposito"
+ }
+}

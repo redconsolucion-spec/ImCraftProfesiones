@@ -195,6 +195,7 @@ public class MolinoRenderer implements BlockEntityRenderer<EnergiaBlockEntity> {
         public static void onRenderers(EntityRenderersEvent.RegisterRenderers event) {
             event.registerBlockEntityRenderer(ModBlocks.ENERGIA_BE.get(), MolinoRenderer::new);
             event.registerBlockEntityRenderer(ModBlocks.ANEMOMETRO_BE.get(), AnemometroRenderer::new);   // 5.15.1
+            event.registerBlockEntityRenderer(ModBlocks.GENERADOR_BE.get(), GeneradorRenderer::new);   // 5.15.2
         }
 
         @SubscribeEvent
@@ -205,6 +206,7 @@ public class MolinoRenderer implements BlockEntityRenderer<EnergiaBlockEntity> {
             for (String n : new String[]{"seguidor_b", "seguidor_m", "seguidor_sensor", "aspas_fibra_b", "aspas_fibra_m", "freno_disco",
                     "freno_pinza", "volante", "regulador"}) event.register(mej(n));
             event.register(AnemometroRenderer.CAZOLETAS);
+            for (String n : GeneradorRenderer.MODELOS) event.register(GeneradorRenderer.rl(n));   // 5.15.2
         }
 
         @SubscribeEvent

@@ -1,0 +1,25 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "imcraftprof:bateria_auto",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:bobina_cobre",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 4
+  },
+  {
+   "pieza": "placa",
+   "count": 2,
+   "metal": "hierro"
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:arranque_electrico"
+ }
+}

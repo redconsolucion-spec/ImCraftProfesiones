@@ -519,6 +519,17 @@ public final class KitConfig {
         public double energia_aspas = 0.20;
         public double energia_volante = 0.20;
         public double energia_regulador_reserva = 0.10;
+        /** 5.15.2: generador armado. u/s del motor de auto chico y grande, del diésel; turbo y devanado (fracción extra). */
+        public double generador_motor_chico = 20;
+        public double generador_motor_grande = 25;
+        public double generador_motor_diesel = 30;
+        public double generador_turbo = 0.25;
+        public double generador_devanado = 0.15;
+        /** mB de combustible por unidad entregada (más 2 mB/s de gasolina o 1.2 de diésel en marcha sin carga). */
+        public double generador_gasolina_mb = 1.0;
+        public double generador_diesel_mb = 0.7;
+        /** Radio del ruido que atrae monstruos (silenciador ×0.7, residencial ×0.45, carcasa ×0.6). */
+        public double generador_ruido = 32;
         /** Consumo de los muebles de otros mods: "expresión del id del bloque=u/s" (la primera que coincide gana). */
         public List<String> energia_consumos = new ArrayList<>(List.of(
                 ".*(freezer|congelador).*=1.5", ".*(fridge|refri|nevera|refrigerator).*=1",
@@ -558,7 +569,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 35;
+    public static final int AJUSTES_VERSION = 36;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -711,6 +722,19 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 36 && d.mesas_recetas != null) {
+            // 5.15.2: generador armado y sus piezas
+            for (var e : java.util.Map.of(
+                    "soldadura", List.of("imcraftprof:generador", "imcraftprof:tanque_extra", "imcraftprof:silenciador",
+                            "imcraftprof:silenciador_residencial", "imcraftprof:carcasa_insonorizada"),
+                    "taller_mecanico", List.of("imcraftprof:motor_diesel", "imcraftprof:turbocompresor", "imcraftprof:radiador",
+                            "imcraftprof:toma_deposito", "imcraftprof:filtro_aire", "imcraftprof:prefiltro_ciclonico"),
+                    "banco_electronica", List.of("imcraftprof:devanado_cobre", "imcraftprof:ventilador_electrico", "imcraftprof:centralita",
+                            "imcraftprof:transferencia_automatica", "imcraftprof:arranque_electrico")).entrySet()) {
+                List<String> l = d.mesas_recetas.computeIfAbsent(e.getKey(), k -> new ArrayList<>());
+                for (String x : e.getValue()) if (!l.contains(x)) l.add(0, x);
+            }
         }
         if (v < 35 && d.mesas_recetas != null) {
             // 5.15.1: anemómetro y mejoras de los generadores

@@ -330,6 +330,45 @@ public final class ModBlocks {
             BLOCK_ENTITIES.register("anemometro", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.energia.AnemometroBlockEntity::new,
                     ANEMOMETRO.get()).build(null));
 
+    // ------------------------------------------------------------------ 5.15.2: generador armado
+    public static final RegistryObject<Block> GENERADOR = BLOCKS.register("generador", () -> new com.imcraft.profesiones.block.generador.GeneradorBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).strength(3f, 8f).sound(SoundType.METAL).noOcclusion()));
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<com.imcraft.profesiones.block.generador.GeneradorBlockEntity>> GENERADOR_BE =
+            BLOCK_ENTITIES.register("generador", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.generador.GeneradorBlockEntity::new,
+                    GENERADOR.get()).build(null));
+
+    static {
+        ENERGIA_ITEMS.add(ModItems.ITEMS.register("generador", () -> new BlockItem(GENERADOR.get(), new Item.Properties().stacksTo(1)) {
+            @Override
+            public void appendHoverText(net.minecraft.world.item.ItemStack st, @org.jetbrains.annotations.Nullable net.minecraft.world.level.Level l,
+                                        java.util.List<net.minecraft.network.chat.Component> tip, net.minecraft.world.item.TooltipFlag f) {
+                var t = BlockItem.getBlockEntityData(st);
+                int puestas = 0;
+                if (t != null) for (int n : t.getIntArray("nivel")) if (n > 0) puestas++;
+                tip.add(net.minecraft.network.chat.Component.literal(t == null ? "Bastidor con depósito: ocupa 2 bloques; ponle motor, alternador, radiador y centralita."
+                        : String.format(java.util.Locale.ROOT, "%d casillas con pieza · %.1f L de combustible", puestas, t.getDouble("comb") / 1000))
+                        .withStyle(net.minecraft.ChatFormatting.GRAY));
+            }
+        }));
+        for (String id : new String[]{"motor_diesel", "turbocompresor", "devanado_cobre", "radiador", "ventilador_electrico", "centralita",
+                "transferencia_automatica", "tanque_extra", "toma_deposito", "filtro_aire", "prefiltro_ciclonico", "silenciador",
+                "silenciador_residencial", "arranque_electrico", "carcasa_insonorizada"})
+            ENERGIA_ITEMS.add(ModItems.ITEMS.register(id, () -> new Item(new Item.Properties().stacksTo(id.equals("filtro_aire") ? 16 : 1)) {
+                @Override
+                public void appendHoverText(net.minecraft.world.item.ItemStack st, @org.jetbrains.annotations.Nullable net.minecraft.world.level.Level l,
+                                            java.util.List<net.minecraft.network.chat.Component> tip, net.minecraft.world.item.TooltipFlag f) {
+                    tip.add(net.minecraft.network.chat.Component.literal("Pieza del generador armado: clic en el generador para ponerla.")
+                            .withStyle(net.minecraft.ChatFormatting.GRAY));
+                    if (st.hasTag() && st.getTag().contains("imcraft_vida"))
+                        tip.add(net.minecraft.network.chat.Component.literal("Vida: " + st.getTag().getInt("imcraft_vida") + " %")
+                                .withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+                }
+            }));
+        ENERGIA_ITEMS.add(ModItems.ITEMS.register("garrafa", () -> new Item(new Item.Properties().stacksTo(16))));
+        ENERGIA_ITEMS.add(ModItems.ITEMS.register("garrafa_diesel", () -> new Item(new Item.Properties().stacksTo(1))));
+    }
+
     static {
         ENERGIA_ITEMS.add(ModItems.ITEMS.register("anemometro", () -> new BlockItem(ANEMOMETRO.get(), new Item.Properties())));
         ENERGIA_ITEMS.add(ModItems.ITEMS.register("anemometro_mano", () -> new com.imcraft.profesiones.item.AnemometroItem(new Item.Properties().stacksTo(1))));

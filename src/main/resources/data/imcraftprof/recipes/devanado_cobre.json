@@ -1,0 +1,16 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 12
+  },
+  {
+   "item": "imcraftprof:bobina_cobre",
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:devanado_cobre"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "minecraft:paper",
+   "count": 4
+  },
+  {
+   "pieza": "placa",
+   "count": 1,
+   "metal": "hierro"
+  },
+  {
+   "item": "imcraftprof:trapo",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:filtro_aire"
+ }
+}

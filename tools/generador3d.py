@@ -3,10 +3,12 @@ Ocupa 2 bloques (x 0..32, frente = sur, z 16). El bastidor lleva el depósito; e
 motor (de Vehicle Restored -> diésel -> con turbo), filtro de aire, salida de gases, radiador, baterías y carcasa.
 Uso:
   python3 tools/generador3d.py vista salida.html   -> visor 3D + maqueta de la ventana (no toca el mod)
+  python3 tools/generador3d.py mod                 -> 5.15.2: escribe al mod modelos (bastidor, piezas puestas, objetos),
+                                                       blockstate, recetas, botín del bloque e idiomas
 """
-import os, sys
+import os, sys, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from real3d_core import caja as C, vista_html, MATERIALES
+from real3d_core import caja as C, vista_html, MATERIALES, escribir_modelo, A
 
 MATERIALES.update({
     'naranja_gen': ((214, 98, 26), 'metal', 0.05), 'naranja_gen_os': ((168, 72, 18), 'metal', 0.05),
@@ -287,6 +289,102 @@ def grupos():
     return [('Armado paso a paso', g1), ('Piezas y mejoras', g2), ('Combustible', g3)]
 
 
+# ------------------------------------------------------------------ al mod (5.15.2)
+D_OBJ = {'gui': {'rotation': [30, 225, 0], 'translation': [0, 0, 0], 'scale': [0.9, 0.9, 0.9]},
+         'ground': {'rotation': [0, 0, 0], 'translation': [0, 2, 0], 'scale': [0.4, 0.4, 0.4]},
+         'fixed': {'rotation': [0, 180, 0], 'translation': [0, 0, 0], 'scale': [0.7, 0.7, 0.7]},
+         'thirdperson_righthand': {'rotation': [75, 45, 0], 'translation': [0, 2.5, 0], 'scale': [0.4, 0.4, 0.4]},
+         'firstperson_righthand': {'rotation': [0, 45, 0], 'translation': [0, 2, 0], 'scale': [0.45, 0.45, 0.45]},
+         'firstperson_lefthand': {'rotation': [0, 225, 0], 'translation': [0, 2, 0], 'scale': [0.45, 0.45, 0.45]}}
+
+# piezas puestas (las dibuja GeneradorRenderer según la casilla y su nivel)
+PUESTAS = {'motor_vr': motor_vr, 'motor_diesel': motor_diesel, 'turbo': turbo, 'alternador': alternador,
+           'alternador_reforzado': lambda: alternador(True), 'radiador': radiador, 'radiador_ventilador': lambda: radiador(True),
+           'centralita': centralita, 'centralita_transferencia': lambda: centralita(True), 'tanque_extra': tanque_extra,
+           'toma_deposito': toma_deposito, 'filtro': filtro, 'filtro_doble': lambda: filtro(True), 'escape': lambda: salida_gases(0),
+           'silenciador': lambda: salida_gases(1), 'silenciador_residencial': lambda: salida_gases(2), 'arranque': arranque,
+           'carcasa': carcasa}
+# objetos sueltos: id -> (cajas, es, en)
+def objetos():
+    return {'bastidor_generador': (como_objeto(base_comun()), 'Bastidor de generador (con depósito)', 'Generator frame (with tank)'),
+            'motor_diesel': (como_objeto(motor_diesel()), 'Motor diésel', 'Diesel engine'),
+            'turbocompresor': (como_objeto(turbo()), 'Turbocompresor', 'Turbocharger'),
+            'devanado_cobre': (como_objeto([c for c in alternador(True) if c['m'] == 'cobre'] + [C((7.6, 3.6, 4.4), (12.6, 4.0, 11.6), 'fierro_negro')]),
+                               'Devanado de cobre reforzado', 'Reinforced copper winding'),
+            'radiador': (como_objeto(radiador()), 'Radiador', 'Radiator'),
+            'ventilador_electrico': (como_objeto([c for c in radiador(True)][-5:]), 'Ventilador eléctrico', 'Electric fan'),
+            'centralita': (como_objeto(centralita()), 'Centralita (paro de emergencia y disyuntor)', 'Control panel (e-stop and breaker)'),
+            'transferencia_automatica': (como_objeto(centralita(True)[-5:]), 'Transferencia automática', 'Automatic transfer switch'),
+            'tanque_extra': (como_objeto(tanque_extra()), 'Tanque extra de combustible', 'Extra fuel tank'),
+            'toma_deposito': (como_objeto(toma_deposito()), 'Toma para depósito grande', 'Bulk tank inlet'),
+            'filtro_aire': (como_objeto(filtro()), 'Filtro de aire', 'Air filter'),
+            'prefiltro_ciclonico': (como_objeto(filtro(True)[-3:]), 'Prefiltro ciclónico (doble etapa)', 'Cyclonic pre-filter (two-stage)'),
+            'silenciador': (como_objeto(salida_gases(1)), 'Silenciador', 'Muffler'),
+            'silenciador_residencial': (como_objeto(salida_gases(2)), 'Silenciador residencial', 'Residential muffler'),
+            'arranque_electrico': (como_objeto(arranque()), 'Arranque eléctrico (baterías y marcha)', 'Electric starter (batteries and motor)'),
+            'carcasa_insonorizada': (como_objeto(carcasa()), 'Carcasa insonorizada', 'Soundproof enclosure'),
+            'garrafa': (garrafa('plastico'), 'Garrafa vacía', 'Empty jerrycan'),
+            'garrafa_diesel': (garrafa('garrafa_amarilla'), 'Garrafa de diésel (10 L)', 'Diesel jerrycan (10 L)')}
+
+
+def _j(ruta, d):
+    os.makedirs(os.path.dirname(ruta), exist_ok=True)
+    with open(ruta, 'w', encoding='utf-8') as fh: json.dump(d, fh, indent=1, ensure_ascii=False)
+
+
+def al_mod():
+    D = os.path.join(A, '..', '..', 'data', 'imcraftprof')
+    escribir_modelo('generador/bastidor', base_comun(), None, 'gen3d', carpeta_modelo='block')
+    _j(os.path.join(A, 'models', 'block', 'generador', 'vacio.json'),
+       {'textures': {'particle': 'imcraftprof:item/gen3d/generador_bastidor'}, 'elements': []})
+    for k, f in PUESTAS.items(): escribir_modelo('generador/' + k, f(), None, 'gen3d', carpeta_modelo='block')
+    vs = {}
+    for fc, rot in (('south', 0), ('west', 90), ('north', 180), ('east', 270)):
+        vs[f'cola=false,facing={fc}'] = {'model': 'imcraftprof:block/generador/bastidor', 'y': rot}
+        vs[f'cola=true,facing={fc}'] = {'model': 'imcraftprof:block/generador/vacio'}
+    _j(os.path.join(A, 'blockstates', 'generador.json'), {'variants': vs})
+    obj = objetos()
+    for k, (cs, es, en) in obj.items(): escribir_modelo(k, cs, D_OBJ, 'gen3d')
+    _j(os.path.join(A, 'models', 'item', 'generador.json'), {'parent': 'imcraftprof:item/bastidor_generador'})
+    P = 'imcraftprof:'
+    VR = [{'type': 'forge:mod_loaded', 'modid': 'vehicle_restored'}]
+    def pz(p, m=None, n=1): return dict({'pieza': p, 'count': n}, **({'metal': m} if m else {}))
+    def it(i, n=1): return {'item': i if ':' in i else P + i, 'count': n}
+    rec = {
+        'generador': [pz('placa', 'acero', 8), pz('tubo', 'acero', 4), pz('varilla', 'acero', 4), it('electrodos', 8), it('minecraft:iron_block', 1)],
+        'motor_diesel': [pz('placa', 'acero', 8), pz('tubo', 'acero', 4), pz('varilla', 'acero', 4), it('refacciones', 4), it('resortes', 2)],
+        'turbocompresor': [pz('placa', 'acero', 3), pz('tubo', 'acero', 2), it('refacciones', 2), it('resortes', 1)],
+        'devanado_cobre': [it('alambre_cobre', 12), it('bobina_cobre', 2)],
+        'radiador': [pz('placa', 'hierro', 4), pz('tubo', 'hierro', 4), it('minecraft:iron_bars', 2), it('minecraft:copper_ingot', 2)],
+        'ventilador_electrico': [pz('placa', 'hierro', 2), it('bobina_cobre', 1), it('alambre_cobre', 4)],
+        'centralita': [it('vehicle_restored:circuit_board', 1), pz('placa', 'acero', 3), it('alambre_cobre', 6), it('minecraft:comparator', 1),
+                       it('minecraft:red_dye', 1)],
+        'transferencia_automatica': [it('vehicle_restored:circuit_board', 1), it('minecraft:repeater', 2), it('alambre_cobre', 6), pz('placa', None, 1)],
+        'tanque_extra': [pz('placa', 'acero', 6), it('electrodos', 4)],
+        'toma_deposito': [pz('tubo', 'hierro', 2), pz('placa', None, 1), it('minecraft:copper_ingot', 2)],
+        'filtro_aire': [it('minecraft:paper', 4), pz('placa', 'hierro', 1), it('trapo', 1)],
+        'prefiltro_ciclonico': [it('minecraft:glass', 2), pz('placa', None, 1), pz('tubo', None, 1)],
+        'silenciador': [pz('tubo', 'acero', 3), pz('placa', 'acero', 2), it('electrodos', 2)],
+        'silenciador_residencial': [pz('tubo', 'acero', 4), pz('placa', 'acero', 4), it('minecraft:white_wool', 4), it('electrodos', 4)],
+        'arranque_electrico': [it('bateria_auto', 2), it('bobina_cobre', 2), it('alambre_cobre', 4), pz('placa', 'hierro', 2)],
+        'carcasa_insonorizada': [pz('placa', 'acero', 12), it('minecraft:white_wool', 8), it('electrodos', 6)],
+    }
+    for k, ing in rec.items():
+        d = {'type': 'imcraftprof:con_cantidades', 'ingredientes': ing, 'result': {'item': P + k}}
+        if any('vehicle_restored' in i.get('item', '') for i in ing): d = {'conditions': VR, **d}
+        _j(os.path.join(D, 'recipes', k + '.json'), d)
+    _j(os.path.join(D, 'loot_tables', 'blocks', 'generador.json'), {'type': 'minecraft:block', 'pools': []})
+    for idioma, k in (('es_mx', 0), ('es_es', 0), ('en_us', 1)):
+        ruta = os.path.join(A, 'lang', idioma + '.json')
+        datos = json.load(open(ruta, encoding='utf-8'))
+        for i, (_, es, en) in obj.items():
+            if i == 'bastidor_generador': continue
+            datos['item.imcraftprof.' + i] = (es, en)[k]
+        datos['block.imcraftprof.generador'] = ('Generador armado', 'Assembled generator')[k]
+        _j(ruta, datos)
+    print('generador 5.15.2: modelos, blockstate, recetas e idiomas')
+
+
 def con_interfaz(salida):
     html = open(salida, encoding='utf-8').read()
     ui = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'generador_interfaz.html'), encoding='utf-8').read()
@@ -296,7 +394,9 @@ def con_interfaz(salida):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) > 1 and sys.argv[1] == 'vista':
+    if len(sys.argv) > 1 and sys.argv[1] == 'mod':
+        al_mod()
+    elif len(sys.argv) > 1 and sys.argv[1] == 'vista':
         sal = sys.argv[2] if len(sys.argv) > 2 else 'generador3d.html'
         nota = ('Propuesta 5.15.2: nada está en el mod. Ocupa 2 bloques. El bastidor (con el depósito) es el bloque principal: '
                 'clic = su ventana. Botón «Interfaz» = la ventana con el contorno y las casillas (rojo obligatoria, azul acepta '

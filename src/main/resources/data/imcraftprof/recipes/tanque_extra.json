@@ -1,0 +1,17 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "count": 6,
+   "metal": "acero"
+  },
+  {
+   "item": "imcraftprof:electrodos",
+   "count": 4
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:tanque_extra"
+ }
+}

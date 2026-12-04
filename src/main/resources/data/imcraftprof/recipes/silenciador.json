@@ -1,0 +1,22 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "tubo",
+   "count": 3,
+   "metal": "acero"
+  },
+  {
+   "pieza": "placa",
+   "count": 2,
+   "metal": "acero"
+  },
+  {
+   "item": "imcraftprof:electrodos",
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:silenciador"
+ }
+}
