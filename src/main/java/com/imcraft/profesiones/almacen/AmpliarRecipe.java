@@ -2,6 +2,7 @@ package com.imcraft.profesiones.almacen;
 
 import com.imcraft.profesiones.server.EnsambleRecipe;
 import net.minecraft.core.RegistryAccess;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.item.ItemStack;
@@ -69,6 +70,8 @@ public class AmpliarRecipe extends CustomRecipe {
         AlmacenRegistro.Tamano sig = ((AlmacenItem) cont.getItem()).tamano.siguiente();
         ItemStack out = new ItemStack(AlmacenRegistro.ITEMS.get(sig).get());
         if (cont.getTag() != null) out.setTag(cont.getTag().copy());
+        CompoundTag a = AlmacenItem.datos(out);
+        if (a != null) AlmacenBlockEntity.comoNuevo(a);   // 5.14.3: cuerpo nuevo = estado 100
         return out;
     }
 

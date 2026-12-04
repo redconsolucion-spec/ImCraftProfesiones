@@ -22,9 +22,9 @@ public final class AlmacenClient {
     }
 
     /** Llegó la lista del contenedor de la terminal abierta. */
-    public static void datos(int ventana, List<TerminalMenu.Entrada> lista, double usados) {
+    public static void datos(int ventana, List<TerminalMenu.Entrada> lista, double usados, float estado) {
         var p = Minecraft.getInstance().player;
-        if (p != null && p.containerMenu instanceof TerminalMenu m && m.containerId == ventana) m.recibir(lista, usados);
+        if (p != null && p.containerMenu instanceof TerminalMenu m && m.containerId == ventana) m.recibir(lista, usados, estado);
     }
 
     private AlmacenClient() {}

@@ -437,6 +437,9 @@ def modelos():
                 partes.append({'when': {'facing': f}, 'apply': dict({'model': f'imcraftprof:block/{i}'}, **r)})
                 partes.append({'when': {'facing': f, 'candado': 'true'}, 'apply': dict({'model': 'imcraftprof:block/almacen_candado'}, **r)})
                 partes.append({'when': {'facing': f, 'candado': 'false', 'forzado': 'true'}, 'apply': dict({'model': 'imcraftprof:block/almacen_forzado'}, **r)})
+                mat = 'madera' if i == 'arcon_chico' else 'metal'
+                for nv in (1, 2):   # 5.14.3
+                    partes.append({'when': {'facing': f, 'desgaste': str(nv)}, 'apply': dict({'model': f'imcraftprof:block/almacen_desgaste_{mat}_{nv}'}, **r)})
             _json(os.path.join(A, 'blockstates', i + '.json'), {'multipart': partes})
         _json(os.path.join(A, 'models', 'item', i + '.json'), {'parent': f'imcraftprof:block/{i}'})
         pool = {'rolls': 1, 'entries': [{'type': 'minecraft:item', 'name': P_ + i}]}
@@ -451,6 +454,8 @@ def modelos():
     for i, _, fn in PIEZAS3D:
         escribir_modelo(i, fn(), D_PIEZA, 'alm3d')
     escribir_modelo('almacen_candado', candado_puesto(), None, 'alm3d', 'block')
+    for mat in ('madera', 'metal'):
+        for nv in (1, 2): escribir_modelo(f'almacen_desgaste_{mat}_{nv}', desgaste(mat, nv), None, 'alm3d', 'block')
     escribir_modelo('almacen_forzado', forzado(), None, 'alm3d', 'block')
     escribir_modelo('candado_almacen', candado_obj(), D_PIEZA, 'alm3d')
     for _, items in grupos_5141():   # 5.14.1: revista, librito y juegos de ampliación
@@ -664,6 +669,34 @@ def forzado():
     for k, (x0, y0, w) in enumerate(((9.6, 15.0, 2.0), (10.2, 14.5, 2.6), (12.0, 13.9, 1.6))):
         cs.append(C((x0, y0, 16.2), (x0 + w, y0 + 0.15, 16.26), 'hierro_filo', rot=('z', 22.5 if k % 2 else -22.5, (x0, y0, 16.2))))
     cs += [C((10.75, 13.9, 15.9), (11.35, 14.4, 16.25), 'molde_hueco'), C((12.6, 15.0, 15.9), (13.0, 15.6, 16.25), 'oxido')]
+    return cs
+
+
+# ------------------------------------------------------------------ 5.14.3: deterioro visible (encima del contenedor)
+def desgaste(material, nivel):
+    """Manchas de óxido (metal) o madera podrida con moho (madera) en los costados, atrás, arriba y las orillas del frente
+    (lo de en medio del frente lo tapa la terminal). Nivel 1 pocas, nivel 2 muchas y escurridas."""
+    import random
+    r = random.Random(f'{material}{nivel}')
+    mats = ('oxido', 'oxido', 'grieta') if material == 'metal' else ('madera_quemada', 'moho', 'podrido')
+    n = 7 if nivel == 1 else 16
+    cs = []
+    caras = ['east', 'west', 'north', 'up', 'south_izq', 'south_der']
+    for k in range(n):
+        cara = caras[k % len(caras)]
+        w, h = r.uniform(1.2, 3.2), r.uniform(0.8, 2.4) * (1.6 if nivel == 2 and material == 'metal' and cara != 'up' else 1)
+        m = mats[r.randrange(len(mats))]
+        a, b = r.uniform(1, 15 - w), r.uniform(1, 15 - h)
+        if cara == 'east': cs.append(C((16.02, b, a), (16.12, b + h, a + w), m))
+        elif cara == 'west': cs.append(C((-0.12, b, a), (-0.02, b + h, a + w), m))
+        elif cara == 'north': cs.append(C((a, b, -0.12), (a + w, b + h, -0.02), m))
+        elif cara == 'up': cs.append(C((a, 16.02, b), (a + w, 16.12, b + h), m))
+        else:
+            x0 = r.uniform(0.2, 1.4) if cara == 'south_izq' else r.uniform(14.2, 15.4)
+            cs.append(C((x0, b, 16.02), (x0 + 0.5, b + h, 16.12), m))
+    if nivel == 2 and material == 'metal':   # escurrimientos de óxido desde las juntas
+        for x in (0.6, 15.0):
+            cs.append(C((x, 1, 16.02), (x + 0.4, 6, 16.1), 'oxido'))
     return cs
 
 

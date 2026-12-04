@@ -76,6 +76,9 @@ public class AlmacenBlockEntity extends BlockEntity {
     private String forzadoPor = "";
     private int golpes;
     private long ultimoGolpe;
+    // 5.14.3: deterioro (100 = nuevo, 0 = la toma se atora), último repaso y protección con sebo
+    private double estado = 100;
+    private long repaso, tratadoHasta, ultimoArreglo;
 
     public AlmacenBlockEntity(BlockPos pos, BlockState st) {
         super(AlmacenRegistro.BE.get(), pos, st);
@@ -184,8 +187,123 @@ public class AlmacenBlockEntity extends BlockEntity {
         if (level == null || level.isClientSide) return;
         BlockState st = getBlockState();
         if (!(st.getBlock() instanceof AlmacenBlock)) return;
-        BlockState nuevo = st.setValue(AlmacenBlock.CANDADO, candado).setValue(AlmacenBlock.FORZADO, forzado);
+        int dg = estado >= 60 ? 0 : estado >= 25 ? 1 : 2;
+        BlockState nuevo = st.setValue(AlmacenBlock.CANDADO, candado).setValue(AlmacenBlock.FORZADO, forzado).setValue(AlmacenBlock.DESGASTE, dg);
         if (nuevo != st) level.setBlock(worldPosition, nuevo, 3);
+    }
+
+    // ------------------------------------------------------------------ deterioro y mantenimiento (5.14.3)
+
+    /** Puntos por día de juego (24 000 ticks) bajo techo y sin agua. */
+    public static double desgasteBase(AlmacenRegistro.Tamano t) {
+        return switch (t) {
+            case CHICO -> 0.6;
+            case MEDIANO -> 0.4;
+            default -> 0.3;
+        };
+    }
+
+    public double estadoActual() {
+        return estado;
+    }
+
+    /** Estado 0: la toma se atoró (no abre ni deja pasar a las tolvas) hasta repararlo. */
+    public boolean atorado() {
+        return estado <= 0;
+    }
+
+    public boolean tratado() {
+        return level != null && level.getGameTime() < tratadoHasta;
+    }
+
+    public boolean esMadera() {
+        return tamano() == AlmacenRegistro.Tamano.CHICO;
+    }
+
+    /** ¿Le pega el agua? Sin techo encima o con agua al lado. */
+    public boolean expuesto() {
+        if (level == null) return false;
+        if (level.canSeeSky(worldPosition.above())) return true;
+        for (Direction d : Direction.values())
+            if (level.getFluidState(worldPosition.relative(d)).is(net.minecraft.tags.FluidTags.WATER)) return true;
+        return false;
+    }
+
+    /** Al poner el contenedor: el reloj empieza ahora (lo que pasó guardado como objeto no cuenta). */
+    public void reiniciarReloj() {
+        if (level != null) repaso = level.getGameTime();
+    }
+
+    /**
+     * Aplica el deterioro del tiempo que pasó desde el último repaso (se llama al usarlo, al abrir la terminal, con las
+     * tolvas y en los ticks al azar del bloque). Con estado bajo y expuesto, se moja lo delicado.
+     */
+    public void revisar() {
+        if (level == null || level.isClientSide) return;
+        long ahora = level.getGameTime();
+        if (repaso == 0 || repaso > ahora) repaso = ahora;
+        long pasado = ahora - repaso;
+        if (pasado < 200) return;
+        repaso = ahora;
+        double dias = pasado / 24000.0;
+        boolean exp = expuesto();
+        double vel = desgasteBase(tamano()) * (exp ? (level.isRainingAt(worldPosition.above()) ? 6 : 3) : 1);
+        if (ahora < tratadoHasta) vel *= 0.5;
+        double antes = estado;
+        estado = Math.max(0, estado - vel * dias);
+        if (estado < 50 && exp) mojar(dias);
+        if (Math.floor(antes) != Math.floor(estado)) cambio();
+        estado();
+    }
+
+    /** Lo delicado se moja: se pierde una parte (los electrodos quedan mojados). */
+    private void mojar(double dias) {
+        double parte = Math.min(1, 0.03 * dias * (estado < 25 ? 2 : 1));
+        if (parte <= 0) return;
+        java.util.List<Clave> mojar = new ArrayList<>();
+        for (Clave c : datos.keySet()) if (delicado(c.st)) mojar.add(c);
+        for (Clave c : mojar) {
+            Cuenta q = datos.get(c);
+            if (q == null) continue;
+            long k = (long) Math.floor(q.n * parte);
+            if (k == 0 && level.random.nextDouble() < q.n * parte) k = 1;
+            if (k <= 0) continue;
+            ItemStack fuera = sacar(c.st, k, false);
+            if (c.st.getItem() instanceof com.imcraft.profesiones.item.ElectrodoItem && !fuera.isEmpty()) {
+                ItemStack moj = c.st.copy();
+                moj.getOrCreateTag().putBoolean("mojado", true);
+                meter(moj, fuera.getCount(), false);
+            }
+        }
+    }
+
+    public static boolean delicado(ItemStack st) {
+        if (st.getItem() instanceof com.imcraft.profesiones.item.ElectrodoItem) return !com.imcraft.profesiones.item.ElectrodoItem.mojado(st);
+        String id = String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(st.getItem()));
+        String p = id.substring(id.indexOf(':') + 1);
+        return p.equals("gunpowder") || p.equals("paper") || p.equals("sugar") || p.contains("flour") || p.contains("harina")
+                || p.contains("salitre") || p.contains("polvora") || p.startsWith("revista_") || p.startsWith("diy_") || p.equals("book")
+                || p.contains("cigar") || p.contains("tobacco") || p.contains("tabaco") || p.equals("sal") || p.contains("cerillo") || p.contains("match");
+    }
+
+    /** Arreglo: suma estado (tope 100). Devuelve false si fue muy seguido (para no gastar de más al dejar apretado). */
+    public boolean arreglar(double puntos, int diasSebo) {
+        if (level == null) return false;
+        long ahora = level.getGameTime();
+        if (ahora - ultimoArreglo < 10) return false;
+        ultimoArreglo = ahora;
+        revisar();
+        estado = Math.min(100, estado + puntos);
+        if (diasSebo > 0) tratadoHasta = ahora + diasSebo * 24000L;
+        cambio();
+        estado();
+        return true;
+    }
+
+    /** Al ampliarlo queda como nuevo (lleva cuerpo nuevo); se llama sobre la etiqueta copiada. */
+    public static void comoNuevo(CompoundTag almacen) {
+        almacen.putDouble("est", 100);
+        almacen.remove("ut");
     }
 
     /** Cuántos de este objeto caben todavía. */
@@ -274,6 +392,9 @@ public class AlmacenBlockEntity extends BlockEntity {
         if (candadoDe != null) t.putUUID("cd", candadoDe);
         if (forzado) t.putBoolean("fz", true);
         if (!forzadoPor.isEmpty()) t.putString("fzq", forzadoPor);
+        t.putDouble("est", estado);
+        if (repaso != 0) t.putLong("ut", repaso);
+        if (tratadoHasta != 0) t.putLong("trat", tratadoHasta);
         return t;
     }
 
@@ -296,6 +417,9 @@ public class AlmacenBlockEntity extends BlockEntity {
         candadoDe = t.hasUUID("cd") ? t.getUUID("cd") : null;
         forzado = t.getBoolean("fz");
         forzadoPor = t.getString("fzq");
+        estado = t.contains("est") ? t.getDouble("est") : 100;
+        repaso = t.getLong("ut");
+        tratadoHasta = t.getLong("trat");
         recalcular();
         version++;
     }
@@ -364,7 +488,7 @@ public class AlmacenBlockEntity extends BlockEntity {
 
         @Override
         public @NotNull ItemStack insertItem(int slot, @NotNull ItemStack st, boolean simulate) {
-            if (st.isEmpty()) return st;
+            if (st.isEmpty() || atorado()) return st;
             long k = meter(st, st.getCount(), simulate);
             if (k <= 0) return st;
             return k >= st.getCount() ? ItemStack.EMPTY : st.copyWithCount((int) (st.getCount() - k));
@@ -373,7 +497,7 @@ public class AlmacenBlockEntity extends BlockEntity {
         @Override
         public @NotNull ItemStack extractItem(int slot, int amount, boolean simulate) {
             List<Clave> l = lista();
-            if (candado || slot < 0 || slot >= l.size() || amount <= 0) return ItemStack.EMPTY;   // con candado, las tolvas solo meten
+            if (candado || atorado() || slot < 0 || slot >= l.size() || amount <= 0) return ItemStack.EMPTY;   // con candado, las tolvas solo meten
             Clave c = l.get(slot);
             return sacar(c.st, Math.min(amount, c.st.getMaxStackSize()), simulate);
         }

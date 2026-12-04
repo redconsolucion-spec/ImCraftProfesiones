@@ -119,6 +119,15 @@ public class TerminalBlock extends HorizontalDirectionalBlock {
             p.displayClientMessage(Component.literal("Tiene candado: fuérzalo con una cizalla o una palanca.").withStyle(ChatFormatting.GRAY), true);
             return InteractionResult.CONSUME;
         }
+        InteractionResult m = AlmacenBlock.mantenimiento(be, p, hand, lvl, be.getBlockPos());   // 5.14.3: también desde la terminal
+        if (m != null) return m;
+        be.revisar();
+        if (be.atorado()) {
+            p.displayClientMessage(Component.literal("La toma se atoró por el deterioro (0 %): repara el contenedor.")
+                    .withStyle(ChatFormatting.RED), true);
+            lvl.playSound(null, pos, SoundEvents.IRON_TRAPDOOR_CLOSE, SoundSource.BLOCKS, 0.6f, 0.6f);
+            return InteractionResult.CONSUME;
+        }
         if (be.forzado() && !be.forzadoPor().isEmpty() && p.getUUID().equals(be.dueno())) {
             p.sendSystemMessage(Component.literal("¡Forzaron tu " + be.tamano().nombre.toLowerCase(java.util.Locale.ROOT) + "! ("
                     + be.forzadoPor() + ")").withStyle(ChatFormatting.RED));

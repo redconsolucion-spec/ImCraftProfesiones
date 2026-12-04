@@ -39,6 +39,7 @@ public class TerminalMenu extends AbstractContainerMenu {
 
     public List<Entrada> lista = new ArrayList<>();
     public double usados;
+    public float estado = 100;
     public int cambios;
 
     public TerminalMenu(int id, Inventory pinv, BlockPos pos, BlockPos terminal, AlmacenRegistro.Tamano tamano) {
@@ -76,7 +77,7 @@ public class TerminalMenu extends AbstractContainerMenu {
     @Override
     public boolean stillValid(Player p) {
         if (p.level().isClientSide) return true;
-        return be() != null && be().puede(p) && p.level().getBlockState(terminal).getBlock() instanceof TerminalBlock
+        return be() != null && be().puede(p) && !be().atorado() && p.level().getBlockState(terminal).getBlock() instanceof TerminalBlock
                 && p.distanceToSqr(terminal.getX() + 0.5, terminal.getY() + 0.5, terminal.getZ() + 0.5) <= 64;
     }
 
@@ -161,9 +162,10 @@ public class TerminalMenu extends AbstractContainerMenu {
     }
 
     /** Cliente: llegó la lista. */
-    public void recibir(List<Entrada> l, double usados) {
+    public void recibir(List<Entrada> l, double usados, float estado) {
         this.lista = l;
         this.usados = usados;
+        this.estado = estado;
         this.cambios++;
     }
 }

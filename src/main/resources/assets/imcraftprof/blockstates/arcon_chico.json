@@ -29,6 +29,24 @@
   },
   {
    "when": {
+    "facing": "south",
+    "desgaste": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_desgaste_madera_1"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "desgaste": "2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_desgaste_madera_2"
+   }
+  },
+  {
+   "when": {
     "facing": "west"
    },
    "apply": {
@@ -54,6 +72,26 @@
    },
    "apply": {
     "model": "imcraftprof:block/almacen_forzado",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "desgaste": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_desgaste_madera_1",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "desgaste": "2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_desgaste_madera_2",
     "y": 90
    }
   },
@@ -89,6 +127,26 @@
   },
   {
    "when": {
+    "facing": "north",
+    "desgaste": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_desgaste_madera_1",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "desgaste": "2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_desgaste_madera_2",
+    "y": 180
+   }
+  },
+  {
+   "when": {
     "facing": "east"
    },
    "apply": {
@@ -114,6 +172,26 @@
    },
    "apply": {
     "model": "imcraftprof:block/almacen_forzado",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "desgaste": "1"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_desgaste_madera_1",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "desgaste": "2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_desgaste_madera_2",
     "y": 270
    }
   }

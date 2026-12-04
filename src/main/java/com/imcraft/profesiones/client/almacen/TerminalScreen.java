@@ -257,7 +257,10 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
     protected void renderLabels(GuiGraphics g, int mx, int my) {
         g.drawString(font, "Tu inventario", 8, inventoryLabelY, 0xFFD9CFAE, false);
         String n = miles(filtrada.size()) + (filtrada.size() == 1 ? " tipo" : " tipos");
-        g.drawString(font, n, imageWidth - 8 - font.width(n), inventoryLabelY, 0xFFAEB5BE, false);
+        String e = String.format(Locale.ROOT, "estado %.0f %%", menu.estado);
+        int ce = menu.estado < 25 ? 0xFFE0563C : menu.estado < 60 ? 0xFFE3C46E : 0xFF8FC27A;   // 5.14.3
+        g.drawString(font, e, imageWidth - 8 - font.width(e), inventoryLabelY, ce, false);
+        g.drawString(font, n, imageWidth - 8 - font.width(e) - 8 - font.width(n), inventoryLabelY, 0xFFAEB5BE, false);
     }
 
     private static void remache(GuiGraphics g, int x, int y) {

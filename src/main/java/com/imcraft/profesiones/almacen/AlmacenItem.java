@@ -56,6 +56,9 @@ public class AlmacenItem extends BlockItem {
             l.add(Component.literal(String.format(Locale.ROOT, "Lleno: %.1f %% · %d tipos de objeto", pct, t.getInt("t")))
                     .withStyle(ChatFormatting.GOLD));
         } else l.add(Component.literal("Vacío").withStyle(ChatFormatting.DARK_GRAY));
+        if (t != null && t.contains("est") && t.getDouble("est") < 99.5)
+            l.add(Component.literal(String.format(Locale.ROOT, "Estado: %.0f %%", t.getDouble("est")))
+                    .withStyle(t.getDouble("est") < 25 ? ChatFormatting.RED : t.getDouble("est") < 60 ? ChatFormatting.YELLOW : ChatFormatting.GRAY));
         if (t != null && t.getBoolean("cand")) l.add(Component.literal("Con candado").withStyle(ChatFormatting.GRAY));
         else if (t != null && t.getBoolean("fz")) l.add(Component.literal("Lo forzaron (sin candado)").withStyle(ChatFormatting.RED));
         l.add(Component.literal("Sin ventana: ponle una terminal en la toma del frente.").withStyle(ChatFormatting.DARK_GRAY));

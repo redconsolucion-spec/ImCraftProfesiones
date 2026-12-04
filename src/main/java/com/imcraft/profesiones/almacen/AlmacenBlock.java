@@ -36,6 +36,9 @@ public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBl
             net.minecraft.world.level.block.state.properties.BooleanProperty.create("candado");
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty FORZADO =
             net.minecraft.world.level.block.state.properties.BooleanProperty.create("forzado");
+    /** 5.14.3: desgaste visible (0 bien, 1 desgastado, 2 muy dañado: óxido o madera podrida). */
+    public static final net.minecraft.world.level.block.state.properties.IntegerProperty DESGASTE =
+            net.minecraft.world.level.block.state.properties.IntegerProperty.create("desgaste", 0, 2);
     /** Golpes de cizalla o palanca para que ceda el candado (uno cada 8 ticks: ~4 s). */
     public static final int GOLPES = 10;
 
@@ -44,12 +47,12 @@ public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBl
     public AlmacenBlock(AlmacenRegistro.Tamano tamano, Properties props) {
         super(props);
         this.tamano = tamano;
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(CANDADO, false).setValue(FORZADO, false));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(CANDADO, false).setValue(FORZADO, false).setValue(DESGASTE, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-        b.add(FACING, CANDADO, FORZADO);
+        b.add(FACING, CANDADO, FORZADO, DESGASTE);
     }
 
     /** Herramienta para forzar candados: cizalla o palanca (de cualquier mod). */
@@ -106,6 +109,88 @@ public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBl
         return null;
     }
 
+    // ------------------------------------------------------------------ deterioro (5.14.3)
+
+    @Override
+    public boolean isRandomlyTicking(BlockState st) {
+        return true;
+    }
+
+    @Override
+    public void randomTick(BlockState st, net.minecraft.server.level.ServerLevel lvl, BlockPos pos, net.minecraft.util.RandomSource r) {
+        if (lvl.getBlockEntity(pos) instanceof AlmacenBlockEntity be) be.revisar();
+    }
+
+    /**
+     * Mantenimiento con clic derecho. Madera: 2 tablones en la mano + 4 clavos en el inventario (+20). Metal: una placa en
+     * la mano + 4 remaches en el inventario (+20), o el cepillo de alambre para quitar el óxido (+8, hasta 90). Los dos:
+     * sebo = protección por 30 días (se desgasta a la mitad) y +3.
+     */
+    @Nullable
+    public static InteractionResult mantenimiento(AlmacenBlockEntity be, Player p, InteractionHand hand, Level lvl, BlockPos donde) {
+        ItemStack h = p.getItemInHand(hand);
+        if (h.isEmpty()) return null;
+        boolean madera = be.esMadera();
+        String id = String.valueOf(net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(h.getItem()));
+        boolean sebo = h.is(com.imcraft.profesiones.item.ModItems.SEBO.get());
+        boolean tablones = madera && h.is(net.minecraft.tags.ItemTags.PLANKS);
+        boolean placa = !madera && h.getItem() instanceof com.imcraft.profesiones.item.PiezaItem pi && pi.forma.equals("placa");
+        boolean cepillo = !madera && id.equals("imcraftprof:cepillo_alambre");
+        if (!sebo && !tablones && !placa && !cepillo) return null;
+        if (lvl.isClientSide) return InteractionResult.SUCCESS;
+        be.revisar();
+        if (be.estadoActual() >= 100 && !sebo) {
+            p.displayClientMessage(Component.literal("Está como nuevo.").withStyle(ChatFormatting.GRAY), true);
+            return InteractionResult.CONSUME;
+        }
+        net.minecraft.world.item.Item clavo = madera ? com.imcraft.profesiones.item.ModItems.CLAVOS.get() : com.imcraft.profesiones.item.ModItems.REMACHES.get();
+        boolean instant = p.getAbilities().instabuild;
+        if ((tablones || placa) && !instant && contar(p, clavo) < 4) {
+            p.displayClientMessage(Component.literal("Te faltan 4 " + (madera ? "clavos" : "remaches") + " en el inventario.")
+                    .withStyle(ChatFormatting.GOLD), true);
+            return InteractionResult.CONSUME;
+        }
+        if (tablones && !instant && h.getCount() < 2) {
+            p.displayClientMessage(Component.literal("Necesitas 2 tablones.").withStyle(ChatFormatting.GOLD), true);
+            return InteractionResult.CONSUME;
+        }
+        if (cepillo && be.estadoActual() >= 90) {
+            p.displayClientMessage(Component.literal("Ya no tiene óxido que quitar: le falta lámina nueva (placa y remaches).")
+                    .withStyle(ChatFormatting.GRAY), true);
+            return InteractionResult.CONSUME;
+        }
+        double puntos = sebo ? 3 : cepillo ? Math.min(8, 90 - be.estadoActual()) : 20;
+        if (!be.arreglar(puntos, sebo ? 30 : 0)) return InteractionResult.CONSUME;
+        if (!instant) {
+            if (cepillo) h.hurtAndBreak(1, p, x -> x.broadcastBreakEvent(hand));
+            else h.shrink(tablones ? 2 : 1);
+            if (tablones || placa) gastar(p, clavo, 4);
+        }
+        com.imcraft.profesiones.server.SkillData.addXp(p, madera ? "carpinteria" : "mecanica", sebo ? 1 : 3);
+        lvl.playSound(null, donde, sebo ? net.minecraft.sounds.SoundEvents.HONEY_BLOCK_PLACE : madera
+                ? net.minecraft.sounds.SoundEvents.WOOD_PLACE : net.minecraft.sounds.SoundEvents.ANVIL_USE,
+                net.minecraft.sounds.SoundSource.BLOCKS, 0.7f, 1.2f);
+        p.displayClientMessage(Component.literal(String.format(Locale.ROOT, sebo ? "Le pusiste sebo: aguanta más (estado %.0f %%)."
+                : "Lo reparaste: estado %.0f %%.", be.estadoActual())).withStyle(ChatFormatting.GREEN), true);
+        return InteractionResult.CONSUME;
+    }
+
+    private static int contar(Player p, net.minecraft.world.item.Item it) {
+        int n = 0;
+        for (ItemStack x : p.getInventory().items) if (x.is(it)) n += x.getCount();
+        return n;
+    }
+
+    private static void gastar(Player p, net.minecraft.world.item.Item it, int n) {
+        for (ItemStack x : p.getInventory().items) {
+            if (n <= 0) return;
+            if (!x.is(it)) continue;
+            int k = Math.min(n, x.getCount());
+            x.shrink(k);
+            n -= k;
+        }
+    }
+
     /** Con candado ajeno no se puede picar: hay que forzarlo primero. */
     @Override
     public float getDestroyProgress(BlockState st, Player p, net.minecraft.world.level.BlockGetter lvl, BlockPos pos) {
@@ -140,6 +225,7 @@ public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBl
         super.setPlacedBy(lvl, pos, st, quien, item);
         if (!lvl.isClientSide && lvl.getBlockEntity(pos) instanceof AlmacenBlockEntity be) {
             if (quien instanceof Player p && be.dueno() == null) be.dueno(p.getUUID());
+            be.reiniciarReloj();   // 5.14.3: lo que pasó guardado como objeto no lo desgasta
             be.estado();   // 5.14.2: el candado que traía se ve
         }
     }
@@ -151,13 +237,21 @@ public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBl
             InteractionResult r = candado(be0, p, hand, lvl, pos);
             if (r != null) return r;
         }
+        if (lvl.getBlockEntity(pos) instanceof AlmacenBlockEntity be1 && be1.puede(p)) {
+            InteractionResult r = mantenimiento(be1, p, hand, lvl, pos);   // 5.14.3
+            if (r != null) return r;
+        }
         if (p.getItemInHand(hand).getItem() instanceof BlockItem) return InteractionResult.PASS;
         if (lvl.isClientSide) return InteractionResult.SUCCESS;
         if (lvl.getBlockEntity(pos) instanceof AlmacenBlockEntity be) {
+            be.revisar();
             double pct = be.usados() * 100.0 / be.capacidad();
             p.displayClientMessage(Component.literal(String.format(Locale.ROOT, "%s: %.1f %% lleno (%s de %s lugares, %d tipos). ",
                     tamano.nombre, pct, AlmacenItem.miles((long) Math.ceil(be.usados())), AlmacenItem.miles(be.capacidad()), be.datos().size()))
                     .withStyle(ChatFormatting.GOLD)
+                    .append(Component.literal(String.format(Locale.ROOT, "Estado %.0f %%%s. ", be.estadoActual(),
+                            be.atorado() ? " (atorado: repáralo)" : be.tratado() ? ", con sebo" : ""))
+                            .withStyle(be.estadoActual() < 25 ? ChatFormatting.RED : be.estadoActual() < 60 ? ChatFormatting.YELLOW : ChatFormatting.GRAY))
                     .append(Component.literal(be.candado() ? (be.puede(p) ? "Con tu candado. " : "Tiene candado. ")
                             : be.forzado() ? "Lo forzaron. " : "").withStyle(be.forzado() && !be.candado() ? ChatFormatting.RED : ChatFormatting.GRAY))
                     .append(Component.literal("Se usa con una terminal pegada a la toma del frente.").withStyle(ChatFormatting.GRAY)), true);
