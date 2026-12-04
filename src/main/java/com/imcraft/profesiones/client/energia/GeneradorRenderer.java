@@ -25,7 +25,7 @@ public class GeneradorRenderer implements BlockEntityRenderer<GeneradorBlockEnti
 
     public static final String[] MODELOS = {"motor_vr", "motor_diesel", "turbo", "alternador", "alternador_reforzado", "radiador",
             "radiador_ventilador", "centralita", "centralita_transferencia", "tanque_extra", "toma_deposito", "filtro", "filtro_doble",
-            "escape", "silenciador", "silenciador_residencial", "arranque", "carcasa"};
+            "escape", "silenciador", "silenciador_residencial", "arranque", "carcasa", "manguera"};
 
     public GeneradorRenderer(BlockEntityRendererProvider.Context ctx) {}
 
@@ -69,6 +69,7 @@ public class GeneradorRenderer implements BlockEntityRenderer<GeneradorBlockEnti
         ModelBlockRenderer r = Minecraft.getInstance().getBlockRenderer().getModelRenderer();
         int[] dm = {0};
         List<String> l = piezas(be, dm);
+        if (be.deposito != null) manguera(be, ps, buf, r, st, mm.getModel(rl("manguera")), luz);   // 5.15.3c
         ps.pushPose();
         ps.translate(0.5, 0, 0.5);
         ps.mulPose(Axis.YP.rotationDegrees(-st.getValue(GeneradorBlock.FACING).toYRot()));
@@ -84,6 +85,34 @@ public class GeneradorRenderer implements BlockEntityRenderer<GeneradorBlockEnti
             if (tiembla) ps.popPose();
         }
         ps.popPose();
+    }
+
+    /** Manguera de la toma del generador a la válvula del depósito, colgando un poco, en 10 tramos. */
+    private static void manguera(GeneradorBlockEntity be, PoseStack ps, MultiBufferSource buf, ModelBlockRenderer r, BlockState st,
+                                 net.minecraft.client.resources.model.BakedModel mod, int luz) {
+        var o = be.getBlockPos();
+        var a = be.local(28.3, 1.7, 18.4).subtract(o.getX(), o.getY(), o.getZ());
+        var b = com.imcraft.profesiones.block.aceite.DepositoBlockEntity.valvula(be.deposito).subtract(o.getX(), o.getY(), o.getZ());
+        double largo = a.distanceTo(b), caida = Math.min(1.2, largo * 0.08);
+        int n = 10;
+        net.minecraft.world.phys.Vec3 antes = a;
+        for (int i = 1; i <= n; i++) {
+            double t = i / (double) n;
+            var p = a.lerp(b, t).add(0, -caida * 4 * t * (1 - t), 0);
+            var d = p.subtract(antes);
+            double l = d.length();
+            if (l > 1e-4) {
+                ps.pushPose();
+                ps.translate(antes.x, antes.y, antes.z);
+                ps.mulPose(Axis.YP.rotation((float) Math.atan2(d.x, d.z)));
+                ps.mulPose(Axis.XP.rotation((float) Math.asin(-d.y / l)));
+                ps.scale(1, 1, (float) l);
+                ps.translate(-0.5, -0.5, 0);
+                MolinoRenderer.modelo(ps, buf, r, st, mod, luz);
+                ps.popPose();
+            }
+            antes = p;
+        }
     }
 
     @Override

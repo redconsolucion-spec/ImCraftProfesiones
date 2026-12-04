@@ -211,6 +211,54 @@ def planta_nivel():
     return [C((7.3, 0, 1.25), (8.7, 16, 1.32), 'biodiesel_ambar')]
 
 
+# ------------------------------------------------------------------ 5.15.3c: depósito grande (2×2×3, esquina en 0,0,0; frente z−)
+MATERIALES.update({'tanque_pintura': ((206, 210, 196), 'metal', 0.05), 'tanque_franja': ((196, 54, 40), 'liso', 0.04),
+                   'concreto_base': ((150, 148, 142), 'piedra', 0.10), 'manguera_negra': ((30, 30, 32), 'piedra', 0.05)})
+
+
+def redondo_y8(cx, cz, r, y0, y1, m):
+    """Cilindro de 8 lados más fino (para el tanque grande)."""
+    return redondo_y(cx, cz, r, y0, y1, m, ancho=0.42) + girar(redondo_y(cx, cz, r * 0.97, y0, y1, m, ancho=0.42), ('y', 45, (cx, y0, cz)))
+
+
+def deposito():
+    cs = [C((0, 0, 0), (32, 1.6, 32), 'concreto_base')]
+    for z0 in (4, 24):   # cunas
+        cs += [C((3, 1.6, z0), (29, 4.0, z0 + 4), 'fierro_negro')]
+    cs += redondo_y8(16, 16, 14.6, 3.0, 44.0, 'tanque_pintura')
+    cs += redondo_y8(16, 16, 14.8, 30.0, 32.0, 'tanque_franja')
+    cs += redondo_y8(16, 16, 12.0, 44.0, 45.6, 'tanque_pintura') + redondo_y8(16, 16, 7.0, 45.6, 46.6, 'tanque_pintura')
+    cs += [C((13.6, 46.6, 13.6), (18.4, 47.6, 18.4), 'fierro_negro'),                                                # registro
+           C((22.0, 45.0, 22.0), (23.4, 47.8, 23.4), 'acero'), C((21.4, 47.8, 21.4), (24.0, 48.0, 24.0), 'acero')]   # venteo
+    # mirilla del nivel (x 22-23.2, al frente) con sus soportes
+    cs += [C((21.6, 5.0, 0.6), (23.6, 43.0, 1.4), 'acero'), C((22.0, 6.0, 0.3), (23.2, 42.0, 0.6), 'vidrio')]
+    for y in (5.0, 42.0): cs.append(C((21.4, y, 0.2), (23.8, y + 1.0, 1.6), 'fierro_negro'))
+    # válvula de salida (al frente, abajo, centro) con volante rojo
+    cs += [C((14.8, 3.0, -0.6), (17.2, 5.6, 1.6), 'laton'), C((15.4, 3.6, -1.6), (16.6, 5.0, -0.6), 'laton'),
+           C((14.0, 6.0, -0.4), (18.0, 6.6, 0.4), 'pintura_roja'), C((15.7, 5.6, -0.2), (16.3, 6.0, 0.2), 'acero')]
+    # escalera al costado (x+)
+    for x0 in (29.6, 31.2):
+        cs.append(C((x0, 2, 13.4), (x0 + 0.6, 47, 14.0), 'acero'))
+        cs.append(C((x0, 2, 18.0), (x0 + 0.6, 47, 18.6), 'acero'))
+    for y in range(4, 46, 4): cs.append(C((29.6, y, 14.0), (31.8, y + 0.5, 18.0), 'acero'))
+    # letrero
+    cs += [C((6.0, 20.0, 1.25), (14.0, 26.0, 1.3), 'blanco'), C((6.4, 23.6, 1.3), (13.6, 25.4, 1.35), 'tanque_franja'),
+           C((6.8, 21.0, 1.3), (13.2, 22.4, 1.35), 'negro')]
+    return cs
+
+
+def _cortar(cs, y0, y1, dy):
+    out = []
+    for c in cs:
+        a, b = list(c['a']), list(c['b'])
+        if b[1] <= y0 or a[1] >= y1: continue
+        a[1] = max(a[1], y0) - dy; b[1] = min(b[1], y1) - dy
+        r = c['r']
+        if r: r = (r[0], r[1], (r[2][0], r[2][1] - dy, r[2][2]))
+        out.append(dict(c, a=a, b=b, r=r))
+    return out
+
+
 NOMBRES = {'aceite': ('Aceite vegetal (1 L)', 'Vegetable oil (1 L)'), 'aceite_usado': ('Aceite usado (1 L)', 'Used cooking oil (1 L)'),
            'biodiesel': ('Biodiésel (1 L)', 'Biodiesel (1 L)'), 'glicerina': ('Glicerina', 'Glycerin'),
            'garrafa_biodiesel': ('Garrafa de biodiésel (10 L)', 'Biodiesel jerrycan (10 L)'),
@@ -218,7 +266,8 @@ NOMBRES = {'aceite': ('Aceite vegetal (1 L)', 'Vegetable oil (1 L)'), 'aceite_us
            'rueda_hidraulica': ('Rueda hidráulica', 'Water wheel'), 'molino_aceite': ('Molino de aceite de piedras', 'Stone oil mill'),
            'prensa_electrica': ('Prensa de aceite eléctrica', 'Electric oil press'), 'reactor_biodiesel': ('Reactor de biodiésel', 'Biodiesel reactor'),
            'decantador': ('Decantador', 'Settling tank'), 'agitador_reactor': ('Agitador del reactor', 'Reactor agitator'),
-           'tanque_grande_reactor': ('Tanque grande del reactor', 'Large reactor tank')}
+           'tanque_grande_reactor': ('Tanque grande del reactor', 'Large reactor tank'),
+           'deposito_grande': ('Depósito grande de combustible (4 000 L)', 'Large fuel tank (4,000 L)')}
 
 
 def _j(ruta, d):
@@ -260,6 +309,22 @@ def mod():
     import generador3d as G2
     escribir_modelo('agitador_reactor', G2.como_objeto(reactor_agitador() + reactor_agitador_giro()), D_OBJ, 'ace3d')
     escribir_modelo('tanque_grande_reactor', G2.como_objeto(reactor_tanque()), D_OBJ, 'ace3d')
+    dep = deposito()
+    escribir_modelo('aceite/deposito_abajo', _cortar(dep, -16, 32, 0), None, 'ace3d', carpeta_modelo='block')
+    escribir_modelo('aceite/deposito_arriba', _cortar(dep, 32, 48, 32), None, 'ace3d', carpeta_modelo='block')
+    escribir_modelo('aceite/deposito_nivel', [C((22.25, 0, 0.2), (22.95, 16, 0.25), 'biodiesel_ambar')], None, 'ace3d', carpeta_modelo='block')
+    escribir_modelo('generador/manguera', [C((7.4, 7.4, 0), (8.6, 8.6, 16), 'manguera_negra')], None, 'ace3d', carpeta_modelo='block')
+    escribir_modelo('deposito_grande', G2.como_objeto(dep), D_OBJ, 'ace3d')
+    _j(os.path.join(A, 'models', 'block', 'aceite', 'vacio.json'), {'textures': {'particle': 'imcraftprof:item/ace3d/aceite_deposito_abajo'}, 'elements': []})
+    vs = {}
+    for k in range(12):
+        vs[f'parte={k}'] = {'model': 'imcraftprof:block/aceite/' + ('deposito_abajo' if k == 0 else 'deposito_arriba' if k == 8 else 'vacio')}
+    _j(os.path.join(A, 'blockstates', 'deposito_grande.json'), {'variants': vs})
+    _j(os.path.join(D, 'recipes', 'deposito_grande.json'), {'type': 'imcraftprof:con_cantidades', 'ingredientes': [
+        {'pieza': 'placa', 'metal': 'acero', 'count': 24}, {'pieza': 'tubo', 'metal': 'acero', 'count': 4},
+        {'item': 'imcraftprof:electrodos', 'count': 12}, {'item': 'minecraft:glass_pane', 'count': 1}, {'item': 'minecraft:copper_ingot', 'count': 2}],
+        'result': {'item': 'imcraftprof:deposito_grande'}})
+    _j(os.path.join(D, 'loot_tables', 'blocks', 'deposito_grande.json'), {'type': 'minecraft:block', 'pools': []})
     for bid, mod in (('rueda_hidraulica', 'rueda_fija'), ('molino_aceite', 'molino_aceite'), ('prensa_electrica', 'prensa_electrica'),
                      ('reactor_biodiesel', 'reactor_biodiesel'), ('decantador', 'decantador')):
         vs = {}
@@ -303,7 +368,7 @@ def mod():
         ruta = os.path.join(A, 'lang', idioma + '.json')
         datos = json.load(open(ruta, encoding='utf-8'))
         for i, n in NOMBRES.items(): datos['item.imcraftprof.' + i] = n[k]
-        for b in ('prensa_tornillo', 'rueda_hidraulica', 'molino_aceite', 'prensa_electrica', 'reactor_biodiesel', 'decantador'):
+        for b in ('prensa_tornillo', 'rueda_hidraulica', 'molino_aceite', 'prensa_electrica', 'reactor_biodiesel', 'decantador', 'deposito_grande'):
             datos['block.imcraftprof.' + b] = NOMBRES[b][k]
         _j(ruta, datos)
     print('aceite 5.15.3a: modelos, recetas, etiqueta e idiomas')

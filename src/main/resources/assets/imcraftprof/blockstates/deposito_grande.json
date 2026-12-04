@@ -1,0 +1,40 @@
+{
+ "variants": {
+  "parte=0": {
+   "model": "imcraftprof:block/aceite/deposito_abajo"
+  },
+  "parte=1": {
+   "model": "imcraftprof:block/aceite/vacio"
+  },
+  "parte=2": {
+   "model": "imcraftprof:block/aceite/vacio"
+  },
+  "parte=3": {
+   "model": "imcraftprof:block/aceite/vacio"
+  },
+  "parte=4": {
+   "model": "imcraftprof:block/aceite/vacio"
+  },
+  "parte=5": {
+   "model": "imcraftprof:block/aceite/vacio"
+  },
+  "parte=6": {
+   "model": "imcraftprof:block/aceite/vacio"
+  },
+  "parte=7": {
+   "model": "imcraftprof:block/aceite/vacio"
+  },
+  "parte=8": {
+   "model": "imcraftprof:block/aceite/deposito_arriba"
+  },
+  "parte=9": {
+   "model": "imcraftprof:block/aceite/vacio"
+  },
+  "parte=10": {
+   "model": "imcraftprof:block/aceite/vacio"
+  },
+  "parte=11": {
+   "model": "imcraftprof:block/aceite/vacio"
+  }
+ }
+}

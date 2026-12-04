@@ -642,5 +642,7 @@
  "item.imcraftprof.tanque_grande_reactor": "Large reactor tank",
  "block.imcraftprof.prensa_electrica": "Electric oil press",
  "block.imcraftprof.reactor_biodiesel": "Biodiesel reactor",
- "block.imcraftprof.decantador": "Settling tank"
+ "block.imcraftprof.decantador": "Settling tank",
+ "item.imcraftprof.deposito_grande": "Large fuel tank (4,000 L)",
+ "block.imcraftprof.deposito_grande": "Large fuel tank (4,000 L)"
 }

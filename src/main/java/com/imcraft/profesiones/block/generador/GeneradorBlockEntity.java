@@ -64,6 +64,9 @@ public class GeneradorBlockEntity extends BlockEntity implements com.imcraft.pro
     private double entregado, pedido;
     public double dado, pedidoUltimo;
     private int sobrecarga;
+    /** 5.15.3c: depósito grande conectado con manguera (necesita la toma), o null. */
+    @Nullable
+    public BlockPos deposito;
     /** Al romperlo en creativo no suelta el objeto. */
     public boolean sinSoltar;
 
@@ -186,7 +189,10 @@ public class GeneradorBlockEntity extends BlockEntity implements com.imcraft.pro
             temp += (20 - temp) * 0.03;
             if (recalentado && temp < 60) recalentado = false;
         }
-        if (l.getGameTime() % 100 < 20) transferencia(l);
+        if (l.getGameTime() % 100 < 20) {
+            transferencia(l);
+            if (deposito != null) desdeDeposito(l);
+        }
         setChanged();
         if (cambio) sync();
     }
@@ -228,6 +234,32 @@ public class GeneradorBlockEntity extends BlockEntity implements com.imcraft.pro
         l.sendParticles(dado > 0.1 ? ParticleTypes.LARGE_SMOKE : ParticleTypes.SMOKE, h.x, h.y, h.z, 2, 0.03, 0.05, 0.03, 0.01);
         float vol = (float) Math.min(1.2, r / 32.0);
         l.playSound(null, worldPosition, SoundEvents.MINECART_RIDING, SoundSource.BLOCKS, vol * 0.5F, "diesel".equals(tipoComb) ? 0.45F : 0.6F);
+    }
+
+    /** 5.15.3c: con la manguera, se llena del depósito grande cuando su tanque baja de la mitad. */
+    private void desdeDeposito(ServerLevel l) {
+        if (nivel(Casilla.DEPOSITO) < 2) {
+            deposito = null;
+            sync();
+            avisar(l, "Sin la toma, la manguera del generador quedó suelta.", ChatFormatting.GOLD);
+            return;
+        }
+        if (!l.isLoaded(deposito)) return;
+        var d = com.imcraft.profesiones.block.aceite.DepositoBlock.maestro(l, deposito);
+        if (d == null) {
+            deposito = null;
+            sync();
+            return;
+        }
+        if (combustible >= capacidad() / 2.0 || d.litros < 0.1) return;
+        String motor = combustibleMotor();
+        if (motor.isEmpty() || !motor.equals(d.tipo)) return;
+        double[] q = d.sacar(Math.min((capacidad() - combustible) / 1000.0, 50));
+        if (q[0] <= 0) return;
+        combustible += q[0] * 1000;
+        bio += q[1] * 1000;
+        tipoComb = motor;
+        setChanged();
     }
 
     /** Con transferencia automática: prende si las baterías cercanas bajan del 20 % y apaga cuando se llenan. */
@@ -528,6 +560,7 @@ public class GeneradorBlockEntity extends BlockEntity implements com.imcraft.pro
         t.putBoolean("auto", auto);
         t.putDouble("temp", temp);
         t.putLong("seg", segundos);
+        if (deposito != null) t.putLong("dep", deposito.asLong());
     }
 
     @Override
@@ -548,6 +581,7 @@ public class GeneradorBlockEntity extends BlockEntity implements com.imcraft.pro
         auto = t.getBoolean("auto");
         temp = t.contains("temp") ? t.getDouble("temp") : 20;
         segundos = t.getLong("seg");
+        deposito = t.contains("dep") ? BlockPos.of(t.getLong("dep")) : null;
     }
 
     @Override
@@ -575,7 +609,8 @@ public class GeneradorBlockEntity extends BlockEntity implements com.imcraft.pro
 
     @Override
     public AABB getRenderBoundingBox() {
-        return new AABB(worldPosition).inflate(2, 1, 2);
+        AABB b = new AABB(worldPosition).inflate(2, 1, 2);
+        return deposito == null ? b : b.minmax(new AABB(deposito).inflate(1));
     }
 
     public static void limpiar() {

@@ -188,6 +188,15 @@ public class PlantaBlockEntity extends BlockEntity {
             trabajando = true;
             if (l.random.nextInt(60) == 0) gastar(l, 1);
         }
+        if (garrafasVacias == 0 && biodiesel > 0) {   // 5.15.3c: sin garrafas, al depósito grande pegado
+            for (Direction d : Direction.values()) {
+                DepositoBlockEntity dep = DepositoBlock.maestro(l, worldPosition.relative(d));
+                if (dep == null) continue;
+                double q = dep.meter("diesel", Math.min(biodiesel, 4), Math.min(biodiesel, 4));
+                if (q > 0) biodiesel -= q;
+                break;
+            }
+        }
         while (garrafasVacias > 0 && biodiesel >= 10 && garrafasLlenas < 16) {
             garrafasVacias--;
             garrafasLlenas++;

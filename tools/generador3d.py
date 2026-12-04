@@ -222,12 +222,12 @@ def arranque():
 def carcasa():
     """Carcasa insonorizada: paneles con rejillas, puertas con manijas, salida arriba y bisagras."""
     cs = [C((0, 2.6, 0.2), (32, 16.6, 0.8), 'naranja_gen'), C((0, 2.6, 15.2), (32, 16.6, 15.8), 'naranja_gen'),
-          C((0, 2.6, 0.8), (0.6, 16.6, 15.2), 'naranja_gen'), C((31.4, 2.6, 0.8), (32, 16.6, 15.2), 'naranja_gen'),
+          C((0, 2.6, 0.8), (0.6, 16.6, 15.2), 'naranja_gen'), C((31.2, 2.6, 0.8), (31.8, 16.6, 15.2), 'naranja_gen'),
           C((0, 16.6, 0.2), (32, 17.2, 15.8), 'naranja_gen_os')]
     for x0 in (1.5, 11.5, 21.5):   # puertas al frente
         cs += [C((x0, 3.4, 15.8), (x0 + 9, 15.6, 15.9), 'naranja_gen_os'), C((x0 + 7.6, 8.4, 15.9), (x0 + 8.2, 10.4, 16.3), 'acero_filo')]
         for k in range(6): cs.append(C((x0 + 1, 11 + k * 0.7, 15.9), (x0 + 6.5, 11.3 + k * 0.7, 16.05), 'molde_hueco'))
-    for k in range(8): cs.append(C((31.95, 5 + k * 1.2, 3), (32.1, 5.5 + k * 1.2, 13), 'molde_hueco'))   # rejilla del radiador
+    for k in range(8): cs.append(C((31.8, 5 + k * 1.2, 3), (31.95, 5.5 + k * 1.2, 13), 'molde_hueco'))   # rejilla del radiador
     cs += [C((17.6, 17.2, 8.6), (20.6, 18.4, 11.4), 'motor_gris'), C((17.4, 18.4, 8.4), (20.8, 18.6, 11.6), 'motor_gris_os')]   # salida
     cs += [C((2, 13.8, 15.9), (6, 15.0, 16.0), 'blanco'), C((2.4, 14.1, 16.0), (5.6, 14.7, 16.05), 'pintura_roja')]   # letrero
     return cs

@@ -384,7 +384,16 @@ public final class ModBlocks {
             BLOCK_ENTITIES.register("planta_biodiesel", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.aceite.PlantaBlockEntity::new,
                     PLANTA.values().stream().map(RegistryObject::get).toArray(Block[]::new)).build(null));
 
+    // 5.15.3c: depósito grande
+    public static final RegistryObject<Block> DEPOSITO = BLOCKS.register("deposito_grande", () -> new com.imcraft.profesiones.block.aceite.DepositoBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(4f, 8f).sound(SoundType.METAL).noOcclusion()));
+    @SuppressWarnings("ConstantConditions")
+    public static final RegistryObject<BlockEntityType<com.imcraft.profesiones.block.aceite.DepositoBlockEntity>> DEPOSITO_BE =
+            BLOCK_ENTITIES.register("deposito_grande", () -> BlockEntityType.Builder.of(com.imcraft.profesiones.block.aceite.DepositoBlockEntity::new,
+                    DEPOSITO.get()).build(null));
+
     static {
+        ENERGIA_ITEMS.add(ModItems.ITEMS.register("deposito_grande", () -> new BlockItem(DEPOSITO.get(), new Item.Properties().stacksTo(1))));
         ENERGIA_ITEMS.add(ModItems.ITEMS.register("rueda_hidraulica", () -> new BlockItem(RUEDA_HIDRAULICA.get(), new Item.Properties().stacksTo(1))));
         ENERGIA_ITEMS.add(ModItems.ITEMS.register("molino_aceite", () -> new BlockItem(MOLINO_ACEITE.get(), new Item.Properties().stacksTo(1))));
     }

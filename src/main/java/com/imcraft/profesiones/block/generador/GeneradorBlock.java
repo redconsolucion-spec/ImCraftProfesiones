@@ -159,13 +159,38 @@ public class GeneradorBlock extends BaseEntityBlock {
             }
             GeneradorMenu.abrir(sp, be);   // 5.15.2b: la ventana (arrancar, paro, casillas)
             return InteractionResult.CONSUME;
-        } else if (p.isShiftKeyDown() && esLlave(mano)) r = be.quitarUltima(sp);
+        } else if (mano.is(ModItems.MANGUERA.get())) r = manguera(sp, be, mano);   // 5.15.3c
+        else if (p.isShiftKeyDown() && esLlave(mano)) r = be.quitarUltima(sp);
         else if (be.destino(mano) != null) r = be.poner(sp, mano);
         else if (mano.is(ModItems.ALAMBRE_COBRE.get())) r = be.reparar(sp, mano, true);
         else if (id(mano).equals("imcraftprof:refacciones")) r = be.reparar(sp, mano, false);
         else if ((r = combustible(sp, be, mano, s -> p.setItemInHand(hand, s), p.isShiftKeyDown())) == null) return InteractionResult.PASS;
         if (r != null) msg(sp, r, ChatFormatting.YELLOW);
         return InteractionResult.CONSUME;
+    }
+
+    /** 5.15.3c: manguera ya conectada a un depósito: la conecta a este generador (necesita la toma; 16 bloques). */
+    private static String manguera(ServerPlayer p, GeneradorBlockEntity be, ItemStack mano) {
+        var tag = mano.getTag();
+        if (tag == null || !tag.contains("imcraft_dep")) {
+            if (be.deposito == null) return "Primero da clic con la manguera en un depósito grande.";
+            be.deposito = null;
+            be.sync();
+            return "Desconectaste la manguera del depósito.";
+        }
+        if (be.nivel(Casilla.DEPOSITO) < 2) return "Al generador le falta la toma para depósito grande.";
+        BlockPos dep = BlockPos.of(tag.getLong("imcraft_dep"));
+        var d = com.imcraft.profesiones.block.aceite.DepositoBlock.maestro(p.level(), dep);
+        if (d == null) {
+            tag.remove("imcraft_dep");
+            return "Ese depósito ya no está.";
+        }
+        if (d.centro().distanceTo(be.getBlockPos().getCenter()) > 16) return "El depósito está a más de 16 bloques: la manguera no llega.";
+        be.deposito = d.getBlockPos();
+        be.sync();
+        if (!p.getAbilities().instabuild) mano.shrink(1);
+        p.serverLevel().playSound(null, be.getBlockPos(), SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 0.6F, 1.2F);
+        return "Conectaste la manguera: el generador se llenará solo del depósito (" + d.nombre() + ").";
     }
 
     private static String id(ItemStack st) {

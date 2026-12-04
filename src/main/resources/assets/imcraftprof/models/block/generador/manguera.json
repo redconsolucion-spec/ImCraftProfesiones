@@ -1,0 +1,76 @@
+{
+ "textures": {
+  "t": "imcraftprof:item/ace3d/generador_manguera",
+  "particle": "imcraftprof:item/ace3d/generador_manguera"
+ },
+ "elements": [
+  {
+   "from": [
+    7.4,
+    7.4,
+    0
+   ],
+   "to": [
+    8.6,
+    8.6,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.25,
+      0.0,
+      1.875,
+      0.625
+     ],
+     "texture": "#t"
+    },
+    "south": {
+     "uv": [
+      1.875,
+      0.0,
+      2.5,
+      0.625
+     ],
+     "texture": "#t"
+    },
+    "east": {
+     "uv": [
+      2.5,
+      0.0,
+      10.5,
+      0.625
+     ],
+     "texture": "#t"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      8.0,
+      8.0,
+      8.625
+     ],
+     "texture": "#t"
+    },
+    "up": {
+     "uv": [
+      0.0,
+      0.0,
+      0.625,
+      8.0
+     ],
+     "texture": "#t"
+    },
+    "down": {
+     "uv": [
+      0.625,
+      0.0,
+      1.25,
+      8.0
+     ],
+     "texture": "#t"
+    }
+   }
+  }
+ ]
+}

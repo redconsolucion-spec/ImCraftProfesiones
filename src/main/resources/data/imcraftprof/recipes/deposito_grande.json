@@ -1,0 +1,30 @@
+{
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "pieza": "placa",
+   "metal": "acero",
+   "count": 24
+  },
+  {
+   "pieza": "tubo",
+   "metal": "acero",
+   "count": 4
+  },
+  {
+   "item": "imcraftprof:electrodos",
+   "count": 12
+  },
+  {
+   "item": "minecraft:glass_pane",
+   "count": 1
+  },
+  {
+   "item": "minecraft:copper_ingot",
+   "count": 2
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:deposito_grande"
+ }
+}

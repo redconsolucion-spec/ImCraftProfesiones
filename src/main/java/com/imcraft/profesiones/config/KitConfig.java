@@ -590,7 +590,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 39;
+    public static final int AJUSTES_VERSION = 40;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -743,6 +743,11 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 40 && d.mesas_recetas != null) {
+            // 5.15.3c: depósito grande
+            List<String> l = d.mesas_recetas.computeIfAbsent("soldadura", k -> new ArrayList<>());
+            if (!l.contains("imcraftprof:deposito_grande")) l.add(0, "imcraftprof:deposito_grande");
         }
         if (v < 39 && d.mesas_recetas != null) {
             // 5.15.3b: planta de biodiésel

@@ -642,5 +642,7 @@
  "item.imcraftprof.tanque_grande_reactor": "Tanque grande del reactor",
  "block.imcraftprof.prensa_electrica": "Prensa de aceite eléctrica",
  "block.imcraftprof.reactor_biodiesel": "Reactor de biodiésel",
- "block.imcraftprof.decantador": "Decantador"
+ "block.imcraftprof.decantador": "Decantador",
+ "item.imcraftprof.deposito_grande": "Depósito grande de combustible (4 000 L)",
+ "block.imcraftprof.deposito_grande": "Depósito grande de combustible (4 000 L)"
 }
