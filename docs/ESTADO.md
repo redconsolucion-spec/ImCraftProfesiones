@@ -1,6 +1,6 @@
 # ImCraft: estado del proyecto (para continuar en un chat nuevo)
 
-Última actualización: 3-dic-2026 (20:55). Versión en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **5.12.1** (compila; falta probar en el juego, igual que todo desde la 4.19.x).
+Última actualización: 3-dic-2026 (21:10). Versión en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **5.13.0** (compila; falta probar en el juego, igual que todo desde la 4.19.x). **En curso: mochilas, tanda 1 (5.13.0-5.13.2)**.
 
 > **Para Claude en el chat nuevo:** lee ESTADO completo (corto) y `CLAUDE.md`. Lo siguiente está en `docs/PROPUESTA_MOCHILAS.md` (léelo completo si toca mochilas). El detalle de todo lo hecho (versiones 4.19 a 5.12, rutas y generadores, pendientes viejos, datos técnicos) está en `docs/HISTORIAL.md` (lo de 4.18 y antes, en `docs/archivo/HISTORIAL_viejo.md`): **no lo leas entero**, búscalo con `grep -n` por versión o palabra clave (§3b = dónde está cada cosa en detalle; §4 = cada versión; §6b ciudades; §7 pendientes viejos; §8 datos técnicos). Diseños: `docs/PROPUESTA_MOCHILAS.md`, `docs/PROPUESTA_ALMACENAMIENTO.md`; ideas posibles en `docs/IDEAS.md` (la propuesta de componentes ya cerrada está en `docs/archivo/`). Herramientas: `tools/LEEME.md`.
 
@@ -36,7 +36,7 @@
 
 - **Repo:** `redconsolucion-spec/ImCraftProfesiones`. Paquete `com.imcraft.profesiones`, modid `imcraftprof`. Compilar: `gh workflow run build.yml --ref plano-propio` (luego `gh run watch`). `prueba.yml` **no se usa**. `gh api` REST (GraphQL da 403).
 - **Generadores Python** en `tools/` (edificios, casas, muebles 3D, recursos de ítems y modelos 3D por familia: `herramientas3d.py`, `medicina3d.py`, `materiales3d.py`, `refuerzos3d.py`, `piezas3d.py`, `energia_recursos.py`, `conocimiento_recursos.py` + `categorias.txt`).
-- **Java clave:** `config/KitConfig` (ajustes, `AJUSTES_VERSION` = 18), `data/Temas` (temas y categorías/libritos, `VERSION` = 8), `data/Mesas` (qué se hace en cada mesa), `server/Conocimiento` (intentos, fallas, XP al fabricar), `server/SkillData`, `world/*` (ciudades, servicios, muebles).
+- **Java clave:** `config/KitConfig` (ajustes, `AJUSTES_VERSION` = 27), `data/Temas` (temas y categorías/libritos, `VERSION` = 8), `data/Mesas` (qué se hace en cada mesa), `server/Conocimiento` (intentos, fallas, XP al fabricar), `server/SkillData`, `world/*` (ciudades, servicios, muebles).
 - **Serie 4.21 (componentes):** `server/Componentes` (NBT `imcraft_comp`, efectos, re-amarrar, descripción), `server/EnsambleRecipe` (yunque: pieza + palos/mango + amarre, cambiar mango, incrustar), `server/TalladoRecipe` + `item/MangoItem`, `server/Rareza` (maestría, rareza, nombres; `data/imcraftprof/nombres_rareza.json`), `server/Alma` (ligado al alma, humor, maldiciones), `server/Temperamentos` (temperamentos de las épicas, Promesa, rasgos del legendario; mixin `ItemStackTemperamentoMixin`; `item/RestosItem`; tecla R `HabilidadPacket`), `server/Leyenda` (4.22: nivel 11 secreto, SavedData `imcraftprof_leyendas`, títulos, obras), `server/CalidadEvents` (arma toda la descripción), mixins `ItemStackDesgasteMixin` (desgaste) e `ItemFabricadoMixin` (al fabricar: arreglos de ligadas, calidad del mango, maestría/rareza).
 - **Taller (5.2):** `server/TallerRecipe` (desarmar en el taller mecánico, afilar, enmangar), `mixin/BallestaCargaMixin`; bautizar en el yunque en `Leyenda.onYunque`.
 - **Armaduras con forro y correas (5.1):** `server/Armaduras` (NBT `imcraft_arm`), `server/ArmaduraRecipe`. **Caña, tijeras y encendedor (5.1):** `server/UtilRecipe` (efectos en `Tiro`), `mixin/CanaPicadaMixin`.
@@ -45,6 +45,7 @@
 - **Colocables (4.20):** `block/Colocables` (lista por id: GRANDE, PILA, MONTON), `ObjetoPuestoBlock` + renderer.
 - **Energía (4.19):** `block/energia/*`, `server/Energia`.
 - **Enlatar (5.8):** `server/Enlatar` (calor, sellar, sin baño María, estados, botín que empeora, botulismo, revista/librito `conservas`), `server/EnlatarRecipe`, `server/AbrirLataRecipe`, `item/EnlatadoItem` (NBT `imcraft_lata`), `client/EnlatadoClient`; edad congelada `fz` en `Comida`; ajustes `enlatar_*`; recursos `tools/enlatar_recursos.py`.
+- **Retales (5.13.0):** `server/Retales` (material por conjunto y pieza; ropa de otros mods por etiqueta `imcraftprof:retal/<mat>` o palabras del id), `server/RetalRecipe` (prenda + tijeras o cuchillo), rasgar en `outfit/OutfitArmorItem`; ítems `retal_*` (el de tela es el trapo); modelos con `tools/mochilas3d.py modelos retales` (texturas en `textures/item/moch3d/`).
 - **Vida de las mejoras (5.11):** `item/MejoraItem` (NBT `imcraft_mej`, `vida`, `rota`, `gastar`, `arreglar`), `MesaBlockEntity.activa/gastarMejoras/arreglarMejora` (lo llama `MesaEvents.usar`), reparar en `MesaBlockEntity.limpiar` y `LimpiezaItem`; ajustes `mejoras_*`.
 - **Herramientas armadas según su mango (5.12):** `tools/herramientas_mango3d.py` (modelos en `models/item/armada/`, texturas en `textures/item/armada3d/`, modelos vanilla con overrides en `assets/minecraft/models/item/`), propiedades en `client/HerramientaMangoClient`.
 - **Gráficos 3D realistas (5.11, en curso):** núcleo `tools/real3d_core.py` (textura propia por modelo, 4 texeles por px, veta y bisel = relieve) + visor `tools/real3d_visor.html`; lote 1 en `tools/componentes3d.py` (`vista` / `modelos`; texturas en `textures/item/comp3d/`).
@@ -59,6 +60,7 @@
 ## 4. Lo hecho recientemente (una línea por versión; detalle completo en HISTORIAL §4)
 
 Todo compila; **nada de esto se ha probado en el juego** (el usuario va probando; preguntar y marcar).
+- **5.13.0** retales por material al rasgar (con tijeras o cuchillo; a mano solo trapos) y cortar ropa de cualquier mod en la cuadrícula.
 - **5.12.1** moldes viejos de la fragua en 3D realista (`componentes3d.py`); ya no quedan gráficos pendientes.
 - **5.12.0** herramientas vanilla armadas según su mango y cabeza (`herramientas_mango3d.py`, `client/HerramientaMangoClient`).
 - **5.11.0-5.11.3** vida de las mejoras de todas las mesas (rota → repuesto de su mesa); molino 3D animado; gráficos 3D realistas (componentes, latas por grupo, frascos, bloques, 33 mejoras y su versión rota, ícono de peso).
@@ -73,7 +75,7 @@ Fases A y B hechas y compiladas, sin probar. Pendientes C (reparto por tipo, emb
 
 ## 6. Pendientes, en orden
 
-1. **Mochilas propias (LO SIGUIENTE):** diseño y gráficos aprobados; **falta luz verde** y que el usuario elija «todo seguido» o «dos tandas». Todo en `docs/PROPUESTA_MOCHILAS.md` (15 mochilas, 6 retales, peso de carga, 19 mejoras, plan 5.13.0-5.13.4, visores).
+1. **Mochilas propias (EN CURSO, luz verde 3-dic, «dos tandas»):** tanda 1 = 5.13.0 retales (hecho) → 5.13.1 las 15 mochilas → 5.13.2 peso de lo que cargas; jar para que el usuario pruebe; tanda 2 = 5.13.3 y 5.13.4 (mejoras). Decisiones de candado y almacenamiento en `docs/PROPUESTA_MOCHILAS.md` (inventario `IItemHandler`, UUID del dueño, succionador solo saca).
 2. **Almacenamiento estilo Tom's** (diseñado, después de las mochilas): `docs/PROPUESTA_ALMACENAMIENTO.md`.
 3. **Pruebas en el juego (el usuario).** Orden sugerido: 4.21.x (fabricar épicas; `/give` no sirve) → 4.20.x → 4.19.x → comida 5.3-5.10 → 5.11-5.12 → lo viejo (HISTORIAL §7). Ajustar lo que pida. Números míos para afinar en casi todo.
 4. **Cotejar en el juego** la olla y la tabla de Farmer's Delight y la palangana de Butchery (enganchadas sin verificar; HISTORIAL 5.3.3 y 5.5.0).
