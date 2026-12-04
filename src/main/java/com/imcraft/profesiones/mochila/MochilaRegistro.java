@@ -40,6 +40,12 @@ public final class MochilaRegistro {
             MEJORAS.put(m.clave(), ModItems.ITEMS.register(m.id(), () -> new MochilaMejoraItem(m, new Item.Properties())));
     }
 
+    /** 5.13.3: bolsa de plástico negra y sábana blanca (para envolver la mochila rota) y los dos bultos. */
+    public static final RegistryObject<Item> BOLSA = ModItems.ITEMS.register("bolsa_plastico", () -> new Item(new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> SABANA = ModItems.ITEMS.register("sabana", () -> new Item(new Item.Properties().stacksTo(16)));
+    public static final RegistryObject<Item> BULTO_BOLSA = ModItems.ITEMS.register("bulto_bolsa", () -> new BultoItem("bolsa", new Item.Properties()));
+    public static final RegistryObject<Item> BULTO_SABANA = ModItems.ITEMS.register("bulto_sabana", () -> new BultoItem("sabana", new Item.Properties()));
+
     public static final RegistryObject<Block> BLOQUE = ModBlocks.BLOCKS.register("mochila_piso",
             () -> new MochilaBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOL).strength(0.4f).sound(SoundType.WOOL)
                     .noOcclusion().pushReaction(PushReaction.DESTROY)));

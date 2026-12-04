@@ -116,7 +116,7 @@ public final class Mesas {
                             "imcraftprof:delantal_cocina", "imcraftprof:bata", "imcraftprof:gorro_cocina", "imcraftprof:manopla",
                             "imcraftprof:orejeras", "sophisticatedbackpacks:*", "imcraftprof:mochila_morral", "imcraftprof:mochila_lona",
                             "imcraftprof:mochila_cuero", "imcraftprof:mochila_herramientas", "imcraftprof:mochila_excursionista",
-                            "imcraftprof:mochila_montanismo", "imcraftprof:correas_acolchadas", "imcraftprof:cinturon_cadera")),
+                            "imcraftprof:mochila_montanismo", "imcraftprof:correas_acolchadas", "imcraftprof:cinturon_cadera", "imcraftprof:sabana")),
             new Mesa("medicina", "Medicina", 1, false,
                     List.of("imcraftprof:jabon", "imcraftprof:solvente"), "imcraftprof:instrumental",
                     "¡Te picaste con instrumental sucio!", "nada",

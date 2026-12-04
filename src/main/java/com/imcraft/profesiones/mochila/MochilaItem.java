@@ -98,7 +98,7 @@ public class MochilaItem extends Item implements ICurioItem {
         st.setDamageValue(Math.min(st.getMaxDamage() - 1, st.getDamageValue() + n));
         if (!antes && rota(st) && p != null) {
             p.displayClientMessage(Component.literal("¡Se rompió tu " + st.getHoverName().getString()
-                    + "! Párchala con retales para volver a abrirla.").withStyle(ChatFormatting.RED), false);
+                    + "! Se le van a caer cosas: párchala o envuélvela en una bolsa o sábana.").withStyle(ChatFormatting.RED), false);
             p.level().playSound(null, p.blockPosition(), SoundEvents.WOOL_BREAK, SoundSource.PLAYERS, 1f, 0.6f);
         }
     }
@@ -199,7 +199,7 @@ public class MochilaItem extends Item implements ICurioItem {
 
     @Override
     public void onCraftedBy(ItemStack st, Level level, Player p) {
-        if (level.isClientSide || st.getTag() != null && st.getTag().contains(EnsambleRecipe.CALIDAD)) return;
+        if (level.isClientSide || st.getTag() != null && (st.getTag().contains(EnsambleRecipe.CALIDAD) || st.getTag().contains(MochilaInventario.TAG))) return;
         int lv = SkillData.level(p, "costura");
         int cal = lv < 2 ? 1 : lv < 5 ? 2 : lv < 8 ? 3 : 4;
         st.getOrCreateTag().putInt(EnsambleRecipe.CALIDAD, cal);
@@ -306,7 +306,7 @@ public class MochilaItem extends Item implements ICurioItem {
         return new ICapabilityProvider() {
             @Override
             public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
-                if (cap != ForgeCapabilities.ITEM_HANDLER || rota(st)) return LazyOptional.empty();
+                if (cap != ForgeCapabilities.ITEM_HANDLER) return LazyOptional.empty();
                 return LazyOptional.of(() -> MochilaInventario.de(st, null)).cast();
             }
         };
@@ -332,7 +332,8 @@ public class MochilaItem extends Item implements ICurioItem {
             tip.add(Component.literal("Depósito: " + a + "/" + Mochilas.TRAGOS + " tragos" + (a > 0 ? (aguaPura(st) ? " (purificada)" : " (sin purificar)") : ""))
                     .withStyle(ChatFormatting.AQUA));
         }
-        if (rota(st)) tip.add(Component.literal("ROTA: no abre. Párchala con " + nombreParche() + " en la cuadrícula").withStyle(ChatFormatting.RED));
+        if (rota(st)) tip.add(Component.literal("ROTA: se le caen cosas. Párchala con " + nombreParche() + " + hilo, o envuélvela en una bolsa o sábana")
+                .withStyle(ChatFormatting.RED));
         tip.add(Component.literal("Clic derecho: abrir · Shift + clic derecho: ponértela o dejarla en el piso").withStyle(ChatFormatting.DARK_GRAY));
     }
 

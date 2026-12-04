@@ -192,6 +192,13 @@ public final class ModLoot {
         mas("armeria", d(M + "tactica", 1));
         mas("edificio/motel", d(M + "excursionista", 1));
         mas("bodega", d(M + "lona", 1));
+        // 5.13.3: bolsa de plástico negra y sábana (para envolver la mochila rota)
+        mas("cocina", d(P + "bolsa_plastico", 3, 1, 3));
+        mas("edificio/supermercado", d(P + "bolsa_plastico", 4, 1, 4));
+        mas("bodega", d(P + "bolsa_plastico", 2, 1, 2));
+        mas("recamara", d(P + "sabana", 3));
+        mas("edificio/motel", d(P + "sabana", 3));
+        mas("edificio/hospital", d(P + "sabana", 2));
     }
 
     private static void add(String table, int empty, Drop... drops) {

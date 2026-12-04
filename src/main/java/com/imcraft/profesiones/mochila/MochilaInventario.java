@@ -171,7 +171,7 @@ public class MochilaInventario implements IItemHandlerModifiable {
     /** ¿Este objeto cabe en un espacio de este tipo? */
     public static boolean cabe(Esp tipo, ItemStack st) {
         if (st.isEmpty()) return true;
-        if (st.getItem() instanceof MochilaItem) return false;
+        if (st.getItem() instanceof MochilaItem || st.getItem() instanceof BultoItem) return false;
         if (st.getItem() instanceof BlockItem bi && bi.getBlock() instanceof ShulkerBoxBlock) return false;
         return switch (tipo) {
             case NORMAL -> true;

@@ -3,7 +3,7 @@ Cada mochila se dibuja suelta (objeto) y puesta en un personaje (vista de cómo 
 Coordenadas locales de una mochila: x centrado en 0, y de 0 (abajo) hacia arriba, z de 0 (pegada a la espalda) hacia afuera.
 Uso:
   python3 tools/mochilas3d.py vista salida.html   -> visor 3D (no toca el mod)
-  python3 tools/mochilas3d.py modelos [retales|mochilas|mejoras]   -> escribe al mod (texturas en textures/item/moch3d/)
+  python3 tools/mochilas3d.py modelos [retales|mochilas|mejoras|bultos]   -> escribe al mod (texturas en textures/item/moch3d/)
 """
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -518,6 +518,12 @@ def modelos(que=('retales', 'mochilas')):
         modelos_mochilas(); n += len(MOCHILAS) * 2
     if 'mejoras' in que:
         n += modelos_mejoras()
+    if 'bultos' in que:
+        escribir_modelo('bolsa_plastico', bolsa_plastico(), D_PISO, 'moch3d')
+        escribir_modelo('sabana', sabana(), D_PISO, 'moch3d')
+        escribir_modelo('bulto_bolsa', bulto_bolsa(), D_MOCH_MOD, 'moch3d')
+        escribir_modelo('bulto_sabana', bulto_sabana(), D_MOCH_MOD, 'moch3d')
+        n += 4
     print(n, 'modelos')
 
 
@@ -677,7 +683,7 @@ def modelos_mejoras():
 
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'modelos':
-        modelos(tuple(sys.argv[2:]) or ('retales', 'mochilas', 'mejoras'))
+        modelos(tuple(sys.argv[2:]) or ('retales', 'mochilas', 'mejoras', 'bultos'))
         sys.exit()
     if len(sys.argv) > 1 and sys.argv[1] == 'bultos':
         sal = sys.argv[2] if len(sys.argv) > 2 else 'bultos.html'

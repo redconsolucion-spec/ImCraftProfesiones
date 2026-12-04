@@ -78,6 +78,87 @@ public final class MochilaEventos {
                 .withStyle(ChatFormatting.GOLD), true);
     }
 
+    // ------------------------------------------------------------------ 5.13.3: rota pierde cosas; el bulto va en las manos
+
+    /** Cada 30 s, 25 % de que a una mochila rota que cargas se le caiga una pila al azar. */
+    public static final int PERDIDA_CADA = 600;
+    public static final float PERDIDA_PROB = 0.25F;
+
+    @SubscribeEvent
+    public static void onPerdidas(TickEvent.PlayerTickEvent e) {
+        if (e.phase != TickEvent.Phase.END || !(e.player instanceof ServerPlayer p)) return;
+        manos(p);
+        if (p.tickCount % PERDIDA_CADA != 300 || p.isCreative() || p.isSpectator()) return;
+        List<ItemStack> mochilas = new ArrayList<>();
+        ItemStack puesta = MochilaItem.puesta(p);
+        if (!puesta.isEmpty()) mochilas.add(puesta);
+        for (ItemStack st : p.getInventory().items) if (st.getItem() instanceof MochilaItem) mochilas.add(st);
+        for (ItemStack st : p.getInventory().offhand) if (st.getItem() instanceof MochilaItem) mochilas.add(st);
+        for (ItemStack st : mochilas) {
+            if (!MochilaItem.rota(st) || MochilaItem.ocupados(st) == 0) continue;
+            if (p.containerMenu instanceof MochilaMenu mm && mm.es(st)) continue;
+            if (p.getRandom().nextFloat() >= PERDIDA_PROB) continue;
+            MochilaInventario inv = MochilaInventario.de(st, null);
+            List<Integer> llenos = new ArrayList<>();
+            for (int i = 0; i < inv.getSlots(); i++) if (!inv.getStackInSlot(i).isEmpty()) llenos.add(i);
+            if (llenos.isEmpty()) continue;
+            int i = llenos.get(p.getRandom().nextInt(llenos.size()));
+            ItemStack cae = inv.getStackInSlot(i).copy();
+            inv.setStackInSlot(i, ItemStack.EMPTY);
+            // cae detrás de ti
+            var atras = p.getLookAngle().multiply(1, 0, 1).normalize().scale(-0.8);
+            var ent = new net.minecraft.world.entity.item.ItemEntity(p.level(), p.getX() + atras.x, p.getY() + 0.8, p.getZ() + atras.z, cae);
+            ent.setDefaultPickUpDelay();
+            p.level().addFreshEntity(ent);
+            p.displayClientMessage(Component.literal("¡Se te cayó " + cae.getCount() + " × " + cae.getHoverName().getString()
+                    + " por el hoyo de la mochila!").withStyle(ChatFormatting.GOLD), false);
+        }
+    }
+
+    /** El bulto solo va en las manos; si pesa más que tu límite, en la principal y con la otra vacía. */
+    private static void manos(ServerPlayer p) {
+        var inv = p.getInventory();
+        int sel = inv.selected;
+        for (int i = 0; i < inv.items.size(); i++) {
+            ItemStack st = inv.items.get(i);
+            if (!(st.getItem() instanceof BultoItem) || i == sel) continue;
+            if (!BultoItem.pesado(p, st) && inv.offhand.get(0).isEmpty()) {
+                inv.offhand.set(0, st);
+                inv.items.set(i, ItemStack.EMPTY);
+            } else if (!(inv.items.get(sel).getItem() instanceof BultoItem)) {
+                // se queda pegado a la mano: lo que tenías ahí pasa a su lugar
+                inv.items.set(i, inv.items.get(sel));
+                inv.items.set(sel, st);
+            } else {
+                inv.items.set(i, ItemStack.EMPTY);
+                p.drop(st, false);
+                aviso(p, "No puedes cargar dos bultos: se te cayó uno.");
+            }
+        }
+        ItemStack mano = inv.items.get(sel), otra = inv.offhand.get(0);
+        if (otra.getItem() instanceof BultoItem && BultoItem.pesado(p, otra) && !(mano.getItem() instanceof BultoItem)) {
+            inv.offhand.set(0, mano);
+            inv.items.set(sel, otra);
+            mano = otra;
+            otra = inv.offhand.get(0);
+        }
+        if (mano.getItem() instanceof BultoItem && !otra.isEmpty() && BultoItem.pesado(p, mano)) {
+            inv.offhand.set(0, ItemStack.EMPTY);
+            if (otra.getItem() instanceof BultoItem || !inv.add(otra)) p.drop(otra, false);
+            aviso(p, "El bulto pesa mucho: lo cargas con las dos manos.");
+        }
+    }
+
+    private static final java.util.Map<java.util.UUID, Long> AVISO = new java.util.concurrent.ConcurrentHashMap<>();
+
+    private static void aviso(ServerPlayer p, String txt) {
+        long t = p.level().getGameTime();
+        Long antes = AVISO.get(p.getUUID());
+        if (antes != null && t - antes < 60) return;
+        AVISO.put(p.getUUID(), t);
+        p.displayClientMessage(Component.literal(txt).withStyle(ChatFormatting.GRAY), true);
+    }
+
     // ------------------------------------------------------------------ hidratación
 
     private static void beber(ServerPlayer p) {

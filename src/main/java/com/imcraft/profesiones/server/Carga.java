@@ -66,6 +66,8 @@ public final class Carga {
     public static double kg(ItemStack st) {
         if (st.isEmpty()) return 0;
         if (st.getItem() instanceof MochilaItem) return mochila(st, false);
+        if (st.getItem() instanceof com.imcraft.profesiones.mochila.BultoItem) // 5.13.3: completa, sin descuento
+            return 0.2 + mochila(com.imcraft.profesiones.mochila.BultoItem.mochila(st), false);
         return pieza(st) * st.getCount();
     }
 

@@ -48,7 +48,7 @@ public class MochilaBlockEntity extends BlockEntity {
 
     @Override
     public <T> @NotNull LazyOptional<T> getCapability(@NotNull Capability<T> cap, @Nullable Direction side) {
-        if (cap == ForgeCapabilities.ITEM_HANDLER && mochila.getItem() instanceof MochilaItem && !MochilaItem.rota(mochila))
+        if (cap == ForgeCapabilities.ITEM_HANDLER && mochila.getItem() instanceof MochilaItem)
             return LazyOptional.of(() -> MochilaInventario.de(mochila, this::cambio)).cast();
         return super.getCapability(cap, side);
     }

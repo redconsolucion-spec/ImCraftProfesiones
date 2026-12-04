@@ -1,0 +1,16 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "pattern": [
+  "TTT",
+  "TTT"
+ ],
+ "key": {
+  "T": {
+   "item": "imcraftprof:trapo"
+  }
+ },
+ "result": {
+  "item": "imcraftprof:sabana"
+ }
+}

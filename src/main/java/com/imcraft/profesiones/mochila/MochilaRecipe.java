@@ -25,6 +25,7 @@ import java.util.List;
  *  - Llenar la de hidratación: + botellas de agua (2 tragos cada una; la sin purificar ensucia todo el depósito).
  *  - 5.13.2: coser una mejora (mochila + mejora; en la mesa de costura, algunas con máquina) y descoserla (+ tijeras;
  *    la última que se cosió; se recupera el 60 % de las veces).
+ *  - 5.13.3: envolver la mochila rota (+ bolsa de plástico o sábana → bulto) y desenvolverla (el bulto solo).
  */
 public class MochilaRecipe extends CustomRecipe {
 
@@ -54,8 +55,20 @@ public class MochilaRecipe extends CustomRecipe {
     public record Res(String tipo, ItemStack moch, ItemStack out, @org.jetbrains.annotations.Nullable Mochilas.Mejora mejora) {}
 
     private static Res resolver(List<ItemStack> grid) {
+        // 5.13.3: desenvolver (el bulto solo) → la mochila; la bolsa o la sábana se queda en la cuadrícula
+        ItemStack bulto = ItemStack.EMPTY;
+        int n = 0;
+        for (ItemStack st : grid) {
+            if (st.isEmpty()) continue;
+            n++;
+            if (st.getItem() instanceof BultoItem) bulto = st;
+        }
+        if (!bulto.isEmpty()) {
+            ItemStack m = BultoItem.mochila(bulto);
+            return n == 1 && !m.isEmpty() ? new Res("desenvolver", bulto, m, null) : null;
+        }
         ItemStack moch = ItemStack.EMPTY;
-        int parches = 0, hilos = 0, puras = 0, sucias = 0, tijeras = 0;
+        int parches = 0, hilos = 0, puras = 0, sucias = 0, tijeras = 0, bolsas = 0, sabanas = 0;
         Mochilas.Mejora mej = null;
         int mejs = 0;
         for (ItemStack st : grid) {
@@ -74,13 +87,21 @@ public class MochilaRecipe extends CustomRecipe {
             else if (agua(st) == 1) puras++;
             else if (agua(st) == 0) sucias++;
             else if (st.is(Items.SHEARS)) tijeras++;
+            else if (st.is(MochilaRegistro.BOLSA.get())) bolsas++;
+            else if (st.is(MochilaRegistro.SABANA.get())) sabanas++;
             else if (st.getItem() instanceof MochilaMejoraItem mi) {
                 mej = mi.mejora;
                 mejs++;
             } else return null;
         }
         ItemStack out = moch.copy();
-        int otros = parches + hilos + puras + sucias + tijeras + mejs;
+        int otros = parches + hilos + puras + sucias + tijeras + mejs + bolsas + sabanas;
+        if (bolsas + sabanas > 0) {
+            // 5.13.3: envolver la mochila rota
+            if (otros != 1 || !MochilaItem.rota(moch)) return null;
+            BultoItem como = (BultoItem) (bolsas > 0 ? MochilaRegistro.BULTO_BOLSA.get() : MochilaRegistro.BULTO_SABANA.get());
+            return new Res("envolver", moch, BultoItem.envolver(moch.copy(), como), null);
+        }
         if (mejs > 0) {
             if (mejs != 1 || otros != 1 || MochilaItem.noAdmite(moch, mej) != null) return null;
             List<String> l = MochilaItem.mejoras(out);
@@ -111,7 +132,7 @@ public class MochilaRecipe extends CustomRecipe {
         return null;
     }
 
-    /** "parchar", "llenar", "mejora", "descoser" o null. */
+    /** "parchar", "llenar", "mejora", "descoser", "envolver", "desenvolver" o null. */
     @org.jetbrains.annotations.Nullable
     public static String tipo(List<ItemStack> grid) {
         Res r = resolver(grid);
@@ -142,7 +163,10 @@ public class MochilaRecipe extends CustomRecipe {
     @Override
     public ItemStack assemble(CraftingContainer inv, RegistryAccess access) {
         Res r = resolver(grid(inv));
-        return r == null ? ItemStack.EMPTY : r.out();
+        if (r == null) return ItemStack.EMPTY;
+        // con su NBT de mochila: así onCraftedBy no le pone otra calidad (no es una mochila nueva)
+        if (r.out().getItem() instanceof MochilaItem) MochilaItem.datos(r.out());
+        return r.out();
     }
 
     @Override
@@ -152,6 +176,7 @@ public class MochilaRecipe extends CustomRecipe {
         for (int i = 0; i < inv.getContainerSize(); i++) {
             ItemStack st = inv.getItem(i);
             if (agua(st) >= 0) l.set(i, new ItemStack(Items.GLASS_BOTTLE));
+            else if (st.getItem() instanceof BultoItem b && r != null && r.tipo().equals("desenvolver")) l.set(i, b.envolturaItem());
             else if (st.is(Items.SHEARS)) {
                 ItemStack h = st.copyWithCount(1);
                 if (h.getDamageValue() + 1 < h.getMaxDamage()) {

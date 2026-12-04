@@ -133,11 +133,6 @@ public class MochilaMenu extends AbstractContainerMenu {
             if (fuente == ESPALDA) p.displayClientMessage(Component.literal("No traes mochila puesta.").withStyle(ChatFormatting.GRAY), true);
             return;
         }
-        if (MochilaItem.rota(st)) {
-            p.displayClientMessage(Component.literal("Está rota: párchala con " + ((MochilaItem) st.getItem()).nombreParche()
-                    + " para abrirla.").withStyle(ChatFormatting.RED), true);
-            return;
-        }
         MochilaInventario inv = MochilaInventario.de(st, alCambiar).quien(p.getUUID());
         final ItemStack mochila = st;
         NetworkHooks.openScreen(p, new SimpleMenuProvider((id, pinv, pl) -> new MochilaMenu(id, pinv, fuente, pos, mochila, inv),
