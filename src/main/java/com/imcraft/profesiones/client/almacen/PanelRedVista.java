@@ -63,6 +63,7 @@ public final class PanelRedVista {
         buscar.setBordered(false);
         buscar.setTextColor(0xFF2A241A);
         buscar.setMaxLength(40);
+        buscar.visible = false;
         buscar.setResponder(s -> {
             fila = 0;
             vista = -1;
