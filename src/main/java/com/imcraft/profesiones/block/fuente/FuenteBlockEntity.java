@@ -125,8 +125,7 @@ public class FuenteBlockEntity extends BlockEntity implements FuenteRed {
 
     /** Agua corriente alrededor (4 lados y arriba): corriente 1, quieta de río 0.5, quieta 0.1; río ×1.2. */
     public static double fuerzaAgua(Level l, BlockPos pos) {
-        if (!l.getFluidState(pos).is(FluidTags.WATER)) return 0;
-        double s = 0;
+        double s = 0;   // (la turbina puesta en agua corriente no queda «anegada»: cuenta lo de alrededor)
         boolean rio = l.getBiome(pos).is(BiomeTags.IS_RIVER);
         for (Direction d : new Direction[]{Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST, Direction.UP}) {
             FluidState f = l.getFluidState(pos.relative(d));
