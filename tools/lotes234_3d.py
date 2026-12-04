@@ -34,81 +34,152 @@ OXIDO_CAFE = ((98, 60, 36), 'piedra', 0.18)
 
 
 # ================================================================== LOTE 2: latas
-def pictograma(g, z, y0=3.0):
-    """Dibujo del grupo en una ventanita blanca, en relieve, sobre la etiqueta (z = cara de enfrente o de atrás)."""
-    fr = z > 8
-    z0, z1 = (z, z + 0.06) if fr else (z - 0.06, z)          # ventana
-    p0, p1 = (z + 0.06, z + 0.16) if fr else (z - 0.16, z - 0.06)   # dibujo, encima de la ventana
-    c = [C((6.0, y0 - 0.3, z0), (10.0, y0 + 3.3, z1), 'blanco')]
-    def p(x0, ya, x1, yb, m): return C((x0, ya, p0), (x1, yb, p1), m)
-    y = y0
-    if g == 'carne':      # pierna asada con su hueso
-        asada, dorada, hueso = ((150, 74, 38), 'liso', 0.06), ((196, 112, 56), 'liso', 0.05), ((246, 242, 232), 'liso', 0.02)
-        c += [p(6.3, y + 0.9, 8.5, y + 3.0, asada), p(6.6, y + 0.5, 8.2, y + 3.2, asada), p(6.7, y + 2.1, 7.6, y + 2.8, dorada),
-              p(8.5, y + 1.5, 9.4, y + 2.1, hueso), p(9.2, y + 1.0, 9.8, y + 1.6, hueso), p(9.2, y + 2.0, 9.8, y + 2.6, hueso)]
-    elif g == 'pescado':  # pez gris azulado con cola y ojo
-        c += [p(6.3, y + 0.7, 8.9, y + 2.3, ((70, 100, 140), 'liso', 0.05)), p(8.9, y + 0.3, 9.8, y + 2.7, ((70, 100, 140), 'liso', 0.05)),
-              p(6.6, y + 1.5, 7.0, y + 1.9, 'negro'), p(7.4, y + 0.9, 8.6, y + 1.1, ((150, 180, 210), 'liso', 0.03))]
-    elif g == 'guiso':    # plato con caldo y vapor
-        c += [p(6.2, y, 9.8, y + 1.0, ((110, 70, 40), 'liso', 0.05)), p(6.6, y + 1.0, 9.4, y + 1.5, ((200, 110, 40), 'liso', 0.05)),
-              p(7.0, y + 1.8, 7.3, y + 3.0, ((170, 170, 170), 'liso', 0.02)), p(8.6, y + 1.8, 8.9, y + 3.0, ((170, 170, 170), 'liso', 0.02))]
-    elif g == 'fruta':    # durazno con hoja
-        c += [p(6.6, y + 0.2, 9.4, y + 2.4, ((232, 130, 50), 'liso', 0.05)), p(6.9, y + 2.4, 9.1, y + 2.7, ((232, 130, 50), 'liso', 0.05)),
-              p(8.2, y + 2.6, 9.4, y + 3.1, ((60, 140, 60), 'liso', 0.05)), p(7.0, y + 1.6, 7.5, y + 2.1, ((250, 190, 130), 'liso', 0.02))]
-    elif g == 'verdura':  # zanahoria
-        c += [p(7.6, y, 8.4, y + 0.8, ((230, 120, 30), 'liso', 0.05)), p(7.2, y + 0.8, 8.8, y + 2.3, ((230, 120, 30), 'liso', 0.05)),
-              p(7.0, y + 2.3, 7.6, y + 3.1, ((50, 140, 50), 'liso', 0.05)), p(8.0, y + 2.3, 8.6, y + 3.2, ((50, 140, 50), 'liso', 0.05))]
-    elif g == 'pan':      # pan con cortes
-        c += [p(6.3, y + 0.3, 9.7, y + 2.0, ((180, 110, 50), 'liso', 0.05)), p(6.7, y + 2.0, 9.3, y + 2.6, ((180, 110, 50), 'liso', 0.05)),
-              p(7.2, y + 1.8, 7.5, y + 2.5, ((240, 210, 150), 'liso', 0.02)), p(8.4, y + 1.8, 8.7, y + 2.5, ((240, 210, 150), 'liso', 0.02))]
+# ---------------------------------------------------------------- etiqueta pintada (como lata comercial)
+COLOR_ET = {'carne': (178, 38, 34), 'pescado': (40, 92, 168), 'guiso': (206, 108, 34), 'fruta': (224, 176, 30),
+            'verdura': (52, 132, 58), 'pan': (150, 96, 52), 'otro': (120, 124, 130)}
+TITULO = {'carne': 'CARNE', 'pescado': 'PESCADO', 'guiso': 'GUISO', 'fruta': 'FRUTA', 'verdura': 'VERDURA', 'pan': 'PAN', 'otro': 'CONSERVA'}
+ET_W, ET_H = 56, 64
+
+
+def _osc(c, f): return tuple(max(0, min(255, int(v * f))) for v in c)
+
+
+def _icono(d, g, x, y, cual):
+    """Dibujos de 20×20 en pixel art: cual 0 = de dónde viene, 1 = la comida."""
+    R = d.rectangle; E = d.ellipse
+    if g == 'carne' and cual == 0:     # vaca
+        R((x + 3, y + 4, x + 16, y + 17), fill=(246, 246, 240)); R((x + 1, y + 3, x + 3, y + 5), fill=(240, 230, 200)); R((x + 16, y + 3, x + 18, y + 5), fill=(240, 230, 200))
+        R((x + 3, y + 4, x + 7, y + 8), fill=(30, 30, 30)); R((x + 12, y + 9, x + 16, y + 12), fill=(30, 30, 30))
+        R((x + 6, y + 9, x + 7, y + 10), fill=(20, 20, 20)); R((x + 12, y + 6, x + 13, y + 7), fill=(20, 20, 20))
+        R((x + 5, y + 13, x + 14, y + 18), fill=(242, 160, 170)); R((x + 7, y + 15, x + 8, y + 16), fill=(120, 60, 60)); R((x + 11, y + 15, x + 12, y + 16), fill=(120, 60, 60))
+    elif g == 'carne':                 # bistec
+        E((x + 1, y + 3, x + 19, y + 17), fill=(250, 236, 220)); E((x + 2, y + 4, x + 18, y + 16), fill=(200, 50, 44))
+        R((x + 5, y + 7, x + 9, y + 8), fill=(230, 110, 100)); R((x + 10, y + 11, x + 14, y + 12), fill=(230, 110, 100))
+        E((x + 12, y + 6, x + 15, y + 9), fill=(250, 240, 230))
+    elif g == 'pescado' and cual == 0:
+        E((x + 1, y + 6, x + 14, y + 15), fill=(150, 176, 200)); d.polygon([(x + 13, y + 10), (x + 19, y + 5), (x + 19, y + 16)], fill=(150, 176, 200))
+        R((x + 4, y + 8, x + 5, y + 9), fill=(20, 20, 30)); R((x + 6, y + 12, x + 11, y + 12), fill=(110, 130, 160))
+    elif g == 'pescado':               # olas y lata de sardinas
+        for k in range(3): d.arc((x + k * 6, y + 12, x + k * 6 + 7, y + 18), 180, 360, fill=(220, 236, 250))
+        R((x + 3, y + 3, x + 17, y + 10), fill=(200, 206, 214)); R((x + 5, y + 5, x + 15, y + 8), fill=(160, 176, 196))
+    elif g == 'guiso' and cual == 0:   # olla
+        R((x + 3, y + 8, x + 16, y + 18), fill=(60, 60, 66)); R((x + 1, y + 8, x + 18, y + 9), fill=(90, 90, 96))
+        for k in (6, 10, 14): R((x + k, y + 2, x + k, y + 6), fill=(240, 240, 240))
+    elif g == 'guiso':                 # plato con caldo
+        E((x + 1, y + 7, x + 19, y + 17), fill=(250, 246, 236)); E((x + 4, y + 9, x + 16, y + 15), fill=(150, 80, 40))
+        R((x + 7, y + 10, x + 8, y + 11), fill=(230, 140, 40)); R((x + 11, y + 12, x + 12, y + 13), fill=(80, 150, 60))
+    elif g == 'fruta' and cual == 0:   # durazno
+        E((x + 2, y + 4, x + 17, y + 19), fill=(240, 140, 60)); E((x + 4, y + 6, x + 9, y + 11), fill=(252, 196, 140))
+        d.polygon([(x + 10, y + 4), (x + 16, y + 1), (x + 13, y + 6)], fill=(60, 140, 60))
+    elif g == 'fruta':                 # cerezas
+        E((x + 2, y + 10, x + 9, y + 17), fill=(196, 30, 40)); E((x + 10, y + 11, x + 17, y + 18), fill=(196, 30, 40))
+        d.line((x + 6, y + 10, x + 11, y + 2), fill=(60, 120, 50)); d.line((x + 13, y + 11, x + 11, y + 2), fill=(60, 120, 50))
+    elif g == 'verdura' and cual == 0: # zanahoria
+        d.polygon([(x + 4, y + 6), (x + 12, y + 6), (x + 8, y + 19)], fill=(240, 130, 30))
+        R((x + 5, y + 1, x + 6, y + 6), fill=(60, 150, 60)); R((x + 8, y + 0, x + 9, y + 6), fill=(60, 150, 60)); R((x + 11, y + 2, x + 12, y + 6), fill=(60, 150, 60))
+    elif g == 'verdura':               # chícharos
+        E((x + 1, y + 6, x + 19, y + 14), fill=(70, 150, 60))
+        for k in (4, 9, 14): E((x + k - 2, y + 8, x + k + 2, y + 12), fill=(150, 210, 90))
+    elif g == 'pan' and cual == 0:     # pan
+        E((x + 1, y + 6, x + 19, y + 18), fill=(200, 130, 60)); R((x + 1, y + 12, x + 19, y + 18), fill=(200, 130, 60))
+        for k in (5, 10, 15): d.line((x + k, y + 8, x + k - 2, y + 12), fill=(250, 220, 160))
+    elif g == 'pan':                   # mermelada
+        R((x + 4, y + 6, x + 15, y + 18), fill=(150, 30, 60)); R((x + 3, y + 3, x + 16, y + 6), fill=(250, 246, 236))
+        R((x + 6, y + 9, x + 8, y + 15), fill=(200, 80, 110))
+    else:                              # frasco genérico
+        R((x + 5, y + 4, x + 14, y + 18), fill=(210, 226, 232)); R((x + 6, y + 9, x + 13, y + 17), fill=(170, 150, 110))
+        R((x + 4, y + 2, x + 15, y + 4), fill=(182, 150, 70))
+
+
+def etiqueta(g, estado='buena', lado=False):
+    """Etiqueta 56×64 (frente o costado), con el estado pintado encima: abollada (hundida oscura) u oxidada (café)."""
+    from PIL import ImageFont
+    col = COLOR_ET[g]
+    im = Image.new('RGBA', (ET_W, ET_H), (*col, 255)); d = ImageDraw.Draw(im); d.fontmode = '1'
+    d.rectangle((0, 0, ET_W, 19), fill=(*_osc(col, 0.8), 255))
+    for xx in range(0, ET_W, 8): d.rectangle((xx, 24, xx + 3, 46), fill=(*_osc(col, 1.12), 255))     # franjas del centro
+    d.rectangle((0, 20, ET_W, 22), fill=(246, 242, 232, 255)); d.rectangle((0, 47, ET_W, 49), fill=(246, 242, 232, 255))
+    if not lado:
+        f9, f7 = ImageFont.load_default(9), ImageFont.load_default(7)
+        t = TITULO[g]; bb = d.textbbox((0, 0), t, font=f9); tw = bb[2] - bb[0]
+        d.text(((ET_W - tw) // 2 - bb[0], 5 - bb[1] + 2), t, font=f9, fill=(250, 214, 90, 255))
+        if tw < 36:
+            for sx in (4, ET_W - 7): d.rectangle((sx, 8, sx + 2, 10), fill=(250, 214, 90, 255))       # estrellitas
+        _icono(d, g, 6, 25, 0); _icono(d, g, 30, 25, 1)
+        for t2, y in (('CONSERVA', 51), ('454 g', 57)):
+            tmp = Image.new('RGBA', (90, 14), (0, 0, 0, 0)); dt = ImageDraw.Draw(tmp); dt.fontmode = '1'
+            dt.text((2, 2), t2, font=f7, fill=(246, 242, 232, 255))
+            tmp = tmp.crop(tmp.getbbox()); tw2, th2 = tmp.size
+            if tw2 > ET_W - 6: tmp = tmp.resize((ET_W - 6, th2), Image.NEAREST); tw2 = ET_W - 6   # se angosta si no cabe
+            im.alpha_composite(tmp, ((ET_W - tw2) // 2, y))
     else:
-        c += [p(6.6, y + 1.0, 9.4, y + 1.4, ((150, 150, 150), 'liso', 0.02)), p(6.6, y + 1.8, 9.0, y + 2.2, ((150, 150, 150), 'liso', 0.02))]
-    return c
+        d.rectangle((0, 52, ET_W, 54), fill=(*_osc(col, 0.8), 255))
+    px = im.load()
+    r = random.Random(f'{g}{estado}{lado}')
+    if estado == 'oxidada':
+        for y in range(ET_H):
+            for x in range(ET_W):
+                p_ = px[x, y]; px[x, y] = (int(p_[0] * 0.7 + 120 * 0.3), int(p_[1] * 0.7 + 90 * 0.3), int(p_[2] * 0.7 + 66 * 0.3), 255)
+        for _ in range(9):
+            cx, cy, rad = r.randrange(ET_W), r.randrange(ET_H), r.randint(3, 8)
+            for y in range(max(0, cy - rad), min(ET_H, cy + rad)):
+                for x in range(max(0, cx - rad), min(ET_W, cx + rad)):
+                    if (x - cx) ** 2 + (y - cy) ** 2 < rad * rad * (0.6 + r.random() * 0.5):
+                        px[x, y] = (98 + r.randint(-12, 12), 60 + r.randint(-8, 8), 36, 255)
+    if estado == 'abollada' and not lado:
+        cx, cy, rad = 40, 14, 13
+        for y in range(ET_H):
+            for x in range(ET_W):
+                dd = ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5
+                if dd < rad:
+                    p_ = px[x, y]; f = 0.42 + 0.35 * (dd / rad)
+                    if y < cy and abs(dd - rad + 1.5) < 1.2: f = 1.3     # brillo en la orilla de arriba
+                    px[x, y] = (*_osc(p_[:3], f), 255)
+    return im
 
 
 def lata(g=None, estado='buena', vacia=False, abierta=False):
-    """Lata de pie, con el dibujo al frente y atrás. estado: buena, abollada, abombada, oxidada."""
-    met, met_o = ('hojalata', 'hojalata_oscura')
-    if estado == 'oxidada': met, met_o = tono(OXIDO_CAFE, 1.35), OXIDO_CAFE
-    c = redondo_y(8, 8, 3.2, 0.5, 8.5, 'hojalata', 0.66)
-    c += redondo_y(8, 8, 3.4, 0.0, 0.5, met_o, 0.66) + redondo_y(8, 8, 3.4, 8.5, 9.0, met_o, 0.66)   # rebordes
-    for y in (2.0, 7.0):
-        c += redondo_y(8, 8, 3.28, y, y + 0.25, met_o, 0.66)                                          # nervios
+    """Lata acanalada con etiqueta pintada que la envuelve (frente y atrás con dibujos, costados con franjas)."""
+    R_, cx, cz = 3.5, 8, 8
+    k = R_ * 0.8
+    def cil(r, y0, y1, m, **kw):     # dos cajas en cruz: frente ancho y costado ancho
+        kk = r * 0.8
+        return [C((cx - kk, y0, cz - r), (cx + kk, y1, cz + r), m, **kw), C((cx - r, y0, cz - kk), (cx + r, y1, cz + kk), m, **kw)]
+    met, met_o = 'hojalata', 'hojalata_oscura'
+    if estado == 'oxidada': met_o = OXIDO_CAFE
+    c = cil(R_, 0.4, 9.6, met)
+    c += cil(R_ + 0.2, 0.0, 0.4, met_o) + cil(R_ + 0.2, 9.6, 10.0, met_o)                         # rebordes
+    for y in (0.9, 1.3, 8.5, 8.9):
+        c += cil(R_ + 0.07, y, y + 0.2, met_o)                                                     # acanaladuras
     if g and not vacia:
-        et = 'et_' + g
-        if estado == 'oxidada': et = (_mezcla(et, (120, 86, 60), 0.45), 'liso', 0.10)
-        c += redondo_y(8, 8, 3.25, 2.3, 6.9, et, 0.66)
-        for z in (11.25, 4.75):
-            c += pictograma(g, z, 3.0)
+        fr = ('img', etiqueta(g, estado)); ld = ('img', etiqueta(g, estado, True))
+        kk = (R_ + 0.05) * 0.8
+        c += [C((cx - kk, 1.8, cz - R_ - 0.05), (cx + kk, 8.2, cz + R_ + 0.05), 'et_' + g, res=10,
+                mats={'south': fr, 'north': fr, 'east': ld, 'west': ld}),
+              C((cx - R_ - 0.05, 1.8, cz - kk), (cx + R_ + 0.05, 8.2, cz + kk), 'et_' + g, res=10,
+                mats={'east': ld, 'west': ld, 'north': ld, 'south': ld})]
     if abierta:
-        c = [x for x in c if not (x['a'][1] >= 8.5)]
-        c += redondo_y(8, 8, 2.9, 8.4, 8.5, 'negro', 0.66)
-        c += [C((5.5, 8.5, 4.8), (10.5, 8.7, 9.0), 'hojalata', ('x', -45, (8, 8.5, 4.8)))]              # tapa doblada hacia arriba
+        c = [x for x in c if not (x['a'][1] >= 9.6)]
+        c += cil(R_ - 0.3, 9.5, 9.6, 'negro')
+        c += [C((5.0, 9.6, 4.6), (11.0, 9.8, 9.4), 'hojalata', ('x', -45, (8, 9.6, 4.6)))]          # tapa doblada hacia arriba
     elif vacia:
-        c = [x for x in c if not (x['a'][1] >= 8.5)] + redondo_y(8, 8, 2.9, 8.4, 8.5, 'negro', 0.66)
+        c = [x for x in c if not (x['a'][1] >= 9.6)] + cil(R_ - 0.3, 9.5, 9.6, 'negro')
     else:
-        c += redondo_y(8, 8, 2.9, 9.0, 9.1, met, 0.66)                                                 # tapa
-    if estado == 'abollada':
-        # zona hundida bien oscura (arriba a la derecha, frente y atrás) con brillo en la orilla de arriba
-        for z, d in ((11.25, 1), (4.75, -1)):
-            zz = (z, z + 0.05) if d > 0 else (z - 0.05, z)
-            c += [C((8.6, 5.4, zz[0]), (10.1, 8.4, zz[1]), ((70, 72, 76), 'metal', 0.06)),
-                  C((8.9, 6.0, zz[0] + 0.01 * d), (9.8, 7.8, zz[1] + 0.01 * d), ((40, 40, 44), 'metal', 0.05)),
-                  C((8.6, 8.4, zz[0]), (10.1, 8.6, zz[1]), ((235, 238, 240), 'metal', 0.02))]
-        c += [C((11.15, 5.4, 6.6), (11.25, 8.4, 9.4), ((70, 72, 76), 'metal', 0.06)), C((4.75, 3.0, 6.8), (4.85, 5.6, 9.0), ((70, 72, 76), 'metal', 0.06))]
-    elif estado == 'abombada':
-        c += redondo_y(8, 8, 2.4, 9.1, 9.7, 'hojalata') + redondo_y(8, 8, 1.4, 9.7, 10.1, 'hojalata')
-        c += [C((8.0, -0.6, 6.6), (9.4, 0.0, 9.4), 'hojalata')]
+        c += cil(R_ - 0.4, 10.0, 10.1, met) + cil(R_ - 0.9, 10.1, 10.15, met_o)                    # tapa con su aro
+    if estado == 'abombada':
+        c += cil(2.6, 10.15, 10.7, met) + cil(1.6, 10.7, 11.1, met) + [C((7.0, -0.6, 7.0), (9.0, 0.0, 9.0), met)]
+    elif estado == 'abollada':
+        c += [C((10.9, 6.0, 6.4), (11.05, 9.4, 9.6), ((70, 72, 76), 'metal', 0.06))]               # golpe también en el costado
     elif estado == 'oxidada':
-        r = random.Random(7)
-        for z, d in ((11.25, 1), (4.75, -1)):
-            for _ in range(7):
-                x = 5.0 + r.random() * 5; y = r.random() * 8.0; w = 0.9 + r.random() * 1.6; h = 0.8 + r.random() * 1.6
-                zz = (z, z + 0.07) if d > 0 else (z - 0.07, z)
-                c.append(C((x, y, zz[0]), (min(11, x + w), min(9, y + h), zz[1]), OXIDO_CAFE if r.random() < 0.6 else tono(OXIDO_CAFE, 0.75)))
-        for _ in range(5):
-            x = 5.6 + r.random() * 4; z = 5.6 + r.random() * 4
-            c.append(C((x, 9.1, z), (x + 1.2, 9.18, z + 1.0), OXIDO_CAFE))
+        rr = random.Random(7)
+        for _ in range(6):
+            x = 5.2 + rr.random() * 4.5; z = 5.2 + rr.random() * 4.5
+            c.append(C((x, 10.1, z), (x + 1.3, 10.18, z + 1.1), OXIDO_CAFE))
+        for z, d in ((cz + R_ + 0.1, 1), (cz - R_ - 0.1, -1)):
+            for y0 in (0.3, 8.4):
+                x = 5.0 + rr.random() * 4
+                zz = (z - 0.05, z + 0.02) if d > 0 else (z - 0.02, z + 0.05)
+                c.append(C((x, y0, zz[0]), (x + 1.8, y0 + 1.2, zz[1]), OXIDO_CAFE))
     return c
 
 

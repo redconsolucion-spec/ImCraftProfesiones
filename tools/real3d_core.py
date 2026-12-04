@@ -18,9 +18,10 @@ A = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', 'main'
 RES = 4  # texeles por px de modelo
 
 
-def caja(a, b, mat, rot=None, caras=None):
-    """caras: lista de caras a pintar (por defecto las 6); las demás se omiten (no se dibujan)."""
-    return {'a': [round(v, 3) for v in a], 'b': [round(v, 3) for v in b], 'm': mat, 'r': rot, 'f': caras}
+def caja(a, b, mat, rot=None, caras=None, res=None, mats=None):
+    """caras: lista de caras a pintar (por defecto las 6); las demás se omiten (no se dibujan).
+    res: texeles por px de esta caja (para etiquetas pintadas); mats: material por cara {cara: material} (lo demás usa mat)."""
+    return {'a': [round(v, 3) for v in a], 'b': [round(v, 3) for v in b], 'm': mat, 'r': rot, 'f': caras, 'res': res, 'mats': mats}
 
 
 def girar(cajas, rot):
@@ -215,8 +216,9 @@ def _caras(c):
     largo = max(range(3), key=lambda k: dims[k])
     for f in (c['f'] or CARAS):
         eh, ev = EJES[f]
-        w = max(1, int(round(dims[eh] * RES)))
-        h = max(1, int(round(dims[ev] * RES)))
+        q = c.get('res') or RES
+        w = max(1, int(round(dims[eh] * q)))
+        h = max(1, int(round(dims[ev] * q)))
         yield f, w, h, (largo == eh) if largo in (eh, ev) else (w >= h)
 
 
@@ -243,7 +245,7 @@ def construir(cajas, semilla):
     piezas, rects = [], []
     for ci, c in enumerate(cajas):
         for f, w, h, horiz in _caras(c):
-            img = pintar(c['m'], w, h, horiz, rng)
+            img = pintar((c.get('mats') or {}).get(f, c['m']), w, h, horiz, rng)
             piezas.append(((ci, f), img)); rects.append(((ci, f), w, h))
     lado, pos = _empacar(rects)
     tex = Image.new('RGBA', (lado, lado), (0, 0, 0, 0))
