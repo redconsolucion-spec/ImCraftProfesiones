@@ -1,0 +1,33 @@
+{
+ "parent": "imcraftprof:item/armada/azada_netherita_improvisado",
+ "overrides": [
+  {
+   "predicate": {
+    "imcraftprof:mango": 0,
+    "imcraftprof:cabeza": 0
+   },
+   "model": "imcraftprof:item/armada/azada_netherita_improvisado"
+  },
+  {
+   "predicate": {
+    "imcraftprof:mango": 1,
+    "imcraftprof:cabeza": 0
+   },
+   "model": "imcraftprof:item/armada/azada_netherita_tallado"
+  },
+  {
+   "predicate": {
+    "imcraftprof:mango": 2,
+    "imcraftprof:cabeza": 0
+   },
+   "model": "imcraftprof:item/armada/azada_netherita_forrado"
+  },
+  {
+   "predicate": {
+    "imcraftprof:mango": 3,
+    "imcraftprof:cabeza": 0
+   },
+   "model": "imcraftprof:item/armada/azada_netherita_hueso"
+  }
+ ]
+}

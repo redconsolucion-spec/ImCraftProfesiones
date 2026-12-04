@@ -1,0 +1,61 @@
+{
+ "parent": "imcraftprof:item/armada/pala_piedra_improvisado",
+ "overrides": [
+  {
+   "predicate": {
+    "imcraftprof:mango": 0,
+    "imcraftprof:cabeza": 0
+   },
+   "model": "imcraftprof:item/armada/pala_piedra_improvisado"
+  },
+  {
+   "predicate": {
+    "imcraftprof:mango": 1,
+    "imcraftprof:cabeza": 0
+   },
+   "model": "imcraftprof:item/armada/pala_piedra_tallado"
+  },
+  {
+   "predicate": {
+    "imcraftprof:mango": 2,
+    "imcraftprof:cabeza": 0
+   },
+   "model": "imcraftprof:item/armada/pala_piedra_forrado"
+  },
+  {
+   "predicate": {
+    "imcraftprof:mango": 3,
+    "imcraftprof:cabeza": 0
+   },
+   "model": "imcraftprof:item/armada/pala_piedra_hueso"
+  },
+  {
+   "predicate": {
+    "imcraftprof:mango": 0,
+    "imcraftprof:cabeza": 1
+   },
+   "model": "imcraftprof:item/armada/pala_pedernal_improvisado"
+  },
+  {
+   "predicate": {
+    "imcraftprof:mango": 1,
+    "imcraftprof:cabeza": 1
+   },
+   "model": "imcraftprof:item/armada/pala_pedernal_tallado"
+  },
+  {
+   "predicate": {
+    "imcraftprof:mango": 2,
+    "imcraftprof:cabeza": 1
+   },
+   "model": "imcraftprof:item/armada/pala_pedernal_forrado"
+  },
+  {
+   "predicate": {
+    "imcraftprof:mango": 3,
+    "imcraftprof:cabeza": 1
+   },
+   "model": "imcraftprof:item/armada/pala_pedernal_hueso"
+  }
+ ]
+}

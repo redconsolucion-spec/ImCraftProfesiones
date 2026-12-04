@@ -33,6 +33,7 @@ Una línea por script, sacada de su descripción inicial. Casi todo es Python 3 
 | `edificios.py` | Todos los edificios de ImCraft para Lost Cities. |
 | `real3d_core.py` | Núcleo de los modelos 3D realistas con relieve (5.11): textura propia por modelo (veta, cepillado, bisel), uv explícitas, empacado y visor (`real3d_visor.html`). |
 | `componentes3d.py` | Lote 1 de gráficos (5.11): mangos, cabezas, armas, tiro, piezas y moldes nuevos en 3D realista. `vista salida.html` o `modelos` (escribe al mod; solo con permiso). |
+| `herramientas_mango3d.py` | Herramientas armadas según su mango (5.12): pico, hacha, pala, azada y espada vanilla (madera, piedra/pedernal, hierro/acero, oro, diamante, netherita) × mango improvisado/tallado/forrado/hueso, y los modelos vanilla con overrides (`imcraftprof:mango`, `imcraftprof:cabeza`). `vista salida.html` o `modelos`. |
 | `molino3d.py` | Molino (5.10) y sus mejoras en 3D realista (estados, mejoras puestas, objetos de mejora y su versión rota). `vista salida.html`. |
 | `lotes234_3d.py` | Lotes 2-4 de gráficos (5.11): latas/frascos por grupo de comida, objetos de comida, rocas salinas, secadero, ahumador, compostera, mejoras realistas y rotas, ícono de peso. `vista salida.html` o `modelos` (escribe al mod: correrlo DESPUÉS de enlatar_recursos, compostera_recursos y mejoras3d, que escriben modelos provisionales de lo mismo). |
 | `energia3d.py` | Fuentes de energía en 3D (cajas en píxeles; 16 = 1 bloque): panel solar, molino de viento casero, |

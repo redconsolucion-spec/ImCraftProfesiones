@@ -1,0 +1,61 @@
+{
+ "parent": "imcraftprof:item/armada/espada_hierro_improvisado",
+ "overrides": [
+  {
+   "predicate": {
+    "imcraftprof:mango": 0,
+    "imcraftprof:cabeza": 0
+   },
+   "model": "imcraftprof:item/armada/espada_hierro_improvisado"
+  },
+  {
+   "predicate": {
+    "imcraftprof:mango": 1,
+    "imcraftprof:cabeza": 0
+   },
+   "model": "imcraftprof:item/armada/espada_hierro_tallado"
+  },
+  {
+   "predicate": {
+    "imcraftprof:mango": 2,
+    "imcraftprof:cabeza": 0
+   },
+   "model": "imcraftprof:item/armada/espada_hierro_forrado"
+  },
+  {
+   "predicate": {
+    "imcraftprof:mango": 3,
+    "imcraftprof:cabeza": 0
+   },
+   "model": "imcraftprof:item/armada/espada_hierro_hueso"
+  },
+  {
+   "predicate": {
+    "imcraftprof:mango": 0,
+    "imcraftprof:cabeza": 1
+   },
+   "model": "imcraftprof:item/armada/espada_acero_improvisado"
+  },
+  {
+   "predicate": {
+    "imcraftprof:mango": 1,
+    "imcraftprof:cabeza": 1
+   },
+   "model": "imcraftprof:item/armada/espada_acero_tallado"
+  },
+  {
+   "predicate": {
+    "imcraftprof:mango": 2,
+    "imcraftprof:cabeza": 1
+   },
+   "model": "imcraftprof:item/armada/espada_acero_forrado"
+  },
+  {
+   "predicate": {
+    "imcraftprof:mango": 3,
+    "imcraftprof:cabeza": 1
+   },
+   "model": "imcraftprof:item/armada/espada_acero_hueso"
+  }
+ ]
+}

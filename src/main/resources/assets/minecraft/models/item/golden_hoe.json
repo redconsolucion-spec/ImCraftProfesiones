@@ -1,0 +1,33 @@
+{
+ "parent": "imcraftprof:item/armada/azada_oro_improvisado",
+ "overrides": [
+  {
+   "predicate": {
+    "imcraftprof:mango": 0,
+    "imcraftprof:cabeza": 0
+   },
+   "model": "imcraftprof:item/armada/azada_oro_improvisado"
+  },
+  {
+   "predicate": {
+    "imcraftprof:mango": 1,
+    "imcraftprof:cabeza": 0
+   },
+   "model": "imcraftprof:item/armada/azada_oro_tallado"
+  },
+  {
+   "predicate": {
+    "imcraftprof:mango": 2,
+    "imcraftprof:cabeza": 0
+   },
+   "model": "imcraftprof:item/armada/azada_oro_forrado"
+  },
+  {
+   "predicate": {
+    "imcraftprof:mango": 3,
+    "imcraftprof:cabeza": 0
+   },
+   "model": "imcraftprof:item/armada/azada_oro_hueso"
+  }
+ ]
+}

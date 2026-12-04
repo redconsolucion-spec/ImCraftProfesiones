@@ -99,6 +99,8 @@ MATERIALES = {
     'podrido': ((104, 92, 50), 'piedra', 0.16), 'moho': ((120, 160, 90), 'piedra', 0.18), 'moho_blanco': ((210, 214, 200), 'piedra', 0.08),
     'brasa': ((255, 140, 40), 'piedra', 0.20), 'llama': ((255, 200, 70), 'liso', 0.10), 'hollin': ((40, 36, 34), 'piedra', 0.10),
     'ladrillo': ((150, 74, 54), 'piedra', 0.12), 'carne_seca': ((120, 50, 38), 'piedra', 0.10),
+    # 5.12 herramientas armadas
+    'diamante': ((96, 226, 214), 'metal', 0.05),
 }
 
 
