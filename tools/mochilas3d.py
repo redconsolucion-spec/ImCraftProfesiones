@@ -273,6 +273,10 @@ MOCHILAS = [
 
 # ------------------------------------------------------------------ personaje
 def personaje():
+    return [dict(c, res=2) for c in _personaje()]
+
+
+def _personaje():
     cs = [C((4, 0, 6), (8, 12, 10), 'pantalon'), C((8, 0, 6), (12, 12, 10), 'pantalon'),
           C((3.9, 0, 5.6), (8, 1.6, 10.1), 'zapato'), C((8, 0, 5.6), (12.1, 1.6, 10.1), 'zapato'),
           C((4, 12, 6), (12, 24, 10), 'playera'),
@@ -459,6 +463,11 @@ def grupos():
 
 
 if __name__ == '__main__':
+    if len(sys.argv) > 1 and sys.argv[1] == 'mejoras':   # visor aparte, solo las mejoras (más ligero para el celular)
+        sal = sys.argv[2] if len(sys.argv) > 2 else 'mejoras_mochila.html'
+        g = [x for x in grupos() if x[0].startswith('Mejoras')]
+        print(vista_html(g, sal, 'Mejoras de mochila (militar grande)', 'Propuesta: nada está en el mod. Gira el modelo para ver lo que va al frente.'), 'piezas ->', sal)
+        sys.exit()
     sal = sys.argv[2] if len(sys.argv) > 2 else 'mochilas3d.html'
     nota = ('Propuesta: nada está en el mod. Espacios: un cofre tiene 27; el inventario del jugador, 36. '
             'Las mochilas puestas se ven por la espalda (gira el modelo para ver los tirantes al frente).')
