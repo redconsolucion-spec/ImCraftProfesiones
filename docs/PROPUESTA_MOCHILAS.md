@@ -1,10 +1,10 @@
 # Mochilas propias (diseño con el usuario, 3-dic-2026; sin codear)
 
-**Estado:** diseño y gráficos aprobados («me gusta»). **Falta la luz verde para codear** y que el usuario elija cómo: «todo seguido» o «dos tandas» (ver al final).
+**Estado:** luz verde el 3-dic, en **dos tandas**. Tanda 1 hecha y compilada (5.13.0 retales, 5.13.1 las 15 mochilas, 5.13.2 peso de carga + las 3 mejoras de peso). Tanda 2 pendiente (5.13.3 y 5.13.4), después de que el usuario pruebe.
 
 - Visor de mochilas y retales: https://claude.ai/artifact/WNL1aSJTvCWqSWb5tXTA3e
 - Visor de mejoras sobre la militar grande: https://claude.ai/artifact/PcNcWwu7mE3sVzVowxw5Sw
-- Generador: `tools/mochilas3d.py` (`vista salida.html`, `mejoras salida.html`). **Todavía no escribe al mod**: al codear hay que agregarle `modelos` (como en `componentes3d.py`). El personaje usa `res=2` para que el visor pese menos.
+- Generador: `tools/mochilas3d.py` (`vista salida.html`, `mejoras salida.html`, `modelos [retales|mochilas|mejoras]` escribe al mod). El personaje usa `res=2` para que el visor pese menos. Para la tanda 2: agregar a `MEJORAS_MOD`/`modelos_mejoras` las que se ven y sus íconos.
 
 ## De dónde viene
 Plan viejo del HISTORIAL («4, Peso + mochilas + costura»). Ya hecho: la mesa de costura con sus 3 mejoras (la **máquina de coser** da «nivel alto», sin recetas que lo usen todavía) y rasgar la ropa propia → trapos (`outfit/OutfitArmorItem`, Shift + clic derecho). **Falta todo lo demás.** Hay **Curios** (lo exige el mod; ya se usa para el equipo de protección: `item/ProteccionItem`, `client/proteccion/ProteccionRenderer`) y ropa 3D GeckoLib. El modpack NO tiene Sophisticated Backpacks (en `data/Mesas` hay una regla `sophisticatedbackpacks:*` sin uso). Hay `the_last_day:backpack_01..05` en los IDs, pero el usuario quiere mochilas propias.
@@ -53,7 +53,8 @@ Se cosen en costura (⚙ = máquina de coser); se descosen recuperando una parte
 
 Nota: portaarma y la segunda cantimplora van del mismo lado (se enciman): acomodarlas en lados distintos o que no se puedan juntas.
 
-## Plan de entregas (propuesto)
+## Plan de entregas
+Detalles de cómo quedó: ESTADO §3 (Mochilas, Peso de lo que cargas). Números para afinar: `data/Mochilas` y `server/Carga`.
 1. **5.13.0 retales** por material al rasgar.
 2. **5.13.1 las 15 mochilas**: Curios (espalda), se ven puestas en 3D, tecla para abrir, en el piso (colocable) y abrirla ahí, recetas, botín, calidad, durabilidad, espacios especiales, agua de la de hidratación.
 3. **5.13.2 peso de lo que cargas**: peso por tipo de objeto (también lo de la mochila), límite según músculo y peso corporal (`server/Peso`), lentitud, cansancio y más daño al caer, en «Mi personaje»; mejoras de peso.
