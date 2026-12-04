@@ -342,6 +342,106 @@ def retal(m):
     return cs
 
 
+# ------------------------------------------------------------------ mejoras (vistas sobre la militar grande)
+MATERIALES.update({'fieltro': ((150, 150, 146), 'cuero', 0.08), 'bolsa_seca': ((236, 196, 40), 'liso', 0.05)})
+MG = dict(w=9, h=12.5, d=5.5, y=11.8)   # medidas de la militar grande y su altura puesta
+
+
+def _rifle(x0, z0):
+    return [C((x0, -1.0, z0), (x0 + 1.1, 3.0, z0 + 1.4), 'madera_oscura'),            # culata
+            C((x0 + 0.2, 3.0, z0 + 0.3), (x0 + 0.9, 7.0, z0 + 1.1), 'fierro_negro'),   # cajón
+            C((x0 + 0.35, 7.0, z0 + 0.45), (x0 + 0.75, 16.0, z0 + 0.85), 'fierro_negro'),   # cañón
+            C((x0 + 0.25, 7.0, z0 + 0.35), (x0 + 0.85, 10.5, z0 + 0.95), 'madera_oscura'),  # guardamanos
+            C((x0 - 0.1, 2.0, z0 - 0.1), (x0 + 1.2, 2.5, z0 + 1.5), 'correa'), C((x0 - 0.1, 9.0, z0 - 0.1), (x0 + 1.2, 9.5, z0 + 1.5), 'correa')]
+
+
+def _mosqueton(x, y, z):
+    return [C((x - 0.25, y, z), (x + 0.25, y + 1.2, z + 0.15), 'aluminio'), C((x - 0.25, y, z), (x + 0.25, y + 0.15, z + 0.6), 'aluminio')]
+
+
+def mejora(n):
+    """-> (cajas en coordenadas de la mochila, cajas en coordenadas del personaje, cambio de material o None)"""
+    w, h, d = MG['w'], MG['h'], MG['d']
+    L, G = [], []
+    if n == 'bolsillos':
+        for s_ in (-1, 1):
+            x0, x1 = (-w / 2 - 1.4, -w / 2) if s_ < 0 else (w / 2, w / 2 + 1.4)
+            L += [C((x0, 7.6, 1.2), (x1, 10.6, 4.4), 'lona_verde'), C((min(x0, x1) - 0.05, 10.0, 1.1), (max(x0, x1) + 0.05, 10.8, 4.5), 'lona_oscura')]
+    elif n == 'molle':
+        for x in (-2.0, 2.0):
+            L += [C((x - 1.5, 6.0, d), (x + 1.5, 8.6, d + 1.3), 'lona_verde'), C((x - 1.6, 8.0, d), (x + 1.6, 8.9, d + 1.45), 'lona_oscura'),
+                  C((x - 0.3, 7.4, d + 1.3), (x + 0.3, 8.3, d + 1.5), 'fierro_negro')]
+    elif n == 'papeles':
+        L += [C((-3, 9.2, d + 0.35), (3, 11.9, d + 0.6), 'lona_oscura'), C((-2.5, 11.9, d + 0.4), (2.0, 12.4, d + 0.55), 'papel')]
+        L += cierre(-2.7, 2.7, 11.6, d + 0.6)
+    elif n == 'termica':
+        L += [C((-2.5, h + 0.4, d + 0.2), (2.5, h + 2.0, d + 1.3), 'aluminio'), C((-2.6, h + 1.6, d + 0.15), (2.6, h + 2.1, d + 1.35), 'nylon_negro')]
+    elif n == 'correas':
+        for x0 in (4.6, 9.6):
+            G += [C((x0, 15.5, 5.1), (x0 + 1.8, 23.6, 5.7), 'nylon_negro')]
+            for y in (17.0, 19.0, 21.0):
+                G.append(C((x0 + 0.1, y, 5.05), (x0 + 1.7, y + 0.15, 5.1), 'correa'))
+    elif n == 'cinturon':
+        G += [C((3.6, 11.2, 5.3), (12.4, 13.0, 5.9), 'nylon_negro'), C((3.2, 11.2, 5.3), (3.8, 13.0, 10.6), 'nylon_negro'),
+              C((12.2, 11.2, 5.3), (12.8, 13.0, 10.6), 'nylon_negro'), C((7.2, 11.4, 5.05), (8.8, 12.8, 5.35), 'fierro_negro'),
+              C((3.0, 11.4, 6.6), (3.3, 12.8, 9.2), 'lona_verde'), C((12.7, 11.4, 6.6), (13.0, 12.8, 9.2), 'lona_verde')]   # almohadillas
+    elif n == 'impermeable':
+        L += [C((-3, h + 2.0, 2.6), (3, h + 3.0, 5.0), 'bolsa_seca'), C((-3.1, h + 2.6, 2.5), (3.1, h + 2.8, 5.1), 'negro')]   # bolsa seca que asoma
+    elif n == 'fondo':
+        L += [C((-w / 2 - 0.08, -0.05, -0.05), (w / 2 + 0.08, 1.4, d + 0.08), 'cuero_oscuro')]
+        for x in (-3.5, -1.2, 1.2, 3.5): L.append(C((x - 0.2, 1.3, d + 0.05), (x + 0.2, 1.5, d + 0.12), 'cuerda'))
+    elif n == 'candado':
+        L += [C((-0.55, 8.3, d + 0.35), (0.55, 9.5, d + 0.85), 'laton'), C((-0.4, 9.5, d + 0.45), (-0.2, 10.2, d + 0.65), 'hierro'),
+              C((0.2, 9.5, d + 0.45), (0.4, 10.2, d + 0.65), 'hierro'), C((-0.4, 10.0, d + 0.45), (0.4, 10.2, d + 0.65), 'hierro')]
+    elif n == 'silencioso':
+        L += [C((-w / 2 + 0.1, 8.55, d + 0.05), (w / 2 - 0.1, 8.85, d + 0.5), 'fieltro'), C((-w / 2 - 0.05, h - 0.5, 0.4), (w / 2 + 0.05, h - 0.2, d - 0.3), 'fieltro')]
+    elif n == 'camuflaje':
+        return [], [], {'lona_verde': 'camuflaje', 'lona_oscura': 'camuflaje'}
+    elif n == 'reflejantes':
+        L += [C((-w / 2 - 0.13, 10.4, d + 0.35), (w / 2 + 0.13, 10.8, d + 0.42), 'reflejante'), C((-w / 2 - 0.13, 6.0, d - 0.02), (w / 2 + 0.13, 6.4, d + 0.05), 'reflejante'),
+              C((-w / 2 + 0.6, h + 1.2, d - 0.32), (w / 2 - 0.6, h + 1.6, d - 0.25), 'reflejante')]
+    elif n == 'rapido':
+        G += [C((10.0, 16.6, 4.5), (11.8, 20.0, 5.6), 'lona_verde'), C((9.9, 19.4, 4.4), (11.9, 20.3, 5.65), 'lona_oscura'), C((10.6, 18.6, 4.3), (11.2, 19.5, 4.5), 'fierro_negro')]
+    elif n == 'portaarma':
+        L += _rifle(-w / 2 - 2.6, 1.6)
+    elif n == 'mosquetones':
+        L += _mosqueton(w / 2 + 0.3, 9.6, 2.0) + [C((w / 2 + 0.4, 6.2, 2.0), (w / 2 + 0.8, 9.6, 2.4), 'madera'), C((w / 2 + 0.2, 6.0, 1.6), (w / 2 + 1.0, 7.4, 3.4), 'hierro')]   # hachita
+        L += _mosqueton(-w / 2 - 0.3, 9.6, 3.0) + [C((-w / 2 - 1.8, 7.6, 2.4), (-w / 2 - 0.4, 9.4, 3.8), 'hojalata'), C((-w / 2 - 0.5, 8.2, 2.9), (-w / 2 - 0.2, 9.0, 3.3), 'hojalata')]   # taza
+    elif n == 'cantimplora':
+        L += [C((-w / 2 - 3.0, 1.5, d * 0.35), (-w / 2 - 1.5, 5.0, d * 0.75), 'lona_verde'), C((-w / 2 - 2.6, 5.0, d * 0.45), (-w / 2 - 1.9, 5.8, d * 0.65), 'nylon_negro'),
+              C((-w / 2 - 1.6, 2.5, d * 0.4), (-w / 2 - 1.5, 4.0, d * 0.7), 'correa')]
+    elif n == 'linterna':
+        G += [C((4.9, 20.4, 4.8), (6.3, 22.0, 5.6), 'fierro_negro'), C((5.1, 20.6, 4.7), (6.1, 21.8, 4.8), 'llama'), C((4.7, 21.0, 5.0), (6.5, 21.4, 5.65), 'correa')]
+    elif n == 'doble_fondo':
+        L += cierre(-w / 2 + 0.5, w / 2 - 0.5, 0.45, d + 0.0) + [C((-w / 2 + 0.3, 0.2, d), (w / 2 - 0.3, 0.9, d + 0.08), 'lona_oscura')]
+    return L, G, None
+
+
+MEJORAS = [('correas', 'Correas acolchadas (−15 % de peso; no ocupa espacio)'), ('cinturon', 'Cinturón de cadera (−25 % de peso; no ocupa espacio)'),
+           ('armazon', 'Armazón de aluminio (−35 % de peso; esta ya lo trae de fábrica)'),
+           ('bolsillos', 'Bolsillos extra (+3 espacios)'), ('molle', 'Bolsas MOLLE (+2 cada una, hasta 2)'),
+           ('papeles', 'Compartimento de papeles (+4 solo papel)'), ('termica', 'Bolsa térmica (4 espacios como hielera)'),
+           ('impermeable', 'Forro impermeable (bolsa seca adentro)'), ('fondo', 'Fondo reforzado de cuero (se gasta la mitad)'),
+           ('candado', 'Candado'), ('silencioso', 'Forro silencioso (fieltro)'), ('camuflaje', 'Funda de camuflaje'),
+           ('reflejantes', 'Tiras reflejantes'), ('rapido', 'Bolsa de acceso rápido (3 con tecla)'), ('portaarma', 'Portaarma lateral'),
+           ('mosquetones', 'Mosquetones (2 herramientas por fuera)'), ('cantimplora', 'Portacantimplora'),
+           ('linterna', 'Linterna en el tirante'), ('doble_fondo', 'Doble fondo (2 ocultos)')]
+VARIAS = ['correas', 'cinturon', 'impermeable', 'candado', 'reflejantes', 'rapido', 'mosquetones', 'cantimplora', 'linterna', 'papeles']
+
+
+def militar_con(mejoras, puesta_=True):
+    cs, h, m_tir, y_ab = militar_grande()
+    glob = []
+    for n in mejoras:
+        L, G, cambio = mejora(n)
+        cs = cs + L
+        glob += G
+        if cambio: cs = [dict(c, m=cambio.get(c['m'], c['m'])) for c in cs]
+    if not puesta_:
+        return mover(cs + tirantes_atras(9, h, m_tir), 8, 8 - h / 2, 6.5)
+    return personaje() + tirantes_puestos(m_tir, y_ab) + glob + mover(cs, 8, y_ab, 10.0)
+
+
 # ------------------------------------------------------------------ vistas
 D_PISO = {'gui': {'rotation': [35, 210, 0], 'translation': [0, 1, 0], 'scale': [0.9, 0.9, 0.9]}}
 D_MOCH = {'gui': {'rotation': [12, 160, 0], 'translation': [0, 0, 0], 'scale': [1.0, 1.0, 1.0]}}
@@ -351,6 +451,9 @@ D_PJ = {'gui': {'rotation': [10, 150, 0], 'translation': [0, -4, 0], 'scale': [0
 def grupos():
     g = [('Retales', [(f'retal_{i}', f'{n} — {o}', retal(m), D_PISO) for i, n, m, o in RETALES])]
     g.append(('Mochilas (objeto)', [(f'mochila_{i}', f'{n}: {e} espacios — {o}', suelta(fn), D_MOCH) for i, n, e, o, fn in MOCHILAS]))
+    g.insert(0, ('Mejoras en la militar grande', [('mg_base', 'Militar grande sin mejoras', militar_con([]), D_PJ)] +
+              [(f'mg_{i}', t, militar_con([i]) if i != 'armazon' else militar_con([]), D_PJ) for i, t in MEJORAS] +
+              [('mg_varias', 'Con varias a la vez', militar_con(VARIAS), D_PJ), ('mg_varias_suelta', 'Con varias, suelta', militar_con(VARIAS, False), D_MOCH)]))
     g.append(('Mochilas puestas', [(f'puesta_{i}', f'{n} puesta ({e} espacios)', puesta(fn, i), D_PJ) for i, n, e, o, fn in MOCHILAS]))
     return g
 
