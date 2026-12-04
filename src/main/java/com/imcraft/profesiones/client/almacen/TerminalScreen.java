@@ -38,6 +38,8 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
     private int vista = -1;
     private List<TerminalMenu.Entrada> filtrada = new ArrayList<>();
     private boolean arrastrando;
+    /** 5.14.5: pestaña del congelador abierta. */
+    private boolean frioTab;
 
     public TerminalScreen(TerminalMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
@@ -69,7 +71,8 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
         vista = menu.cambios;
         String[] q = buscar.getValue().trim().toLowerCase(Locale.ROOT).split("\\s+");
         List<TerminalMenu.Entrada> l = new ArrayList<>();
-        for (TerminalMenu.Entrada e : menu.lista) if (cumple(e.st(), q)) l.add(e);
+        if (frioTab && menu.capFrio <= 0) frioTab = false;
+        for (TerminalMenu.Entrada e : frioTab ? menu.listaFrio : menu.lista) if (cumple(e.st(), q)) l.add(e);
         Comparator<TerminalMenu.Entrada> c = switch (orden) {
             case 1 -> Comparator.comparingLong(TerminalMenu.Entrada::n).reversed();
             case 2 -> Comparator.comparingLong(TerminalMenu.Entrada::orden).reversed();
@@ -167,10 +170,31 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
             g.renderComponentTooltip(font, List.of(Component.literal("Buscar (varias palabras: todas deben coincidir)").withStyle(ChatFormatting.GOLD),
                     Component.literal("nombre · @mod · #comida #herramienta #arma").withStyle(ChatFormatting.GRAY),
                     Component.literal("#municion #medicina #ropa #bloque · #minecraft:logs").withStyle(ChatFormatting.GRAY)), mx, my);
+        } else if (menu.capFrio > 0 && mx >= leftPos - 23 && mx < leftPos && my >= topPos + TerminalMenu.REJ_Y && my < topPos + TerminalMenu.REJ_Y + 50) {
+            boolean f = my >= topPos + TerminalMenu.REJ_Y + 26;
+            g.renderComponentTooltip(font, List.of(Component.literal(f ? "❄ Congelador" : "Contenedor").withStyle(f ? ChatFormatting.AQUA : ChatFormatting.GOLD),
+                    Component.literal(f ? (menu.camara == 1 ? "Congelando" : "Sin luz: se descongela") : "Lo demás" + (menu.camara == 1 ? " (frío como refri)" : ""))
+                            .withStyle(ChatFormatting.GRAY)), mx, my);
+        } else if (menu.camara != 0 && mx >= leftPos + 16 && mx < leftPos + 30 && my >= topPos + 5 && my < topPos + 20) {
+            g.renderComponentTooltip(font, List.of(Component.literal(menu.camara == 1 ? "Cámara fría encendida" : "Cámara fría sin luz")
+                            .withStyle(menu.camara == 1 ? ChatFormatting.AQUA : ChatFormatting.GRAY),
+                    Component.literal(menu.camara == 1 ? "La comida dura como en el refri." : "Necesita red, generador, fuente casera o baterías a 12 bloques.")
+                            .withStyle(ChatFormatting.DARK_GRAY)), mx, my);
         } else if (menu.ratas && mx >= leftPos + imageWidth - 44 && mx < leftPos + imageWidth - 6 && my >= topPos + 22 && my < topPos + 41) {
             g.renderComponentTooltip(font, List.of(Component.literal("Se oyen rasguños…").withStyle(ChatFormatting.RED),
                     Component.literal("Hay ratas adentro: trampa o veneno.").withStyle(ChatFormatting.GRAY)), mx, my);
         } else renderTooltip(g, mx, my);
+    }
+
+    /** 5.14.5: pestaña al costado (la activa se une con la placa). */
+    private void pestana(GuiGraphics g, int px, int py, boolean activa, ItemStack icono) {
+        int w = activa ? 25 : 22;
+        g.fill(px, py, px + w, py + 24, activa ? ACERO : 0xFF464C54);
+        g.fill(px, py, px + w, py + 1, LUZ);
+        g.fill(px, py, px + 1, py + 24, LUZ);
+        g.fill(px, py + 23, px + w, py + 24, SOMBRA);
+        if (activa) g.fill(px + 22, py + 1, px + 25, py + 23, ACERO);
+        g.renderItem(icono, px + 4, py + 4);
     }
 
     /** 5.14.4: rasguños de rata en la lámina (tres zarpazos de tres rayas). */
@@ -204,9 +228,15 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
         g.fill(cx0, y + 19, cx1, y + 20, 0xFF6E5520);
         String nom = title.getString().toUpperCase(Locale.ROOT);
         g.drawString(font, nom, x + w / 2 - font.width(nom) / 2, y + 9, TINTA, false);
+        // 5.14.5: cámara fría (copo en la chapa) y pestañas del congelador a la izquierda
+        if (menu.camara != 0) g.drawString(font, "❄", cx0 + 4, y + 9, menu.camara == 1 ? 0xFF4FB8F0 : 0xFF6E6E6E, false);
+        if (menu.capFrio > 0) {
+            pestana(g, x - 23, y + TerminalMenu.REJ_Y, !frioTab, new ItemStack(com.imcraft.profesiones.almacen.AlmacenRegistro.ITEMS.get(menu.tamano).get()));
+            pestana(g, x - 23, y + TerminalMenu.REJ_Y + 26, frioTab, new ItemStack(com.imcraft.profesiones.almacen.AlmacenRegistro.CONGELADOR.get()));
+        }
         // contador de rodillos
-        long cap = menu.tamano.lugares;
-        long usados = (long) Math.ceil(menu.usados);
+        long cap = frioTab ? menu.capFrio : menu.capacidad > 0 ? menu.capacidad : menu.tamano.lugares;
+        long usados = (long) Math.ceil(frioTab ? menu.usadosFrio : menu.usados);
         String dig = String.format(Locale.ROOT, "%06d", Math.min(usados, 999999));
         int dx = x + 8, dy = y + 25;
         int ancho = dig.length() * 9 + 6;
@@ -218,7 +248,7 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
             g.fill(ox, dy + 11, ox + 7, dy + 12, 0xFFB8B2A2);
             g.drawString(font, String.valueOf(dig.charAt(k)), ox + 1, dy + 3, 0xFF1D1D1D, false);
         }
-        double pct = menu.usados * 100.0 / cap;
+        double pct = (frioTab ? menu.usadosFrio : menu.usados) * 100.0 / Math.max(1, cap);
         g.drawString(font, String.format(Locale.ROOT, "%.1f %% lleno", pct), dx + ancho + 6, dy - 1, 0xFFFFFFFF, true);
         g.drawString(font, "de " + miles(cap), dx + ancho + 6, dy + 8, 0xFFD2CCB8, false);
         // barra de llenado (verde -> ámbar -> rojo) con marcas
@@ -266,8 +296,9 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
             g.renderItem(e.st(), ix, iy2);
             g.renderItemDecorations(font, e.st(), ix, iy2, corto(e.n()));
         }
-        if (menu.lista.isEmpty())
-            g.drawString(font, "Vacío: mete cosas con Shift + clic", x + 18, y + TerminalMenu.REJ_Y + 38, 0xFF8A919B, false);
+        if ((frioTab ? menu.listaFrio : menu.lista).isEmpty())
+            g.drawString(font, frioTab ? "Congelador vacío: Shift + clic" : "Vacío: mete cosas con Shift + clic", x + 18,
+                    y + TerminalMenu.REJ_Y + 38, frioTab ? 0xFF8FC8E8 : 0xFF8A919B, false);
         if (menu.ratas) rasgunos(g, x + w - 44, y + 23);
     }
 
@@ -312,6 +343,19 @@ public class TerminalScreen extends AbstractContainerScreen<TerminalMenu> {
     @Override
     public boolean mouseClicked(double mx, double my, int boton) {
         int x = leftPos, y = topPos;
+        // 5.14.5: pestañas del congelador
+        if (menu.capFrio > 0 && mx >= x - 23 && mx < x && my >= y + TerminalMenu.REJ_Y && my < y + TerminalMenu.REJ_Y + 50) {
+            boolean f = my >= y + TerminalMenu.REJ_Y + 26;
+            if (f != frioTab) {
+                frioTab = f;
+                fila = 0;
+                vista = -1;
+                Network.sendToServer(new TerminalAccionPacket(menu.containerId, TerminalMenu.SECCION, ItemStack.EMPTY, (byte) (f ? 1 : 0)));
+                net.minecraft.client.Minecraft.getInstance().getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
+                        net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.0f));
+            }
+            return true;
+        }
         // palancas de orden
         if (my >= y + 48 && my < y + 61)
             for (int k = 0; k < 3; k++) {

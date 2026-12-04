@@ -595,5 +595,7 @@
  "item.imcraftprof.trampa_ratas": "Rat trap",
  "item.imcraftprof.veneno_ratas": "Rat poison",
  "item.imcraftprof.rata_muerta": "Dead rat",
- "item.imcraftprof.rata": "Rat"
+ "item.imcraftprof.rata": "Rat",
+ "item.imcraftprof.camara_fria": "Cold room unit",
+ "item.imcraftprof.equipo_congelador": "Freezer unit"
 }

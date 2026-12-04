@@ -72,7 +72,7 @@ public final class Desarmar {
             p.displayClientMessage(Component.literal(g.nombre + ": tiene candado; fuérzalo primero.").withStyle(ChatFormatting.GOLD), true);
             return;
         }
-        if (p.level().getBlockEntity(pos) instanceof com.imcraft.profesiones.almacen.AlmacenBlockEntity alm && !alm.datos().isEmpty()) {
+        if (p.level().getBlockEntity(pos) instanceof com.imcraft.profesiones.almacen.AlmacenBlockEntity alm && !alm.vacio()) {
             // 5.14.1: un contenedor se desarma vacío (si no, se perdería lo de adentro)
             p.displayClientMessage(Component.literal(g.nombre + ": vacíalo antes de desarmarlo.").withStyle(ChatFormatting.GOLD), true);
             return;
@@ -153,6 +153,11 @@ public final class Desarmar {
         Desguace.Grupo g = t.grupo;
         ResourceLocation rl = ForgeRegistries.BLOCKS.getKey(t.estado.getBlock());
         String idBloque = rl == null ? "minecraft:air" : rl.toString();
+        // 5.14.5: los equipos de frío se devuelven
+        if (lvl.getBlockEntity(t.pos) instanceof com.imcraft.profesiones.almacen.AlmacenBlockEntity alm) {
+            if (alm.camara()) Block.popResource(lvl, t.pos, new ItemStack(com.imcraft.profesiones.almacen.AlmacenRegistro.CAMARA_FRIA.get()));
+            if (alm.congelador()) Block.popResource(lvl, t.pos, new ItemStack(com.imcraft.profesiones.almacen.AlmacenRegistro.CONGELADOR.get()));
+        }
         // Lo que guardaba cae al piso (onRemove de cada mod); el bloque en sí no se suelta
         lvl.destroyBlock(t.pos, false, p);
 

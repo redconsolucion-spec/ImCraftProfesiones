@@ -66,6 +66,12 @@ public class AlmacenBlockEntity extends BlockEntity {
 
     private final LinkedHashMap<Clave, Cuenta> datos = new LinkedHashMap<>();
     private double usados;
+    // 5.14.5: apartado del congelador (15 % de la capacidad) y equipos de frío
+    private final LinkedHashMap<Clave, Cuenta> frio = new LinkedHashMap<>();
+    private double usadosFrio;
+    private boolean camara, congelador;
+    /** Momento en que la cámara se quedó sin luz (-1 = encendida o sin cámara). */
+    private long apagadaDesde = -1;
     private long siguiente;
     /** Sube con cada cambio: las terminales abiertas reenvían la lista cuando cambia. */
     private int version;
@@ -94,8 +100,32 @@ public class AlmacenBlockEntity extends BlockEntity {
         return getBlockState().getBlock() instanceof AlmacenBlock b ? b.tamano : AlmacenRegistro.Tamano.CHICO;
     }
 
+    /** Capacidad de lo normal (sin el apartado del congelador). */
     public long capacidad() {
-        return tamano().lugares;
+        return tamano().lugares - capFrio();
+    }
+
+    /** Capacidad del apartado del congelador (0 si no tiene). */
+    public long capFrio() {
+        return congelador ? (long) Math.floor(tamano().lugares * Math.max(0.01, Math.min(0.9,
+                com.imcraft.profesiones.config.KitConfig.settings().congelador_parte))) : 0;
+    }
+
+    public double usadosFrio() {
+        return usadosFrio;
+    }
+
+    public Map<Clave, Cuenta> frio() {
+        return frio;
+    }
+
+    private Map<Clave, Cuenta> mapa(boolean f) {
+        return f ? frio : datos;
+    }
+
+    /** No tiene nada (ni en el congelador). */
+    public boolean vacio() {
+        return datos.isEmpty() && frio.isEmpty();
     }
 
     public static double lugares(ItemStack st, long n) {
@@ -195,7 +225,8 @@ public class AlmacenBlockEntity extends BlockEntity {
         if (!(st.getBlock() instanceof AlmacenBlock)) return;
         int dg = estado >= 60 ? 0 : estado >= 25 ? 1 : 2;
         BlockState nuevo = st.setValue(AlmacenBlock.CANDADO, candado).setValue(AlmacenBlock.FORZADO, forzado).setValue(AlmacenBlock.DESGASTE, dg)
-                .setValue(AlmacenBlock.AGUJERO, agujero);
+                .setValue(AlmacenBlock.AGUJERO, agujero).setValue(AlmacenBlock.CAMARA, camara ? (congelador ? 2 : 1) : 0)
+                .setValue(AlmacenBlock.HELADO, encendida());
         if (nuevo != st) level.setBlock(worldPosition, nuevo, 3);
         // 5.14.4: rasguños en la terminal pegada al frente
         Direction f = st.getValue(AlmacenBlock.FACING);
@@ -257,6 +288,7 @@ public class AlmacenBlockEntity extends BlockEntity {
         if (repaso == 0 || repaso > ahora) repaso = ahora;
         long pasado = ahora - repaso;
         if (pasado < 200) return;
+        long desde = repaso;
         repaso = ahora;
         double dias = pasado / 24000.0;
         boolean exp = expuesto();
@@ -267,8 +299,116 @@ public class AlmacenBlockEntity extends BlockEntity {
         estado = Math.max(0, estado - vel * dias);
         if (estado < 50 && exp) mojar(dias);
         ratas(dias, ahora);
+        frio(desde, ahora);   // 5.14.5
         if (Math.floor(antes) != Math.floor(estado)) cambio();
         estado();
+    }
+
+    // ------------------------------------------------------------------ cámara fría y congelador (5.14.5)
+
+    public boolean camara() {
+        return camara;
+    }
+
+    public boolean congelador() {
+        return congelador;
+    }
+
+    /** Con cámara y con luz. */
+    public boolean encendida() {
+        return camara && apagadaDesde < 0;
+    }
+
+    public void ponerCamara() {
+        camara = true;
+        apagadaDesde = -1;
+        estado();
+    }
+
+    public void ponerCongelador() {
+        congelador = true;
+        estado();
+    }
+
+    /** Unidades de corriente por día de juego que gasta ahora. */
+    public double gastoDia() {
+        var a = com.imcraft.profesiones.config.KitConfig.settings();
+        return (camara ? a.camara_gasto_dia : 0) + (congelador ? a.congelador_gasto_dia : 0);
+    }
+
+    /**
+     * El tiempo que pasó, para el frío: cobra la corriente (de baterías si no hay red ni generador ni fuente casera; si no
+     * alcanza, se apaga en el momento en que se acabó) y pone al día la comida de adentro. Con estado bajo, la comida se
+     * echa a perder más rápido (tenga o no cámara).
+     */
+    private void frio(long desde, long ahora) {
+        if (!(level instanceof net.minecraft.server.level.ServerLevel sl)) return;
+        var a = com.imcraft.profesiones.config.KitConfig.settings();
+        boolean estabaApagada = apagadaDesde >= 0;
+        if (camara) {
+            double gd = gastoDia();
+            int disp = com.imcraft.profesiones.server.Energia.disponible(sl, worldPosition);
+            if (disp == Integer.MAX_VALUE) apagadaDesde = -1;   // red, generador o fuente casera
+            else {
+                long corte = com.imcraft.profesiones.world.WorldServices.powerOutSince(sl);
+                long inicio = Math.max(desde, corte >= 0 ? corte : desde);
+                if (apagadaDesde >= 0) inicio = Math.max(inicio, apagadaDesde);
+                double falta = gd * Math.max(0, ahora - inicio) / 24000.0;
+                if (disp >= falta) {
+                    if (falta >= 1) com.imcraft.profesiones.server.Energia.gastar(sl, worldPosition, (int) Math.ceil(falta));
+                    apagadaDesde = -1;
+                } else {
+                    if (disp > 0) com.imcraft.profesiones.server.Energia.gastar(sl, worldPosition, disp);
+                    if (apagadaDesde < 0) apagadaDesde = inicio + (long) (gd > 0 ? disp / gd * 24000 : 0);
+                }
+            }
+            if (encendida() && level.random.nextDouble() < 0.3)
+                level.playSound(null, worldPosition, net.minecraft.sounds.SoundEvents.BEACON_AMBIENT, net.minecraft.sounds.SoundSource.BLOCKS, 0.25f, 0.6f);
+        }
+        if (!com.imcraft.profesiones.server.Comida.activa()) return;
+        double f = estado < 25 ? a.almacen_comida_estado_25 : estado < 50 ? a.almacen_comida_estado_50 : 1;
+        double extra = Math.max(0, (ahora - desde) * (f - 1));
+        byte amb = com.imcraft.profesiones.server.Comida.AMBIENTE;
+        if (camara && (estabaApagada || apagadaDesde >= 0)) {   // estuvo sin luz: desde el corte cuenta como ambiente
+            long corte = estabaApagada ? Math.min(apagadaDesde < 0 ? ahora : apagadaDesde, ahora) : apagadaDesde;
+            comida(false, amb, corte, extra);
+            if (congelador) comida(true, amb, corte, 0);
+            extra = 0;
+        }
+        if (encendida()) {
+            comida(false, com.imcraft.profesiones.server.Comida.REFRI, -1, extra);
+            if (congelador) comida(true, com.imcraft.profesiones.server.Comida.CONGELADOR, -1, 0);
+        } else if (!camara) comida(false, amb, -1, extra);
+    }
+
+    /** Pone al día la comida de una sección (se vuelve a guardar con su NBT nuevo; la podrida se queda adentro). */
+    private void comida(boolean f, byte nuevo, long corte, double extra) {
+        var sl = (net.minecraft.server.level.ServerLevel) level;
+        Map<Clave, Cuenta> m = mapa(f);
+        List<Clave> claves = new ArrayList<>();
+        for (Clave c : m.keySet()) if (c.st.isEdible()) claves.add(c);
+        if (claves.isEmpty()) return;
+        boolean cambio = false;
+        for (Clave c : claves) {
+            Cuenta q = m.remove(c);
+            if (q == null) continue;
+            List<ItemStack> sobras = new ArrayList<>();
+            ItemStack r = com.imcraft.profesiones.server.Comida.revisarGuardada(sl, c.st.copy(), nuevo, corte, extra, sobras);
+            if (r.getItem() != c.st.getItem()) cambio = true;
+            if (r.isEmpty()) continue;
+            Map<Clave, Cuenta> dest = m;
+            Clave nc = new Clave(r);
+            Cuenta ya = dest.get(nc);
+            if (ya == null) dest.put(nc, new Cuenta(q.n, q.orden));
+            else {
+                ya.n += q.n;
+                ya.orden = Math.max(ya.orden, q.orden);
+            }
+            for (ItemStack s : sobras) poner(f, s, (long) s.getCount() * q.n, q.orden);
+        }
+        recalcular();
+        if (cambio) cambio();
+        else version++;
     }
 
     // ------------------------------------------------------------------ ratas (5.14.4)
@@ -409,15 +549,7 @@ public class AlmacenBlockEntity extends BlockEntity {
         ratas = 0;
         parto = 0;
         sinComer = 0;
-        ItemStack m = new ItemStack(AlmacenRegistro.RATA_MUERTA.get());
-        Clave c = new Clave(m);
-        Cuenta q = datos.get(c);
-        if (q == null) datos.put(c, new Cuenta(n, ++siguiente));
-        else {
-            q.n += n;
-            q.orden = ++siguiente;
-        }
-        usados += lugares(m, n);
+        poner(false, new ItemStack(AlmacenRegistro.RATA_MUERTA.get()), n, ++siguiente);
         cambio();
     }
 
@@ -474,47 +606,74 @@ public class AlmacenBlockEntity extends BlockEntity {
 
     /** Cuántos de este objeto caben todavía. */
     public long caben(ItemStack st) {
-        double libre = capacidad() - usados;
+        return caben(false, st);
+    }
+
+    public long caben(boolean f, ItemStack st) {
+        if (f && !congelador) return 0;
+        double libre = f ? capFrio() - usadosFrio : capacidad() - usados;
         if (libre <= 0) return 0;
         return (long) Math.floor(libre * Math.max(1, st.getMaxStackSize()) / 64.0 + 1e-9);
     }
 
     /** Mete hasta n; devuelve cuántos entraron. */
     public long meter(ItemStack st, long n, boolean simular) {
+        return meter(false, st, n, simular);
+    }
+
+    /** f = en el apartado del congelador. */
+    public long meter(boolean f, ItemStack st, long n, boolean simular) {
         if (st.isEmpty() || n <= 0) return 0;
         if (st.getItem() instanceof AlmacenItem && AlmacenItem.tieneContenido(st)) return 0;   // nada de contenedores llenos adentro
-        long k = Math.min(n, caben(st));
+        long k = Math.min(n, caben(f, st));
         if (k <= 0 || simular) return Math.max(0, k);
-        Clave c = new Clave(st);
-        Cuenta q = datos.get(c);
-        if (q == null) datos.put(c, new Cuenta(k, ++siguiente));
-        else {
-            q.n += k;
-            q.orden = ++siguiente;
-        }
-        usados += lugares(st, k);
+        poner(f, st, k, ++siguiente);
         cambio();
         return k;
     }
 
+    /** Pone sin revisar el lugar (lo usan meter y los cambios internos: comida que se pudre, ratas muertas). */
+    private void poner(boolean f, ItemStack st, long k, long orden) {
+        Map<Clave, Cuenta> m = mapa(f);
+        Clave c = new Clave(st);
+        Cuenta q = m.get(c);
+        if (q == null) m.put(c, new Cuenta(k, orden));
+        else {
+            q.n += k;
+            q.orden = Math.max(q.orden, orden);
+        }
+        if (f) usadosFrio += lugares(st, k);
+        else usados += lugares(st, k);
+    }
+
     /** Saca hasta n del tipo; devuelve la pila sacada (puede pasar de 64 solo si la pides así: quien llama limita). */
     public ItemStack sacar(ItemStack tipo, long n, boolean simular) {
+        return sacar(false, tipo, n, simular);
+    }
+
+    public ItemStack sacar(boolean f, ItemStack tipo, long n, boolean simular) {
         if (tipo.isEmpty() || n <= 0) return ItemStack.EMPTY;
+        Map<Clave, Cuenta> m = mapa(f);
         Clave c = new Clave(tipo);
-        Cuenta q = datos.get(c);
+        Cuenta q = m.get(c);
         if (q == null || q.n <= 0) return ItemStack.EMPTY;
         int k = (int) Math.min(Math.min(n, q.n), Integer.MAX_VALUE);
         ItemStack out = c.st.copyWithCount(k);
         if (simular) return out;
         q.n -= k;
-        if (q.n <= 0) datos.remove(c);
-        usados = Math.max(0, usados - lugares(c.st, k));
+        if (q.n <= 0) m.remove(c);
+        if (f) usadosFrio = Math.max(0, usadosFrio - lugares(c.st, k));
+        else usados = Math.max(0, usados - lugares(c.st, k));
         cambio();
         return out;
     }
 
     public long cuantos(ItemStack tipo) {
-        Cuenta q = datos.get(new Clave(tipo));
+        return cuantos(false, tipo);
+    }
+
+    public long cuantos(boolean f, ItemStack tipo) {
+        Cuenta q = mapa(f).get(new Clave(tipo));
         return q == null ? 0 : q.n;
     }
 
@@ -527,12 +686,15 @@ public class AlmacenBlockEntity extends BlockEntity {
     private void recalcular() {
         usados = 0;
         for (var e : datos.entrySet()) usados += lugares(e.getKey().st, e.getValue().n);
+        usadosFrio = 0;
+        for (var e : frio.entrySet()) usadosFrio += lugares(e.getKey().st, e.getValue().n);
     }
 
     /** Kilos de lo de adentro (para el objeto al romperlo y el peso de carga). */
     public double kgContenido() {
         double kg = 0;
         for (var e : datos.entrySet()) kg += Carga.pieza(e.getKey().st) * e.getValue().n;
+        for (var e : frio.entrySet()) kg += Carga.pieza(e.getKey().st) * e.getValue().n;
         return kg;
     }
 
@@ -548,10 +710,23 @@ public class AlmacenBlockEntity extends BlockEntity {
             l.add(x);
         }
         t.put("l", l);
+        if (!frio.isEmpty()) {
+            ListTag lf = new ListTag();
+            for (var e : frio.entrySet()) {
+                CompoundTag x = e.getKey().st.save(new CompoundTag());
+                x.putLong("n", e.getValue().n);
+                x.putLong("o", e.getValue().orden);
+                lf.add(x);
+            }
+            t.put("lf", lf);
+        }
         t.putLong("s", siguiente);
         // resumen para la descripción y el peso del objeto (sin leer todo)
-        t.putDouble("u", usados);
-        t.putInt("t", datos.size());
+        t.putDouble("u", usados + usadosFrio);
+        t.putInt("t", datos.size() + frio.size());
+        if (camara) t.putBoolean("cam", true);
+        if (congelador) t.putBoolean("cong", true);
+        if (apagadaDesde >= 0) t.putLong("apag", apagadaDesde);
         t.putDouble("kg", kgContenido());
         if (dueno != null) t.putUUID("d", dueno);
         if (candado) t.putBoolean("cand", true);
@@ -573,17 +748,24 @@ public class AlmacenBlockEntity extends BlockEntity {
 
     public void leer(CompoundTag t) {
         datos.clear();
-        ListTag l = t.getList("l", Tag.TAG_COMPOUND);
-        for (int i = 0; i < l.size(); i++) {
-            CompoundTag x = l.getCompound(i);
-            ItemStack st = ItemStack.of(x);
-            long n = x.getLong("n");
-            if (st.isEmpty() || n <= 0) continue;
-            Clave c = new Clave(st);
-            Cuenta q = datos.get(c);
-            if (q == null) datos.put(c, new Cuenta(n, x.getLong("o")));
-            else q.n += n;
+        frio.clear();
+        for (boolean f : new boolean[]{false, true}) {
+            ListTag l = t.getList(f ? "lf" : "l", Tag.TAG_COMPOUND);
+            Map<Clave, Cuenta> m = mapa(f);
+            for (int i = 0; i < l.size(); i++) {
+                CompoundTag x = l.getCompound(i);
+                ItemStack st = ItemStack.of(x);
+                long n = x.getLong("n");
+                if (st.isEmpty() || n <= 0) continue;
+                Clave c = new Clave(st);
+                Cuenta q = m.get(c);
+                if (q == null) m.put(c, new Cuenta(n, x.getLong("o")));
+                else q.n += n;
+            }
         }
+        camara = t.getBoolean("cam");
+        congelador = t.getBoolean("cong");
+        apagadaDesde = t.contains("apag") ? t.getLong("apag") : -1;
         siguiente = t.getLong("s");
         dueno = t.hasUUID("d") ? t.getUUID("d") : null;
         candado = t.getBoolean("cand");

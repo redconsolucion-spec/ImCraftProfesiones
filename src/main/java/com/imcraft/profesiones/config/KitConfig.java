@@ -495,6 +495,16 @@ public final class KitConfig {
         /** Días que dura el veneno puesto. */
         public int ratas_veneno_dias = 5;
 
+        /** 5.14.5: cámara fría (todo el contenedor como refri) y congelador (apartado). Gasto en unidades por día de juego
+         * (solo se cobra de baterías: con red, generador o fuente casera produciendo no gasta). Un panel solar da 2-8 por segundo. */
+        public double camara_gasto_dia = 600;
+        public double congelador_gasto_dia = 1200;
+        /** Parte de la capacidad que aparta el congelador. */
+        public double congelador_parte = 0.15;
+        /** La comida guardada se echa a perder más rápido con el contenedor en mal estado (bajo 50 % y bajo 25 %). */
+        public double almacen_comida_estado_50 = 1.5;
+        public double almacen_comida_estado_25 = 2.0;
+
         /** Vehículos abandonados (Vehicle Restored) en calles, gasolineras, cocheras, granjas y retenes. */
         public boolean vehiculos_abandonados = true;
         /** Probabilidad de que un tramo de calle tenga un vehículo (0 a 1). */
@@ -526,7 +536,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 32;
+    public static final int AJUSTES_VERSION = 33;
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -679,6 +689,11 @@ public final class KitConfig {
                 if (!l.contains("imcraftprof:cabeza_madera_*")) l.add(0, "imcraftprof:cabeza_madera_*");
             }
             if (d.a_mano != null && !d.a_mano.contains("imcraftprof:cabeza_pedernal_*")) d.a_mano.add("imcraftprof:cabeza_pedernal_*");
+        }
+        if (v < 33 && d.mesas_recetas != null) {
+            // 5.14.5: equipos de frío del almacenamiento
+            List<String> l = d.mesas_recetas.computeIfAbsent("banco_electronica", k -> new ArrayList<>());
+            for (String x : List.of("imcraftprof:camara_fria", "imcraftprof:equipo_congelador")) if (!l.contains(x)) l.add(0, x);
         }
         if (v < 32 && d.mesas_recetas != null) {
             // 5.14.1: juegos de ampliación del almacenamiento

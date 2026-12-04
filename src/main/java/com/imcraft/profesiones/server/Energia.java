@@ -44,6 +44,14 @@ public final class Energia {
         return false;
     }
 
+    /** 5.14.5: unidades que hay en las baterías cercanas, o Integer.MAX_VALUE si la corriente es gratis (red, generador o fuente). */
+    public static int disponible(ServerLevel level, BlockPos pos) {
+        if (gratis(level, pos)) return Integer.MAX_VALUE;
+        long total = 0;
+        for (EnergiaBlockEntity b : baterias(level, pos)) total += b.carga;
+        return (int) Math.min(Integer.MAX_VALUE - 1, total);
+    }
+
     /**
      * Gasta {@code u} unidades de la corriente que haya. Devuelve false (y no gasta nada) si no alcanza.
      * Las baterías se gastan empezando por la más cargada.

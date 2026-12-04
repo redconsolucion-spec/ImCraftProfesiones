@@ -1,0 +1,39 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "vehicle_restored"
+  }
+ ],
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "vehicle_restored:servo_motor",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:bobina_cobre",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:manometro",
+   "count": 1
+  },
+  {
+   "pieza": "placa",
+   "metal": "acero",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 8
+  },
+  {
+   "item": "minecraft:glass_pane",
+   "count": 1
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:equipo_congelador"
+ }
+}

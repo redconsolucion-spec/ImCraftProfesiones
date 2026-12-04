@@ -5,6 +5,7 @@ El visor lleva además la maqueta de la ventana de la terminal (tools/almacen_in
 Uso:
   python3 tools/almacen3d.py vista salida.html   -> visor 3D + interfaz (no toca el mod)
   python3 tools/almacen3d.py modelos             -> escribe al mod (5.14.0): bloques, objetos, piezas, recetas, botín e idiomas
+  python3 tools/almacen3d.py frio                -> solo cámara fría y congelador (5.14.5)
   python3 tools/almacen3d.py ratas               -> solo lo de las ratas (5.14.4): rata, rata muerta, trampa, veneno, agujero y rasguños
 """
 import os, sys
@@ -865,6 +866,115 @@ def modelos_ratas():
     print('ratas: 4 objetos, agujero, rasguños, estados, receta e idiomas')
 
 
+# ------------------------------------------------------------------ 5.14.5: cámara fría y congelador
+MATERIALES.update({
+    'blanco_aparato': ((222, 224, 220), 'metal', 0.04), 'blanco_aparato_os': ((176, 180, 178), 'metal', 0.05),
+    'escarcha': ((214, 236, 248), 'piedra', 0.10), 'escarcha_b': ((236, 248, 255), 'piedra', 0.06),
+    'aletas': ((150, 160, 168), 'metal', 0.05),
+})
+NOMBRES.update({'camara_fria': ('Equipo de cámara fría', 'Cold room unit'), 'equipo_congelador': ('Equipo de congelador', 'Freezer unit')})
+RECETAS.update({
+    'camara_fria': ([I('vehicle_restored:servo_motor'), I(P_ + 'bobina_cobre', 2), I(P_ + 'manometro'), P('placa', 'hierro', 2),
+                     I(P_ + 'alambre_cobre', 8)], 1, 'vehicle_restored'),
+    'equipo_congelador': ([I('vehicle_restored:servo_motor'), I(P_ + 'bobina_cobre'), I(P_ + 'manometro'), P('placa', 'acero', 2),
+                           I(P_ + 'alambre_cobre', 8), I('minecraft:glass_pane')], 1, 'vehicle_restored'),
+})
+
+
+def unidad_condensadora(x0, congelador=False):
+    """Unidad colgada atrás (z negativo, pegada a la cara norte): gabinete blanco con rejilla, ventilador, compresor,
+    tubos de cobre que entran al contenedor y la placa de datos. El congelador lleva franja azul y su manómetro."""
+    x1 = x0 + 6.4
+    cs = [C((x0, 2, -2.8), (x1, 10, -0.2), 'blanco_aparato'),
+          C((x0 - 0.2, 1.6, -3.0), (x1 + 0.2, 2.0, -0.2), 'blanco_aparato_os')]                       # base
+    cs += [C((x0 + 0.6, 2.6, -2.95), (x1 - 0.6, 9.4, -2.8), 'molde_hueco')]                           # hueco de la rejilla
+    for k in range(7): cs.append(C((x0 + 0.6, 2.9 + k * 0.95, -3.05), (x1 - 0.6, 3.25 + k * 0.95, -2.85), 'aletas'))   # rejilla
+    xc = (x0 + x1) / 2
+    cs += [C((xc - 0.5, 5.6, -2.9), (xc + 0.5, 6.6, -2.7), 'fierro_negro'),                            # eje del ventilador
+           C((xc - 2.2, 5.9, -2.85), (xc + 2.2, 6.3, -2.75), 'acero', rot=('z', 45, (xc, 6.1, -2.8))),
+           C((xc - 2.2, 5.9, -2.85), (xc + 2.2, 6.3, -2.75), 'acero', rot=('z', -45, (xc, 6.1, -2.8)))]   # aspas
+    cs += [C((x1 - 0.1, 3, -2.2), (x1 + 0.4, 6, -0.8), 'pintura_motor'),                               # compresor asomado
+           C((x0 + 1, 10, -1.2), (x0 + 1.6, 11.6, -0.6), 'cobre'), C((x0 + 1, 11.0, -0.6), (x0 + 1.6, 11.6, 0.2), 'cobre'),   # tubos
+           C((x0 + 2.4, 10, -1.2), (x0 + 3.0, 11.0, -0.6), 'cobre'), C((x0 + 2.4, 10.4, -0.6), (x0 + 3.0, 11.0, 0.2), 'cobre'),
+           C((x0 + 0.8, 10.8, -0.1), (x0 + 3.2, 11.8, 0.1), 'hule')]                                   # pasamuros
+    cs += [C((x0 + 3.6, 8.4, -2.95), (x1 - 0.8, 9.2, -2.85), 'laton')]                                # placa de datos
+    for x in (x0 + 0.4, x1 - 0.4):
+        cs += [C((x - 0.3, 6, -0.2), (x + 0.3, 7, 0.1), 'acero_filo')]                                 # soportes
+    if congelador:
+        cs += [C((x0, 9.2, -2.9), (x1, 9.8, -2.8), 'azul'),                                            # franja azul
+               C((x0 + 1, 8.1, -3.1), (x0 + 2.6, 9.7, -2.9), 'laton'), C((x0 + 1.3, 8.4, -3.15), (x0 + 2.3, 9.4, -3.1), 'blanco')]
+    return cs
+
+
+def camara_puesta():
+    return unidad_condensadora(1.0)
+
+
+def congelador_puesto():
+    return unidad_condensadora(8.6, True)
+
+
+def escarcha():
+    """Escarcha cuando está encendida: en las esquinas del frente (lo que la terminal no tapa), arriba y en las unidades."""
+    import random
+    r = random.Random('escarcha')
+    cs = []
+    for x0, x1 in ((0.05, 1.0), (15.0, 15.95)):
+        y = 0.6
+        while y < 15.4:
+            h = r.uniform(0.6, 2.2)
+            m = 'escarcha' if r.random() < 0.6 else 'escarcha_b'
+            cs.append(C((x0, y, 16.02), (x1, min(15.6, y + h), 16.12), m))
+            y += h + r.uniform(0.3, 1.4)
+    for k in range(6):
+        a, b = r.uniform(1, 12.5), r.uniform(1, 12.5)
+        cs.append(C((a, 16.02, b), (a + r.uniform(1, 3), 16.1, b + r.uniform(1, 3)), 'escarcha'))
+    for x0 in (1.0, 8.6):   # sobre las rejillas de las unidades
+        cs.append(C((x0 + 0.4, 2.4, -3.12), (x0 + 6.0, 3.2, -3.06), 'escarcha_b'))
+        cs.append(C((x0 + 0.4, 9.6, -3.12), (x0 + 6.0, 10.0, -3.06), 'escarcha'))
+    return cs
+
+
+def camara_obj():
+    return mover(unidad_condensadora(4.8), 0, 1.0, 9.5)
+
+
+def congelador_obj():
+    return mover(unidad_condensadora(4.8, True), 0, 1.0, 9.5)
+
+
+def modelos_frio():
+    D = os.path.join(A, '..', '..', 'data', 'imcraftprof')
+    rot = {'south': 0, 'west': 90, 'north': 180, 'east': 270}
+    escribir_modelo('camara_fria', camara_obj(), D_PIEZA, 'alm3d')
+    escribir_modelo('equipo_congelador', congelador_obj(), D_PIEZA, 'alm3d')
+    escribir_modelo('almacen_camara', camara_puesta(), None, 'alm3d', 'block')
+    escribir_modelo('almacen_congelador', congelador_puesto(), None, 'alm3d', 'block')
+    escribir_modelo('almacen_escarcha', escarcha(), None, 'alm3d', 'block')
+    for i in ('gabinete_mediano', 'contenedor_grande', 'boveda_industrial'):
+        ruta = os.path.join(A, 'blockstates', i + '.json')
+        bs = json.load(open(ruta, encoding='utf-8'))
+        bs['multipart'] = [x for x in bs['multipart'] if 'camara' not in x['when'] and 'helado' not in x['when']]
+        for f, y in rot.items():
+            r = {'y': y} if y else {}
+            bs['multipart'] += [{'when': {'facing': f, 'camara': '1|2'}, 'apply': dict({'model': 'imcraftprof:block/almacen_camara'}, **r)},
+                                {'when': {'facing': f, 'camara': '2'}, 'apply': dict({'model': 'imcraftprof:block/almacen_congelador'}, **r)},
+                                {'when': {'facing': f, 'helado': 'true'}, 'apply': dict({'model': 'imcraftprof:block/almacen_escarcha'}, **r)}]
+        _json(ruta, bs)
+    for i in ('camara_fria', 'equipo_congelador'):
+        ings, n, mod = RECETAS[i]
+        r = {'type': 'imcraftprof:con_cantidades', 'ingredientes': ings, 'result': {'item': P_ + i}}
+        if mod: r = dict({'conditions': [{'type': 'forge:mod_loaded', 'modid': mod}]}, **r)
+        _json(os.path.join(D, 'recipes', i + '.json'), r)
+    for idioma, k in (('es_mx', 0), ('es_es', 0), ('en_us', 1)):
+        ruta = os.path.join(A, 'lang', idioma + '.json')
+        datos = json.load(open(ruta, encoding='utf-8'))
+        for i in ('camara_fria', 'equipo_congelador'):
+            datos['item.imcraftprof.' + i] = NOMBRES[i][k]
+        _json(ruta, datos)
+    print('frío: 2 equipos, unidades puestas, escarcha, estados, recetas e idiomas')
+
+
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == 'vista':
         sal = sys.argv[2] if len(sys.argv) > 2 else 'almacen3d.html'
@@ -883,7 +993,10 @@ if __name__ == '__main__':
     elif len(sys.argv) > 1 and sys.argv[1] == 'modelos':
         modelos()
         modelos_ratas()
+        modelos_frio()
     elif len(sys.argv) > 1 and sys.argv[1] == 'ratas':
         modelos_ratas()
+    elif len(sys.argv) > 1 and sys.argv[1] == 'frio':
+        modelos_frio()
     else:
         print(__doc__)

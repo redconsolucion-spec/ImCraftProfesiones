@@ -553,6 +553,23 @@ public final class Comida {
         return podridas;
     }
 
+    /**
+     * 5.14.5: comida guardada en los contenedores del almacenamiento. {@code nuevo} = dónde está ahora (ambiente, refri o
+     * congelador), {@code corte} ≥ 0 = la cámara se quedó sin luz desde entonces, {@code extra} = ticks de más que envejece
+     * (contenedor en mal estado). Devuelve la misma pila (con el NBT al día) o la que la reemplaza si se echó a perder.
+     */
+    public static ItemStack revisarGuardada(ServerLevel lvl, ItemStack st, byte nuevo, long corte, double extra, List<ItemStack> sobras) {
+        if (!activa() || st.isEmpty() || !st.isEdible()) return st;
+        ItemStack r = revisar(lvl, st, nuevo, corte, false, sobras);
+        if (r != st || extra < 1) return r;
+        CompoundTag t = st.getTagElement(TAG);
+        if (t == null || t.getInt("v") <= 0) return st;
+        t.putLong("c", t.getLong("c") - (long) extra);
+        double m = t.contains("m") ? t.getDouble("m") : 1.0;
+        if ((lvl.getGameTime() - t.getLong("c")) * m >= t.getInt("v")) return podrir(lvl, st, sobras);
+        return st;
+    }
+
     private static int revisarTodo(ServerLevel lvl, Container c, byte nuevo, boolean sinLuz, boolean botin, List<ItemStack> sobras) {
         int podridas = 0;
         long corte = sinLuz ? WorldServices.powerOutSince(lvl) : -1;

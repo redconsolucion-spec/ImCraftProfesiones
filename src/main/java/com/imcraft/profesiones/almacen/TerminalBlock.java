@@ -127,6 +127,8 @@ public class TerminalBlock extends HorizontalDirectionalBlock {
         }
         InteractionResult m = Ratas.usar(be, p, hand, lvl, pos, true);   // 5.14.4: trampa y veneno
         if (m != null) return m;
+        m = AlmacenBlock.equipo(be, p, hand, lvl, pos);   // 5.14.5: cámara fría y congelador
+        if (m != null) return m;
         m = AlmacenBlock.mantenimiento(be, p, hand, lvl, be.getBlockPos());   // 5.14.3: también desde la terminal
         if (m != null) return m;
         be.revisar();

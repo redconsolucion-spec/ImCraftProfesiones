@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class Temas {
 
-    public static final int VERSION = 15;
+    public static final int VERSION = 16;
 
     public static class Tema {
         public String nombre;
@@ -83,7 +83,7 @@ public final class Temas {
                 "imcraftprof:contenedor_grande", "imcraftprof:boveda_industrial", "imcraftprof:terminal_directa", "imcraftprof:toma_almacen",
                 "imcraftprof:escuadras_hierro", "imcraftprof:marco_varillas", "imcraftprof:lamina_acanalada", "imcraftprof:esquinero_fundicion",
                 "imcraftprof:barra_cierre", "imcraftprof:bobina_cobre", "imcraftprof:prensa_compactadora", "imcraftprof:manometro",
-                "imcraftprof:contador_rodillos", "imcraftprof:fichero", "imcraftprof:ampliacion_*", "imcraftprof:trampa_ratas"));   // 5.14.4: trampa
+                "imcraftprof:contador_rodillos", "imcraftprof:fichero", "imcraftprof:ampliacion_*", "imcraftprof:trampa_ratas", "imcraftprof:camara_fria", "imcraftprof:equipo_congelador"));   // 5.14.4: trampa
         c.put("abono", new Categoria("Abono y composta", "huerto", "minecraft:bone_meal", "minecraft:composter", "imcraftprof:biodigestor"));
         c.put("tintes", new Categoria("Tintes naturales", "huerto", "minecraft:*_dye"));
         c.put("carbon_vegetal", new Categoria("Carbón vegetal", "carbon", "minecraft:charcoal", "imcraftprof:carbonera", "imcraftprof:ceniza"));

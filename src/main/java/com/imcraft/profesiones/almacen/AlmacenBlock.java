@@ -42,6 +42,11 @@ public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBl
     /** 5.14.4: agujero de rata (solo se ve en el de madera). */
     public static final net.minecraft.world.level.block.state.properties.BooleanProperty AGUJERO =
             net.minecraft.world.level.block.state.properties.BooleanProperty.create("agujero");
+    /** 5.14.5: equipos de frío (0 nada, 1 cámara fría, 2 cámara + congelador) y escarcha cuando está encendida. */
+    public static final net.minecraft.world.level.block.state.properties.IntegerProperty CAMARA =
+            net.minecraft.world.level.block.state.properties.IntegerProperty.create("camara", 0, 2);
+    public static final net.minecraft.world.level.block.state.properties.BooleanProperty HELADO =
+            net.minecraft.world.level.block.state.properties.BooleanProperty.create("helado");
     /** Golpes de cizalla o palanca para que ceda el candado (uno cada 8 ticks: ~4 s). */
     public static final int GOLPES = 10;
 
@@ -50,12 +55,12 @@ public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBl
     public AlmacenBlock(AlmacenRegistro.Tamano tamano, Properties props) {
         super(props);
         this.tamano = tamano;
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(CANDADO, false).setValue(FORZADO, false).setValue(DESGASTE, 0).setValue(AGUJERO, false));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH).setValue(CANDADO, false).setValue(FORZADO, false).setValue(DESGASTE, 0).setValue(AGUJERO, false).setValue(CAMARA, 0).setValue(HELADO, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) {
-        b.add(FACING, CANDADO, FORZADO, DESGASTE, AGUJERO);
+        b.add(FACING, CANDADO, FORZADO, DESGASTE, AGUJERO, CAMARA, HELADO);
     }
 
     /** Herramienta para forzar candados: cizalla o palanca (de cualquier mod). */
@@ -110,6 +115,40 @@ public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBl
             return InteractionResult.CONSUME;
         }
         return null;
+    }
+
+    // ------------------------------------------------------------------ frío (5.14.5)
+
+    /** Instalar la cámara fría o el congelador con clic (en el contenedor o su terminal). */
+    @Nullable
+    public static InteractionResult equipo(AlmacenBlockEntity be, Player p, InteractionHand hand, Level lvl, BlockPos donde) {
+        ItemStack h = p.getItemInHand(hand);
+        boolean cam = h.is(AlmacenRegistro.CAMARA_FRIA.get()), cong = h.is(AlmacenRegistro.CONGELADOR.get());
+        if (!cam && !cong) return null;
+        if (lvl.isClientSide) return InteractionResult.SUCCESS;
+        be.revisar();
+        String no = be.esMadera() ? "Solo va en los de metal (gabinete, contenedor o bóveda)."
+                : cam && be.camara() ? "Ya tiene cámara fría."
+                : cong && !be.camara() ? "Primero ponle la cámara fría; el congelador va con ella."
+                : cong && be.congelador() ? "Ya tiene congelador." : null;
+        if (no == null && cong) {
+            long aparta = (long) Math.floor(be.tamano().lugares * com.imcraft.profesiones.config.KitConfig.settings().congelador_parte);
+            if (be.usados() > be.capacidad() - aparta)
+                no = "Hazle espacio: el congelador aparta " + Math.round(com.imcraft.profesiones.config.KitConfig.settings().congelador_parte * 100)
+                        + " % del contenedor.";
+        }
+        if (no != null) {
+            p.displayClientMessage(Component.literal(no).withStyle(ChatFormatting.GOLD), true);
+            return InteractionResult.CONSUME;
+        }
+        if (cam) be.ponerCamara();
+        else be.ponerCongelador();
+        if (!p.getAbilities().instabuild) h.shrink(1);
+        if (p instanceof net.minecraft.server.level.ServerPlayer sp) com.imcraft.profesiones.server.SkillData.addXp(sp, "electronica", 5);
+        lvl.playSound(null, donde, net.minecraft.sounds.SoundEvents.IRON_TRAPDOOR_CLOSE, net.minecraft.sounds.SoundSource.BLOCKS, 0.9f, 0.7f);
+        p.displayClientMessage(Component.literal(cam ? "Instalaste la cámara fría: con luz, la comida dura como en el refri."
+                : "Instalaste el congelador: en la terminal, pestaña «Congelador».").withStyle(ChatFormatting.GREEN), true);
+        return InteractionResult.CONSUME;
     }
 
     // ------------------------------------------------------------------ deterioro (5.14.3)
@@ -248,6 +287,8 @@ public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBl
         if (lvl.getBlockEntity(pos) instanceof AlmacenBlockEntity be1 && be1.puede(p)) {
             InteractionResult r = Ratas.usar(be1, p, hand, lvl, pos, false);   // 5.14.4: trampa y veneno
             if (r != null) return r;
+            r = equipo(be1, p, hand, lvl, pos);   // 5.14.5: cámara fría y congelador
+            if (r != null) return r;
             r = mantenimiento(be1, p, hand, lvl, pos);   // 5.14.3
             if (r != null) return r;
         }
@@ -263,6 +304,8 @@ public class AlmacenBlock extends HorizontalDirectionalBlock implements EntityBl
                             be.atorado() ? " (atorado: repáralo)" : be.tratado() ? ", con sebo" : ""))
                             .withStyle(be.estadoActual() < 25 ? ChatFormatting.RED : be.estadoActual() < 60 ? ChatFormatting.YELLOW : ChatFormatting.GRAY))
                     .append(Component.literal(Ratas.senas(be)).withStyle(ChatFormatting.RED))
+                    .append(Component.literal(!be.camara() ? "" : (be.encendida() ? "Cámara fría encendida" : "Cámara fría sin luz")
+                            + (be.congelador() ? " (con congelador). " : ". ")).withStyle(be.encendida() ? ChatFormatting.AQUA : ChatFormatting.GRAY))
                     .append(Component.literal(be.candado() ? (be.puede(p) ? "Con tu candado. " : "Tiene candado. ")
                             : be.forzado() ? "Lo forzaron. " : "").withStyle(be.forzado() && !be.candado() ? ChatFormatting.RED : ChatFormatting.GRAY))
                     .append(Component.literal("Se usa con una terminal pegada a la toma del frente.").withStyle(ChatFormatting.GRAY)), true);

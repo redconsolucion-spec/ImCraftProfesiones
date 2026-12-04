@@ -1,0 +1,35 @@
+{
+ "conditions": [
+  {
+   "type": "forge:mod_loaded",
+   "modid": "vehicle_restored"
+  }
+ ],
+ "type": "imcraftprof:con_cantidades",
+ "ingredientes": [
+  {
+   "item": "vehicle_restored:servo_motor",
+   "count": 1
+  },
+  {
+   "item": "imcraftprof:bobina_cobre",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:manometro",
+   "count": 1
+  },
+  {
+   "pieza": "placa",
+   "metal": "hierro",
+   "count": 2
+  },
+  {
+   "item": "imcraftprof:alambre_cobre",
+   "count": 8
+  }
+ ],
+ "result": {
+  "item": "imcraftprof:camara_fria"
+ }
+}

@@ -194,6 +194,123 @@
     "model": "imcraftprof:block/almacen_desgaste_metal_2",
     "y": 270
    }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "camara": "1|2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_camara"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "camara": "2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_congelador"
+   }
+  },
+  {
+   "when": {
+    "facing": "south",
+    "helado": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_escarcha"
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "camara": "1|2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_camara",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "camara": "2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_congelador",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "west",
+    "helado": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_escarcha",
+    "y": 90
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "camara": "1|2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_camara",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "camara": "2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_congelador",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "north",
+    "helado": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_escarcha",
+    "y": 180
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "camara": "1|2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_camara",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "camara": "2"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_congelador",
+    "y": 270
+   }
+  },
+  {
+   "when": {
+    "facing": "east",
+    "helado": "true"
+   },
+   "apply": {
+    "model": "imcraftprof:block/almacen_escarcha",
+    "y": 270
+   }
   }
  ]
 }

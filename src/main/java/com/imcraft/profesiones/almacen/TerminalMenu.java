@@ -25,7 +25,7 @@ public class TerminalMenu extends AbstractContainerMenu {
 
     /** Acomodo de la ventana (también lo usa la pantalla). */
     public static final int ANCHO = 186, ALTO = 250, REJ_X = 8, REJ_Y = 64, COLS = 9, FILAS = 5, INV_Y = 168, BARRA_Y = 226;
-    public static final byte SACAR = 0, METER_MANO = 1;
+    public static final byte SACAR = 0, METER_MANO = 1, SECCION = 2;
     public static final byte PILA = 0, MEDIA = 1, AL_INVENTARIO = 2, UNO = 3;
 
     public final BlockPos pos, terminal;
@@ -35,6 +35,8 @@ public class TerminalMenu extends AbstractContainerMenu {
     private long ultimoEnvio;
     /** 5.14.4 (servidor): la rata se asoma en la lista, de burla; se va al querer sacarla. */
     private boolean burla, reenviar;
+    /** 5.14.5 (servidor): la pestaña abierta es la del congelador. */
+    private boolean enFrio;
 
     // ------------------------------------------------------------------ lo que ve el cliente
     public record Entrada(ItemStack st, long n, long orden) {}
@@ -43,6 +45,11 @@ public class TerminalMenu extends AbstractContainerMenu {
     public double usados;
     public float estado = 100;
     public boolean ratas;
+    // 5.14.5: apartado del congelador y estado de la cámara (0 sin cámara, 1 encendida, 2 sin luz)
+    public List<Entrada> listaFrio = new ArrayList<>();
+    public double usadosFrio;
+    public long capacidad, capFrio;
+    public byte camara;
     public int cambios;
 
     public TerminalMenu(int id, Inventory pinv, BlockPos pos, BlockPos terminal, AlmacenRegistro.Tamano tamano) {
@@ -115,6 +122,12 @@ public class TerminalMenu extends AbstractContainerMenu {
     public void accion(ServerPlayer p, byte tipo, ItemStack cual, byte modo) {
         AlmacenBlockEntity be = be();
         if (be == null) return;
+        if (tipo == SECCION) {   // 5.14.5: cambió de pestaña
+            enFrio = modo == 1 && be.congelador();
+            return;
+        }
+        if (enFrio && !be.congelador()) enFrio = false;
+        boolean f = enFrio;
         if (cual.is(AlmacenRegistro.RATA.get())) {   // 5.14.4: la rata de burla se escapa (y a veces muerde)
             if (burla) {
                 burla = false;
@@ -133,23 +146,23 @@ public class TerminalMenu extends AbstractContainerMenu {
         if (tipo == METER_MANO || (tipo == SACAR && !mano.isEmpty() && !ItemStack.isSameItemSameTags(mano, cual))) {
             if (mano.isEmpty()) return;
             int quiero = modo == MEDIA || modo == UNO ? 1 : mano.getCount();
-            long k = be.meter(mano, quiero, false);
+            long k = be.meter(f, mano, quiero, false);
             if (k > 0) mano.shrink((int) k);
-            else p.displayClientMessage(Component.literal("Ya no cabe en el contenedor.").withStyle(net.minecraft.ChatFormatting.RED), true);
+            else p.displayClientMessage(Component.literal(f ? "Ya no cabe en el congelador." : "Ya no cabe en el contenedor.").withStyle(net.minecraft.ChatFormatting.RED), true);
             setCarried(mano.isEmpty() ? ItemStack.EMPTY : mano);
             broadcastChanges();
             return;
         }
         if (tipo != SACAR || cual.isEmpty()) return;
-        long hay = be.cuantos(cual);
+        long hay = be.cuantos(f, cual);
         if (hay <= 0) return;
         int max = cual.getMaxStackSize();
         if (modo == AL_INVENTARIO) {
-            ItemStack sacado = be.sacar(cual, Math.min(max, hay), false);
+            ItemStack sacado = be.sacar(f, cual, Math.min(max, hay), false);
             if (sacado.isEmpty()) return;
             int antes = sacado.getCount();
             p.getInventory().add(sacado);
-            if (!sacado.isEmpty()) be.meter(sacado, sacado.getCount(), false);   // lo que no cupo regresa
+            if (!sacado.isEmpty()) be.meter(f, sacado, sacado.getCount(), false);   // lo que no cupo regresa
             if (sacado.getCount() == antes)
                 p.displayClientMessage(Component.literal("Tu inventario está lleno.").withStyle(net.minecraft.ChatFormatting.GRAY), true);
             broadcastChanges();
@@ -163,7 +176,7 @@ public class TerminalMenu extends AbstractContainerMenu {
         };
         quiero = Math.min(quiero, max - ya);
         if (quiero <= 0) return;
-        ItemStack sacado = be.sacar(cual, quiero, false);
+        ItemStack sacado = be.sacar(f, cual, quiero, false);
         if (sacado.isEmpty()) return;
         if (mano.isEmpty()) setCarried(sacado);
         else mano.grow(sacado.getCount());
@@ -179,7 +192,8 @@ public class TerminalMenu extends AbstractContainerMenu {
         AlmacenBlockEntity be = be();
         if (be == null) return ItemStack.EMPTY;
         ItemStack st = s.getItem();
-        long k = be.meter(st, st.getCount(), false);
+        boolean f = enFrio && be.congelador();
+        long k = be.meter(f, st, st.getCount(), false);
         if (k <= 0) {
             p.displayClientMessage(Component.literal("Ya no cabe en el contenedor.").withStyle(net.minecraft.ChatFormatting.RED), true);
             return ItemStack.EMPTY;
@@ -191,11 +205,16 @@ public class TerminalMenu extends AbstractContainerMenu {
     }
 
     /** Cliente: llegó la lista. */
-    public void recibir(List<Entrada> l, double usados, float estado, boolean ratas) {
-        this.lista = l;
-        this.usados = usados;
-        this.estado = estado;
-        this.ratas = ratas;
+    public void recibir(TerminalDatosPacket d) {
+        this.lista = d.lista;
+        this.usados = d.usados;
+        this.estado = d.estado;
+        this.ratas = d.ratas;
+        this.listaFrio = d.frio;
+        this.usadosFrio = d.usadosFrio;
+        this.capacidad = d.capacidad;
+        this.capFrio = d.capFrio;
+        this.camara = d.camara;
         this.cambios++;
     }
 }

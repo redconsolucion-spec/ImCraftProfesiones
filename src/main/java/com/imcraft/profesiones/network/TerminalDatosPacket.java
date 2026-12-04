@@ -9,31 +9,67 @@ import net.minecraftforge.network.NetworkEvent;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Supplier;
 
-/** Servidor -> cliente: lo que hay en el contenedor de la terminal abierta (5.14.0). */
+/**
+ * Servidor -> cliente: lo que hay en el contenedor de la terminal abierta (5.14.0). 5.14.4: si hay ratas (y la rata de
+ * burla en la lista). 5.14.5: el apartado del congelador, las capacidades y el estado de la cámara fría.
+ */
 public final class TerminalDatosPacket {
 
-    private final int ventana;
-    private final double usados;
-    private final float estado;
-    private final boolean ratas;
-    private final List<TerminalMenu.Entrada> lista;
+    public final int ventana;
+    public final double usados, usadosFrio;
+    public final float estado;
+    public final boolean ratas;
+    public final long capacidad, capFrio;
+    /** 0 sin cámara, 1 encendida, 2 sin luz. */
+    public final byte camara;
+    public final List<TerminalMenu.Entrada> lista, frio;
 
-    private TerminalDatosPacket(int ventana, double usados, float estado, boolean ratas, List<TerminalMenu.Entrada> lista) {
+    private TerminalDatosPacket(int ventana, double usados, float estado, boolean ratas, List<TerminalMenu.Entrada> lista,
+                                double usadosFrio, long capacidad, long capFrio, byte camara, List<TerminalMenu.Entrada> frio) {
         this.ventana = ventana;
         this.usados = usados;
         this.estado = estado;
         this.ratas = ratas;
         this.lista = lista;
+        this.usadosFrio = usadosFrio;
+        this.capacidad = capacidad;
+        this.capFrio = capFrio;
+        this.camara = camara;
+        this.frio = frio;
+    }
+
+    private static List<TerminalMenu.Entrada> lista(Map<AlmacenBlockEntity.Clave, AlmacenBlockEntity.Cuenta> m, int extra) {
+        List<TerminalMenu.Entrada> l = new ArrayList<>(m.size() + extra);
+        for (var e : m.entrySet()) l.add(new TerminalMenu.Entrada(e.getKey().st, e.getValue().n, e.getValue().orden));
+        return l;
     }
 
     public static TerminalDatosPacket de(int ventana, AlmacenBlockEntity be, boolean burla) {
-        List<TerminalMenu.Entrada> l = new ArrayList<>(be.datos().size() + 1);
-        for (var e : be.datos().entrySet()) l.add(new TerminalMenu.Entrada(e.getKey().st, e.getValue().n, e.getValue().orden));
+        List<TerminalMenu.Entrada> l = lista(be.datos(), 1);
         if (burla) l.add(new TerminalMenu.Entrada(new net.minecraft.world.item.ItemStack(com.imcraft.profesiones.almacen.AlmacenRegistro.RATA.get()),
                 1, Long.MAX_VALUE / 2));   // 5.14.4: la rata se asoma (la más reciente)
-        return new TerminalDatosPacket(ventana, be.usados(), (float) be.estadoActual(), be.ratas() > 0, l);
+        byte cam = (byte) (!be.camara() ? 0 : be.encendida() ? 1 : 2);
+        return new TerminalDatosPacket(ventana, be.usados(), (float) be.estadoActual(), be.ratas() > 0, l,
+                be.usadosFrio(), be.capacidad(), be.capFrio(), cam, lista(be.frio(), 0));
+    }
+
+    private static List<TerminalMenu.Entrada> leer(FriendlyByteBuf buf) {
+        int n = buf.readVarInt();
+        List<TerminalMenu.Entrada> l = new ArrayList<>(n);
+        for (int i = 0; i < n; i++) l.add(new TerminalMenu.Entrada(buf.readItem(), buf.readVarLong(), buf.readVarLong()));
+        return l;
+    }
+
+    private static void escribir(FriendlyByteBuf buf, List<TerminalMenu.Entrada> l) {
+        buf.writeVarInt(l.size());
+        for (TerminalMenu.Entrada e : l) {
+            buf.writeItem(e.st());
+            buf.writeVarLong(e.n());
+            buf.writeVarLong(e.orden());
+        }
     }
 
     public TerminalDatosPacket(FriendlyByteBuf buf) {
@@ -41,9 +77,12 @@ public final class TerminalDatosPacket {
         this.usados = buf.readDouble();
         this.estado = buf.readFloat();
         this.ratas = buf.readBoolean();
-        int n = buf.readVarInt();
-        this.lista = new ArrayList<>(n);
-        for (int i = 0; i < n; i++) lista.add(new TerminalMenu.Entrada(buf.readItem(), buf.readVarLong(), buf.readVarLong()));
+        this.lista = leer(buf);
+        this.usadosFrio = buf.readDouble();
+        this.capacidad = buf.readVarLong();
+        this.capFrio = buf.readVarLong();
+        this.camara = buf.readByte();
+        this.frio = leer(buf);
     }
 
     public void encode(FriendlyByteBuf buf) {
@@ -51,16 +90,15 @@ public final class TerminalDatosPacket {
         buf.writeDouble(usados);
         buf.writeFloat(estado);
         buf.writeBoolean(ratas);
-        buf.writeVarInt(lista.size());
-        for (TerminalMenu.Entrada e : lista) {
-            buf.writeItem(e.st());
-            buf.writeVarLong(e.n());
-            buf.writeVarLong(e.orden());
-        }
+        escribir(buf, lista);
+        buf.writeDouble(usadosFrio);
+        buf.writeVarLong(capacidad);
+        buf.writeVarLong(capFrio);
+        buf.writeByte(camara);
+        escribir(buf, frio);
     }
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {
-        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () ->
-                com.imcraft.profesiones.client.almacen.AlmacenClient.datos(ventana, lista, usados, estado, ratas));
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> com.imcraft.profesiones.client.almacen.AlmacenClient.datos(this));
     }
 }
