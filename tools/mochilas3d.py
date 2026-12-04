@@ -15,7 +15,7 @@ MATERIALES.update({
     'lona_verde': ((92, 102, 70), 'cuero', 0.07), 'lona_gris': ((112, 114, 112), 'cuero', 0.07),
     'nylon_azul': ((44, 84, 160), 'liso', 0.05), 'nylon_rojo': ((176, 40, 40), 'liso', 0.05),
     'nylon_naranja': ((222, 110, 30), 'liso', 0.05), 'nylon_negro': ((40, 42, 46), 'liso', 0.05),
-    'nylon_verde': ((46, 110, 70), 'liso', 0.05),
+    'nylon_verde': ((46, 110, 70), 'liso', 0.05), 'lona_marino': ((34, 44, 72), 'cuero', 0.07),
     'camuflaje': ((96, 104, 70), 'camuflaje', 0.06),
     'correa': ((44, 44, 46), 'cuerda', 0.06), 'correa_cafe': ((92, 60, 36), 'cuero', 0.06),
     'aluminio': ((188, 194, 202), 'metal', 0.04), 'reflejante': ((226, 230, 226), 'liso', 0.02),
@@ -223,6 +223,36 @@ def termica():
     return cs, h, 'nylon_negro', 16.2
 
 
+def policiaca():
+    """Bolsa de lona tipo maleta (cilindro acostado), azul marino, con asas, cierre y parche reflejante."""
+    r, L = 2.6, 5.2
+    cs = rollo_x(-L, L, r, r, r, 'lona_marino')[:2]
+    cs += [C((-L - 0.3, 0.5, 0.5), (-L, 2 * r - 0.5, 2 * r - 0.5), 'nylon_negro'), C((L, 0.5, 0.5), (L + 0.3, 2 * r - 0.5, 2 * r - 0.5), 'nylon_negro')]   # tapas
+    cs += cierre(-L + 0.6, L - 0.6, 2 * r - 0.05, r - 0.1)
+    for x in (-2.2, 1.4):   # asas
+        cs += [C((x, 2 * r, r - 0.4), (x + 0.8, 2 * r + 1.2, r + 0.4), 'correa'), C((x, 2 * r + 0.9, r - 0.4), (x + 0.8 + 0.8 - 0.8, 2 * r + 1.2, r + 0.4), 'correa')]
+    cs += [C((-1.8, 2 * r + 0.9, r - 0.35), (2.2, 2 * r + 1.3, r + 0.35), 'correa')]
+    cs += [C((-2.4, 1.4, 2 * r - 0.05), (2.4, 3.2, 2 * r + 0.05), 'reflejante'), C((-2.1, 1.8, 2 * r + 0.05), (2.1, 2.8, 2 * r + 0.1), 'nylon_negro')]   # parche
+    cs += [C((-L + 0.2, r - 0.6, 2 * r - 0.1), (-L + 0.9, r + 0.6, 2 * r + 0.15), 'hierro'), C((L - 0.9, r - 0.6, 2 * r - 0.1), (L - 0.2, r + 0.6, 2 * r + 0.15), 'hierro')]   # argollas
+    return cs, 2 * r, 'correa', 15.5
+
+
+def militar_grande():
+    """Mochila militar grande (de las «chonchas»): verde olivo, bolsas por fuera, armazón, colchoneta abajo y cantimplora."""
+    w, h, d = 9, 12.5, 5.5
+    cs = cuerpo(w, h, d, 'lona_verde') + armazon(w, h) + tapa(w, h, d, 'lona_verde', 0.3) + hebillas(w, h, d, 0.3, 'correa', 'fierro_negro')
+    cs += [C((-w / 2 + 0.5, h - 0.4, 2.4), (w / 2 - 0.5, h + 2.0, d - 0.3), 'lona_verde')]   # se desborda arriba (detrás de la cabeza)
+    for x in (-3.0, 0.0, 3.0):   # tres bolsas al frente con su solapa y hebilla
+        cs += [C((x - 1.3, 0.8, d), (x + 1.3, 5.0, d + 1.4), 'lona_verde'), C((x - 1.4, 4.2, d), (x + 1.4, 5.3, d + 1.55), 'lona_oscura'),
+               C((x - 0.3, 3.4, d + 1.4), (x + 0.3, 4.6, d + 1.65), 'fierro_negro')]
+    cs += laterales(w, 1.0, 7.0, d, 1.5, 'lona_verde')
+    cs += [C((w / 2 + 1.5, 1.5, d * 0.35), (w / 2 + 3.0, 5.0, d * 0.75), 'nylon_verde'), C((w / 2 + 1.9, 5.0, d * 0.45), (w / 2 + 2.6, 5.8, d * 0.65), 'nylon_negro')]   # cantimplora
+    cs += rollo_x(-w / 2 - 0.3, w / 2 + 0.3, -1.1, d * 0.5, 1.6, 'hule')   # colchoneta enrollada abajo
+    for y in (2.2, 6.0, 9.5):
+        cs += [C((-w / 2 - 0.05, y, 0.6), (-w / 2 + 0.05, y + 0.6, d - 0.6), 'correa'), C((w / 2 - 0.05, y, 0.6), (w / 2 + 0.05, y + 0.6, d - 0.6), 'correa')]
+    return cs, h, 'lona_verde', 11.8
+
+
 MOCHILAS = [
     ('bolsa_trapos', 'Bolsa de trapos', 6, 'A mano: 6 trapos + hilo', bolsa_trapos),
     ('huacal', 'Huacal de carga', 9, 'Banco de carpintero: palos, tablas y cuerda. Lleva bloques y cosas grandes', huacal),
@@ -235,6 +265,8 @@ MOCHILAS = [
     ('termica', 'Mochila térmica', 12, 'La comida se echa a perder más lento (como hielera). Botín: restaurantes', termica),
     ('excursionista', 'Mochila de excursionista', 27, 'Armazón y saco de dormir. Máquina de coser; tiendas de deporte', excursionista),
     ('tactica', 'Mochila táctica', 27, '+4 bolsas solo para munición y cargadores. Bases militares, armerías', tactica),
+    ('policiaca', 'Bolsa de lona policiaca', 21, '+3 solo para armas cortas y cargadores. Botín: comisarías y patrullas. Va cruzada a la espalda', policiaca),
+    ('militar_grande', 'Mochila militar grande', 45, 'La más grande: 3 bolsas por fuera, armazón, colchoneta y cantimplora. Solo en bases militares (rara); muy pesada', militar_grande),
     ('montanismo', 'Mochila de montañismo', 36, 'La más grande; armazón de aluminio. Máquina de coser, nivel alto', montanismo),
 ]
 
@@ -270,6 +302,10 @@ def puesta(fn, ident):
                C((7.4, 9.0, 10.05), (8.6, 28.0, 10.45), m_tir, rot=('z', -45, (8, 18.5, 10.25))),
                C((4.4, 23.6, 5.55), (5.8, 24.35, 10.45), m_tir)]
         return personaje() + tir + mover(cs, 11.0, y_ab, 10.0)
+    if ident == 'policiaca':   # acostada a lo ancho de la espalda, con la correa cruzada
+        tir = [C((7.4, 9.0, 5.55), (8.6, 28.0, 5.95), m_tir, rot=('z', 45, (8, 18.5, 5.75))),
+               C((11.4, 23.6, 5.55), (12.0, 24.35, 10.45), m_tir)]
+        return personaje() + tir + mover(cs, 8, y_ab, 10.0)
     if ident == 'huacal':
         tir = []
         for x0 in (5.0, 9.8):
