@@ -1,0 +1,171 @@
+<!-- Maqueta de la ventana de la terminal de acceso directo (propuesta 5.14). La inyecta tools/almacen3d.py en el visor. -->
+<style>
+#uiVelo{display:none;position:fixed;inset:0;z-index:20;background:#15171bf2;overflow:auto;padding:10px 6px 30px;box-sizing:border-box}
+#uiVelo.on{display:block}
+#uiTop{max-width:396px;margin:0 auto 8px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+#uiTop b{font-size:12px;color:#a9b0ba;font-weight:500;margin-right:2px}
+#uiTop button{background:#323842;color:#ddd;border:1px solid #4a525e;border-radius:6px;padding:6px 8px;font-size:12px;cursor:pointer}
+#uiTop button.on{background:#7a6230;border-color:#c9a24c;color:#fff}
+#uiCerrar{margin-left:auto;font-size:14px!important}
+#uiP{max-width:396px;margin:0 auto;position:relative;box-sizing:border-box;padding:14px 12px 12px;border-radius:7px;
+ background:repeating-linear-gradient(0deg,#5f666f 0 1px,#5a616a 1px 3px),#5c636c;
+ box-shadow:inset 0 2px 0 #8a929c,inset 0 -3px 0 #2f3338,inset 2px 0 0 #7b838d,inset -2px 0 0 #353a40,0 8px 30px #000a;
+ font-family:system-ui,sans-serif;color:#e9e5d8;user-select:none;-webkit-user-select:none}
+.uiR{position:absolute;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d4d8dd,#6c727a 60%,#3b3f45)}
+#uiChapa{margin:0 18px 10px;padding:6px 10px 5px;border-radius:4px;text-align:center;background:linear-gradient(#e3c46e,#b8913c 55%,#9c7a2e);
+ box-shadow:inset 0 1px 0 #f4e3a6,inset 0 -1px 0 #6e5520,0 2px 3px #0007;color:#3a2a0c}
+#uiChapa .t{font-weight:800;letter-spacing:.12em;font-size:13px}#uiChapa .s{font-size:10.5px;letter-spacing:.04em;opacity:.85}
+#uiMedidor{display:flex;gap:8px;align-items:center;margin-bottom:9px}
+.uiCont{display:flex;gap:2px;padding:3px;background:linear-gradient(#a48238,#7e6226);border-radius:3px;box-shadow:inset 0 1px 0 #d8bb70,0 1px 2px #0008}
+.uiDig{width:13px;height:20px;overflow:hidden;background:#f2eee2;border-radius:2px;box-shadow:inset 0 3px 3px #0005,inset 0 -3px 3px #0005}
+.uiDig div{transition:transform .5s cubic-bezier(.3,1.4,.6,1)}
+.uiDig span{display:block;height:20px;line-height:20px;text-align:center;font:700 14px ui-monospace,Consolas,monospace;color:#1d1d1d}
+.uiSep{color:#2b2b2b;font:700 13px ui-monospace,monospace;align-self:center;padding:0 1px}
+#uiMedTxt{font-size:11px;line-height:1.25;color:#e2ddcc}#uiMedTxt b{font-size:13px;color:#fff}
+#uiBarra{height:9px;margin:-2px 0 10px;border-radius:5px;background:#1d2024;box-shadow:inset 0 1px 2px #000;position:relative;overflow:hidden}
+#uiBarra i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;transition:width .5s;background:linear-gradient(90deg,#4fa04a,#d8b43a 70%,#c8442e)}
+#uiBarra::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 9px,#0006 9px 10px)}
+#uiFila{display:flex;gap:6px;margin-bottom:8px;align-items:stretch}
+#uiBus{flex:1;min-width:0;border:0;outline:0;border-radius:3px;padding:6px 8px 6px 26px;font:13px system-ui;color:#2a241a;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Ccircle cx='6' cy='6' r='4.2' fill='none' stroke='%236b5d45' stroke-width='1.8'/%3E%3Cpath d='M9 9l4 4' stroke='%236b5d45' stroke-width='2'/%3E%3C/svg%3E") 7px 50% no-repeat,
+ repeating-linear-gradient(0deg,#efe7d2 0 13px,#dcd2b8 13px 14px);box-shadow:inset 0 1px 3px #0006}
+.uiPal{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:44px;padding:2px 4px;border-radius:4px;cursor:pointer;
+ background:#3d4249;box-shadow:inset 0 1px 0 #6a717a,0 1px 2px #0008;font-size:9.5px;color:#cfd3d8;line-height:1.1}
+.uiPal i{width:5px;height:11px;border-radius:2px;margin-bottom:2px;background:linear-gradient(#e0e3e7,#8b9098);transform:rotate(-25deg);transition:transform .15s}
+.uiPal.on{color:#ffd77a}.uiPal.on i{transform:rotate(25deg);background:linear-gradient(#ffe39a,#b8913c)}
+#uiRej{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;padding:4px;background:#24272c;border-radius:4px;
+ box-shadow:inset 0 2px 4px #000c,0 1px 0 #7b838d;height:calc(5*(var(--c)+2px) + 6px);overflow-y:auto;align-content:start;--c:38px}
+#uiRej::-webkit-scrollbar{width:9px}#uiRej::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#c9a24c,#8e6e2c);border-radius:5px}
+#uiRej::-webkit-scrollbar-track{background:#1a1c20}
+.uiS{position:relative;height:var(--c);border-radius:3px;cursor:pointer;background:linear-gradient(#2e3238,#383d44);box-shadow:inset 0 2px 3px #000b,inset 0 -1px 0 #4b5159}
+.uiS:hover{background:linear-gradient(#3a4048,#474d55)}.uiS.sel{outline:2px solid #e3c46e;outline-offset:-2px}
+.uiS em{position:absolute;right:2px;bottom:0;font:700 11px/1.1 system-ui;font-style:normal;color:#fff;text-shadow:1px 1px 0 #000,0 0 2px #000;pointer-events:none}
+#uiInfo{min-height:30px;margin:7px 0 9px;padding:5px 8px;border-radius:3px;background:#2d3136;box-shadow:inset 0 1px 3px #000a;font-size:11.5px;color:#cfcab9;line-height:1.3}
+#uiInfo b{color:#fff;font-size:12.5px}
+.uiTit{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#d9cfae;margin:2px 2px 4px;display:flex;justify-content:space-between}
+.uiInv{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;padding:4px;background:#24272c;border-radius:4px;box-shadow:inset 0 2px 4px #000c;--c:36px}
+#uiBarraM{margin-top:5px}
+#uiModo{display:flex;gap:5px;margin:9px 0 0}
+#uiModo button{flex:1;background:#3d4249;color:#ddd;border:0;border-radius:4px;padding:7px 4px;font-size:11.5px;box-shadow:inset 0 1px 0 #6a717a,0 1px 2px #0008;cursor:pointer}
+#uiModo button.on{background:linear-gradient(#e3c46e,#a88232);color:#2c2108;font-weight:700}
+#uiAyuda{font-size:10.5px;color:#bfc4c9;margin-top:8px;line-height:1.4}
+#uiNotas{max-width:396px;margin:12px auto 0;font-size:12px;color:#a9b0ba;line-height:1.45}
+#uiNotas b{color:#e3c46e}
+/* íconos (dibujados con CSS) */
+.ic{position:absolute;inset:6px;--o:color-mix(in srgb,var(--c2,var(--k)) 55%,#000);--l:color-mix(in srgb,var(--k) 60%,#fff)}
+.s-bloque{background:linear-gradient(135deg,var(--l),var(--k) 45%,var(--o));border-radius:2px;box-shadow:inset 0 0 0 1px #0004}
+.s-tablon{background:repeating-linear-gradient(0deg,var(--k) 0 5px,var(--o) 5px 6px);border-radius:2px;box-shadow:inset 0 0 0 1px #0005}
+.s-vidrio{border:2px solid var(--l);background:linear-gradient(135deg,#fff8 10%,transparent 30%,transparent 60%,#fff5 70%,transparent 80%),#bfe0e844;border-radius:2px}
+.s-lingote{clip-path:polygon(18% 30%,82% 30%,100% 78%,0 78%);background:linear-gradient(var(--l),var(--k) 45%,var(--o))}
+.s-placa{inset:9px 4px;transform:skewX(-22deg);background:linear-gradient(var(--l),var(--k) 60%,var(--o));border-radius:1px;box-shadow:0 2px 0 var(--o)}
+.s-barra{inset:2px 45%;transform:rotate(45deg);background:linear-gradient(90deg,var(--l),var(--k),var(--o));border-radius:2px}
+.s-pepitas{background:radial-gradient(circle at 25% 30%,var(--l) 0 9%,var(--k) 10% 15%,transparent 16%),radial-gradient(circle at 68% 26%,var(--l) 0 9%,var(--k) 10% 15%,transparent 16%),
+ radial-gradient(circle at 45% 62%,var(--l) 0 9%,var(--k) 10% 15%,transparent 16%),radial-gradient(circle at 78% 72%,var(--l) 0 9%,var(--k) 10% 15%,transparent 16%),radial-gradient(circle at 20% 80%,var(--l) 0 9%,var(--k) 10% 15%,transparent 16%)}
+.s-trozo{inset:8px;clip-path:polygon(20% 10%,75% 0,100% 45%,80% 95%,25% 100%,0 55%);background:linear-gradient(135deg,var(--l),var(--k) 50%,var(--o))}
+.s-polvo{inset:12px 3px 5px;border-radius:50% 50% 30% 30%/80% 80% 20% 20%;background:radial-gradient(ellipse at 50% 30%,var(--l),var(--k) 60%,var(--o))}
+.s-rollo{inset:5px;border-radius:50%;background:radial-gradient(circle,transparent 0 22%,var(--o) 23% 27%,var(--k) 28% 36%,var(--l) 37% 40%,var(--k) 41% 52%,var(--l) 53% 56%,var(--k) 57% 68%,var(--o) 69%)}
+.s-gema{inset:9px;transform:rotate(45deg);background:linear-gradient(135deg,#fff 0 12%,var(--l) 13% 40%,var(--k) 41% 70%,var(--o) 71%)}
+.s-tela{inset:7px 5px;transform:rotate(-8deg);background:var(--k);border-radius:1px 4px 2px 5px;box-shadow:inset 0 0 0 1.5px var(--o);outline:1px dashed var(--l);outline-offset:-4px}
+.s-lata{inset:5px 9px;border-radius:3px/2px;background:linear-gradient(transparent 0 30%,var(--k) 30% 72%,transparent 72%),linear-gradient(90deg,#8d9399,#e3e6e9 40%,#9aa0a6)}
+.s-pila{inset:6px 12px 6px;border-radius:2px;background:linear-gradient(var(--k) 0 22%,#2a2a2a 22%);box-shadow:inset 3px 0 0 #fff3}
+.s-pila::before{content:"";position:absolute;left:30%;right:30%;top:-3px;height:3px;background:#bbb;border-radius:1px}
+.s-botella{inset:4px 10px;clip-path:polygon(38% 0,62% 0,62% 22%,100% 40%,100% 100%,0 100%,0 40%,38% 22%);background:linear-gradient(90deg,#fff7,var(--k) 40%,var(--o))}
+.s-herr{background:linear-gradient(45deg,transparent 0 44%,#8a6238 44% 56%,transparent 56%)}
+.s-herr::before{content:"";position:absolute;right:2px;top:2px;width:55%;height:35%;background:linear-gradient(var(--l),var(--k) 60%,var(--o));transform:rotate(45deg);transform-origin:70% 30%;border-radius:2px 8px 2px 2px}
+.s-caja{background:linear-gradient(135deg,var(--l),var(--k) 50%,var(--o));border-radius:3px;box-shadow:inset 0 0 0 1px #0006}
+.s-caja::before{content:"";position:absolute;inset:25%;border-radius:50%;background:radial-gradient(circle,#c47040 0 30%,#7a4020 31% 45%,transparent 46%)}
+.s-flecha{background:linear-gradient(45deg,transparent 0 46%,#a08060 46% 54%,transparent 54%)}
+.s-flecha::before{content:"";position:absolute;right:0;top:0;width:8px;height:8px;background:#9aa0a6;clip-path:polygon(100% 0,0 30%,70% 100%)}
+.s-flecha::after{content:"";position:absolute;left:0;bottom:0;width:9px;height:9px;background:#e8e4da;clip-path:polygon(0 100%,0 30%,30% 30%,70% 70%,70% 100%)}
+@media(max-width:400px){#uiRej{--c:33px}.uiInv{--c:32px}#uiP{padding:12px 8px 10px}.uiPal{min-width:40px}}
+</style>
+<div id="uiVelo">
+ <div id="uiTop"><b>Pegada a:</b></div>
+ <div id="uiP">
+  <i class="uiR" style="left:5px;top:5px"></i><i class="uiR" style="right:5px;top:5px"></i><i class="uiR" style="left:5px;bottom:5px"></i><i class="uiR" style="right:5px;bottom:5px"></i>
+  <div id="uiChapa"><div class="t" id="uiNomC">ARCÓN DE TABLONES</div><div class="s">Terminal de acceso directo · sin corriente</div></div>
+  <div id="uiMedidor"><div class="uiCont" id="uiCnt"></div><div id="uiMedTxt"></div></div>
+  <div id="uiBarra"><i></i></div>
+  <div id="uiFila"><input id="uiBus" placeholder="Buscar…" autocomplete="off">
+   <div class="uiPal on" data-o="nom"><i></i>A-Z</div><div class="uiPal" data-o="can"><i></i>Cantidad</div><div class="uiPal" data-o="rec"><i></i>Recientes</div></div>
+  <div id="uiRej"></div>
+  <div id="uiInfo">Toca un objeto para sacarlo. Toca algo de tu inventario para meterlo.</div>
+  <div class="uiTit"><span>Tu inventario</span><span id="uiLib"></span></div>
+  <div class="uiInv" id="uiInv"></div>
+  <div class="uiInv" id="uiBarraM"></div>
+  <div id="uiModo"><button class="on" data-m="1">Sacar pila</button><button data-m="2">Sacar ½</button><button data-m="3">Sacar 1</button></div>
+  <div id="uiAyuda">En el juego: <b>clic</b> = una pila a la mano · <b>clic derecho</b> = media pila · <b>Shift+clic</b> = directo al inventario ·
+   <b>rueda</b> sobre un objeto = de uno en uno · <b>clic en tu inventario</b> lo mete (Shift+clic mete todo lo igual). Aquí los botones de abajo hacen de clic derecho.</div>
+ </div>
+ <div id="uiNotas"><b>Cómo funciona.</b> El contenedor no tiene ventana: todo se ve aquí. Cada objeto ocupa lo mismo que en un cofre
+  (lo que no se apila cuenta como 64), por eso el contador cuenta «lugares», no objetos. El contador de rodillos y la barra son el mismo llenado que
+  marca el manómetro de la bóveda. La terminal de acceso directo solo ve el contenedor al que está pegada; la de red (con corriente, 5.15) tendrá la misma
+  ventana con todos los contenedores juntos y una pestaña por contenedor.</div>
+</div>
+<script>
+(()=>{
+const CONT=[['ARCÓN DE TABLONES','Arcón chico',20736],['GABINETE DE LÁMINA','Gabinete mediano',62208],['CONTENEDOR DE ACERO','Contenedor grande',186624],['BÓVEDA COMPACTADORA','Bóveda industrial',559872]];
+// nombre, forma, color, pila máxima, cantidad
+const BASE=[['Tablones de roble','tablon','#b08850',64,1280],['Clavos','pepitas','#7d8088',64,1890],['Placa de hierro','placa','#c8ccd2',64,640],
+['Varilla de hierro','barra','#a2a6ae',64,812],['Remaches','pepitas','#9aa1aa',64,2240],['Lingote de hierro','lingote','#d8dade',64,448],
+['Lingote de cobre','lingote','#d0804e',64,256],['Alambre de cobre','rollo','#c47040',64,960],['Carbón','trozo','#3a3a3c',64,1088],
+['Piedra','bloque','#8a8a88',64,2112],['Tierra','bloque','#6b4a2e',64,704],['Arena','polvo','#dccb8e',64,448],
+['Retal de mezclilla','tela','#3a5482',64,210],['Retal de lona','tela','#b09e70',64,140],['Hilo','rollo','#e8e4da',64,320],
+['Sal','polvo','#eeeae4',64,512],['Lata de frijoles','lata','#b8402e',16,48],['Pila AA','pila','#c9a43c',16,96],
+['Hacha de hierro','herr','#c8ccd2',1,3],['Pico de piedra','herr','#8a8a88',1,5],['Diamante','gema','#60e2d6',64,12],
+['Lingote de oro','lingote','#e8ba3c',64,30],['Botella de agua','botella','#8cc8e0',16,40],['Cuero','tela','#7a5030',64,88],
+['Hueso','barra','#e2dabe',64,220],['Harina','polvo','#f0ead8',64,380],['Semillas de trigo','pepitas','#7a9a3a',64,1200],
+['Pólvora','polvo','#5a5a5c',64,64],['Flecha','flecha','#a08060',64,192],['Vidrio','vidrio','#cfe8ee',64,128],
+['Ladrillos','bloque','#a0553c',64,1024],['Cuerda','rollo','#c4aa78',64,75],['Motor','caja','#3a684e',1,2],['Placa de acero','placa','#8a95a4',64,192]];
+let ci=0,orden='nom',modo=1,selN=null,t=0;
+const st=BASE.map((b,i)=>({n:b[0],f:b[1],k:b[2],max:b[3],c:b[4],r:i}));
+const inv=Array(36).fill(null);
+const $=id=>document.getElementById(id);
+const lug=o=>o.c*(64/o.max);
+const fmt=n=>n<1000?String(n):n<10000?(n/1000).toFixed(1).replace('.0','')+'k':Math.round(n/1000)+'k';
+const mil=n=>n.toLocaleString('es-MX').replace(/,/g,' ');
+function icono(o){return `<i class="ic s-${o.f}" style="--k:${o.k}"></i>`}
+// contador de rodillos
+const cnt=$('uiCnt');const ruedas=[];
+for(let i=0;i<9;i++){if(i===3||i===6){const s=document.createElement('span');s.className='uiSep';s.style.width='3px';cnt.appendChild(s)}
+ const d=document.createElement('div');d.className='uiDig';const tira=document.createElement('div');tira.innerHTML=[...'0123456789'].map(x=>'<span>'+x+'</span>').join('');d.appendChild(tira);cnt.appendChild(d);ruedas.push(tira)}
+function medidor(){const cap=CONT[ci][2];const u=Math.round(st.reduce((a,o)=>a+lug(o),0));const s=String(Math.min(u,999999999)).padStart(9,'0');
+ s.split('').forEach((x,i)=>ruedas[i].style.transform=`translateY(${-20*x}px)`);
+ const p=u/cap*100;$('uiBarra').firstElementChild.style.width=Math.min(100,p)+'%';
+ $('uiMedTxt').innerHTML=`<b>${p.toFixed(1)} %</b> lleno<br>${mil(u)} de ${mil(cap)} lugares<br>${st.filter(o=>o.c>0).length} tipos de objeto`}
+function rejilla(){const q=$('uiBus').value.trim().toLowerCase();
+ let l=st.filter(o=>o.c>0&&(!q||o.n.toLowerCase().includes(q)));
+ if(orden==='nom')l.sort((a,b)=>a.n.localeCompare(b.n,'es'));else if(orden==='can')l.sort((a,b)=>b.c-a.c);else l.sort((a,b)=>b.r-a.r);
+ const R=$('uiRej');R.innerHTML='';
+ l.forEach(o=>{const d=document.createElement('div');d.className='uiS'+(o.n===selN?' sel':'');d.innerHTML=icono(o)+`<em>${fmt(o.c)}</em>`;d.title=o.n+' · '+mil(o.c);d.onclick=()=>sacar(o);R.appendChild(d)});
+ const vac=Math.max(0,45-l.length);for(let i=0;i<vac;i++){const d=document.createElement('div');d.className='uiS';d.style.cursor='default';R.appendChild(d)}
+ medidor()}
+function invent(){[['uiInv',9,36],['uiBarraM',0,9]].forEach(([id,a,b])=>{const E=$(id);E.innerHTML='';
+ for(let i=a;i<b;i++){const s=inv[i];const d=document.createElement('div');d.className='uiS';
+  if(s){const o=st.find(x=>x.n===s.n);d.innerHTML=icono(o)+(s.c>1?`<em>${s.c}</em>`:'');d.title=s.n;d.onclick=()=>meter(i)}
+  E.appendChild(d)}});
+ $('uiLib').textContent=inv.filter(x=>!x).length+' espacios libres'}
+function info(o,txt){selN=o.n;const pilas=Math.ceil(o.c/o.max);
+ $('uiInfo').innerHTML=`<b>${o.n}</b> · ${mil(o.c)} guardados${o.max<64?` · se apila de ${o.max}`:''}<br>${txt} · ocupa ${mil(Math.round(lug(o)))} lugares (${mil(pilas)} pila${pilas===1?'':'s'})`}
+function sacar(o){let quiero=modo===1?o.max:modo===2?Math.max(1,Math.ceil(Math.min(o.max,o.c)/2)):1;quiero=Math.min(quiero,o.c);let dado=0;
+ for(let i=0;i<36&&dado<quiero;i++){const s=inv[i];if(s&&s.n===o.n&&s.c<o.max){const k=Math.min(o.max-s.c,quiero-dado);s.c+=k;dado+=k}}
+ const ord=[...Array(27).keys()].map(i=>i+9).concat([...Array(9).keys()]);
+ for(const i of ord){if(dado>=quiero)break;if(!inv[i]){const k=Math.min(o.max,quiero-dado);inv[i]={n:o.n,c:k};dado+=k}}
+ o.c-=dado;info(o,dado?`Sacaste ${dado}`:'Tu inventario está lleno');rejilla();invent()}
+function meter(i){const s=inv[i];const o=st.find(x=>x.n===s.n);const cap=CONT[ci][2];const u=st.reduce((a,x)=>a+lug(x),0);
+ const cabe=Math.floor((cap-u)/(64/o.max));const k=Math.min(s.c,cabe);
+ if(k<=0){info(o,'¡No cabe! El contenedor está lleno');rejilla();return}
+ o.c+=k;o.r=++t+100;s.c-=k;if(!s.c)inv[i]=null;info(o,`Metiste ${k}`);rejilla();invent()}
+CONT.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c[1];b.onclick=()=>{ci=i;$('uiNomC').textContent=c[0];
+ document.querySelectorAll('#uiTop button[data-c]').forEach((x,j)=>x.classList.toggle('on',j===i));rejilla()};b.dataset.c=i;if(!i)b.classList.add('on');$('uiTop').appendChild(b)});
+const cerrar=document.createElement('button');cerrar.id='uiCerrar';cerrar.textContent='✕ Volver al 3D';cerrar.onclick=()=>$('uiVelo').classList.remove('on');$('uiTop').appendChild(cerrar);
+document.querySelectorAll('.uiPal').forEach(p=>p.onclick=()=>{orden=p.dataset.o;document.querySelectorAll('.uiPal').forEach(x=>x.classList.toggle('on',x===p));rejilla()});
+document.querySelectorAll('#uiModo button').forEach(b=>b.onclick=()=>{modo=+b.dataset.m;document.querySelectorAll('#uiModo button').forEach(x=>x.classList.toggle('on',x===b))});
+$('uiBus').oninput=rejilla;
+// algo en el inventario para probar meter
+inv[9]={n:'Tablones de roble',c:64};inv[10]={n:'Clavos',c:37};inv[0]={n:'Hacha de hierro',c:1};inv[1]={n:'Pila AA',c:6};
+$('bui').onclick=()=>{$('uiVelo').classList.add('on');$('uiVelo').scrollTop=0};
+rejilla();invent();
+if(location.hash==='#interfaz')$('uiVelo').classList.add('on');
+})();
+</script>
