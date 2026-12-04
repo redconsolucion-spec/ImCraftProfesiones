@@ -1,6 +1,6 @@
 # ImCraft: estado del proyecto (para continuar en un chat nuevo)
 
-Última actualización: 3-dic-2026 (21:10). Versión en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **5.13.0** (compila; falta probar en el juego, igual que todo desde la 4.19.x). **En curso: mochilas, tanda 1 (5.13.0-5.13.2)**.
+Última actualización: 3-dic-2026 (21:10). Versión en `main`: **3.3.3**. Trabajo en la rama **`plano-propio`** (nunca `main`): última publicada **5.13.1** (compila; falta probar en el juego, igual que todo desde la 4.19.x). **En curso: mochilas, tanda 1 (5.13.0-5.13.2)**.
 
 > **Para Claude en el chat nuevo:** lee ESTADO completo (corto) y `CLAUDE.md`. Lo siguiente está en `docs/PROPUESTA_MOCHILAS.md` (léelo completo si toca mochilas). El detalle de todo lo hecho (versiones 4.19 a 5.12, rutas y generadores, pendientes viejos, datos técnicos) está en `docs/HISTORIAL.md` (lo de 4.18 y antes, en `docs/archivo/HISTORIAL_viejo.md`): **no lo leas entero**, búscalo con `grep -n` por versión o palabra clave (§3b = dónde está cada cosa en detalle; §4 = cada versión; §6b ciudades; §7 pendientes viejos; §8 datos técnicos). Diseños: `docs/PROPUESTA_MOCHILAS.md`, `docs/PROPUESTA_ALMACENAMIENTO.md`; ideas posibles en `docs/IDEAS.md` (la propuesta de componentes ya cerrada está en `docs/archivo/`). Herramientas: `tools/LEEME.md`.
 
@@ -46,6 +46,7 @@
 - **Energía (4.19):** `block/energia/*`, `server/Energia`.
 - **Enlatar (5.8):** `server/Enlatar` (calor, sellar, sin baño María, estados, botín que empeora, botulismo, revista/librito `conservas`), `server/EnlatarRecipe`, `server/AbrirLataRecipe`, `item/EnlatadoItem` (NBT `imcraft_lata`), `client/EnlatadoClient`; edad congelada `fz` en `Comida`; ajustes `enlatar_*`; recursos `tools/enlatar_recursos.py`.
 - **Retales (5.13.0):** `server/Retales` (material por conjunto y pieza; ropa de otros mods por etiqueta `imcraftprof:retal/<mat>` o palabras del id), `server/RetalRecipe` (prenda + tijeras o cuchillo), rasgar en `outfit/OutfitArmorItem`; ítems `retal_*` (el de tela es el trapo); modelos con `tools/mochilas3d.py modelos retales` (texturas en `textures/item/moch3d/`).
+- **Mochilas (5.13.1):** paquete `mochila/` (`MochilaItem` Curios «back» + capacidad ITEM_HANDLER, `MochilaInventario` en NBT `imcraft_moch.inv` con filtros de espacios especiales y candado listo (`puedeSacar`), `MochilaMenu` (mano, espalda o piso), `MochilaBlock`/`MochilaBlockEntity` (en el piso), `MochilaEventos` (golpes la gastan sin romperla: rota = no abre; comida adentro, la térmica como hielera; teclas B abrir y N beber), `MochilaRecipe` (parchar con retales + hilo; llenar la de hidratación con botellas), `MochilaRegistro`); datos en `data/Mochilas`; cliente en `client/mochila/`; modelos con `tools/mochilas3d.py modelos mochilas` (`mochila_<id>`, `mochila/<id>_puesta`, `mochila/<id>_piso`). La máquina de coser y el nivel de Costura se revisan en `RecipeLock`. Botín en `ModLoot` (supermercado, motel y retén hacen de tienda de deporte y base militar).
 - **Vida de las mejoras (5.11):** `item/MejoraItem` (NBT `imcraft_mej`, `vida`, `rota`, `gastar`, `arreglar`), `MesaBlockEntity.activa/gastarMejoras/arreglarMejora` (lo llama `MesaEvents.usar`), reparar en `MesaBlockEntity.limpiar` y `LimpiezaItem`; ajustes `mejoras_*`.
 - **Herramientas armadas según su mango (5.12):** `tools/herramientas_mango3d.py` (modelos en `models/item/armada/`, texturas en `textures/item/armada3d/`, modelos vanilla con overrides en `assets/minecraft/models/item/`), propiedades en `client/HerramientaMangoClient`.
 - **Gráficos 3D realistas (5.11, en curso):** núcleo `tools/real3d_core.py` (textura propia por modelo, 4 texeles por px, veta y bisel = relieve) + visor `tools/real3d_visor.html`; lote 1 en `tools/componentes3d.py` (`vista` / `modelos`; texturas en `textures/item/comp3d/`).
@@ -60,6 +61,7 @@
 ## 4. Lo hecho recientemente (una línea por versión; detalle completo en HISTORIAL §4)
 
 Todo compila; **nada de esto se ha probado en el juego** (el usuario va probando; preguntar y marcar).
+- **5.13.1** las 15 mochilas: puestas (Curios, 3D), en la mano o en el piso; espacios especiales; hidratación (llenar en el agua o con botellas, beber con N); térmica; durabilidad y parches; recetas (costura, máquina de coser, nivel) y botín.
 - **5.13.0** retales por material al rasgar (con tijeras o cuchillo; a mano solo trapos) y cortar ropa de cualquier mod en la cuadrícula.
 - **5.12.1** moldes viejos de la fragua en 3D realista (`componentes3d.py`); ya no quedan gráficos pendientes.
 - **5.12.0** herramientas vanilla armadas según su mango y cabeza (`herramientas_mango3d.py`, `client/HerramientaMangoClient`).
@@ -75,7 +77,7 @@ Fases A y B hechas y compiladas, sin probar. Pendientes C (reparto por tipo, emb
 
 ## 6. Pendientes, en orden
 
-1. **Mochilas propias (EN CURSO, luz verde 3-dic, «dos tandas»):** tanda 1 = 5.13.0 retales (hecho) → 5.13.1 las 15 mochilas → 5.13.2 peso de lo que cargas; jar para que el usuario pruebe; tanda 2 = 5.13.3 y 5.13.4 (mejoras). Decisiones de candado y almacenamiento en `docs/PROPUESTA_MOCHILAS.md` (inventario `IItemHandler`, UUID del dueño, succionador solo saca).
+1. **Mochilas propias (EN CURSO, luz verde 3-dic, «dos tandas»):** tanda 1 = 5.13.0 retales (hecho) → 5.13.1 las 15 mochilas (hecho) → 5.13.2 peso de lo que cargas; jar para que el usuario pruebe; tanda 2 = 5.13.3 y 5.13.4 (mejoras). Decisiones de candado y almacenamiento en `docs/PROPUESTA_MOCHILAS.md` (inventario `IItemHandler`, UUID del dueño, succionador solo saca).
 2. **Almacenamiento estilo Tom's** (diseñado, después de las mochilas): `docs/PROPUESTA_ALMACENAMIENTO.md`.
 3. **Pruebas en el juego (el usuario).** Orden sugerido: 4.21.x (fabricar épicas; `/give` no sirve) → 4.20.x → 4.19.x → comida 5.3-5.10 → 5.11-5.12 → lo viejo (HISTORIAL §7). Ajustar lo que pida. Números míos para afinar en casi todo.
 4. **Cotejar en el juego** la olla y la tabla de Farmer's Delight y la palangana de Butchery (enganchadas sin verificar; HISTORIAL 5.3.3 y 5.5.0).
