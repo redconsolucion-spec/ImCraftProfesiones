@@ -48,6 +48,7 @@ Una línea por script, sacada de su descripción inicial. Casi todo es Python 3 
 | `energia_piezas3d.py` | Modelos realistas (cajas) de las piezas y kits de energía; `vista` genera el visor 3D. |
 | `especiales.py` | Casas especiales (3.3.0): 12 casas (4 por tipo de lugar) y el edificio tomado por bandidos. |
 | `herramientas3d.py` | Herramientas (atizador, cepillo, cizalla, desarmador, soplete, aguja, hoja de sierra, quemador, agujas de máquina, boquilla y su montoncito) y tanques en 3D realista (paleta `textures/item/herr3d/paleta.png`). |
+| `heridas_iconos.py` | Íconos realistas de las heridas para la silueta de «Mi personaje» (5.22.0): mordida, bala, fractura, laceración, quemadura, flecha, cortada, rasguño, golpe, venda y venda sucia (32×32, pintados a 4× con relieve). Escribe directo a `textures/gui/heridas/`. |
 | `medicina3d.py` | Medicinas e instrumental médico en 3D realista y sus montoncitos (paleta `textures/item/med3d/paleta.png`). |
 | `forja3d.py` | Piezas chicas en 3D (los moldes ya los hace `componentes3d.py`, 5.12.1) (cajas en píxeles, cubo 0..16) y sus montoncitos colocables (`models/item/monton/`). |
 | `forja_recursos.py` | Recursos de la fragua y las mejoras: texturas y modelos de piezas, moldes, escoria y atizador; recetas de moldes, |
