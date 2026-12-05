@@ -30,6 +30,9 @@ public class ZoneLoot extends LootModifier {
             DeferredRegister.create(ForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, ImcraftProfesiones.MODID);
     public static final RegistryObject<Codec<ZoneLoot>> CODEC = SERIALIZERS.register("zona",
             () -> RecordCodecBuilder.create(inst -> codecStart(inst).apply(inst, ZoneLoot::new)));
+    /** 5.19.3: el botín vanilla y la pesca sin encantamientos. */
+    public static final RegistryObject<Codec<SinEncantar.Botin>> SIN_ENCANTAR = SERIALIZERS.register("sin_encantar",
+            () -> RecordCodecBuilder.create(inst -> codecStart(inst).apply(inst, SinEncantar.Botin::new)));
 
     public ZoneLoot(LootItemCondition[] conditions) {
         super(conditions);

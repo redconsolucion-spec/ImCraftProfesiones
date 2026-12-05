@@ -43,6 +43,7 @@ public final class SkillData {
         root.put("skills", skills);
         PlayerData.saveRoot(p, root);
         FtbCompat.sincronizar(p); // 5.19.0: etiquetas de nivel para FTB Quests
+        Leyenda.revisarMaestro(p); // 5.19.3
     }
 
     /** Pone los niveles iniciales de una profesión (borra lo anterior). */
@@ -89,6 +90,7 @@ public final class SkillData {
             PlayerData.sync(p);
             DIRTY.remove(p.getUUID());
             FtbCompat.sincronizar(p); // 5.19.0: etiqueta del nivel nuevo (misiones de FTB Quests)
+            Leyenda.alSubir(p, skill, oldLevel, newLevel); // 5.19.3: «Maestro de <oficio>» al llegar a 7
             p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.5F, 1.6F);
             p.sendSystemMessage(Component.literal("¡" + Skills.get(skill).name() + " sube a nivel " + newLevel + "!")
                     .withStyle(ChatFormatting.GOLD));

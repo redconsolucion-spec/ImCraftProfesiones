@@ -28,6 +28,7 @@ public abstract class ItemFabricadoMixin {
         com.imcraft.profesiones.server.Comida.alFabricar(st, sp);
         if (com.imcraft.profesiones.server.Alma.alFabricarArreglo(st, sp)) return;
         Componentes.alFabricar(st, sp);
+        com.imcraft.profesiones.server.Esmero.alFabricar(st, sp); // 5.19.3: Mayúsculas + clic con niveles: no falla, +1 calidad
         Rareza.alFabricar(st, sp);
     }
 }

@@ -243,6 +243,8 @@ public final class Conocimiento {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
         ItemStack hecho = event.getCrafting();
         if (hecho.isEmpty()) return;
+        boolean esmero = Esmero.consumir(p);   // 5.19.3 (cierra la decisión de esta pieza aunque no sea fabricar)
+        boolean rapido = Esmero.rapido(p);     // Mayúsculas + clic: lo hecho ya está en el inventario (esto es una copia)
         if (EnsambleRecipe.esCambioMango(event.getInventory())) return;
         List<ItemStack> grid = new ArrayList<>();
         for (int i = 0; i < event.getInventory().getContainerSize(); i++) grid.add(event.getInventory().getItem(i));
@@ -269,9 +271,18 @@ public final class Conocimiento {
             }
             return;
         }
+        if (EscribirRecipe.es(grid)) { // 5.19.3: escribir un librito o revista (cobra niveles; no falla)
+            EscribirRecipe.cobrar(p, grid);
+            return;
+        }
         String tema = Temas.de(hecho);
         Temas.Tema t = Temas.tema(tema);
         double f = falla(p, hecho);
+        if (esmero) {
+            if (f > 0) sumarIntento(p, tema);
+            f = 0;
+            p.displayClientMessage(Component.literal("Con esmero: " + nombre(tema) + " te salió bien.").withStyle(ChatFormatting.AQUA), true);
+        }
         // XP a la habilidad del tema (y a la segunda)
         if (!t.habilidad.isEmpty()) SkillData.addXp(p, t.habilidad, 3 + 2 * t.dificultad);
         if (!t.habilidad2.isEmpty()) SkillData.addXp(p, t.habilidad2, 2 + t.dificultad);
@@ -287,7 +298,8 @@ public final class Conocimiento {
         // Salió mal
         if (hecho.isDamageableItem() && p.getRandom().nextFloat() < 0.4F) {
             int dano = (int) (hecho.getMaxDamage() * (0.4 + p.getRandom().nextFloat() * 0.3));
-            hecho.setDamageValue(Math.min(hecho.getMaxDamage() - 1, dano));
+            ItemStack real = rapido ? recienHecho(p, hecho) : hecho;   // 5.19.3: con Mayúsculas + clic, el del inventario
+            if (real != null) real.setDamageValue(Math.min(real.getMaxDamage() - 1, dano));
             p.displayClientMessage(Component.literal("Salió, pero chafa: no sabes bien cómo (" + nombre(tema) + ").")
                     .withStyle(ChatFormatting.GOLD), true);
         } else {
@@ -300,12 +312,47 @@ public final class Conocimiento {
                     devueltos++;
                 }
             }
+            if (rapido) quitarHecho(p, hecho); // 5.19.3: con Mayúsculas + clic ya estaba en el inventario
             hecho.setCount(0);
             p.level().playSound(null, p.blockPosition(), SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F);
             p.displayClientMessage(Component.literal("Te salió mal: no sabes bien cómo (" + nombre(tema) + ")."
                     + (devueltos > 0 ? " Algo se salvó." : " Se perdió todo.")).withStyle(ChatFormatting.RED), true);
         }
         accidente(p, tema, t);
+    }
+
+    /** 5.19.3: ¿es fabricar de verdad (no parchar, ampliar, cortar, desarmar, abrir, escribir…)? Para el esmero. */
+    public static boolean esFabricar(List<ItemStack> grid, ItemStack hecho) {
+        if (hecho.isEmpty()) return false;
+        if (Armaduras.aplica(hecho) && ArmaduraRecipe.esAjuste(grid)) return false;
+        if (hecho.getItem() instanceof com.imcraft.profesiones.item.EnlatadoItem || Enlatar.esAbrir(grid)) return false;
+        if (com.imcraft.profesiones.mochila.MochilaRecipe.es(grid) || com.imcraft.profesiones.almacen.AmpliarRecipe.es(grid)) return false;
+        if (Retales.esCortar(grid) || TallerRecipe.tipo(grid) != null || EscribirRecipe.es(grid)) return false;
+        return true;
+    }
+
+    /** El objeto recién hecho que ya entró al inventario con Mayúsculas + clic (el último igual, sin daño). */
+    private static ItemStack recienHecho(ServerPlayer p, ItemStack copia) {
+        var inv = p.getInventory().items;
+        for (int i = inv.size() - 1; i >= 0; i--) {
+            ItemStack x = inv.get(i);
+            if (x.is(copia.getItem()) && x.getDamageValue() == 0 && x.getTag() != null && x.getTag().contains(Rareza.TIRADA)) return x;
+        }
+        for (int i = inv.size() - 1; i >= 0; i--) if (inv.get(i).is(copia.getItem()) && inv.get(i).getDamageValue() == 0) return inv.get(i);
+        return null;
+    }
+
+    /** Quita del inventario lo que salió mal con Mayúsculas + clic (ya se había movido ahí). */
+    private static void quitarHecho(ServerPlayer p, ItemStack copia) {
+        int falta = copia.getCount();
+        var inv = p.getInventory().items;
+        for (int i = inv.size() - 1; i >= 0 && falta > 0; i--) {
+            ItemStack x = inv.get(i);
+            if (!x.is(copia.getItem())) continue;
+            int q = Math.min(falta, x.getCount());
+            x.shrink(q);
+            falta -= q;
+        }
     }
 
     private static void accidente(ServerPlayer p, String tema, Temas.Tema t) {

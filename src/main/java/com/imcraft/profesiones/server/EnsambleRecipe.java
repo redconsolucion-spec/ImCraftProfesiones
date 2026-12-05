@@ -34,6 +34,9 @@ public class EnsambleRecipe extends CustomRecipe {
             DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, ImcraftProfesiones.MODID);
     public static final RegistryObject<RecipeSerializer<EnsambleRecipe>> SERIALIZER =
             SERIALIZERS.register("ensamble", () -> new SimpleCraftingRecipeSerializer<>(EnsambleRecipe::new));
+    /** 5.19.3: escribir libritos y revistas de tu oficio. */
+    public static final RegistryObject<RecipeSerializer<EscribirRecipe>> ESCRIBIR =
+            SERIALIZERS.register("escribir", () -> new SimpleCraftingRecipeSerializer<>(EscribirRecipe::new));
     public static final RegistryObject<RecipeSerializer<TalladoRecipe>> TALLADO =
             SERIALIZERS.register("tallado", () -> new SimpleCraftingRecipeSerializer<>(TalladoRecipe::new));
     public static final RegistryObject<RecipeSerializer<CabezaRecipe>> CABEZA =

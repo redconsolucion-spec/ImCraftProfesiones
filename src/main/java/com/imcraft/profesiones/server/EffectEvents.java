@@ -206,8 +206,8 @@ public final class EffectEvents {
     public static void onXp(PlayerXpEvent.XpChange event) {
         Player player = event.getEntity();
         if (player.level().isClientSide || event.getAmount() <= 0) return;
-        Stats s = PlayerData.stats(player);
-        double mul = Stats.mul(s.xp) * com.imcraft.profesiones.config.KitConfig.settings().multiplicador_experiencia_minecraft;
+        // 5.19.3: los rasgos (Aprendiz rápido/lento) solo cambian la XP de habilidades, no la vanilla
+        double mul = com.imcraft.profesiones.config.KitConfig.settings().multiplicador_experiencia_minecraft;
         if (mul == 1.0) return;
         double value = event.getAmount() * mul;
         int whole = (int) Math.floor(value);

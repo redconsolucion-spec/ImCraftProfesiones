@@ -43,6 +43,7 @@ public final class CommonEvents {
         EffectEvents.forget(event.getEntity());
         SkillData.forget(event.getEntity());
         RecipeLock.forget(event.getEntity());
+        Esmero.forget(event.getEntity()); // 5.19.3
     }
 
     @SubscribeEvent

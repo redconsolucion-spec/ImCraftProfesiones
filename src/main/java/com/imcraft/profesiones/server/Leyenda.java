@@ -205,6 +205,8 @@ public final class Leyenda {
     public static MutableComponent titulo(ServerPlayer p) {
         List<String> suyas = habilidadesDe(p);
         if (suyas.isEmpty()) {
+            String m = PlayerData.root(p).getString(MAESTRO_DE);   // 5.19.3: Leyenda > Maestro > Sucesor > Discípulo
+            if (!m.isEmpty()) return Component.literal("[Maestro " + de(m) + "]").withStyle(ChatFormatting.AQUA);
             String a = tituloAprendiz(p);
             return a == null ? null : Component.literal("[" + a + "]").withStyle(ChatFormatting.YELLOW);
         }
@@ -214,6 +216,50 @@ public final class Leyenda {
             sb.append(de(suyas.get(i)));
         }
         return Component.literal("[" + sb + "]").withStyle(ChatFormatting.GOLD);
+    }
+
+    // ------------------------------------------------------------------ 5.19.3: Maestro de <oficio>
+
+    /** Habilidad de la que el jugador es Maestro (la PRIMERA que llegó a 7; uno por personaje). */
+    public static final String MAESTRO_DE = "maestro_de";
+    public static final int NIVEL_MAESTRO = 7;
+
+    /** SkillData.addXp: una habilidad acaba de llegar a 7. */
+    public static void alSubir(ServerPlayer p, String habilidad, int antes, int ahora) {
+        if (antes >= NIVEL_MAESTRO || ahora < NIVEL_MAESTRO) return;
+        CompoundTag root = PlayerData.root(p);
+        if (!root.getString(MAESTRO_DE).isEmpty()) return;
+        root.putString(MAESTRO_DE, habilidad);
+        PlayerData.saveRoot(p, root);
+        refrescarNombre(p);
+        if (!habilidadesDe(p).isEmpty()) return;   // ya es Leyenda: su título manda
+        Component msg = Component.literal(p.getGameProfile().getName() + " ahora es «Maestro " + de(habilidad) + "».")
+                .withStyle(ChatFormatting.AQUA);
+        p.server.getPlayerList().broadcastSystemMessage(msg, false);
+    }
+
+    /** SkillData.setAll (profesión nueva, muerte, diario): el título sigue a los niveles. */
+    public static void revisarMaestro(ServerPlayer p) {
+        CompoundTag root = PlayerData.root(p);
+        CompoundTag sk = root.getCompound("skills");
+        String m = root.getString(MAESTRO_DE);
+        String antes = m;
+        if (!m.isEmpty() && Skills.level(sk.getDouble(m)) < NIVEL_MAESTRO) m = "";
+        if (m.isEmpty()) {
+            int mejor = NIVEL_MAESTRO - 1;
+            for (String k : sk.getAllKeys()) {
+                int n = Skills.level(sk.getDouble(k));
+                if (n > mejor) {
+                    mejor = n;
+                    m = k;
+                }
+            }
+        }
+        if (m.equals(antes)) return;
+        if (m.isEmpty()) root.remove(MAESTRO_DE);
+        else root.putString(MAESTRO_DE, m);
+        PlayerData.saveRoot(p, root);
+        refrescarNombre(p);
     }
 
     public static void refrescarNombre(ServerPlayer p) {

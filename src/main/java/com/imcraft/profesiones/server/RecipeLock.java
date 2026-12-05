@@ -180,6 +180,8 @@ public final class RecipeLock {
         }
         if (otraMesa == null && rule == null && impide == null && soldar == null)
             soldar = Requisitos.falta(player, stack);   // 5.19.1: tabla única requisitos_nivel
+        if (otraMesa == null && rule == null && impide == null && soldar == null && EscribirRecipe.es(grid58))
+            soldar = EscribirRecipe.falta(player, grid58);   // 5.19.3: escribir libritos y revistas
         if ("".equals(soldar)) soldar = null;
         if (otraMesa == null && rule == null && impide == null && soldar == null) {
             // No está bloqueada, pero si no sabes bien el tema, avisa (sin quitar el resultado)
@@ -219,7 +221,7 @@ public final class RecipeLock {
             if (soldar != null) {
                 Network.sendTo(player, new LockHintPacket(stack.getHoverName().getString(), soldar,
                         Requisitos.imposible(stack) ? "No se fabrica: "
-                                : Requisitos.regla(stack) != null || stack.getItem() instanceof com.imcraft.profesiones.mochila.MochilaItem
+                                : Requisitos.regla(stack) != null || EscribirRecipe.es(grid58) || stack.getItem() instanceof com.imcraft.profesiones.mochila.MochilaItem
                                 ? "Todavía no: " : "No puedes soldar: "));
             } else Network.sendTo(player, otraMesa != null
                     ? new LockHintPacket(nombre, "Se hace en: " + otraMesa.nombre() + ".", "Aquí no se hace: ")

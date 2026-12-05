@@ -27,6 +27,7 @@
     "BallestaCargaMixin",
     "HornoComidaMixin",
     "CraftingMenuAccessor",
-    "TaczMesaMixin"
+    "TaczMesaMixin",
+    "ClicRapidoMixin"
   ]
 }
