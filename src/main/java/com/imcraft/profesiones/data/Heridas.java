@@ -86,7 +86,7 @@ public final class Heridas {
         }
 
         public int gravedad() {
-            Tipo t = tipo(tipo);
+            Tipo t = Heridas.tipo(tipo);
             return t == null ? 0 : t.gravedad();
         }
     }
