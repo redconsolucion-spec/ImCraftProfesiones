@@ -137,9 +137,9 @@ public final class EffectEvents {
                 event.setCanceled(true);
                 return;
             }
-            amount *= Stats.mul(s.damageTaken);
-            if (source.is(DamageTypeTags.IS_FIRE)) amount *= Stats.mul(s.fireDamage);
-            if (source.is(DamageTypeTags.IS_EXPLOSION)) amount *= Stats.mul(s.explosionDamage);
+            amount *= Stats.mulProteccion(s.damageTaken);
+            if (source.is(DamageTypeTags.IS_FIRE)) amount *= Stats.mulProteccion(s.fireDamage);
+            if (source.is(DamageTypeTags.IS_EXPLOSION)) amount *= Stats.mulProteccion(s.explosionDamage);
             if (s.has(Flag.COWARD) && source.getEntity() instanceof Enemy) {
                 player.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 0));
             }
@@ -165,7 +165,7 @@ public final class EffectEvents {
     public static void onFall(LivingFallEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
             Stats s = PlayerData.stats(player);
-            event.setDamageMultiplier(event.getDamageMultiplier() * Stats.mul(s.fallDamage));
+            event.setDamageMultiplier(event.getDamageMultiplier() * Stats.mulProteccion(s.fallDamage));
         }
     }
 

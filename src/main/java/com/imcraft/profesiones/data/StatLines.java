@@ -35,10 +35,10 @@ public final class StatLines {
         pct(out, "Reparación de ropa", s.repair, true);
         if (s.extraFood != 0) out.add(new Line("Comida extra", "+" + s.extraFood, s.extraFood > 0));
         // Menos es mejor
-        pct(out, "Daño recibido", s.damageTaken, false);
-        pct(out, "Daño por caída", s.fallDamage, false);
-        pct(out, "Daño por fuego", s.fireDamage, false);
-        pct(out, "Daño por explosión", s.explosionDamage, false);
+        tope(out, "Daño recibido", s.damageTaken);
+        tope(out, "Daño por caída", s.fallDamage);
+        tope(out, "Daño por fuego", s.fireDamage);
+        tope(out, "Daño por explosión", s.explosionDamage);
         pct(out, "Hambre", s.hunger, false);
         pct(out, "Te detectan a", s.visibility, false);
         // Especiales
@@ -59,6 +59,14 @@ public final class StatLines {
         long p = Math.round(v * 100);
         if (p == 0) return;
         out.add(new Line(label, (p > 0 ? "+" : "") + p + "%", (p > 0) == moreIsBetter));
+    }
+
+    /** 5.21.0: protección con tope (no pasa de −90 %); si llegó al tope lo dice. */
+    private static void tope(List<Line> out, String label, double v) {
+        double t = Stats.proteccion(v);
+        long p = Math.round(t * 100);
+        if (p == 0) return;
+        out.add(new Line(label + (t > v + 1e-6 ? " (tope)" : ""), (p > 0 ? "+" : "") + p + "%", p < 0));
     }
 
     private static void num(List<Line> out, String label, double v, boolean moreIsBetter) {

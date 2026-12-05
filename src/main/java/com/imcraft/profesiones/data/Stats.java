@@ -99,6 +99,16 @@ public final class Stats {
         return flags.contains(f);
     }
 
+    /** 5.21.0: lo que bajan las protecciones (recibido, fuego, explosión, caída), con tope: nunca menos de 1 − tope. */
+    public static double proteccion(double pct) {
+        double tope = Math.max(0, Math.min(1, com.imcraft.profesiones.config.KitConfig.settings().tope_proteccion));
+        return Math.max(-tope, pct);
+    }
+
+    public static float mulProteccion(double pct) {
+        return mul(proteccion(pct));
+    }
+
     /** Multiplicador final, nunca negativo. */
     public static float mul(double pct) {
         return (float) Math.max(0.0, 1.0 + pct);

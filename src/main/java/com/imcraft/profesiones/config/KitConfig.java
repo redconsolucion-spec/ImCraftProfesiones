@@ -482,6 +482,9 @@ public final class KitConfig {
         /** 5.19.3: esmero al fabricar (Mayúsculas + clic en el resultado de una mesa): gasta niveles de experiencia según la
          *  dificultad del tema (1/2/3), no falla y la calidad sube un escalón. */
         public boolean esmero_activo = true;
+        /** 5.21.0: la protección contra un tipo de daño (recibido, fuego, explosión, caída) no pasa de esta parte
+         *  (0.9 = te protege hasta 90 %): sumando ropa, rasgos y profesión ya no se llega a ser inmune. */
+        public double tope_proteccion = 0.9;
         public List<Integer> esmero_niveles = new ArrayList<>(List.of(1, 2, 3));
         /** 5.19.3: escribir libritos y revistas de tu oficio (nivel mínimo y niveles de experiencia que cuesta). */
         public int escribir_nivel = 6;
@@ -634,7 +637,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 48;   // 48: encantar_bloqueado, esmero, escribir (5.19.3); 47: carga_mochila_mano, carga_profesion (5.19.2); 46: requisitos_nivel (5.19.1)
+    public static final int AJUSTES_VERSION = 49;   // 49: tope_proteccion (5.21.0); 48: encantar_bloqueado, esmero, escribir (5.19.3); 47: carga_mochila_mano, carga_profesion (5.19.2); 46: requisitos_nivel (5.19.1)
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
