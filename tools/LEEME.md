@@ -10,6 +10,7 @@ Una línea por script, sacada de su descripción inicial. Casi todo es Python 3 
 ## Scripts
 | Script | Qué hace |
 |---|---|
+| `misiones.py` | Misiones de FTB Quests (5.20): escribe `modpack/config/ftbquests/quests/` (SNBT) y `modpack/ftbquests_misiones.zip`. «Primeros pasos» (guía con premios chicos) y «Tus oficios» (llaves por nivel con la etiqueta `imcraft_<habilidad>_<n>`; lo duro sale de `server/Requisitos.java`, lo suave del diccionario `SUAVE`). Ids fijos por hash: regenerar no borra el progreso. |
 | `ambiente.py` | Bloques de ambientación (3.4.0): decoración para casas especiales, túneles y el edificio de bandidos. |
 | `amueblar.py` | Amuebla una casa importada (tools/importar.py) que venía vacía: busca los cuartos, pone puertas en los |
 | `armas_recursos.py` | Recursos de las armas nuevas (4.24) y de arcos/ballestas/flechas/escudos (5.0): modelos provisionales (texturas vanilla y modelos de moldes/piezas existentes), recetas de moldes e idiomas. |

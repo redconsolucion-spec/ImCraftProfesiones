@@ -1,0 +1,4167 @@
+{
+	id: "57BD875861BC9D21"
+	group: ""
+	order_index: 1
+	filename: "tus_oficios"
+	title: "Tus oficios"
+	icon: "imcraftprof:mesa_trabajo"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	subtitle: [
+		"Lo que abre cada nivel. Aparece al llegar."
+	]
+	quests: [
+		{
+			id: "4E721277B1466FA9"
+			title: "Carpintería 1"
+			x: 0.0d
+			y: 0.0d
+			icon: "minecraft:oak_planks"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: mangos y cabezas de madera, garrote, lanza de madera, vara, escaleras, losas, cercas, letreros, tazón, cofre, barril, muebles sencillos."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: arcón de tablones."
+			]
+			tasks: [
+				{
+					id: "31C060A23CDE1BC4"
+					type: "gamestage"
+					stage: "imcraft_carpinteria_1"
+					title: "Llega a Carpintería 1"
+				}
+			]
+		}
+		{
+			id: "2A1435EF0F4894A9"
+			title: "Arcón de tablones"
+			x: 0.0d
+			y: 1.0d
+			shape: "circle"
+			description: [
+				"Pide Carpintería 1."
+			]
+			dependencies: [
+				"4E721277B1466FA9"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "7DD9E6E3C8FE82FD"
+					type: "item"
+					item: "imcraftprof:arcon_chico"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "028C0EA7261E6036"
+			title: "Carpintería 2"
+			x: 2.0d
+			y: 0.0d
+			icon: "minecraft:oak_planks"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: puertas, trampillas, portones, andamio, huacal, escudo, recolector de lluvia, muebles grandes."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: fuelle de pedal."
+			]
+			dependencies: [
+				"4E721277B1466FA9"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "1795795CE99CA000"
+					type: "gamestage"
+					stage: "imcraft_carpinteria_2"
+					title: "Llega a Carpintería 2"
+				}
+			]
+		}
+		{
+			id: "588CEBC77EB67830"
+			title: "Fuelle de pedal"
+			x: 2.0d
+			y: 1.0d
+			shape: "circle"
+			description: [
+				"Pide Carpintería 2."
+			]
+			dependencies: [
+				"028C0EA7261E6036"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "627825981E27A69C"
+					type: "item"
+					item: "imcraftprof:fuelle_pedal"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "7A37CAC793BEB83C"
+			title: "Carpintería 3"
+			x: 4.0d
+			y: 0.0d
+			icon: "minecraft:oak_planks"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: refuerzos de madera del auto, barcos, librero, atril."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"028C0EA7261E6036"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "23AEC421306912D6"
+					type: "gamestage"
+					stage: "imcraft_carpinteria_3"
+					title: "Llega a Carpintería 3"
+				}
+			]
+		}
+		{
+			id: "39C5E52B0716131F"
+			title: "Carpintería 4"
+			x: 6.0d
+			y: 0.0d
+			icon: "minecraft:oak_planks"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: duela, culata, mesa de flechas."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"7A37CAC793BEB83C"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "28BAEC0A93977D25"
+					type: "gamestage"
+					stage: "imcraft_carpinteria_4"
+					title: "Llega a Carpintería 4"
+				}
+			]
+		}
+		{
+			id: "3B72A6868152B99E"
+			title: "Carpintería 5"
+			x: 8.0d
+			y: 0.0d
+			icon: "minecraft:oak_planks"
+			shape: "rsquare"
+			description: [
+				""
+				"Ahora sí se puede: rueda hidráulica."
+			]
+			dependencies: [
+				"39C5E52B0716131F"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "73EF5D54542BBD1F"
+					type: "gamestage"
+					stage: "imcraft_carpinteria_5"
+					title: "Llega a Carpintería 5"
+				}
+			]
+		}
+		{
+			id: "43BA186DE90D0347"
+			title: "Rueda hidráulica"
+			x: 8.0d
+			y: 1.0d
+			shape: "circle"
+			description: [
+				"Pide Carpintería 5."
+			]
+			dependencies: [
+				"3B72A6868152B99E"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "05E1E8750B114875"
+					type: "item"
+					item: "imcraftprof:rueda_hidraulica"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "7253B5A2D0B5E4DD"
+			title: "Carpintería 6"
+			x: 10.0d
+			y: 0.0d
+			icon: "minecraft:oak_planks"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: mesa de cartografía, soporte de armaduras."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: prensa de tornillo."
+			]
+			dependencies: [
+				"3B72A6868152B99E"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "75F0C568A7959FB4"
+					type: "gamestage"
+					stage: "imcraft_carpinteria_6"
+					title: "Llega a Carpintería 6"
+				}
+			]
+		}
+		{
+			id: "5E36761BAF67FD3D"
+			title: "Prensa de tornillo"
+			x: 10.0d
+			y: 1.0d
+			shape: "circle"
+			description: [
+				"Pide Carpintería 6."
+			]
+			dependencies: [
+				"7253B5A2D0B5E4DD"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "6491B2F455002A1C"
+					type: "item"
+					item: "imcraftprof:prensa_tornillo"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "0CAA1C5F8E7F39B3"
+			title: "Carpintería 7"
+			x: 12.0d
+			y: 0.0d
+			icon: "minecraft:oak_planks"
+			shape: "gear"
+			size: 1.25d
+			description: [
+				""
+				"Del 7 en adelante ya no se trata de poder, sino de hacerlo bien: menos fallas y mejor calidad. La primera habilidad que llega aquí te da el título de Maestro."
+			]
+			dependencies: [
+				"7253B5A2D0B5E4DD"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "10BF2210C6838379"
+					type: "gamestage"
+					stage: "imcraft_carpinteria_7"
+					title: "Llega a Carpintería 7"
+				}
+			]
+		}
+		{
+			id: "4C0F8465F618ADF7"
+			title: "Costura 1"
+			x: 0.0d
+			y: 2.5d
+			icon: "imcraftprof:aguja"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: parches, aguja, bolsa de trapos, sábana, camas, alfombras, cantimplora de cuero."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			tasks: [
+				{
+					id: "4531E060FD6FFA4D"
+					type: "gamestage"
+					stage: "imcraft_costura_1"
+					title: "Llega a Costura 1"
+				}
+			]
+		}
+		{
+			id: "4D0E8A40906FF096"
+			title: "Costura 2"
+			x: 2.0d
+			y: 2.5d
+			icon: "imcraftprof:aguja"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: morral, mochila de lona, cosas de cuero, correas acolchadas, bolsillos extra, telar."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: mochila de herramientas."
+			]
+			dependencies: [
+				"4C0F8465F618ADF7"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "0440FE95962D50B8"
+					type: "gamestage"
+					stage: "imcraft_costura_2"
+					title: "Llega a Costura 2"
+				}
+			]
+		}
+		{
+			id: "552019F989207CDE"
+			title: "Mochila de herramientas"
+			x: 2.0d
+			y: 3.5d
+			shape: "circle"
+			description: [
+				"Pide Costura 2."
+			]
+			dependencies: [
+				"4D0E8A40906FF096"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "4E16DDB4298E20D8"
+					type: "item"
+					item: "imcraftprof:mochila_herramientas"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "506F39C080F0ACCF"
+			title: "Costura 3"
+			x: 4.0d
+			y: 2.5d
+			icon: "imcraftprof:aguja"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: mandil, manopla, orejeras, delantal, gorro, bata, bolsa térmica, mosquetones, ghillie."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: mochila de excursionista."
+			]
+			dependencies: [
+				"4D0E8A40906FF096"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "5037E4CE20DB092C"
+					type: "gamestage"
+					stage: "imcraft_costura_3"
+					title: "Llega a Costura 3"
+				}
+			]
+		}
+		{
+			id: "5D2E7EF0BFBAF303"
+			title: "Mochila de excursionista"
+			x: 4.0d
+			y: 3.5d
+			shape: "circle"
+			description: [
+				"Pide Costura 3."
+			]
+			dependencies: [
+				"506F39C080F0ACCF"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "110CBC910CFAFC78"
+					type: "item"
+					item: "imcraftprof:mochila_excursionista"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "5394048FB1DC612D"
+			title: "Costura 4"
+			x: 6.0d
+			y: 2.5d
+			icon: "imcraftprof:aguja"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: mochila de cuero, forros y correas de armaduras, forro impermeable, bolsa MOLLE, portaarma, portaplacas ligero."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"506F39C080F0ACCF"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "224E6133468B185D"
+					type: "gamestage"
+					stage: "imcraft_costura_4"
+					title: "Llega a Costura 4"
+				}
+			]
+		}
+		{
+			id: "55B3607DED90E992"
+			title: "Costura 5"
+			x: 8.0d
+			y: 2.5d
+			icon: "imcraftprof:aguja"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: forro silencioso, camuflaje, reflejantes."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: traje hazmat, blindaje pesado (portaplacas pesado, antimotines, swat, militar, invierno), cinturón de cadera y armazón de aluminio, mochila de montañismo."
+			]
+			dependencies: [
+				"5394048FB1DC612D"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "660D04BFEECA8824"
+					type: "gamestage"
+					stage: "imcraft_costura_5"
+					title: "Llega a Costura 5"
+				}
+			]
+		}
+		{
+			id: "0939761A31B31610"
+			title: "Traje hazmat"
+			x: 8.0d
+			y: 3.5d
+			shape: "circle"
+			description: [
+				"También pide Química 4."
+			]
+			dependencies: [
+				"55B3607DED90E992"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "34A260C1BF3EF4B9"
+					type: "item"
+					item: "marbledsarsenal:hazmat_armor_boots"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "78EE394C84C8294C"
+			title: "Blindaje pesado (portaplacas pesado, antimotines, SWAT, militar, invierno)"
+			x: 8.0d
+			y: 4.5d
+			shape: "circle"
+			description: [
+				"También pide Herrería 4."
+			]
+			dependencies: [
+				"55B3607DED90E992"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "62A5F36D00FF4334"
+					type: "item"
+					item: "marbledsarsenal:black_plate_carrier_heavy"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "664BA4AE72282B23"
+			title: "Cinturón de cadera y armazón de aluminio"
+			x: 8.0d
+			y: 5.5d
+			shape: "circle"
+			description: [
+				"Pide Costura 5."
+			]
+			dependencies: [
+				"55B3607DED90E992"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "32C94CA7465FBBA0"
+					type: "item"
+					item: "imcraftprof:cinturon_cadera"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "44807337AEE49B6A"
+			title: "Mochila de montañismo"
+			x: 8.0d
+			y: 6.5d
+			shape: "circle"
+			description: [
+				"Pide Costura 5."
+			]
+			dependencies: [
+				"55B3607DED90E992"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2F540AAE748C2AD3"
+					type: "item"
+					item: "imcraftprof:mochila_montanismo"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "41BB0314C0A86895"
+			title: "Costura 6"
+			x: 10.0d
+			y: 2.5d
+			icon: "imcraftprof:aguja"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: ropa completa, candado de mochila."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: doble fondo."
+			]
+			dependencies: [
+				"55B3607DED90E992"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "61F184D7EE4A8C51"
+					type: "gamestage"
+					stage: "imcraft_costura_6"
+					title: "Llega a Costura 6"
+				}
+			]
+		}
+		{
+			id: "054918996707085B"
+			title: "Doble fondo"
+			x: 10.0d
+			y: 3.5d
+			shape: "circle"
+			description: [
+				"Pide Costura 6."
+			]
+			dependencies: [
+				"41BB0314C0A86895"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "36D2C7390E70252D"
+					type: "item"
+					item: "imcraftprof:doble_fondo"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "32923C6001DF27CF"
+			title: "Costura 7"
+			x: 12.0d
+			y: 2.5d
+			icon: "imcraftprof:aguja"
+			shape: "gear"
+			size: 1.25d
+			description: [
+				""
+				"Del 7 en adelante ya no se trata de poder, sino de hacerlo bien: menos fallas y mejor calidad. La primera habilidad que llega aquí te da el título de Maestro."
+			]
+			dependencies: [
+				"41BB0314C0A86895"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "0D0A768FAF787D32"
+					type: "gamestage"
+					stage: "imcraft_costura_7"
+					title: "Llega a Costura 7"
+				}
+			]
+		}
+		{
+			id: "4C01E8C1C5F015A4"
+			title: "Cocina 1"
+			x: 0.0d
+			y: 8.0d
+			icon: "minecraft:bread"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: pan, salar, fogata, jugos."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			tasks: [
+				{
+					id: "0A1712F2880079B4"
+					type: "gamestage"
+					stage: "imcraft_cocina_1"
+					title: "Llega a Cocina 1"
+				}
+			]
+		}
+		{
+			id: "75B3F32319987C5F"
+			title: "Cocina 2"
+			x: 2.0d
+			y: 8.0d
+			icon: "minecraft:bread"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: secar, ahumar, sopas y guisos."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"4C01E8C1C5F015A4"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "0E8B8E5321878DD5"
+					type: "gamestage"
+					stage: "imcraft_cocina_2"
+					title: "Llega a Cocina 2"
+				}
+			]
+		}
+		{
+			id: "6FD5CE7C0C10A424"
+			title: "Cocina 3"
+			x: 4.0d
+			y: 8.0d
+			icon: "minecraft:bread"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: enlatar, frascos, ahumador."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"75B3F32319987C5F"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "222E13CAC1AAFBDD"
+					type: "gamestage"
+					stage: "imcraft_cocina_3"
+					title: "Llega a Cocina 3"
+				}
+			]
+		}
+		{
+			id: "5F9214CF66577903"
+			title: "Cocina 4"
+			x: 6.0d
+			y: 8.0d
+			icon: "minecraft:bread"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: repostería: pastel, pay, galletas."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"6FD5CE7C0C10A424"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "3834887A20F22AD2"
+					type: "gamestage"
+					stage: "imcraft_cocina_4"
+					title: "Llega a Cocina 4"
+				}
+			]
+		}
+		{
+			id: "68DC7F9D726BAFB0"
+			title: "Cocina 5"
+			x: 8.0d
+			y: 8.0d
+			icon: "minecraft:bread"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: zanahoria y manzana doradas."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"5F9214CF66577903"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "1D91288956C5BD0F"
+					type: "gamestage"
+					stage: "imcraft_cocina_5"
+					title: "Llega a Cocina 5"
+				}
+			]
+		}
+		{
+			id: "35255F4234849493"
+			title: "Cocina 6"
+			x: 10.0d
+			y: 8.0d
+			icon: "minecraft:bread"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: los platillos más elaborados."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"68DC7F9D726BAFB0"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "5E205C9B64830717"
+					type: "gamestage"
+					stage: "imcraft_cocina_6"
+					title: "Llega a Cocina 6"
+				}
+			]
+		}
+		{
+			id: "2284378A5864FA81"
+			title: "Cocina 7"
+			x: 12.0d
+			y: 8.0d
+			icon: "minecraft:bread"
+			shape: "gear"
+			size: 1.25d
+			description: [
+				""
+				"Del 7 en adelante ya no se trata de poder, sino de hacerlo bien: menos fallas y mejor calidad. La primera habilidad que llega aquí te da el título de Maestro."
+			]
+			dependencies: [
+				"35255F4234849493"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "534117DD2931B698"
+					type: "gamestage"
+					stage: "imcraft_cocina_7"
+					title: "Llega a Cocina 7"
+				}
+			]
+		}
+		{
+			id: "3DCB16F6D8875880"
+			title: "Química 1"
+			x: 0.0d
+			y: 9.5d
+			icon: "imcraftprof:jabon"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: sebo, lejía, jabón."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			tasks: [
+				{
+					id: "336BE20EEEB47FC8"
+					type: "gamestage"
+					stage: "imcraft_quimica_1"
+					title: "Llega a Química 1"
+				}
+			]
+		}
+		{
+			id: "74851B7C3296286C"
+			title: "Química 2"
+			x: 2.0d
+			y: 9.5d
+			icon: "imcraftprof:jabon"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: etanol, hule."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: purificador de agua."
+			]
+			dependencies: [
+				"3DCB16F6D8875880"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "0800183C399F16CD"
+					type: "gamestage"
+					stage: "imcraft_quimica_2"
+					title: "Llega a Química 2"
+				}
+			]
+		}
+		{
+			id: "067651923DB0569F"
+			title: "Purificador de agua"
+			x: 2.0d
+			y: 10.5d
+			shape: "circle"
+			description: [
+				"Pide Química 2."
+			]
+			dependencies: [
+				"74851B7C3296286C"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2FB2ED2C0DEE87A6"
+					type: "item"
+					item: "toughasnails:water_purifier"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "54816FC7BC22AB17"
+			title: "Química 3"
+			x: 4.0d
+			y: 9.5d
+			icon: "imcraftprof:jabon"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: biodiésel a mano, glicerina, máscaras de gas y filtros."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"74851B7C3296286C"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "5E76909AD2D7A316"
+					type: "gamestage"
+					stage: "imcraft_quimica_3"
+					title: "Llega a Química 3"
+				}
+			]
+		}
+		{
+			id: "5B58598DBC55A78D"
+			title: "Química 4"
+			x: 6.0d
+			y: 9.5d
+			icon: "imcraftprof:jabon"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: salitre, pólvora negra, pociones."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"54816FC7BC22AB17"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "107A3541179E1263"
+					type: "gamestage"
+					stage: "imcraft_quimica_4"
+					title: "Llega a Química 4"
+				}
+			]
+		}
+		{
+			id: "45B7EFC69790B0D0"
+			title: "Química 5"
+			x: 8.0d
+			y: 9.5d
+			icon: "imcraftprof:jabon"
+			shape: "rsquare"
+			description: [
+				""
+				"Ahora sí se puede: reactor, decantador y tanque grande."
+			]
+			dependencies: [
+				"5B58598DBC55A78D"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "1D51328C50EA8D8F"
+					type: "gamestage"
+					stage: "imcraft_quimica_5"
+					title: "Llega a Química 5"
+				}
+			]
+		}
+		{
+			id: "20C4D5003C61B9C4"
+			title: "Reactor, decantador y tanque grande"
+			x: 8.0d
+			y: 10.5d
+			shape: "circle"
+			description: [
+				"Pide Química 5."
+			]
+			dependencies: [
+				"45B7EFC69790B0D0"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2810BFDE93AF997B"
+					type: "item"
+					item: "imcraftprof:reactor_biodiesel"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "2D15C13201498A90"
+			title: "Química 6"
+			x: 10.0d
+			y: 9.5d
+			icon: "imcraftprof:jabon"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: fuegos artificiales."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: tnt y cargas de fuego."
+			]
+			dependencies: [
+				"45B7EFC69790B0D0"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "40044B63B82BDC69"
+					type: "gamestage"
+					stage: "imcraft_quimica_6"
+					title: "Llega a Química 6"
+				}
+			]
+		}
+		{
+			id: "137B5727760214F6"
+			title: "TNT y cargas de fuego"
+			x: 10.0d
+			y: 10.5d
+			shape: "circle"
+			description: [
+				"Pide Química 6."
+			]
+			dependencies: [
+				"2D15C13201498A90"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "01A2A7021551C05D"
+					type: "item"
+					item: "minecraft:tnt"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "3803A06FE795D8F7"
+			title: "Química 7"
+			x: 12.0d
+			y: 9.5d
+			icon: "imcraftprof:jabon"
+			shape: "gear"
+			size: 1.25d
+			description: [
+				""
+				"Del 7 en adelante ya no se trata de poder, sino de hacerlo bien: menos fallas y mejor calidad. La primera habilidad que llega aquí te da el título de Maestro."
+			]
+			dependencies: [
+				"2D15C13201498A90"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "3C4C6E6E7C4CC6C1"
+					type: "gamestage"
+					stage: "imcraft_quimica_7"
+					title: "Llega a Química 7"
+				}
+			]
+		}
+		{
+			id: "4263BEC8442B5D0E"
+			title: "Primeros auxilios 1"
+			x: 0.0d
+			y: 12.0d
+			icon: "firstaid:bandage"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: vendas, curitas, té de tila."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			tasks: [
+				{
+					id: "1C1DF580F2A22C0A"
+					type: "gamestage"
+					stage: "imcraft_primeros_auxilios_1"
+					title: "Llega a Primeros auxilios 1"
+				}
+			]
+		}
+		{
+			id: "7A911663BF8E7F17"
+			title: "Primeros auxilios 2"
+			x: 2.0d
+			y: 12.0d
+			icon: "firstaid:bandage"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: férula, pomada para quemaduras, gotas."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"4263BEC8442B5D0E"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "4A29C8E0BE7D15B6"
+					type: "gamestage"
+					stage: "imcraft_primeros_auxilios_2"
+					title: "Llega a Primeros auxilios 2"
+				}
+			]
+		}
+		{
+			id: "0BE4BA53402FA460"
+			title: "Primeros auxilios 3"
+			x: 4.0d
+			y: 12.0d
+			icon: "firstaid:bandage"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: analgésicos, complejo B, carbón activado, inhalador."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"7A911663BF8E7F17"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2BC91AB8747353D3"
+					type: "gamestage"
+					stage: "imcraft_primeros_auxilios_3"
+					title: "Llega a Primeros auxilios 3"
+				}
+			]
+		}
+		{
+			id: "722D7220A15D6C80"
+			title: "Primeros auxilios 4"
+			x: 6.0d
+			y: 12.0d
+			icon: "firstaid:bandage"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: antibióticos, morfina, medicinas de botiquín."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"0BE4BA53402FA460"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "49809F06655F68B3"
+					type: "gamestage"
+					stage: "imcraft_primeros_auxilios_4"
+					title: "Llega a Primeros auxilios 4"
+				}
+			]
+		}
+		{
+			id: "0D669EEDB5EA02C8"
+			title: "Primeros auxilios 5"
+			x: 8.0d
+			y: 12.0d
+			icon: "firstaid:bandage"
+			shape: "rsquare"
+			description: [
+				""
+				"Ahora sí se puede: instrumental, soporte de pociones."
+			]
+			dependencies: [
+				"722D7220A15D6C80"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "0254F3BBDDCF2DAE"
+					type: "gamestage"
+					stage: "imcraft_primeros_auxilios_5"
+					title: "Llega a Primeros auxilios 5"
+				}
+			]
+		}
+		{
+			id: "698259CBABE6528F"
+			title: "Instrumental"
+			x: 8.0d
+			y: 13.0d
+			shape: "circle"
+			description: [
+				"Pide Primeros auxilios 5."
+			]
+			dependencies: [
+				"0D669EEDB5EA02C8"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2BBDF694E9557630"
+					type: "item"
+					item: "imcraftprof:instrumental"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "5F62468497C1271B"
+			title: "Soporte de pociones"
+			x: 8.0d
+			y: 14.0d
+			shape: "circle"
+			description: [
+				"Pide Primeros auxilios 5."
+			]
+			dependencies: [
+				"0D669EEDB5EA02C8"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "40DFC9C4D4FCF416"
+					type: "item"
+					item: "minecraft:brewing_stand"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "1EA2F5427A76BAEC"
+			title: "Primeros auxilios 6"
+			x: 10.0d
+			y: 12.0d
+			icon: "firstaid:bandage"
+			shape: "rsquare"
+			description: [
+				""
+				"Ahora sí se puede: inyectores y desfibrilador."
+			]
+			dependencies: [
+				"0D669EEDB5EA02C8"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "144C36A047EFFB06"
+					type: "gamestage"
+					stage: "imcraft_primeros_auxilios_6"
+					title: "Llega a Primeros auxilios 6"
+				}
+			]
+		}
+		{
+			id: "122A511AB7D8FE4B"
+			title: "Inyectores y desfibrilador"
+			x: 10.0d
+			y: 13.0d
+			shape: "circle"
+			description: [
+				"Pide Primeros auxilios 6."
+			]
+			dependencies: [
+				"1EA2F5427A76BAEC"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "4F002D8E1FCF3105"
+					type: "item"
+					item: "firstaid:adrenaline_injector"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "655A09FBFDDEB11D"
+			title: "Primeros auxilios 7"
+			x: 12.0d
+			y: 12.0d
+			icon: "firstaid:bandage"
+			shape: "gear"
+			size: 1.25d
+			description: [
+				""
+				"Del 7 en adelante ya no se trata de poder, sino de hacerlo bien: menos fallas y mejor calidad. La primera habilidad que llega aquí te da el título de Maestro."
+			]
+			dependencies: [
+				"1EA2F5427A76BAEC"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "1586713AA9A1B8A9"
+					type: "gamestage"
+					stage: "imcraft_primeros_auxilios_7"
+					title: "Llega a Primeros auxilios 7"
+				}
+			]
+		}
+		{
+			id: "0AF21BEEF2C28915"
+			title: "Albañilería 1"
+			x: 0.0d
+			y: 15.5d
+			icon: "minecraft:bricks"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: ladrillos, piedra, cabezas de pedernal."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			tasks: [
+				{
+					id: "62E7DAF993EAB738"
+					type: "gamestage"
+					stage: "imcraft_albanileria_1"
+					title: "Llega a Albañilería 1"
+				}
+			]
+		}
+		{
+			id: "61ED7546A183870C"
+			title: "Albañilería 2"
+			x: 2.0d
+			y: 15.5d
+			icon: "minecraft:bricks"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: hornos, ladrillo refractario, estufa."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"0AF21BEEF2C28915"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "397BAB09AFC04B58"
+					type: "gamestage"
+					stage: "imcraft_albanileria_2"
+					title: "Llega a Albañilería 2"
+				}
+			]
+		}
+		{
+			id: "7575449798E59BAD"
+			title: "Albañilería 3"
+			x: 4.0d
+			y: 15.5d
+			icon: "minecraft:bricks"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: vidrio y paneles."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"61ED7546A183870C"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "1BD22EC59E56F19B"
+					type: "gamestage"
+					stage: "imcraft_albanileria_3"
+					title: "Llega a Albañilería 3"
+				}
+			]
+		}
+		{
+			id: "60FE9111A123DFEC"
+			title: "Albañilería 4"
+			x: 6.0d
+			y: 15.5d
+			icon: "minecraft:bricks"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: cal viva, cemento, concreto."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"7575449798E59BAD"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "70BF7B4CB5792757"
+					type: "gamestage"
+					stage: "imcraft_albanileria_4"
+					title: "Llega a Albañilería 4"
+				}
+			]
+		}
+		{
+			id: "122BFD27D848B64C"
+			title: "Albañilería 5"
+			x: 8.0d
+			y: 15.5d
+			icon: "minecraft:bricks"
+			shape: "rsquare"
+			description: [
+				""
+				"Ahora sí se puede: alto horno."
+			]
+			dependencies: [
+				"60FE9111A123DFEC"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "5BF080362A4D6F8F"
+					type: "gamestage"
+					stage: "imcraft_albanileria_5"
+					title: "Llega a Albañilería 5"
+				}
+			]
+		}
+		{
+			id: "425D1064ABA42BDA"
+			title: "Alto horno"
+			x: 8.0d
+			y: 16.5d
+			shape: "circle"
+			description: [
+				"Pide Albañilería 5."
+			]
+			dependencies: [
+				"122BFD27D848B64C"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "4090CDE0CED6CEB4"
+					type: "item"
+					item: "minecraft:blast_furnace"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "02C3A6D6CDD6B5DF"
+			title: "Albañilería 6"
+			x: 10.0d
+			y: 15.5d
+			icon: "minecraft:bricks"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: piedra labrada fina."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"122BFD27D848B64C"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "68AC9CE1454380D7"
+					type: "gamestage"
+					stage: "imcraft_albanileria_6"
+					title: "Llega a Albañilería 6"
+				}
+			]
+		}
+		{
+			id: "5333857C96A9498B"
+			title: "Albañilería 7"
+			x: 12.0d
+			y: 15.5d
+			icon: "minecraft:bricks"
+			shape: "gear"
+			size: 1.25d
+			description: [
+				""
+				"Del 7 en adelante ya no se trata de poder, sino de hacerlo bien: menos fallas y mejor calidad. La primera habilidad que llega aquí te da el título de Maestro."
+			]
+			dependencies: [
+				"02C3A6D6CDD6B5DF"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "6184A9802822F280"
+					type: "gamestage"
+					stage: "imcraft_albanileria_7"
+					title: "Llega a Albañilería 7"
+				}
+			]
+		}
+		{
+			id: "5F85854A140A97F0"
+			title: "Herrería 1"
+			x: 0.0d
+			y: 18.0d
+			icon: "minecraft:iron_ingot"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: moldes de barro, pepitas, lingotes, clavos, remaches, cadena, cubeta."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			tasks: [
+				{
+					id: "4B0F23AE8238AAA2"
+					type: "gamestage"
+					stage: "imcraft_herreria_1"
+					title: "Llega a Herrería 1"
+				}
+			]
+		}
+		{
+			id: "7E74E0CD1DDDF413"
+			title: "Herrería 2"
+			x: 2.0d
+			y: 18.0d
+			icon: "minecraft:iron_ingot"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: escuadras, moldes de metal, electrodos, cuchillo, machete, lanza de hierro, barrotes, faroles, olla y sartén, cantimploras de metal."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: tubo de metal."
+			]
+			dependencies: [
+				"5F85854A140A97F0"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2F16C1A73A8AF22A"
+					type: "gamestage"
+					stage: "imcraft_herreria_2"
+					title: "Llega a Herrería 2"
+				}
+			]
+		}
+		{
+			id: "5C9F9E50124C4193"
+			title: "Tubo de metal"
+			x: 2.0d
+			y: 19.0d
+			shape: "circle"
+			description: [
+				"Pide Herrería 2."
+			]
+			dependencies: [
+				"7E74E0CD1DDDF413"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "470E64FAB621B5AC"
+					type: "item"
+					item: "imcraftprof:tubo_metal"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "0872A13165D4708B"
+			title: "Herrería 3"
+			x: 4.0d
+			y: 18.0d
+			icon: "minecraft:iron_ingot"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: herramientas de hierro, cizalla, desarmador, tijeras, yunque, caldero, tolva, marco de varillas, catalejo, caja fuerte básica."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"7E74E0CD1DDDF413"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "5E3D8E035F822650"
+					type: "gamestage"
+					stage: "imcraft_herreria_3"
+					title: "Llega a Herrería 3"
+				}
+			]
+		}
+		{
+			id: "681FF62B71B41CE3"
+			title: "Herrería 4"
+			x: 6.0d
+			y: 18.0d
+			icon: "minecraft:iron_ingot"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: armaduras de hierro y cota."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: gabinete, barra de cierre, soplete."
+			]
+			dependencies: [
+				"0872A13165D4708B"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "731B8E528FDFD0AD"
+					type: "gamestage"
+					stage: "imcraft_herreria_4"
+					title: "Llega a Herrería 4"
+				}
+			]
+		}
+		{
+			id: "3F6F1A51182B93E7"
+			title: "Gabinete"
+			x: 6.0d
+			y: 19.0d
+			shape: "circle"
+			description: [
+				"También pide Mecánica 2."
+			]
+			dependencies: [
+				"681FF62B71B41CE3"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "51696245A64A8361"
+					type: "item"
+					item: "imcraftprof:gabinete_mediano"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "662190444373CB8E"
+			title: "Barra de cierre"
+			x: 6.0d
+			y: 20.0d
+			shape: "circle"
+			description: [
+				"Pide Herrería 4."
+			]
+			dependencies: [
+				"681FF62B71B41CE3"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "6F91A669ADBF7DCD"
+					type: "item"
+					item: "imcraftprof:barra_cierre"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "470ED0351863B55B"
+			title: "Soplete"
+			x: 6.0d
+			y: 21.0d
+			shape: "circle"
+			description: [
+				"Pide Herrería 4."
+			]
+			dependencies: [
+				"681FF62B71B41CE3"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "0D58F8BA701D584D"
+					type: "item"
+					item: "imcraftprof:soplete"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "7246693745C8D984"
+			title: "Herrería 5"
+			x: 8.0d
+			y: 18.0d
+			icon: "minecraft:iron_ingot"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: lámina acanalada, esquinero, acero, placa de blindaje."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: caldera de vapor, depósito grande, caja fuerte reforzada."
+			]
+			dependencies: [
+				"681FF62B71B41CE3"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "7211210B3F26010E"
+					type: "gamestage"
+					stage: "imcraft_herreria_5"
+					title: "Llega a Herrería 5"
+				}
+			]
+		}
+		{
+			id: "1C3139EBA9074BE9"
+			title: "Caldera de vapor"
+			x: 8.0d
+			y: 19.0d
+			shape: "circle"
+			description: [
+				"Pide Herrería 5."
+			]
+			dependencies: [
+				"7246693745C8D984"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "0A49F6224356F30A"
+					type: "item"
+					item: "imcraftprof:caldera_vapor"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "35D815EED0990E0F"
+			title: "Depósito grande"
+			x: 8.0d
+			y: 20.0d
+			shape: "circle"
+			description: [
+				"Pide Herrería 5."
+			]
+			dependencies: [
+				"7246693745C8D984"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2CFF6C2DF8FBEEBB"
+					type: "item"
+					item: "imcraftprof:deposito_grande"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "6795C68CD2300CCB"
+			title: "Caja fuerte reforzada"
+			x: 8.0d
+			y: 21.0d
+			shape: "circle"
+			description: [
+				"Pide Herrería 5."
+			]
+			dependencies: [
+				"7246693745C8D984"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "1DA89C302CCF8D14"
+					type: "item"
+					item: "steelhold:reinforced_safe"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "7ED548C4452C113F"
+			title: "Herrería 6"
+			x: 10.0d
+			y: 18.0d
+			icon: "minecraft:iron_ingot"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: diamante, mesa de herrería."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: contenedor grande, titanio, caja fuerte de banco."
+			]
+			dependencies: [
+				"7246693745C8D984"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "07F5D387E3C747EA"
+					type: "gamestage"
+					stage: "imcraft_herreria_6"
+					title: "Llega a Herrería 6"
+				}
+			]
+		}
+		{
+			id: "09FEBFB83D325EDA"
+			title: "Contenedor grande"
+			x: 10.0d
+			y: 19.0d
+			shape: "circle"
+			description: [
+				"También pide Mecánica 4."
+			]
+			dependencies: [
+				"7ED548C4452C113F"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "033DE18CDEC63A7B"
+					type: "item"
+					item: "imcraftprof:contenedor_grande"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "10A9937BF9FBF0D8"
+			title: "Titanio"
+			x: 10.0d
+			y: 20.0d
+			shape: "circle"
+			description: [
+				"Pide Herrería 6."
+			]
+			dependencies: [
+				"7ED548C4452C113F"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "3B11A9366D224DCF"
+					type: "item"
+					item: "mcore:titanium_axe"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "6D1D234C18618F0A"
+			title: "Caja fuerte de banco"
+			x: 10.0d
+			y: 21.0d
+			shape: "circle"
+			description: [
+				"Pide Herrería 6."
+			]
+			dependencies: [
+				"7ED548C4452C113F"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "261DE57C0CDC1E3A"
+					type: "item"
+					item: "steelhold:bank_safe"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "1C87D96E78CB401C"
+			title: "Herrería 7"
+			x: 12.0d
+			y: 18.0d
+			icon: "minecraft:iron_ingot"
+			shape: "gear"
+			size: 1.25d
+			description: [
+				""
+				"Ahora sí se puede: netherita, caja fuerte bóveda, juggernaut."
+				""
+				"Del 7 en adelante ya no se trata de poder, sino de hacerlo bien: menos fallas y mejor calidad. La primera habilidad que llega aquí te da el título de Maestro."
+			]
+			dependencies: [
+				"7ED548C4452C113F"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2CFCE60ED4372D5D"
+					type: "gamestage"
+					stage: "imcraft_herreria_7"
+					title: "Llega a Herrería 7"
+				}
+			]
+		}
+		{
+			id: "284CDE73A6AD3BE9"
+			title: "Netherita"
+			x: 12.0d
+			y: 19.0d
+			shape: "circle"
+			description: [
+				"Pide Herrería 7."
+			]
+			dependencies: [
+				"1C87D96E78CB401C"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "1ABBBB49F04478B0"
+					type: "item"
+					item: "minecraft:netherite_ingot"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "0A4DEC7BBB0A63C6"
+			title: "Caja fuerte bóveda"
+			x: 12.0d
+			y: 20.0d
+			shape: "circle"
+			description: [
+				"Pide Herrería 7."
+			]
+			dependencies: [
+				"1C87D96E78CB401C"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "4D143C7482B400CC"
+					type: "item"
+					item: "steelhold:vault_safe"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "65D41DB07F0E606D"
+			title: "Juggernaut"
+			x: 12.0d
+			y: 21.0d
+			shape: "circle"
+			description: [
+				"También pide Costura 5."
+			]
+			dependencies: [
+				"1C87D96E78CB401C"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2575051038C74BC1"
+					type: "item"
+					item: "marbledsarsenal:black_juggernaut_armor_boots"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "066825BA5E2FFD86"
+			title: "Mecánica 1"
+			x: 0.0d
+			y: 22.5d
+			icon: "imcraftprof:taller_mecanico"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: juntas, refacciones, resortes, generador de pedal, llave, martillo, gato."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: trampa para ratas."
+			]
+			tasks: [
+				{
+					id: "4CDF82FCB1000E05"
+					type: "gamestage"
+					stage: "imcraft_mecanica_1"
+					title: "Llega a Mecánica 1"
+				}
+			]
+		}
+		{
+			id: "1B1487696C58AA27"
+			title: "Trampa para ratas"
+			x: 0.0d
+			y: 23.5d
+			shape: "circle"
+			description: [
+				"Pide Mecánica 1."
+			]
+			dependencies: [
+				"066825BA5E2FFD86"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "5065C7B930B73E1C"
+					type: "item"
+					item: "imcraftprof:trampa_ratas"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "2DB3D432EEB4DFB5"
+			title: "Mecánica 2"
+			x: 2.0d
+			y: 22.5d
+			icon: "imcraftprof:taller_mecanico"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: llave, martillo, bidón, rieles y vagoneta."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: desarmar autos, toma del almacén, tubo de vidrio."
+			]
+			dependencies: [
+				"066825BA5E2FFD86"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "4388B1C8117234A2"
+					type: "gamestage"
+					stage: "imcraft_mecanica_2"
+					title: "Llega a Mecánica 2"
+				}
+			]
+		}
+		{
+			id: "6A14D147F69D3D95"
+			title: "Desarmar autos"
+			x: 2.0d
+			y: 23.5d
+			icon: "imcraftprof:desarmador"
+			shape: "circle"
+			description: [
+				"No es fabricar: se hace con la herramienta en la mano."
+				"Pide Mecánica 2."
+			]
+			dependencies: [
+				"2DB3D432EEB4DFB5"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "7748518E3B347A5E"
+					type: "checkmark"
+					title: "Ya lo hice"
+				}
+			]
+		}
+		{
+			id: "78636506E7AF8F57"
+			title: "Toma del almacén"
+			x: 2.0d
+			y: 24.5d
+			shape: "circle"
+			description: [
+				"Pide Mecánica 2."
+			]
+			dependencies: [
+				"2DB3D432EEB4DFB5"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "38143B4D6592564A"
+					type: "item"
+					item: "imcraftprof:toma_almacen"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "62D89E08F9FB601D"
+			title: "Tubo de vidrio"
+			x: 2.0d
+			y: 25.5d
+			shape: "circle"
+			description: [
+				"Pide Mecánica 2."
+			]
+			dependencies: [
+				"2DB3D432EEB4DFB5"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2DCD4005E8AB4295"
+					type: "item"
+					item: "imcraftprof:tubo_vidrio"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "30E4467A56743F12"
+			title: "Mecánica 3"
+			x: 4.0d
+			y: 22.5d
+			icon: "imcraftprof:taller_mecanico"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: contador de rodillos, ruedas, rieles con energía, llaves y puertas con llave."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: poner refuerzos de acero al auto, motores chicos, mesa de vehículos, terminal directa, candado de bodega, generador armado (bastidor)."
+			]
+			dependencies: [
+				"2DB3D432EEB4DFB5"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "512B5ABDE8635DB0"
+					type: "gamestage"
+					stage: "imcraft_mecanica_3"
+					title: "Llega a Mecánica 3"
+				}
+			]
+		}
+		{
+			id: "736B016F2A4278AF"
+			title: "Poner refuerzos de acero al auto"
+			x: 4.0d
+			y: 23.5d
+			icon: "imcraftprof:soplete"
+			shape: "circle"
+			description: [
+				"No es fabricar: se hace con la herramienta en la mano."
+				"Pide Mecánica 3."
+			]
+			dependencies: [
+				"30E4467A56743F12"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "33F68E5615B35275"
+					type: "checkmark"
+					title: "Ya lo hice"
+				}
+			]
+		}
+		{
+			id: "0E3AF4C7FB1DD3F3"
+			title: "Motores chicos"
+			x: 4.0d
+			y: 24.5d
+			shape: "circle"
+			description: [
+				"Pide Mecánica 3."
+			]
+			dependencies: [
+				"30E4467A56743F12"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "14954983643B08DE"
+					type: "item"
+					item: "vehicle_restored:iron_small_engine"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "4467BF83E0722AAE"
+			title: "Mesa de vehículos"
+			x: 4.0d
+			y: 25.5d
+			shape: "circle"
+			description: [
+				"Pide Mecánica 3."
+			]
+			dependencies: [
+				"30E4467A56743F12"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "181D1E2B850EB0A6"
+					type: "item"
+					item: "vehicle_restored:workstation"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "4356A8EE7C0B1920"
+			title: "Terminal directa"
+			x: 4.0d
+			y: 26.5d
+			shape: "circle"
+			description: [
+				"Pide Mecánica 3."
+			]
+			dependencies: [
+				"30E4467A56743F12"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "1F68A1144C75C0C5"
+					type: "item"
+					item: "imcraftprof:terminal_directa"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "0769957CB5D39682"
+			title: "Candado de bodega"
+			x: 4.0d
+			y: 27.5d
+			shape: "circle"
+			description: [
+				"Pide Mecánica 3."
+			]
+			dependencies: [
+				"30E4467A56743F12"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "69131110E644C348"
+					type: "item"
+					item: "imcraftprof:candado_almacen"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "632A28F7FCEDCEA2"
+			title: "Generador armado (bastidor)"
+			x: 4.0d
+			y: 28.5d
+			shape: "circle"
+			description: [
+				"Pide Mecánica 3."
+			]
+			dependencies: [
+				"30E4467A56743F12"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "31B5EE1015A42EA3"
+					type: "item"
+					item: "imcraftprof:generador"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "622C9C8A6240B0FB"
+			title: "Mecánica 4"
+			x: 6.0d
+			y: 22.5d
+			icon: "imcraftprof:taller_mecanico"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: motores de autos, radiador, filtro de aire, motor diésel, bomba y tuberías."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: motores grandes, terminal de red, turbina de río, motor diésel."
+			]
+			dependencies: [
+				"30E4467A56743F12"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "62DD1375C5B756C7"
+					type: "gamestage"
+					stage: "imcraft_mecanica_4"
+					title: "Llega a Mecánica 4"
+				}
+			]
+		}
+		{
+			id: "5DC1370BCB1C0B3D"
+			title: "Motores grandes"
+			x: 6.0d
+			y: 23.5d
+			shape: "circle"
+			description: [
+				"Pide Mecánica 4."
+			]
+			dependencies: [
+				"622C9C8A6240B0FB"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "426E4CCC7BE457A4"
+					type: "item"
+					item: "vehicle_restored:iron_large_engine"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "78DAF9E2E0FBE2F7"
+			title: "Terminal de red"
+			x: 6.0d
+			y: 24.5d
+			shape: "circle"
+			description: [
+				"Pide Mecánica 4."
+			]
+			dependencies: [
+				"622C9C8A6240B0FB"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "103A68B51CEF3D24"
+					type: "item"
+					item: "imcraftprof:terminal_red"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "0C9C9F4BA3C002AC"
+			title: "Turbina de río"
+			x: 6.0d
+			y: 25.5d
+			shape: "circle"
+			description: [
+				"Pide Mecánica 4."
+			]
+			dependencies: [
+				"622C9C8A6240B0FB"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "078B32C2FEB444EF"
+					type: "item"
+					item: "imcraftprof:turbina_rio"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "204E85DE415D6D0D"
+			title: "Motor diésel"
+			x: 6.0d
+			y: 26.5d
+			shape: "circle"
+			description: [
+				"Pide Mecánica 4."
+			]
+			dependencies: [
+				"622C9C8A6240B0FB"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "221AEF1C55EE238F"
+					type: "item"
+					item: "imcraftprof:motor_diesel"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "2230D2AD8C4386B0"
+			title: "Mecánica 5"
+			x: 8.0d
+			y: 22.5d
+			icon: "imcraftprof:taller_mecanico"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: turbo, prefiltro."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: motores eléctricos, motores de diamante, compresor de aire, succionador, generador de biogás."
+			]
+			dependencies: [
+				"622C9C8A6240B0FB"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "37B76515EA2812E1"
+					type: "gamestage"
+					stage: "imcraft_mecanica_5"
+					title: "Llega a Mecánica 5"
+				}
+			]
+		}
+		{
+			id: "351CF0AA87F53D23"
+			title: "Motores eléctricos"
+			x: 8.0d
+			y: 23.5d
+			shape: "circle"
+			description: [
+				"También pide Electrónica 4."
+			]
+			dependencies: [
+				"2230D2AD8C4386B0"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2B15B92F4F97C64E"
+					type: "item"
+					item: "vehicle_restored:diamond_electric_engine"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "37F1322469899E6F"
+			title: "Motores de diamante"
+			x: 8.0d
+			y: 24.5d
+			shape: "circle"
+			description: [
+				"Pide Mecánica 5."
+			]
+			dependencies: [
+				"2230D2AD8C4386B0"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "697D0E14E25BB476"
+					type: "item"
+					item: "vehicle_restored:diamond_electric_engine"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "07623BD825957DE5"
+			title: "Compresor de aire"
+			x: 8.0d
+			y: 25.5d
+			shape: "circle"
+			description: [
+				"También pide Electrónica 2."
+			]
+			dependencies: [
+				"2230D2AD8C4386B0"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "3288704F37624126"
+					type: "item"
+					item: "imcraftprof:compresor_aire"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "5C54334D7281A5BA"
+			title: "Succionador"
+			x: 8.0d
+			y: 26.5d
+			shape: "circle"
+			description: [
+				"También pide Electrónica 3."
+			]
+			dependencies: [
+				"2230D2AD8C4386B0"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "1068842050143F16"
+					type: "item"
+					item: "imcraftprof:succionador"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "7124FE4581034F52"
+			title: "Generador de biogás"
+			x: 8.0d
+			y: 27.5d
+			shape: "circle"
+			description: [
+				"Pide Mecánica 5."
+			]
+			dependencies: [
+				"2230D2AD8C4386B0"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "0674504625C8BACB"
+					type: "item"
+					item: "imcraftprof:generador_biogas"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "7CDBCC513C902A3C"
+			title: "Mecánica 6"
+			x: 10.0d
+			y: 22.5d
+			icon: "imcraftprof:taller_mecanico"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: freno de tormenta, volante de inercia, aspas de fibra, agitador del reactor."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: motores de netherita, taller avanzado, surtidor y tambo industrial, prensa compactadora."
+			]
+			dependencies: [
+				"2230D2AD8C4386B0"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "6C9A79E5B4A2B0E9"
+					type: "gamestage"
+					stage: "imcraft_mecanica_6"
+					title: "Llega a Mecánica 6"
+				}
+			]
+		}
+		{
+			id: "46BF0A4B685246D5"
+			title: "Motores de netherita"
+			x: 10.0d
+			y: 23.5d
+			shape: "circle"
+			description: [
+				"Pide Mecánica 6."
+			]
+			dependencies: [
+				"7CDBCC513C902A3C"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2FAB272FBDC3E710"
+					type: "item"
+					item: "vehicle_restored:netherite_electric_engine"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "7D934054F72B3622"
+			title: "Taller avanzado, surtidor y tambo industrial"
+			x: 10.0d
+			y: 24.5d
+			shape: "circle"
+			description: [
+				"Pide Mecánica 6."
+			]
+			dependencies: [
+				"7CDBCC513C902A3C"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "78AE773B72ADF932"
+					type: "item"
+					item: "vehicle_restored:advanced_workshop"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "5CAB352C834FE119"
+			title: "Prensa compactadora"
+			x: 10.0d
+			y: 25.5d
+			shape: "circle"
+			description: [
+				"Pide Mecánica 6."
+			]
+			dependencies: [
+				"7CDBCC513C902A3C"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "50C276B5541ADBA3"
+					type: "item"
+					item: "imcraftprof:prensa_compactadora"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "264B09F3A8BF2913"
+			title: "Mecánica 7"
+			x: 12.0d
+			y: 22.5d
+			icon: "imcraftprof:taller_mecanico"
+			shape: "gear"
+			size: 1.25d
+			description: [
+				""
+				"Ahora sí se puede: bóveda industrial."
+				""
+				"Del 7 en adelante ya no se trata de poder, sino de hacerlo bien: menos fallas y mejor calidad. La primera habilidad que llega aquí te da el título de Maestro."
+			]
+			dependencies: [
+				"7CDBCC513C902A3C"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "389E47E3BCE42D6C"
+					type: "gamestage"
+					stage: "imcraft_mecanica_7"
+					title: "Llega a Mecánica 7"
+				}
+			]
+		}
+		{
+			id: "28C44FDEA6DB2D9D"
+			title: "Bóveda industrial"
+			x: 12.0d
+			y: 23.5d
+			shape: "circle"
+			description: [
+				"También pide Herrería 6, Electrónica 4."
+			]
+			dependencies: [
+				"264B09F3A8BF2913"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "442DD25F18205F57"
+					type: "item"
+					item: "imcraftprof:boveda_industrial"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "6599417AB9CA0DC0"
+			title: "Mecánica 8"
+			x: 14.0d
+			y: 22.5d
+			icon: "imcraftprof:taller_mecanico"
+			shape: "rsquare"
+			description: [
+				"Sigue practicando: lo que ya sabes sale mejor y más seguido."
+			]
+			dependencies: [
+				"264B09F3A8BF2913"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "3A5D445ED9FFDADA"
+					type: "gamestage"
+					stage: "imcraft_mecanica_8"
+					title: "Llega a Mecánica 8"
+				}
+			]
+		}
+		{
+			id: "36C06DC340B44410"
+			title: "Mecánica 9"
+			x: 16.0d
+			y: 22.5d
+			icon: "imcraftprof:taller_mecanico"
+			shape: "rsquare"
+			description: [
+				"Sigue practicando: lo que ya sabes sale mejor y más seguido."
+			]
+			dependencies: [
+				"6599417AB9CA0DC0"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "589927CCA7C7B58D"
+					type: "gamestage"
+					stage: "imcraft_mecanica_9"
+					title: "Llega a Mecánica 9"
+				}
+			]
+		}
+		{
+			id: "35CD6EA2882CAC8D"
+			title: "Mecánica 10"
+			x: 18.0d
+			y: 22.5d
+			icon: "imcraftprof:taller_mecanico"
+			shape: "rsquare"
+			description: [
+				""
+				"Ahora sí se puede: chasis de autos grandes."
+			]
+			dependencies: [
+				"36C06DC340B44410"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2F27C9DAE7AB6037"
+					type: "gamestage"
+					stage: "imcraft_mecanica_10"
+					title: "Llega a Mecánica 10"
+				}
+			]
+		}
+		{
+			id: "7553E3FDAF3A1084"
+			title: "Chasis de autos grandes"
+			x: 18.0d
+			y: 23.5d
+			shape: "circle"
+			description: [
+				"También pide Herrería 10."
+			]
+			dependencies: [
+				"35CD6EA2882CAC8D"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "57930BD90DD35090"
+					type: "item"
+					item: "imcraftprof:chasis_compacto"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "55560ABDB349DCC0"
+			title: "Electrónica 1"
+			x: 0.0d
+			y: 30.0d
+			icon: "minecraft:redstone"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: multímetro, termopar, antorcha de redstone, palanca, botón, gancho, termómetro."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			tasks: [
+				{
+					id: "7A39F6A69A93E85F"
+					type: "gamestage"
+					stage: "imcraft_electronica_1"
+					title: "Llega a Electrónica 1"
+				}
+			]
+		}
+		{
+			id: "22589A83FBC62A3D"
+			title: "Electrónica 2"
+			x: 2.0d
+			y: 30.0d
+			icon: "minecraft:redstone"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: anemómetros, repetidor, comparador, lámpara, brújula, reloj, pinzas de batería, focos."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: manómetro, panel solar."
+			]
+			dependencies: [
+				"55560ABDB349DCC0"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2A54BDCD1F8C28F4"
+					type: "gamestage"
+					stage: "imcraft_electronica_2"
+					title: "Llega a Electrónica 2"
+				}
+			]
+		}
+		{
+			id: "4F41C5FCE818D6FB"
+			title: "Manómetro"
+			x: 2.0d
+			y: 31.0d
+			shape: "circle"
+			description: [
+				"Pide Electrónica 2."
+			]
+			dependencies: [
+				"22589A83FBC62A3D"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "36C597B82C9DA67B"
+					type: "item"
+					item: "imcraftprof:manometro"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "72B100941CC5609C"
+			title: "Panel solar"
+			x: 2.0d
+			y: 32.0d
+			shape: "circle"
+			description: [
+				"Pide Electrónica 2."
+			]
+			dependencies: [
+				"22589A83FBC62A3D"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2964EAACFAB9511D"
+					type: "item"
+					item: "imcraftprof:panel_solar"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "55114AE935F2C932"
+			title: "Electrónica 3"
+			x: 4.0d
+			y: 30.0d
+			icon: "minecraft:redstone"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: regulador, celda solar, pistones, observador, dispensador, aparatos de la casa."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: bobina de cobre, banco de baterías, molino de viento."
+			]
+			dependencies: [
+				"22589A83FBC62A3D"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "366D30D90E0D3D77"
+					type: "gamestage"
+					stage: "imcraft_electronica_3"
+					title: "Llega a Electrónica 3"
+				}
+			]
+		}
+		{
+			id: "6E1F897E74BD6906"
+			title: "Bobina de cobre"
+			x: 4.0d
+			y: 31.0d
+			shape: "circle"
+			description: [
+				"Pide Electrónica 3."
+			]
+			dependencies: [
+				"55114AE935F2C932"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "00DEAC8384CDBB3F"
+					type: "item"
+					item: "imcraftprof:bobina_cobre"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "5C5ED2EB228AFF50"
+			title: "Banco de baterías"
+			x: 4.0d
+			y: 32.0d
+			shape: "circle"
+			description: [
+				"Pide Electrónica 3."
+			]
+			dependencies: [
+				"55114AE935F2C932"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2034693638330AD3"
+					type: "item"
+					item: "imcraftprof:banco_baterias"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "71F4B37A4C12B0C9"
+			title: "Molino de viento"
+			x: 4.0d
+			y: 33.0d
+			shape: "circle"
+			description: [
+				"Pide Electrónica 3."
+			]
+			dependencies: [
+				"55114AE935F2C932"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "35012F8C823E0B84"
+					type: "item"
+					item: "imcraftprof:molino_viento"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "3EFA41FE7576D6E2"
+			title: "Electrónica 4"
+			x: 6.0d
+			y: 30.0d
+			icon: "minecraft:redstone"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: seguidor solar, devanado, ventilador eléctrico, pistón pegajoso, sensores."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: cámara fría, inversor, termorregulador."
+			]
+			dependencies: [
+				"55114AE935F2C932"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "479EEE22FC4EA095"
+					type: "gamestage"
+					stage: "imcraft_electronica_4"
+					title: "Llega a Electrónica 4"
+				}
+			]
+		}
+		{
+			id: "562E008FA6A0C7AB"
+			title: "Cámara fría"
+			x: 6.0d
+			y: 31.0d
+			shape: "circle"
+			description: [
+				"También pide Mecánica 3."
+			]
+			dependencies: [
+				"3EFA41FE7576D6E2"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "25390D024AB6879C"
+					type: "item"
+					item: "imcraftprof:camara_fria"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "351813E17530A7CD"
+			title: "Inversor"
+			x: 6.0d
+			y: 32.0d
+			shape: "circle"
+			description: [
+				"Pide Electrónica 4."
+			]
+			dependencies: [
+				"3EFA41FE7576D6E2"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2C622DAA659DB5CE"
+					type: "item"
+					item: "imcraftprof:inversor"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "2818411528076ECF"
+			title: "Termorregulador"
+			x: 6.0d
+			y: 33.0d
+			shape: "circle"
+			description: [
+				"Pide Electrónica 4."
+			]
+			dependencies: [
+				"3EFA41FE7576D6E2"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "4B0027661618B206"
+					type: "item"
+					item: "toughasnails:thermoregulator"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "3D26A95140C51B1F"
+			title: "Electrónica 5"
+			x: 8.0d
+			y: 30.0d
+			icon: "minecraft:redstone"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: arranque eléctrico."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: congelador, terminal de mano, centralita."
+			]
+			dependencies: [
+				"3EFA41FE7576D6E2"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "6F3467886771B0F8"
+					type: "gamestage"
+					stage: "imcraft_electronica_5"
+					title: "Llega a Electrónica 5"
+				}
+			]
+		}
+		{
+			id: "254FE0C0EFF18C83"
+			title: "Congelador"
+			x: 8.0d
+			y: 31.0d
+			shape: "circle"
+			description: [
+				"También pide Mecánica 4."
+			]
+			dependencies: [
+				"3D26A95140C51B1F"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "407535C1419C6ED7"
+					type: "item"
+					item: "imcraftprof:equipo_congelador"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "07D65E3C9B32E538"
+			title: "Terminal de mano"
+			x: 8.0d
+			y: 32.0d
+			shape: "circle"
+			description: [
+				"También pide Mecánica 3."
+			]
+			dependencies: [
+				"3D26A95140C51B1F"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "26788043502B96EC"
+					type: "item"
+					item: "imcraftprof:terminal_mano"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "04599B57E9F9674E"
+			title: "Centralita"
+			x: 8.0d
+			y: 33.0d
+			shape: "circle"
+			description: [
+				"Pide Electrónica 5."
+			]
+			dependencies: [
+				"3D26A95140C51B1F"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "147D2F30C9A90242"
+					type: "item"
+					item: "imcraftprof:centralita"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "32864AFCF0861E0B"
+			title: "Electrónica 6"
+			x: 10.0d
+			y: 30.0d
+			icon: "minecraft:redstone"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: sensores."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: transferencia automática, prensa de aceite eléctrica."
+			]
+			dependencies: [
+				"3D26A95140C51B1F"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "625FF3CE2A01B504"
+					type: "gamestage"
+					stage: "imcraft_electronica_6"
+					title: "Llega a Electrónica 6"
+				}
+			]
+		}
+		{
+			id: "147D70071F3EB140"
+			title: "Transferencia automática"
+			x: 10.0d
+			y: 31.0d
+			shape: "circle"
+			description: [
+				"Pide Electrónica 6."
+			]
+			dependencies: [
+				"32864AFCF0861E0B"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "4B2788DED14447B3"
+					type: "item"
+					item: "imcraftprof:transferencia_automatica"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "58D9EBD7AF52A4EC"
+			title: "Prensa de aceite eléctrica"
+			x: 10.0d
+			y: 32.0d
+			shape: "circle"
+			description: [
+				"Pide Electrónica 6."
+			]
+			dependencies: [
+				"32864AFCF0861E0B"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "3DE325220BC8421A"
+					type: "item"
+					item: "imcraftprof:prensa_electrica"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "23AECB286A3DAA34"
+			title: "Electrónica 7"
+			x: 12.0d
+			y: 30.0d
+			icon: "minecraft:redstone"
+			shape: "gear"
+			size: 1.25d
+			description: [
+				""
+				"Del 7 en adelante ya no se trata de poder, sino de hacerlo bien: menos fallas y mejor calidad. La primera habilidad que llega aquí te da el título de Maestro."
+			]
+			dependencies: [
+				"32864AFCF0861E0B"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "0FA36F908BF3CE34"
+					type: "gamestage"
+					stage: "imcraft_electronica_7"
+					title: "Llega a Electrónica 7"
+				}
+			]
+		}
+		{
+			id: "4491086DF0F78357"
+			title: "Agricultura 1"
+			x: 0.0d
+			y: 34.5d
+			icon: "minecraft:wheat"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: harina de hueso."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: compostera."
+			]
+			tasks: [
+				{
+					id: "5F0980A8AD8EC9CE"
+					type: "gamestage"
+					stage: "imcraft_agricultura_1"
+					title: "Llega a Agricultura 1"
+				}
+			]
+		}
+		{
+			id: "2365696A8EE084FB"
+			title: "Compostera"
+			x: 0.0d
+			y: 35.5d
+			shape: "circle"
+			description: [
+				"Pide Agricultura 1."
+			]
+			dependencies: [
+				"4491086DF0F78357"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2F4E9A6E208F2E3E"
+					type: "item"
+					item: "imcraftprof:compostera"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "755389616AA07CBF"
+			title: "Agricultura 2"
+			x: 2.0d
+			y: 34.5d
+			icon: "minecraft:wheat"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: abono, tintes."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"4491086DF0F78357"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "05E6E40DCD6368F8"
+					type: "gamestage"
+					stage: "imcraft_agricultura_2"
+					title: "Llega a Agricultura 2"
+				}
+			]
+		}
+		{
+			id: "6A5C1A150BB0B68E"
+			title: "Agricultura 3"
+			x: 4.0d
+			y: 34.5d
+			icon: "minecraft:wheat"
+			shape: "rsquare"
+			description: [
+				""
+				"Ahora sí se puede: molino."
+			]
+			dependencies: [
+				"755389616AA07CBF"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "5C0CD8406F9A7893"
+					type: "gamestage"
+					stage: "imcraft_agricultura_3"
+					title: "Llega a Agricultura 3"
+				}
+			]
+		}
+		{
+			id: "05ECF5FCB1217FE2"
+			title: "Molino"
+			x: 4.0d
+			y: 35.5d
+			shape: "circle"
+			description: [
+				"Pide Agricultura 3."
+			]
+			dependencies: [
+				"6A5C1A150BB0B68E"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "79B58972D854F795"
+					type: "item"
+					item: "imcraftprof:molino"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "0BEAE5F8A432138F"
+			title: "Agricultura 4"
+			x: 6.0d
+			y: 34.5d
+			icon: "minecraft:wheat"
+			shape: "rsquare"
+			description: [
+				""
+				"Ahora sí se puede: biodigestor."
+			]
+			dependencies: [
+				"6A5C1A150BB0B68E"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "7B44A7224453D47F"
+					type: "gamestage"
+					stage: "imcraft_agricultura_4"
+					title: "Llega a Agricultura 4"
+				}
+			]
+		}
+		{
+			id: "1D097A19E4962BB7"
+			title: "Biodigestor"
+			x: 6.0d
+			y: 35.5d
+			shape: "circle"
+			description: [
+				"Pide Agricultura 4."
+			]
+			dependencies: [
+				"0BEAE5F8A432138F"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "18E02BBDFB95305A"
+					type: "item"
+					item: "imcraftprof:biodigestor"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "31A26E62756B3600"
+			title: "Tala 1"
+			x: 0.0d
+			y: 37.0d
+			icon: "minecraft:oak_log"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: carbón vegetal."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			tasks: [
+				{
+					id: "445E4C0162254D09"
+					type: "gamestage"
+					stage: "imcraft_tala_1"
+					title: "Llega a Tala 1"
+				}
+			]
+		}
+		{
+			id: "774479961D1EBADE"
+			title: "Tala 2"
+			x: 2.0d
+			y: 37.0d
+			icon: "minecraft:oak_log"
+			shape: "rsquare"
+			description: [
+				""
+				"Ahora sí se puede: carbonera."
+			]
+			dependencies: [
+				"31A26E62756B3600"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "32B504B44DAB6771"
+					type: "gamestage"
+					stage: "imcraft_tala_2"
+					title: "Llega a Tala 2"
+				}
+			]
+		}
+		{
+			id: "765D2A16385D2A8A"
+			title: "Carbonera"
+			x: 2.0d
+			y: 38.0d
+			shape: "circle"
+			description: [
+				"Pide Tala 2."
+			]
+			dependencies: [
+				"774479961D1EBADE"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "4B3CB1E25E09C6F9"
+					type: "item"
+					item: "imcraftprof:carbonera"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "09008BF8BE156264"
+			title: "Pesca 1"
+			x: 0.0d
+			y: 39.5d
+			icon: "minecraft:fishing_rod"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: caña."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			tasks: [
+				{
+					id: "400DE3256F02633A"
+					type: "gamestage"
+					stage: "imcraft_pesca_1"
+					title: "Llega a Pesca 1"
+				}
+			]
+		}
+		{
+			id: "24685B705D3DDB56"
+			title: "Pesca 2"
+			x: 2.0d
+			y: 39.5d
+			icon: "minecraft:fishing_rod"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: trampas y redes."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"09008BF8BE156264"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "211AA194DD415347"
+					type: "gamestage"
+					stage: "imcraft_pesca_2"
+					title: "Llega a Pesca 2"
+				}
+			]
+		}
+		{
+			id: "7D6F2805BFAB6514"
+			title: "Puntería 1"
+			x: 0.0d
+			y: 41.0d
+			icon: "minecraft:bow"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: arco y flechas."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			tasks: [
+				{
+					id: "43DEA45C1F1E441E"
+					type: "gamestage"
+					stage: "imcraft_punteria_1"
+					title: "Llega a Puntería 1"
+				}
+			]
+		}
+		{
+			id: "7B4E96A3A2697EEE"
+			title: "Puntería 2"
+			x: 2.0d
+			y: 41.0d
+			icon: "minecraft:bow"
+			shape: "rsquare"
+			description: [
+				"Sigue practicando: lo que ya sabes sale mejor y más seguido."
+			]
+			dependencies: [
+				"7D6F2805BFAB6514"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "18B5EBCB6D128A04"
+					type: "gamestage"
+					stage: "imcraft_punteria_2"
+					title: "Llega a Puntería 2"
+				}
+			]
+		}
+		{
+			id: "0C9CB339BBE09143"
+			title: "Puntería 3"
+			x: 4.0d
+			y: 41.0d
+			icon: "minecraft:bow"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: flechas especiales."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: ballesta."
+			]
+			dependencies: [
+				"7B4E96A3A2697EEE"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "02CB10C16E515A7D"
+					type: "gamestage"
+					stage: "imcraft_punteria_3"
+					title: "Llega a Puntería 3"
+				}
+			]
+		}
+		{
+			id: "60229F2C30CDE896"
+			title: "Ballesta"
+			x: 4.0d
+			y: 42.0d
+			shape: "circle"
+			description: [
+				"Pide Puntería 3."
+			]
+			dependencies: [
+				"0C9CB339BBE09143"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "5D6A853AA4937F46"
+					type: "item"
+					item: "minecraft:crossbow"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "296FBD4B15F80ABA"
+			title: "Puntería 4"
+			x: 6.0d
+			y: 41.0d
+			icon: "minecraft:bow"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: munición y accesorios de armas."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: munición, cajas de munición y accesorios."
+			]
+			dependencies: [
+				"0C9CB339BBE09143"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "6AED7ED6CF6B29CF"
+					type: "gamestage"
+					stage: "imcraft_punteria_4"
+					title: "Llega a Puntería 4"
+				}
+			]
+		}
+		{
+			id: "7E7115475FF0B121"
+			title: "Munición, cajas de munición y accesorios"
+			x: 6.0d
+			y: 42.0d
+			shape: "circle"
+			description: [
+				"Pide Puntería 4."
+			]
+			dependencies: [
+				"296FBD4B15F80ABA"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "0EC8B1185A0C5DE5"
+					type: "item"
+					item: "tacz:ammo"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "267CDB962F995AC1"
+			title: "Puntería 5"
+			x: 8.0d
+			y: 41.0d
+			icon: "minecraft:bow"
+			shape: "rsquare"
+			description: [
+				""
+				"Ahora sí se puede: pistolas y escopetas, mesa de armero, mesa de armas a."
+			]
+			dependencies: [
+				"296FBD4B15F80ABA"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2CF477BA66994C3C"
+					type: "gamestage"
+					stage: "imcraft_punteria_5"
+					title: "Llega a Puntería 5"
+				}
+			]
+		}
+		{
+			id: "5C6FE97F0379AF00"
+			title: "Pistolas y escopetas"
+			x: 8.0d
+			y: 42.0d
+			icon: "tacz:gun_smith_table"
+			shape: "circle"
+			description: [
+				"Se arma en la mesa de armero."
+				"Pide Puntería 5."
+			]
+			dependencies: [
+				"267CDB962F995AC1"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "30195F82EF5A8600"
+					type: "checkmark"
+					title: "Ya la armé"
+				}
+			]
+		}
+		{
+			id: "281997D24CF73D93"
+			title: "Mesa de armero"
+			x: 8.0d
+			y: 43.0d
+			shape: "circle"
+			description: [
+				"También pide Herrería 4."
+			]
+			dependencies: [
+				"267CDB962F995AC1"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2E5F9F28322A4800"
+					type: "item"
+					item: "tacz:gun_smith_table"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "468CF1AA42567BA9"
+			title: "Mesa de armas A"
+			x: 8.0d
+			y: 44.0d
+			shape: "circle"
+			description: [
+				"Pide Puntería 5."
+			]
+			dependencies: [
+				"267CDB962F995AC1"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "0E22E1183F3F50E0"
+					type: "item"
+					item: "tacz:workbench_a"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "7AF8BF79400E3DCE"
+			title: "Puntería 6"
+			x: 10.0d
+			y: 41.0d
+			icon: "minecraft:bow"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: armas de fuego."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Ahora sí se puede: subfusiles, rifles y ametralladoras, mesa de armas b."
+			]
+			dependencies: [
+				"267CDB962F995AC1"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "043ED4792FD6266B"
+					type: "gamestage"
+					stage: "imcraft_punteria_6"
+					title: "Llega a Puntería 6"
+				}
+			]
+		}
+		{
+			id: "63BDC0EFCF151733"
+			title: "Subfusiles, rifles y ametralladoras"
+			x: 10.0d
+			y: 42.0d
+			icon: "tacz:gun_smith_table"
+			shape: "circle"
+			description: [
+				"Se arma en la mesa de armero."
+				"Pide Puntería 6."
+			]
+			dependencies: [
+				"7AF8BF79400E3DCE"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "6CD76EE539DE8F0C"
+					type: "checkmark"
+					title: "Ya la armé"
+				}
+			]
+		}
+		{
+			id: "724BC1F35C1AE83C"
+			title: "Mesa de armas B"
+			x: 10.0d
+			y: 43.0d
+			shape: "circle"
+			description: [
+				"Pide Puntería 6."
+			]
+			dependencies: [
+				"7AF8BF79400E3DCE"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2057D3E7357AF160"
+					type: "item"
+					item: "tacz:workbench_b"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "7A92CA3D57D385A8"
+			title: "Puntería 7"
+			x: 12.0d
+			y: 41.0d
+			icon: "minecraft:bow"
+			shape: "gear"
+			size: 1.25d
+			description: [
+				""
+				"Ahora sí se puede: tiradores, francotiradores y lanzacohetes, mesa de armas c."
+				""
+				"Del 7 en adelante ya no se trata de poder, sino de hacerlo bien: menos fallas y mejor calidad. La primera habilidad que llega aquí te da el título de Maestro."
+			]
+			dependencies: [
+				"7AF8BF79400E3DCE"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "3CE5BCD43BDBDF39"
+					type: "gamestage"
+					stage: "imcraft_punteria_7"
+					title: "Llega a Puntería 7"
+				}
+			]
+		}
+		{
+			id: "0C0A8E5F52EBA723"
+			title: "Tiradores, francotiradores y lanzacohetes"
+			x: 12.0d
+			y: 42.0d
+			icon: "tacz:gun_smith_table"
+			shape: "circle"
+			description: [
+				"Se arma en la mesa de armero."
+				"Pide Puntería 7."
+			]
+			dependencies: [
+				"7A92CA3D57D385A8"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "745D476DC2522794"
+					type: "checkmark"
+					title: "Ya la armé"
+				}
+			]
+		}
+		{
+			id: "14ED52ECA740BFCE"
+			title: "Mesa de armas C"
+			x: 12.0d
+			y: 43.0d
+			shape: "circle"
+			description: [
+				"Pide Puntería 7."
+			]
+			dependencies: [
+				"7A92CA3D57D385A8"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "0451F9DA161A7C51"
+					type: "item"
+					item: "tacz:workbench_c"
+					consume_items: false
+					title: "Tenlo"
+				}
+			]
+		}
+		{
+			id: "217A450DFA3C6AE9"
+			title: "Minería 1"
+			x: 0.0d
+			y: 45.5d
+			icon: "minecraft:iron_pickaxe"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: cobre."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			tasks: [
+				{
+					id: "0F3D851DD4B03C49"
+					type: "gamestage"
+					stage: "imcraft_mineria_1"
+					title: "Llega a Minería 1"
+				}
+			]
+		}
+		{
+			id: "5246B2B4B38876D2"
+			title: "Minería 2"
+			x: 2.0d
+			y: 45.5d
+			icon: "minecraft:iron_pickaxe"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: hierro y cuarzo."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"217A450DFA3C6AE9"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "5A6FFFA5492B5DF7"
+					type: "gamestage"
+					stage: "imcraft_mineria_2"
+					title: "Llega a Minería 2"
+				}
+			]
+		}
+		{
+			id: "293ACCB46436D67B"
+			title: "Minería 3"
+			x: 4.0d
+			y: 45.5d
+			icon: "minecraft:iron_pickaxe"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: oro, redstone y lapislázuli."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"5246B2B4B38876D2"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "5D8E4BFD2F9D8022"
+					type: "gamestage"
+					stage: "imcraft_mineria_3"
+					title: "Llega a Minería 3"
+				}
+			]
+		}
+		{
+			id: "44111432C83A1ABE"
+			title: "Minería 4"
+			x: 6.0d
+			y: 45.5d
+			icon: "minecraft:iron_pickaxe"
+			shape: "rsquare"
+			description: [
+				"Sigue practicando: lo que ya sabes sale mejor y más seguido."
+			]
+			dependencies: [
+				"293ACCB46436D67B"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "35300110EBDFD650"
+					type: "gamestage"
+					stage: "imcraft_mineria_4"
+					title: "Llega a Minería 4"
+				}
+			]
+		}
+		{
+			id: "4A194C6A240F2D26"
+			title: "Minería 5"
+			x: 8.0d
+			y: 45.5d
+			icon: "minecraft:iron_pickaxe"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: diamante y esmeralda."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"44111432C83A1ABE"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "0FF0CE9FE193D3BD"
+					type: "gamestage"
+					stage: "imcraft_mineria_5"
+					title: "Llega a Minería 5"
+				}
+			]
+		}
+		{
+			id: "2652B11661123170"
+			title: "Minería 6"
+			x: 10.0d
+			y: 45.5d
+			icon: "minecraft:iron_pickaxe"
+			shape: "rsquare"
+			description: [
+				"Sigue practicando: lo que ya sabes sale mejor y más seguido."
+			]
+			dependencies: [
+				"4A194C6A240F2D26"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "39D976EBAE28CC39"
+					type: "gamestage"
+					stage: "imcraft_mineria_6"
+					title: "Llega a Minería 6"
+				}
+			]
+		}
+		{
+			id: "68C0AE4F420F6A5B"
+			title: "Minería 7"
+			x: 12.0d
+			y: 45.5d
+			icon: "minecraft:iron_pickaxe"
+			shape: "gear"
+			size: 1.25d
+			description: [
+				"Ya puedes intentar: netherita."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+				""
+				"Del 7 en adelante ya no se trata de poder, sino de hacerlo bien: menos fallas y mejor calidad. La primera habilidad que llega aquí te da el título de Maestro."
+			]
+			dependencies: [
+				"2652B11661123170"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "2BCAF85036AC7333"
+					type: "gamestage"
+					stage: "imcraft_mineria_7"
+					title: "Llega a Minería 7"
+				}
+			]
+		}
+		{
+			id: "6FA2FE27838CA447"
+			title: "Combate 1"
+			x: 0.0d
+			y: 47.0d
+			icon: "minecraft:iron_sword"
+			shape: "rsquare"
+			description: [
+				"Sigue practicando: lo que ya sabes sale mejor y más seguido."
+			]
+			tasks: [
+				{
+					id: "1627031A6E4F506F"
+					type: "gamestage"
+					stage: "imcraft_combate_1"
+					title: "Llega a Combate 1"
+				}
+			]
+		}
+		{
+			id: "6202BE9495BEC141"
+			title: "Combate 2"
+			x: 2.0d
+			y: 47.0d
+			icon: "minecraft:iron_sword"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: armas de hierro."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"6FA2FE27838CA447"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "317824D12AE8A6AD"
+					type: "gamestage"
+					stage: "imcraft_combate_2"
+					title: "Llega a Combate 2"
+				}
+			]
+		}
+		{
+			id: "55195435FEF5949B"
+			title: "Combate 3"
+			x: 4.0d
+			y: 47.0d
+			icon: "minecraft:iron_sword"
+			shape: "rsquare"
+			description: [
+				"Sigue practicando: lo que ya sabes sale mejor y más seguido."
+			]
+			dependencies: [
+				"6202BE9495BEC141"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "62C206435E358127"
+					type: "gamestage"
+					stage: "imcraft_combate_3"
+					title: "Llega a Combate 3"
+				}
+			]
+		}
+		{
+			id: "4201B57977C8C54C"
+			title: "Combate 4"
+			x: 6.0d
+			y: 47.0d
+			icon: "minecraft:iron_sword"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: armas de diamante."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"55195435FEF5949B"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "18627A41DC8F3272"
+					type: "gamestage"
+					stage: "imcraft_combate_4"
+					title: "Llega a Combate 4"
+				}
+			]
+		}
+		{
+			id: "7AC577FDF95D8415"
+			title: "Combate 5"
+			x: 8.0d
+			y: 47.0d
+			icon: "minecraft:iron_sword"
+			shape: "rsquare"
+			description: [
+				"Sigue practicando: lo que ya sabes sale mejor y más seguido."
+			]
+			dependencies: [
+				"4201B57977C8C54C"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "4295805CDC571043"
+					type: "gamestage"
+					stage: "imcraft_combate_5"
+					title: "Llega a Combate 5"
+				}
+			]
+		}
+		{
+			id: "5EC8FE11F6C57A95"
+			title: "Combate 6"
+			x: 10.0d
+			y: 47.0d
+			icon: "minecraft:iron_sword"
+			shape: "rsquare"
+			description: [
+				"Ya puedes intentar: armas de netherita."
+				"Al principio sale mal seguido y pierdes material; con práctica, revistas o libritos sale mejor."
+			]
+			dependencies: [
+				"7AC577FDF95D8415"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "343A607993B00B1F"
+					type: "gamestage"
+					stage: "imcraft_combate_6"
+					title: "Llega a Combate 6"
+				}
+			]
+		}
+		{
+			id: "5FAC26461EDD0B5C"
+			title: "Combate 7"
+			x: 12.0d
+			y: 47.0d
+			icon: "minecraft:iron_sword"
+			shape: "gear"
+			size: 1.25d
+			description: [
+				""
+				"Del 7 en adelante ya no se trata de poder, sino de hacerlo bien: menos fallas y mejor calidad. La primera habilidad que llega aquí te da el título de Maestro."
+			]
+			dependencies: [
+				"5EC8FE11F6C57A95"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "7AFC0EDC0923536A"
+					type: "gamestage"
+					stage: "imcraft_combate_7"
+					title: "Llega a Combate 7"
+				}
+			]
+		}
+	]
+	quest_links: [ ]
+}

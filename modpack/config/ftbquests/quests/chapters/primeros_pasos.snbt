@@ -1,0 +1,290 @@
+{
+	id: "514E6A44542124F3"
+	group: ""
+	order_index: 0
+	filename: "primeros_pasos"
+	title: "Primeros pasos"
+	icon: "minecraft:compass"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	subtitle: [
+		"Lo que hay que saber para no morir el primer día."
+	]
+	quests: [
+		{
+			id: "7D2AC04AE313F296"
+			title: "Otro día más"
+			x: 0.0d
+			y: 0.0d
+			icon: "minecraft:compass"
+			shape: "gear"
+			size: 1.5d
+			description: [
+				"Abre «Mi personaje» con la K: ahí están tu profesión, tus habilidades y tus rasgos."
+				"Cada profesión empieza sabiendo algo de su oficio. Lo demás se aprende haciendo."
+			]
+			tasks: [
+				{
+					id: "354DC66F4BC8F05B"
+					type: "checkmark"
+					title: "Ya lo vi"
+				}
+			]
+			rewards: [
+				{
+					id: "13A396EC1B1AEF89"
+					type: "item"
+					item: "firstaid:bandage"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "29BFCE1F0043B49E"
+			title: "Agua que no enferme"
+			x: 2.0d
+			y: -1.5d
+			description: [
+				"El agua de río o de charco enferma. Hiérvela o purifícala antes de tomarla."
+				"Con la N bebes de lo que traigas."
+			]
+			dependencies: [
+				"7D2AC04AE313F296"
+			]
+			tasks: [
+				{
+					id: "221D5C2BF302845D"
+					type: "item"
+					item: "toughasnails:purified_water_bottle"
+					consume_items: false
+					title: "Consigue agua purificada"
+				}
+			]
+			rewards: [
+				{
+					id: "14B552B464B5B1EA"
+					type: "item"
+					item: "imcraftprof:trapo"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "279C2FBE7D959A7C"
+			title: "Lo que se echa a perder"
+			x: 2.0d
+			y: 0.0d
+			icon: "imcraftprof:lata_vacia"
+			description: [
+				"La comida se pudre con el tiempo, más rápido con calor."
+				"Salar, secar, ahumar o enlatar la hace durar. Lo frío también ayuda."
+			]
+			dependencies: [
+				"7D2AC04AE313F296"
+			]
+			tasks: [
+				{
+					id: "52C1E79E1C23FC83"
+					type: "checkmark"
+					title: "Entendido"
+				}
+			]
+			rewards: [
+				{
+					id: "2407DF34B676C247"
+					type: "item"
+					item: "toughasnails:purified_water_bottle"
+				}
+			]
+		}
+		{
+			id: "60708F94CF7667C5"
+			title: "Herido"
+			x: 2.0d
+			y: 1.5d
+			description: [
+				"Las heridas se vendan. Una venda a tiempo evita lo peor."
+				"El doctor sabe más; los demás aprenden poco a poco con Primeros auxilios."
+			]
+			dependencies: [
+				"7D2AC04AE313F296"
+			]
+			tasks: [
+				{
+					id: "76E53F51EB7A9476"
+					type: "item"
+					item: "firstaid:bandage"
+					consume_items: false
+					title: "Ten una venda"
+				}
+			]
+			rewards: [
+				{
+					id: "6972A78E7D1CB4E4"
+					type: "item"
+					item: "firstaid:plaster"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "2ED96BE8634585C0"
+			title: "Una mesa propia"
+			x: 4.0d
+			y: -1.5d
+			description: [
+				"Casi todo se hace en mesas: cada oficio tiene la suya."
+				"Si no sabes, a veces sale mal y pierdes el material. Lo que necesita nivel te avisa arriba de la ventana."
+			]
+			dependencies: [
+				"7D2AC04AE313F296"
+			]
+			tasks: [
+				{
+					id: "653A1CC1A37CF442"
+					type: "item"
+					item: "imcraftprof:mesa_trabajo"
+					consume_items: false
+					title: "Ten una mesa de trabajo"
+				}
+			]
+			rewards: [
+				{
+					id: "6A5E8C1B87BE84E4"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+		}
+		{
+			id: "5940C53B779A6B24"
+			title: "Lo que cargas"
+			x: 4.0d
+			y: 1.5d
+			icon: "imcraftprof:mochila_lona"
+			description: [
+				"Todo pesa. Pasado tu límite vas más lento y te cansas."
+				"Una mochila puesta carga mejor; en la mano pesa un poco menos que en el inventario, pero no te ahorra lo de sus mejoras."
+				"Con la B abres la mochila que traes puesta."
+			]
+			dependencies: [
+				"7D2AC04AE313F296"
+			]
+			tasks: [
+				{
+					id: "4193C33459BE7E73"
+					type: "checkmark"
+					title: "Entendido"
+				}
+			]
+			rewards: [
+				{
+					id: "68E088EB5EAD7A8F"
+					type: "item"
+					item: "imcraftprof:trapo"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "256E532776BE7C52"
+			title: "Aprender sin romper"
+			x: 4.0d
+			y: 0.0d
+			icon: "minecraft:book"
+			description: [
+				"Revistas, libritos y casetes enseñan: leerlos baja las fallas de su tema."
+				"Fabricar también enseña, aunque salga mal."
+			]
+			dependencies: [
+				"2ED96BE8634585C0"
+			]
+			tasks: [
+				{
+					id: "3B9F4CA739367171"
+					type: "checkmark"
+					title: "Entendido"
+				}
+			]
+			rewards: [
+				{
+					id: "78B3F6077F958BC5"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+		}
+		{
+			id: "073C96D2CD50FA66"
+			title: "Con esmero"
+			x: 6.0d
+			y: -1.5d
+			icon: "minecraft:experience_bottle"
+			description: [
+				"Mayúsculas + clic en el resultado de una mesa: gastas niveles de experiencia y te sale bien, y mejor."
+				"Lo difícil cuesta más niveles. Si no te alcanzan, se hace normal."
+			]
+			dependencies: [
+				"2ED96BE8634585C0"
+			]
+			tasks: [
+				{
+					id: "0DCE763F10954CFC"
+					type: "checkmark"
+					title: "Entendido"
+				}
+			]
+			rewards: [
+				{
+					id: "5CA8F6F7BFA69DF6"
+					type: "xp_levels"
+					xp_levels: 2
+				}
+			]
+		}
+		{
+			id: "0D4D91BD5C24CCD9"
+			title: "Escribe lo que sabes"
+			x: 6.0d
+			y: 0.0d
+			icon: "minecraft:writable_book"
+			description: [
+				"Cuando dominas un oficio puedes escribirlo: libro y pluma con una muestra de lo que sabes hacer."
+				"Con dos papeles más sale una revista. La muestra se te devuelve; escribir cuesta experiencia."
+			]
+			dependencies: [
+				"256E532776BE7C52"
+				"073C96D2CD50FA66"
+			]
+			hide_until_deps_complete: true
+			tasks: [
+				{
+					id: "020E3FC4A628DF88"
+					type: "checkmark"
+					title: "Entendido"
+				}
+			]
+		}
+		{
+			id: "0DBADF0504DEA771"
+			title: "Tus oficios"
+			x: 6.0d
+			y: 1.5d
+			icon: "imcraftprof:mesa_trabajo"
+			description: [
+				"En «Tus oficios» aparece lo que abre cada nivel de cada habilidad, cuando llegas a él."
+			]
+			dependencies: [
+				"256E532776BE7C52"
+			]
+			tasks: [
+				{
+					id: "6C154B2468552B0B"
+					type: "checkmark"
+					title: "Ya lo vi"
+				}
+			]
+		}
+	]
+	quest_links: [ ]
+}
