@@ -89,10 +89,10 @@ Además, para todas las que fabrican: a nivel 9 y 10 las cosas de calidad pueden
 
 | Profesión | Hoy | Propuesta |
 |---|---|---|
-| Carpintero | Tala 2 | Carpintería 2 + Tala 1 |
-| Electricista | Minería 1 | Electrónica 2 |
+| Carpintero | Tala 2 | Carpintería 1 + Tala 1 |
+| Electricista | Minería 1 | Electrónica 1 |
 | Ingeniero | Minería 1 | Electrónica 1 + Mecánica 1 + Albañilería 1 |
-| Mecánico | Mine. 1, Cost. 1, Herr. 1 | Mecánica 2 + Herrería 1 |
+| Mecánico | Mine. 1, Cost. 1, Herr. 1 | Mecánica 1 + Herrería 1 |
 | Reparador | Mine. 1, Cost. 1, Comb. 1, Herr. 1 | Mecánica 1 + Electrónica 1 + Carpintería 1 |
 | Chef | Cocina 3 | igual |
 | Doctor | Primeros auxilios 3 | igual + Química 1 |
@@ -113,7 +113,7 @@ Además, para todas las que fabrican: a nivel 9 y 10 las cosas de calidad pueden
 2. **Mixto:**
    - **Duro solo donde se abre un sistema o algo grande**: máquinas (generador, caldera, reactor, turbina, biogás, compresor), contenedores grandes, mochilas grandes y autos.
    - **Lo chico y lo que se gasta, solo con fallas** (comida, jabón, vendas, mangos, ladrillos…), como dice la regla de la 4.14. Su misión se abre con el nivel como sugerencia: «ya te sale bien».
-3. **Sí a arreglar los niveles iniciales** (tabla de §3).
+3. **Sí a arreglar los niveles iniciales** (tabla de §3). **Decidido por el usuario (4-dic 18:29): el oficio propio empieza en nivel 1, no en 2.**
 4. **Ajustes a la tabla para que sea parejo:**
    - **Arcón de tablones:** baja de Carpintería 3 a 1. Guardar cosas no debe estar bloqueado al empezar.
    - **Mecánica:** no sumarle más de un hito por nivel; lo nuevo de energía se reparte con Electrónica y Herrería.
