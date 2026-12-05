@@ -91,22 +91,23 @@ public final class Skills {
         start("guardabosques", "tala", 2, "pesca", 1);
         start("obrero", "mineria", 2, "combate", 1, "herreria", 1);
         start("guardia", "atletismo", 2);
-        start("carpintero", "tala", 2);
+        // 5.19.2: el oficio propio empieza en 1 (PROPUESTA_NIVELES §3)
+        start("carpintero", "carpinteria", 1, "tala", 1);
         start("ladron", "atletismo", 2);
         start("chef", "cocina", 3);
-        start("reparador", "mineria", 1, "costura", 1, "combate", 1, "herreria", 1);
+        start("reparador", "mecanica", 1, "electronica", 1, "carpinteria", 1);
         start("granjero", "agricultura", 3);
         start("pescador", "pesca", 3);
-        start("doctor", "primeros_auxilios", 3);
+        start("doctor", "primeros_auxilios", 3, "quimica", 1);
         start("enfermero", "primeros_auxilios", 2, "atletismo", 1);
         start("veterano", "punteria", 2, "combate", 2);
         start("lenador", "tala", 3);
         start("instructor", "atletismo", 3);
         start("hamburguesas", "cocina", 2);
-        start("electricista", "mineria", 1);
-        start("ingeniero", "mineria", 1);
+        start("electricista", "electronica", 1);
+        start("ingeniero", "electronica", 1, "mecanica", 1, "albanileria", 1);
         start("herrero", "mineria", 3, "herreria", 3);
-        start("mecanico", "mineria", 1, "costura", 1, "herreria", 1);
+        start("mecanico", "mecanica", 1, "herreria", 1);
     }
 
     /**

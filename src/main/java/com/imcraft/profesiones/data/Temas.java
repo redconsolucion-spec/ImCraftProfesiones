@@ -32,7 +32,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public final class Temas {
 
-    public static final int VERSION = 22;   // 21: red de tubos (5.16.0); 22: terminal de red, succionador y terminal de mano; 18: anemómetro y mejoras (5.15.1); 19: generador armado (5.15.2); 20: biodiésel (5.15.3a)
+    public static final int VERSION = 23;   // 23: bombero sin química (5.19.2); 21: red de tubos (5.16.0); 22: terminal de red, succionador y terminal de mano; 18: anemómetro y mejoras (5.15.1); 19: generador armado (5.15.2); 20: biodiésel (5.15.3a)
 
     public static class Tema {
         public String nombre;
@@ -323,7 +323,7 @@ public final class Temas {
         pr.put("policia", l("armas"));
         pr.put("guardia", l("armas"));
         pr.put("veterano", l("armas", "explosivos"));
-        pr.put("bombero", l("quimica"));
+        // 5.19.2: el bombero ya no trae el tema de química (no cuadraba)
         return d;
     }
 

@@ -38,7 +38,7 @@ import java.util.regex.Pattern;
 /**
  * 5.13.2: el peso de lo que cargas (PROPUESTA_MOCHILAS). Cuenta el inventario, la ropa puesta (a la mitad: el cuerpo la
  * reparte) y las mochilas con lo de adentro. La mochila puesta pesa menos con sus mejoras de peso (correas, cinturón,
- * armazón); una mochila en la mano o en el inventario pesa completa. El límite sale de {@code carga_limite} y cambia con
+ * armazón); en la mano pesa el 75 % sin mejoras (5.19.2); en el inventario, rota o en bulto, completa. El límite sale de {@code carga_limite} y cambia con
  * el músculo, el peso corporal y los rasgos. Pasado el límite: más lento, te cansas más, las caídas duelen más y, muy
  * pasado, ya no puedes correr. Números míos para afinar.
  */
@@ -177,16 +177,29 @@ public final class Carga {
 
     public static double total(Player p) {
         double kg = 0;
-        for (ItemStack st : p.getInventory().items) kg += kg(st);
-        for (ItemStack st : p.getInventory().offhand) kg += kg(st);
+        var inv = p.getInventory();
+        for (int i = 0; i < inv.items.size(); i++) {
+            ItemStack st = inv.items.get(i);
+            kg += i == inv.selected ? enMano(st) : kg(st);
+        }
+        for (ItemStack st : inv.offhand) kg += enMano(st);
         for (ItemStack st : p.getInventory().armor) kg += kg(st) * 0.5;
         ItemStack m = MochilaItem.puesta(p);
         if (!m.isEmpty()) kg += mochila(m, true);
         return kg;
     }
 
+    /** 5.19.2: una mochila en la mano pesa el 75 % (carga_mochila_mano), sin sus mejoras; rota, completa. */
+    public static double enMano(ItemStack st) {
+        if (st.getItem() instanceof MochilaItem && !MochilaItem.rota(st))
+            return mochila(st, false) * Math.max(0, Math.min(1, KitConfig.settings().carga_mochila_mano));
+        return kg(st);
+    }
+
     public static double limite(Player p) {
         double l = KitConfig.settings().carga_limite;
+        java.util.Map<String, Double> prof = KitConfig.settings().carga_profesion;   // 5.19.2: profesiones físicas
+        if (prof != null) l += prof.getOrDefault(PlayerData.profession(p), 0.0);
         CompoundTag pt = p.getPersistentData().getCompound("imcraftprof_peso");
         l += pt.getDouble("musc") * 10;
         if (Peso.activo()) l += switch (Peso.rango(p)) {

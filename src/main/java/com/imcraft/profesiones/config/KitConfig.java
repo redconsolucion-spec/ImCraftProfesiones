@@ -473,6 +473,12 @@ public final class KitConfig {
         public double carga_limite = 20;
         /** Pesos propios por pieza: "expresión del id=kg" (la primera que coincide gana). */
         public List<String> carga_pesos = new ArrayList<>(List.of("minecraft:anvil=40", "minecraft:.*_bucket=6", "minecraft:bucket=0.5"));
+        /** 5.19.2: una mochila en la mano (cualquiera) pesa esta parte de su peso total, sin el descuento de sus mejoras.
+         *  Rota, en bulto o en el inventario pesa completa. */
+        public double carga_mochila_mano = 0.75;
+        /** 5.19.2: kilos de más que aguanta cada profesión física (Atletismo no da peso). */
+        public Map<String, Double> carga_profesion = new LinkedHashMap<>(Map.of(
+                "bombero", 3.0, "obrero", 3.0, "veterano", 3.0, "guardia", 2.0, "lenador", 2.0));
 
         /** 5.14.4: ratas en los contenedores de madera. */
         public boolean ratas_activas = true;
@@ -617,7 +623,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 46;   // 46: requisitos_nivel (5.19.1)
+    public static final int AJUSTES_VERSION = 47;   // 47: carga_mochila_mano, carga_profesion (5.19.2); 46: requisitos_nivel (5.19.1)
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {

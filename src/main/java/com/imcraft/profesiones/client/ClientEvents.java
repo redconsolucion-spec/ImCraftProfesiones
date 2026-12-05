@@ -43,6 +43,8 @@ public final class ClientEvents {
         String txt = st.getCount() > 1 && !(st.getItem() instanceof com.imcraft.profesiones.mochila.MochilaItem)
                 ? String.format(java.util.Locale.ROOT, "Peso: %.2f kg (%.2f c/u)", kg, kg / st.getCount())
                 : String.format(java.util.Locale.ROOT, "Peso: %.2f kg", kg);
+        if (st.getItem() instanceof com.imcraft.profesiones.mochila.MochilaItem && !com.imcraft.profesiones.mochila.MochilaItem.rota(st))
+            txt += String.format(java.util.Locale.ROOT, " (en la mano: %.2f)", com.imcraft.profesiones.server.Carga.enMano(st)); // 5.19.2
         e.getToolTip().add(Component.literal(txt).withStyle(ChatFormatting.DARK_GRAY));
     }
 
