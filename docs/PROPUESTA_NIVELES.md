@@ -126,6 +126,6 @@ Además, para todas las que fabrican: a nivel 9 y 10 las cosas de calidad pueden
 
 ## 6. Peso de lo que cargas: decisiones del usuario (4-dic 18:32) para la 5.19.1
 
-- **Mochila en la mano:** pesa como puesta (con el descuento de sus mejoras de peso). Solo pesa completa si está rota o envuelta en bulto. (`server/Carga.kg` / `mochila(st, puesta)`.) Duda abierta: en el inventario, ¿igual que en la mano?
+- **Mochila en la mano (cualquiera de las dos), corregido 18:35:** pesa el **75 %** de su peso total (ella + contenido + agua), **sin** el descuento de sus mejoras (correas, cinturón y armazón no trabajan en la mano). **Rota o envuelta en bulto: completa. En el inventario: completa.** (`server/Carga.total` / `mochila(st, puesta)`; ajuste `carga_mochila_mano` = 0.75.) La desventaja de pelear ya existe sola: la mochila ocupa la mano (sin arma, sin armas de dos manos y, si va en la otra mano, sin escudo); no se agrega castigo extra.
 - **Atletismo NO sube el límite de peso** («un atleta es rápido, no necesariamente fuerte»). Se queda como velocidad.
 - **Bono de carga por profesión física (aprobado):** bombero, obrero y veterano +3 kg; guardia y leñador +2 kg. Va en ajustes (`carga_profesion`, editable) y en `Carga.limite`.
