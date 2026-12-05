@@ -123,3 +123,9 @@ Además, para todas las que fabrican: a nivel 9 y 10 las cosas de calidad pueden
    - **5.19.0:** sin grupos de FTB Teams + etiquetas de nivel para las misiones.
    - **5.19.1:** tabla única de requisitos, hitos nuevos y niveles iniciales (con `AJUSTES_VERSION`, para que los mundos viejos los reciban).
    - **5.19.2:** generador de misiones (SNBT) con los capítulos y los hitos.
+
+## 6. Peso de lo que cargas: decisiones del usuario (4-dic 18:32) para la 5.19.1
+
+- **Mochila en la mano:** pesa como puesta (con el descuento de sus mejoras de peso). Solo pesa completa si está rota o envuelta en bulto. (`server/Carga.kg` / `mochila(st, puesta)`.) Duda abierta: en el inventario, ¿igual que en la mano?
+- **Atletismo NO sube el límite de peso** («un atleta es rápido, no necesariamente fuerte»). Se queda como velocidad.
+- **Bono de carga por profesión física (aprobado):** bombero, obrero y veterano +3 kg; guardia y leñador +2 kg. Va en ajustes (`carga_profesion`, editable) y en `Carga.limite`.
