@@ -205,6 +205,8 @@ Misma notación: **negritas = duro**; lo demás, suave (solo fallas). Lo que no 
 
 ### Decisiones del usuario sobre §8 (4-dic 18:44)
 
-1. **Engineer's Decor: se quita del modpack.** El código solo lo nombra en la lista de muebles de `Temas` y en `tools/lcgen.py` (estados conocidos), y no estorba si no está. Ningún edificio del mod lo usa.
-2. **Assorted Storage: se quita del modpack.** Igual: sin dependencias en el código ni en los edificios.
+Corregido 18:46: el usuario no pidió quitar mods enteros, sino revisar si se usan o estorban. Revisión del repo: ningún edificio (estructuras `.nbt`, edificios viejos de Lost Cities), botín, desguace ni código usa bloques de estos dos mods. Solo aparecen en la lista de muebles de `Temas`, en `tools/lcgen.py` (estados conocidos) y en `inspect.yml`.
+
+1. **Engineer's Decor (recomendación):** dejar el mod por sus bloques de construcción (concreto con varilla, pasarelas y barandales de acero, letreros industriales, ladrillo clinker, postes), que sirven para bases. **Bloquear sus máquinas** (requisito imposible): panel solar chico, congelador, hornos eléctrico y de laboratorio, cortador de árboles, rompebloques, colocador, ordeñadora, fundidor, incinerador, embudo de fluidos, tolva y soltador de fábrica. Funcionan con su propia energía, aparte de nuestra red y de los cortes, y duplican lo propio.
+2. **Assorted Storage (recomendación):** quitarlo. Es solo almacenamiento (cajones, cofres y barriles de metal y gema, bolsas, mejoras) que se salta las ratas, el deterioro, los candados y los tubos. Nada del mod lo usa y no aporta decoración.
 3. **Vehículos militares de Vehicle Restored (tanque, helicóptero, avión): se quedan, pero bloqueados para fabricar** (requisito imposible en `requisitos_nivel`). Más adelante saldrán en las **bases militares grandes y la base aeronaval** de las ciudades propias (ciudades C-D, pendiente).
