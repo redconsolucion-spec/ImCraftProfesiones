@@ -1,0 +1,160 @@
+{
+	id: "326F41B3DF7C227B"
+	group: ""
+	order_index: 5
+	filename: "defenderse"
+	title: "Defenderse"
+	icon: "imcraftprof:garrote"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	subtitle: [
+		"Lo que haya a mano"
+	]
+	hide_quest_until_deps_complete: true
+	quests: [
+		{
+			id: "01433991DCCE8344"
+			title: "Lo que haya a mano"
+			x: 0.0d
+			y: 1.5d
+			icon: "imcraftprof:garrote"
+			description: [
+				"Un palo bien hecho ya es algo."
+			]
+			dependencies: [
+				"0847328ED7A09201"
+			]
+			tasks: [
+				{
+					id: "7E4EE43419912FD7"
+					type: "item"
+					item: "imcraftprof:garrote"
+					consume_items: false
+					title: "Ten un garrote"
+				}
+			]
+			rewards: [
+				{
+					id: "276DE77F6BAB6512"
+					type: "item"
+					item: "firstaid:plaster"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "03B4121151A2FCE7"
+			title: "Distancia"
+			x: 2.0d
+			y: 0.0d
+			icon: "imcraftprof:lanza_hierro"
+			description: [
+				"Mientras más lejos, mejor."
+			]
+			dependencies: [
+				"01433991DCCE8344"
+			]
+			tasks: [
+				{
+					id: "64C3B8C17654F16D"
+					type: "checkmark"
+					title: "Haz una lanza"
+				}
+			]
+			rewards: [
+				{
+					id: "09480C20F6655633"
+					type: "item"
+					item: "firstaid:bandage"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "040F44C8B2D05095"
+			title: "Abrir camino"
+			x: 2.0d
+			y: 3.0d
+			icon: "imcraftprof:machete_acero"
+			description: [
+				"Corta maleza y lo que no es maleza."
+			]
+			dependencies: [
+				"01433991DCCE8344"
+			]
+			tasks: [
+				{
+					id: "1E6CBF19A24DB542"
+					type: "checkmark"
+					title: "Haz un machete"
+				}
+			]
+			rewards: [
+				{
+					id: "003D19640D9924A1"
+					type: "item"
+					item: "firstaid:plaster"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "034F2D333F1210F7"
+			title: "Arco propio"
+			x: 4.0d
+			y: 0.0d
+			icon: "imcraftprof:duela"
+			description: [
+				"La madera correcta, bien tallada."
+			]
+			dependencies: [
+				"03B4121151A2FCE7"
+			]
+			tasks: [
+				{
+					id: "71F277BC930761B1"
+					type: "item"
+					item: "minecraft:bow"
+					consume_items: false
+					title: "Haz un arco"
+				}
+			]
+			rewards: [
+				{
+					id: "077C31C324CAE643"
+					type: "item"
+					item: "firstaid:bandage"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "13B9CA68E2851C4C"
+			title: "Cubrirse"
+			x: 4.0d
+			y: 3.0d
+			icon: "imcraftprof:escudo_antimotin"
+			description: [
+				"No todo se esquiva."
+			]
+			dependencies: [
+				"040F44C8B2D05095"
+			]
+			tasks: [
+				{
+					id: "1432590771132994"
+					type: "checkmark"
+					title: "Consigue un escudo"
+				}
+			]
+			rewards: [
+				{
+					id: "1C664EB457BDF140"
+					type: "item"
+					item: "toughasnails:purified_water_bottle"
+				}
+			]
+		}
+	]
+	quest_links: [ ]
+}

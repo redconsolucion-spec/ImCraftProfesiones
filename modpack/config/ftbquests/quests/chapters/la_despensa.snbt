@@ -1,0 +1,223 @@
+{
+	id: "475929CFBB675AF6"
+	group: ""
+	order_index: 2
+	filename: "la_despensa"
+	title: "La despensa"
+	icon: "imcraftprof:lata_llena"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	subtitle: [
+		"Que la comida dure"
+	]
+	hide_quest_until_deps_complete: true
+	quests: [
+		{
+			id: "198E3203E8260DBF"
+			title: "Huele raro"
+			x: 0.0d
+			y: 1.5d
+			icon: "imcraftprof:comida_echada_a_perder"
+			description: [
+				"La comida no dura para siempre."
+				"Su descripción te dice cómo va."
+			]
+			dependencies: [
+				"5F490D72C05E0090"
+			]
+			tasks: [
+				{
+					id: "79C6051F90AC9301"
+					type: "checkmark"
+					title: "Revisa la descripción de algo de comer"
+				}
+			]
+			rewards: [
+				{
+					id: "7339DC8447E8D7BB"
+					type: "item"
+					item: "toughasnails:purified_water_bottle"
+				}
+			]
+		}
+		{
+			id: "06E3E1AC1978C199"
+			title: "Sal de la tierra"
+			x: 2.0d
+			y: 0.0d
+			icon: "imcraftprof:brujula_sal"
+			description: [
+				"Bajo tierra hay sal, si sabes dónde buscar."
+				"Alguien inventó algo para eso."
+			]
+			dependencies: [
+				"198E3203E8260DBF"
+			]
+			tasks: [
+				{
+					id: "565B429536E6A69D"
+					type: "checkmark"
+					title: "Consigue sal"
+				}
+			]
+			rewards: [
+				{
+					id: "00DA994287CA79FF"
+					type: "item"
+					item: "firstaid:plaster"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "5275E8B9D92D75B2"
+			title: "Al aire"
+			x: 4.0d
+			y: 0.0d
+			icon: "imcraftprof:secadero"
+			description: [
+				"El sol y el viento también conservan."
+				"La lluvia no ayuda."
+			]
+			dependencies: [
+				"06E3E1AC1978C199"
+			]
+			tasks: [
+				{
+					id: "180E42830A65A2E8"
+					type: "checkmark"
+					title: "Seca algo de comer"
+				}
+			]
+			rewards: [
+				{
+					id: "213E1B819B819A40"
+					type: "item"
+					item: "imcraftprof:trapo"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "653722CBE5CCB3C1"
+			title: "Humo"
+			x: 6.0d
+			y: 0.0d
+			icon: "imcraftprof:ahumador"
+			description: [
+				"El humo cambia el sabor y lo que dura."
+				"No lo dejes de más."
+			]
+			dependencies: [
+				"5275E8B9D92D75B2"
+			]
+			tasks: [
+				{
+					id: "378ED01BB3E00148"
+					type: "checkmark"
+					title: "Ahuma algo de comer"
+				}
+			]
+			rewards: [
+				{
+					id: "5385E5B14920C2C9"
+					type: "item"
+					item: "toughasnails:purified_water_bottle"
+				}
+			]
+		}
+		{
+			id: "495B4B3A090511AE"
+			title: "Bien cerrada"
+			x: 2.0d
+			y: 3.0d
+			icon: "imcraftprof:lata_llena"
+			description: [
+				"Una lata mal sellada es peor que no tener lata."
+				"Si se ve abombada, no la abras."
+			]
+			dependencies: [
+				"198E3203E8260DBF"
+			]
+			tasks: [
+				{
+					id: "6F0E6DDE521269A5"
+					type: "item"
+					item: "imcraftprof:lata_llena"
+					consume_items: false
+					title: "Enlata algo de comer"
+				}
+			]
+			rewards: [
+				{
+					id: "411875C808D454AD"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+		}
+		{
+			id: "21C9DE5493E6E584"
+			title: "En frasco"
+			x: 4.0d
+			y: 3.0d
+			icon: "imcraftprof:frasco_lleno"
+			description: [
+				"El vidrio deja ver lo que hay adentro."
+				"También se puede romper."
+			]
+			dependencies: [
+				"495B4B3A090511AE"
+			]
+			tasks: [
+				{
+					id: "286E4A05864D6DB2"
+					type: "item"
+					item: "imcraftprof:frasco_lleno"
+					consume_items: false
+					title: "Llena un frasco"
+				}
+			]
+			rewards: [
+				{
+					id: "611F42D7417F9C92"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+		}
+		{
+			id: "0A47B7740FC25CFC"
+			title: "El frío"
+			x: 8.0d
+			y: 1.5d
+			icon: "imcraftprof:camara_fria"
+			description: [
+				"El frío guarda mejor que todo lo demás."
+				"Pero sin luz no hay frío."
+				""
+				"Se abre el capítulo «Luz propia»."
+			]
+			dependencies: [
+				"653722CBE5CCB3C1"
+				"21C9DE5493E6E584"
+			]
+			tasks: [
+				{
+					id: "166A772C2CEB5D64"
+					type: "checkmark"
+					title: "Guarda comida en algo que enfríe"
+				}
+			]
+			rewards: [
+				{
+					id: "0EE813A108B8D048"
+					type: "item"
+					item: "firstaid:bandage"
+					count: 2
+				}
+			]
+		}
+	]
+	quest_links: [ ]
+}

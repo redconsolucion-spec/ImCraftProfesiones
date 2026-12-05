@@ -10,7 +10,10 @@ conserva al regenerar.
   5.19.0), encadenadas y ocultas hasta tener el nivel anterior. De cada llave cuelgan, ocultas, las misiones de lo duro de
   ese nivel (sacado de server/Requisitos.java, la tabla requisitos_nivel) con tarea «tenlo» (no se lo quita). Sin premios.
   Lo suave (solo fallas) va en el texto de la llave.
-- «Primeros pasos»: guía de arranque con premios chicos de supervivencia.
+- «Primeros pasos» y los capítulos guía (La despensa, Oficios y mesas, Fragua y yunque, Defenderse, Lo que cargas,
+  Salud, La ciudad, Luz propia, Bodega, El campo): sacados de la maqueta aprobada; ocultos hasta cumplir lo que los abre;
+  premios chicos de supervivencia.
+- «???» (secreto): Maestro y Leyenda, invisibles hasta cumplirlas (etiquetas imcraft_maestro e imcraft_leyenda, 5.20.1).
 
 Uso: python3 tools/misiones.py            -> escribe modpack/config/ftbquests/quests/ y modpack/ftbquests_misiones.zip
 """
@@ -381,61 +384,153 @@ def tus_oficios():
                     subtitulo=["Lo que abre cada nivel. Aparece al llegar."])
 
 
-# ---------------------------------------------------------------- capítulo «Primeros pasos»
+# ---------------------------------------------------------------- capítulos guía (maqueta aprobada, 4-dic)
+# Cada misión: (clave, título, ícono, col, fila, deps, pista, tarea, abre)
+#   tarea: ("i", id, texto) = tenerlo; ("c", texto) = palomita (no hay forma de revisarlo).
+# Las dependencias pueden ser de otro capítulo. Premios chicos de supervivencia (PREMIOS), nunca algo que salte el progreso.
 
-def primeros_pasos():
-    P = "pp|"
-    m = []
-    m.append(mision(P + "bienvenida", "Otro día más", 0, 0, [
-        "Abre «Mi personaje» con la K: ahí están tu profesión, tus habilidades y tus rasgos.",
-        "Cada profesión empieza sabiendo algo de su oficio. Lo demás se aprende haciendo.",
-    ], [t_check(P + "bienvenida", "Ya lo vi")], icono="minecraft:compass", forma="gear", tam=1.5,
-        premios=[r_item(P + "bienvenida", "firstaid:bandage", 2)]))
-    m.append(mision(P + "agua", "Agua que no enferme", 2, -1.5, [
-        "El agua de río o de charco enferma. Hiérvela o purifícala antes de tomarla.",
-        "Con la N bebes de lo que traigas.",
-    ], [t_item(P + "agua", "toughasnails:purified_water_bottle", "Consigue agua purificada")], deps=[P + "bienvenida"],
-        premios=[r_item(P + "agua", "imcraftprof:trapo", 2)]))
-    m.append(mision(P + "comida", "Lo que se echa a perder", 2, 0, [
-        "La comida se pudre con el tiempo, más rápido con calor.",
-        "Salar, secar, ahumar o enlatar la hace durar. Lo frío también ayuda.",
-    ], [t_check(P + "comida", "Entendido")], deps=[P + "bienvenida"], icono="imcraftprof:lata_vacia",
-        premios=[r_item(P + "comida", "toughasnails:purified_water_bottle", 1)]))
-    m.append(mision(P + "herido", "Herido", 2, 1.5, [
-        "Las heridas se vendan. Una venda a tiempo evita lo peor.",
-        "El doctor sabe más; los demás aprenden poco a poco con Primeros auxilios.",
-    ], [t_item(P + "herido", "firstaid:bandage", "Ten una venda")], deps=[P + "bienvenida"],
-        premios=[r_item(P + "herido", "firstaid:plaster", 2)]))
-    m.append(mision(P + "mesa", "Una mesa propia", 4, -1.5, [
-        "Casi todo se hace en mesas: cada oficio tiene la suya.",
-        "Si no sabes, a veces sale mal y pierdes el material. Lo que necesita nivel te avisa arriba de la ventana.",
-    ], [t_item(P + "mesa", "imcraftprof:mesa_trabajo", "Ten una mesa de trabajo")], deps=[P + "bienvenida"],
-        premios=[r_xp(P + "mesa", 1)]))
-    m.append(mision(P + "carga", "Lo que cargas", 4, 1.5, [
-        "Todo pesa. Pasado tu límite vas más lento y te cansas.",
-        "Una mochila puesta carga mejor; en la mano pesa un poco menos que en el inventario, pero no te ahorra lo de sus mejoras.",
-        "Con la B abres la mochila que traes puesta.",
-    ], [t_check(P + "carga", "Entendido")], deps=[P + "bienvenida"], icono="imcraftprof:mochila_lona",
-        premios=[r_item(P + "carga", "imcraftprof:trapo", 2)]))
-    m.append(mision(P + "aprender", "Aprender sin romper", 4, 0, [
-        "Revistas, libritos y casetes enseñan: leerlos baja las fallas de su tema.",
-        "Fabricar también enseña, aunque salga mal.",
-    ], [t_check(P + "aprender", "Entendido")], deps=[P + "mesa"], icono="minecraft:book", premios=[r_xp(P + "aprender", 1)]))
-    m.append(mision(P + "esmero", "Con esmero", 6, -1.5, [
-        "Mayúsculas + clic en el resultado de una mesa: gastas niveles de experiencia y te sale bien, y mejor.",
-        "Lo difícil cuesta más niveles. Si no te alcanzan, se hace normal.",
-    ], [t_check(P + "esmero", "Entendido")], deps=[P + "mesa"], icono="minecraft:experience_bottle",
-        premios=[r_xp(P + "esmero", 2)]))
-    m.append(mision(P + "escribir", "Escribe lo que sabes", 6, 0, [
-        "Cuando dominas un oficio puedes escribirlo: libro y pluma con una muestra de lo que sabes hacer.",
-        "Con dos papeles más sale una revista. La muestra se te devuelve; escribir cuesta experiencia.",
-    ], [t_check(P + "escribir", "Entendido")], deps=[P + "aprender", P + "esmero"], oculta=True,
-        icono="minecraft:writable_book"))
-    m.append(mision(P + "oficios", "Tus oficios", 6, 1.5, [
-        "En «Tus oficios» aparece lo que abre cada nivel de cada habilidad, cuando llegas a él.",
-    ], [t_check(P + "oficios", "Ya lo vi")], deps=[P + "aprender"], icono="imcraftprof:mesa_trabajo"))
-    return capitulo("primeros_pasos", "Primeros pasos", "minecraft:compass", 0, m,
-                    subtitulo=["Lo que hay que saber para no morir el primer día."])
+I = "imcraftprof:"
+PREMIOS = [("firstaid:bandage", 2), ("imcraftprof:trapo", 2), ("toughasnails:purified_water_bottle", 1),
+           ("firstaid:plaster", 2), None]   # None = 1 nivel de XP
+
+CAPS = [
+    ("primeros_pasos", "Primeros pasos", "Sobrevivir el primer día", I + "diario", [
+        ("pp1", "¿Quién eres?", I + "diario", 0, 1, [], "Antes de salir, mírate bien.\nTu profesión y tus rasgos deciden con qué empiezas y qué se te da mejor.", ("c", "Abre «Mi personaje» (tecla K)"), None),
+        ("pp2", "Lo que pesa", I + "bascula", 1, 0, ["pp1"], "Todo lo que cargas pesa. Cargar de más cansa y hace torpe.\nPasa el ratón por las cosas antes de echarlas a la bolsa. Una mochila en la mano pesa algo menos que en el inventario.", ("c", "Revisa tu carga en «Mi personaje»"), None),
+        ("pp3", "Un trapo para todo", I + "trapo", 1, 2, ["pp1"], "La ropa vieja todavía sirve.\nCon algo de filo sale mejor que a mano.", ("i", I + "trapo", "Consigue un trapo"), None),
+        ("pp8", "Agua que no enferme", "toughasnails:purified_water_bottle", 0, 3, ["pp1"], "El agua de río o de charco enferma.\nHiérvela o purifícala. Con la N bebes de lo que traigas.", ("i", "toughasnails:purified_water_bottle", "Consigue agua purificada"), None),
+        ("pp4", "Tu primera herramienta", I + "cabeza_pedernal_hacha", 2, 2, ["pp3"], "Una cabeza, un mango y algo que la amarre.\nNo todo necesita una mesa.", ("c", "Arma una herramienta"), None),
+        ("pp5", "Leer también es trabajar", I + "revista_carpinteria", 3, 0, ["pp2"], "Hay revistas y libritos tirados por ahí.\nLo que lees, después te sale mejor.", ("c", "Lee una revista o un librito"), "Oficios y mesas"),
+        ("pp6", "Algo te oye", I + "garrote", 3, 2, ["pp4"], "El ruido atrae cosas. Las latas sueltas en la bolsa también hacen ruido.\nTen algo a la mano.", ("c", "Ten un arma en la mano"), "Defenderse"),
+        ("pp7", "Mañana también hay que comer", I + "comida_echada_a_perder", 2, 1, ["pp1"], "Lo que juntas hoy no estará igual en unos días.", ("c", "Junta comida"), "La despensa"),
+        ("pp9", "Con esmero", "minecraft:experience_bottle", 4, 0, ["pp5"], "Mayúsculas + clic en el resultado de una mesa: gastas niveles de experiencia y te sale bien, y mejor.\nLo difícil cuesta más. Si no te alcanzan, se hace normal.", ("c", "Entendido"), None),
+        ("pp10", "Escribe lo que sabes", "minecraft:writable_book", 5, 0, ["pp9"], "Cuando dominas un oficio puedes escribirlo: libro y pluma con una muestra de lo que sabes hacer.\nCon dos papeles más sale una revista. La muestra se te devuelve; escribir cuesta experiencia.", ("c", "Entendido"), None),
+        ("pp11", "Tus oficios", I + "mesa_trabajo", 4, 1, ["pp5"], "En «Tus oficios» aparece lo que abre cada nivel de cada habilidad, cuando llegas a él.", ("c", "Ya lo vi"), None),
+    ]),
+    ("la_despensa", "La despensa", "Que la comida dure", I + "lata_llena", [
+        ("d1", "Huele raro", I + "comida_echada_a_perder", 0, 1, ["pp7"], "La comida no dura para siempre.\nSu descripción te dice cómo va.", ("c", "Revisa la descripción de algo de comer"), None),
+        ("d2", "Sal de la tierra", I + "brujula_sal", 1, 0, ["d1"], "Bajo tierra hay sal, si sabes dónde buscar.\nAlguien inventó algo para eso.", ("c", "Consigue sal"), None),
+        ("d3", "Al aire", I + "secadero", 2, 0, ["d2"], "El sol y el viento también conservan.\nLa lluvia no ayuda.", ("c", "Seca algo de comer"), None),
+        ("d4", "Humo", I + "ahumador", 3, 0, ["d3"], "El humo cambia el sabor y lo que dura.\nNo lo dejes de más.", ("c", "Ahuma algo de comer"), None),
+        ("d5", "Bien cerrada", I + "lata_llena", 1, 2, ["d1"], "Una lata mal sellada es peor que no tener lata.\nSi se ve abombada, no la abras.", ("i", I + "lata_llena", "Enlata algo de comer"), None),
+        ("d6", "En frasco", I + "frasco_lleno", 2, 2, ["d5"], "El vidrio deja ver lo que hay adentro.\nTambién se puede romper.", ("i", I + "frasco_lleno", "Llena un frasco"), None),
+        ("d7", "El frío", I + "camara_fria", 4, 1, ["d4", "d6"], "El frío guarda mejor que todo lo demás.\nPero sin luz no hay frío.", ("c", "Guarda comida en algo que enfríe"), "Luz propia"),
+    ]),
+    ("oficios_y_mesas", "Oficios y mesas", "Cada mesa sabe hacer lo suyo", I + "mesa_trabajo", [
+        ("o1", "La mesa de trabajo", I + "mesa_trabajo", 0, 1, ["pp5"], "Casi todo se hace en una mesa.\nLo que no sale aquí, sale en otra. Lo que necesita nivel te avisa arriba de la ventana.", ("i", I + "mesa_trabajo", "Haz una mesa de trabajo"), None),
+        ("o2", "Madera", I + "banco_carpintero", 1, 0, ["o1"], "Hay quien sabe tratar la madera.\nCon práctica, tú también.", ("i", I + "banco_carpintero", "Haz un banco de carpintero"), "Fragua y yunque"),
+        ("o3", "Fallar enseña", I + "libro_carpinteria_1", 1, 2, ["o1"], "Si algo sale mal, no todo se pierde.\nAlgo aprendiste.", ("c", "Falla al hacer algo"), None),
+        ("o4", "Taller", I + "taller_mecanico", 2, 0, ["o2"], "Desarmar también es un oficio.", ("i", I + "taller_mecanico", "Haz un taller mecánico"), None),
+        ("o5", "Chispas", I + "soldadura", 3, 0, ["o4"], "El metal se une con calor.\nCuídate los ojos.", ("i", I + "soldadura", "Haz una mesa de soldadura"), None),
+        ("o6", "Circuitos", I + "banco_electronica", 3, 2, ["o4"], "Lo que se enciende también se arma.", ("i", I + "banco_electronica", "Haz un banco de electrónica"), None),
+        ("o7", "Cuidar la mesa", I + "mejora_tornillo_banco", 2, 2, ["o3"], "Lo que le pones a una mesa la mejora.\nNada dura para siempre.", ("c", "Ponle una mejora a una mesa"), None),
+    ]),
+    ("fragua_y_yunque", "Fragua y yunque", "Fuego, moldes y metal", I + "fragua", [
+        ("f1", "Fuego que funde", I + "fragua", 0, 1, ["o2"], "Un crisol, combustible y paciencia.", ("i", I + "fragua", "Haz una fragua"), None),
+        ("f2", "Primero barro", I + "molde_hacha_barro", 1, 1, ["f1"], "Antes del metal, la forma.", ("c", "Haz un molde"), None),
+        ("f3", "El mango cuenta", I + "mango_forrado", 2, 0, ["f2"], "Una buena cabeza en un mal mango no sirve de mucho.", ("c", "Haz un mango"), None),
+        ("f4", "Filo", I + "cuchillo_hierro", 2, 2, ["f2"], "Un cuchillo sirve para más que pelear.", ("c", "Haz un cuchillo de metal"), None),
+        ("f5", "Algo distinto", I + "mazo_oro", 3, 1, ["f3", "f4"], "A veces sale algo mejor de lo que esperabas.\nMíralo bien.", ("c", "Fabrica una pieza poco común"), None),
+    ]),
+    ("defenderse", "Defenderse", "Lo que haya a mano", I + "garrote", [
+        ("e1", "Lo que haya a mano", I + "garrote", 0, 1, ["pp6"], "Un palo bien hecho ya es algo.", ("i", I + "garrote", "Ten un garrote"), None),
+        ("e2", "Distancia", I + "lanza_hierro", 1, 0, ["e1"], "Mientras más lejos, mejor.", ("c", "Haz una lanza"), None),
+        ("e3", "Abrir camino", I + "machete_acero", 1, 2, ["e1"], "Corta maleza y lo que no es maleza.", ("c", "Haz un machete"), None),
+        ("e4", "Arco propio", I + "duela", 2, 0, ["e2"], "La madera correcta, bien tallada.", ("i", "minecraft:bow", "Haz un arco"), None),
+        ("e5", "Cubrirse", I + "escudo_antimotin", 2, 2, ["e3"], "No todo se esquiva.", ("c", "Consigue un escudo"), None),
+    ]),
+    ("lo_que_cargas", "Lo que cargas", "Ropa, retales y mochilas", I + "mochila_excursionista", [
+        ("c1", "Retales", I + "retal_cuero", 0, 1, ["pp3"], "Cada tela tiene su uso.\nNo es lo mismo cuero que mezclilla.", ("c", "Consigue un retal"), None),
+        ("c2", "La primera mochila", I + "mochila_bolsa_trapos", 1, 1, ["c1"], "Algo es mejor que nada.\nCon la B abres la que traes puesta.", ("c", "Ponte una mochila"), None),
+        ("c3", "Coser", I + "costura", 2, 0, ["c2"], "Lo roto se arregla.\nCon hilo y paciencia.", ("i", I + "costura", "Haz una mesa de costura"), None),
+        ("c4", "Agua a la espalda", I + "mochila_hidratacion", 2, 2, ["c2"], "Beber sin detenerte.", ("i", I + "mochila_hidratacion", "Consigue una mochila de hidratación"), None),
+        ("c5", "Lo tuyo es tuyo", I + "candado_almacen", 3, 0, ["c3"], "Algunas cosas mejor bajo llave.", ("c", "Ponle un candado a tu mochila"), None),
+        ("c6", "Más espacio, más peso", I + "mochila_militar_grande", 3, 2, ["c4"], "Una mochila grande no te hace más fuerte.", ("i", I + "mochila_militar_grande", "Consigue una mochila grande"), None),
+    ]),
+    ("salud", "Salud", "Golpes, heridas y lo que comes", I + "antibioticos", [
+        ("s0", "Herido", "firstaid:bandage", 0, 0, ["pp1"], "Las heridas se vendan. Una venda a tiempo evita lo peor.", ("i", "firstaid:bandage", "Ten una venda"), None),
+        ("s1", "Duele", I + "analgesicos", 0, 2, ["pp1"], "El dolor avisa. Callarlo no lo cura.", ("c", "Toma algo para el dolor"), None),
+        ("s2", "Inmovilizar", I + "ferula", 1, 1, ["s1"], "Lo roto necesita estar quieto.", ("c", "Usa una férula"), None),
+        ("s3", "Herida sucia", I + "antibioticos", 1, 3, ["s1"], "Una herida que no se cuida se complica.", ("c", "Cura una infección"), None),
+        ("s4", "Manos firmes", I + "instrumental", 2, 2, ["s2", "s3"], "Algunas cosas solo se arreglan con lo adecuado.", ("i", I + "instrumental", "Consigue instrumental"), None),
+        ("s5", "Lo que comes, pesa", I + "bascula", 3, 2, ["s4"], "No solo importa cuánto comes.", ("c", "Pésate en una báscula"), None),
+    ]),
+    ("la_ciudad", "La ciudad", "Botín y edificios", I + "cizalla", [
+        ("ci1", "Cada lugar tiene lo suyo", I + "revista_almacenes", 0, 1, ["pp6"], "No buscas lo mismo en una farmacia que en una ferretería.", ("c", "Saquea tres tipos de edificio"), None),
+        ("ci2", "Lo cerrado", I + "cizalla", 1, 0, ["ci1"], "Algunas cosas están cerradas por algo.\nAbrirlas hace ruido.", ("i", I + "cizalla", "Consigue una cizalla"), None),
+        ("ci3", "Combustible", I + "garrafa_diesel", 1, 2, ["ci1"], "Donde hubo autos, hubo combustible.", ("i", I + "garrafa_diesel", "Consigue combustible"), None),
+    ]),
+    ("luz_propia", "Luz propia", "Cuando se va la luz", I + "panel_solar", [
+        ("l1", "Se fue la luz", I + "multimetro", 0, 1, ["d7"], "Tarde o temprano, la luz de la ciudad se acaba.\nMide antes de confiar.", ("i", I + "multimetro", "Consigue un multímetro"), None),
+        ("l2", "Sol", I + "panel_solar", 1, 0, ["l1"], "De día da. De noche no. Nublado, poco.", ("i", I + "panel_solar", "Pon un panel solar"), None),
+        ("l3", "Viento", I + "molino_viento", 1, 2, ["l1"], "No sopla igual en todos lados.", ("i", I + "molino_viento", "Pon un molino de viento"), None),
+        ("l4", "Guardar la luz", I + "banco_baterias", 2, 1, ["l2", "l3"], "Lo que sobra de día sirve de noche.", ("i", I + "banco_baterias", "Haz un banco de baterías"), None),
+        ("l5", "Motor", I + "generador", 3, 0, ["l4"], "Pieza por pieza.\nHace ruido, y el ruido atrae.", ("i", I + "generador", "Arma un generador"), None),
+        ("l6", "Aceite que mueve", I + "garrafa_biodiesel", 4, 0, ["l5"], "Lo que sale de las semillas también quema.", ("i", I + "garrafa_biodiesel", "Consigue biodiésel"), None),
+        ("l7", "El río también", I + "turbina_rio", 3, 2, ["l4"], "El agua que corre empuja.", ("i", I + "turbina_rio", "Pon una turbina de río"), None),
+        ("l8", "Vapor", I + "caldera_vapor", 4, 2, ["l7"], "Fuego, agua y presión.\nCuidado con la presión.", ("i", I + "caldera_vapor", "Haz una caldera de vapor"), None),
+    ]),
+    ("bodega", "Bodega", "Guardar, cuidar y encontrar", I + "arcon_chico", [
+        ("b1", "Guardar", I + "arcon_chico", 0, 1, ["o1"], "Un cofre se llena pronto.", ("c", "Haz un contenedor"), None),
+        ("b2", "Encontrar", I + "terminal_directa", 1, 1, ["b1"], "Guardar es fácil. Encontrar, no tanto.", ("i", I + "terminal_directa", "Pégale una terminal"), None),
+        ("b3", "Bajo llave", I + "candado_almacen", 2, 0, ["b2"], "Lo que guardas, alguien más lo quiere.", ("c", "Ponle candado a un contenedor"), None),
+        ("b4", "Ruido en la bodega", I + "rata", 2, 2, ["b2"], "Algo roe en la madera.\nLa comida atrae.", ("c", "Encuentra señas de ratas"), None),
+        ("b5", "Una trampa", I + "trampa_ratas", 3, 2, ["b4"], "Con cebo funciona mejor.", ("c", "Atrapa una rata"), None),
+        ("b6", "Frío", I + "camara_fria", 3, 0, ["b3", "l4"], "Una bodega fría guarda más tiempo.\nTambién gasta.", ("i", I + "camara_fria", "Instala una cámara fría"), None),
+        ("b7", "Tubos", I + "tubo_vidrio", 4, 1, ["b6"], "Lo que viaja por un tubo no lo cargas tú.", ("c", "Une dos contenedores con tubos"), None),
+        ("b8", "Aire", I + "compresor_aire", 5, 0, ["b7"], "Sin aire, nada se mueve.", ("c", "Pon un compresor o un fuelle"), None),
+        ("b9", "Todo a la mano", I + "terminal_red", 5, 2, ["b8"], "Desde un solo lugar, todo.", ("i", I + "terminal_red", "Haz una terminal de red"), None),
+    ]),
+    ("el_campo", "El campo", "Tierra, molino y sal", I + "composta", [
+        ("k1", "Nada se tira", I + "compostera", 0, 1, ["d1"], "Lo que se echó a perder todavía sirve.", ("i", I + "compostera", "Haz una compostera"), None),
+        ("k2", "Tierra buena", I + "composta", 1, 1, ["k1"], "La tierra cansada pide algo de vuelta.", ("c", "Abona la tierra"), None),
+        ("k3", "Piedras que muelen", I + "molino", 2, 0, ["k2"], "El grano entero no se come igual.", ("i", I + "molino", "Haz un molino"), None),
+        ("k4", "Sal de mina", I + "roca_salina_rica", 2, 2, ["k2"], "No toda la piedra es piedra.", ("i", I + "roca_salina_rica", "Consigue roca salina"), None),
+    ]),
+]
+
+
+def capitulos_guia():
+    out = []
+    for orden, (archivo, titulo, sub, icono, qs) in enumerate(CAPS):
+        ms = []
+        for clave, t, ic, col, fila, deps, pista, tarea, abre in qs:
+            k = "g|" + clave
+            desc = pista.split("\n")
+            if abre:
+                desc += ["", "Se abre el capítulo «" + abre + "»."]
+            if tarea[0] == "i":
+                tk = t_item(k, tarea[1], tarea[2])
+            else:
+                tk = t_check(k, tarea[1])
+            pr = PREMIOS[int(hid(k), 16) % len(PREMIOS)]
+            premio = r_xp(k, 1) if pr is None else r_item(k, pr[0], pr[1])
+            ms.append(mision(k, t, col * 2.0, fila * 1.5, desc, [tk], deps=["g|" + d for d in deps],
+                             icono=ic, premios=[premio], forma="gear" if not deps else None, tam=1.25 if not deps else None))
+        # el capítulo primero se ve entero; los demás aparecen al cumplir lo que los abre
+        out.append(capitulo(archivo, titulo, icono, orden if orden == 0 else orden + 1, ms, subtitulo=[sub],
+                            ocultas=orden > 0))
+    return out
+
+
+# ---------------------------------------------------------------- capítulo secreto: la leyenda
+
+def la_leyenda():
+    k1, k2 = "ley|maestro", "ley|leyenda"
+    m = [
+        mision(k1, "Maestro", 0, 0, [
+            "Llegaste lejos en un oficio antes que en ningún otro.",
+            "El título es tuyo mientras tengas el nivel. Una leyenda pesa más que un maestro.",
+        ], [t_stage(k1, "imcraft_maestro", "Sé Maestro de un oficio")], icono="minecraft:enchanted_book", forma="gear", tam=1.5),
+        mision(k2, "Leyenda", 3, 0, [
+            "Nadie sabía que se podía llegar aquí.",
+            "Solo hay una leyenda viva por oficio. Lo que hagas llevará tu nombre.",
+            "Si mueres, el lugar queda libre y nadie sabrá cuándo lo ocupe otro.",
+        ], [t_stage(k2, "imcraft_leyenda", "Sé leyenda")], icono="minecraft:nether_star", forma="gear", tam=2.0),
+    ]
+    for x in m:
+        x["invisible"] = True   # no se ve hasta cumplirla (el capítulo tampoco)
+    return capitulo("la_leyenda", "???", "minecraft:nether_star", 99, m, subtitulo=["Pocos llegan."])
 
 
 # ---------------------------------------------------------------- todo
@@ -465,6 +560,7 @@ def data_snbt():
 
 def revisar(caps):
     vistos = set()
+    todas = {mq["id"] for c in caps for mq in c["quests"]}
     for c in caps:
         ids = set()
         for mq in c["quests"]:
@@ -480,12 +576,13 @@ def revisar(caps):
                 AVISOS.append("ícono que no existe: " + mq["icon"])
         for mq in c["quests"]:
             for d in mq.get("dependencies", []):
-                if d not in ids:
+                if d not in todas:
                     sys.exit("dependencia rota en " + mq["title"])
 
 
 def main():
-    caps = [primeros_pasos(), tus_oficios()]
+    guia = capitulos_guia()
+    caps = [guia[0], tus_oficios()] + guia[1:] + [la_leyenda()]
     revisar(caps)
     if os.path.exists(SALIDA):
         shutil.rmtree(SALIDA)

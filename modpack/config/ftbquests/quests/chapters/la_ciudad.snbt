@@ -1,0 +1,104 @@
+{
+	id: "5C15847EDD652EE3"
+	group: ""
+	order_index: 8
+	filename: "la_ciudad"
+	title: "La ciudad"
+	icon: "imcraftprof:cizalla"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	subtitle: [
+		"Botín y edificios"
+	]
+	hide_quest_until_deps_complete: true
+	quests: [
+		{
+			id: "42AF6CC18C4222B1"
+			title: "Cada lugar tiene lo suyo"
+			x: 0.0d
+			y: 1.5d
+			icon: "imcraftprof:revista_almacenes"
+			description: [
+				"No buscas lo mismo en una farmacia que en una ferretería."
+			]
+			dependencies: [
+				"0847328ED7A09201"
+			]
+			tasks: [
+				{
+					id: "65C4852338D7C4D4"
+					type: "checkmark"
+					title: "Saquea tres tipos de edificio"
+				}
+			]
+			rewards: [
+				{
+					id: "5F78F9FAF35B7A6A"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+		}
+		{
+			id: "7D8B5DE97AE5427E"
+			title: "Lo cerrado"
+			x: 2.0d
+			y: 0.0d
+			icon: "imcraftprof:cizalla"
+			description: [
+				"Algunas cosas están cerradas por algo."
+				"Abrirlas hace ruido."
+			]
+			dependencies: [
+				"42AF6CC18C4222B1"
+			]
+			tasks: [
+				{
+					id: "58E0AE662333CBDC"
+					type: "item"
+					item: "imcraftprof:cizalla"
+					consume_items: false
+					title: "Consigue una cizalla"
+				}
+			]
+			rewards: [
+				{
+					id: "20A29E607064EFD3"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+		}
+		{
+			id: "55B6D2A1C1393D79"
+			title: "Combustible"
+			x: 2.0d
+			y: 3.0d
+			icon: "imcraftprof:garrafa_diesel"
+			description: [
+				"Donde hubo autos, hubo combustible."
+			]
+			dependencies: [
+				"42AF6CC18C4222B1"
+			]
+			tasks: [
+				{
+					id: "63291FB18FBB1F89"
+					type: "item"
+					item: "imcraftprof:garrafa_diesel"
+					consume_items: false
+					title: "Consigue combustible"
+				}
+			]
+			rewards: [
+				{
+					id: "19BECADC51CDAE60"
+					type: "item"
+					item: "firstaid:plaster"
+					count: 2
+				}
+			]
+		}
+	]
+	quest_links: [ ]
+}

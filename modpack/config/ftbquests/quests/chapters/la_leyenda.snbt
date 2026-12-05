@@ -1,0 +1,61 @@
+{
+	id: "663BAAC7AFF607C6"
+	group: ""
+	order_index: 99
+	filename: "la_leyenda"
+	title: "???"
+	icon: "minecraft:nether_star"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	subtitle: [
+		"Pocos llegan."
+	]
+	quests: [
+		{
+			id: "351893AD90063C37"
+			title: "Maestro"
+			x: 0.0d
+			y: 0.0d
+			icon: "minecraft:enchanted_book"
+			shape: "gear"
+			size: 1.5d
+			description: [
+				"Llegaste lejos en un oficio antes que en ningún otro."
+				"El título es tuyo mientras tengas el nivel. Una leyenda pesa más que un maestro."
+			]
+			tasks: [
+				{
+					id: "27671AEA9AD4BD96"
+					type: "gamestage"
+					stage: "imcraft_maestro"
+					title: "Sé Maestro de un oficio"
+				}
+			]
+			invisible: true
+		}
+		{
+			id: "10A926E6EBBCEAF4"
+			title: "Leyenda"
+			x: 3.0d
+			y: 0.0d
+			icon: "minecraft:nether_star"
+			shape: "gear"
+			size: 2.0d
+			description: [
+				"Nadie sabía que se podía llegar aquí."
+				"Solo hay una leyenda viva por oficio. Lo que hagas llevará tu nombre."
+				"Si mueres, el lugar queda libre y nadie sabrá cuándo lo ocupe otro."
+			]
+			tasks: [
+				{
+					id: "443A002F33789169"
+					type: "gamestage"
+					stage: "imcraft_leyenda"
+					title: "Sé leyenda"
+				}
+			]
+			invisible: true
+		}
+	]
+	quest_links: [ ]
+}

@@ -1,0 +1,256 @@
+{
+	id: "79AB5BCB1BCE68D3"
+	group: ""
+	order_index: 9
+	filename: "luz_propia"
+	title: "Luz propia"
+	icon: "imcraftprof:panel_solar"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	subtitle: [
+		"Cuando se va la luz"
+	]
+	hide_quest_until_deps_complete: true
+	quests: [
+		{
+			id: "676136094AAD2844"
+			title: "Se fue la luz"
+			x: 0.0d
+			y: 1.5d
+			icon: "imcraftprof:multimetro"
+			description: [
+				"Tarde o temprano, la luz de la ciudad se acaba."
+				"Mide antes de confiar."
+			]
+			dependencies: [
+				"0A47B7740FC25CFC"
+			]
+			tasks: [
+				{
+					id: "07776C93FC45A3B2"
+					type: "item"
+					item: "imcraftprof:multimetro"
+					consume_items: false
+					title: "Consigue un multímetro"
+				}
+			]
+			rewards: [
+				{
+					id: "32D747DE1E250B21"
+					type: "item"
+					item: "imcraftprof:trapo"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "607484F20E122F30"
+			title: "Sol"
+			x: 2.0d
+			y: 0.0d
+			icon: "imcraftprof:panel_solar"
+			description: [
+				"De día da. De noche no. Nublado, poco."
+			]
+			dependencies: [
+				"676136094AAD2844"
+			]
+			tasks: [
+				{
+					id: "09C1A26744501E1D"
+					type: "item"
+					item: "imcraftprof:panel_solar"
+					consume_items: false
+					title: "Pon un panel solar"
+				}
+			]
+			rewards: [
+				{
+					id: "7676ADCC50067675"
+					type: "item"
+					item: "toughasnails:purified_water_bottle"
+				}
+			]
+		}
+		{
+			id: "7F845CAE5E256AEF"
+			title: "Viento"
+			x: 2.0d
+			y: 3.0d
+			icon: "imcraftprof:molino_viento"
+			description: [
+				"No sopla igual en todos lados."
+			]
+			dependencies: [
+				"676136094AAD2844"
+			]
+			tasks: [
+				{
+					id: "223A21D0A9648F08"
+					type: "item"
+					item: "imcraftprof:molino_viento"
+					consume_items: false
+					title: "Pon un molino de viento"
+				}
+			]
+			rewards: [
+				{
+					id: "4CD092A92E8872AE"
+					type: "item"
+					item: "toughasnails:purified_water_bottle"
+				}
+			]
+		}
+		{
+			id: "5613635AC30F72FB"
+			title: "Guardar la luz"
+			x: 4.0d
+			y: 1.5d
+			icon: "imcraftprof:banco_baterias"
+			description: [
+				"Lo que sobra de día sirve de noche."
+			]
+			dependencies: [
+				"607484F20E122F30"
+				"7F845CAE5E256AEF"
+			]
+			tasks: [
+				{
+					id: "6837408081638510"
+					type: "item"
+					item: "imcraftprof:banco_baterias"
+					consume_items: false
+					title: "Haz un banco de baterías"
+				}
+			]
+			rewards: [
+				{
+					id: "0A56DEC4280533CC"
+					type: "item"
+					item: "toughasnails:purified_water_bottle"
+				}
+			]
+		}
+		{
+			id: "0B65BC431DE2EF0D"
+			title: "Motor"
+			x: 6.0d
+			y: 0.0d
+			icon: "imcraftprof:generador"
+			description: [
+				"Pieza por pieza."
+				"Hace ruido, y el ruido atrae."
+			]
+			dependencies: [
+				"5613635AC30F72FB"
+			]
+			tasks: [
+				{
+					id: "16E3A99EA3932B1F"
+					type: "item"
+					item: "imcraftprof:generador"
+					consume_items: false
+					title: "Arma un generador"
+				}
+			]
+			rewards: [
+				{
+					id: "2911FFCB4C9E1365"
+					type: "item"
+					item: "imcraftprof:trapo"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "73A81E95AEFAADAF"
+			title: "Aceite que mueve"
+			x: 8.0d
+			y: 0.0d
+			icon: "imcraftprof:garrafa_biodiesel"
+			description: [
+				"Lo que sale de las semillas también quema."
+			]
+			dependencies: [
+				"0B65BC431DE2EF0D"
+			]
+			tasks: [
+				{
+					id: "3B56C3D728C9FE4E"
+					type: "item"
+					item: "imcraftprof:garrafa_biodiesel"
+					consume_items: false
+					title: "Consigue biodiésel"
+				}
+			]
+			rewards: [
+				{
+					id: "1529F9A199B7271F"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+		}
+		{
+			id: "2347025B34FD9D23"
+			title: "El río también"
+			x: 6.0d
+			y: 3.0d
+			icon: "imcraftprof:turbina_rio"
+			description: [
+				"El agua que corre empuja."
+			]
+			dependencies: [
+				"5613635AC30F72FB"
+			]
+			tasks: [
+				{
+					id: "777D497C79158298"
+					type: "item"
+					item: "imcraftprof:turbina_rio"
+					consume_items: false
+					title: "Pon una turbina de río"
+				}
+			]
+			rewards: [
+				{
+					id: "5C16F4F7238A8B74"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+		}
+		{
+			id: "423A7D58B754543D"
+			title: "Vapor"
+			x: 8.0d
+			y: 3.0d
+			icon: "imcraftprof:caldera_vapor"
+			description: [
+				"Fuego, agua y presión."
+				"Cuidado con la presión."
+			]
+			dependencies: [
+				"2347025B34FD9D23"
+			]
+			tasks: [
+				{
+					id: "43C91D81CB098440"
+					type: "item"
+					item: "imcraftprof:caldera_vapor"
+					consume_items: false
+					title: "Haz una caldera de vapor"
+				}
+			]
+			rewards: [
+				{
+					id: "2EEF273CFB13987C"
+					type: "item"
+					item: "imcraftprof:trapo"
+					count: 2
+				}
+			]
+		}
+	]
+	quest_links: [ ]
+}

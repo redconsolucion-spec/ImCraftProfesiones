@@ -1,0 +1,274 @@
+{
+	id: "78BB2D4EB094196E"
+	group: ""
+	order_index: 10
+	filename: "bodega"
+	title: "Bodega"
+	icon: "imcraftprof:arcon_chico"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	subtitle: [
+		"Guardar, cuidar y encontrar"
+	]
+	hide_quest_until_deps_complete: true
+	quests: [
+		{
+			id: "6B5BFF62226CC9BF"
+			title: "Guardar"
+			x: 0.0d
+			y: 1.5d
+			icon: "imcraftprof:arcon_chico"
+			description: [
+				"Un cofre se llena pronto."
+			]
+			dependencies: [
+				"051BB4B22456B608"
+			]
+			tasks: [
+				{
+					id: "17DDDBCA22CD799F"
+					type: "checkmark"
+					title: "Haz un contenedor"
+				}
+			]
+			rewards: [
+				{
+					id: "5BB725A80209E800"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+		}
+		{
+			id: "50BDE7E0911FEE16"
+			title: "Encontrar"
+			x: 2.0d
+			y: 1.5d
+			icon: "imcraftprof:terminal_directa"
+			description: [
+				"Guardar es fácil. Encontrar, no tanto."
+			]
+			dependencies: [
+				"6B5BFF62226CC9BF"
+			]
+			tasks: [
+				{
+					id: "460B64EE81021C78"
+					type: "item"
+					item: "imcraftprof:terminal_directa"
+					consume_items: false
+					title: "Pégale una terminal"
+				}
+			]
+			rewards: [
+				{
+					id: "62C89E2F485CB9DF"
+					type: "item"
+					item: "imcraftprof:trapo"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "57182162366CB3D5"
+			title: "Bajo llave"
+			x: 4.0d
+			y: 0.0d
+			icon: "imcraftprof:candado_almacen"
+			description: [
+				"Lo que guardas, alguien más lo quiere."
+			]
+			dependencies: [
+				"50BDE7E0911FEE16"
+			]
+			tasks: [
+				{
+					id: "2C426A32B0944384"
+					type: "checkmark"
+					title: "Ponle candado a un contenedor"
+				}
+			]
+			rewards: [
+				{
+					id: "0CAC5DC5F9EEABFE"
+					type: "item"
+					item: "toughasnails:purified_water_bottle"
+				}
+			]
+		}
+		{
+			id: "487A15BAD0160243"
+			title: "Ruido en la bodega"
+			x: 4.0d
+			y: 3.0d
+			icon: "imcraftprof:rata"
+			description: [
+				"Algo roe en la madera."
+				"La comida atrae."
+			]
+			dependencies: [
+				"50BDE7E0911FEE16"
+			]
+			tasks: [
+				{
+					id: "5E58F29AE2FBCA7D"
+					type: "checkmark"
+					title: "Encuentra señas de ratas"
+				}
+			]
+			rewards: [
+				{
+					id: "5C1AD08DF0263FCD"
+					type: "item"
+					item: "firstaid:bandage"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "2241367796272B7E"
+			title: "Una trampa"
+			x: 6.0d
+			y: 3.0d
+			icon: "imcraftprof:trampa_ratas"
+			description: [
+				"Con cebo funciona mejor."
+			]
+			dependencies: [
+				"487A15BAD0160243"
+			]
+			tasks: [
+				{
+					id: "0DDAF29BC757D2AE"
+					type: "checkmark"
+					title: "Atrapa una rata"
+				}
+			]
+			rewards: [
+				{
+					id: "36A6B527CCA3F4AF"
+					type: "item"
+					item: "toughasnails:purified_water_bottle"
+				}
+			]
+		}
+		{
+			id: "6CD4A464281B53CB"
+			title: "Frío"
+			x: 6.0d
+			y: 0.0d
+			icon: "imcraftprof:camara_fria"
+			description: [
+				"Una bodega fría guarda más tiempo."
+				"También gasta."
+			]
+			dependencies: [
+				"57182162366CB3D5"
+				"5613635AC30F72FB"
+			]
+			tasks: [
+				{
+					id: "39A0E5B3667B2CAB"
+					type: "item"
+					item: "imcraftprof:camara_fria"
+					consume_items: false
+					title: "Instala una cámara fría"
+				}
+			]
+			rewards: [
+				{
+					id: "19A26C5855D4D59E"
+					type: "item"
+					item: "toughasnails:purified_water_bottle"
+				}
+			]
+		}
+		{
+			id: "56B4A07CD3D4BF95"
+			title: "Tubos"
+			x: 8.0d
+			y: 1.5d
+			icon: "imcraftprof:tubo_vidrio"
+			description: [
+				"Lo que viaja por un tubo no lo cargas tú."
+			]
+			dependencies: [
+				"6CD4A464281B53CB"
+			]
+			tasks: [
+				{
+					id: "2FED33171F4E6971"
+					type: "checkmark"
+					title: "Une dos contenedores con tubos"
+				}
+			]
+			rewards: [
+				{
+					id: "230C2E99C1138507"
+					type: "item"
+					item: "imcraftprof:trapo"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "093F3353FC5D8676"
+			title: "Aire"
+			x: 10.0d
+			y: 0.0d
+			icon: "imcraftprof:compresor_aire"
+			description: [
+				"Sin aire, nada se mueve."
+			]
+			dependencies: [
+				"56B4A07CD3D4BF95"
+			]
+			tasks: [
+				{
+					id: "4097DD3836DE457D"
+					type: "checkmark"
+					title: "Pon un compresor o un fuelle"
+				}
+			]
+			rewards: [
+				{
+					id: "54E1B9BFD0612F35"
+					type: "item"
+					item: "imcraftprof:trapo"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "6823DDD3ECF7103A"
+			title: "Todo a la mano"
+			x: 10.0d
+			y: 3.0d
+			icon: "imcraftprof:terminal_red"
+			description: [
+				"Desde un solo lugar, todo."
+			]
+			dependencies: [
+				"093F3353FC5D8676"
+			]
+			tasks: [
+				{
+					id: "571F33875985FD8F"
+					type: "item"
+					item: "imcraftprof:terminal_red"
+					consume_items: false
+					title: "Haz una terminal de red"
+				}
+			]
+			rewards: [
+				{
+					id: "6E59AE5C4F268784"
+					type: "item"
+					item: "firstaid:bandage"
+					count: 2
+				}
+			]
+		}
+	]
+	quest_links: [ ]
+}

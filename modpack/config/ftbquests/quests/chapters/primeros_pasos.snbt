@@ -4,56 +4,117 @@
 	order_index: 0
 	filename: "primeros_pasos"
 	title: "Primeros pasos"
-	icon: "minecraft:compass"
+	icon: "imcraftprof:diario"
 	default_quest_shape: ""
 	default_hide_dependency_lines: false
 	subtitle: [
-		"Lo que hay que saber para no morir el primer día."
+		"Sobrevivir el primer día"
 	]
 	quests: [
 		{
-			id: "7D2AC04AE313F296"
-			title: "Otro día más"
+			id: "0CDBBD13145F4B56"
+			title: "¿Quién eres?"
 			x: 0.0d
-			y: 0.0d
-			icon: "minecraft:compass"
+			y: 1.5d
+			icon: "imcraftprof:diario"
 			shape: "gear"
-			size: 1.5d
+			size: 1.25d
 			description: [
-				"Abre «Mi personaje» con la K: ahí están tu profesión, tus habilidades y tus rasgos."
-				"Cada profesión empieza sabiendo algo de su oficio. Lo demás se aprende haciendo."
+				"Antes de salir, mírate bien."
+				"Tu profesión y tus rasgos deciden con qué empiezas y qué se te da mejor."
 			]
 			tasks: [
 				{
-					id: "354DC66F4BC8F05B"
+					id: "73FA5E571F6C93BA"
 					type: "checkmark"
-					title: "Ya lo vi"
+					title: "Abre «Mi personaje» (tecla K)"
 				}
 			]
 			rewards: [
 				{
-					id: "13A396EC1B1AEF89"
+					id: "1DB407F8AF444BB3"
 					type: "item"
-					item: "firstaid:bandage"
+					item: "firstaid:plaster"
 					count: 2
 				}
 			]
 		}
 		{
-			id: "29BFCE1F0043B49E"
-			title: "Agua que no enferme"
+			id: "6E393B076950C0A4"
+			title: "Lo que pesa"
 			x: 2.0d
-			y: -1.5d
+			y: 0.0d
+			icon: "imcraftprof:bascula"
 			description: [
-				"El agua de río o de charco enferma. Hiérvela o purifícala antes de tomarla."
-				"Con la N bebes de lo que traigas."
+				"Todo lo que cargas pesa. Cargar de más cansa y hace torpe."
+				"Pasa el ratón por las cosas antes de echarlas a la bolsa. Una mochila en la mano pesa algo menos que en el inventario."
 			]
 			dependencies: [
-				"7D2AC04AE313F296"
+				"0CDBBD13145F4B56"
 			]
 			tasks: [
 				{
-					id: "221D5C2BF302845D"
+					id: "6ACEF5BBAEACCE29"
+					type: "checkmark"
+					title: "Revisa tu carga en «Mi personaje»"
+				}
+			]
+			rewards: [
+				{
+					id: "7D038C97BAB5096D"
+					type: "item"
+					item: "imcraftprof:trapo"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "3E0606D02589161C"
+			title: "Un trapo para todo"
+			x: 2.0d
+			y: 3.0d
+			icon: "imcraftprof:trapo"
+			description: [
+				"La ropa vieja todavía sirve."
+				"Con algo de filo sale mejor que a mano."
+			]
+			dependencies: [
+				"0CDBBD13145F4B56"
+			]
+			tasks: [
+				{
+					id: "67BE782700ED644F"
+					type: "item"
+					item: "imcraftprof:trapo"
+					consume_items: false
+					title: "Consigue un trapo"
+				}
+			]
+			rewards: [
+				{
+					id: "3F7049E2F617D59D"
+					type: "item"
+					item: "firstaid:plaster"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "18423EBCB4340E3C"
+			title: "Agua que no enferme"
+			x: 0.0d
+			y: 4.5d
+			icon: "toughasnails:purified_water_bottle"
+			description: [
+				"El agua de río o de charco enferma."
+				"Hiérvela o purifícala. Con la N bebes de lo que traigas."
+			]
+			dependencies: [
+				"0CDBBD13145F4B56"
+			]
+			tasks: [
+				{
+					id: "022DDFD428FBD158"
 					type: "item"
 					item: "toughasnails:purified_water_bottle"
 					consume_items: false
@@ -62,65 +123,35 @@
 			]
 			rewards: [
 				{
-					id: "14B552B464B5B1EA"
-					type: "item"
-					item: "imcraftprof:trapo"
-					count: 2
-				}
-			]
-		}
-		{
-			id: "279C2FBE7D959A7C"
-			title: "Lo que se echa a perder"
-			x: 2.0d
-			y: 0.0d
-			icon: "imcraftprof:lata_vacia"
-			description: [
-				"La comida se pudre con el tiempo, más rápido con calor."
-				"Salar, secar, ahumar o enlatar la hace durar. Lo frío también ayuda."
-			]
-			dependencies: [
-				"7D2AC04AE313F296"
-			]
-			tasks: [
-				{
-					id: "52C1E79E1C23FC83"
-					type: "checkmark"
-					title: "Entendido"
-				}
-			]
-			rewards: [
-				{
-					id: "2407DF34B676C247"
+					id: "24DA1E5999660C7A"
 					type: "item"
 					item: "toughasnails:purified_water_bottle"
 				}
 			]
 		}
 		{
-			id: "60708F94CF7667C5"
-			title: "Herido"
-			x: 2.0d
-			y: 1.5d
+			id: "2681BB58AC1E8604"
+			title: "Tu primera herramienta"
+			x: 4.0d
+			y: 3.0d
+			icon: "imcraftprof:cabeza_pedernal_hacha"
 			description: [
-				"Las heridas se vendan. Una venda a tiempo evita lo peor."
-				"El doctor sabe más; los demás aprenden poco a poco con Primeros auxilios."
+				"Una cabeza, un mango y algo que la amarre."
+				"No todo necesita una mesa."
 			]
 			dependencies: [
-				"7D2AC04AE313F296"
+				"3E0606D02589161C"
 			]
 			tasks: [
 				{
-					id: "76E53F51EB7A9476"
-					type: "item"
-					item: "firstaid:bandage"
-					consume_items: false
-					title: "Ten una venda"
+					id: "7134B2F854C45424"
+					type: "checkmark"
+					title: "Arma una herramienta"
 				}
 			]
 			rewards: [
 				{
-					id: "6972A78E7D1CB4E4"
+					id: "2425AF3089E123C8"
 					type: "item"
 					item: "firstaid:plaster"
 					count: 2
@@ -128,58 +159,30 @@
 			]
 		}
 		{
-			id: "2ED96BE8634585C0"
-			title: "Una mesa propia"
-			x: 4.0d
-			y: -1.5d
+			id: "471B130525C88230"
+			title: "Leer también es trabajar"
+			x: 6.0d
+			y: 0.0d
+			icon: "imcraftprof:revista_carpinteria"
 			description: [
-				"Casi todo se hace en mesas: cada oficio tiene la suya."
-				"Si no sabes, a veces sale mal y pierdes el material. Lo que necesita nivel te avisa arriba de la ventana."
+				"Hay revistas y libritos tirados por ahí."
+				"Lo que lees, después te sale mejor."
+				""
+				"Se abre el capítulo «Oficios y mesas»."
 			]
 			dependencies: [
-				"7D2AC04AE313F296"
+				"6E393B076950C0A4"
 			]
 			tasks: [
 				{
-					id: "653A1CC1A37CF442"
-					type: "item"
-					item: "imcraftprof:mesa_trabajo"
-					consume_items: false
-					title: "Ten una mesa de trabajo"
-				}
-			]
-			rewards: [
-				{
-					id: "6A5E8C1B87BE84E4"
-					type: "xp_levels"
-					xp_levels: 1
-				}
-			]
-		}
-		{
-			id: "5940C53B779A6B24"
-			title: "Lo que cargas"
-			x: 4.0d
-			y: 1.5d
-			icon: "imcraftprof:mochila_lona"
-			description: [
-				"Todo pesa. Pasado tu límite vas más lento y te cansas."
-				"Una mochila puesta carga mejor; en la mano pesa un poco menos que en el inventario, pero no te ahorra lo de sus mejoras."
-				"Con la B abres la mochila que traes puesta."
-			]
-			dependencies: [
-				"7D2AC04AE313F296"
-			]
-			tasks: [
-				{
-					id: "4193C33459BE7E73"
+					id: "31D2B254EC5365D6"
 					type: "checkmark"
-					title: "Entendido"
+					title: "Lee una revista o un librito"
 				}
 			]
 			rewards: [
 				{
-					id: "68E088EB5EAD7A8F"
+					id: "37C786B8F22ED2E0"
 					type: "item"
 					item: "imcraftprof:trapo"
 					count: 2
@@ -187,65 +190,97 @@
 			]
 		}
 		{
-			id: "256E532776BE7C52"
-			title: "Aprender sin romper"
-			x: 4.0d
-			y: 0.0d
-			icon: "minecraft:book"
+			id: "0847328ED7A09201"
+			title: "Algo te oye"
+			x: 6.0d
+			y: 3.0d
+			icon: "imcraftprof:garrote"
 			description: [
-				"Revistas, libritos y casetes enseñan: leerlos baja las fallas de su tema."
-				"Fabricar también enseña, aunque salga mal."
+				"El ruido atrae cosas. Las latas sueltas en la bolsa también hacen ruido."
+				"Ten algo a la mano."
+				""
+				"Se abre el capítulo «Defenderse»."
 			]
 			dependencies: [
-				"2ED96BE8634585C0"
+				"2681BB58AC1E8604"
 			]
 			tasks: [
 				{
-					id: "3B9F4CA739367171"
+					id: "0B71AD2C18C44A1E"
 					type: "checkmark"
-					title: "Entendido"
+					title: "Ten un arma en la mano"
 				}
 			]
 			rewards: [
 				{
-					id: "78B3F6077F958BC5"
+					id: "0C6844030A7D7027"
+					type: "item"
+					item: "imcraftprof:trapo"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "5F490D72C05E0090"
+			title: "Mañana también hay que comer"
+			x: 4.0d
+			y: 1.5d
+			icon: "imcraftprof:comida_echada_a_perder"
+			description: [
+				"Lo que juntas hoy no estará igual en unos días."
+				""
+				"Se abre el capítulo «La despensa»."
+			]
+			dependencies: [
+				"0CDBBD13145F4B56"
+			]
+			tasks: [
+				{
+					id: "465009A89D60196F"
+					type: "checkmark"
+					title: "Junta comida"
+				}
+			]
+			rewards: [
+				{
+					id: "1ABB7BF2C0C25E8E"
 					type: "xp_levels"
 					xp_levels: 1
 				}
 			]
 		}
 		{
-			id: "073C96D2CD50FA66"
+			id: "25F48B69C17BA4F0"
 			title: "Con esmero"
-			x: 6.0d
-			y: -1.5d
+			x: 8.0d
+			y: 0.0d
 			icon: "minecraft:experience_bottle"
 			description: [
 				"Mayúsculas + clic en el resultado de una mesa: gastas niveles de experiencia y te sale bien, y mejor."
-				"Lo difícil cuesta más niveles. Si no te alcanzan, se hace normal."
+				"Lo difícil cuesta más. Si no te alcanzan, se hace normal."
 			]
 			dependencies: [
-				"2ED96BE8634585C0"
+				"471B130525C88230"
 			]
 			tasks: [
 				{
-					id: "0DCE763F10954CFC"
+					id: "0121ECEC1342F79E"
 					type: "checkmark"
 					title: "Entendido"
 				}
 			]
 			rewards: [
 				{
-					id: "5CA8F6F7BFA69DF6"
+					id: "5D4CCFC845EAC5FF"
 					type: "xp_levels"
-					xp_levels: 2
+					xp_levels: 1
 				}
 			]
 		}
 		{
-			id: "0D4D91BD5C24CCD9"
+			id: "1FE7226E234A7541"
 			title: "Escribe lo que sabes"
-			x: 6.0d
+			x: 10.0d
 			y: 0.0d
 			icon: "minecraft:writable_book"
 			description: [
@@ -253,35 +288,49 @@
 				"Con dos papeles más sale una revista. La muestra se te devuelve; escribir cuesta experiencia."
 			]
 			dependencies: [
-				"256E532776BE7C52"
-				"073C96D2CD50FA66"
+				"25F48B69C17BA4F0"
 			]
-			hide_until_deps_complete: true
 			tasks: [
 				{
-					id: "020E3FC4A628DF88"
+					id: "7036CC68F0ACAC46"
 					type: "checkmark"
 					title: "Entendido"
 				}
 			]
+			rewards: [
+				{
+					id: "26232300FE4ED472"
+					type: "item"
+					item: "firstaid:bandage"
+					count: 2
+				}
+			]
 		}
 		{
-			id: "0DBADF0504DEA771"
+			id: "092DA3BC9D7B8120"
 			title: "Tus oficios"
-			x: 6.0d
+			x: 8.0d
 			y: 1.5d
 			icon: "imcraftprof:mesa_trabajo"
 			description: [
 				"En «Tus oficios» aparece lo que abre cada nivel de cada habilidad, cuando llegas a él."
 			]
 			dependencies: [
-				"256E532776BE7C52"
+				"471B130525C88230"
 			]
 			tasks: [
 				{
-					id: "6C154B2468552B0B"
+					id: "517D70A5287E3A4D"
 					type: "checkmark"
 					title: "Ya lo vi"
+				}
+			]
+			rewards: [
+				{
+					id: "78429561354F05B7"
+					type: "item"
+					item: "firstaid:plaster"
+					count: 2
 				}
 			]
 		}

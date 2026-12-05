@@ -68,6 +68,19 @@ public final class FtbCompat {
                 else p.removeTag(t);
             }
         }
+        etiquetasTitulo(p);
+    }
+
+    /** 5.20.1: etiquetas de título para el capítulo secreto: imcraft_maestro e imcraft_leyenda (mientras lo sea). */
+    public static void etiquetasTitulo(ServerPlayer p) {
+        if (p == null) return;
+        boolean activas = KitConfig.settings().ftb_etiquetas_nivel;
+        boolean maestro = activas && !PlayerData.root(p).getString(Leyenda.MAESTRO_DE).isEmpty();
+        boolean leyenda = activas && !Leyenda.habilidadesDe(p).isEmpty();
+        if (maestro) p.addTag(PREFIJO + "maestro");
+        else p.removeTag(PREFIJO + "maestro");
+        if (leyenda) p.addTag(PREFIJO + "leyenda");
+        else p.removeTag(PREFIJO + "leyenda");
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)

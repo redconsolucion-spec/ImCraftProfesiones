@@ -1,0 +1,161 @@
+{
+	id: "76687B2A9D1F1827"
+	group: ""
+	order_index: 4
+	filename: "fragua_y_yunque"
+	title: "Fragua y yunque"
+	icon: "imcraftprof:fragua"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	subtitle: [
+		"Fuego, moldes y metal"
+	]
+	hide_quest_until_deps_complete: true
+	quests: [
+		{
+			id: "31741A57B02D31DC"
+			title: "Fuego que funde"
+			x: 0.0d
+			y: 1.5d
+			icon: "imcraftprof:fragua"
+			description: [
+				"Un crisol, combustible y paciencia."
+			]
+			dependencies: [
+				"0F7F313CC9EB8427"
+			]
+			tasks: [
+				{
+					id: "6B3AE20A5FEA2BAC"
+					type: "item"
+					item: "imcraftprof:fragua"
+					consume_items: false
+					title: "Haz una fragua"
+				}
+			]
+			rewards: [
+				{
+					id: "7C2E99B19F8D7687"
+					type: "item"
+					item: "firstaid:bandage"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "1B58409FBFB6A9A1"
+			title: "Primero barro"
+			x: 2.0d
+			y: 1.5d
+			icon: "imcraftprof:molde_hacha_barro"
+			description: [
+				"Antes del metal, la forma."
+			]
+			dependencies: [
+				"31741A57B02D31DC"
+			]
+			tasks: [
+				{
+					id: "268A3466743DF5EC"
+					type: "checkmark"
+					title: "Haz un molde"
+				}
+			]
+			rewards: [
+				{
+					id: "0C7E6BC4D3889BEB"
+					type: "item"
+					item: "firstaid:plaster"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "5E266183CA832D75"
+			title: "El mango cuenta"
+			x: 4.0d
+			y: 0.0d
+			icon: "imcraftprof:mango_forrado"
+			description: [
+				"Una buena cabeza en un mal mango no sirve de mucho."
+			]
+			dependencies: [
+				"1B58409FBFB6A9A1"
+			]
+			tasks: [
+				{
+					id: "7A39629E3701020A"
+					type: "checkmark"
+					title: "Haz un mango"
+				}
+			]
+			rewards: [
+				{
+					id: "36E3805E7E7A6202"
+					type: "item"
+					item: "firstaid:plaster"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "064585F00662337E"
+			title: "Filo"
+			x: 4.0d
+			y: 3.0d
+			icon: "imcraftprof:cuchillo_hierro"
+			description: [
+				"Un cuchillo sirve para más que pelear."
+			]
+			dependencies: [
+				"1B58409FBFB6A9A1"
+			]
+			tasks: [
+				{
+					id: "56B9D8359B9B464E"
+					type: "checkmark"
+					title: "Haz un cuchillo de metal"
+				}
+			]
+			rewards: [
+				{
+					id: "0A4E7C8F935C371A"
+					type: "item"
+					item: "firstaid:bandage"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "39EC94C9FD7C6A77"
+			title: "Algo distinto"
+			x: 6.0d
+			y: 1.5d
+			icon: "imcraftprof:mazo_oro"
+			description: [
+				"A veces sale algo mejor de lo que esperabas."
+				"Míralo bien."
+			]
+			dependencies: [
+				"5E266183CA832D75"
+				"064585F00662337E"
+			]
+			tasks: [
+				{
+					id: "118A68C27106E32D"
+					type: "checkmark"
+					title: "Fabrica una pieza poco común"
+				}
+			]
+			rewards: [
+				{
+					id: "4B0425AE2D337D21"
+					type: "item"
+					item: "firstaid:bandage"
+					count: 2
+				}
+			]
+		}
+	]
+	quest_links: [ ]
+}

@@ -1,0 +1,192 @@
+{
+	id: "5CA8A927DD551F63"
+	group: ""
+	order_index: 6
+	filename: "lo_que_cargas"
+	title: "Lo que cargas"
+	icon: "imcraftprof:mochila_excursionista"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	subtitle: [
+		"Ropa, retales y mochilas"
+	]
+	hide_quest_until_deps_complete: true
+	quests: [
+		{
+			id: "4A5CF29B7126FC92"
+			title: "Retales"
+			x: 0.0d
+			y: 1.5d
+			icon: "imcraftprof:retal_cuero"
+			description: [
+				"Cada tela tiene su uso."
+				"No es lo mismo cuero que mezclilla."
+			]
+			dependencies: [
+				"3E0606D02589161C"
+			]
+			tasks: [
+				{
+					id: "4B2DC93BF6D0909B"
+					type: "checkmark"
+					title: "Consigue un retal"
+				}
+			]
+			rewards: [
+				{
+					id: "69F9A1B7534B14DA"
+					type: "item"
+					item: "firstaid:bandage"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "7BBDF635BCFE9068"
+			title: "La primera mochila"
+			x: 2.0d
+			y: 1.5d
+			icon: "imcraftprof:mochila_bolsa_trapos"
+			description: [
+				"Algo es mejor que nada."
+				"Con la B abres la que traes puesta."
+			]
+			dependencies: [
+				"4A5CF29B7126FC92"
+			]
+			tasks: [
+				{
+					id: "32F4E4BC1613F082"
+					type: "checkmark"
+					title: "Ponte una mochila"
+				}
+			]
+			rewards: [
+				{
+					id: "4F5A44C9D3CDF27E"
+					type: "item"
+					item: "toughasnails:purified_water_bottle"
+				}
+			]
+		}
+		{
+			id: "2142AE58343931AF"
+			title: "Coser"
+			x: 4.0d
+			y: 0.0d
+			icon: "imcraftprof:costura"
+			description: [
+				"Lo roto se arregla."
+				"Con hilo y paciencia."
+			]
+			dependencies: [
+				"7BBDF635BCFE9068"
+			]
+			tasks: [
+				{
+					id: "69EC03647D4FEAB6"
+					type: "item"
+					item: "imcraftprof:costura"
+					consume_items: false
+					title: "Haz una mesa de costura"
+				}
+			]
+			rewards: [
+				{
+					id: "0CEF82744E0E391F"
+					type: "item"
+					item: "firstaid:plaster"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "55E402439578C431"
+			title: "Agua a la espalda"
+			x: 4.0d
+			y: 3.0d
+			icon: "imcraftprof:mochila_hidratacion"
+			description: [
+				"Beber sin detenerte."
+			]
+			dependencies: [
+				"7BBDF635BCFE9068"
+			]
+			tasks: [
+				{
+					id: "0CD00C695C81F1CE"
+					type: "item"
+					item: "imcraftprof:mochila_hidratacion"
+					consume_items: false
+					title: "Consigue una mochila de hidratación"
+				}
+			]
+			rewards: [
+				{
+					id: "272FC88DE03C887A"
+					type: "item"
+					item: "toughasnails:purified_water_bottle"
+				}
+			]
+		}
+		{
+			id: "7EA600564F1EEC6F"
+			title: "Lo tuyo es tuyo"
+			x: 6.0d
+			y: 0.0d
+			icon: "imcraftprof:candado_almacen"
+			description: [
+				"Algunas cosas mejor bajo llave."
+			]
+			dependencies: [
+				"2142AE58343931AF"
+			]
+			tasks: [
+				{
+					id: "3F5169A1517C9121"
+					type: "checkmark"
+					title: "Ponle un candado a tu mochila"
+				}
+			]
+			rewards: [
+				{
+					id: "38CE84C1389DBB09"
+					type: "item"
+					item: "firstaid:bandage"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "35C39D395A6E98DB"
+			title: "Más espacio, más peso"
+			x: 6.0d
+			y: 3.0d
+			icon: "imcraftprof:mochila_militar_grande"
+			description: [
+				"Una mochila grande no te hace más fuerte."
+			]
+			dependencies: [
+				"55E402439578C431"
+			]
+			tasks: [
+				{
+					id: "671DFD8C505ED083"
+					type: "item"
+					item: "imcraftprof:mochila_militar_grande"
+					consume_items: false
+					title: "Consigue una mochila grande"
+				}
+			]
+			rewards: [
+				{
+					id: "1479311AE3DD2CD0"
+					type: "item"
+					item: "firstaid:bandage"
+					count: 2
+				}
+			]
+		}
+	]
+	quest_links: [ ]
+}

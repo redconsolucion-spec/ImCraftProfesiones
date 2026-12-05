@@ -1,0 +1,225 @@
+{
+	id: "6A416AE093CB744B"
+	group: ""
+	order_index: 3
+	filename: "oficios_y_mesas"
+	title: "Oficios y mesas"
+	icon: "imcraftprof:mesa_trabajo"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	subtitle: [
+		"Cada mesa sabe hacer lo suyo"
+	]
+	hide_quest_until_deps_complete: true
+	quests: [
+		{
+			id: "051BB4B22456B608"
+			title: "La mesa de trabajo"
+			x: 0.0d
+			y: 1.5d
+			icon: "imcraftprof:mesa_trabajo"
+			description: [
+				"Casi todo se hace en una mesa."
+				"Lo que no sale aquí, sale en otra. Lo que necesita nivel te avisa arriba de la ventana."
+			]
+			dependencies: [
+				"471B130525C88230"
+			]
+			tasks: [
+				{
+					id: "751C070D2155ED45"
+					type: "item"
+					item: "imcraftprof:mesa_trabajo"
+					consume_items: false
+					title: "Haz una mesa de trabajo"
+				}
+			]
+			rewards: [
+				{
+					id: "780769B8AC020536"
+					type: "item"
+					item: "imcraftprof:trapo"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "0F7F313CC9EB8427"
+			title: "Madera"
+			x: 2.0d
+			y: 0.0d
+			icon: "imcraftprof:banco_carpintero"
+			description: [
+				"Hay quien sabe tratar la madera."
+				"Con práctica, tú también."
+				""
+				"Se abre el capítulo «Fragua y yunque»."
+			]
+			dependencies: [
+				"051BB4B22456B608"
+			]
+			tasks: [
+				{
+					id: "55CE8B3C3FCA28E9"
+					type: "item"
+					item: "imcraftprof:banco_carpintero"
+					consume_items: false
+					title: "Haz un banco de carpintero"
+				}
+			]
+			rewards: [
+				{
+					id: "48995633819BAC24"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+		}
+		{
+			id: "2F9EE0137BD8FC32"
+			title: "Fallar enseña"
+			x: 2.0d
+			y: 3.0d
+			icon: "imcraftprof:libro_carpinteria_1"
+			description: [
+				"Si algo sale mal, no todo se pierde."
+				"Algo aprendiste."
+			]
+			dependencies: [
+				"051BB4B22456B608"
+			]
+			tasks: [
+				{
+					id: "50260131FEB50AE5"
+					type: "checkmark"
+					title: "Falla al hacer algo"
+				}
+			]
+			rewards: [
+				{
+					id: "721A77B537DCD8BE"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+		}
+		{
+			id: "0FBCA29B3F0932EE"
+			title: "Taller"
+			x: 4.0d
+			y: 0.0d
+			icon: "imcraftprof:taller_mecanico"
+			description: [
+				"Desarmar también es un oficio."
+			]
+			dependencies: [
+				"0F7F313CC9EB8427"
+			]
+			tasks: [
+				{
+					id: "6B67122E2A7E260F"
+					type: "item"
+					item: "imcraftprof:taller_mecanico"
+					consume_items: false
+					title: "Haz un taller mecánico"
+				}
+			]
+			rewards: [
+				{
+					id: "00FEB7853539DED6"
+					type: "item"
+					item: "toughasnails:purified_water_bottle"
+				}
+			]
+		}
+		{
+			id: "18B3AD5845FA41E1"
+			title: "Chispas"
+			x: 6.0d
+			y: 0.0d
+			icon: "imcraftprof:soldadura"
+			description: [
+				"El metal se une con calor."
+				"Cuídate los ojos."
+			]
+			dependencies: [
+				"0FBCA29B3F0932EE"
+			]
+			tasks: [
+				{
+					id: "00376699011B84DA"
+					type: "item"
+					item: "imcraftprof:soldadura"
+					consume_items: false
+					title: "Haz una mesa de soldadura"
+				}
+			]
+			rewards: [
+				{
+					id: "7B9E3CAD3E257208"
+					type: "item"
+					item: "toughasnails:purified_water_bottle"
+				}
+			]
+		}
+		{
+			id: "3A65089A1900869B"
+			title: "Circuitos"
+			x: 6.0d
+			y: 3.0d
+			icon: "imcraftprof:banco_electronica"
+			description: [
+				"Lo que se enciende también se arma."
+			]
+			dependencies: [
+				"0FBCA29B3F0932EE"
+			]
+			tasks: [
+				{
+					id: "22B3690DAC36D497"
+					type: "item"
+					item: "imcraftprof:banco_electronica"
+					consume_items: false
+					title: "Haz un banco de electrónica"
+				}
+			]
+			rewards: [
+				{
+					id: "4ECD212EB61DAE2F"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+		}
+		{
+			id: "72BF0F295B816505"
+			title: "Cuidar la mesa"
+			x: 4.0d
+			y: 3.0d
+			icon: "imcraftprof:mejora_tornillo_banco"
+			description: [
+				"Lo que le pones a una mesa la mejora."
+				"Nada dura para siempre."
+			]
+			dependencies: [
+				"2F9EE0137BD8FC32"
+			]
+			tasks: [
+				{
+					id: "24C9D0D6D70C79B8"
+					type: "checkmark"
+					title: "Ponle una mejora a una mesa"
+				}
+			]
+			rewards: [
+				{
+					id: "3DDC3CBF9318F16B"
+					type: "item"
+					item: "firstaid:bandage"
+					count: 2
+				}
+			]
+		}
+	]
+	quest_links: [ ]
+}

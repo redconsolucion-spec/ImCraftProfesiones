@@ -265,6 +265,7 @@ public final class Leyenda {
     public static void refrescarNombre(ServerPlayer p) {
         p.refreshDisplayName();
         p.refreshTabListName();
+        FtbCompat.etiquetasTitulo(p); // 5.20.1: misiones secretas (imcraft_maestro, imcraft_leyenda)
     }
 
     @SubscribeEvent

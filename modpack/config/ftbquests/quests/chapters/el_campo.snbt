@@ -1,0 +1,134 @@
+{
+	id: "4549AD2D2C444FE7"
+	group: ""
+	order_index: 11
+	filename: "el_campo"
+	title: "El campo"
+	icon: "imcraftprof:composta"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	subtitle: [
+		"Tierra, molino y sal"
+	]
+	hide_quest_until_deps_complete: true
+	quests: [
+		{
+			id: "2DB6A34C34DD944B"
+			title: "Nada se tira"
+			x: 0.0d
+			y: 1.5d
+			icon: "imcraftprof:compostera"
+			description: [
+				"Lo que se echó a perder todavía sirve."
+			]
+			dependencies: [
+				"198E3203E8260DBF"
+			]
+			tasks: [
+				{
+					id: "2C4E22589E0FD4CF"
+					type: "item"
+					item: "imcraftprof:compostera"
+					consume_items: false
+					title: "Haz una compostera"
+				}
+			]
+			rewards: [
+				{
+					id: "46BA857C51D2BD9E"
+					type: "item"
+					item: "toughasnails:purified_water_bottle"
+				}
+			]
+		}
+		{
+			id: "453F676025809E45"
+			title: "Tierra buena"
+			x: 2.0d
+			y: 1.5d
+			icon: "imcraftprof:composta"
+			description: [
+				"La tierra cansada pide algo de vuelta."
+			]
+			dependencies: [
+				"2DB6A34C34DD944B"
+			]
+			tasks: [
+				{
+					id: "2DA0D62E2ED596C6"
+					type: "checkmark"
+					title: "Abona la tierra"
+				}
+			]
+			rewards: [
+				{
+					id: "7C63F415495F0169"
+					type: "item"
+					item: "imcraftprof:trapo"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "1C0235C963786BCF"
+			title: "Piedras que muelen"
+			x: 4.0d
+			y: 0.0d
+			icon: "imcraftprof:molino"
+			description: [
+				"El grano entero no se come igual."
+			]
+			dependencies: [
+				"453F676025809E45"
+			]
+			tasks: [
+				{
+					id: "066241C539D5D32B"
+					type: "item"
+					item: "imcraftprof:molino"
+					consume_items: false
+					title: "Haz un molino"
+				}
+			]
+			rewards: [
+				{
+					id: "41C8D2329BA503DC"
+					type: "item"
+					item: "imcraftprof:trapo"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "2BF14564254223EE"
+			title: "Sal de mina"
+			x: 4.0d
+			y: 3.0d
+			icon: "imcraftprof:roca_salina_rica"
+			description: [
+				"No toda la piedra es piedra."
+			]
+			dependencies: [
+				"453F676025809E45"
+			]
+			tasks: [
+				{
+					id: "3EF9F7F5B0AC40B1"
+					type: "item"
+					item: "imcraftprof:roca_salina_rica"
+					consume_items: false
+					title: "Consigue roca salina"
+				}
+			]
+			rewards: [
+				{
+					id: "7FFC49ED2201C89D"
+					type: "item"
+					item: "firstaid:bandage"
+					count: 2
+				}
+			]
+		}
+	]
+	quest_links: [ ]
+}

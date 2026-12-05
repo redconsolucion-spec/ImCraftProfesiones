@@ -1,0 +1,188 @@
+{
+	id: "610A1B0DE110C9CD"
+	group: ""
+	order_index: 7
+	filename: "salud"
+	title: "Salud"
+	icon: "imcraftprof:antibioticos"
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	subtitle: [
+		"Golpes, heridas y lo que comes"
+	]
+	hide_quest_until_deps_complete: true
+	quests: [
+		{
+			id: "54E9E004C130A5EA"
+			title: "Herido"
+			x: 0.0d
+			y: 0.0d
+			icon: "firstaid:bandage"
+			description: [
+				"Las heridas se vendan. Una venda a tiempo evita lo peor."
+			]
+			dependencies: [
+				"0CDBBD13145F4B56"
+			]
+			tasks: [
+				{
+					id: "6FFFA619146A7229"
+					type: "item"
+					item: "firstaid:bandage"
+					consume_items: false
+					title: "Ten una venda"
+				}
+			]
+			rewards: [
+				{
+					id: "3BFE637D25DF35E5"
+					type: "xp_levels"
+					xp_levels: 1
+				}
+			]
+		}
+		{
+			id: "4026A88C7C5371D6"
+			title: "Duele"
+			x: 0.0d
+			y: 3.0d
+			icon: "imcraftprof:analgesicos"
+			description: [
+				"El dolor avisa. Callarlo no lo cura."
+			]
+			dependencies: [
+				"0CDBBD13145F4B56"
+			]
+			tasks: [
+				{
+					id: "5822CCB442ED70EC"
+					type: "checkmark"
+					title: "Toma algo para el dolor"
+				}
+			]
+			rewards: [
+				{
+					id: "6C687BB0837B1FC8"
+					type: "item"
+					item: "firstaid:plaster"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "346E7634F6912490"
+			title: "Inmovilizar"
+			x: 2.0d
+			y: 1.5d
+			icon: "imcraftprof:ferula"
+			description: [
+				"Lo roto necesita estar quieto."
+			]
+			dependencies: [
+				"4026A88C7C5371D6"
+			]
+			tasks: [
+				{
+					id: "5FF33D5A5471C09D"
+					type: "checkmark"
+					title: "Usa una férula"
+				}
+			]
+			rewards: [
+				{
+					id: "1DA6372F2AD09808"
+					type: "item"
+					item: "toughasnails:purified_water_bottle"
+				}
+			]
+		}
+		{
+			id: "20D9A882DFF4B1C9"
+			title: "Herida sucia"
+			x: 2.0d
+			y: 4.5d
+			icon: "imcraftprof:antibioticos"
+			description: [
+				"Una herida que no se cuida se complica."
+			]
+			dependencies: [
+				"4026A88C7C5371D6"
+			]
+			tasks: [
+				{
+					id: "5D298584EA74387C"
+					type: "checkmark"
+					title: "Cura una infección"
+				}
+			]
+			rewards: [
+				{
+					id: "0BC92099706F3203"
+					type: "item"
+					item: "firstaid:bandage"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "11E4742506E744E3"
+			title: "Manos firmes"
+			x: 4.0d
+			y: 3.0d
+			icon: "imcraftprof:instrumental"
+			description: [
+				"Algunas cosas solo se arreglan con lo adecuado."
+			]
+			dependencies: [
+				"346E7634F6912490"
+				"20D9A882DFF4B1C9"
+			]
+			tasks: [
+				{
+					id: "232978D450754672"
+					type: "item"
+					item: "imcraftprof:instrumental"
+					consume_items: false
+					title: "Consigue instrumental"
+				}
+			]
+			rewards: [
+				{
+					id: "685CB56D8163E8C8"
+					type: "item"
+					item: "imcraftprof:trapo"
+					count: 2
+				}
+			]
+		}
+		{
+			id: "63CC1C56C4536286"
+			title: "Lo que comes, pesa"
+			x: 6.0d
+			y: 3.0d
+			icon: "imcraftprof:bascula"
+			description: [
+				"No solo importa cuánto comes."
+			]
+			dependencies: [
+				"11E4742506E744E3"
+			]
+			tasks: [
+				{
+					id: "396ACC9FC02393A7"
+					type: "checkmark"
+					title: "Pésate en una báscula"
+				}
+			]
+			rewards: [
+				{
+					id: "195D726A073710C0"
+					type: "item"
+					item: "firstaid:plaster"
+					count: 2
+				}
+			]
+		}
+	]
+	quest_links: [ ]
+}
