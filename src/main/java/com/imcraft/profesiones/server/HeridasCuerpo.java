@@ -55,7 +55,6 @@ import java.util.UUID;
 public final class HeridasCuerpo {
 
     private static final String KEY = ImcraftProfesiones.MODID + "_heridas";
-    private static final long TICKS_DIA = 24000L;
     private static final int MAX = 24;
 
     /** Vida de las 8 partes justo antes de los golpes de este tick. */
@@ -105,7 +104,7 @@ public final class HeridasCuerpo {
         Heridas.Tipo t = Heridas.tipo(tipo);
         if (t == null || Heridas.parte(parte) == null) return;
         long ahora = p.level().getGameTime();
-        long sana = ahora + (long) (t.dias() * TICKS_DIA);
+        long sana = ahora + (long) (t.dias() * Tiempo.dia());
         long sangra = t.sangra() > 0 ? ahora + t.sangra() * 20L : 0;
         List<Heridas.Herida> l = lista(p);
         for (int i = 0; i < l.size(); i++) {

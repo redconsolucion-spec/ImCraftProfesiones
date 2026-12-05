@@ -26,7 +26,6 @@ import java.util.UUID;
 public final class Salud {
 
     private static final String KEY = ImcraftProfesiones.MODID + "_salud";
-    private static final long TICKS_DIA = 24000L;
 
     private static final UUID VIDA_ID = UUID.fromString("6f1b6c2e-3a41-4c55-9d1e-0a1b2c3d4e21");
     private static final UUID VEL_ID = UUID.fromString("6f1b6c2e-3a41-4c55-9d1e-0a1b2c3d4e22");
@@ -164,7 +163,7 @@ public final class Salud {
     public static void bajar(ServerPlayer p) {
         double dias = KitConfig.settings().riesgo_dias_para_bajar;
         if (dias <= 0) return;
-        long periodo = (long) (dias * TICKS_DIA);
+        long periodo = (long) (dias * com.imcraft.profesiones.server.Tiempo.dia());
         long ahora = p.level().getGameTime();
         CompoundTag r = root(p);
         boolean cambio = false;

@@ -64,7 +64,6 @@ public final class Comida {
     public static final String TAG = "imcraft_com";
     public static final byte AMBIENTE = 0, REFRI = 1, CONGELADOR = 2, HIELERA = 3, FRIO = 4;
     private static final long CUBETA = 1200;
-    private static final long DIA = 24000;
     private static final String VISTO = "imcraftprof_comida_vista";
 
     private static final Pattern CRUDO = Pattern.compile("(^|_)(raw|crud[oa]s?)(_|$)");
@@ -847,7 +846,7 @@ public final class Comida {
                 boolean ok = pat.startsWith("#") ? st.is(ItemTags.create(new ResourceLocation(pat.substring(1)))) : coincide(full, pat);
                 if (!ok) continue;
                 try {
-                    return new Info((int) Math.round(Double.parseDouble(r.substring(k + 1).trim()) * DIA), pescado || carne, grupo);
+                    return new Info((int) Math.round(Double.parseDouble(r.substring(k + 1).trim()) * com.imcraft.profesiones.server.Tiempo.dia()), pescado || carne, grupo);
                 } catch (NumberFormatException ex) {
                     return new Info(0, false, grupo);
                 }
@@ -871,7 +870,7 @@ public final class Comida {
         } else {
             dias = a.comida_dias_otro;
         }
-        return new Info((int) Math.round(dias * DIA), pescado || carne, grupo);
+        return new Info((int) Math.round(dias * com.imcraft.profesiones.server.Tiempo.dia()), pescado || carne, grupo);
     }
 
     /** ¿Se puede cocinar en el horno y sale comida? (así se sabe que está cruda, para cualquier mod). */

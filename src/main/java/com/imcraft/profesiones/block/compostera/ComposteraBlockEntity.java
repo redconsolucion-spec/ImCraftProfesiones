@@ -30,9 +30,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  */
 public class ComposteraBlockEntity extends BlockEntity {
 
-    private static final long DIA = 24000;
     private int verdes, secos;
-    private long progreso, mojadaHasta, volteada = -DIA;
+    private long progreso, mojadaHasta, volteada = -24000;
     private boolean lista;
     /** 5.10: para la calidad: suma de la mezcla y de la humedad por segundo, segundos, volteos y lo distinto que se echó. */
     private double sumaMezcla, sumaHumeda;
@@ -138,7 +137,7 @@ public class ComposteraBlockEntity extends BlockEntity {
                 msg(p, "Todavía no hay qué voltear.", ChatFormatting.GRAY);
                 return;
             }
-            if (ahora - volteada < DIA) {
+            if (ahora - volteada < com.imcraft.profesiones.server.Tiempo.dia()) {
                 msg(p, "Ya la volteaste hoy.", ChatFormatting.GRAY);
                 return;
             }
@@ -153,7 +152,7 @@ public class ComposteraBlockEntity extends BlockEntity {
             return;
         }
         if (mano.is(Items.WATER_BUCKET)) {
-            mojadaHasta = ahora + DIA;
+            mojadaHasta = ahora + com.imcraft.profesiones.server.Tiempo.dia();
             if (!p.getAbilities().instabuild) p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new ItemStack(Items.BUCKET));
             sl.playSound(null, worldPosition, SoundEvents.BUCKET_EMPTY, SoundSource.BLOCKS, 1F, 1F);
             msg(p, "La mojaste: madura más rápido un día.", ChatFormatting.GREEN);
@@ -246,7 +245,7 @@ public class ComposteraBlockEntity extends BlockEntity {
         secos = t.getInt("secos");
         progreso = t.getLong("progreso");
         mojadaHasta = t.getLong("mojada");
-        volteada = t.contains("volteada") ? t.getLong("volteada") : -DIA;
+        volteada = t.contains("volteada") ? t.getLong("volteada") : -24000;
         lista = t.getBoolean("lista");
         sumaMezcla = t.getDouble("sm");
         sumaHumeda = t.getDouble("sh");

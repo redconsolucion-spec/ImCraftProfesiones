@@ -290,7 +290,7 @@ public class AlmacenBlockEntity extends BlockEntity {
         if (pasado < 200) return;
         long desde = repaso;
         repaso = ahora;
-        double dias = pasado / 24000.0;
+        double dias = pasado / (double) com.imcraft.profesiones.server.Tiempo.dia();
         boolean exp = expuesto();
         double vel = desgasteBase(tamano()) * (exp ? (level.isRainingAt(worldPosition.above()) ? 6 : 3) : 1);
         if (ahora < tratadoHasta) vel *= 0.5;
@@ -454,7 +454,7 @@ public class AlmacenBlockEntity extends BlockEntity {
         int antes = ratas;
         if (veneno > 0) {
             if (ratas > 0 && ahora - veneno >= 12000) muertas(ratas);
-            if (ahora - veneno > 24000L * a.ratas_veneno_dias) veneno = 0;
+            if (ahora - veneno > com.imcraft.profesiones.server.Tiempo.dia() * a.ratas_veneno_dias) veneno = 0;
         }
         if (ratas == 0) {
             parto = 0;
@@ -467,7 +467,7 @@ public class AlmacenBlockEntity extends BlockEntity {
                     if (r.nextDouble() < tirada(pd, dias)) {
                         ratas = 1;
                         agujero = true;
-                        if (r.nextDouble() < a.ratas_prenada) parto = ahora + (long) (24000 * (3 + 2 * r.nextDouble()));
+                        if (r.nextDouble() < a.ratas_prenada) parto = ahora + (long) (com.imcraft.profesiones.server.Tiempo.dia() * (3 + 2 * r.nextDouble()));
                     }
                 }
             }
@@ -481,7 +481,7 @@ public class AlmacenBlockEntity extends BlockEntity {
             parto = 0;
             Ratas.chillido(level, worldPosition, true);
         } else if (parto == 0 && ratas >= 2 && ratas < a.ratas_max && r.nextDouble() < tirada(0.08, dias))
-            parto = ahora + (long) (24000 * (3 + 2 * r.nextDouble()));
+            parto = ahora + (long) (com.imcraft.profesiones.server.Tiempo.dia() * (3 + 2 * r.nextDouble()));
         if ((trampa == Ratas.ARMADA || trampa == Ratas.CON_CEBO) && r.nextDouble() < tirada(trampa == Ratas.CON_CEBO ? 0.9 : 0.5, dias)) {
             ratas--;
             trampa = Ratas.ATRAPO;
@@ -599,7 +599,7 @@ public class AlmacenBlockEntity extends BlockEntity {
         ultimoArreglo = ahora;
         revisar();
         estado = Math.min(100, estado + puntos);
-        if (diasSebo > 0) tratadoHasta = ahora + diasSebo * 24000L;
+        if (diasSebo > 0) tratadoHasta = ahora + diasSebo * com.imcraft.profesiones.server.Tiempo.dia();
         cambio();
         estado();
         return true;

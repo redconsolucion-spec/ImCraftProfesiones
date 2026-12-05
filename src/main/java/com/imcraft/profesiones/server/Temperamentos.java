@@ -109,7 +109,7 @@ public final class Temperamentos {
     private static final int DOS_MIN = 2400, MEDIO_MIN = 600, VEINTE_HORAS = 1440000;
     private static final int UNA_HORA = 72000, MEDIA_HORA = 36000;
     private static final int CELOS_ENGANO = 10, COBARDIA_VALIENTE = 25, RENCOR_DESPIERTA = 25, RENCOR_AMARGA = 2 * UNA_HORA;
-    private static final int DIA = 24000, LEALTAD_DESPIERTA = 300;
+    private static final int LEALTAD_DESPIERTA = 300;
     private static final UUID VELOCIDAD = UUID.fromString("6f1b6c2e-3a41-4c55-9d1e-0a1b2c3d4e61");
 
     // ------------------------------------------------------------------ datos del objeto
@@ -793,8 +793,8 @@ public final class Temperamentos {
         ServerPlayer p = h.p();
         int sin = l.getInt("sin") + REVISAR;
         l.putInt("sin", sin);
-        if (sin >= 2 * DIA) l.putBoolean("muerde", true);
-        if (sin >= DIA && p.getRandom().nextInt(24) == 0)
+        if (sin >= 2 * com.imcraft.profesiones.server.Tiempo.dia()) l.putBoolean("muerde", true);
+        if (sin >= com.imcraft.profesiones.server.Tiempo.dia() && p.getRandom().nextInt(24) == 0)
             p.displayClientMessage(Component.literal("Tengo sed…").withStyle(ChatFormatting.DARK_RED, ChatFormatting.ITALIC), true);
         // mató demasiado: a veces golpea sola a un animal cercano
         if (l.getInt("recientes") >= 20 && p.getMainHandItem() == h.st() && p.getRandom().nextInt(6) == 0) {

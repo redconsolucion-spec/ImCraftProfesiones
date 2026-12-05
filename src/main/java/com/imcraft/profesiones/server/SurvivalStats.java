@@ -58,7 +58,7 @@ public final class SurvivalStats {
             long ticks = ticksAlive(p);
             Profession prof = Professions.get(PlayerData.profession(p));
             String cause = event.getSource().getLocalizedDeathMessage(p).getString();
-            Network.sendTo(p, new DeathInfoPacket((int) (ticks / 24000L), (int) ((ticks % 24000L) / 1000L),
+            Network.sendTo(p, new DeathInfoPacket((int) (ticks / com.imcraft.profesiones.server.Tiempo.dia()), (int) ((ticks % com.imcraft.profesiones.server.Tiempo.dia()) * 24L / com.imcraft.profesiones.server.Tiempo.dia()),
                     zombies(p), prof != null ? prof.name : "", cause,
                     String.join(", ", Salud.resumen(p, com.imcraft.profesiones.data.Padecimientos.MODERADO))));
         }

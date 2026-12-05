@@ -40,6 +40,8 @@ public final class ClientCache {
     public static volatile java.util.Set<String> alivios = new java.util.HashSet<>();
     /** 5.22.0: heridas por parte del cuerpo (HeridasPacket). */
     public static volatile java.util.List<Heridas.Herida> heridas = java.util.List.of();
+    /** 5.23.0: ticks del reloj del mundo que dura un día visible (lo manda el servidor). */
+    public static volatile long ticksDia = 24000;
 
     /** Etapa para los síntomas: con alivio, a lo más moderado. */
     public static int efecto(String id) {

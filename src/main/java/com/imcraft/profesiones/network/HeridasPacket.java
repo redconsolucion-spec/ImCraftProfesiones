@@ -13,12 +13,16 @@ import java.util.function.Supplier;
 public final class HeridasPacket {
 
     private final List<Heridas.Herida> lista;
+    /** 5.23.0: ticks que dura un día visible (para «sana en …»). */
+    private final long dia;
 
     public HeridasPacket(List<Heridas.Herida> lista) {
         this.lista = lista;
+        this.dia = com.imcraft.profesiones.server.Tiempo.dia();
     }
 
     public HeridasPacket(FriendlyByteBuf buf) {
+        dia = buf.readVarLong();
         int n = Math.min(buf.readVarInt(), 64);
         lista = new ArrayList<>();
         for (int i = 0; i < n; i++) {
@@ -27,6 +31,7 @@ public final class HeridasPacket {
     }
 
     public void encode(FriendlyByteBuf buf) {
+        buf.writeVarLong(dia);
         buf.writeVarInt(lista.size());
         for (Heridas.Herida h : lista) {
             buf.writeUtf(h.tipo(), 24);
@@ -39,5 +44,6 @@ public final class HeridasPacket {
 
     public void handle(Supplier<NetworkEvent.Context> ctx) {
         ClientCache.heridas = List.copyOf(lista);
+        ClientCache.ticksDia = Math.max(2400, dia);
     }
 }

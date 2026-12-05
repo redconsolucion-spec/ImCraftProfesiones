@@ -24,7 +24,6 @@ import java.util.Map;
 @Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID)
 public final class Abonado extends SavedData {
 
-    private static final long DIA = 24000;
     /** pos → {hasta, calidad}. */
     private final Map<Long, long[]> tierras = new HashMap<>();
 
@@ -66,7 +65,7 @@ public final class Abonado extends SavedData {
         long ahora = lvl.getGameTime();
         int dias = de(KitConfig.settings().composta_dias_tierra, calidad, 4);
         long[] v = a.tierras.get(tierra.asLong());
-        long hasta = ahora + dias * DIA;
+        long hasta = ahora + dias * com.imcraft.profesiones.server.Tiempo.dia();
         if (v == null || v[0] < ahora) a.tierras.put(tierra.asLong(), new long[]{hasta, calidad});
         else a.tierras.put(tierra.asLong(), new long[]{Math.max(v[0], hasta), Math.max(v[1], calidad)});
         a.limpiar(ahora);

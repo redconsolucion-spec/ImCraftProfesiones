@@ -500,10 +500,10 @@ public class CharacterScreen extends Screen {
         return g >= 4 ? 0xFFFF5555 : g == 3 ? 0xFFFF8844 : g == 2 ? 0xFFFFCC55 : 0xFFDDDDAA;
     }
 
-    /** «en 5 h», «en 2 días» (tiempo del juego: 1000 ticks = 1 hora). */
+    /** «en 5 h», «en 2 días» (horas del juego; el día dura lo que diga el servidor, 5.23.0). */
     private static String falta(long ticks) {
         if (ticks <= 0) return "ya casi";
-        long h = Math.max(1, Math.round(ticks / 1000.0));
+        long h = Math.max(1, Math.round(ticks * 24.0 / ClientCache.ticksDia));
         if (h < 24) return "en " + h + " h";
         long dd = Math.round(h / 24.0);
         return "en " + dd + (dd == 1 ? " día" : " días");

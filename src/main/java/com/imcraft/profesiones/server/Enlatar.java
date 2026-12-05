@@ -51,7 +51,6 @@ import java.util.regex.Pattern;
 @Mod.EventBusSubscriber(modid = ImcraftProfesiones.MODID)
 public final class Enlatar {
 
-    private static final long DIA = 24000;
     private static final String BOTU = "imcraftprof_botulismo", BOTU_E = "imcraftprof_botulismo_e";
     private static final TagKey<Item> CUCHILLOS = ItemTags.create(new ResourceLocation("forge", "tools/knives"));
     private static final Pattern CALOR = Pattern.compile("(stove|oven|cooker|estufa|horno|grill|furnace)");
@@ -189,7 +188,7 @@ public final class Enlatar {
     private static void contaminar(CompoundTag t, long ahora, RandomSource r) {
         t.putBoolean("bo", true);
         if (r.nextDouble() < KitConfig.settings().enlatar_botulismo_aviso)
-            t.putLong("rv", ahora + DIA + (long) (r.nextDouble() * 3 * DIA));
+            t.putLong("rv", ahora + com.imcraft.profesiones.server.Tiempo.dia() + (long) (r.nextDouble() * 3 * com.imcraft.profesiones.server.Tiempo.dia()));
     }
 
     // ------------------------------------------------------------------ con el tiempo: abombarse, contaminarse
@@ -216,9 +215,9 @@ public final class Enlatar {
             cambio = true;
         }
         long ud = t.getLong("ud");
-        long dias = Math.min(30, (ahora - ud) / DIA);
+        long dias = Math.min(30, (ahora - ud) / com.imcraft.profesiones.server.Tiempo.dia());
         if (dias > 0) {
-            t.putLong("ud", ud + dias * DIA);
+            t.putLong("ud", ud + dias * com.imcraft.profesiones.server.Tiempo.dia());
             cambio = true;
             byte e = t.getByte("e");
             double p = e == EnlatadoItem.ABOLLADA ? a.enlatar_abollada_contamina : e == EnlatadoItem.OXIDADA ? a.enlatar_oxidada_contamina : 0;
@@ -241,7 +240,7 @@ public final class Enlatar {
         List<ItemStack> sobras = new ArrayList<>();
         cont = Comida.revisarYa(lvl, cont, sobras);
         // 5.8.1: mientras más días lleva el mundo, peor salen (tope en enlatar_botin_dias_peor)
-        double k = Math.min(1, ahora / (double) DIA / Math.max(1, KitConfig.settings().enlatar_botin_dias_peor));
+        double k = Math.min(1, ahora / (double) com.imcraft.profesiones.server.Tiempo.dia() / Math.max(1, KitConfig.settings().enlatar_botin_dias_peor));
         Comida.congelar(cont, ahora, 0.3 * k + r.nextDouble() * (0.5 + 0.1 * k));
         t.put("cont", cont.save(new CompoundTag()));
         t.putLong("t", ahora);

@@ -100,7 +100,7 @@ public final class Peso {
                     : rasgos.contains("sedentario") ? -0.3 : rasgos.contains("fuera_de_forma") || rasgos.contains("debil") ? -0.15 : 0;
             if (musc != 0) t.putDouble("musc", musc);
             t.putDouble("ayer", t.getDouble("kg"));
-            t.putLong("dia", p.level().getGameTime() / 24000L);
+            t.putLong("dia", p.level().getGameTime() / com.imcraft.profesiones.server.Tiempo.dia());
             t.putInt("rango", rangoDe(t.getDouble("kg")));
             t.putBoolean("ini", true);
             root.put(KEY, t);
@@ -241,7 +241,7 @@ public final class Peso {
             t.putDouble("kg", kg);
             t.putDouble("bal", 0);
         }
-        long dia = p.level().getGameTime() / 24000L;
+        long dia = p.level().getGameTime() / com.imcraft.profesiones.server.Tiempo.dia();
         if (dia != t.getLong("dia")) finDelDia(p, t, dia);
         int r = rango(p);
         if (r != t.getInt("rango")) {
