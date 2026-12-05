@@ -52,11 +52,40 @@ public class CharacterScreen extends Screen {
     private double scroll = 0;
     private int listaH, listaContenidoH;
 
-    /** Una línea de las listas con desplazamiento: texto a la izquierda y, opcional, valor a la derecha. */
-    private record Fila(FormattedCharSequence txt, String der, int colorDer, boolean pesa) {
-        static Fila de(FormattedCharSequence t) {
-            return new Fila(t, "", 0, false);
+    /** Una línea de las listas con desplazamiento: texto a la izquierda y, opcional, valor a la derecha.
+     *  {@code medicina} = padecimiento que se trata al darle clic (5.21.1), o null. */
+    private record Fila(FormattedCharSequence txt, String der, int colorDer, boolean pesa, String medicina) {
+        Fila(FormattedCharSequence txt, String der, int colorDer, boolean pesa) {
+            this(txt, der, colorDer, pesa, null);
         }
+
+        static Fila de(FormattedCharSequence t) {
+            return new Fila(t, "", 0, false, null);
+        }
+    }
+
+    // 5.21.1: acción en curso desde la pestaña Salud (vendar una parte o tomar medicina), con barra de avance
+    private static final long VENDAR_MS = 3000, MEDICINA_MS = 1600;
+    private int accion = -1;
+    private String accionDato = "", accionTxt = "";
+    private long accionIni, accionFin;
+    /** Cajas de la silueta en pantalla (x, y, w, h) y renglones con clic (x, y, w, padecimiento) del último dibujo. */
+    private final int[][] cajas = new int[8][];
+    private final List<Object[]> clicables = new ArrayList<>();
+
+    private void empezar(int tipo, String dato, String txt, long ms) {
+        accion = tipo;
+        accionDato = dato;
+        accionTxt = txt;
+        accionIni = net.minecraft.Util.getMillis();
+        accionFin = accionIni + ms;
+        this.minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
+                tipo == com.imcraft.profesiones.network.SaludAccionPacket.VENDAR ? net.minecraft.sounds.SoundEvents.WOOL_HIT
+                        : net.minecraft.sounds.SoundEvents.BOTTLE_FILL, 1.0F));
+    }
+
+    private void cancelar() {
+        accion = -1;
     }
 
     public CharacterScreen() {
@@ -117,6 +146,7 @@ public class CharacterScreen extends Screen {
                     if (pestana != i) {
                         pestana = ultima = i;
                         scroll = 0;
+                        cancelar();
                         this.minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(
                                 net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.0F));
                     }
@@ -124,7 +154,68 @@ public class CharacterScreen extends Screen {
                 }
             }
         }
+        if (ClientCache.chosen && button == 0 && pestana == 2 && accion < 0 && clicSalud(mx, my)) return true;
         return super.mouseClicked(mx, my, button);
+    }
+
+    /** 5.21.1: clic en una parte de la silueta (vendar) o en un renglón «Usar …» (medicina). */
+    private boolean clicSalud(double mx, double my) {
+        LocalPlayer p = this.minecraft.player;
+        for (int i = 0; i < cajas.length; i++) {
+            int[] c = cajas[i];
+            if (c == null || mx < c[0] || mx >= c[0] + c[2] || my < c[1] || my >= c[1] + c[3]) continue;
+            String no = puedeVendar(p, i);
+            if (no != null) {
+                p.displayClientMessage(Component.literal(no).withStyle(ChatFormatting.YELLOW), true);
+                return true;
+            }
+            empezar(com.imcraft.profesiones.network.SaludAccionPacket.VENDAR, String.valueOf(i),
+                    "Vendando " + com.imcraft.profesiones.server.FirstAidCompat.NOMBRES[i] + "…", VENDAR_MS);
+            return true;
+        }
+        for (Object[] c : clicables) {
+            int x = (int) c[0], y = (int) c[1], w = (int) c[2];
+            if (mx >= x && mx < x + w && my >= y && my < y + 10) {
+                String tipo = (String) c[3];
+                Padecimientos.Tipo tp = Padecimientos.get(tipo);
+                empezar(com.imcraft.profesiones.network.SaludAccionPacket.MEDICINA, tipo,
+                        "Tomando medicina" + (tp != null ? " para " + tp.nombre().toLowerCase() : "") + "…", MEDICINA_MS);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Null si se puede vendar esa parte; si no, por qué. */
+    private static String puedeVendar(LocalPlayer p, int i) {
+        float[][] partes = SaludVista.partes(p);
+        if (partes == null) return "Para vendar por partes hace falta First Aid.";
+        if (partes[i][0] >= partes[i][1]) return "No tienes nada ahí.";
+        if (com.imcraft.profesiones.server.FirstAidCompat.curando(p, i) != null) return "Ya tiene una venda puesta.";
+        if (vendaEnInventario(p) == null) return "No traes vendas ni curitas.";
+        return null;
+    }
+
+    /** Nombre de la venda que se usaría (la de la mano primero), o null. */
+    private static String vendaEnInventario(LocalPlayer p) {
+        if (com.imcraft.profesiones.server.FirstAidCompat.esVenda(p.getMainHandItem())) return p.getMainHandItem().getHoverName().getString();
+        if (com.imcraft.profesiones.server.FirstAidCompat.esVenda(p.getOffhandItem())) return p.getOffhandItem().getHoverName().getString();
+        for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
+            var st = p.getInventory().getItem(i);
+            if (com.imcraft.profesiones.server.FirstAidCompat.esVenda(st)) return st.getHoverName().getString();
+        }
+        return null;
+    }
+
+    /** Medicinas del inventario que tratan ese padecimiento: nombre → cuántas. */
+    private static java.util.Map<String, Integer> medicinas(LocalPlayer p, String tipo) {
+        java.util.Map<String, Integer> out = new java.util.LinkedHashMap<>();
+        for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
+            var st = p.getInventory().getItem(i);
+            if (st.getItem() instanceof com.imcraft.profesiones.item.MedicinaItem m && m.med.tipos().contains(tipo))
+                out.merge(m.med.nombre(), st.getCount(), Integer::sum);
+        }
+        return out;
     }
 
     @Override
@@ -133,6 +224,7 @@ public class CharacterScreen extends Screen {
         if (ClientCache.chosen && key == org.lwjgl.glfw.GLFW.GLFW_KEY_TAB) {
             pestana = ultima = (pestana + ((mods & org.lwjgl.glfw.GLFW.GLFW_MOD_SHIFT) != 0 ? PESTANAS.length - 1 : 1)) % PESTANAS.length;
             scroll = 0;
+            cancelar();
             return true;
         }
         return super.keyPressed(key, scan, mods);
@@ -169,6 +261,10 @@ public class CharacterScreen extends Screen {
         }
 
         dibujarPestanas(g, mouseX, mouseY);
+        mx = mouseX;
+        my = mouseY;
+        clicables.clear();
+        java.util.Arrays.fill(cajas, null);
         int y0 = tabY() + 20;
         int y1 = top + panelH - 28; // arriba del botón Cerrar
         List<Component> tip = null;
@@ -177,20 +273,38 @@ public class CharacterScreen extends Screen {
             case 2 -> tip = salud(g, y0, y1, mouseX, mouseY);
             default -> personaje(g, y0, y1, mouseX, mouseY);
         }
-        // Pista abajo a la izquierda
-        g.drawString(this.font, Component.literal("Tab: cambiar de pestaña · rueda: desplazar").withStyle(ChatFormatting.DARK_GRAY),
-                left + 10, top + panelH - 18, 0xFF777777);
+        // Pista abajo a la izquierda, o la barra de la acción en curso (5.21.1)
+        if (accion >= 0) {
+            long ahora = net.minecraft.Util.getMillis();
+            if (ahora >= accionFin) {
+                com.imcraft.profesiones.network.Network.sendToServer(new com.imcraft.profesiones.network.SaludAccionPacket(accion, accionDato));
+                cancelar();
+            } else {
+                float frac = (ahora - accionIni) / (float) Math.max(1, accionFin - accionIni);
+                int bx = left + 10, by = top + panelH - 18, bw = Math.min(220, panelW - 96);
+                g.drawString(this.font, accionTxt, bx, by - 1, 0xFFFFD27F);
+                int barY = by + 8;
+                g.fill(bx, barY, bx + bw, barY + 3, 0xFF333333);
+                g.fill(bx, barY, bx + (int) (bw * frac), barY + 3, 0xFF55CC55);
+            }
+        } else {
+            g.drawString(this.font, Component.literal(pestana == 2 ? "Clic en una parte: vendar · Tab: pestaña · rueda: desplazar"
+                    : "Tab: cambiar de pestaña · rueda: desplazar").withStyle(ChatFormatting.DARK_GRAY), left + 10, top + panelH - 18, 0xFF777777);
+        }
         super.render(g, mouseX, mouseY, partialTick);
         if (tip != null) g.renderComponentTooltip(this.font, tip, mouseX, mouseY);
     }
 
     /** Lista con desplazamiento y barrita a la derecha si no cabe. */
+    private int mx, my;
+
     private void lista(GuiGraphics g, List<Fila> filas, int x, int y, int w, int h) {
         listaH = h;
         listaContenidoH = filas.size() * 10;
         scroll = Math.max(0, Math.min(scroll, Math.max(0, listaContenidoH - h)));
         boolean barra = listaContenidoH > h;
         int iw = barra ? w - 6 : w;
+        clicables.clear();
         g.enableScissor(x, y, x + w, y + h);
         for (int i = 0; i < filas.size(); i++) {
             int ly = y + i * 10 - (int) scroll;
@@ -200,6 +314,10 @@ public class CharacterScreen extends Screen {
             if (f.pesa()) {
                 g.blit(PESA, x, ly - 1, 9, 9, 0, 0, 16, 16, 16, 16);
                 tx += 11;
+            }
+            if (f.medicina() != null && ly >= y && ly + 10 <= y + h) {
+                clicables.add(new Object[]{x, ly, iw, f.medicina()});
+                if (mx >= x && mx < x + iw && my >= ly && my < ly + 10) g.fill(x, ly - 1, x + iw, ly + 9, 0x3055FFFF);
             }
             g.drawString(this.font, f.txt(), tx, ly, 0xFFDDDDDD);
             if (!f.der().isEmpty()) g.drawString(this.font, f.der(), x + iw - this.font.width(f.der()) - 2, ly, f.colorDer());
@@ -399,6 +517,15 @@ public class CharacterScreen extends Screen {
             if (frac <= 0F && (t / 10) % 2 == 0) col = 0xFF601414;
             g.fill(x, y, x + w, y + h, col);
             ClientDraw.outline(g, x, y, w, h, 0xFF141010);
+            String venda = partes != null ? com.imcraft.profesiones.server.FirstAidCompat.curando(p, i) : null;
+            if (venda != null) {
+                // venda puesta: franja blanca en medio de la parte
+                int fy = y + h / 2 - Math.max(1, u / 2);
+                g.fill(x + 1, fy, x + w - 1, fy + Math.max(2, u), 0xE0F0F0F0);
+            }
+            if (partes != null) cajas[i] = new int[]{x, y, w, h};
+            if (accion == com.imcraft.profesiones.network.SaludAccionPacket.VENDAR && accionDato.equals(String.valueOf(i))
+                    && (t / 5) % 2 == 0) ClientDraw.outline(g, x - 1, y - 1, w + 2, h + 2, 0xFFFFFFFF);
             if (mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + h) {
                 ClientDraw.outline(g, x, y, w, h, 0xFFFFFFFF);
                 tip = new ArrayList<>();
@@ -408,6 +535,12 @@ public class CharacterScreen extends Screen {
                             .withStyle(frac >= 0.5F ? ChatFormatting.GREEN : frac > 0 ? ChatFormatting.RED : ChatFormatting.DARK_RED));
                     if (frac <= 0F) tip.add(Component.literal(i < 2 ? "¡Crítico!" : "Inutilizado: necesita vendas o medicina.")
                             .withStyle(ChatFormatting.DARK_RED));
+                    if (venda != null) tip.add(Component.literal("Curando con: " + venda).withStyle(ChatFormatting.AQUA));
+                    else if (frac < 1F) {
+                        String v = vendaEnInventario(p);
+                        tip.add(v != null ? Component.literal("Clic: ponerte " + v.toLowerCase()).withStyle(ChatFormatting.GREEN)
+                                : Component.literal("No traes vendas ni curitas.").withStyle(ChatFormatting.DARK_GRAY));
+                    }
                 } else {
                     tip.add(Component.literal("Vida general").withStyle(ChatFormatting.GOLD));
                     tip.add(Component.literal("Sin First Aid no hay vida por partes.").withStyle(ChatFormatting.GRAY));
@@ -447,6 +580,12 @@ public class CharacterScreen extends Screen {
             String trata = (e >= Padecimientos.SEVERO ? "Ya no se quita; alivia: " : "Se trata con: ")
                     + (meds.isEmpty() ? "descanso" : String.join(", ", meds)) + ".";
             partir(f, Component.literal("  " + trata).withStyle(e >= Padecimientos.SEVERO ? ChatFormatting.DARK_RED : ChatFormatting.DARK_GREEN), w);
+            // 5.21.1: si traes la medicina, un renglón para tomarla con clic
+            for (var med : medicinas(p, tp.id()).entrySet()) {
+                f.add(new Fila(Component.literal("  ▶ Usar: " + med.getKey()).withStyle(ChatFormatting.AQUA).getVisualOrderText(),
+                        "×" + med.getValue(), 0xFF55FFFF, false, tp.id()));
+                break; // la mejor la escoge el servidor; basta un renglón
+            }
         }
 
         titulo(f, "General");

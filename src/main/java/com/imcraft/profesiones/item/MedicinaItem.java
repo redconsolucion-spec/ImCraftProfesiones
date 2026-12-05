@@ -105,6 +105,21 @@ public class MedicinaItem extends Item {
         return InteractionResult.FAIL;
     }
 
+    /** 5.21.1: tomarla desde «Mi personaje» (la pila puede estar en cualquier lugar del inventario). */
+    public static void tomarDesdeMenu(ServerPlayer p, String tipo) {
+        ItemStack mejor = ItemStack.EMPTY;
+        for (int i = 0; i < p.getInventory().getContainerSize(); i++) {
+            ItemStack st = p.getInventory().getItem(i);
+            if (st.getItem() instanceof MedicinaItem m && m.med.tipos().contains(tipo)
+                    && (mejor.isEmpty() || m.med.puntos() > ((MedicinaItem) mejor.getItem()).med.puntos())) mejor = st;
+        }
+        if (mejor.isEmpty()) {
+            p.displayClientMessage(Component.literal("No traes medicina para eso.").withStyle(ChatFormatting.YELLOW), true);
+            return;
+        }
+        if (((MedicinaItem) mejor.getItem()).aplicar(p, p) && !p.getAbilities().instabuild) mejor.shrink(1);
+    }
+
     private boolean aplicar(ServerPlayer medico, ServerPlayer paciente) {
         StringBuilder motivo = new StringBuilder();
         List<String> tipos = tratables(paciente, motivo);
