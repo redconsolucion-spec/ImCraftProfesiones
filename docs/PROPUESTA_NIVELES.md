@@ -129,3 +129,52 @@ Además, para todas las que fabrican: a nivel 9 y 10 las cosas de calidad pueden
 - **Mochila en la mano (cualquiera de las dos), corregido 18:35:** pesa el **75 %** de su peso total (ella + contenido + agua), **sin** el descuento de sus mejoras (correas, cinturón y armazón no trabajan en la mano). **Rota o envuelta en bulto: completa. En el inventario: completa.** (`server/Carga.total` / `mochila(st, puesta)`; ajuste `carga_mochila_mano` = 0.75.) La desventaja de pelear ya existe sola: la mochila ocupa la mano (sin arma, sin armas de dos manos y, si va en la otra mano, sin escudo); no se agrega castigo extra.
 - **Atletismo NO sube el límite de peso** («un atleta es rápido, no necesariamente fuerte»). Se queda como velocidad.
 - **Bono de carga por profesión física (aprobado):** bombero, obrero y veterano +3 kg; guardia y leñador +2 kg. Va en ajustes (`carga_profesion`, editable) y en `Carga.limite`.
+
+## 7. Reparto de recetas por nivel (propuesta 4-dic 18:36; espera «dale»)
+
+Notación:
+- **Negritas = duro:** no se puede sin el nivel.
+- **Texto normal = suave:** se puede antes, pero falla mucho; su misión aparece en ese nivel.
+
+Reglas:
+- Lo del 7 al 10 es «hacerlo mejor»: sin fallas, calidad, encantamientos a 9-10 y la Leyenda en 11.
+- Excepciones duras arriba del 6: netherita (Herrería 7), bóveda (Mecánica 7) y chasis (Mecánica 10 + Herrería 10).
+- Lo que pide dos habilidades lleva la segunda entre paréntesis.
+
+| Habilidad | 1 | 2 | 3 | 4 | 5 | 6 | 7+ |
+|---|---|---|---|---|---|---|---|
+| **Carpintería** | mangos, cabezas de madera, garrote, lanza de madera, vara, escaleras, losas, cercas, letreros, tazón, cofre, barril, **arcón de tablones** | puertas, trampillas, portones, andamio, huacal, **fuelle de pedal** | refuerzos de madera del auto, barcos, librero, atril | duela, culata, mesa de flechas | **rueda hidráulica** | **prensa de tornillo**, mesa de cartografía, soporte de armaduras | — |
+| **Costura** | parches, aguja, bolsa de trapos, sábana | morral, mochila de lona, cosas de cuero, bolsa, correas acolchadas, bolsillos extra, **mochila de herramientas** | mandil, manopla, orejeras, delantal, gorro, bata, bolsa térmica, compartimento de papeles, portacantimplora, mosquetones, **mochila de excursionista** | mochila de cuero, forro y correas de armaduras, forro impermeable, fondo reforzado, bolsa MOLLE, bolsa rápida, portaarma | forro silencioso, camuflaje, reflejantes, **mochila de montañismo**, **cinturón de cadera**, **armazón de aluminio** (con máquina) | ropa completa, telar, candado de mochila, **doble fondo** | — |
+| **Cocina** | pan, salar, fogata | secar, ahumar, sopas y guisos | enlatar, frascos, ahumador | repostería: pastel, pay, galletas | zanahoria y manzana doradas | platillos avanzados de Farmer's Delight | — |
+| **Química** | sebo, lejía, jabón | etanol | biodiésel a mano, glicerina | salitre, pólvora negra, pociones | **reactor, decantador y tanque grande** | **TNT y cargas de fuego**, fuegos artificiales | — |
+| **Primeros auxilios** | vendas, curitas, té de tila | férula, pomada para quemaduras, gotas | analgésicos, complejo B, carbón activado, inhalador | antibióticos, medicinas de First Aid | **instrumental**, **soporte de pociones** | **inyectores (morfina, adrenalina)**, **desfibrilador** | — |
+| **Albañilería** | ladrillos, piedra, cabezas de pedernal | hornos, ladrillo refractario | vidrio y paneles | cal viva, cemento, concreto | **alto horno** | piedra labrada fina | — |
+| **Herrería** | moldes de barro, pepitas, lingotes, clavos, remaches, cadena, cubeta | **tubo de metal**, escuadras, moldes de metal, electrodos, cuchillo, machete, lanza de hierro, barrotes, faroles | herramientas de hierro, cizalla, desarmador, tijeras, yunque, caldero, tolva, marco de varillas | armaduras de hierro y cota, **gabinete** (Mec. 2), **barra de cierre**, **soplete** | **caldera de vapor**, **depósito grande**, lámina acanalada, esquinero, acero | **contenedor grande** (Mec. 4), diamante y titanio | **netherita** (7); **chasis** (10, Mec. 10) |
+| **Mecánica** | juntas, refacciones, resortes, generador de pedal, **trampa para ratas** | llave, martillo, bidón, **toma del almacén**, **tubo de vidrio**, **desarmar autos** | **terminal directa**, **candado de bodega**, **contador de rodillos**, **refuerzos de acero del auto**, **generador armado** | motores de autos, radiador, filtro de aire, **terminal de red**, **turbina de río**, **motor diésel** | turbo, prefiltro, **compresor** (Elec. 2), **succionador** (Elec. 3), **generador de biogás** | freno de tormenta, volante de inercia, aspas de fibra, **prensa compactadora**, **agitador del reactor** | **bóveda** (7; Herr. 6, Elec. 4); **chasis** (10) |
+| **Electrónica** | multímetro, termopar, antorcha de redstone, palanca, gancho | anemómetros, repetidor, comparador, lámpara, **manómetro**, **panel solar**, **pinzas de batería** | regulador, celda solar, pistones, observador, dispensador, **bobina de cobre**, **banco de baterías**, **molino de viento** | seguidor solar, devanado, ventilador eléctrico, **cámara fría** (Mec. 3), **inversor** | **congelador** (Mec. 4), **terminal de mano** (Mec. 3), **centralita**, **arranque eléctrico** | sensores, **transferencia automática**, **prensa eléctrica** | — |
+| **Agricultura** | harina de hueso, **compostera** | abono, tintes | **molino** | **biodigestor** | — | — | — |
+| **Tala** | carbón vegetal | **carbonera** | — | — | — | — | — |
+| **Pesca** | caña | trampas y redes | — | — | — | — | — |
+| **Puntería** | arco, flechas | — | **ballesta**, flechas especiales | recarga de munición | **mesas de armas de TaCZ** | armas de fuego | — |
+| **Minería** (suave, como hoy) | cobre | hierro, cuarzo | oro, redstone, lapislázuli | — | diamante, esmeralda | — | netherita (7) |
+| **Combate** (suave, como hoy) | — | armas de hierro | — | armas de diamante | — | armas de netherita | — |
+| **Atletismo** | velocidad (pasiva) | | | | | | |
+
+### Requisitos duros por habilidad (balance)
+
+| Habilidad | Hoy | Propuesta |
+|---|---|---|
+| Mecánica | 18 | 17 |
+| Herrería | 11 | 10 |
+| Electrónica | 8 | 13 |
+| Carpintería | 2 | 4 |
+| Costura | 3 | 6 |
+| Química | 0 | 2 |
+| Primeros auxilios | 0 | 4 |
+| Albañilería | 0 | 1 |
+| Agricultura | 0 | 3 |
+| Tala | 0 | 1 |
+| Puntería | 0 | 2 |
+| Cocina | 0 | 0 (todo es comida: solo fallas) |
+
+Los oficios del almacenamiento y la energía (Mecánica, Herrería, Electrónica) quedan arriba, porque ahí están las máquinas. Los demás tienen al menos un objetivo grande y una misión en cada nivel del 1 al 4.
