@@ -202,3 +202,9 @@ Misma notación: **negritas = duro**; lo demás, suave (solo fallas). Lo que no 
 | **Engineer's Decor (máquinas)** | **Panel solar chico: Electrónica 2**. **Congelador, horno eléctrico y de laboratorio: Elec. 4**. **Cortador de árboles, rompebloques, colocador, ordeñadora: Mecánica 5 + Elec. 3**. **Fundidor de minerales: Herrería 5 + Elec. 4**. **Ojo:** el panel y el congelador compiten con los propios; revisar si gastan de nuestra red (`energia_consumos`) o quitarlos. |
 | **Assorted Storage** | Cajones de madera: Carpintería 1-3 (doble, triple y cuádruple). Barriles y cofres de piedra, cobre o hierro: Herrería 2-3. De acero, oro y demás metales: Herr. 4-5. **De diamante y gemas: Herr. 6. De netherita: Herr. 7**. Bolsas: Costura 2-5 según el material. **Ojo:** compiten con el almacenamiento propio (contenedores, ratas, deterioro, tubos); conviene decidir si se dejan, se limitan a los de madera o se quitan. |
 | **Simply Light** | Foco, lámpara de pared, poste: Electrónica 2 (gastan luz). |
+
+### Decisiones del usuario sobre §8 (4-dic 18:44)
+
+1. **Engineer's Decor: se quita del modpack.** El código solo lo nombra en la lista de muebles de `Temas` y en `tools/lcgen.py` (estados conocidos), y no estorba si no está. Ningún edificio del mod lo usa.
+2. **Assorted Storage: se quita del modpack.** Igual: sin dependencias en el código ni en los edificios.
+3. **Vehículos militares de Vehicle Restored (tanque, helicóptero, avión): se quedan, pero bloqueados para fabricar** (requisito imposible en `requisitos_nivel`). Más adelante saldrán en las **bases militares grandes y la base aeronaval** de las ciudades propias (ciudades C-D, pendiente).
