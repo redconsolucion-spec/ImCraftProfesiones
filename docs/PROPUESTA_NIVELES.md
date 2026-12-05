@@ -1,6 +1,6 @@
 # Qué desbloquea cada nivel de cada habilidad (estado al 4-dic-2026, v5.18.0) y propuesta de balance
 
-Hecho para el árbol de misiones de FTB Quests (misiones ocultas según nivel). **Nada de esto está codeado**; la propuesta (§3) espera el visto bueno del usuario.
+Hecho para el árbol de misiones de FTB Quests (misiones ocultas según nivel). **Lo duro de §7-§8 ya está codeado en la 5.19.1** (`server/Requisitos`, tabla `requisitos_nivel`); lo suave queda para las misiones (5.20). Los niveles iniciales y el peso van en la 5.19.2.
 
 ## 0. Cómo funcionan hoy los niveles (sacado del código)
 
