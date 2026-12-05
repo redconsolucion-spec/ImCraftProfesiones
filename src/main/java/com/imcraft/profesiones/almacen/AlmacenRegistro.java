@@ -245,73 +245,7 @@ public final class AlmacenRegistro {
         }
     }
 
-    /** Lo que pide cada cosa: habilidad -> nivel (además de la mesa, que va en Mesas/mesas_recetas). */
-    public static final Map<String, Map<String, Integer>> REQUISITOS = new LinkedHashMap<>();
-
-    static {
-        REQUISITOS.put("toma_almacen", Map.of("mecanica", 2));
-        REQUISITOS.put("escuadras_hierro", Map.of("herreria", 2));
-        REQUISITOS.put("marco_varillas", Map.of("herreria", 3));
-        REQUISITOS.put("lamina_acanalada", Map.of("herreria", 5));
-        REQUISITOS.put("esquinero_fundicion", Map.of("herreria", 5));
-        REQUISITOS.put("barra_cierre", Map.of("herreria", 4));
-        REQUISITOS.put("bobina_cobre", Map.of("electronica", 3));
-        REQUISITOS.put("prensa_compactadora", Map.of("mecanica", 6));
-        REQUISITOS.put("manometro", Map.of("electronica", 2));
-        REQUISITOS.put("contador_rodillos", Map.of("mecanica", 3));
-        REQUISITOS.put("arcon_chico", Map.of("carpinteria", 3));
-        REQUISITOS.put("gabinete_mediano", orden("herreria", 4, "mecanica", 2));
-        REQUISITOS.put("contenedor_grande", orden("herreria", 6, "mecanica", 4));
-        REQUISITOS.put("boveda_industrial", orden("mecanica", 7, "herreria", 6, "electronica", 4));
-        REQUISITOS.put("terminal_directa", Map.of("mecanica", 3));
-        REQUISITOS.put("candado_almacen", Map.of("mecanica", 3));
-        REQUISITOS.put("trampa_ratas", Map.of("mecanica", 1));   // 5.14.4
-        REQUISITOS.put("camara_fria", orden("electronica", 4, "mecanica", 3));   // 5.14.5
-        REQUISITOS.put("equipo_congelador", orden("electronica", 5, "mecanica", 4));
-        // 5.16.0: red de tubos
-        REQUISITOS.put("juntas_tubo", Map.of("mecanica", 1));
-        REQUISITOS.put("tubo_metal", Map.of("herreria", 2));
-        REQUISITOS.put("tubo_vidrio", Map.of("mecanica", 2));
-        REQUISITOS.put("compresor_aire", orden("mecanica", 5, "electronica", 2));
-        REQUISITOS.put("fuelle_pedal", Map.of("carpinteria", 2));
-        REQUISITOS.put("terminal_red", Map.of("mecanica", 4));   // 5.16.1
-        REQUISITOS.put("succionador", orden("mecanica", 5, "electronica", 3));   // 5.16.2
-        REQUISITOS.put("terminal_mano", orden("electronica", 5, "mecanica", 3));   // 5.18
-        // 5.14.1: los juegos piden lo mismo que el contenedor al que llevan
-        REQUISITOS.put("ampliacion_mediano", REQUISITOS.get("gabinete_mediano"));
-        REQUISITOS.put("ampliacion_grande", REQUISITOS.get("contenedor_grande"));
-        REQUISITOS.put("ampliacion_industrial", REQUISITOS.get("boveda_industrial"));
-    }
-
-    private static Map<String, Integer> orden(Object... kv) {
-        Map<String, Integer> m = new LinkedHashMap<>();
-        for (int i = 0; i < kv.length; i += 2) m.put((String) kv[i], (Integer) kv[i + 1]);
-        return m;
-    }
-
-    /** Si es de esta familia y te falta nivel: el texto de lo que falta; si no, null. */
-    @Nullable
-    public static String requisito(Player p, ItemStack st) {
-        if (p.getAbilities().instabuild) return null;
-        var key = ForgeRegistries.ITEMS.getKey(st.getItem());
-        if (key == null || !key.getNamespace().equals("imcraftprof")) return null;
-        Map<String, Integer> req = REQUISITOS.get(key.getPath());
-        if (req == null) return null;
-        StringBuilder falta = new StringBuilder();
-        for (var e : req.entrySet()) {
-            int tiene = SkillData.level(p, e.getKey());
-            if (tiene >= e.getValue()) continue;
-            var s = com.imcraft.profesiones.data.Skills.get(e.getKey());
-            if (falta.length() > 0) falta.append(", ");
-            falta.append(s != null ? s.name() : e.getKey()).append(' ').append(e.getValue()).append(" (tienes ").append(tiene).append(')');
-        }
-        return falta.length() == 0 ? null : "necesitas " + falta + ".";
-    }
-
-    public static boolean esDeAqui(ItemStack st) {
-        var key = ForgeRegistries.ITEMS.getKey(st.getItem());
-        return key != null && key.getNamespace().equals("imcraftprof") && REQUISITOS.containsKey(key.getPath());
-    }
+    // 5.19.1: los requisitos de nivel pasaron a la tabla única requisitos_nivel (server/Requisitos).
 
     /** Carga la clase (y con ella los registros) desde el constructor del mod. */
     public static void init() {

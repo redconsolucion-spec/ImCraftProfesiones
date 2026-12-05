@@ -250,7 +250,10 @@ public final class RefuerzosAuto {
         if (pz.nivel() == 1) {
             return tiene(inv, "vehicle_restored:hammer") || tiene(inv, "imcraftprof:martillo") ? null : "Necesitas un martillo en el inventario.";
         }
-        if (pz.nivel() == 3 && meca < 3) return "Para el acero necesitas Mecánica 3.";
+        if (pz.nivel() == 3) {
+            String faltaNivel = Requisitos.faltaAccion(p, "refuerzo_acero");   // 5.19.1: requisitos_nivel
+            if (faltaNivel != null) return "Para el acero " + faltaNivel;
+        }
         if (tiene(inv, "imcraftprof:soplete") && hayGas(inv)) return null;
         if (tiene(inv, "imcraftprof:mejora_soldadora_inversora")) {
             if (!tiene(inv, "imcraftprof:electrodos")) return "Te faltan electrodos para la soldadora.";

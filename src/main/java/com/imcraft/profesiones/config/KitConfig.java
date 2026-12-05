@@ -617,7 +617,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 45;   // 45: ftb_sin_grupos, ftb_etiquetas_nivel (5.19.0)
+    public static final int AJUSTES_VERSION = 46;   // 46: requisitos_nivel (5.19.1)
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {
@@ -652,6 +652,18 @@ public final class KitConfig {
         public List<String> impide_severo = new ArrayList<>();
     }
 
+    /** 5.19.1: requisito duro de nivel (sin él no se puede fabricar). La primera regla que coincide gana. */
+    public static final class Requisito {
+        public String nombre = "";
+        /** "mod:id", comodines ("vehicle_restored:*_engine"), "#etiqueta", "tacz_tipo:rifle", "tacz_arma:tacz:ak47",
+         *  "accion:desarmar_auto". */
+        public List<String> objetos = new ArrayList<>();
+        /** Habilidad -> nivel mínimo (todas). */
+        public Map<String, Integer> niveles = new LinkedHashMap<>();
+        /** true = nadie lo fabrica (máquinas de Engineer's Decor, vehículos militares). */
+        public boolean imposible = false;
+    }
+
     public static final class Data {
         /** null = archivo de antes de la 3.0.0. */
         public Integer version_ajustes;
@@ -662,6 +674,10 @@ public final class KitConfig {
         public Map<String, Kit> profesiones = new LinkedHashMap<>();
         public List<ZombieOutfit> ropa_zombies = new ArrayList<>();
         public List<RecipeRule> recetas_bloqueadas = new ArrayList<>();
+        public String _ayuda_requisitos = "requisitos_nivel: sin el nivel no se puede fabricar (la primera regla que coincide gana). "
+                + "objetos: mod:id, comodines *, #etiqueta, tacz_tipo:pistol|shotgun|smg|rifle|dmr|mg|sniper|rpg, tacz_arma:<GunId>, "
+                + "accion:desarmar_auto|refuerzo_acero. niveles: {\"mecanica\": 3}. imposible: true = nadie lo fabrica.";
+        public List<Requisito> requisitos_nivel = new ArrayList<>();
         public List<RiesgoRule> riesgos_trabajo = new ArrayList<>();
         /** Qué se hace en cada mesa (id de la mesa -> objetos). La mesa de trabajo hace lo que no es de ninguna. */
         public Map<String, List<String>> mesas_recetas = new LinkedHashMap<>();
@@ -1026,6 +1042,10 @@ public final class KitConfig {
                 for (String pat : com.imcraft.profesiones.data.Mesas.get("medicina").recetas()) if (!med.contains(pat)) med.add(pat);
             }
         }
+        if (v < 46 && (d.requisitos_nivel == null || d.requisitos_nivel.isEmpty())) {
+            // 5.19.1: tabla única de requisitos de nivel
+            d.requisitos_nivel = com.imcraft.profesiones.server.Requisitos.porDefecto();
+        }
         d.version_ajustes = AJUSTES_VERSION;
         ImcraftProfesiones.LOGGER.info("[ImCraft] Ajustes actualizados a la versión {}", AJUSTES_VERSION);
         return true;
@@ -1162,6 +1182,7 @@ public final class KitConfig {
     public static Data defaults() {
         Data d = new Data();
         d.version_ajustes = AJUSTES_VERSION;
+        d.requisitos_nivel = com.imcraft.profesiones.server.Requisitos.porDefecto();
         // Todos empiezan con agua y una venda, como en PZ.
         d.todos.add(e("toughasnails:leather_purified_water_canteen", 1));
         d.todos.add(e("firstaid:bandage", 1));

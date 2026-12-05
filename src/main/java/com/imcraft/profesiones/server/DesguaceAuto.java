@@ -87,7 +87,8 @@ public final class DesguaceAuto {
     public static String confirmar(ServerPlayer p, Entity auto) {
         if (!auto.getPassengers().isEmpty()) return "Que se bajen todos primero.";
         if (!hayGas(p.getInventory()) && !p.getAbilities().instabuild) return "El soplete necesita oxígeno y acetileno.";
-        if (SkillData.level(p, "mecanica") < 2 && !p.getAbilities().instabuild) return "Para desarmar un auto necesitas Mecánica 2.";
+        String faltaNivel = Requisitos.faltaAccion(p, "desarmar_auto");   // 5.19.1: requisitos_nivel
+        if (faltaNivel != null) return "Para desarmar un auto " + faltaNivel;
         long ahora = p.level().getGameTime();
         Long antes = CONFIRMA.get(p.getUUID());
         if (antes == null || ahora - antes > 100) {

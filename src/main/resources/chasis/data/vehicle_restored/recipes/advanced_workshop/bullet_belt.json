@@ -1,0 +1,4 @@
+{
+ "_imcraft": "5.19.1: vehículos militares fuera (solo en bases militares)",
+ "conditions": [ { "type": "forge:false" } ]
+}

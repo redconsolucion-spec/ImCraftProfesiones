@@ -120,6 +120,10 @@ public final class RecipeLock {
         if (event.phase != TickEvent.Phase.END || event.side != LogicalSide.SERVER) return;
         if (!(event.player instanceof ServerPlayer player)) return;
         AbstractContainerMenu menu = player.containerMenu;
+        if (menu instanceof net.minecraft.world.inventory.SmithingMenu sm) {
+            herreria(player, sm);   // 5.19.1: mejora a netherita y demás
+            return;
+        }
         if (!(menu instanceof CraftingMenu) && !(menu instanceof InventoryMenu)) return;
         if (menu.slots.isEmpty()) return;
         Slot resultSlot = menu.getSlot(0);
@@ -158,26 +162,25 @@ public final class RecipeLock {
             if (be != null) soldar = Soldar.problema(player, be, stack);
         }
 
-        if (otraMesa == null && rule == null && impide == null && soldar == null && stack.getItem() instanceof com.imcraft.profesiones.item.ChasisItem
-                && !player.getAbilities().instabuild
-                && (SkillData.level(player, "mecanica") < 10 || SkillData.level(player, "herreria") < 10)) {
-            soldar = "necesitas Mecánica 10 y Herrería 10 (tienes " + SkillData.level(player, "mecanica") + " y "
-                    + SkillData.level(player, "herreria") + ").";
-        }
         if (otraMesa == null && rule == null && impide == null && soldar == null && !player.getAbilities().instabuild
                 && stack.getItem() instanceof com.imcraft.profesiones.mochila.MochilaItem mi) {
-            // 5.13.1: algunas mochilas piden la máquina de coser y un nivel de Costura; 5.13.2: y algunas mejoras
+            // 5.13.1: algunas mochilas piden la máquina de coser (y algunas mejoras); el nivel va en requisitos_nivel (5.19.1)
             var mj = com.imcraft.profesiones.mochila.MochilaRecipe.mejoraACoser(grid58);
             if (mj != null ? mj.maquina() : mi.def.maquina()) {
                 var be = menu instanceof com.imcraft.profesiones.block.mesa.MesaMenu mm2
                         ? com.imcraft.profesiones.block.mesa.MesaBlock.datos(player.level(), mm2.pos) : null;
                 if (be == null || !be.tieneEspecial("nivel_alto")) soldar = "necesitas la máquina de coser puesta en la mesa de costura.";
             }
-            if (soldar == null && mj == null && SkillData.level(player, "costura") < mi.def.costura())
-                soldar = "necesitas Costura " + mi.def.costura() + " (tienes " + SkillData.level(player, "costura") + ").";
+            if (soldar == null && mj != null) {
+                // coser una mejora: el requisito es el de la mejora, no el de la mochila
+                var reg = com.imcraft.profesiones.mochila.MochilaRegistro.MEJORAS.get(mj.clave());
+                if (reg != null) soldar = Requisitos.falta(player, new ItemStack(reg.get()));
+                if (soldar == null) soldar = "";   // ya revisado
+            }
         }
         if (otraMesa == null && rule == null && impide == null && soldar == null)
-            soldar = com.imcraft.profesiones.almacen.AlmacenRegistro.requisito(player, stack);   // 5.14.0: almacenamiento
+            soldar = Requisitos.falta(player, stack);   // 5.19.1: tabla única requisitos_nivel
+        if ("".equals(soldar)) soldar = null;
         if (otraMesa == null && rule == null && impide == null && soldar == null) {
             // No está bloqueada, pero si no sabes bien el tema, avisa (sin quitar el resultado)
             String aviso = Conocimiento.aviso(player, stack);
@@ -215,14 +218,32 @@ public final class RecipeLock {
             LAST_HINT.put(player.getUUID(), now);
             if (soldar != null) {
                 Network.sendTo(player, new LockHintPacket(stack.getHoverName().getString(), soldar,
-                        stack.getItem() instanceof com.imcraft.profesiones.item.ChasisItem
-                                || stack.getItem() instanceof com.imcraft.profesiones.mochila.MochilaItem
-                                || com.imcraft.profesiones.almacen.AlmacenRegistro.esDeAqui(stack) ? "Todavía no: " : "No puedes soldar: "));
+                        Requisitos.imposible(stack) ? "No se fabrica: "
+                                : Requisitos.regla(stack) != null || stack.getItem() instanceof com.imcraft.profesiones.mochila.MochilaItem
+                                ? "Todavía no: " : "No puedes soldar: "));
             } else Network.sendTo(player, otraMesa != null
                     ? new LockHintPacket(nombre, "Se hace en: " + otraMesa.nombre() + ".", "Aquí no se hace: ")
                     : rule != null
                     ? new LockHintPacket(nombre, requirementText(rule))
                     : new LockHintPacket(nombre, impide.nombre() + " (severo): " + impide.severo(), "Ya no puedes fabricar: "));
+        }
+    }
+
+    /** 5.19.1: la mesa de herrería vanilla también revisa requisitos_nivel (netherita). */
+    private static void herreria(ServerPlayer player, net.minecraft.world.inventory.SmithingMenu sm) {
+        Slot res = sm.getSlot(sm.getResultSlot());
+        ItemStack stack = res.getItem();
+        if (stack.isEmpty()) return;
+        String falta = Requisitos.falta(player, stack);
+        if (falta == null) return;
+        res.container.setItem(res.getContainerSlot(), ItemStack.EMPTY);
+        sm.broadcastChanges();
+        long now = player.level().getGameTime();
+        Long last = LAST_HINT.get(player.getUUID());
+        if (last == null || now - last >= 10) {
+            LAST_HINT.put(player.getUUID(), now);
+            Network.sendTo(player, new LockHintPacket(stack.getHoverName().getString(), falta,
+                    Requisitos.imposible(stack) ? "No se fabrica: " : "Todavía no: "));
         }
     }
 

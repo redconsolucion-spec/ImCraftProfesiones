@@ -8,16 +8,17 @@ import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 import java.util.List;
 import java.util.Set;
 
-/** Los mixins de Lost Cities y de Vehicle Restored solo se aplican si ese mod está instalado. */
+/** Los mixins de Lost Cities, Vehicle Restored y TaCZ solo se aplican si ese mod está instalado. */
 public class ImcraftMixinPlugin implements IMixinConfigPlugin {
 
-    private boolean lostCities, vehiculos;
+    private boolean lostCities, vehiculos, tacz;
 
     @Override
     public void onLoad(String mixinPackage) {
         LoadingModList l = LoadingModList.get();
         lostCities = l != null && l.getModFileById("lostcities") != null;
         vehiculos = l != null && l.getModFileById("vehicle_restored") != null;
+        tacz = l != null && l.getModFileById("tacz") != null;
     }
 
     @Override
@@ -28,6 +29,7 @@ public class ImcraftMixinPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         if (mixinClassName.contains(".LostCities")) return lostCities;
+        if (mixinClassName.contains(".Tacz")) return tacz;   // 5.19.1
         if (mixinClassName.contains(".VrColision") || mixinClassName.contains(".VrRender")) return vehiculos;
         return true;
     }

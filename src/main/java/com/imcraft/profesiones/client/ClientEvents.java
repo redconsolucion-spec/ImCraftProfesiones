@@ -134,7 +134,9 @@ public final class ClientEvents {
     public static void onScreenRender(ScreenEvent.Render.Post event) {
         if (System.currentTimeMillis() > ClientCache.lockUntil) return;
         if (!(event.getScreen() instanceof AbstractContainerScreen<?> screen)) return;
-        if (!(screen.getMenu() instanceof CraftingMenu) && !(screen.getMenu() instanceof InventoryMenu)) return;
+        // 5.19.1: también la mesa de herrería y cualquier otra ventana (mesas de TaCZ), sin la X
+        int resultado = screen.getMenu() instanceof CraftingMenu || screen.getMenu() instanceof InventoryMenu ? 0
+                : screen.getMenu() instanceof net.minecraft.world.inventory.SmithingMenu sm ? sm.getResultSlot() : -1;
         GuiGraphics g = event.getGuiGraphics();
         Font font = Minecraft.getInstance().font;
         int left = screen.getGuiLeft();
@@ -145,8 +147,8 @@ public final class ClientEvents {
         g.pose().translate(0, 0, 500);
 
         // X roja sobre la casilla del resultado
-        if (!screen.getMenu().slots.isEmpty()) {
-            Slot result = screen.getMenu().getSlot(0);
+        if (resultado >= 0 && resultado < screen.getMenu().slots.size()) {
+            Slot result = screen.getMenu().getSlot(resultado);
             int sx = left + result.x;
             int sy = top + result.y;
             g.fill(sx, sy, sx + 16, sy + 16, 0x90AA0000);
