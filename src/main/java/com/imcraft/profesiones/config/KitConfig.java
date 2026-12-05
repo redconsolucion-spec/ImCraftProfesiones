@@ -574,6 +574,10 @@ public final class KitConfig {
         public double tubo_fuga_dias = 200, tubo_tapon_dias = 400, vidrio_sucio_dias = 12, tubo_fuga_presion = 1.0, ratas_por_tubos = 0.25;
         /** 5.18: terminal de mano (bloques hasta la terminal de red ligada, aperturas por pila). */
         public int terminal_mano_distancia = 64, terminal_mano_usos_pila = 40;
+        /** 5.19.0: FTB Teams sin grupos (cada quien en su equipo personal); se aplica al arrancar el servidor. */
+        public boolean ftb_sin_grupos = true;
+        /** 5.19.0: etiquetas imcraft_HABILIDAD_N en el jugador por cada nivel (la tarea «Stage» de FTB Quests las lee). */
+        public boolean ftb_etiquetas_nivel = true;
         /** Consumo de los muebles de otros mods: "expresión del id del bloque=u/s" (la primera que coincide gana). */
         public List<String> energia_consumos = new ArrayList<>(List.of(
                 ".*(freezer|congelador).*=1.5", ".*(fridge|refri|nevera|refrigerator).*=1",
@@ -613,7 +617,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 44;
+    public static final int AJUSTES_VERSION = 45;   // 45: ftb_sin_grupos, ftb_etiquetas_nivel (5.19.0)
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {

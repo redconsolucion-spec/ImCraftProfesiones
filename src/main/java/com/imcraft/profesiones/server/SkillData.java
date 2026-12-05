@@ -42,6 +42,7 @@ public final class SkillData {
         xp.forEach((k, v) -> skills.putDouble(k, Math.max(0, Math.min(Skills.maxXp(), v))));
         root.put("skills", skills);
         PlayerData.saveRoot(p, root);
+        FtbCompat.sincronizar(p); // 5.19.0: etiquetas de nivel para FTB Quests
     }
 
     /** Pone los niveles iniciales de una profesión (borra lo anterior). */
@@ -87,6 +88,7 @@ public final class SkillData {
             PlayerData.applyAttributes(p);
             PlayerData.sync(p);
             DIRTY.remove(p.getUUID());
+            FtbCompat.sincronizar(p); // 5.19.0: etiqueta del nivel nuevo (misiones de FTB Quests)
             p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.5F, 1.6F);
             p.sendSystemMessage(Component.literal("¡" + Skills.get(skill).name() + " sube a nivel " + newLevel + "!")
                     .withStyle(ChatFormatting.GOLD));
