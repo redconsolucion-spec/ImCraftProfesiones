@@ -1,0 +1,108 @@
+# Qué desbloquea cada nivel de cada habilidad (estado al 4-dic-2026, v5.18.0) y propuesta de balance
+
+Hecho para el árbol de misiones de FTB Quests (misiones ocultas según nivel). **Nada de esto está codeado**; la propuesta (§3) espera el visto bueno del usuario.
+
+## 0. Cómo funcionan hoy los niveles (sacado del código)
+
+Hay dos tipos de «desbloqueo»:
+
+- **Duro (no se puede sin el nivel):** `almacen/AlmacenRegistro.REQUISITOS` (todo el almacenamiento y los tubos), mochilas con `costura` en `data/Mochilas`, desarmar autos (`DesguaceAuto`, Mecánica 2), refuerzos de acero del auto (`RefuerzosAuto`, Mecánica 3), chasis y soldar autos grandes (`RecipeLock`, Mecánica 10 + Herrería 10).
+- **Suave (se puede, pero mal):**
+  - minerales: sin el nivel se pica al 15 % de velocidad (`Skills.ORE_LEVELS`);
+  - armas de metal: castigo sin el nivel de Combate (`SkillEvents.requiredCombat`);
+  - fallas al fabricar (`Conocimiento.falla`): cada nivel cuenta como 2 intentos.
+- **Apagado:** `recetas_bloqueadas` (revista o nivel) está desactivado desde la 4.14 («nada se bloquea del todo, prueba y error»). Sus reglas siguen en `KitConfig.defaults()`, pero no hacen nada.
+- **Pasivo:** el bono de cada nivel (`data/Skills`), la calidad de mangos y cabezas (Carpintería y Albañilería ÷ 3), la calidad en la fragua (Herrería), la maestría (encantamientos a nivel 9 y 10) y la Leyenda (nivel 11 secreto).
+
+### Fallas al fabricar según el nivel (sin revistas ni intentos previos; `Temas.falla_inicial` y `baja_por_intento`)
+
+| Nivel | Dificultad 1 (carpintería, costura, cocina, huerto, carbón, pesca y caza) | Dificultad 2 (herrería, mecánica, albañilería, química, almacenes, cocina elaborada) | Dificultad 3 (electrónica, medicina, explosivos, armas, herrería avanzada) |
+|---|---|---|---|
+| 0 | 95 % | 98 % | 99 % |
+| 1 | 26 % | 51 % | 72 % |
+| 2 | 7 % | 27 % | 53 % |
+| 3 | 0 % | 14 % | 39 % |
+| 4 | 0 % | 7 % | 28 % |
+| 5 | 0 % | 4 % | 21 % |
+| 6 | 0 % | 0 % | 15 % |
+| 8 | 0 % | 0 % | 8 % |
+| 10 | 0 % | 0 % | 4 % |
+
+La profesión que trae el tema nunca falla en él (`Temas.profesiones`).
+
+## 1. Lista actual por habilidad y nivel (solo lo duro y lo suave con número)
+
+| Habilidad | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8-9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|
+| **Mecánica** | juntas para tubo, trampa para ratas | toma del almacén, tubo de vidrio, desarmar autos, gabinete (+Herr. 4) | terminal directa, candado de bodega, contador de rodillos, refuerzos de acero del auto, cámara fría (+Elec. 4), terminal de mano (+Elec. 5) | terminal de red, contenedor grande (+Herr. 6), congelador (+Elec. 5) | compresor de aire (+Elec. 2), succionador (+Elec. 3) | prensa compactadora | bóveda industrial (+Herr. 6, Elec. 4) | — | chasis y soldar autos grandes (+Herr. 10) |
+| **Herrería** | — | escuadras de hierro, tubo de metal | marco de varillas | barra de cierre, gabinete | lámina acanalada, esquinero de fundición | contenedor grande, bóveda | — | — | chasis (+Mec. 10) |
+| **Electrónica** | — | manómetro, compresor | bobina de cobre, succionador | cámara fría, bóveda | congelador, terminal de mano | — | — | — | — |
+| **Carpintería** | — | fuelle de pedal | arcón de tablones | — | — | — | — | — | — |
+| **Costura** | — | mochila de herramientas | mochila de excursionista | — | mochila de montañismo | — | — | — | — |
+| **Minería** (suave) | cobre | hierro, cuarzo | oro, redstone, lapislázuli | — | diamante, esmeralda | — | netherita | — | — |
+| **Combate** (suave) | — | armas de hierro | — | armas de diamante | — | armas de netherita | — | — | — |
+| Cocina, Química, Primeros auxilios, Albañilería, Agricultura, Pesca, Tala, Atletismo, Puntería | — | — | — | — | — | — | — | — | — |
+
+Además, para todas las que fabrican: a nivel 9 y 10 las cosas de calidad pueden salir con maestría (encantamientos), y con XP pasada del 10 se gana la Leyenda (nivel 11 secreto).
+
+## 2. Qué no está balanceado
+
+1. **Casi todo lo que pide nivel es del almacenamiento** (5.14-5.18). Fuera de eso solo piden nivel tres mochilas, los autos y los minerales y armas, que son suaves.
+2. **Nueve habilidades no desbloquean nada en ningún nivel**: Cocina, Química, Primeros auxilios, Albañilería, Agricultura, Pesca, Tala, Atletismo y Puntería. Con misiones según nivel, esos capítulos quedarían vacíos.
+3. **La energía no pide nivel.** El generador armado, la caldera de vapor, la planta de biodiésel y el biogás se hacen sin nivel; solo fallan más. En cambio, un compresor pide Mecánica 5 + Electrónica 2. Lo grande de energía es más fácil que lo grande de bodega.
+4. **Los niveles 7 a 9 casi no dan nada nuevo** (solo la bóveda, la netherita y la maestría a nivel 9). Después del 6 se sube «por subir».
+5. **Los niveles iniciales de las profesiones no cuadran con su oficio** (`Skills.STARTING`):
+   - el carpintero empieza con Tala 2 y Carpintería 0, así que no puede hacer el arcón (Carpintería 3);
+   - el electricista y el ingeniero empiezan con Minería 1 y Electrónica 0;
+   - el mecánico y el reparador empiezan con Mecánica 0.
+
+   (Como su profesión trae el tema, no fallan, pero sí se topan con los requisitos duros.)
+6. **Choque de filosofía:** desde la 4.14 «nada se bloquea del todo», pero el almacenamiento sí bloquea. Hay que decidir una regla para todo.
+7. **Puntería** solo sube daño; las reglas que pedían Puntería 3 (ballesta) y 5 (mesas de TaCZ) están apagadas.
+
+## 3. Propuesta (para decidir)
+
+**Regla general:**
+
+- **Niveles 1-6 = aprender cosas nuevas.** Desbloqueo duro solo en lo grande (máquinas, contenedores, mochilas grandes); en lo chico, solo fallas.
+- **Niveles 7-10 = hacerlas mejor.** Sin fallas, mejor calidad, maestría a 9-10, Leyenda.
+- **Cada oficio que fabrica tiene al menos un «hito» en 1, 2, 3, 4 y 6**, para que su capítulo de misiones tenga algo que abrir en cada nivel.
+
+**Hitos propuestos** (los que ya existen se quedan igual; ✚ = nuevo requisito):
+
+| Habilidad | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| **Electrónica** | ✚ multímetro, termopar, generador de pedal | manómetro, ✚ panel solar, anemómetro | bobina, ✚ banco de baterías, molino de viento, regulador | cámara fría, ✚ inversor, seguidor solar, alternador de la rueda | congelador, terminal de mano, ✚ centralita | ✚ transferencia automática, prensa eléctrica |
+| **Mecánica** | juntas, trampa | toma, tubo de vidrio, desarmar autos, ✚ pinzas de batería | terminal, candado, acero del auto, ✚ generador armado (bastidor) | terminal de red, contenedor, ✚ turbina de río, motor diésel | compresor, succionador, ✚ generador de biogás, turbo | prensa compactadora, ✚ agitador del reactor |
+| **Herrería** | ✚ moldes de barro | escuadras, tubo de metal, ✚ moldes de metal | marco de varillas, ✚ herramientas de hierro | barra, gabinete, ✚ armaduras de metal | lámina, esquinero, ✚ caldera de vapor, depósito grande | contenedor, bóveda, ✚ acero; ✚ diamante y netherita a 7 |
+| **Carpintería** | ✚ tallar mangos y cabezas de madera | fuelle de pedal, ✚ banco de carpintero | arcón, ✚ refuerzos de madera del auto | ✚ duela y culata (arcos y ballestas) | ✚ rueda hidráulica, molino de aceite de piedras | ✚ prensa de tornillo, secadero grande (si se hace) |
+| **Costura** | ✚ parches, bolsa de trapos | mochila de herramientas, ✚ morral, lona | excursionista, ✚ correas y bolsillos | ✚ mochila de cuero, forro de armaduras | montañismo, ✚ cinturón y armazón | ✚ doble fondo, candado de mochila |
+| **Cocina** | ✚ salar | ✚ secar, ahumar | ✚ enlatar y frascos | ✚ comida elaborada (pastel, galletas…) | ✚ olla exprés | ✚ guisos de Farmer's Delight avanzados |
+| **Química** | ✚ jabón y lejía | ✚ etanol | ✚ biodiésel a mano, glicerina | ✚ pólvora negra | ✚ reactor y decantador | ✚ explosivos (TNT, cargas) |
+| **Primeros auxilios** | vendas (como hoy, sin nivel) | ✚ férula | ✚ curar infecciones | ✚ medicinas de First Aid | — | ✚ instrumental, cirugía |
+| **Albañilería** | ✚ ladrillos, cabezas de pedernal | ✚ hornos | ✚ vidrio | ✚ cal y cemento | — | ✚ piedra labrada fina |
+| **Agricultura** | ✚ compostera | ✚ abono | ✚ molino | ✚ biodigestor | — | — |
+| **Puntería** | — | — | ✚ ballesta (regla vieja) | — | ✚ mesas de armas de TaCZ (regla vieja) | — |
+| **Tala, Pesca, Atletismo, Combate, Minería** | se quedan pasivas (bono y suave); sus misiones son de «hazlo», no de nivel | | | | | |
+
+**Arreglar niveles iniciales:**
+
+| Profesión | Hoy | Propuesta |
+|---|---|---|
+| Carpintero | Tala 2 | Carpintería 2 + Tala 1 |
+| Electricista | Minería 1 | Electrónica 2 |
+| Ingeniero | Minería 1 | Electrónica 1 + Mecánica 1 + Albañilería 1 |
+| Mecánico | Mine. 1, Cost. 1, Herr. 1 | Mecánica 2 + Herrería 1 |
+| Reparador | Mine. 1, Cost. 1, Comb. 1, Herr. 1 | Mecánica 1 + Electrónica 1 + Carpintería 1 |
+| Chef | Cocina 3 | igual |
+| Doctor | Primeros auxilios 3 | igual + Química 1 |
+| Bombero | Tala 1, Atletismo 1, Combate 1 | igual (y quitarle el tema de química, que no cuadra) |
+
+**Cómo encaja con las misiones:** cada hito es una misión que aparece al llegar al nivel («Carpintería 3: ya puedes armar un arcón… ¿de qué está hecho?»). La pista dice qué se puede intentar ahora, no la receta ni lo que viene después. De 7 a 10 las misiones son de calidad («haz una herramienta excelente») y el capítulo secreto de la Leyenda queda aparte.
+
+## 4. Dudas para el usuario
+
+1. ¿Regla «1-6 aprender, 7-10 hacerlo mejor»?
+2. ¿Duro solo en lo grande y fallas en lo chico, o duro en todo lo de la tabla?
+3. ¿Se arreglan los niveles iniciales como en la tabla?
+4. ¿Algún hito que mover de nivel?
