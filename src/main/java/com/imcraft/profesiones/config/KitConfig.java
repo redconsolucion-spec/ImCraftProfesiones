@@ -485,6 +485,8 @@ public final class KitConfig {
         /** 5.21.0: la protección contra un tipo de daño (recibido, fuego, explosión, caída) no pasa de esta parte
          *  (0.9 = te protege hasta 90 %): sumando ropa, rasgos y profesión ya no se llega a ser inmune. */
         public double tope_proteccion = 0.9;
+        /** 5.22.0: heridas por parte del cuerpo (mordidas, cortadas, fracturas…) que se ven en «Mi personaje». */
+        public boolean heridas_activas = true;
         public List<Integer> esmero_niveles = new ArrayList<>(List.of(1, 2, 3));
         /** 5.19.3: escribir libritos y revistas de tu oficio (nivel mínimo y niveles de experiencia que cuesta). */
         public int escribir_nivel = 6;
@@ -637,7 +639,7 @@ public final class KitConfig {
     }
 
     /** Versión de los ajustes: al subirla se pueden cambiar valores viejos guardados en el archivo. */
-    public static final int AJUSTES_VERSION = 49;   // 49: tope_proteccion (5.21.0); 48: encantar_bloqueado, esmero, escribir (5.19.3); 47: carga_mochila_mano, carga_profesion (5.19.2); 46: requisitos_nivel (5.19.1)
+    public static final int AJUSTES_VERSION = 50;   // 50: heridas_activas (5.22.0); 49: tope_proteccion (5.21.0); 48: encantar_bloqueado, esmero, escribir (5.19.3); 47: carga_mochila_mano, carga_profesion (5.19.2); 46: requisitos_nivel (5.19.1)
 
     /** Un daño posible al fabricar: tipo de padecimiento, probabilidad y qué protección lo evita. */
     public static final class Dano {

@@ -84,6 +84,25 @@ public final class FirstAidCompat {
         }
     }
 
+    /** 5.22.0: vida actual de las 8 partes (orden de {@link #CAMPOS}), o null sin First Aid. */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public static float[] vidas(Player p) {
+        if (!hay()) return null;
+        try {
+            Object modelo = p.getCapability((Capability) cap).resolve().orElse(null);
+            if (modelo == null) return null;
+            float[] out = new float[CAMPOS.length];
+            for (int i = 0; i < CAMPOS.length; i++) {
+                Object parte = campos[i].get(modelo);
+                if (parte == null) return null;
+                out[i] = vida.getFloat(parte);
+            }
+            return out;
+        } catch (Throwable ex) {
+            return null;
+        }
+    }
+
     public static boolean esVenda(ItemStack st) {
         return hay() && !st.isEmpty() && itemHealing.isInstance(st.getItem());
     }

@@ -10,7 +10,7 @@ import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class Network {
 
-    private static final String PROTOCOL = "15";
+    private static final String PROTOCOL = "16";
 
     public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(ImcraftProfesiones.MODID, "main"),
@@ -115,6 +115,12 @@ public final class Network {
                 .encoder(GeneradorInfoPacket::encode)
                 .decoder(GeneradorInfoPacket::new)
                 .consumerMainThread(GeneradorInfoPacket::handle)
+                .add();
+        // 5.22.0: heridas por parte del cuerpo
+        CHANNEL.messageBuilder(HeridasPacket.class, id++, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(HeridasPacket::encode)
+                .decoder(HeridasPacket::new)
+                .consumerMainThread(HeridasPacket::handle)
                 .add();
         // 5.21.1: vendar y tomar medicina desde «Mi personaje»
         CHANNEL.messageBuilder(SaludAccionPacket.class, id++, NetworkDirection.PLAY_TO_SERVER)

@@ -38,6 +38,8 @@ public final class ClientCache {
 
     /** Padecimientos con alivio por medicina (sin síntomas por un rato). */
     public static volatile java.util.Set<String> alivios = new java.util.HashSet<>();
+    /** 5.22.0: heridas por parte del cuerpo (HeridasPacket). */
+    public static volatile java.util.List<Heridas.Herida> heridas = java.util.List.of();
 
     /** Etapa para los síntomas: con alivio, a lo más moderado. */
     public static int efecto(String id) {
@@ -69,6 +71,7 @@ public final class ClientCache {
         pendingOpen = false;
         salud = new java.util.LinkedHashMap<>();
         alivios = new java.util.HashSet<>();
+        heridas = java.util.List.of();
     }
 
     private ClientCache() {}

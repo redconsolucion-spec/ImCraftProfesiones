@@ -54,13 +54,17 @@ public class CharacterScreen extends Screen {
 
     /** Una línea de las listas con desplazamiento: texto a la izquierda y, opcional, valor a la derecha.
      *  {@code medicina} = padecimiento que se trata al darle clic (5.21.1), o null. */
-    private record Fila(FormattedCharSequence txt, String der, int colorDer, boolean pesa, String medicina) {
+    private record Fila(FormattedCharSequence txt, String der, int colorDer, boolean pesa, String medicina, ResourceLocation icono) {
         Fila(FormattedCharSequence txt, String der, int colorDer, boolean pesa) {
-            this(txt, der, colorDer, pesa, null);
+            this(txt, der, colorDer, pesa, null, null);
+        }
+
+        Fila(FormattedCharSequence txt, String der, int colorDer, boolean pesa, String medicina) {
+            this(txt, der, colorDer, pesa, medicina, null);
         }
 
         static Fila de(FormattedCharSequence t) {
-            return new Fila(t, "", 0, false, null);
+            return new Fila(t, "", 0, false, null, null);
         }
     }
 
@@ -70,7 +74,7 @@ public class CharacterScreen extends Screen {
     private String accionDato = "", accionTxt = "";
     private long accionIni, accionFin;
     /** Cajas de la silueta en pantalla (x, y, w, h) y renglones con clic (x, y, w, padecimiento) del último dibujo. */
-    private final int[][] cajas = new int[8][];
+    private final int[][] cajas = new int[com.imcraft.profesiones.data.Heridas.PARTES.size()][];
     private final List<Object[]> clicables = new ArrayList<>();
 
     private void empezar(int tipo, String dato, String txt, long ms) {
@@ -164,13 +168,14 @@ public class CharacterScreen extends Screen {
         for (int i = 0; i < cajas.length; i++) {
             int[] c = cajas[i];
             if (c == null || mx < c[0] || mx >= c[0] + c[2] || my < c[1] || my >= c[1] + c[3]) continue;
-            String no = puedeVendar(p, i);
+            int fa = com.imcraft.profesiones.data.Heridas.PARTES.get(i).fa();
+            String no = puedeVendar(p, fa);
             if (no != null) {
                 p.displayClientMessage(Component.literal(no).withStyle(ChatFormatting.YELLOW), true);
                 return true;
             }
-            empezar(com.imcraft.profesiones.network.SaludAccionPacket.VENDAR, String.valueOf(i),
-                    "Vendando " + com.imcraft.profesiones.server.FirstAidCompat.NOMBRES[i] + "…", VENDAR_MS);
+            empezar(com.imcraft.profesiones.network.SaludAccionPacket.VENDAR, String.valueOf(fa),
+                    "Vendando " + com.imcraft.profesiones.server.FirstAidCompat.NOMBRES[fa] + "…", VENDAR_MS);
             return true;
         }
         for (Object[] c : clicables) {
@@ -313,6 +318,9 @@ public class CharacterScreen extends Screen {
             int tx = x;
             if (f.pesa()) {
                 g.blit(PESA, x, ly - 1, 9, 9, 0, 0, 16, 16, 16, 16);
+                tx += 11;
+            } else if (f.icono() != null) {
+                g.blit(f.icono(), x, ly - 1, 9, 9, 0, 0, 32, 32, 32, 32);
                 tx += 11;
             }
             if (f.medicina() != null && ly >= y && ly + 10 <= y + h) {
@@ -476,23 +484,37 @@ public class CharacterScreen extends Screen {
 
     // ------------------------------------------------------------------ Salud
 
-    /** Cajas de la silueta en unidades (x, y, ancho, alto), en el orden de {@link SaludVista#CAMPOS}. */
-    private static final int[][] CUERPO = {
-            {4, 0, 8, 8},    // cabeza
-            {4, 8, 8, 12},   // torso
-            {0, 8, 4, 12},   // brazo izquierdo (a la izquierda de la pantalla)
-            {12, 8, 4, 12},  // brazo derecho
-            {4, 20, 4, 10},  // pierna izquierda
-            {8, 20, 4, 10},  // pierna derecha
-            {4, 30, 4, 2},   // pie izquierdo
-            {8, 30, 4, 2}};  // pie derecho
-
     private static int colorVida(float frac) {
         if (frac >= 0.75F) return 0xFF4CAF50;
         if (frac >= 0.5F) return 0xFFD8C040;
         if (frac >= 0.25F) return 0xFFD27A1E;
         if (frac > 0F) return 0xFFB02A2A;
         return 0xFF3C0A0A;
+    }
+
+    private static ResourceLocation iconoHerida(String tipo) {
+        return new ResourceLocation(ImcraftProfesiones.MODID, "textures/gui/heridas/" + tipo + ".png");
+    }
+
+    private static int colorGravedad(int g) {
+        return g >= 4 ? 0xFFFF5555 : g == 3 ? 0xFFFF8844 : g == 2 ? 0xFFFFCC55 : 0xFFDDDDAA;
+    }
+
+    /** «en 5 h», «en 2 días» (tiempo del juego: 1000 ticks = 1 hora). */
+    private static String falta(long ticks) {
+        if (ticks <= 0) return "ya casi";
+        long h = Math.max(1, Math.round(ticks / 1000.0));
+        if (h < 24) return "en " + h + " h";
+        long dd = Math.round(h / 24.0);
+        return "en " + dd + (dd == 1 ? " día" : " días");
+    }
+
+    /** Heridas de una parte, de la más grave a la más leve. */
+    private static List<com.imcraft.profesiones.data.Heridas.Herida> heridasDe(String parte) {
+        List<com.imcraft.profesiones.data.Heridas.Herida> out = new ArrayList<>();
+        for (var h : ClientCache.heridas) if (h.parte().equals(parte)) out.add(h);
+        out.sort((a, b) -> b.gravedad() - a.gravedad());
+        return out;
     }
 
     private List<Component> salud(GuiGraphics g, int y0, int y1, int mouseX, int mouseY) {
@@ -502,38 +524,60 @@ public class CharacterScreen extends Screen {
         float[][] partes = SaludVista.partes(p);
         float vidaFrac = p.getMaxHealth() > 0 ? p.getHealth() / p.getMaxHealth() : 0;
 
-        // Silueta: 16 × 32 unidades
-        int u = Math.max(2, Math.min(4, (y1 - y0 - 24) / 32));
+        // 5.22.0: silueta de 17 partes (16 × 34 unidades), color por la vida de su parte de First Aid,
+        // con el ícono de cada herida encima (las 2 más graves) y la parte roja latiendo si sangra
+        int u = Math.max(2, Math.min(4, (y1 - y0 - 24) / 34));
         int sx = left + 8 + (caja - 16 * u) / 2;
         int sy = y0 + 6;
         List<Component> tip = null;
         long t = p.level().getGameTime();
-        for (int i = 0; i < CUERPO.length; i++) {
-            int[] c = CUERPO[i];
-            int x = sx + c[0] * u, y = sy + c[1] * u, w = c[2] * u, h = c[3] * u;
-            float frac = partes != null ? (partes[i][1] > 0 ? partes[i][0] / partes[i][1] : 0) : vidaFrac;
+        List<com.imcraft.profesiones.data.Heridas.Parte> lista = com.imcraft.profesiones.data.Heridas.PARTES;
+        for (int i = 0; i < lista.size(); i++) {
+            var pt = lista.get(i);
+            int fa = pt.fa();
+            int x = sx + pt.x() * u, y = sy + pt.y() * u, w = pt.w() * u, h = pt.h() * u;
+            float frac = partes != null ? (partes[fa][1] > 0 ? partes[fa][0] / partes[fa][1] : 0) : vidaFrac;
             int col = colorVida(frac);
-            // parte a 0 late despacio
-            if (frac <= 0F && (t / 10) % 2 == 0) col = 0xFF601414;
+            if (frac <= 0F && (t / 10) % 2 == 0) col = 0xFF601414; // parte a 0 late despacio
             g.fill(x, y, x + w, y + h, col);
             ClientDraw.outline(g, x, y, w, h, 0xFF141010);
-            String venda = partes != null ? com.imcraft.profesiones.server.FirstAidCompat.curando(p, i) : null;
-            if (venda != null) {
-                // venda puesta: franja blanca en medio de la parte
-                int fy = y + h / 2 - Math.max(1, u / 2);
-                g.fill(x + 1, fy, x + w - 1, fy + Math.max(2, u), 0xE0F0F0F0);
+            List<com.imcraft.profesiones.data.Heridas.Herida> her = heridasDe(pt.id());
+            boolean sangra = false;
+            for (var hh : her) sangra |= hh.sangra(t);
+            if (sangra) {
+                int a = (int) (60 + 50 * Math.sin((net.minecraft.Util.getMillis() % 1200) / 1200.0 * Math.PI * 2));
+                g.fill(x + 1, y + 1, x + w - 1, y + h - 1, (a << 24) | 0xC01010);
             }
-            if (partes != null) cajas[i] = new int[]{x, y, w, h};
-            if (accion == com.imcraft.profesiones.network.SaludAccionPacket.VENDAR && accionDato.equals(String.valueOf(i))
+            String venda = partes != null ? com.imcraft.profesiones.server.FirstAidCompat.curando(p, fa) : null;
+            if (venda != null && pt.centro()) {
+                int vh = Math.min(h - 2, Math.max(4, u * 2));
+                g.blit(iconoHerida("venda"), x, y + (h - vh) / 2, w, vh, 0, 0, 32, 32, 32, 32);
+            }
+            // íconos de heridas
+            int lado = Math.max(6, Math.min(16, Math.min(w, h)));
+            for (int k = 0; k < Math.min(2, her.size()); k++) {
+                int ix = x + (w - lado) / 2 + (her.size() > 1 ? (k == 0 ? -lado / 4 : lado / 4) : 0);
+                int iy = y + (h - lado) / 2 + (her.size() > 1 ? (k == 0 ? -lado / 6 : lado / 6) : 0);
+                g.blit(iconoHerida(her.get(k).tipo()), ix, iy, lado, lado, 0, 0, 32, 32, 32, 32);
+            }
+            cajas[i] = new int[]{x, y, w, h};
+            if (accion == com.imcraft.profesiones.network.SaludAccionPacket.VENDAR && accionDato.equals(String.valueOf(fa))
                     && (t / 5) % 2 == 0) ClientDraw.outline(g, x - 1, y - 1, w + 2, h + 2, 0xFFFFFFFF);
             if (mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + h) {
                 ClientDraw.outline(g, x, y, w, h, 0xFFFFFFFF);
                 tip = new ArrayList<>();
+                tip.add(Component.literal(pt.nombre()).withStyle(ChatFormatting.GOLD));
+                for (var hh : her) {
+                    var tp = com.imcraft.profesiones.data.Heridas.tipo(hh.tipo());
+                    tip.add(Component.literal("• " + tp.nombre() + (hh.sangra(t) ? " — sangrando" : "")).withStyle(s -> s.withColor(colorGravedad(tp.gravedad()) & 0xFFFFFF)));
+                    tip.add(Component.literal("  " + tp.nota()).withStyle(ChatFormatting.GRAY));
+                    tip.add(Component.literal("  Sana sola " + falta(hh.sana() - t)).withStyle(ChatFormatting.DARK_GRAY));
+                }
                 if (partes != null) {
-                    tip.add(Component.literal(SaludVista.NOMBRES[i]).withStyle(ChatFormatting.GOLD));
-                    tip.add(Component.literal(String.format(Locale.ROOT, "Vida: %.1f / %.0f", partes[i][0] / 2F, partes[i][1] / 2F) + " ♥")
+                    tip.add(Component.literal(String.format(Locale.ROOT, "Vida (%s): %.1f / %.0f ♥", SaludVista.NOMBRES[fa].toLowerCase(),
+                                    partes[fa][0] / 2F, partes[fa][1] / 2F))
                             .withStyle(frac >= 0.5F ? ChatFormatting.GREEN : frac > 0 ? ChatFormatting.RED : ChatFormatting.DARK_RED));
-                    if (frac <= 0F) tip.add(Component.literal(i < 2 ? "¡Crítico!" : "Inutilizado: necesita vendas o medicina.")
+                    if (frac <= 0F) tip.add(Component.literal(fa < 2 ? "¡Crítico!" : "Inutilizado: necesita vendas o medicina.")
                             .withStyle(ChatFormatting.DARK_RED));
                     if (venda != null) tip.add(Component.literal("Curando con: " + venda).withStyle(ChatFormatting.AQUA));
                     else if (frac < 1F) {
@@ -541,13 +585,12 @@ public class CharacterScreen extends Screen {
                         tip.add(v != null ? Component.literal("Clic: ponerte " + v.toLowerCase()).withStyle(ChatFormatting.GREEN)
                                 : Component.literal("No traes vendas ni curitas.").withStyle(ChatFormatting.DARK_GRAY));
                     }
-                } else {
-                    tip.add(Component.literal("Vida general").withStyle(ChatFormatting.GOLD));
-                    tip.add(Component.literal("Sin First Aid no hay vida por partes.").withStyle(ChatFormatting.GRAY));
+                } else if (her.isEmpty()) {
+                    tip.add(Component.literal("Sin heridas.").withStyle(ChatFormatting.GREEN));
                 }
             }
         }
-        int ty = sy + 32 * u + 6;
+        int ty = sy + 34 * u + 6;
         String vidaTxt = String.format(Locale.ROOT, "%.0f / %.0f ♥", p.getHealth() / 2F, p.getMaxHealth() / 2F);
         g.drawCenteredString(this.font, vidaTxt, left + 8 + caja / 2, ty, colorVida(vidaFrac) | 0xFF000000);
         if (partes == null && ty + 12 < y1) g.drawCenteredString(this.font, Component.literal("(vida general)")
@@ -557,6 +600,21 @@ public class CharacterScreen extends Screen {
         int x = left + caja + 16;
         int w = left + panelW - 8 - x;
         List<Fila> f = new ArrayList<>();
+        // 5.22.0: heridas siempre a la vista, de la más grave a la más leve
+        titulo(f, "Heridas");
+        List<com.imcraft.profesiones.data.Heridas.Herida> todas = new ArrayList<>(ClientCache.heridas);
+        todas.sort((a, b) -> b.gravedad() != a.gravedad() ? b.gravedad() - a.gravedad() : Long.compare(b.inicio(), a.inicio()));
+        if (todas.isEmpty()) f.add(Fila.de(Component.literal("Ninguna.").withStyle(ChatFormatting.GREEN).getVisualOrderText()));
+        for (var hh : todas) {
+            var tp = com.imcraft.profesiones.data.Heridas.tipo(hh.tipo());
+            var pt = com.imcraft.profesiones.data.Heridas.parte(hh.parte());
+            if (tp == null || pt == null) continue;
+            int cg = colorGravedad(tp.gravedad()) & 0xFFFFFF;
+            f.add(new Fila(Component.literal(pt.nombre() + ": ").withStyle(ChatFormatting.WHITE)
+                    .append(Component.literal(tp.nombre()).withStyle(s2 -> s2.withColor(cg))).getVisualOrderText(),
+                    hh.sangra(t) ? "sangrando" : "", 0xFFFF5555, false, null, iconoHerida(hh.tipo())));
+            f.add(Fila.de(Component.literal("   sana sola " + falta(hh.sana() - t)).withStyle(ChatFormatting.DARK_GRAY).getVisualOrderText()));
+        }
         titulo(f, "Padecimientos");
         List<Padecimientos.Tipo> activos = new ArrayList<>();
         for (Padecimientos.Tipo tp : Padecimientos.TIPOS) if (ClientCache.salud(tp.id()) >= Padecimientos.LEVE) activos.add(tp);
