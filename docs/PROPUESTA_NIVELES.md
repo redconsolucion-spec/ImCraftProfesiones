@@ -106,3 +106,20 @@ Además, para todas las que fabrican: a nivel 9 y 10 las cosas de calidad pueden
 2. ¿Duro solo en lo grande y fallas en lo chico, o duro en todo lo de la tabla?
 3. ¿Se arreglan los niveles iniciales como en la tabla?
 4. ¿Algún hito que mover de nivel?
+
+## 5. Recomendación de Claude (4-dic 18:25, pedida por el usuario; espera «dale»)
+
+1. **Sí a «1-6 aprender, 7-10 hacerlo mejor».** De 7 a 10: sin fallas, mejor calidad, menos accidentes; maestría a 9-10; Leyenda en 11.
+2. **Mixto:**
+   - **Duro solo donde se abre un sistema o algo grande**: máquinas (generador, caldera, reactor, turbina, biogás, compresor), contenedores grandes, mochilas grandes y autos.
+   - **Lo chico y lo que se gasta, solo con fallas** (comida, jabón, vendas, mangos, ladrillos…), como dice la regla de la 4.14. Su misión se abre con el nivel como sugerencia: «ya te sale bien».
+3. **Sí a arreglar los niveles iniciales** (tabla de §3).
+4. **Ajustes a la tabla para que sea parejo:**
+   - **Arcón de tablones:** baja de Carpintería 3 a 1. Guardar cosas no debe estar bloqueado al empezar.
+   - **Mecánica:** no sumarle más de un hito por nivel; lo nuevo de energía se reparte con Electrónica y Herrería.
+   - **Tope de 6 hitos** por habilidad.
+5. **Mover todos los requisitos a una sola tabla en ajustes** (`requisitos_nivel`, editable sin recompilar). Junta `AlmacenRegistro.REQUISITOS`, la costura de las mochilas y los de autos, para afinar el balance después de probar.
+6. **Orden de entregas:**
+   - **5.19.0:** sin grupos de FTB Teams + etiquetas de nivel para las misiones.
+   - **5.19.1:** tabla única de requisitos, hitos nuevos y niveles iniciales (con `AJUSTES_VERSION`, para que los mundos viejos los reciban).
+   - **5.19.2:** generador de misiones (SNBT) con los capítulos y los hitos.
