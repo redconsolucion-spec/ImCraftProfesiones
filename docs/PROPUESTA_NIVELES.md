@@ -150,8 +150,8 @@ Reglas:
 | **Primeros auxilios** | vendas, curitas, té de tila | férula, pomada para quemaduras, gotas | analgésicos, complejo B, carbón activado, inhalador | antibióticos, medicinas de First Aid | **instrumental**, **soporte de pociones** | **inyectores (morfina, adrenalina)**, **desfibrilador** | — |
 | **Albañilería** | ladrillos, piedra, cabezas de pedernal | hornos, ladrillo refractario | vidrio y paneles | cal viva, cemento, concreto | **alto horno** | piedra labrada fina | — |
 | **Herrería** | moldes de barro, pepitas, lingotes, clavos, remaches, cadena, cubeta | **tubo de metal**, escuadras, moldes de metal, electrodos, cuchillo, machete, lanza de hierro, barrotes, faroles | herramientas de hierro, cizalla, desarmador, tijeras, yunque, caldero, tolva, marco de varillas | armaduras de hierro y cota, **gabinete** (Mec. 2), **barra de cierre**, **soplete** | **caldera de vapor**, **depósito grande**, lámina acanalada, esquinero, acero | **contenedor grande** (Mec. 4), diamante y titanio | **netherita** (7); **chasis** (10, Mec. 10) |
-| **Mecánica** | juntas, refacciones, resortes, generador de pedal, **trampa para ratas** | llave, martillo, bidón, **toma del almacén**, **tubo de vidrio**, **desarmar autos** | **terminal directa**, **candado de bodega**, **contador de rodillos**, **refuerzos de acero del auto**, **generador armado** | motores de autos, radiador, filtro de aire, **terminal de red**, **turbina de río**, **motor diésel** | turbo, prefiltro, **compresor** (Elec. 2), **succionador** (Elec. 3), **generador de biogás** | freno de tormenta, volante de inercia, aspas de fibra, **prensa compactadora**, **agitador del reactor** | **bóveda** (7; Herr. 6, Elec. 4); **chasis** (10) |
-| **Electrónica** | multímetro, termopar, antorcha de redstone, palanca, gancho | anemómetros, repetidor, comparador, lámpara, **manómetro**, **panel solar**, **pinzas de batería** | regulador, celda solar, pistones, observador, dispensador, **bobina de cobre**, **banco de baterías**, **molino de viento** | seguidor solar, devanado, ventilador eléctrico, **cámara fría** (Mec. 3), **inversor** | **congelador** (Mec. 4), **terminal de mano** (Mec. 3), **centralita**, **arranque eléctrico** | sensores, **transferencia automática**, **prensa eléctrica** | — |
+| **Mecánica** | juntas, refacciones, resortes, generador de pedal, **trampa para ratas** | llave, martillo, bidón, **toma del almacén**, **tubo de vidrio**, **desarmar autos** | **terminal directa**, **candado de bodega**, contador de rodillos, **refuerzos de acero del auto**, **generador armado** | motores de autos, radiador, filtro de aire, **terminal de red**, **turbina de río**, motor diésel | turbo, prefiltro, **compresor** (Elec. 2), **succionador** (Elec. 3), **generador de biogás** | freno de tormenta, volante de inercia, aspas de fibra, **prensa compactadora**, agitador del reactor | **bóveda** (7; Herr. 6, Elec. 4); **chasis** (10) |
+| **Electrónica** | multímetro, termopar, antorcha de redstone, palanca, gancho | anemómetros, repetidor, comparador, lámpara, pinzas de batería, **manómetro**, **panel solar** | regulador, celda solar, pistones, observador, dispensador, **bobina de cobre**, **banco de baterías**, **molino de viento** | seguidor solar, devanado, ventilador eléctrico, **cámara fría** (Mec. 3), **inversor** | **congelador** (Mec. 4), **terminal de mano** (Mec. 3), **centralita**, arranque eléctrico | sensores, **transferencia automática**, **prensa eléctrica** | — |
 | **Agricultura** | harina de hueso, **compostera** | abono, tintes | **molino** | **biodigestor** | — | — | — |
 | **Tala** | carbón vegetal | **carbonera** | — | — | — | — | — |
 | **Pesca** | caña | trampas y redes | — | — | — | — | — |
@@ -164,9 +164,9 @@ Reglas:
 
 | Habilidad | Hoy | Propuesta |
 |---|---|---|
-| Mecánica | 18 | 17 |
-| Herrería | 11 | 10 |
-| Electrónica | 8 | 13 |
+| Mecánica | 15 | 16 |
+| Herrería | 9 | 9 |
+| Electrónica | 5 | 12 |
 | Carpintería | 2 | 4 |
 | Costura | 3 | 6 |
 | Química | 0 | 2 |
@@ -177,4 +177,4 @@ Reglas:
 | Puntería | 0 | 2 |
 | Cocina | 0 | 0 (todo es comida: solo fallas) |
 
-Los oficios del almacenamiento y la energía (Mecánica, Herrería, Electrónica) quedan arriba, porque ahí están las máquinas. Los demás tienen al menos un objetivo grande y una misión en cada nivel del 1 al 4.
+Las piezas chicas del almacenamiento (escuadras, marco de varillas, lámina, esquinero, contador de rodillos, juntas) pasan a suaves: solo fallas. Cuenta = requisitos duros donde esa habilidad es la principal. Los oficios del almacenamiento y la energía (Mecánica, Herrería, Electrónica) quedan arriba, porque ahí están las máquinas. Los demás tienen al menos un objetivo grande y una misión en cada nivel del 1 al 4.
